@@ -13,6 +13,7 @@
 #include <cmath>
 #include <cstring>
 #include <filesystem>
+#include <limits>
 #include <unordered_map>
 
 // Third-party public-domain BinomialLLC Crunch single-header transcoder.
@@ -160,6 +161,18 @@ bool ReadObbEntryBytes(const std::wstring& obb_path, const installer::ObbEntry& 
     return true;
 }
 
+void ReadImgDisplaySize(const std::wstring& obb_path, const installer::ObbEntry& entry,
+                        const installer::ZlibApi* zlib, int min_dimension,
+                        std::uint32_t& width, std::uint32_t& height) {
+    std::vector<std::uint8_t> bytes;
+    std::int32_t vals[5]{};
+    if (!ReadObbEntryBytes(obb_path, entry, zlib, bytes) || bytes.size() < sizeof(vals)) return;
+    std::memcpy(vals, bytes.data(), sizeof(vals));
+    if (vals[3] < min_dimension || vals[4] < min_dimension) return;
+    width = static_cast<std::uint32_t>(vals[3]);
+    height = static_cast<std::uint32_t>(vals[4]);
+}
+
 bool IsNumericStem(std::string_view name, std::string_view ext) {
     if (!name.ends_with(ext) || name.size() <= ext.size()) return false;
     const auto stem = name.substr(0, name.size() - ext.size());
@@ -258,6 +271,32 @@ void BoxBlurRgb(std::vector<std::uint8_t>& bgra, int w, int h, int radius) {
                 sum[1] += pa[1] - pr[1];
                 sum[2] += pa[2] - pr[2];
             }
+        }
+    }
+}
+
+constexpr int kShadowBlurPasses = 3;
+
+void BoxBlurAlpha(std::vector<float>& alpha, int width, int height, int radius) {
+    if (radius == 0) return;
+    std::vector<float> tmp(alpha.size());
+    const float scale = 1.0f / static_cast<float>(radius * 2 + 1);
+    const auto blur_line = [radius, scale](const float* src, float* dst, int length, size_t stride) {
+        float sum = 0.0f;
+        for (int i = 0; i <= radius; ++i) sum += src[static_cast<size_t>(i) * stride];
+        for (int i = 0; i < length; ++i) {
+            dst[static_cast<size_t>(i) * stride] = sum * scale;
+            if (i >= radius) sum -= src[static_cast<size_t>(i - radius) * stride];
+            if (i < length - radius - 1) sum += src[static_cast<size_t>(i + radius + 1) * stride];
+        }
+    };
+    for (int pass = 0; pass < kShadowBlurPasses; ++pass) {
+        for (int y = 0; y < height; ++y) {
+            const size_t row = static_cast<size_t>(y) * width;
+            blur_line(alpha.data() + row, tmp.data() + row, width, 1);
+        }
+        for (int x = 0; x < width; ++x) {
+            blur_line(tmp.data() + x, alpha.data() + x, height, static_cast<size_t>(width));
         }
     }
 }
@@ -456,6 +495,66 @@ void PremultiplyBgraInPlace(DecodedImage& img) {
     img.premultiplied = true;
 }
 
+void BakeSoftAlphaShadow(DecodedImage& img, int pad_px, int blur_radius,
+                         int offset_x, int offset_y, float peak_alpha) {
+    if (!img.valid() || pad_px < 0 || blur_radius < 0 || !std::isfinite(peak_alpha)) return;
+
+    // Keep the full blur support before shifting and clipping it to the output.
+    const std::int64_t halo = static_cast<std::int64_t>(blur_radius) * kShadowBlurPasses;
+    const std::int64_t max_margin = 2 * std::max<std::int64_t>(pad_px, halo);
+    const std::int64_t max_width = img.width + max_margin;
+    const std::int64_t max_height = img.height + max_margin;
+    if (max_width > std::numeric_limits<int>::max() || max_height > std::numeric_limits<int>::max() ||
+        static_cast<std::uint64_t>(max_width * max_height) > img.pixels.max_size() / 4) return;
+
+    const int src_width = static_cast<int>(img.width);
+    const int src_height = static_cast<int>(img.height);
+    const int mask_width = src_width + static_cast<int>(2 * halo);
+    const int mask_height = src_height + static_cast<int>(2 * halo);
+    const int width = src_width + 2 * pad_px;
+    const int height = src_height + 2 * pad_px;
+    std::vector<float> alpha(static_cast<size_t>(mask_width) * mask_height);
+    for (int y = 0; y < src_height; ++y) {
+        const size_t src_row = static_cast<size_t>(y) * src_width * 4;
+        const size_t mask_row = static_cast<size_t>(y + halo) * mask_width + static_cast<size_t>(halo);
+        for (int x = 0; x < src_width; ++x) {
+            alpha[mask_row + x] = static_cast<float>(img.pixels[src_row + static_cast<size_t>(x) * 4 + 3]);
+        }
+    }
+    BoxBlurAlpha(alpha, mask_width, mask_height, blur_radius);
+
+    std::vector<std::uint8_t> pixels(static_cast<size_t>(width) * height * 4);
+    PremultiplyBgraInPlace(img);
+    const float opacity = std::clamp(peak_alpha, 0.0f, 1.0f) / 255.0f;
+    constexpr std::uint8_t transparent[4]{};
+    constexpr float shadow_bgr[] = {10.0f, 18.0f, 26.0f};
+    for (int y = 0; y < height; ++y) {
+        const int sy = y - pad_px;
+        const std::int64_t my = sy + halo - offset_y;
+        for (int x = 0; x < width; ++x) {
+            const int sx = x - pad_px;
+            const std::int64_t mx = sx + halo - offset_x;
+            const auto* src = transparent;
+            if (sx >= 0 && sx < src_width && sy >= 0 && sy < src_height) {
+                src = &img.pixels[(static_cast<size_t>(sy) * src_width + sx) * 4];
+            }
+            float shadow_alpha = 0.0f;
+            if (mx >= 0 && mx < mask_width && my >= 0 && my < mask_height) {
+                shadow_alpha = alpha[static_cast<size_t>(my) * mask_width + static_cast<size_t>(mx)] * opacity;
+            }
+            const float visible_shadow = shadow_alpha * (1.0f - src[3] / 255.0f);
+            auto* dst = &pixels[(static_cast<size_t>(y) * width + x) * 4];
+            for (int c = 0; c < 3; ++c) {
+                dst[c] = ClampByte(static_cast<int>(std::lround(src[c] + shadow_bgr[c] * visible_shadow)));
+            }
+            dst[3] = ClampByte(static_cast<int>(std::lround(src[3] + 255.0f * visible_shadow)));
+        }
+    }
+    img.width = static_cast<std::uint32_t>(width);
+    img.height = static_cast<std::uint32_t>(height);
+    img.pixels = std::move(pixels);
+}
+
 void LoadObbAssetBundle(const std::wstring& game_root, ObbAssetBundle& bundle) {
     bundle = {};
     const fs::path root(game_root);
@@ -478,9 +577,33 @@ void LoadObbAssetBundle(const std::wstring& game_root, ObbAssetBundle& bundle) {
             if (!ReadObbEntryBytes(common_path, *it->second, zlib_ptr, bytes)) return;
             if (DecodeCrunchToBgra(bytes, mip_lvl, dst)) PremultiplyBgraInPlace(dst);
         };
-        load_ui("choice-flag-left.ktx", 1, bundle.flag_left);    // 512x256
-        load_ui("choice-flag-right.ktx", 1, bundle.flag_right);  // 512x256
-        load_ui("canvas1.ktx", 1, bundle.linen_scrap);           // 512x256
+        auto load_flag = [&](const char* texture, const char* metadata, DecodedImage& flag) {
+            load_ui(texture, 1, flag);
+            const auto it = by_name.find(metadata);
+            if (flag.valid() && it != by_name.end()) {
+                ReadImgDisplaySize(common_path, *it->second, zlib_ptr, 1,
+                                   flag.display_width, flag.display_height);
+            }
+        };
+        load_flag("choice-flag-left.ktx", "choice-flag-left.img", bundle.flag_left);
+        load_flag("choice-flag-right.ktx", "choice-flag-right.img", bundle.flag_right);
+        load_ui("canvas1.ktx", 1, bundle.linen_scrap);
+        if (bundle.linen_scrap.valid()) {
+            constexpr int pad = 12;
+            bundle.linen_scrap_pad_x_ratio = pad / static_cast<float>(bundle.linen_scrap.width);
+            bundle.linen_scrap_pad_y_ratio = pad / static_cast<float>(bundle.linen_scrap.height);
+            BakeSoftAlphaShadow(bundle.linen_scrap, pad, 4, 0, 2, 0.18f);
+        }
+        load_ui("canvas-highlight.ktx", 1, bundle.canvas_highlight);
+        load_ui("stitches.ktx", 0, bundle.stitches);
+        load_ui("dice-info-bar-bg.ktx", 0, bundle.toggle_track);
+        load_ui("dice-info-bar-unit.ktx", 0, bundle.gem_blue);
+        load_ui("dice-info-bar-unit-opp.ktx", 0, bundle.gem_red);
+        load_ui("dice-info-bar-unit-used.ktx", 0, bundle.gem_off);
+        load_ui("time-widget-ring.ktx", 0, bundle.brass_ring);
+        load_ui("dot.ktx", 0, bundle.gold_medallion);
+        load_ui("red-button.ktx", 0, bundle.red_seal);
+        load_ui("red-button-highlight.ktx", 0, bundle.red_seal_hi);
         load_ui("settings-menu-item-separator.png", 0, bundle.separator);
     }
 
@@ -510,15 +633,7 @@ void LoadObbAssetBundle(const std::wstring& game_root, ObbAssetBundle& bundle) {
             std::uint32_t dw = 700, dh = 1180;
             const auto img_it = by_name.find(img_name);
             if (img_it != by_name.end() && img_it->second->packed_size >= 20) {
-                std::vector<std::uint8_t> hdr;
-                if (ReadObbEntryBytes(obb_path, *img_it->second, zlib_ptr, hdr) && hdr.size() >= 20) {
-                    std::int32_t vals[5]{};
-                    std::memcpy(vals, hdr.data(), 20);
-                    if (vals[3] > 64 && vals[4] > 64) {
-                        dw = static_cast<std::uint32_t>(vals[3]);
-                        dh = static_cast<std::uint32_t>(vals[4]);
-                    }
-                }
+                ReadImgDisplaySize(obb_path, *img_it->second, zlib_ptr, 65, dw, dh);
             }
             bundle.monsters.push_back(MonsterRef{
                 obb_path, e.name, e.data_offset, e.packed_size, e.original_size, dw, dh

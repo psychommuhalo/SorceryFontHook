@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -22,6 +22,7 @@ from packages.packager import build_font_builder_kit as kit
 from packages.packager import font_builder_cli as cli
 from packages.packager.font_converter.format_profiles.sfhsdf01 import _HEADER
 from packages.packager.font_converter.ktx import encode_rgb8_png
+from packages.packager.font_converter.publication import publish_artifacts
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,18 +39,19 @@ class FontBuilderKitTests(unittest.TestCase):
         (self.game / "backup/common.obb").touch()
         (self.game / "common.obb").touch()
 
-    def _profiles(self, root):
+    def _profiles(self, root, names=("Baskerville",)):
         shared = root / "font-shared"
-        profile = root / "font-profiles/Baskerville"
         shared.mkdir(parents=True)
-        profile.mkdir(parents=True)
         for name in (*cli.CHARACTER_FILES, cli.DEFAULT_FALLBACK, cli.SYMBOL_FONT):
             (shared / name).write_bytes(b"fixture")
-        (profile / "Baskerville.font").write_bytes(b"template")
-        (profile / "font-converter.ini").write_text(
-            "[profile]\ntemplate_font=Baskerville.font\nsource_font=unused.ttf\n",
-            encoding="utf-8",
-        )
+        for name in names:
+            profile = root / "font-profiles" / name
+            profile.mkdir(parents=True)
+            (profile / f"{name}.font").write_bytes(b"template")
+            (profile / "font-converter.ini").write_text(
+                f"[profile]\ntemplate_font={name}.font\nsource_font=unused.ttf\n",
+                encoding="utf-8",
+            )
 
     def test_kit_contains_embedded_runtime_and_matches_feed(self):
         project = self.root / "project"
@@ -114,12 +116,15 @@ class FontBuilderKitTests(unittest.TestCase):
         )
         self.assertEqual(imports.returncode, 0, imports.stderr)
 
-    def _run_cli(self, *extra):
+    def _run_cli(self, *extra, profile_sources=None):
+        source_args = ["--source-font", str(self.source), "--profiles", "Baskerville"]
+        if profile_sources is not None:
+            source_args = ["--profile-sources", str(profile_sources)]
         stdout = io.StringIO()
         with redirect_stdout(stdout):
             status = cli.main([
                 "--builder-root", str(self.builder), "--game-root", str(self.game),
-                "--source-font", str(self.source), "--profiles", "Baskerville", "--progress-json", *extra,
+                *source_args, "--progress-json", *extra,
             ])
         return status, [json.loads(line) for line in stdout.getvalue().splitlines()]
 
@@ -210,6 +215,95 @@ class FontBuilderKitTests(unittest.TestCase):
             self.assertEqual([entry["phase"] for entry in messages], ["prepare", "fallback", "build", "error"])
             self.assertEqual((fonts / f"{font_name}.font").read_bytes(), b"previous font")
             self.assertEqual((fonts / f"{font_name}.ktx").read_bytes(), b"previous atlas")
+
+    def test_cli_requires_exactly_one_source_option(self):
+        common = ["--builder-root", str(self.builder), "--game-root", str(self.game)]
+        for flags in ([], ["--source-font", str(self.source), "--profile-sources", "sources.json"],
+                      ["--source-font", str(self.source)]):
+            with self.subTest(flags=flags), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as failure:
+                cli.main([*common, *flags])
+            self.assertEqual(failure.exception.code, 2)
+
+    def test_cli_rejects_invalid_profile_sources_before_building(self):
+        self._profiles(self.builder / "profiles")
+        mapping = self.root / "sources.json"
+        for text, message in (
+            ("[]", "must map"), ("{}", "must map"), ("{", "Expecting"),
+            ('{"unknown":"source.ttf"}', "must map"), ('{"Baskerville":1}', "must map"),
+            ('{"Baskerville":" "}', "must map"), ('{"Baskerville":"missing.ttf"}', "static .ttf or .otf"),
+            ('{"Baskerville":"a.ttf","Baskerville":"b.ttf"}', "duplicate profile"),
+        ):
+            with self.subTest(text=text):
+                mapping.write_text(text, encoding="utf-8")
+                status, messages = self._run_cli("--mode", "bitmap", profile_sources=mapping)
+                self.assertEqual(status, 1)
+                self.assertEqual([entry["phase"] for entry in messages], ["prepare", "error"])
+                self.assertIn(message, messages[-1]["message"])
+                self.assertFalse((self.game / "SorceryFontHook").exists())
+
+    def test_cli_builds_sorted_profile_sources_and_deploys_once(self):
+        names = ["Baskerville", "Baskerville-Bold", "Helvetica"]
+        self._profiles(self.builder / "profiles", names)
+        source = self.root / "故事正文.ttf"
+        alternate = self.root / "界面.otf"
+        source.write_bytes(b"body")
+        alternate.write_bytes(b"interface")
+        alias = self.root / "alias"
+        alias.mkdir()
+        mapping = self.root / "字体.json"
+        mapping.write_text(json.dumps({
+            "Helvetica": str(alternate), "Baskerville-Bold": str(alias / ".." / source.name),
+            "Baskerville": str(source),
+        }, ensure_ascii=False), encoding="utf-8")
+        configs = [SimpleNamespace(name=name, format_name="auto") for name in names]
+        atlas_data = io.BytesIO()
+        Image.new("L", (2, 2)).save(atlas_data, format="PNG")
+        fonts = self.game / "SorceryFontHook/mods/fonts"
+        current_sources = {}
+
+        def make_fallback(profiles, fallback_font, filename, *, profile_names):
+            self.assertEqual(profile_names, names)
+            for name in profile_names:
+                profile = profiles / name
+                config = cli.read_profile(profile / "font-converter.ini")["profile"]
+                copied = profile / config["source_font"]
+                current_sources[name] = (copied.name, copied.read_bytes())
+
+        def convert_profile(config, output):
+            output.mkdir(parents=True)
+            font = output / f"{config.name}.font"
+            atlas = font.with_suffix(".ktx")
+            font.write_bytes(current_sources[config.name][1])
+            atlas.write_bytes(atlas_data.getvalue())
+            return SimpleNamespace(font_path=font, atlas_path=atlas, atlas_width=2, atlas_height=2)
+
+        with patch.object(cli, "_static_font", side_effect=Path.resolve) as validate, \
+             patch("packages.packager.build_profile_fallbacks.build_profile_fallbacks", side_effect=make_fallback) as fallback, \
+             patch("packages.packager.font_converter.profile_config.discover_profiles", return_value=configs), \
+             patch("packages.packager.font_converter.converter.convert_profile", side_effect=convert_profile) as convert, \
+             patch("packages.packager.font_converter.format_profiles.detect_profile"), \
+             patch("packages.packager.font_converter.publication.publish_artifacts", wraps=publish_artifacts) as publish:
+            status, messages = self._run_cli("--mode", "bitmap", profile_sources=mapping)
+            self.assertEqual(status, 0, messages)
+            self.assertEqual([entry["profile"] for entry in messages if entry["phase"] == "build"], names)
+            self.assertEqual(validate.call_count, 3)
+            fallback.assert_called_once()
+            publish.assert_called_once()
+            self.assertEqual(current_sources, {
+                "Baskerville": ("user-source.ttf", b"body"),
+                "Baskerville-Bold": ("user-source.ttf", b"body"),
+                "Helvetica": ("user-source.otf", b"interface"),
+            })
+
+            source.write_bytes(b"new body")
+            convert.side_effect = [convert_profile(configs[0], self.root / "first"), KeyboardInterrupt()]
+            status, messages = self._run_cli("--mode", "bitmap", profile_sources=mapping)
+            self.assertEqual(status, 130, messages)
+            self.assertEqual(messages[-1]["message"], "Font build cancelled")
+            publish.assert_called_once()
+            self.assertEqual((fonts / "Baskerville.font").read_bytes(), b"body")
+            self.assertEqual((fonts / "Baskerville-Bold.font").read_bytes(), b"body")
+            self.assertEqual((fonts / "Helvetica.font").read_bytes(), b"interface")
 
 
 if __name__ == "__main__":

@@ -34,6 +34,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <exception>
 #include <filesystem>
 #include <format>
 #include <fstream>
@@ -62,6 +63,8 @@ constexpr UINT kMsgAssetsReady = WM_APP + 3;
 constexpr UINT kMsgGlyphDone = WM_APP + 4;
 constexpr UINT kMsgImportDone = WM_APP + 5;
 constexpr UINT kMsgLocaleUpdateDone = WM_APP + 6;
+constexpr UINT kMsgFontProgress = WM_APP + 7;
+constexpr UINT kMsgFontDone = WM_APP + 8;
 constexpr UINT_PTR kTimerTick = 1;
 
 constexpr int kEditGlyphId = 2001;
@@ -81,9 +84,8 @@ const D2D1_COLOR_F kColAlert = D2D1::ColorF(0x6D0000, 1.0f);
 const D2D1_COLOR_F kColChoice = D2D1::ColorF(0x39507E, 1.0f);
 const D2D1_COLOR_F kColHeader = D2D1::ColorF(0x3D3327, 1.0f);
 const D2D1_COLOR_F kColBody = D2D1::ColorF(0x26201A, 1.0f);
-const D2D1_COLOR_F kColItalic = D2D1::ColorF(0x3A2D20, 1.0f);
 const D2D1_COLOR_F kColFlagText = D2D1::ColorF(0xF9FBFF, 1.0f);
-const D2D1_COLOR_F kColFlagShadow = D2D1::ColorF(0x071136, 0.90f);
+const D2D1_COLOR_F kColFlagShadow = D2D1::ColorF(0x071136, 0.72f);
 const D2D1_COLOR_F kColParchHighlight = D2D1::ColorF(0xFFFAEC, 0.72f);
 
 enum class AppMode { uninstalled, installed, repair, busy, error };
@@ -131,6 +133,7 @@ enum class HitId {
     p1_revert,
     p1_save,
     // Page 1 Right
+    p1_emphasis_preview,
     p1_glyph_scan,
     p1_glyph_box,
     p1_glyph_summary,
@@ -141,6 +144,20 @@ enum class HitId {
     // Page 2 Left & Right
     p2_monster_left,
     p2_monster_right,
+    // Spread 3
+    font_back,
+    font_preset_body,
+    font_preset_choices,
+    font_preset_all,
+    font_clear_all,
+    font_row,
+    font_pick,
+    font_clear,
+    font_sdf,
+    font_bitmap,
+    font_start,
+    font_cancel,
+    font_copy_error,
     // Edge curl zones
     edge_right,
     edge_left,
@@ -160,7 +177,7 @@ struct Page1Link {
 };
 
 constexpr Page1Link kPage1Links[] = {
-    {L"自定义构字", 0.618f, HitId::p1_font_builder},
+    {L"自定义字体", 0.618f, HitId::p1_font_builder},
     {L"打开日志", 0.674f, HitId::p1_open_log},
     {L"打开目录", 0.730f, HitId::p1_open_dir},
     {L"复制诊断", 0.786f, HitId::p1_copy_diag},
@@ -172,6 +189,87 @@ struct RectF {
         return x >= l && x <= r && y >= t && y <= b;
     }
     [[nodiscard]] D2D1_RECT_F d2d() const noexcept { return D2D1::RectF(l, t, r, b); }
+};
+
+constexpr float kHomeLeft = kPageW * 0.164f;
+constexpr float kHomeRight = kPageW * 0.888f;
+constexpr float kHomeTop = kPageH * 0.094f;
+constexpr float kHomeHeight = kPageH * 0.814f;
+constexpr float kHomeCenter = (kHomeLeft + kHomeRight) * 0.5f;
+
+constexpr float HomeRowY(int row) noexcept {
+    return kHomeTop + kHomeHeight * (0.342f + 0.095f * row);
+}
+
+constexpr RectF HomeRow(int row, int part = 0) noexcept {
+    const float y = HomeRowY(row);
+    return {part == 2 ? kHomeCenter + 10.0f : kHomeLeft + 30.0f, y - 26.0f,
+            part == 1 ? kHomeCenter - 10.0f : kHomeRight - 30.0f, y + 26.0f};
+}
+
+RectF MapFlagBounds(bool left, const DecodedImage& image) noexcept {
+    const float w = kPageW * (left ? 0.305f : 0.355f);
+    const float ratio = image.display_width && image.display_height
+        ? static_cast<float>(image.display_height) / image.display_width
+        : (left ? 276.0f / 399.0f : 274.0f / 468.0f);
+    const float h = w * ratio;
+    const float x = left ? kPageW * 0.187f : kPageW * 0.769f - w;
+    const float y = left ? kPageH * 0.445f : kPageH * 0.731f - h;
+    return {x, y, x + w, y + h};
+}
+
+constexpr float kToolsX = kPageW * 0.143f;
+constexpr float kToolsW = kPageW * 0.654f;
+constexpr float kToolsRight = kToolsX + kToolsW;
+constexpr RectF kEmphasisBox{kToolsX, 164.0f, kToolsRight, 246.0f};
+constexpr RectF kGlyphTitle{kToolsX, 278.0f, kToolsRight, 318.0f};
+constexpr RectF kGlyphBox{kToolsX, 323.0f, kToolsRight, 425.0f};
+constexpr RectF kGlyphSummary{kToolsX, 432.0f, kToolsRight, 474.0f};
+constexpr RectF kIniTitle{kToolsX, 512.0f, kToolsRight, 552.0f};
+constexpr RectF kIniBox{kToolsX, 557.0f, kToolsRight, 773.0f};
+constexpr RectF kToolsRevert{kToolsX, kPageH * 0.850f, kToolsX + 64.0f, kPageH * 0.892f};
+constexpr RectF kToolsSave{kToolsX + 69.0f, kPageH * 0.850f, kToolsX + 137.0f, kPageH * 0.892f};
+
+constexpr float kFontLeft = kPageW * 0.195f;
+constexpr float kFontRight = kPageW * 0.852f;
+constexpr RectF kFontBack{kFontLeft, 113.0f, kFontLeft + 113.0f, 158.0f};
+constexpr RectF kFontPresets[]{
+    {kFontLeft, 180.0f, kFontLeft + 112.0f, 218.0f},
+    {kFontLeft + 117.0f, 180.0f, kFontLeft + 240.0f, 218.0f},
+    {kFontLeft + 245.0f, 180.0f, kFontLeft + 342.0f, 218.0f},
+    {kFontRight - 83.0f, 180.0f, kFontRight, 218.0f},
+};
+constexpr float kFontFirstRow = 242.0f;
+constexpr float kFontRowHeight = 64.0f;
+constexpr float kFontChooseX = kFontRight - 113.0f;
+constexpr float kFontClearX = kFontRight - 53.0f;
+constexpr RectF kFontSdf{kToolsX, 543.0f, kToolsX + 124.0f, 581.0f};
+constexpr RectF kFontBitmap{kToolsX + 124.0f, 543.0f, kToolsX + 248.0f, 581.0f};
+constexpr RectF kFontBuild{kToolsX + kToolsW / 2 - 90, 674.0f, kToolsX + kToolsW / 2 + 90, 718.0f};
+constexpr RectF kFontStatus{kToolsX, 736.0f, kToolsRight, 833.0f};
+constexpr RectF kFontStatusAction{kToolsRight - 120.0f, 750.0f, kToolsRight - 14.0f, 790.0f};
+
+constexpr RectF FontRowBounds(size_t slot) noexcept {
+    const float y = kFontFirstRow + static_cast<float>(slot) * kFontRowHeight;
+    return {kFontLeft, y, kFontRight, y + kFontRowHeight};
+}
+
+size_t FontRowAt(float y) noexcept {
+    return static_cast<size_t>((y - kFontFirstRow) / kFontRowHeight);
+}
+
+struct EditSurface {
+    HFONT font{};
+    HBRUSH paper{};
+    ComPtr<ID2D1Bitmap> snapshot;
+    RECT pixels{};
+    int font_height{};
+    bool highlighted{};
+
+    ~EditSurface() {
+        if (font) DeleteObject(font);
+        if (paper) DeleteObject(paper);
+    }
 };
 
 std::string WideToUtf8(std::wstring_view w) {
@@ -379,7 +477,11 @@ struct SpellbookApp {
     HWND hwnd{};
     HWND edit_glyph{};
     HWND edit_ini{};
-    HFONT gdi_edit_font{};
+    EditSurface glyph_surface;
+    EditSurface ini_surface;
+    bool syncing_edit{};
+    bool glyph_edit_changed{};
+    bool refresh_glyph_after_scan{};
     HANDLE gdi_font_body_handle{};
     HANDLE gdi_font_italic_handle{};
     BookDropTarget* drop_target{};
@@ -448,6 +550,14 @@ struct SpellbookApp {
     ComPtr<IDWriteFontCollection1> dw_font_collection;
     std::wstring font_body_family{L"SimSun"};
     std::wstring font_italic_family{L"SimSun"};
+    CustomFontViewState custom_fonts;
+    bool font_view_initialized{};
+    fs::path font_preview_path;
+    ComPtr<IDWriteFontCollection1> font_preview_collection;
+    std::wstring font_preview_family;
+    std::wstring font_build_status;
+    std::wstring font_build_error;
+    int font_build_progress{};
 
     ComPtr<ID2D1Bitmap> bmp_sp1_left;
     ComPtr<ID2D1Bitmap> bmp_sp2_left;
@@ -457,6 +567,15 @@ struct SpellbookApp {
     ComPtr<ID2D1Bitmap> bmp_flag_left;
     ComPtr<ID2D1Bitmap> bmp_flag_right;
     ComPtr<ID2D1Bitmap> bmp_linen_scrap;
+    ComPtr<ID2D1Bitmap> bmp_canvas_highlight;
+    ComPtr<ID2D1Bitmap> bmp_stitches;
+    ComPtr<ID2D1Bitmap> bmp_toggle_track;
+    ComPtr<ID2D1Bitmap> bmp_gem_blue;
+    ComPtr<ID2D1Bitmap> bmp_gem_off;
+    ComPtr<ID2D1Bitmap> bmp_brass_ring;
+    ComPtr<ID2D1Bitmap> bmp_gold_medallion;
+    ComPtr<ID2D1Bitmap> bmp_red_seal;
+    ComPtr<ID2D1Bitmap> bmp_red_seal_hi;
     ComPtr<ID2D1Bitmap> bmp_separator;
     ComPtr<ID2D1Bitmap> bmp_feathered_map;
     ComPtr<ID2D1Bitmap> bmp_mon_uninst;
@@ -467,9 +586,12 @@ struct SpellbookApp {
     ComPtr<ID2D1BitmapRenderTarget> page_p0_right_rt;
     ComPtr<ID2D1BitmapRenderTarget> page_p1_left_rt;
     ComPtr<ID2D1BitmapRenderTarget> page_p1_right_rt;
+    ComPtr<ID2D1BitmapRenderTarget> page_p3_left_rt;
+    ComPtr<ID2D1BitmapRenderTarget> page_p3_right_rt;
     bool dirty_p0_right{true};
     bool dirty_p1_left{true};
     bool dirty_p1_right{true};
+    bool dirty_p3{true};
 
     // Background workers
     std::mutex worker_mu;
@@ -478,6 +600,14 @@ struct SpellbookApp {
     std::thread glyph_worker;
     std::thread import_worker;
     std::thread locale_worker;
+    std::thread font_worker;
+    std::atomic_bool cancel_font_build{false};
+    int pending_font_progress{};
+    std::wstring pending_font_status;
+    bool pending_font_ok{};
+    int pending_font_deployed{};
+    std::wstring pending_font_error;
+    std::exception_ptr pending_font_exception;
     ObbAssetBundle pending_obb;
     DecodedImage pending_mon_uninst;
     DecodedImage pending_mon_gal_l;
@@ -506,6 +636,7 @@ struct SpellbookApp {
 
     ~SpellbookApp() {
         shutting_down.store(true);
+        StopFontWorker();
         StopLocaleWorker();
         if (asset_worker.joinable()) asset_worker.join();
         if (op_worker.joinable()) op_worker.join();
@@ -513,18 +644,20 @@ struct SpellbookApp {
         if (import_worker.joinable()) import_worker.join();
         RemoveLocaleUpdateZip();
         ReleaseDeviceResources();
+        font_preview_collection.Reset();
         if (dw_factory5 && dw_mem_loader) {
             dw_factory5->UnregisterFontFileLoader(dw_mem_loader.Get());
         }
-        if (gdi_edit_font) DeleteObject(gdi_edit_font);
         if (gdi_font_body_handle) RemoveFontMemResourceEx(gdi_font_body_handle);
         if (gdi_font_italic_handle) RemoveFontMemResourceEx(gdi_font_italic_handle);
     }
 
     [[nodiscard]] bool IsBusy() const noexcept { return mode == AppMode::busy; }
+    [[nodiscard]] bool IsBuildingFonts() const noexcept { return font_worker.joinable(); }
     [[nodiscard]] bool CanClose() const noexcept { return !IsBusy() || locale_worker.joinable(); }
+    [[nodiscard]] bool CanDropImport() const noexcept { return !IsBusy() && spread != 3 && !curl.riffle_active; }
     [[nodiscard]] bool CanFlip() const noexcept {
-        return mode != AppMode::uninstalled && mode != AppMode::busy;
+        return mode != AppMode::uninstalled && mode != AppMode::busy && !IsBuildingFonts();
     }
     [[nodiscard]] bool IsDirty() const noexcept {
         return !SettingsEqual(draft, saved_settings);
@@ -534,6 +667,7 @@ struct SpellbookApp {
         dirty_p0_right = true;
         dirty_p1_left = true;
         dirty_p1_right = true;
+        dirty_p3 = true;
     }
 
     void ShowToast(std::wstring msg, std::uint64_t duration_ms = 2600) {
@@ -637,6 +771,34 @@ struct SpellbookApp {
         return fmt;
     }
 
+    void ApplyBodyEmphasis(IDWriteTextLayout* layout, DWRITE_TEXT_RANGE range, bool zh) const {
+        const bool italic = draft.body_italic_style == L"italic";
+        layout->SetFontWeight(italic ? DWRITE_FONT_WEIGHT_REGULAR : DWRITE_FONT_WEIGHT_BOLD, range);
+        if (italic && zh) {
+            layout->SetFontFamilyName(font_italic_family.c_str(), range);
+        } else if (italic || draft.body_italic_style == L"bold_italic") {
+            layout->SetFontStyle(DWRITE_FONT_STYLE_ITALIC, range);
+        }
+    }
+
+    void DrawBodySample(ID2D1RenderTarget* t, const D2D1_RECT_F& r, float px, bool zh) const {
+        const std::wstring_view lead = zh ? L"你随军士长缓步走向训练场，" : L"You walk toward the yard, ";
+        const std::wstring_view emphasis = zh ? L"路上他用皮革将长棍底端细心包裹起来。"
+                                             : L"wrapping leather around his staff.";
+        std::wstring text(lead);
+        text += emphasis;
+        auto fmt = MakeFormat(false, px, false, false, DWRITE_TEXT_ALIGNMENT_LEADING,
+                              DWRITE_PARAGRAPH_ALIGNMENT_NEAR, DWRITE_WORD_WRAPPING_WRAP);
+        ComPtr<IDWriteTextLayout> layout;
+        if (!fmt || FAILED(dw_factory->CreateTextLayout(text.c_str(), static_cast<UINT32>(text.size()), fmt.Get(),
+                                                        r.right - r.left, r.bottom - r.top, &layout))) return;
+        layout->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, px * 1.42f, px * 1.10f);
+        ApplyBodyEmphasis(layout.Get(), {static_cast<UINT32>(lead.size()), static_cast<UINT32>(emphasis.size())}, zh);
+        ComPtr<ID2D1SolidColorBrush> ink;
+        t->CreateSolidColorBrush(kColBody, &ink);
+        if (ink) t->DrawTextLayout(D2D1::Point2F(r.left, r.top), layout.Get(), ink.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+    }
+
     ComPtr<ID2D1Bitmap> UploadBitmap(const DecodedImage& img) {
         if (!rt || !img.valid()) return nullptr;
         const D2D1_BITMAP_PROPERTIES props = D2D1::BitmapProperties(
@@ -649,9 +811,13 @@ struct SpellbookApp {
     }
 
     void ReleaseDeviceResources() {
+        glyph_surface.snapshot.Reset();
+        ini_surface.snapshot.Reset();
         page_p0_right_rt.Reset();
         page_p1_left_rt.Reset();
         page_p1_right_rt.Reset();
+        page_p3_left_rt.Reset();
+        page_p3_right_rt.Reset();
         bmp_sp1_left.Reset();
         bmp_sp2_left.Reset();
         bmp_sp2_right.Reset();
@@ -660,6 +826,15 @@ struct SpellbookApp {
         bmp_flag_left.Reset();
         bmp_flag_right.Reset();
         bmp_linen_scrap.Reset();
+        bmp_canvas_highlight.Reset();
+        bmp_stitches.Reset();
+        bmp_toggle_track.Reset();
+        bmp_gem_blue.Reset();
+        bmp_gem_off.Reset();
+        bmp_brass_ring.Reset();
+        bmp_gold_medallion.Reset();
+        bmp_red_seal.Reset();
+        bmp_red_seal_hi.Reset();
         bmp_separator.Reset();
         bmp_feathered_map.Reset();
         bmp_mon_uninst.Reset();
@@ -709,7 +884,10 @@ struct SpellbookApp {
         rt->CreateCompatibleRenderTarget(&page_dip, &page_px, &page_fmt, D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS_NONE, &page_p0_right_rt);
         rt->CreateCompatibleRenderTarget(&page_dip, &page_px, &page_fmt, D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS_NONE, &page_p1_left_rt);
         rt->CreateCompatibleRenderTarget(&page_dip, &page_px, &page_fmt, D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS_NONE, &page_p1_right_rt);
-        for (auto* target : {page_p0_right_rt.Get(), page_p1_left_rt.Get(), page_p1_right_rt.Get()}) {
+        rt->CreateCompatibleRenderTarget(&page_dip, &page_px, &page_fmt, D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS_NONE, &page_p3_left_rt);
+        rt->CreateCompatibleRenderTarget(&page_dip, &page_px, &page_fmt, D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS_NONE, &page_p3_right_rt);
+        for (auto* target : {page_p0_right_rt.Get(), page_p1_left_rt.Get(), page_p1_right_rt.Get(),
+                             page_p3_left_rt.Get(), page_p3_right_rt.Get()}) {
             if (target) {
                 target->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
                 target->SetAntialiasMode(D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
@@ -724,6 +902,15 @@ struct SpellbookApp {
         bmp_flag_left = UploadBitmap(obb.flag_left);
         bmp_flag_right = UploadBitmap(obb.flag_right);
         bmp_linen_scrap = UploadBitmap(obb.linen_scrap);
+        bmp_canvas_highlight = UploadBitmap(obb.canvas_highlight);
+        bmp_stitches = UploadBitmap(obb.stitches);
+        bmp_toggle_track = UploadBitmap(obb.toggle_track);
+        bmp_gem_blue = UploadBitmap(obb.gem_blue);
+        bmp_gem_off = UploadBitmap(obb.gem_off);
+        bmp_brass_ring = UploadBitmap(obb.brass_ring);
+        bmp_gold_medallion = UploadBitmap(obb.gold_medallion);
+        bmp_red_seal = UploadBitmap(obb.red_seal);
+        bmp_red_seal_hi = UploadBitmap(obb.red_seal_hi);
         bmp_separator = UploadBitmap(obb.separator);
         bmp_feathered_map = UploadBitmap(obb.feathered_map);
         bmp_mon_uninst = UploadBitmap(page_mon_uninst);
@@ -793,8 +980,11 @@ struct SpellbookApp {
 
     void SyncIniTextFromDraft() {
         ini_text = Utf8ToWide(format_manager_settings_snippet(draft));
-        if (edit_ini && IsWindowVisible(edit_ini)) {
+        if (edit_ini) {
+            syncing_edit = true;
             SetWindowTextW(edit_ini, ini_text.c_str());
+            syncing_edit = false;
+            ini_surface.snapshot.Reset();
         }
     }
 
@@ -810,7 +1000,9 @@ struct SpellbookApp {
             return false;
         }
         draft = parsed;
-        if (!save_manager_settings(paths.directory, draft, err)) {
+        const auto save = mode == AppMode::installed || mode == AppMode::repair
+            ? materialize_and_save_manager_settings : save_manager_settings;
+        if (!save(paths.directory, draft, err)) {
             ShowToast(err.empty() ? L"保存设置失败" : err, 3500);
             exit_code = 7;
             return false;
@@ -942,6 +1134,94 @@ struct SpellbookApp {
             }
             if (!shutting_down.load() && hwnd) PostMessageW(hwnd, kMsgGlyphDone, 0, 0);
         });
+    }
+
+    void RefreshFontPreview() {
+        const auto& file = custom_fonts.sources[custom_fonts.focus];
+        if (font_preview_path != file) {
+            font_preview_path = file;
+            LoadCustomFontPreview(dw_factory5.Get(), dw_mem_loader.Get(), file,
+                                  font_preview_collection, font_preview_family);
+        }
+        dirty_p3 = true;
+        RequestRepaint();
+    }
+
+    void FlipFontSpread(bool open) {
+        if (!CanFlip() || curl.animating || spread != (open ? 1 : 3)) return;
+        HideAllEdits();
+        if (open && !font_view_initialized) {
+            custom_fonts.bitmap = draft.font_rendering == L"bitmap";
+            font_view_initialized = true;
+        }
+        hover_hit = HitId::none;
+        curl.StartRiffle(spread, open ? 3 : 1, 5, open, GetTickCount64());
+        RefreshFontPreview();
+    }
+
+    void SetFontBuildFailure(std::wstring status, std::wstring error, std::exception_ptr exception = {}) {
+        font_build_status = std::move(status);
+        font_build_error = std::move(error);
+        if (exception) {
+            try {
+                std::rethrow_exception(exception);
+            } catch (const std::exception& e) {
+                font_build_error = Utf8ToWide(e.what());
+            } catch (...) {
+                font_build_error = L"构建过程中发生未知异常";
+            }
+        }
+        if (font_build_error.empty()) font_build_error = font_build_status;
+    }
+
+    void StartFontBuild() {
+        if (IsBuildingFonts()) return;
+        if (GameMayBeRunning()) {
+            ShowToast(L"请先退出正在运行的游戏");
+            return;
+        }
+        try {
+            auto assignments = custom_fonts.Assignments();
+            if (assignments.empty()) return;
+            const fs::path root(paths.directory);
+            const auto mirror_url = draft.update_mirror_url;
+            const bool bitmap = custom_fonts.bitmap;
+            cancel_font_build.store(false);
+            font_build_progress = pending_font_progress = 0;
+            font_build_status = pending_font_status = L"正在准备构建…";
+            font_build_error.clear();
+            pending_font_ok = false;
+            pending_font_error.clear();
+            pending_font_exception = nullptr;
+            font_worker = std::thread([this, root, mirror_url, bitmap, assignments = std::move(assignments)]() noexcept {
+                try {
+                    const auto progress = [this](int pct, const std::wstring& status) {
+                        {
+                            std::lock_guard lock(worker_mu);
+                            if (pending_font_progress == pct && pending_font_status == status) return;
+                            pending_font_progress = pct;
+                            pending_font_status = status;
+                        }
+                        if (!shutting_down.load()) PostMessageW(hwnd, kMsgFontProgress, 0, 0);
+                    };
+                    pending_font_ok = RunFontBuilderBatch(root, mirror_url, assignments, bitmap, cancel_font_build,
+                                                          progress, pending_font_error);
+                    pending_font_deployed = static_cast<int>(assignments.size());
+                } catch (...) {
+                    pending_font_exception = std::current_exception();
+                }
+                if (!shutting_down.load()) PostMessageW(hwnd, kMsgFontDone, 0, 0);
+            });
+        } catch (...) {
+            SetFontBuildFailure(L"无法启动字体构建", {}, std::current_exception());
+        }
+        dirty_p3 = true;
+        RequestRepaint();
+    }
+
+    void StopFontWorker() {
+        cancel_font_build.store(true);
+        if (font_worker.joinable()) font_worker.join();
     }
 
     static void StageCallback(void* ctx, const wchar_t* text) {
@@ -1079,15 +1359,15 @@ struct SpellbookApp {
     }
 
     void LaunchGame() {
+        if (mode != AppMode::installed) {
+            ShowToast(L"请先点击修复汉化");
+            return;
+        }
         if (IsDirty()) {
             if (!SaveDraftSettings(false)) return;
         }
         if (GameMayBeRunning()) {
             ShowToast(L"请先退出正在运行的游戏");
-            return;
-        }
-        if (mode != AppMode::installed) {
-            ShowToast(L"请先安装或修复汉化");
             return;
         }
         STARTUPINFOW si{sizeof(si)};
@@ -1134,7 +1414,7 @@ struct SpellbookApp {
     }
 
     // -------------------------------------------------------------------------
-    // Native Edit Controls for Page 2 Right (1:1 Aligned with Canvas Box)
+    // Native editors and their matching offscreen views on the settings page.
     // -------------------------------------------------------------------------
     void EnsureEditControlsCreated() {
         if (edit_glyph && edit_ini) return;
@@ -1158,56 +1438,103 @@ struct SpellbookApp {
             SetWindowLongPtrW(edit_ini, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(EditSubclassProc)));
     }
 
-    void UpdateEditFontForWindowSize() {
-        RECT rc{};
-        GetClientRect(hwnd, &rc);
-        const float sy = static_cast<float>(std::max<LONG>(1, rc.bottom - rc.top)) / kBookH;
-        const int font_h = -std::max(11, static_cast<int>(std::lround(19.0f * sy)));
-        if (gdi_edit_font) DeleteObject(gdi_edit_font);
-        gdi_edit_font = CreateFontW(font_h, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
-                                    DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-                                    CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_ROMAN,
-                                    font_body_family.c_str());
-        if (edit_glyph) SendMessageW(edit_glyph, WM_SETFONT, reinterpret_cast<WPARAM>(gdi_edit_font), TRUE);
-        if (edit_ini) SendMessageW(edit_ini, WM_SETFONT, reinterpret_cast<WPARAM>(gdi_edit_font), TRUE);
+    EditSurface& SurfaceFor(HWND ed) noexcept {
+        return ed == edit_glyph ? glyph_surface : ini_surface;
     }
 
-    void PositionEditControl(HWND ed, RectF book_rect) const {
-        if (!ed || !hwnd) return;
+    static BITMAPINFO EditBitmapInfo(int w, int h) noexcept {
+        BITMAPINFO info{};
+        info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+        info.bmiHeader.biWidth = w;
+        info.bmiHeader.biHeight = -h;
+        info.bmiHeader.biPlanes = 1;
+        info.bmiHeader.biBitCount = 32;
+        info.bmiHeader.biCompression = BI_RGB;
+        return info;
+    }
+
+    void PrepareEditSurface(HWND ed, RectF box, float px, bool highlight) {
+        if (!ed) return;
         RECT rc{};
         GetClientRect(hwnd, &rc);
-        const float sx = static_cast<float>(rc.right - rc.left) / kBookW;
-        const float sy = static_cast<float>(rc.bottom - rc.top) / kBookH;
-        const int x = static_cast<int>(std::lround(book_rect.l * sx));
-        const int y = static_cast<int>(std::lround(book_rect.t * sy));
-        const int w = std::max(10, static_cast<int>(std::lround((book_rect.r - book_rect.l) * sx)));
-        const int h = std::max(10, static_cast<int>(std::lround((book_rect.b - book_rect.t) * sy)));
-        MoveWindow(ed, x, y, w, h, TRUE);
+        const float sx = static_cast<float>(std::max(1L, rc.right)) / kBookW;
+        const float sy = static_cast<float>(std::max(1L, rc.bottom)) / kBookH;
+        const int font_h = -std::max(1, static_cast<int>(std::lround(px * sy)));
+        auto& surface = SurfaceFor(ed);
+        if (font_h != surface.font_height) {
+            const auto font = CreateFontW(font_h, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
+                                          DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
+                                          ANTIALIASED_QUALITY, DEFAULT_PITCH | FF_ROMAN, font_body_family.c_str());
+            if (font) {
+                SendMessageW(ed, WM_SETFONT, reinterpret_cast<WPARAM>(font), FALSE);
+                if (surface.font) DeleteObject(surface.font);
+                surface.font = font;
+                surface.font_height = font_h;
+            }
+        }
+
+        const RECT bounds{std::lround((kSpineX + box.l + 12.0f) * sx), std::lround((box.t + 10.0f) * sy),
+                          std::lround((kSpineX + box.r - 12.0f) * sx), std::lround((box.b - 10.0f) * sy)};
+        const bool moved = !EqualRect(&bounds, &surface.pixels);
+        if (!moved && surface.paper && surface.highlighted == highlight) return;
+        surface.snapshot.Reset();
+        surface.pixels = bounds;
+        surface.highlighted = highlight;
+        const int w = std::max(1L, bounds.right - bounds.left);
+        const int h = std::max(1L, bounds.bottom - bounds.top);
+        if (surface.paper) DeleteObject(surface.paper);
+        surface.paper = nullptr;
+        const auto info = EditBitmapInfo(w, h);
+        void* bits = nullptr;
+        if (const auto crop = CreateDIBSection(nullptr, &info, DIB_RGB_COLORS, &bits, nullptr, 0)) {
+            auto* output = static_cast<std::uint8_t*>(bits);
+            const auto& leaf = img_leaf_right_straight;
+            const bool has_leaf = leaf.valid();
+            for (int y = 0; y < h; ++y) {
+                const float v = (bounds.top + y + 0.5f) / (sy * kPageH);
+                const auto row = std::min(static_cast<UINT>(std::max(0.0f, v) * leaf.height),
+                                          has_leaf ? leaf.height - 1 : 0);
+                for (int x = 0; x < w; ++x, output += 4) {
+                    const float u = ((bounds.left + x + 0.5f) / sx - kSpineX) / kPageW;
+                    const auto col = std::min(static_cast<UINT>(std::max(0.0f, u) * leaf.width),
+                                              has_leaf ? leaf.width - 1 : 0);
+                    const auto* src = has_leaf ? &leaf.pixels[(static_cast<size_t>(row) * leaf.width + col) * 4]
+                                               : nullptr;
+                    constexpr std::uint8_t parchment[]{0xB8, 0xD0, 0xDC};
+                    constexpr std::uint8_t cream[]{0xE6, 0xF8, 0xFF};
+                    for (int c = 0; c < 3; ++c) {
+                        const float base = src ? src[c] : parchment[c];
+                        output[c] = static_cast<std::uint8_t>(highlight ? base + (cream[c] - base) * 0.22f
+                                                                         : base * 0.96f + parchment[c] * 0.04f);
+                    }
+                    output[3] = 255;
+                }
+            }
+            surface.paper = CreatePatternBrush(crop);
+            DeleteObject(crop);
+        }
+        if (!surface.paper) surface.paper = CreateSolidBrush(RGB(0xDC, 0xD0, 0xB8));
+        if (moved) MoveWindow(ed, bounds.left, bounds.top, w, h, FALSE);
+        SendMessageW(ed, EM_SETMARGINS, EC_LEFTMARGIN | EC_RIGHTMARGIN, 0);
+        InvalidateRect(ed, nullptr, TRUE);
     }
 
     void ShowGlyphEdit() {
         EnsureEditControlsCreated();
-        UpdateEditFontForWindowSize();
         HideIniEdit();
-        const float rx0 = kSpineX + kPageW * 0.143f;
-        const float bw = kPageW * 0.654f;
-        PositionEditControl(edit_glyph, {rx0 + 6.0f, kPageH * 0.180f + 6.0f, rx0 + bw - 6.0f, kPageH * 0.180f + 102.0f});
-        SetWindowTextW(edit_glyph, glyph_input_text.c_str());
+        if (!edit_glyph || IsWindowVisible(edit_glyph)) return;
+        PrepareEditSurface(edit_glyph, kGlyphBox, 19.5f, true);
         ShowWindow(edit_glyph, SW_SHOW);
         SetFocus(edit_glyph);
-        SendMessageW(edit_glyph, EM_SETSEL, glyph_input_text.size(), glyph_input_text.size());
         dirty_p1_right = true;
         RequestRepaint();
     }
 
     void ShowIniEdit() {
         EnsureEditControlsCreated();
-        UpdateEditFontForWindowSize();
         HideGlyphEdit();
-        const float rx0 = kSpineX + kPageW * 0.143f;
-        const float bw = kPageW * 0.654f;
-        PositionEditControl(edit_ini, {rx0 + 6.0f, kPageH * 0.470f + 6.0f, rx0 + bw - 6.0f, kPageH * 0.470f + 226.0f});
-        SetWindowTextW(edit_ini, ini_text.c_str());
+        if (!edit_ini || IsWindowVisible(edit_ini)) return;
+        PrepareEditSurface(edit_ini, kIniBox, 16.5f, true);
         ShowWindow(edit_ini, SW_SHOW);
         SetFocus(edit_ini);
         dirty_p1_right = true;
@@ -1220,10 +1547,16 @@ struct SpellbookApp {
         std::wstring txt(static_cast<std::size_t>(std::max(0, len)) + 1, L'\0');
         const int got = GetWindowTextW(edit_glyph, txt.data(), len + 1);
         txt.resize(static_cast<std::size_t>(std::max(0, got)));
-        const bool changed = (txt != glyph_input_text);
+        if (txt != glyph_input_text) {
+            glyph_edit_changed = true;
+            glyph_surface.snapshot.Reset();
+        }
         glyph_input_text = std::move(txt);
         dirty_p1_right = true;
-        if (trigger_scan && changed) StartGlyphCheck(false);
+        if (trigger_scan && std::exchange(glyph_edit_changed, false)) {
+            if (glyph_worker.joinable()) refresh_glyph_after_scan = true;
+            else StartGlyphCheck(false);
+        }
     }
 
     void PullIniEditBox(bool sync_controls) {
@@ -1232,6 +1565,7 @@ struct SpellbookApp {
         std::wstring txt(static_cast<std::size_t>(std::max(0, len)) + 1, L'\0');
         const int got = GetWindowTextW(edit_ini, txt.data(), len + 1);
         txt.resize(static_cast<std::size_t>(std::max(0, got)));
+        if (txt != ini_text) ini_surface.snapshot.Reset();
         ini_text = std::move(txt);
         if (sync_controls) {
             ManagerSettings candidate = draft;
@@ -1277,12 +1611,24 @@ struct SpellbookApp {
             SetFocus(app->hwnd);
             return 0;
         }
-        if (msg == WM_MOUSEWHEEL && app) {
-            app->HideAllEdits();
-            SendMessageW(app->hwnd, WM_MOUSEWHEEL, wp, lp);
+        if (msg == WM_ERASEBKGND && app) {
+            RECT area{};
+            GetClientRect(ed, &area);
+            const auto dc = reinterpret_cast<HDC>(wp);
+            SetBrushOrgEx(dc, 0, 0, nullptr);
+            if (const auto paper = app->SurfaceFor(ed).paper) FillRect(dc, &area, paper);
+            return 1;
+        }
+        if (msg == WM_MOUSEWHEEL) {
+            SendMessageW(ed, EM_LINESCROLL, 0, -3 * GET_WHEEL_DELTA_WPARAM(wp) / WHEEL_DELTA);
             return 0;
         }
-        return CallWindowProcW(orig, ed, msg, wp, lp);
+        const auto result = CallWindowProcW(orig, ed, msg, wp, lp);
+        if (msg == WM_CHAR || msg == WM_KEYDOWN || msg == WM_VSCROLL || msg == EM_LINESCROLL ||
+            msg == WM_PASTE || msg == WM_CUT || msg == WM_UNDO || (msg == WM_MOUSEMOVE && (wp & MK_LBUTTON))) {
+            InvalidateRect(ed, nullptr, TRUE);
+        }
+        return result;
     }
 
     // -------------------------------------------------------------------------
@@ -1324,23 +1670,126 @@ struct SpellbookApp {
         }
     }
 
-    void DrawTornPaperScrap(ID2D1RenderTarget* target, const D2D1_RECT_F& r) const {
-        // Subtle soft shadow behind torn linen scrap
-        ComPtr<ID2D1SolidColorBrush> sh;
-        target->CreateSolidColorBrush(D2D1::ColorF(0x160E06, 0.24f), &sh);
-        if (sh) {
-            target->FillRoundedRectangle(
-                D2D1::RoundedRect(D2D1::RectF(r.left + 3.0f, r.top + 5.0f, r.right + 3.0f, r.bottom + 5.0f), 4.0f, 4.0f),
-                sh.Get());
-        }
-        if (bmp_linen_scrap) {
-            target->DrawBitmap(bmp_linen_scrap.Get(), r, 1.0f);
+    void DrawSectionDivider(ID2D1RenderTarget* t, float x, float y, float w) const {
+        if (bmp_stitches) {
+            t->DrawBitmap(bmp_stitches.Get(), D2D1::RectF(x, y - 3.0f, x + w, y + 3.0f), 0.55f);
         } else {
-            ComPtr<ID2D1SolidColorBrush> fill, edge;
-            target->CreateSolidColorBrush(D2D1::ColorF(0xF6F0E0, 0.96f), &fill);
-            target->CreateSolidColorBrush(D2D1::ColorF(0x5A4834, 0.45f), &edge);
-            if (fill) target->FillRectangle(r, fill.Get());
-            if (edge) target->DrawRectangle(r, edge.Get(), 1.5f);
+            DrawSeparator(t, x, y, w);
+        }
+    }
+
+    void DrawSegment(ID2D1RenderTarget* t, RectF box, const wchar_t* text, IDWriteTextFormat* fmt,
+                     bool selected, bool hovered = false) const {
+        ComPtr<ID2D1SolidColorBrush> ink;
+        t->CreateSolidColorBrush(D2D1::ColorF(0x65472C, 0.38f), &ink);
+        if (selected && bmp_canvas_highlight) t->DrawBitmap(bmp_canvas_highlight.Get(), box.d2d());
+        if (ink) {
+            if (selected) {
+                if (!bmp_canvas_highlight) {
+                    ink->SetColor(D2D1::ColorF(0xA2A4AC, 0.82f));
+                    t->FillRectangle(box.d2d(), ink.Get());
+                }
+                ink->SetColor(D2D1::ColorF(0x283C64, 0.40f));
+                t->FillRectangle(box.d2d(), ink.Get());
+                ink->SetColor(D2D1::ColorF(0xB89352, 0.72f));
+                t->DrawLine(D2D1::Point2F(box.l, box.b - 0.75f), D2D1::Point2F(box.r, box.b - 0.75f), ink.Get(), 1.5f);
+            } else {
+                if (hovered) {
+                    ink->SetColor(D2D1::ColorF(0xFFF2D3, 0.32f));
+                    t->FillRectangle(box.d2d(), ink.Get());
+                }
+                ink->SetColor(D2D1::ColorF(0x65472C, hovered ? 0.48f : 0.34f));
+                t->DrawRectangle(box.d2d(), ink.Get(), 0.75f);
+                ink->SetColor(D2D1::ColorF(0xB89352, hovered ? 0.54f : 0.28f));
+                t->DrawRectangle(D2D1::RectF(box.l + 2.0f, box.t + 2.0f, box.r - 2.0f, box.b - 2.0f), ink.Get(), 0.75f);
+            }
+        }
+        DrawTextLine(t, text, fmt, box.d2d(), selected ? D2D1::ColorF(0xFFF6DB) : hovered ? kColMenuBlueHi : kColInk2);
+    }
+
+    void DrawBookFrame(ID2D1RenderTarget* t, RectF box, bool focused = false) const {
+        ComPtr<ID2D1SolidColorBrush> ink;
+        if (FAILED(t->CreateSolidColorBrush(focused ? D2D1::ColorF(0xFFF8E6, 0.22f)
+                                                   : D2D1::ColorF(0xDCD0B8, 0.04f), &ink))) return;
+        t->FillRectangle(box.d2d(), ink.Get());
+        ink->SetColor(focused ? D2D1::ColorF(0x273F75, 0.72f) : D2D1::ColorF(0x60442A, 0.62f));
+        t->DrawRectangle(box.d2d(), ink.Get(), focused ? 1.25f : 1.1f);
+        ink->SetColor(D2D1::ColorF(0xC6A264, 0.35f));
+        t->DrawRectangle(D2D1::RectF(box.l + 3.0f, box.t + 3.0f, box.r - 3.0f, box.b - 3.0f), ink.Get(), 1.0f);
+        ink->SetColor(D2D1::ColorF(0x534434, 0.84f));
+        for (const float dx : {-1.0f, 1.0f}) {
+            for (const float dy : {-1.0f, 1.0f}) {
+                const float x = dx > 0 ? box.l : box.r;
+                const float y = dy > 0 ? box.t : box.b;
+                const auto corner = D2D1::Point2F(x, y);
+                t->DrawLine(corner, D2D1::Point2F(x + dx * 4.0f, y), ink.Get(), 1.25f);
+                t->DrawLine(corner, D2D1::Point2F(x, y + dy * 4.0f), ink.Get(), 1.25f);
+            }
+        }
+    }
+
+    void DrawIdleEditor(ID2D1RenderTarget* t, HWND ed, RectF box, float px) {
+        if (!ed) return;
+        const bool focused = IsWindowVisible(ed);
+        PrepareEditSurface(ed, box, px, focused);
+        DrawBookFrame(t, box, focused);
+        auto& surface = SurfaceFor(ed);
+        if (focused) return;
+
+        if (!surface.snapshot) {
+            const auto& bounds = surface.pixels;
+            const int w = std::max(1L, bounds.right - bounds.left);
+            const int h = std::max(1L, bounds.bottom - bounds.top);
+            const HDC dc = CreateCompatibleDC(nullptr);
+            if (!dc) return;
+            const auto info = EditBitmapInfo(w, h);
+            void* bits = nullptr;
+            if (const auto dib = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &bits, nullptr, 0)) {
+                const auto old = SelectObject(dc, dib);
+                const RECT area{0, 0, w, h};
+                if (surface.paper) FillRect(dc, &area, surface.paper);
+                SendMessageW(ed, WM_PRINTCLIENT, reinterpret_cast<WPARAM>(dc), PRF_CLIENT);
+                GdiFlush();
+                const auto props = D2D1::BitmapProperties(
+                    D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_IGNORE), 96.0f, 96.0f);
+                rt->CreateBitmap(D2D1::SizeU(w, h), bits, w * 4, props, &surface.snapshot);
+                SelectObject(dc, old);
+                DeleteObject(dib);
+            }
+            DeleteDC(dc);
+        }
+        if (surface.snapshot) {
+            t->DrawBitmap(surface.snapshot.Get(), D2D1::RectF(box.l + 12.0f, box.t + 10.0f, box.r - 12.0f, box.b - 10.0f));
+        }
+    }
+
+    void DrawSoftDiffusedShadow(ID2D1RenderTarget* target, const D2D1_RECT_F& r, float radius, float peak_alpha) const {
+        ComPtr<ID2D1SolidColorBrush> shadow;
+        if (FAILED(target->CreateSolidColorBrush(D2D1::ColorF(0x160E06), &shadow))) return;
+        constexpr int layers = 5;
+        for (int step = layers; step >= 1; --step) {
+            const float d = static_cast<float>(step);
+            const float weight = (layers + 1.0f - d) / layers;
+            const float outer_weight = (layers - d) / layers;
+            const float outer_alpha = peak_alpha * outer_weight * outer_weight;
+            shadow->SetOpacity((peak_alpha * weight * weight - outer_alpha) / (1.0f - outer_alpha));
+            target->FillRoundedRectangle(D2D1::RoundedRect(
+                D2D1::RectF(r.left - d, r.top + 2.0f - d, r.right + d, r.bottom + 2.0f + d),
+                radius + d, radius + d), shadow.Get());
+        }
+    }
+
+    void DrawTornPaperScrap(ID2D1RenderTarget* target, const D2D1_RECT_F& r) const {
+        if (bmp_linen_scrap) {
+            const float px = (r.right - r.left) * obb.linen_scrap_pad_x_ratio;
+            const float py = (r.bottom - r.top) * obb.linen_scrap_pad_y_ratio;
+            target->DrawBitmap(bmp_linen_scrap.Get(), D2D1::RectF(r.left - px, r.top - py, r.right + px, r.bottom + py));
+        } else {
+            DrawSoftDiffusedShadow(target, r, 4.0f, 0.14f);
+            ComPtr<ID2D1SolidColorBrush> brush;
+            if (SUCCEEDED(target->CreateSolidColorBrush(D2D1::ColorF(0xF6F0E0, 0.98f), &brush))) {
+                target->FillRoundedRectangle(D2D1::RoundedRect(r, 4.0f, 4.0f), brush.Get());
+            }
         }
     }
 
@@ -1372,51 +1821,25 @@ struct SpellbookApp {
         if (bmp_preview_right) t->DrawBitmap(bmp_preview_right.Get(), D2D1::RectF(0, 0, W, H));
 
         const bool zh = (draft.language != L"original");
-        const float b_vis = std::clamp(draft.font_scale, 0.72f, 1.50f);
-        const float m_vis = std::clamp(draft.map_label_scale, 0.72f, 1.60f);
+        const float b_vis = draft.font_scale;
 
         // 1. Strip Header: 文本预览
         auto fmt_hdr = MakeFormat(false, 21.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
         DrawTextLine(t, L"文本预览", fmt_hdr.Get(),
                      D2D1::RectF(W * 0.145f, H * 0.107f, W * 0.800f, H * 0.155f), kColHeader);
 
-        // 2. Body + Inline Italic (CorpSrcWinSong) + Centered Crimson Bold-Italic
-        t->PushAxisAlignedClip(D2D1::RectF(W * 0.145f, H * 0.158f, W * 0.800f, H * 0.352f),
-                               D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+        // Body and centered callout share the left and right text margins.
+        DrawBodySample(t, D2D1::RectF(146.0f, H * 0.178f, 496.0f, H * 0.313f),
+                       (zh ? 15.1f : 16.2f) * b_vis, zh);
         {
-            const float bpx = 18.2f * b_vis;
-            const std::wstring body_txt = zh
-                ? L"你随军士长缓步走向训练场，路上他用皮革将长棍底端细心包裹起来。"
-                : L"You walk toward the yard, wrapping leather around his staff.";
-            auto fmt_body = MakeFormat(false, bpx, false, false,
-                                       DWRITE_TEXT_ALIGNMENT_LEADING, DWRITE_PARAGRAPH_ALIGNMENT_NEAR,
-                                       DWRITE_WORD_WRAPPING_WRAP);
-            ComPtr<IDWriteTextLayout> layout;
-            if (fmt_body && SUCCEEDED(dw_factory->CreateTextLayout(
-                    body_txt.c_str(), static_cast<UINT32>(body_txt.size()), fmt_body.Get(),
-                    W * 0.610f, H * 0.115f, &layout))) {
-                layout->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, bpx * 1.46f, bpx * 1.15f);
-                const DWRITE_TEXT_RANGE ital_range = zh ? DWRITE_TEXT_RANGE{13, 18} : DWRITE_TEXT_RANGE{26, 33};
-                layout->SetFontFamilyName(font_italic_family.c_str(), ital_range);
-                layout->SetFontStyle(DWRITE_FONT_STYLE_ITALIC, ital_range);
-                ComPtr<ID2D1SolidColorBrush> br_body, br_ital;
-                t->CreateSolidColorBrush(kColBody, &br_body);
-                t->CreateSolidColorBrush(kColItalic, &br_ital);
-                if (br_ital) layout->SetDrawingEffect(br_ital.Get(), ital_range);
-                if (br_body) {
-                    t->DrawTextLayout(D2D1::Point2F(W * 0.165f, H * 0.184f), layout.Get(), br_body.Get());
-                }
-            }
-
-            const float apx = 17.2f * b_vis;
-            auto fmt_alert = MakeFormat(false, apx, true, true, DWRITE_TEXT_ALIGNMENT_CENTER);
+            auto fmt_alert = MakeFormat(false, 15.5f * b_vis, true, true, DWRITE_TEXT_ALIGNMENT_CENTER,
+                                        DWRITE_PARAGRAPH_ALIGNMENT_CENTER, DWRITE_WORD_WRAPPING_WRAP);
             const std::wstring alert_txt = zh
                 ? L"左右拖动角色即可调节攻击力度。"
                 : L"Drag left or right to set strike power.";
             DrawTextLine(t, alert_txt, fmt_alert.Get(),
-                         D2D1::RectF(W * 0.150f, H * 0.282f, W * 0.794f, H * 0.340f), kColAlert);
+                         D2D1::RectF(146.0f, H * 0.305f, 496.0f, H * 0.353f), kColAlert);
         }
-        t->PopAxisAlignedClip();
 
         // 3. Bottom Strip: Slate-Blue Italic Choice (click cycles)
         t->PushAxisAlignedClip(D2D1::RectF(W * 0.145f, H * 0.356f, W * 0.800f, H * 0.397f),
@@ -1425,7 +1848,7 @@ struct SpellbookApp {
             static constexpr const wchar_t* kChoicesZh[3] = {L"拔剑出鞘", L"试着施放一道法术", L"悄悄绕开巡逻队"};
             static constexpr const wchar_t* kChoicesEn[3] = {L"Draw your sword", L"Cast a protective spell", L"Slip past the patrol"};
             const std::wstring ch = zh ? kChoicesZh[choice_idx % 3] : kChoicesEn[choice_idx % 3];
-            auto fmt_ch = MakeFormat(true, 19.0f * b_vis, true, true, DWRITE_TEXT_ALIGNMENT_CENTER);
+            auto fmt_ch = MakeFormat(zh, 16.0f * b_vis, true, !zh, DWRITE_TEXT_ALIGNMENT_CENTER);
             const D2D1_COLOR_F col = (hover_hit == HitId::p0_choice) ? kColMenuBlueHi : kColChoice;
             DrawTextLine(t, ch, fmt_ch.Get(),
                          D2D1::RectF(W * 0.145f, H * 0.354f, W * 0.800f, H * 0.399f), col);
@@ -1440,7 +1863,7 @@ struct SpellbookApp {
             t->DrawBitmap(bmp_feathered_map.Get(), D2D1::RectF(mx, my, mx + ms, my + ms));
         }
 
-        if (bmp_flag_left && bmp_flag_right) {
+        if (bmp_flag_left || bmp_flag_right) {
             static constexpr const wchar_t* kShortZh[4] = {L"靠近大门", L"穿越原野", L"走进大门", L"离开村庄"};
             static constexpr const wchar_t* kShortEn[4] = {L"Approach", L"Cross field", L"Enter gate", L"Leave town"};
             static constexpr const wchar_t* kLongZh[4] = {
@@ -1451,45 +1874,31 @@ struct SpellbookApp {
                 L"Khare northern outskirts", L"Try the right-hand fork"
             };
 
-            // Upper-left 4-char flag (NO hover zoom!)
-            const float fw1 = W * 0.64f * 0.48f;
-            const float fh1 = fw1 * 0.5f;
-            const float fx1 = W * 0.155f + W * 0.64f * 0.05f;
-            const float fy1 = H * 0.412f + H * 0.298f * 0.11f;
-            t->DrawBitmap(bmp_flag_left.Get(), D2D1::RectF(fx1, fy1, fx1 + fw1, fy1 + fh1));
-
-            const float px1 = (zh ? 16.4f : 12.6f) * m_vis;
-            auto fmt_f1 = MakeFormat(false, px1, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
-            const std::wstring s1 = zh ? kShortZh[short_flag_idx % 4] : kShortEn[short_flag_idx % 4];
-            t->SetTransform(D2D1::Matrix3x2F::Rotation(-1.8f, D2D1::Point2F(0, 0)) *
-                            D2D1::Matrix3x2F::Translation(fx1 + fw1 * 0.48f, fy1 + fh1 * 0.31f));
-            DrawTextLine(t, s1, fmt_f1.Get(), D2D1::RectF(-fw1 * 0.36f, -32.0f + 1.5f, fw1 * 0.36f, 32.0f + 1.5f), kColFlagShadow);
-            DrawTextLine(t, s1, fmt_f1.Get(), D2D1::RectF(-fw1 * 0.36f, -32.0f, fw1 * 0.36f, 32.0f), kColFlagText);
-            t->SetTransform(D2D1::Matrix3x2F::Identity());
-
-            // Lower-right longest 9-char flag (2-line wrap, NO hover zoom!)
-            const float fw2 = W * 0.64f * 0.54f;
-            const float fh2 = fw2 * 0.5f;
-            const float fx2 = W * 0.155f + W * 0.64f * 0.96f - fw2;
-            const float fy2 = H * 0.412f + H * 0.298f * 0.89f - fh2;
-            t->DrawBitmap(bmp_flag_right.Get(), D2D1::RectF(fx2, fy2, fx2 + fw2, fy2 + fh2));
-
-            const float px2 = (zh ? 14.4f : 11.0f) * m_vis;
-            auto fmt_f2 = MakeFormat(false, px2, true, false,
-                                     DWRITE_TEXT_ALIGNMENT_CENTER, DWRITE_PARAGRAPH_ALIGNMENT_CENTER,
-                                     DWRITE_WORD_WRAPPING_WRAP);
-            const std::wstring s2 = zh ? kLongZh[long_flag_idx % 4] : kLongEn[long_flag_idx % 4];
-            t->SetTransform(D2D1::Matrix3x2F::Rotation(2.2f, D2D1::Point2F(0, 0)) *
-                            D2D1::Matrix3x2F::Translation(fx2 + fw2 * 0.715f, fy2 + fh2 * 0.34f));
-            const float box_hw = fw2 * 0.24f;
-            const float box_hh = fh2 * 0.30f;
-            DrawTextLine(t, s2, fmt_f2.Get(), D2D1::RectF(-box_hw, -box_hh + 1.5f, box_hw, box_hh + 1.5f), kColFlagShadow);
-            DrawTextLine(t, s2, fmt_f2.Get(), D2D1::RectF(-box_hw, -box_hh, box_hw, box_hh), kColFlagText);
-            t->SetTransform(D2D1::Matrix3x2F::Identity());
+            auto draw_flag = [&](bool left, ID2D1Bitmap* bmp, const DecodedImage& image, const wchar_t* text) {
+                if (!bmp) return;
+                const auto r = MapFlagBounds(left, image);
+                const float w = r.r - r.l, h = r.b - r.t;
+                t->DrawBitmap(bmp, r.d2d());
+                const auto box = D2D1::RectF(r.l + w * (left ? 0.22f : 0.44f), r.t + h * (left ? 0.18f : 0.10f),
+                                             r.r - w * (left ? 0.20f : 0.05f), r.b - h * (left ? 0.57f : 0.42f));
+                const float px = (zh ? 0.062f : 0.054f) * h * draft.map_label_scale * draft.font_scale;
+                auto fmt = MakeFormat(false, px, true, false, DWRITE_TEXT_ALIGNMENT_CENTER,
+                                      DWRITE_PARAGRAPH_ALIGNMENT_CENTER, DWRITE_WORD_WRAPPING_WRAP);
+                if (fmt) fmt->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, px * 1.18f, px * 0.93f);
+                const auto rotation = D2D1::Matrix3x2F::Rotation(left ? -6.0f : 10.0f,
+                    D2D1::Point2F((box.left + box.right) * 0.5f, (box.top + box.bottom) * 0.5f));
+                t->SetTransform(rotation * D2D1::Matrix3x2F::Translation(0.0f, 1.0f));
+                DrawTextLine(t, text, fmt.Get(), box, kColFlagShadow);
+                t->SetTransform(rotation);
+                DrawTextLine(t, text, fmt.Get(), box, kColFlagText);
+                t->SetTransform(D2D1::Matrix3x2F::Identity());
+            };
+            draw_flag(true, bmp_flag_left.Get(), obb.flag_left, (zh ? kShortZh : kShortEn)[short_flag_idx % 4]);
+            draw_flag(false, bmp_flag_right.Get(), obb.flag_right, (zh ? kLongZh : kLongEn)[long_flag_idx % 4]);
         }
 
         // 5. Crisp Sliders (正文字号 & 地图旗帜)
-        auto draw_slider = [&](float x, const wchar_t* label, float val, float vmin, float vmax) {
+        auto draw_slider = [&](float x, const wchar_t* label, float val, float vmin, float vmax, float default_value) {
             const float sw = 204.0f;
             const float y = H * 0.774f;
             auto fmt_l = MakeFormat(false, 20.5f, true, false, DWRITE_TEXT_ALIGNMENT_LEADING);
@@ -1500,33 +1909,29 @@ struct SpellbookApp {
 
             const float ty = y + 32.0f;
             const float ratio = std::clamp((val - vmin) / (vmax - vmin), 0.0f, 1.0f);
-            ComPtr<ID2D1SolidColorBrush> br_tr, br_fill, br_stroke;
-            t->CreateSolidColorBrush(D2D1::ColorF(0x483824, 0.24f), &br_tr);
-            t->CreateSolidColorBrush(kColMenuBlue, &br_fill);
-            t->CreateSolidColorBrush(D2D1::ColorF(0x4A3822, 1.0f), &br_stroke);
-            if (br_tr) t->FillRectangle(D2D1::RectF(x, ty, x + sw, ty + 4.0f), br_tr.Get());
-            if (br_fill) t->FillRectangle(D2D1::RectF(x, ty, x + sw * ratio, ty + 4.0f), br_fill.Get());
-
+            DrawSeparator(t, x, ty, sw, 4.0f);
             const float kx = x + sw * ratio;
             const float ky = ty + 2.0f;
-            const D2D1_GRADIENT_STOP stops[3] = {
-                {0.0f, D2D1::ColorF(0xFAF3E2, 1.0f)},
-                {0.7f, D2D1::ColorF(0xDFC99E, 1.0f)},
-                {1.0f, D2D1::ColorF(0x9E7C48, 1.0f)},
-            };
-            ComPtr<ID2D1GradientStopCollection> gsc;
-            ComPtr<ID2D1RadialGradientBrush> knob_br;
-            if (SUCCEEDED(t->CreateGradientStopCollection(stops, 3, &gsc)) &&
-                SUCCEEDED(t->CreateRadialGradientBrush(
-                    D2D1::RadialGradientBrushProperties(D2D1::Point2F(kx, ky), D2D1::Point2F(-2.5f, -3.0f), 9.5f, 9.5f),
-                    gsc.Get(), &knob_br))) {
-                const auto ell = D2D1::Ellipse(D2D1::Point2F(kx, ky), 9.5f, 9.5f);
-                t->FillEllipse(ell, knob_br.Get());
-                if (br_stroke) t->DrawEllipse(ell, br_stroke.Get(), 2.0f);
+            if (kx > x + 1.0f) {
+                ComPtr<ID2D1SolidColorBrush> fill_ink;
+                if (SUCCEEDED(t->CreateSolidColorBrush(kColMenuBlue, &fill_ink))) {
+                    t->FillRectangle(D2D1::RectF(x, ty + 0.75f, kx, ty + 3.25f), fill_ink.Get());
+                }
             }
+            const float dx = x + sw * ((default_value - vmin) / (vmax - vmin));
+            const auto ring = D2D1::RectF(kx - 11.0f, ky - 11.0f, kx + 11.0f, ky + 11.0f);
+            DrawSoftDiffusedShadow(t, ring, 11.0f, 0.14f);
+            ComPtr<ID2D1SolidColorBrush> brass;
+            if (SUCCEEDED(t->CreateSolidColorBrush(D2D1::ColorF(0x896036), &brass))) {
+                t->DrawLine(D2D1::Point2F(dx, ky - 7.0f), D2D1::Point2F(dx, ky + 7.0f), brass.Get(), 1.5f);
+                if (!bmp_brass_ring) t->DrawEllipse(D2D1::Ellipse(D2D1::Point2F(kx, ky), 10.0f, 10.0f), brass.Get(), 2.0f);
+                if (!bmp_gold_medallion) t->FillEllipse(D2D1::Ellipse(D2D1::Point2F(kx, ky), 7.0f, 7.0f), brass.Get());
+            }
+            if (bmp_brass_ring) t->DrawBitmap(bmp_brass_ring.Get(), ring);
+            if (bmp_gold_medallion) t->DrawBitmap(bmp_gold_medallion.Get(), D2D1::RectF(kx - 8.0f, ky - 8.0f, kx + 8.0f, ky + 8.0f));
         };
-        draw_slider(W * 0.143f, L"正文字号", draft.font_scale, 0.50f, 2.00f);
-        draw_slider(W * 0.498f, L"地图旗帜", draft.map_label_scale, 0.50f, 3.00f);
+        draw_slider(W * 0.143f, L"正文字号", draft.font_scale, 0.50f, 2.00f, 1.15f);
+        draw_slider(W * 0.498f, L"地图旗帜", draft.map_label_scale, 0.50f, 3.00f, 1.50f);
 
         // 6. Conditional Dirty Revert / Save (aligned cleanly with Page 2!)
         if (IsDirty()) {
@@ -1565,12 +1970,12 @@ struct SpellbookApp {
         auto fmt_h = MakeFormat(false, 25.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
         DrawTextLine(t, L"设置", fmt_h.Get(),
                      D2D1::RectF(W * 0.195f, H * 0.115f, W * 0.855f, H * 0.165f), kColCrimson);
-        DrawSeparator(t, W * 0.20f, H * 0.172f, W * 0.65f);
+        DrawSectionDivider(t, W * 0.20f, H * 0.172f, W * 0.65f);
 
         auto fmt_lbl = MakeFormat(false, 21.5f, true, false, DWRITE_TEXT_ALIGNMENT_LEADING);
         auto fmt_opt = MakeFormat(false, 18.5f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
 
-        struct Segment { const wchar_t* text; float width; };
+        struct Segment { const wchar_t* text; float width; HitId id; };
         auto draw_seg = [&](const wchar_t* label, std::initializer_list<Segment> segments, std::size_t active, float ry) {
             const float y = H * ry;
             DrawTextLine(t, label, fmt_lbl.Get(), D2D1::RectF(W * 0.195f, y - 18.0f, W * 0.60f, y + 18.0f), kColInk);
@@ -1580,29 +1985,23 @@ struct SpellbookApp {
             const float x0 = W * 0.852f - total_w;
             const float y0 = y - bh * 0.5f;
 
-            ComPtr<ID2D1SolidColorBrush> bg, stroke, act;
-            t->CreateSolidColorBrush(D2D1::ColorF(0xFFFAEC, 0.34f), &bg);
-            t->CreateSolidColorBrush(D2D1::ColorF(0x483824, 0.38f), &stroke);
-            t->CreateSolidColorBrush(kColMenuBlue, &act);
-            if (bg) t->FillRectangle(D2D1::RectF(x0, y0, x0 + total_w, y0 + bh), bg.Get());
-            const D2D1_COLOR_F cream = D2D1::ColorF(0xFBF7EC, 1.0f);
             std::size_t index = 0;
             float x = x0;
             for (const auto& segment : segments) {
-                const auto rect = D2D1::RectF(x, y0, x + segment.width, y0 + bh);
-                const bool selected = index++ == active;
-                if (selected && act) t->FillRectangle(rect, act.Get());
-                DrawTextLine(t, segment.text, fmt_opt.Get(), rect, selected ? cream : kColInk2);
+                DrawSegment(t, {x, y0, x + segment.width, y0 + bh}, segment.text, fmt_opt.Get(),
+                            index++ == active, hover_hit == segment.id);
                 x += segment.width;
             }
-            if (stroke) t->DrawRectangle(D2D1::RectF(x0, y0, x0 + total_w, y0 + bh), stroke.Get(), 1.5f);
         };
 
-        draw_seg(L"字体渲染", {{L"SDF", 78.0f}, {L"位图", 78.0f}}, draft.font_rendering == L"bitmap", kPage1RenderingY);
+        draw_seg(L"字体渲染", {{L"SDF", 78.0f, HitId::p1_render_sdf}, {L"位图", 78.0f, HitId::p1_render_bitmap}},
+                 draft.font_rendering == L"bitmap", kPage1RenderingY);
         const std::size_t body_style = draft.body_italic_style == L"italic" ? 2 : draft.body_italic_style == L"bold_italic" ? 1 : 0;
-        draw_seg(L"正文强调", {{L"粗体", 66.0f}, {L"粗斜", 66.0f}, {L"斜体", 66.0f}}, body_style, kPage1BodyStyleY);
-        draw_seg(L"游戏语言", {{L"中文", 80.0f}, {L"English", 92.0f}}, draft.language == L"original", kPage1LanguageY);
-        DrawSeparator(t, W * 0.20f, H * 0.375f, W * 0.65f);
+        draw_seg(L"正文强调", {{L"粗体", 66.0f, HitId::p1_body_bold}, {L"粗斜", 66.0f, HitId::p1_body_bold_italic},
+                               {L"斜体", 66.0f, HitId::p1_body_italic}}, body_style, kPage1BodyStyleY);
+        draw_seg(L"游戏语言", {{L"中文", 80.0f, HitId::p1_lang_zh}, {L"English", 92.0f, HitId::p1_lang_en}},
+                 draft.language == L"original", kPage1LanguageY);
+        DrawSectionDivider(t, W * 0.20f, H * 0.375f, W * 0.65f);
 
         auto draw_switch = [&](const wchar_t* label, bool on, float ry) {
             const float y = H * ry;
@@ -1610,22 +2009,33 @@ struct SpellbookApp {
             const float sw = 54.0f, sh = 28.0f, r = 14.0f;
             const float x0 = W * 0.852f - sw;
             const float y0 = y - sh * 0.5f;
-            const auto rr = D2D1::RoundedRect(D2D1::RectF(x0, y0, x0 + sw, y0 + sh), r, r);
-
-            ComPtr<ID2D1SolidColorBrush> fill, edge, knob;
-            t->CreateSolidColorBrush(on ? kColMenuBlue : D2D1::ColorF(0x483824, 0.16f), &fill);
-            t->CreateSolidColorBrush(on ? D2D1::ColorF(0x1B325E, 1.0f) : D2D1::ColorF(0x483824, 0.44f), &edge);
-            t->CreateSolidColorBrush(D2D1::ColorF(0xFBF6E8, 1.0f), &knob);
-            if (fill) t->FillRoundedRectangle(rr, fill.Get());
-            if (edge) t->DrawRoundedRectangle(rr, edge.Get(), 1.5f);
+            const auto track = D2D1::RectF(x0, y0, x0 + sw, y0 + sh);
+            const float track_opacity = on ? 0.80f : 0.50f;
+            ComPtr<ID2D1SolidColorBrush> brass;
+            t->CreateSolidColorBrush(D2D1::ColorF(0x8F663F), &brass);
+            if (bmp_toggle_track) {
+                t->DrawBitmap(bmp_toggle_track.Get(), track, track_opacity);
+            } else if (brass) {
+                brass->SetOpacity(track_opacity);
+                t->FillRoundedRectangle(D2D1::RoundedRect(track, 5.0f, 5.0f), brass.Get());
+                brass->SetOpacity(1.0f);
+            }
             const float kx = on ? (x0 + sw - r) : (x0 + r);
-            if (knob) t->FillEllipse(D2D1::Ellipse(D2D1::Point2F(kx, y), 10.5f, 10.5f), knob.Get());
+            auto* gem = on ? bmp_gem_blue.Get() : bmp_gem_off.Get();
+            if (gem) {
+                t->DrawBitmap(gem, D2D1::RectF(kx - 11.0f, y - 11.0f, kx + 11.0f, y + 11.0f));
+            } else if (brass) {
+                if (auto diamond = BuildPolyGeometry({{kx, y - 9.0f}, {kx + 9.0f, y}, {kx, y + 9.0f}, {kx - 9.0f, y}})) {
+                    if (!on) brass->SetOpacity(0.62f);
+                    t->FillGeometry(diamond.Get(), brass.Get());
+                }
+            }
         };
 
         draw_switch(L"语言选择器", draft.show_selector.value_or(false), kPage1SelectorY);
         draw_switch(L"标点修正", draft.punctuation_cleanup.value_or(true), kPage1PunctuationY);
         draw_switch(L"动态模板句", draft.dynamic_sentence_layout.value_or(true), kPage1DynamicY);
-        DrawSeparator(t, W * 0.20f, H * 0.576f, W * 0.65f);
+        DrawSectionDivider(t, W * 0.20f, H * 0.576f, W * 0.65f);
 
         // Diagnostic & Folder Menu Links (pure text-brightness hover highlight!)
         auto fmt_link = MakeFormat(false, 24.5f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
@@ -1659,102 +2069,163 @@ struct SpellbookApp {
         t->SetTransform(D2D1::Matrix3x2F::Identity());
         t->Clear(D2D1::ColorF(0, 0, 0, 0));
 
-        const float W = kPageW;
-        const float H = kPageH;
-        const float x0 = W * 0.143f;
-        const float bw = W * 0.654f;
-
-        if (bmp_leaf_right) t->DrawBitmap(bmp_leaf_right.Get(), D2D1::RectF(0, 0, W, H));
+        if (bmp_leaf_right) t->DrawBitmap(bmp_leaf_right.Get(), D2D1::RectF(0, 0, kPageW, kPageH));
 
         auto fmt_sec = MakeFormat(false, 23.5f, true, false, DWRITE_TEXT_ALIGNMENT_LEADING);
         auto fmt_rbtn = MakeFormat(false, 19.5f, true, false, DWRITE_TEXT_ALIGNMENT_TRAILING);
 
-        // Top: 缺字检测
-        DrawTextLine(t, L"缺字检测", fmt_sec.Get(),
-                     D2D1::RectF(x0, H * 0.125f, x0 + bw * 0.5f, H * 0.165f), kColCrimson);
-        DrawTextLine(t, L"扫描汉化包", fmt_rbtn.Get(),
-                     D2D1::RectF(x0 + bw * 0.45f, H * 0.125f, x0 + bw, H * 0.165f),
+        DrawTextLine(t, L"正文强调预览", fmt_sec.Get(), D2D1::RectF(kToolsX, 118.0f, kToolsRight, 158.0f), kColCrimson);
+        DrawBookFrame(t, kEmphasisBox, hover_hit == HitId::p1_emphasis_preview);
+        DrawBodySample(t, D2D1::RectF(kToolsX + 12.0f, kEmphasisBox.t + 10.0f, kToolsRight - 12.0f,
+                                     kEmphasisBox.b - 10.0f), 22.0f, draft.language != L"original");
+        DrawSectionDivider(t, kToolsX, 262.0f, kToolsW);
+
+        DrawTextLine(t, L"缺字检测", fmt_sec.Get(), kGlyphTitle.d2d(), kColCrimson);
+        DrawTextLine(t, L"扫描汉化包", fmt_rbtn.Get(), kGlyphTitle.d2d(),
                      hover_hit == HitId::p1_glyph_scan ? kColMenuBlueHi : kColMenuBlue);
-
-        const auto gbox = D2D1::RectF(x0, H * 0.180f, x0 + bw, H * 0.180f + 108.0f);
-        const bool g_editing = (edit_glyph && IsWindowVisible(edit_glyph));
-        {
-            ComPtr<ID2D1SolidColorBrush> fill, edge;
-            t->CreateSolidColorBrush(g_editing ? D2D1::ColorF(0xF7F1E2, 0.94f) : D2D1::ColorF(0x443420, 0.065f), &fill);
-            t->CreateSolidColorBrush(g_editing ? kColMenuBlue : D2D1::ColorF(0x483824, 0.26f), &edge);
-            if (fill) t->FillRectangle(gbox, fill.Get());
-            if (edge) t->DrawRectangle(gbox, edge.Get(), 1.5f);
-        }
-        if (!g_editing) {
-            auto fmt_gtxt = MakeFormat(false, 19.5f, false, false,
-                                       DWRITE_TEXT_ALIGNMENT_LEADING, DWRITE_PARAGRAPH_ALIGNMENT_NEAR,
-                                       DWRITE_WORD_WRAPPING_WRAP);
-            DrawTextLine(t, glyph_input_text, fmt_gtxt.Get(),
-                         D2D1::RectF(gbox.left + 12.0f, gbox.top + 10.0f, gbox.right - 12.0f, gbox.bottom - 8.0f),
-                         kColInk);
-        }
-
-        // Missing-glyph summary strictly in ink black (#241D15)
+        EnsureEditControlsCreated();
+        DrawIdleEditor(t, edit_glyph, kGlyphBox, 19.5f);
         auto fmt_sum = MakeFormat(false, 19.5f, true, false, DWRITE_TEXT_ALIGNMENT_LEADING);
-        DrawTextLine(t, glyph_summary, fmt_sum.Get(),
-                     D2D1::RectF(x0, H * 0.294f, x0 + bw, H * 0.334f), kColInk);
+        DrawTextLine(t, glyph_summary, fmt_sum.Get(), kGlyphSummary.d2d(), kColInk);
+        DrawSectionDivider(t, kToolsX, 490.0f, kToolsW);
 
-        DrawSeparator(t, W * 0.15f, H * 0.365f, W * 0.65f);
-
-        // Bottom: 配置编辑
-        auto fmt_reset = MakeFormat(false, 18.5f, true, false, DWRITE_TEXT_ALIGNMENT_TRAILING);
-        DrawTextLine(t, L"配置编辑", fmt_sec.Get(),
-                     D2D1::RectF(x0, H * 0.415f, x0 + bw * 0.5f, H * 0.455f), kColCrimson);
-        DrawTextLine(t, L"恢复默认", fmt_reset.Get(),
-                     D2D1::RectF(x0 + bw * 0.45f, H * 0.415f, x0 + bw, H * 0.455f),
+        DrawTextLine(t, L"配置编辑", fmt_sec.Get(), kIniTitle.d2d(), kColCrimson);
+        DrawTextLine(t, L"恢复默认", fmt_rbtn.Get(), kIniTitle.d2d(),
                      hover_hit == HitId::p1_ini_reset ? kColInk2Hi : kColInk2);
-
-        const auto ibox = D2D1::RectF(x0, H * 0.470f, x0 + bw, H * 0.470f + 232.0f);
-        const bool i_editing = (edit_ini && IsWindowVisible(edit_ini));
-        {
-            ComPtr<ID2D1SolidColorBrush> fill, edge;
-            t->CreateSolidColorBrush(i_editing ? D2D1::ColorF(0xF7F1E2, 0.94f) : D2D1::ColorF(0x443420, 0.065f), &fill);
-            t->CreateSolidColorBrush(i_editing ? kColMenuBlue : D2D1::ColorF(0x483824, 0.26f), &edge);
-            if (fill) t->FillRectangle(ibox, fill.Get());
-            if (edge) t->DrawRectangle(ibox, edge.Get(), 1.5f);
-        }
-        if (!i_editing) {
-            auto fmt_ini = MakeFormat(false, 16.5f, false, false,
-                                      DWRITE_TEXT_ALIGNMENT_LEADING, DWRITE_PARAGRAPH_ALIGNMENT_NEAR,
-                                      DWRITE_WORD_WRAPPING_NO_WRAP);
-            ComPtr<IDWriteTextLayout> layout;
-            if (fmt_ini && SUCCEEDED(dw_factory->CreateTextLayout(
-                    ini_text.c_str(), static_cast<UINT32>(ini_text.size()), fmt_ini.Get(),
-                    bw - 24.0f, 218.0f, &layout))) {
-                layout->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, 23.5f, 18.5f);
-                ComPtr<ID2D1SolidColorBrush> br;
-                t->CreateSolidColorBrush(kColInk, &br);
-                if (br) {
-                    t->PushAxisAlignedClip(ibox, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
-                    t->DrawTextLayout(D2D1::Point2F(ibox.left + 12.0f, ibox.top + 10.0f), layout.Get(), br.Get());
-                    t->PopAxisAlignedClip();
-                }
-            }
-        }
-
-        DrawTextLine(t, L"正文强调预览", fmt_sec.Get(),
-                     D2D1::RectF(x0, H * 0.726f, x0 + bw, H * 0.766f), kColCrimson);
-        const bool italic = draft.body_italic_style == L"italic";
-        const bool slanted = italic || draft.body_italic_style == L"bold_italic";
-        auto fmt_emphasis = MakeFormat(italic, 23.0f, !italic, slanted);
-        DrawTextLine(t, L"你随军士长缓步走向训练场。", fmt_emphasis.Get(),
-                     D2D1::RectF(x0, H * 0.773f, x0 + bw, H * 0.823f), kColBody);
+        DrawIdleEditor(t, edit_ini, kIniBox, 16.5f);
+        DrawSectionDivider(t, kToolsX, 816.0f, kToolsW);
 
         if (IsDirty()) {
             auto fmt_act = MakeFormat(false, 19.5f, true, false, DWRITE_TEXT_ALIGNMENT_LEADING);
             DrawTextLine(t, L"撤销", fmt_act.Get(),
-                         D2D1::RectF(x0, H * 0.850f, W * 0.230f, H * 0.892f),
+                         kToolsRevert.d2d(),
                          hover_hit == HitId::p1_r_revert ? kColInk2Hi : kColInk2);
             DrawTextLine(t, L"保存", fmt_act.Get(),
-                         D2D1::RectF(W * 0.244f, H * 0.850f, W * 0.340f, H * 0.892f),
+                         kToolsSave.d2d(),
                          hover_hit == HitId::p1_r_save ? kColCrimsonHi : kColCrimson);
         }
         t->EndDraw();
+    }
+
+    void RenderFontSpreadIfNeeded() {
+        if (!dirty_p3 || !page_p3_left_rt || !page_p3_right_rt) return;
+        dirty_p3 = false;
+        const bool building = IsBuildingFonts();
+        const auto catalog = FontProfileCatalog();
+        const auto placed = std::count_if(custom_fonts.sources.begin(), custom_fonts.sources.end(),
+                                          [](const auto& file) { return !file.empty(); });
+        auto centered_heading = MakeFormat(false, 25.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
+        auto label = MakeFormat(false, 19.0f, true, false);
+        auto fmt_profile = MakeFormat(false, 15.5f, false, false);
+        auto action = MakeFormat(false, 18.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
+        auto ellipsis = MakeFormat(false, 16.0f, false, false);
+        ComPtr<IDWriteInlineObject> trimming_mark;
+        if (ellipsis && SUCCEEDED(dw_factory->CreateEllipsisTrimmingSign(ellipsis.Get(), &trimming_mark))) {
+            const DWRITE_TRIMMING trimming{DWRITE_TRIMMING_GRANULARITY_CHARACTER, 0, 0};
+            ellipsis->SetTrimming(&trimming, trimming_mark.Get());
+        }
+        auto link = [&](ID2D1RenderTarget* t, RectF r, const wchar_t* text, HitId id, bool enabled, bool red = false) {
+            const bool hovered = id != HitId::none && hover_hit == id;
+            auto color = red ? (hovered ? kColCrimsonHi : kColCrimson)
+                             : (hovered ? kColMenuBlueHi : kColMenuBlue);
+            if (!enabled) color.a *= 0.45f;
+            DrawTextLine(t, text, action.Get(), r.d2d(), color);
+        };
+        auto* left = page_p3_left_rt.Get();
+        left->BeginDraw();
+        left->Clear(D2D1::ColorF(0, 0, 0, 0));
+        left->SetTransform(D2D1::Matrix3x2F::Scale(-1.0f, 1.0f) * D2D1::Matrix3x2F::Translation(kPageW, 0.0f));
+        if (bmp_leaf_right) left->DrawBitmap(bmp_leaf_right.Get(), D2D1::RectF(0, 0, kPageW, kPageH));
+        left->SetTransform(D2D1::Matrix3x2F::Identity());
+        link(left, kFontBack, L"← 返回设置", HitId::font_back, !building);
+        DrawTextLine(left, L"自定义字体", centered_heading.Get(), D2D1::RectF(kFontLeft, 113.0f, kFontRight, 158.0f), kColCrimson);
+        DrawTextLine(left, L"批量套用", fmt_profile.Get(), D2D1::RectF(kFontLeft, 158.0f, kFontRight, 181.0f), kColInk2);
+        link(left, kFontPresets[0], L"正文 3 套", HitId::font_preset_body, !building);
+        link(left, kFontPresets[1], L"正文与选项", HitId::font_preset_choices, !building);
+        link(left, kFontPresets[2], L"全部 9 套", HitId::font_preset_all, !building);
+        link(left, kFontPresets[3], L"清空", HitId::font_clear_all, !building && placed != 0, true);
+        DrawSectionDivider(left, kFontLeft, 230.0f, kFontRight - kFontLeft);
+        for (size_t i = 0; i < catalog.size(); ++i) {
+            const auto& spec = catalog[i];
+            const auto row = FontRowBounds(i);
+            const auto& file = custom_fonts.sources[i];
+            if (i == custom_fonts.focus && bmp_canvas_highlight) {
+                left->DrawBitmap(bmp_canvas_highlight.Get(), row.d2d(), 0.20f);
+            }
+            const auto name_color = i == custom_fonts.focus ? kColMenuBlue : kColInk;
+            DrawTextLine(left, spec.display_name, label.Get(),
+                         D2D1::RectF(row.l + 8.0f, row.t + 5.0f, row.l + 180.0f, row.t + 33.0f), name_color);
+            DrawTextLine(left, spec.profile_name, fmt_profile.Get(),
+                         D2D1::RectF(row.l + 8.0f, row.t + 33.0f, row.l + 180.0f, row.b - 6.0f), kColSubtle);
+            DrawTextLine(left, file.empty() ? L"保持原状" : file.filename().wstring(), ellipsis.Get(),
+                         D2D1::RectF(row.l + 182.0f, row.t, kFontChooseX - 4.0f, row.b), file.empty() ? kColSubtle : kColMenuBlue);
+            const auto pick_id = i == custom_fonts.focus ? HitId::font_pick : HitId::none;
+            const auto clear_id = i == custom_fonts.focus ? HitId::font_clear : HitId::none;
+            link(left, {kFontChooseX, row.t, kFontClearX, row.b}, L"选择", pick_id, !building);
+            if (!file.empty()) link(left, {kFontClearX, row.t, row.r, row.b}, L"×", clear_id, !building, true);
+            DrawSeparator(left, row.l, row.b, row.r - row.l, 1.6f);
+        }
+        left->EndDraw();
+
+        auto* right = page_p3_right_rt.Get();
+        right->BeginDraw();
+        right->Clear(D2D1::ColorF(0, 0, 0, 0));
+        if (bmp_leaf_right) right->DrawBitmap(bmp_leaf_right.Get(), D2D1::RectF(0, 0, kPageW, kPageH));
+        DrawTextLine(right, L"预览与构建", centered_heading.Get(), D2D1::RectF(kToolsX, 113.0f, kToolsRight, 158.0f), kColCrimson);
+        auto trailing = MakeFormat(false, 18.5f, true, false, DWRITE_TEXT_ALIGNMENT_TRAILING);
+        DrawTextLine(right, std::format(L"已指定 {} / 9 套字体", placed), trailing.Get(),
+                     D2D1::RectF(kToolsX, 442.0f, kToolsRight, 475.0f), kColInk2);
+        const auto& focus = catalog[custom_fonts.focus];
+        DrawTextLine(right, std::format(L"{} · {}", focus.display_name, focus.profile_name), label.Get(),
+                     D2D1::RectF(kToolsX, 178.0f, kToolsRight, 214.0f), kColInk);
+        const RectF preview{kToolsX, 220.0f, kToolsRight, 442.0f};
+        DrawBookFrame(right, preview);
+        ComPtr<IDWriteTextFormat> sample;
+        if (font_preview_collection && SUCCEEDED(dw_factory->CreateTextFormat(
+                font_preview_family.c_str(), font_preview_collection.Get(), DWRITE_FONT_WEIGHT_NORMAL,
+                DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, 26.0f, L"zh-CN", &sample))) {
+            sample->SetWordWrapping(DWRITE_WORD_WRAPPING_WRAP);
+            sample->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, 39.0f, 30.0f);
+            DrawTextLine(right, L"你合上书，朝训练场走去。\nThe spellbook opens.\nAa Bb Cc 0123456789", sample.Get(),
+                         D2D1::RectF(preview.l + 16.0f, preview.t + 22.0f, preview.r - 16.0f, preview.b - 44.0f), kColInk);
+            DrawTextLine(right, font_preview_path.filename().wstring(), ellipsis.Get(),
+                         D2D1::RectF(preview.l + 16.0f, preview.b - 38.0f, preview.r - 16.0f, preview.b - 9.0f), kColSubtle);
+        } else {
+            DrawTextLine(right, font_preview_path.empty() ? L"为这一套选择字体后即可预览" : L"无法预览所选字体",
+                         action.Get(), preview.d2d(), kColSubtle);
+        }
+        DrawSectionDivider(right, kToolsX, 477.0f, kToolsW);
+        DrawTextLine(right, L"输出格式", label.Get(), D2D1::RectF(kToolsX, 501.0f, kToolsRight, 536.0f), kColCrimson);
+        DrawSegment(right, kFontSdf, L"SDF 高清", action.Get(), !custom_fonts.bitmap, hover_hit == HitId::font_sdf);
+        DrawSegment(right, kFontBitmap, L"位图兼容", action.Get(), custom_fonts.bitmap, hover_hit == HitId::font_bitmap);
+        auto hint = MakeFormat(false, 16.0f, false, false, DWRITE_TEXT_ALIGNMENT_LEADING,
+                               DWRITE_PARAGRAPH_ALIGNMENT_CENTER, DWRITE_WORD_WRAPPING_WRAP);
+        DrawTextLine(right, L"SDF 缩放清晰，位图兼容性更好。\n未指定的字体保持原状。首次构建自动获取构字工具。", hint.Get(),
+                     D2D1::RectF(kToolsX, 593.0f, kToolsRight, 657.0f), kColSubtle);
+        if (!building) link(right, kFontBuild, L"开始构建", HitId::font_start, placed != 0, true);
+
+        if (building || !font_build_status.empty()) {
+            DrawTornPaperScrap(right, kFontStatus.d2d());
+            const float status_right = building || !font_build_error.empty() ? kFontStatusAction.l - 4.0f : kToolsRight - 18.0f;
+            const auto status = building && cancel_font_build.load() ? L"正在取消…" : font_build_status;
+            DrawTextLine(right, status, ellipsis.Get(), D2D1::RectF(kToolsX + 18.0f, 748.0f, status_right, 791.0f), kColInk);
+            if (building) {
+                link(right, kFontStatusAction, L"取消", HitId::font_cancel, !cancel_font_build.load(), true);
+                const float x = kToolsX + 18.0f, width = kToolsW - 96.0f;
+                DrawSeparator(right, x, 805.0f, width, 4.0f);
+                DrawTextLine(right, std::format(L"{}%", font_build_progress), trailing.Get(),
+                             D2D1::RectF(x + width, 790.0f, kToolsRight - 18.0f, 822.0f), kColCrimson);
+                ComPtr<ID2D1SolidColorBrush> ink;
+                if (SUCCEEDED(right->CreateSolidColorBrush(kColCrimson, &ink))) {
+                    right->FillRectangle(D2D1::RectF(x, 805.0f, x + width * font_build_progress / 100.0f, 809.0f), ink.Get());
+                }
+            } else if (!font_build_error.empty()) {
+                link(right, kFontStatusAction, L"复制详情", HitId::font_copy_error, true);
+                DrawTextLine(right, font_build_error, ellipsis.Get(),
+                             D2D1::RectF(kToolsX + 18.0f, 789.0f, kToolsRight - 18.0f, 822.0f), kColInk2);
+            }
+        }
+        right->EndDraw();
     }
 
     // -------------------------------------------------------------------------
@@ -1762,17 +2233,15 @@ struct SpellbookApp {
     // -------------------------------------------------------------------------
     void DrawPage0LeftContent(ID2D1RenderTarget* t) const {
         // Inner carved frame on Page 0 Left (matches .sb-inner-left in v8)
-        const float ix0 = kPageW * 0.164f;
-        const float ix1 = kPageW * (1.0f - 0.112f);
-        const float iy0 = kPageH * 0.094f;
-        const float iy1 = kPageH * (1.0f - 0.092f);
+        const float ix0 = kHomeLeft;
+        const float ix1 = kHomeRight;
+        const float iy0 = kHomeTop;
+        const float iy1 = kHomeTop + kHomeHeight;
         const float iw = ix1 - ix0;
         const float ih = iy1 - iy0;
         const float cx = (ix0 + ix1) * 0.5f;
 
         auto fmt_menu = MakeFormat(false, 31.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
-        auto fmt_sub = MakeFormat(false, 26.5f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
-        auto fmt_link = MakeFormat(false, 23.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
         const float disabled_a = IsBusy() ? 0.40f : 1.0f;
 
         if (mode == AppMode::uninstalled || (mode == AppMode::busy && pre_busy_mode == AppMode::uninstalled)) {
@@ -1786,59 +2255,43 @@ struct SpellbookApp {
             DrawSeparator(t, cx - iw * 0.30f, (y1 + y2) * 0.5f, iw * 0.60f, 3.0f);
             DrawTextLine(t, L"导入汉化包", fmt_menu.Get(), D2D1::RectF(ix0, y2 - 26.0f, ix1, y2 + 26.0f), c2, true);
         } else {
-            const float ys[4] = {
-                iy0 + ih * 0.370f,
-                iy0 + ih * 0.482f,
-                iy0 + ih * 0.594f,
-                iy0 + ih * 0.706f,
-            };
-            const bool need_repair = (mode == AppMode::repair || mode == AppMode::error);
-            const wchar_t* primary_txt = need_repair ? L"修复汉化" : L"启动游戏";
-            D2D1_COLOR_F c0 = need_repair
-                ? ((hover_hit == HitId::inst_primary && !IsBusy()) ? kColCrimsonHi : kColCrimson)
-                : ((hover_hit == HitId::inst_primary && !IsBusy()) ? kColMenuBlueHi : kColMenuBlue);
-            c0.a *= disabled_a;
-            D2D1_COLOR_F c1 = (hover_hit == HitId::inst_repair && !IsBusy()) ? kColMenuBlueHi : kColMenuBlue;
-            c1.a *= disabled_a;
-            D2D1_COLOR_F c2 = (hover_hit == HitId::inst_import && !IsBusy()) ? kColMenuBlueHi : kColMenuBlue;
-            c2.a *= disabled_a;
-
-            DrawTextLine(t, primary_txt, fmt_menu.Get(), D2D1::RectF(ix0, ys[0] - 26.0f, ix1, ys[0] + 26.0f), c0, true);
-            DrawSeparator(t, cx - iw * 0.30f, (ys[0] + ys[1]) * 0.5f, iw * 0.60f, 3.0f);
-            DrawTextLine(t, L"修复", fmt_menu.Get(), D2D1::RectF(ix0, ys[1] - 26.0f, ix1, ys[1] + 26.0f), c1, true);
-            DrawSeparator(t, cx - iw * 0.30f, (ys[1] + ys[2]) * 0.5f, iw * 0.60f, 3.0f);
             const auto menu_mode = IsBusy() ? pre_busy_mode : mode;
-            if (menu_mode == AppMode::installed || menu_mode == AppMode::repair) {
-                D2D1_COLOR_F cu = (hover_hit == HitId::inst_update && !IsBusy()) ? kColMenuBlueHi : kColMenuBlue;
-                D2D1_COLOR_F cr = locale_offer
-                    ? ((hover_hit == HitId::inst_update_cancel) ? kColInk2Hi : kColInk2) : c2;
-                cu.a *= disabled_a;
-                DrawTextLine(t, locale_offer ? L"立即更新" : L"在线更新", fmt_link.Get(),
-                             D2D1::RectF(ix0 + iw * 0.10f, ys[2] - 24.0f, cx - 10.0f, ys[2] + 24.0f), cu, true);
-                DrawTextLine(t, L"·", fmt_link.Get(),
-                             D2D1::RectF(cx - 14.0f, ys[2] - 24.0f, cx + 14.0f, ys[2] + 24.0f), kColSubtle);
-                DrawTextLine(t, locale_offer ? L"取消" : L"导入", fmt_link.Get(),
-                             D2D1::RectF(cx + 10.0f, ys[2] - 24.0f, ix1 - iw * 0.10f, ys[2] + 24.0f), cr, true);
-            } else {
-                DrawTextLine(t, L"导入", fmt_menu.Get(), D2D1::RectF(ix0, ys[2] - 26.0f, ix1, ys[2] + 26.0f), c2, true);
+            const bool need_repair = menu_mode == AppMode::repair || menu_mode == AppMode::error;
+            auto fmt_row = MakeFormat(false, 28.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
+            auto fmt_last = MakeFormat(false, 25.5f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
+            auto action = [&](int row, int part, const wchar_t* text, HitId id,
+                              D2D1_COLOR_F color, D2D1_COLOR_F highlight) {
+                const auto r = HomeRow(row, part);
+                if (hover_hit == id && !IsBusy()) color = highlight;
+                color.a *= disabled_a;
+                DrawTextLine(t, text, row == 4 ? fmt_last.Get() : fmt_row.Get(),
+                             D2D1::RectF(r.l, r.t, r.r, r.b), color, true);
+            };
+            action(0, 0, L"启动游戏", HitId::inst_primary, kColMenuBlue, kColMenuBlueHi);
+            action(1, 0, L"修复汉化", HitId::inst_repair,
+                   need_repair ? kColCrimson : kColMenuBlue, need_repair ? kColCrimsonHi : kColMenuBlueHi);
+            action(2, locale_offer ? 1 : 0, locale_offer ? L"立即更新" : L"在线更新",
+                   HitId::inst_update, kColMenuBlue, kColMenuBlueHi);
+            if (locale_offer) {
+                D2D1_COLOR_F dot_col = kColSubtle;
+                dot_col.a *= disabled_a;
+                DrawTextLine(t, L"·", fmt_row.Get(),
+                             D2D1::RectF(cx - 14.0f, HomeRowY(2) - 24.0f, cx + 14.0f, HomeRowY(2) + 24.0f), dot_col);
+                action(2, 2, L"取消", HitId::inst_update_cancel, kColInk2, kColInk2Hi);
             }
-            DrawSeparator(t, cx - iw * 0.30f, (ys[2] + ys[3]) * 0.5f, iw * 0.60f, 3.0f);
-
-            if (!uninstall_confirm) {
-                D2D1_COLOR_F c3 = (hover_hit == HitId::inst_uninstall && !IsBusy()) ? kColCrimsonHi : kColSubtle;
-                c3.a *= disabled_a;
-                DrawTextLine(t, L"卸载", fmt_sub.Get(), D2D1::RectF(ix0, ys[3] - 24.0f, ix1, ys[3] + 24.0f), c3, true);
-            } else {
-                D2D1_COLOR_F cy = (hover_hit == HitId::inst_confirm_yes && !IsBusy()) ? kColCrimsonHi : kColCrimson;
-                D2D1_COLOR_F cn = (hover_hit == HitId::inst_confirm_no && !IsBusy()) ? kColInk2Hi : kColInk2;
-                cy.a *= disabled_a;
-                cn.a *= disabled_a;
-                DrawTextLine(t, L"确认卸载", fmt_link.Get(),
-                             D2D1::RectF(ix0 + iw * 0.10f, ys[3] - 24.0f, cx - 10.0f, ys[3] + 24.0f), cy, true);
-                DrawTextLine(t, L"·", fmt_link.Get(),
-                             D2D1::RectF(cx - 14.0f, ys[3] - 24.0f, cx + 14.0f, ys[3] + 24.0f), kColSubtle);
-                DrawTextLine(t, L"取消", fmt_link.Get(),
-                             D2D1::RectF(cx + 10.0f, ys[3] - 24.0f, ix1 - iw * 0.10f, ys[3] + 24.0f), cn, true);
+            action(3, 0, L"本地导入", HitId::inst_import, kColMenuBlue, kColMenuBlueHi);
+            action(4, uninstall_confirm ? 1 : 0, uninstall_confirm ? L"确认卸载" : L"卸载汉化",
+                   uninstall_confirm ? HitId::inst_confirm_yes : HitId::inst_uninstall,
+                   uninstall_confirm ? kColCrimson : kColSubtle, kColCrimsonHi);
+            if (uninstall_confirm) {
+                D2D1_COLOR_F dot_col = kColSubtle;
+                dot_col.a *= disabled_a;
+                DrawTextLine(t, L"·", fmt_last.Get(),
+                             D2D1::RectF(cx - 14.0f, HomeRowY(4) - 24.0f, cx + 14.0f, HomeRowY(4) + 24.0f), dot_col);
+                action(4, 2, L"取消", HitId::inst_confirm_no, kColInk2, kColInk2Hi);
+            }
+            for (int row = 0; row < 4; ++row) {
+                DrawSeparator(t, cx - iw * 0.30f, (HomeRowY(row) + HomeRowY(row + 1)) * 0.5f, iw * 0.60f);
             }
         }
 
@@ -1916,7 +2369,8 @@ struct SpellbookApp {
         return geo;
     }
 
-    void DrawConicalCurlOverlay(ID2D1RenderTarget* t, ID2D1Bitmap* front_bmp, ID2D1Bitmap* back_bmp) const {
+    void DrawConicalCurlOverlay(ID2D1RenderTarget* t, ID2D1Bitmap* front_bmp, ID2D1Bitmap* back_bmp,
+                                bool back_is_right_leaf = false) const {
         if (!front_bmp) return;
         const CurlGeometry g = ComputeCurlGeometry(curl.ax, curl.ay);
         if (g.flat_front) {
@@ -1928,8 +2382,8 @@ struct SpellbookApp {
         if (auto peel_geo = BuildPolyGeometry(g.peeled_poly)) {
             const float shadow_w = 34.0f + g.arch_lift * 62.0f;
             const D2D1_GRADIENT_STOP stops[3] = {
-                {0.00f, D2D1::ColorF(0x140E07, 0.36f + g.arch_lift * 0.16f)},
-                {0.28f, D2D1::ColorF(0x140E07, 0.16f + g.arch_lift * 0.08f)},
+                {0.00f, D2D1::ColorF(0x140E07, 0.20f + g.arch_lift * 0.08f)},
+                {0.28f, D2D1::ColorF(0x140E07, 0.10f + g.arch_lift * 0.04f)},
                 {1.00f, D2D1::ColorF(0x140E07, 0.0f)},
             };
             ComPtr<ID2D1GradientStopCollection> gsc;
@@ -1976,12 +2430,12 @@ struct SpellbookApp {
             t->GetTransform(&saved_xf);
 
             // Multi-step feathered shadow cast by lifted sheet
-            for (int step = 3; step >= 1; --step) {
-                const float dist = (4.0f + g.arch_lift * 7.0f) * static_cast<float>(step);
-                const float alpha = (0.14f + g.arch_lift * 0.06f) / static_cast<float>(step);
-                ComPtr<ID2D1SolidColorBrush> sh;
-                t->CreateSolidColorBrush(D2D1::ColorF(0x120C06, alpha), &sh);
-                if (sh) {
+            ComPtr<ID2D1SolidColorBrush> sh;
+            if (SUCCEEDED(t->CreateSolidColorBrush(D2D1::ColorF(0x120C06), &sh))) {
+                for (int step = 6; step >= 1; --step) {
+                    const float dist = (1.8f + g.arch_lift * 2.3f) * static_cast<float>(step);
+                    const float weight = (7.0f - static_cast<float>(step)) / 6.0f;
+                    sh->SetOpacity((0.066f + g.arch_lift * 0.026f) * weight * weight);
                     t->SetTransform(D2D1::Matrix3x2F::Translation(-g.nx * dist, -g.ny * dist) * saved_xf);
                     t->FillGeometry(back_geo.Get(), sh.Get());
                 }
@@ -2005,9 +2459,9 @@ struct SpellbookApp {
                         1.0f - 2.0f * g.nx * g.nx, -2.0f * g.nx * g.ny,
                         -2.0f * g.nx * g.ny,       1.0f - 2.0f * g.ny * g.ny,
                         2.0f * mdn * g.nx,         2.0f * mdn * g.ny);
-                    const D2D1_MATRIX_3X2_F m_flip =
-                        D2D1::Matrix3x2F::Scale(-1.0f, 1.0f) *
-                        D2D1::Matrix3x2F::Translation(kSpineX + kPageW, 0.0f);
+                    const auto m_flip = back_is_right_leaf ? D2D1::Matrix3x2F::Translation(kSpineX, 0.0f)
+                        : D2D1::Matrix3x2F::Scale(-1.0f, 1.0f) *
+                          D2D1::Matrix3x2F::Translation(kSpineX + kPageW, 0.0f);
                     t->SetTransform(m_flip * m_reflect * saved_xf);
                     t->DrawBitmap(back_bmp, D2D1::RectF(0.0f, 0.0f, kPageW, kPageH));
                     t->SetTransform(saved_xf);
@@ -2045,11 +2499,14 @@ struct SpellbookApp {
         RenderPage0RightIfNeeded();
         RenderPage1LeftIfNeeded();
         RenderPage1RightIfNeeded();
+        if (spread == 3 || curl.riffle_active) RenderFontSpreadIfNeeded();
 
-        ComPtr<ID2D1Bitmap> p0_r_bmp, p1_l_bmp, p1_r_bmp;
+        ComPtr<ID2D1Bitmap> p0_r_bmp, p1_l_bmp, p1_r_bmp, p3_l_bmp, p3_r_bmp;
         if (page_p0_right_rt) page_p0_right_rt->GetBitmap(&p0_r_bmp);
         if (page_p1_left_rt) page_p1_left_rt->GetBitmap(&p1_l_bmp);
         if (page_p1_right_rt) page_p1_right_rt->GetBitmap(&p1_r_bmp);
+        if (page_p3_left_rt) page_p3_left_rt->GetBitmap(&p3_l_bmp);
+        if (page_p3_right_rt) page_p3_right_rt->GetBitmap(&p3_r_bmp);
 
         RECT rc{};
         GetClientRect(hwnd, &rc);
@@ -2057,11 +2514,32 @@ struct SpellbookApp {
         const float ch = static_cast<float>(std::max<LONG>(1, rc.bottom - rc.top));
 
         rt->BeginDraw();
-        rt->SetTransform(D2D1::Matrix3x2F::Scale(cw / kBookW, ch / kBookH));
+        const auto book_scale = D2D1::Matrix3x2F::Scale(cw / kBookW, ch / kBookH);
+        rt->SetTransform(book_scale);
         rt->Clear(D2D1::ColorF(0x18130E, 1.0f));
 
-        const int show_left = curl.active ? curl.pair : spread;
-        const int show_right = curl.active ? (curl.pair + 1) : spread;
+        int show_left = curl.active ? curl.pair : spread;
+        int show_right = curl.active ? (curl.pair + 1) : spread;
+        if (curl.riffle_active) {
+            const int from = curl.riffle_step == 0 ? curl.riffle_from : -1;
+            const int to = curl.riffle_step == curl.riffle_total - 1 ? curl.riffle_to : -1;
+            show_left = curl.riffle_forward ? from : to;
+            show_right = curl.riffle_forward ? to : from;
+        }
+
+        auto left_page = [&](int index) -> ID2D1Bitmap* {
+            if (index == 1) return p1_l_bmp.Get();
+            if (index == 2) return bmp_mon_gal_l.Get();
+            if (index == 3) return p3_l_bmp.Get();
+            return nullptr;
+        };
+        auto right_page = [&](int index) -> ID2D1Bitmap* {
+            if (index == 0) return p0_r_bmp.Get();
+            if (index == 1) return p1_r_bmp.Get();
+            if (index == 2) return bmp_mon_gal_r.Get();
+            if (index == 3) return p3_r_bmp.Get();
+            return bmp_leaf_right.Get();
+        };
 
         // 1. Base Outer Covers
         if (auto* left_cov = (show_left == 0 ? bmp_sp1_left.Get() : bmp_sp2_left.Get())) {
@@ -2074,46 +2552,65 @@ struct SpellbookApp {
         // 2. Base Left Page Content
         if (show_left == 0) {
             DrawPage0LeftContent(rt.Get());
-        } else if (show_left == 1 && p1_l_bmp) {
-            rt->DrawBitmap(p1_l_bmp.Get(), D2D1::RectF(0.0f, 0.0f, kPageW, kPageH));
-        } else if (show_left == 2 && bmp_mon_gal_l) {
-            rt->DrawBitmap(bmp_mon_gal_l.Get(), D2D1::RectF(0.0f, 0.0f, kPageW, kPageH));
+        } else if (auto* sheet = left_page(show_left)) {
+            rt->DrawBitmap(sheet, D2D1::RectF(0.0f, 0.0f, kPageW, kPageH));
+        } else if (bmp_leaf_right) {
+            rt->SetTransform(D2D1::Matrix3x2F::Scale(-1.0f, 1.0f) * D2D1::Matrix3x2F::Translation(kPageW, 0.0f) * book_scale);
+            rt->DrawBitmap(bmp_leaf_right.Get(), D2D1::RectF(0.0f, 0.0f, kPageW, kPageH));
+            rt->SetTransform(book_scale);
         }
 
         // 3. Base Right Page Content
-        if (show_right == 0 && p0_r_bmp) {
-            rt->DrawBitmap(p0_r_bmp.Get(), D2D1::RectF(kSpineX, 0.0f, kSpineX + kPageW, kPageH));
-        } else if (show_right == 1 && p1_r_bmp) {
-            rt->DrawBitmap(p1_r_bmp.Get(), D2D1::RectF(kSpineX, 0.0f, kSpineX + kPageW, kPageH));
-        } else if (show_right == 2 && bmp_mon_gal_r) {
-            rt->DrawBitmap(bmp_mon_gal_r.Get(), D2D1::RectF(kSpineX, 0.0f, kSpineX + kPageW, kPageH));
+        if (auto* sheet = right_page(show_right)) {
+            rt->DrawBitmap(sheet, D2D1::RectF(kSpineX, 0.0f, kSpineX + kPageW, kPageH));
+        }
+        if (spread == 1 && !curl.active) {
+            // Draw the GDI snapshot at the child window's exact physical coordinates.
+            rt->SetTransform(D2D1::Matrix3x2F::Identity());
+            for (const auto* surface : {&glyph_surface, &ini_surface}) {
+                const auto& r = surface->pixels;
+                if (surface->snapshot) rt->DrawBitmap(surface->snapshot.Get(), D2D1::RectF(
+                    static_cast<float>(r.left), static_cast<float>(r.top), static_cast<float>(r.right), static_cast<float>(r.bottom)));
+            }
+            rt->SetTransform(book_scale);
         }
 
         // 4. Conical Soft-Paper Curl Layer (if active)
         if (curl.active) {
-            ID2D1Bitmap* front_bmp = (curl.pair == 0) ? p0_r_bmp.Get() : p1_r_bmp.Get();
-            ID2D1Bitmap* back_bmp = (curl.pair == 0)
-                ? p1_l_bmp.Get()
-                : (bmp_mon_gal_l ? bmp_mon_gal_l.Get() : bmp_leaf_right.Get());
-            DrawConicalCurlOverlay(rt.Get(), front_bmp, back_bmp);
+            const int front = curl.riffle_active ? show_left : curl.pair;
+            const int back = curl.riffle_active ? show_right : curl.pair + 1;
+            auto* front_bmp = right_page(front);
+            auto* back_bmp = left_page(back);
+            DrawConicalCurlOverlay(rt.Get(), front_bmp ? front_bmp : bmp_leaf_right.Get(),
+                                   back_bmp ? back_bmp : bmp_leaf_right.Get(), !back_bmp);
         }
 
         // 5. Discreet Top-Right Window Buttons (top: 2.0%, right: 2.2% — zero content overlap)
         auto draw_win_btn = [&](float cx, float cy, bool is_close, bool hovered, bool disabled) {
             const float r = 17.5f;
-            D2D1_COLOR_F bg_col = D2D1::ColorF(0x261C10, 0.34f);
-            D2D1_COLOR_F fg_col = D2D1::ColorF(0xFAF3E2, 0.88f);
-            if (disabled) {
-                bg_col.a *= 0.35f;
-                fg_col.a *= 0.35f;
-            } else if (hovered) {
-                bg_col = is_close ? D2D1::ColorF(0xA8251F, 0.84f) : D2D1::ColorF(0x261C10, 0.56f);
-                fg_col = D2D1::ColorF(0xFFFBF0, 1.0f);
-            }
+            const float opacity = disabled ? 0.35f : 1.0f;
+            const bool wax = is_close && hovered && !disabled;
+            const auto rct = D2D1::RectF(cx - r, cy - r, cx + r, cy + r);
+            auto* seal = bmp_red_seal_hi ? bmp_red_seal_hi.Get() : bmp_red_seal.Get();
             ComPtr<ID2D1SolidColorBrush> bg, fg;
-            rt->CreateSolidColorBrush(bg_col, &bg);
-            rt->CreateSolidColorBrush(fg_col, &fg);
-            if (bg) rt->FillEllipse(D2D1::Ellipse(D2D1::Point2F(cx, cy), r, r), bg.Get());
+            const D2D1_COLOR_F disc_col = wax
+                ? D2D1::ColorF(0xA8251F, opacity)
+                : (hovered && !disabled ? D2D1::ColorF(0x4A3824, 0.86f * opacity)
+                                        : D2D1::ColorF(0x302416, 0.72f * opacity));
+            rt->CreateSolidColorBrush(disc_col, &bg);
+            rt->CreateSolidColorBrush(D2D1::ColorF(0xFAF3E2, opacity), &fg);
+            const auto disc = D2D1::Ellipse(D2D1::Point2F(cx, cy), r - 1.0f, r - 1.0f);
+            if (wax && seal) {
+                rt->DrawBitmap(seal, rct);
+            } else {
+                if (bg) rt->FillEllipse(disc, bg.Get());
+                if (!wax && bmp_brass_ring) {
+                    rt->DrawBitmap(bmp_brass_ring.Get(), rct, opacity);
+                } else if (!wax && bg) {
+                    bg->SetColor(D2D1::ColorF(0xA78150, opacity));
+                    rt->DrawEllipse(disc, bg.Get(), 1.5f);
+                }
+            }
             if (fg) {
                 if (is_close) {
                     rt->DrawLine(D2D1::Point2F(cx - 5.5f, cy - 5.5f), D2D1::Point2F(cx + 5.5f, cy + 5.5f), fg.Get(), 2.2f);
@@ -2181,6 +2678,35 @@ struct SpellbookApp {
         if (std::hypot(bx - (kBookW - 40.0f), by - 36.0f) <= 20.0f) return HitId::win_close;
         if (std::hypot(bx - (kBookW - 82.0f), by - 36.0f) <= 20.0f) return HitId::win_min;
         if (IsBusy()) return HitId::none;
+        if (curl.riffle_active) return HitId::none;
+
+        if (spread == 3) {
+            const float rx = bx - kSpineX;
+            if (IsBuildingFonts()) {
+                return !cancel_font_build.load() && kFontStatusAction.contains(rx, by) ? HitId::font_cancel : HitId::none;
+            }
+            if (kFontBack.contains(bx, by) || (bx <= kBookW * 0.09f && by >= kBookH * 0.12f && by <= kBookH * 0.92f)) {
+                return HitId::font_back;
+            }
+            const bool assigned = std::any_of(custom_fonts.sources.begin(), custom_fonts.sources.end(),
+                                              [](const auto& file) { return !file.empty(); });
+            if (kFontPresets[0].contains(bx, by)) return HitId::font_preset_body;
+            if (kFontPresets[1].contains(bx, by)) return HitId::font_preset_choices;
+            if (kFontPresets[2].contains(bx, by)) return HitId::font_preset_all;
+            if (assigned && kFontPresets[3].contains(bx, by)) return HitId::font_clear_all;
+            if (bx >= kFontLeft && bx <= kFontRight && by >= kFontFirstRow &&
+                by < kFontFirstRow + kFontRowHeight * custom_fonts.sources.size()) {
+                const auto i = FontRowAt(by);
+                if (bx >= kFontClearX) return custom_fonts.sources[i].empty() ? HitId::font_row : HitId::font_clear;
+                if (bx >= kFontChooseX) return HitId::font_pick;
+                return HitId::font_row;
+            }
+            if (kFontSdf.contains(rx, by)) return HitId::font_sdf;
+            if (kFontBitmap.contains(rx, by)) return HitId::font_bitmap;
+            if (assigned && kFontBuild.contains(rx, by)) return HitId::font_start;
+            if (!font_build_error.empty() && kFontStatusAction.contains(rx, by)) return HitId::font_copy_error;
+            return HitId::none;
+        }
 
         if (CanFlip() && !curl.dragging && !curl.animating) {
             if (spread < 2 && bx >= kBookW * 0.91f && by >= kBookH * 0.12f && by <= kBookH * 0.92f) {
@@ -2200,7 +2726,6 @@ struct SpellbookApp {
             const float iy1 = kPageH * (1.0f - 0.092f);
             const float iw = ix1 - ix0;
             const float ih = iy1 - iy0;
-            const float cx = (ix0 + ix1) * 0.5f;
 
             if (mode == AppMode::uninstalled) {
                 const float y1 = iy0 + ih * 0.470f;
@@ -2214,27 +2739,15 @@ struct SpellbookApp {
             }
 
             // Installed / Repair / Error Left Menu
-            const float ys[4] = {
-                iy0 + ih * 0.370f, iy0 + ih * 0.482f, iy0 + ih * 0.594f, iy0 + ih * 0.706f
-            };
-            if (!IsBusy()) {
-                if (RectF{ix0 + 30.0f, ys[0] - 28.0f, ix1 - 30.0f, ys[0] + 28.0f}.contains(bx, by)) return HitId::inst_primary;
-                if (RectF{ix0 + 30.0f, ys[1] - 28.0f, ix1 - 30.0f, ys[1] + 28.0f}.contains(bx, by)) return HitId::inst_repair;
-                if (mode == AppMode::installed || mode == AppMode::repair) {
-                    if (RectF{ix0 + iw * 0.10f, ys[2] - 26.0f, cx - 8.0f, ys[2] + 26.0f}.contains(bx, by)) return HitId::inst_update;
-                    if (RectF{cx + 8.0f, ys[2] - 26.0f, ix1 - iw * 0.10f, ys[2] + 26.0f}.contains(bx, by)) {
-                        return locale_offer ? HitId::inst_update_cancel : HitId::inst_import;
-                    }
-                } else if (RectF{ix0 + 30.0f, ys[2] - 28.0f, ix1 - 30.0f, ys[2] + 28.0f}.contains(bx, by)) {
-                    return HitId::inst_import;
-                }
-                if (!uninstall_confirm) {
-                    if (RectF{ix0 + 50.0f, ys[3] - 26.0f, ix1 - 50.0f, ys[3] + 26.0f}.contains(bx, by)) return HitId::inst_uninstall;
-                } else {
-                    if (RectF{ix0 + iw * 0.10f, ys[3] - 26.0f, cx - 8.0f, ys[3] + 26.0f}.contains(bx, by)) return HitId::inst_confirm_yes;
-                    if (RectF{cx + 8.0f, ys[3] - 26.0f, ix1 - iw * 0.10f, ys[3] + 26.0f}.contains(bx, by)) return HitId::inst_confirm_no;
-                }
+            if (HomeRow(0).contains(bx, by)) return HitId::inst_primary;
+            if (HomeRow(1).contains(bx, by)) return HitId::inst_repair;
+            if (HomeRow(2, locale_offer ? 1 : 0).contains(bx, by)) return HitId::inst_update;
+            if (locale_offer && HomeRow(2, 2).contains(bx, by)) return HitId::inst_update_cancel;
+            if (HomeRow(3).contains(bx, by)) return HitId::inst_import;
+            if (HomeRow(4, uninstall_confirm ? 1 : 0).contains(bx, by)) {
+                return uninstall_confirm ? HitId::inst_confirm_yes : HitId::inst_uninstall;
             }
+            if (uninstall_confirm && HomeRow(4, 2).contains(bx, by)) return HitId::inst_confirm_no;
             if (mode == AppMode::error) {
                 const RectF er{ix1 - iw * 0.03f - 114.0f, iy1 - ih * 0.195f, ix1 - iw * 0.03f, iy1 - ih * 0.085f};
                 if (er.contains(bx, by)) return HitId::error_copy;
@@ -2244,15 +2757,8 @@ struct SpellbookApp {
             const float rx = bx - kSpineX;
             if (rx >= 0.0f) {
                 if (RectF{kPageW * 0.145f, kPageH * 0.354f, kPageW * 0.800f, kPageH * 0.400f}.contains(rx, by)) return HitId::p0_choice;
-                const float fw1 = kPageW * 0.64f * 0.48f, fh1 = fw1 * 0.5f;
-                const float fx1 = kPageW * 0.155f + kPageW * 0.64f * 0.05f;
-                const float fy1 = kPageH * 0.412f + kPageH * 0.298f * 0.11f;
-                if (RectF{fx1, fy1, fx1 + fw1, fy1 + fh1}.contains(rx, by)) return HitId::p0_flag_short;
-
-                const float fw2 = kPageW * 0.64f * 0.54f, fh2 = fw2 * 0.5f;
-                const float fx2 = kPageW * 0.155f + kPageW * 0.64f * 0.96f - fw2;
-                const float fy2 = kPageH * 0.412f + kPageH * 0.298f * 0.89f - fh2;
-                if (RectF{fx2, fy2, fx2 + fw2, fy2 + fh2}.contains(rx, by)) return HitId::p0_flag_long;
+                if (bmp_flag_right && MapFlagBounds(false, obb.flag_right).contains(rx, by)) return HitId::p0_flag_long;
+                if (bmp_flag_left && MapFlagBounds(true, obb.flag_left).contains(rx, by)) return HitId::p0_flag_short;
 
                 const float ty = kPageH * 0.774f + 32.0f;
                 if (RectF{kPageW * 0.143f - 12.0f, ty - 20.0f, kPageW * 0.143f + 216.0f, ty + 24.0f}.contains(rx, by)) return HitId::p0_slider_body;
@@ -2298,16 +2804,15 @@ struct SpellbookApp {
                 }
             } else {
                 const float rx = bx - kSpineX;
-                const float x0 = kPageW * 0.143f;
-                const float bw = kPageW * 0.654f;
-                if (RectF{x0 + bw - 140.0f, kPageH * 0.120f, x0 + bw + 8.0f, kPageH * 0.168f}.contains(rx, by)) return HitId::p1_glyph_scan;
-                if (RectF{x0, kPageH * 0.180f, x0 + bw, kPageH * 0.180f + 108.0f}.contains(rx, by)) return HitId::p1_glyph_box;
-                if (RectF{x0, kPageH * 0.292f, x0 + bw, kPageH * 0.338f}.contains(rx, by)) return HitId::p1_glyph_summary;
-                if (RectF{x0 + bw - 120.0f, kPageH * 0.410f, x0 + bw + 8.0f, kPageH * 0.458f}.contains(rx, by)) return HitId::p1_ini_reset;
-                if (RectF{x0, kPageH * 0.470f, x0 + bw, kPageH * 0.470f + 232.0f}.contains(rx, by)) return HitId::p1_ini_box;
+                if (kEmphasisBox.contains(rx, by)) return HitId::p1_emphasis_preview;
+                if (rx >= kToolsRight - 140.0f && kGlyphTitle.contains(rx, by)) return HitId::p1_glyph_scan;
+                if (kGlyphBox.contains(rx, by)) return HitId::p1_glyph_box;
+                if (kGlyphSummary.contains(rx, by)) return HitId::p1_glyph_summary;
+                if (rx >= kToolsRight - 120.0f && kIniTitle.contains(rx, by)) return HitId::p1_ini_reset;
+                if (kIniBox.contains(rx, by)) return HitId::p1_ini_box;
                 if (IsDirty()) {
-                    if (RectF{x0 - 6.0f, kPageH * 0.848f, kPageW * 0.228f, kPageH * 0.896f}.contains(rx, by)) return HitId::p1_r_revert;
-                    if (RectF{kPageW * 0.236f, kPageH * 0.848f, kPageW * 0.338f, kPageH * 0.896f}.contains(rx, by)) return HitId::p1_r_save;
+                    if (kToolsRevert.contains(rx, by)) return HitId::p1_r_revert;
+                    if (kToolsSave.contains(rx, by)) return HitId::p1_r_save;
                 }
             }
             return HitId::none;
@@ -2365,23 +2870,28 @@ struct SpellbookApp {
         }
 
         const HitId hit = HitTest(b.x, b.y);
+        if (hit == HitId::font_row || hit == HitId::font_pick || hit == HitId::font_clear) {
+            const auto row = FontRowAt(b.y);
+            if (row != custom_fonts.focus) {
+                custom_fonts.focus = row;
+                RefreshFontPreview();
+            }
+        }
         if (hit != hover_hit) {
             const HitId prev = hover_hit;
             hover_hit = hit;
+            if (spread == 3) dirty_p3 = true;
             if (prev == HitId::p0_choice || hit == HitId::p0_choice ||
                 prev == HitId::p0_revert || hit == HitId::p0_revert ||
                 prev == HitId::p0_save || hit == HitId::p0_save) {
                 dirty_p0_right = true;
             }
-            if (prev == HitId::p1_font_builder || hit == HitId::p1_font_builder ||
-                prev == HitId::p1_open_log || hit == HitId::p1_open_log ||
-                prev == HitId::p1_open_dir || hit == HitId::p1_open_dir ||
-                prev == HitId::p1_copy_diag || hit == HitId::p1_copy_diag ||
-                prev == HitId::p1_revert || hit == HitId::p1_revert ||
-                prev == HitId::p1_save || hit == HitId::p1_save) {
+            if ((prev >= HitId::p1_render_sdf && prev <= HitId::p1_save) ||
+                (hit >= HitId::p1_render_sdf && hit <= HitId::p1_save)) {
                 dirty_p1_left = true;
             }
-            if (prev == HitId::p1_glyph_scan || hit == HitId::p1_glyph_scan ||
+            if (prev == HitId::p1_emphasis_preview || hit == HitId::p1_emphasis_preview ||
+                prev == HitId::p1_glyph_scan || hit == HitId::p1_glyph_scan ||
                 prev == HitId::p1_ini_reset || hit == HitId::p1_ini_reset ||
                 prev == HitId::p1_r_revert || hit == HitId::p1_r_revert ||
                 prev == HitId::p1_r_save || hit == HitId::p1_r_save) {
@@ -2417,7 +2927,8 @@ struct SpellbookApp {
             HideAllEdits();
         }
 
-        if (hit == HitId::none) {
+        if (hit == HitId::none || hit == HitId::p1_emphasis_preview) {
+            if (curl.riffle_active) return;
             // Drag borderless book window cleanly from any empty cover/margin area
             ReleaseCapture();
             SendMessageW(hwnd, WM_NCLBUTTONDOWN, HTCAPTION, 0);
@@ -2479,8 +2990,8 @@ struct SpellbookApp {
             break;
         }
         case HitId::inst_primary:
-            if (mode == AppMode::repair || mode == AppMode::error) {
-                StartInstallOrUninstall(EntryRole::install);
+            if (mode == AppMode::repair) {
+                ShowToast(L"请先点击修复汉化");
             } else {
                 LaunchGame();
             }
@@ -2589,7 +3100,54 @@ struct SpellbookApp {
             RequestRepaint();
             break;
         case HitId::p1_font_builder:
-            ShowFontBuilderDialog(hwnd, fs::path(paths.directory), draft.update_mirror_url);
+            FlipFontSpread(true);
+            break;
+        case HitId::font_back:
+            FlipFontSpread(false);
+            break;
+        case HitId::font_preset_body:
+        case HitId::font_preset_choices:
+        case HitId::font_preset_all: {
+            fs::path file;
+            if (PickCustomFontFile(hwnd, file)) {
+                const int preset = hit == HitId::font_preset_body ? 0 : hit == HitId::font_preset_choices ? 1 : 2;
+                custom_fonts.FillPreset(preset, file);
+                custom_fonts.focus = 0;
+                RefreshFontPreview();
+            }
+            break;
+        }
+        case HitId::font_clear_all:
+            custom_fonts.sources = {};
+            RefreshFontPreview();
+            break;
+        case HitId::font_row:
+        case HitId::font_pick:
+        case HitId::font_clear: {
+            custom_fonts.focus = FontRowAt(b.y);
+            auto& file = custom_fonts.sources[custom_fonts.focus];
+            if (hit == HitId::font_pick) PickCustomFontFile(hwnd, file);
+            if (hit == HitId::font_clear) file.clear();
+            RefreshFontPreview();
+            break;
+        }
+        case HitId::font_sdf:
+        case HitId::font_bitmap:
+            custom_fonts.bitmap = hit == HitId::font_bitmap;
+            dirty_p3 = true;
+            RequestRepaint();
+            break;
+        case HitId::font_start:
+            StartFontBuild();
+            break;
+        case HitId::font_cancel:
+            cancel_font_build.store(true);
+            dirty_p3 = true;
+            RequestRepaint();
+            break;
+        case HitId::font_copy_error:
+            CopyTextToClipboard(hwnd, font_build_error);
+            ShowToast(L"已复制构建详情");
             break;
         case HitId::p1_open_log: {
             const fs::path log_p = fs::path(paths.directory) / L"SorceryFontHook\\SorceryFontHook.log";
@@ -2674,6 +3232,10 @@ struct SpellbookApp {
 
     void HandleMouseWheel(short delta) {
         if (!CanFlip() || curl.animating) return;
+        if (spread == 3) {
+            if (delta > 0) FlipFontSpread(false);
+            return;
+        }
         const std::uint64_t now = GetTickCount64();
         if (now < wheel_lock_until_ms) return;
         HideAllEdits();
@@ -2718,6 +3280,7 @@ struct SpellbookApp {
         }
         case WM_DESTROY:
             app->shutting_down.store(true);
+            app->StopFontWorker();
             app->StopLocaleWorker();
             KillTimer(hwnd, kTimerTick);
             if (app->drop_target) {
@@ -2738,7 +3301,7 @@ struct SpellbookApp {
                 const UINT h = std::max<UINT>(1, HIWORD(lp));
                 app->rt->Resize(D2D1::SizeU(w, h));
             }
-            app->HideAllEdits();
+            app->dirty_p1_right = true;
             app->RequestRepaint();
             return 0;
         case WM_PAINT: {
@@ -2798,7 +3361,7 @@ struct SpellbookApp {
                 LPCWSTR cur = MAKEINTRESOURCEW(32512);  // IDC_ARROW
                 if (app->hover_hit == HitId::p1_glyph_box || app->hover_hit == HitId::p1_ini_box) {
                     cur = MAKEINTRESOURCEW(32513);      // IDC_IBEAM
-                } else if (app->hover_hit != HitId::none) {
+                } else if (app->hover_hit != HitId::none && app->hover_hit != HitId::p1_emphasis_preview) {
                     cur = MAKEINTRESOURCEW(32649);      // IDC_HAND
                 }
                 SetCursor(LoadCursorW(nullptr, cur));
@@ -2828,6 +3391,11 @@ struct SpellbookApp {
             app->HandleMouseWheel(GET_WHEEL_DELTA_WPARAM(wp));
             return 0;
         case WM_KEYDOWN:
+            if (app->curl.riffle_active) return 0;
+            if (app->spread == 3) {
+                if (wp == VK_LEFT || wp == VK_ESCAPE) app->FlipFontSpread(false);
+                if (wp == VK_LEFT || wp == VK_RIGHT || wp == VK_ESCAPE) return 0;
+            }
             if (wp == VK_LEFT && app->CanFlip() && app->spread > 0) {
                 app->HideAllEdits();
                 app->curl.StartFlip(app->spread, app->spread - 1, GetTickCount64());
@@ -2853,20 +3421,24 @@ struct SpellbookApp {
         case WM_CTLCOLOREDIT: {
             HDC hdc = reinterpret_cast<HDC>(wp);
             SetTextColor(hdc, RGB(0x24, 0x1D, 0x15));
-            SetBkColor(hdc, RGB(0xF7, 0xF1, 0xE2));
-            static HBRUSH edit_bg = CreateSolidBrush(RGB(0xF7, 0xF1, 0xE2));
-            return reinterpret_cast<LRESULT>(edit_bg);
+            SetBkMode(hdc, TRANSPARENT);
+            SetBrushOrgEx(hdc, 0, 0, nullptr);
+            return reinterpret_cast<LRESULT>(app->SurfaceFor(reinterpret_cast<HWND>(lp)).paper);
         }
         case WM_COMMAND: {
+            if (app->syncing_edit) return 0;
             const int id = LOWORD(wp);
             const int code = HIWORD(wp);
             if (id == kEditGlyphId) {
                 if (code == EN_CHANGE) app->PullGlyphEditBox(false);
+                else if (code == EN_UPDATE) InvalidateRect(app->edit_glyph, nullptr, TRUE);
                 else if (code == EN_KILLFOCUS) app->HideGlyphEdit();
             } else if (id == kEditIniId) {
                 if (code == EN_CHANGE) {
                     app->PullIniEditBox(true);
                     app->RequestRepaint();
+                } else if (code == EN_UPDATE) {
+                    InvalidateRect(app->edit_ini, nullptr, TRUE);
                 } else if (code == EN_KILLFOCUS) {
                     app->HideIniEdit();
                 }
@@ -2948,10 +3520,35 @@ struct SpellbookApp {
                 app->glyph_full_report = std::move(app->pending_glyph_report);
             }
             app->glyph_summary = FormatConciseGlyphSummary(app->glyph_full_report);
+            if (std::exchange(app->refresh_glyph_after_scan, false)) app->StartGlyphCheck(false);
             app->dirty_p1_right = true;
             app->RequestRepaint();
             return 0;
         }
+        case kMsgFontProgress: {
+            if (!app->IsBuildingFonts()) return 0;
+            std::lock_guard lock(app->worker_mu);
+            app->font_build_progress = std::clamp(app->pending_font_progress, 0, 100);
+            app->font_build_status = app->pending_font_status;
+            app->dirty_p3 = true;
+            app->RequestRepaint();
+            return 0;
+        }
+        case kMsgFontDone:
+            if (app->font_worker.joinable()) app->font_worker.join();
+            if (app->pending_font_ok) {
+                app->font_build_status = std::format(L"已部署 {} 套字体，下次启动游戏生效", app->pending_font_deployed);
+                if (app->glyph_worker.joinable()) app->refresh_glyph_after_scan = true;
+                else app->StartGlyphCheck(false);
+            } else if (!app->pending_font_exception && app->pending_font_error == L"操作已取消") {
+                app->font_build_status = L"已取消构建";
+            } else {
+                app->SetFontBuildFailure(L"字体构建失败", std::move(app->pending_font_error),
+                                         std::exchange(app->pending_font_exception, {}));
+            }
+            app->dirty_p3 = true;
+            app->RequestRepaint();
+            return 0;
         case kMsgImportDone: {
             if (app->import_worker.joinable()) app->import_worker.join();
             app->RemoveLocaleUpdateZip();
@@ -3050,7 +3647,7 @@ bool ExtractSingleDropPath(IDataObject* data, std::wstring& out) {
 
 HRESULT STDMETHODCALLTYPE BookDropTarget::DragEnter(IDataObject* data, DWORD, POINTL, DWORD* effect) {
     std::wstring dummy;
-    accepts_ = (app_ && !app_->IsBusy() && ExtractSingleDropPath(data, dummy));
+    accepts_ = (app_ && app_->CanDropImport() && ExtractSingleDropPath(data, dummy));
     *effect = accepts_ ? DROPEFFECT_COPY : DROPEFFECT_NONE;
     if (accepts_ && app_) {
         app_->drop_hover = true;
@@ -3060,7 +3657,7 @@ HRESULT STDMETHODCALLTYPE BookDropTarget::DragEnter(IDataObject* data, DWORD, PO
 }
 
 HRESULT STDMETHODCALLTYPE BookDropTarget::DragOver(DWORD, POINTL, DWORD* effect) {
-    *effect = (accepts_ && app_ && !app_->IsBusy()) ? DROPEFFECT_COPY : DROPEFFECT_NONE;
+    *effect = (accepts_ && app_ && app_->CanDropImport()) ? DROPEFFECT_COPY : DROPEFFECT_NONE;
     return S_OK;
 }
 
@@ -3079,7 +3676,7 @@ HRESULT STDMETHODCALLTYPE BookDropTarget::Drop(IDataObject* data, DWORD, POINTL,
         app_->RequestRepaint();
     }
     std::wstring path;
-    if (app_ && !app_->IsBusy() && ExtractSingleDropPath(data, path)) {
+    if (app_ && app_->CanDropImport() && ExtractSingleDropPath(data, path)) {
         *effect = DROPEFFECT_COPY;
         app_->StartPackImport(path);
     } else {

@@ -8,6 +8,7 @@
 
 #include "../tools/manager_font_builder.h"
 #include "sfh/native_archive_io.h"
+#include "sfh/native_json.h"
 
 #include <atomic>
 #include <filesystem>
@@ -48,6 +49,17 @@ std::string ReadFile(const fs::path& path) {
     std::ifstream file(path, std::ios::binary);
     SFH_REQUIRE(file);
     return {std::istreambuf_iterator<char>(file), {}};
+}
+
+void PrepareInstalledKit(const fs::path& game, std::string_view cli) {
+    const auto kit = game / L"SorceryFontHook/tools/font-builder";
+    WriteFile(game / L"common.obb", "original OBB");
+    WriteFile(kit / L".installed.json", R"({"schema":"sorcery-font-builder-install/v1","version":"old","sha256":")" +
+        std::string(64, 'a') + "\"}");
+    WriteFile(kit / L"python/python.exe", "");
+    WriteFile(kit / L"app/packages/packager/font_builder_cli.py", cli);
+    WriteFile(kit / L"profiles/font-profiles/Baskerville/font-converter.ini", "");
+    WriteFile(kit / L"tools/msdf-atlas-gen.exe", "");
 }
 
 void AppendLittleEndian(std::string& bytes, std::uint32_t value, unsigned width) {
@@ -194,6 +206,50 @@ SFH_TEST(font_builder_honors_cancellation_before_download_or_build) {
     SFH_REQUIRE(!fs::exists(temp.path / L"SorceryFontHook"));
 }
 
+SFH_TEST(font_builder_batch_catalog_and_argument_validation) {
+    const std::pair<std::wstring_view, std::wstring_view> expected[]{
+        {L"Baskerville", L"故事正文"}, {L"Baskerville-Bold", L"正文粗体"},
+        {L"Baskerville-BoldItalic", L"正文粗斜"}, {L"Baskerville-Italic", L"斜体与选项"},
+        {L"Helvetica", L"界面常规"}, {L"Helvetica-Bold", L"界面粗体"},
+        {L"Helvetica-Oblique", L"界面斜体"}, {L"Journal", L"手写笔记"}, {L"ShangriLaNF", L"装饰标题"},
+    };
+    const auto catalog = FontProfileCatalog();
+    SFH_REQUIRE(catalog.size() == std::size(expected));
+    for (std::size_t i = 0; i < catalog.size(); ++i) {
+        SFH_REQUIRE(expected[i].first == catalog[i].profile_name);
+        SFH_REQUIRE(expected[i].second == catalog[i].display_name);
+        SFH_REQUIRE(*catalog[i].usage_hint);
+        SFH_REQUIRE(catalog[i].in_body_preset == (i < 3));
+        SFH_REQUIRE(catalog[i].in_choice_preset == (i < 4));
+    }
+
+    TempDirectory temp;
+    const auto font = temp.path / L"source.TTF";
+    const auto collection = temp.path / L"source.ttc";
+    const auto directory = temp.path / L"folder.otf";
+    WriteFile(font, "font");
+    WriteFile(collection, "collection");
+    SFH_REQUIRE(fs::create_directory(directory));
+    const std::vector<FontProfileAssignment> invalid_batches[]{
+        {}, {{L"", font}}, {{L"Unknown", font}}, {{L"Baskerville", font}, {L"Baskerville", font}},
+        {{L"Baskerville", collection}}, {{L"Baskerville", directory}}, {{L"Baskerville", temp.path / L"missing.ttf"}},
+    };
+    std::atomic_bool cancel{false};
+    std::wstring error;
+    const FontBuilderProgress unexpected_progress = [](int, const std::wstring&) { SFH_REQUIRE(false); };
+    for (const auto& assignments : invalid_batches) {
+        SFH_REQUIRE(!RunFontBuilderBatch(temp.path, L"", assignments, true, cancel, unexpected_progress, error));
+        SFH_REQUIRE(!error.empty());
+    }
+    const FontProfileAssignment valid[]{{L"Baskerville", font}};
+    SFH_REQUIRE(!RunFontBuilderBatch(temp.path, L"http://127.0.0.1:1/", valid, true, cancel, unexpected_progress, error));
+    SFH_REQUIRE(error.find(L"HTTPS") != error.npos);
+    cancel = true;
+    SFH_REQUIRE(!RunFontBuilderBatch(temp.path, L"", valid, true, cancel, unexpected_progress, error));
+    SFH_REQUIRE(error == L"操作已取消");
+    SFH_REQUIRE(!fs::exists(temp.path / L"SorceryFontHook"));
+}
+
 SFH_TEST(font_builder_reports_json_progress_and_child_errors) {
     std::vector<std::pair<int, std::wstring>> messages;
     const FontBuilderProgress progress = [&](int percent, const std::wstring& text) { messages.emplace_back(percent, text); };
@@ -335,13 +391,7 @@ SFH_TEST(font_builder_launches_cmd_with_literal_paths_sdf_and_bitmap_and_tracks_
     auto gate = font;
     gate += L".ready";
     WriteFile(font, "source font");
-    WriteFile(game / L"common.obb", "original OBB");
-    WriteFile(kit / L".installed.json", R"({"schema":"sorcery-font-builder-install/v1","version":"old","sha256":")" +
-        std::string(64, 'a') + "\"}");
-    WriteFile(kit / L"python/python.exe", "");
-    WriteFile(kit / L"app/packages/packager/font_builder_cli.py", "");
-    WriteFile(kit / L"profiles/font-profiles/Baskerville/font-converter.ini", "");
-    WriteFile(kit / L"tools/msdf-atlas-gen.exe", "");
+    PrepareInstalledKit(game, "");
     WriteFile(kit / L"run-font-builder.cmd",
         "@echo off\r\n"
         "if not \"%~1\"==\"--builder-root\" exit /b 11\r\n"
@@ -404,6 +454,129 @@ SFH_TEST(font_builder_launches_cmd_with_literal_paths_sdf_and_bitmap_and_tracks_
         SFH_REQUIRE(ReadFile((bitmap ? output : output / L"distance") / L"A.font") == "source font");
         SFH_REQUIRE(fs::remove(gate));
     }
+}
+
+SFH_TEST(font_builder_batch_groups_old_kit_runs_and_deploys_only_after_all_succeed) {
+    TempDirectory temp;
+    const auto game = temp.path / L"game";
+    const auto destination = game / L"SorceryFontHook/mods/fonts/distance";
+    const auto body = temp.path / L"body.TTF";
+    const auto ui = temp.path / L"ui.otf";
+    WriteFile(body, "new body");
+    WriteFile(ui, "new interface");
+    WriteFile(destination / L"A.font", "old body");
+    WriteFile(destination / L"B.font", "old interface");
+    PrepareInstalledKit(game, "--source-font");
+    WriteFile(game / L"SorceryFontHook/tools/font-builder/run-font-builder.cmd",
+        "@echo off\r\n"
+        "if not \"%~5\"==\"--source-font\" exit /b 11\r\n"
+        "set \"out=%~4\\SorceryFontHook\\mods\\fonts\\distance\"\r\n"
+        "if \"%~8\"==\"Baskerville,Baskerville-Bold\" goto body\r\n"
+        "if not \"%~8\"==\"Helvetica\" exit /b 12\r\n"
+        "if not exist \"%out%\\A.font\" exit /b 13\r\n"
+        "echo {\"phase\":\"build\",\"percent\":50,\"message\":\"interface\"}\r\n"
+        "if exist \"%~6.fail\" exit /b 14\r\n"
+        "type \"%~6\" >\"%out%\\B.font\"\r\n"
+        "goto done\r\n"
+        ":body\r\n"
+        "echo {\"phase\":\"build\",\"percent\":50,\"message\":\"body\"}\r\n"
+        "mkdir \"%out%\"\r\n"
+        "type \"%~6\" >\"%out%\\A.font\"\r\n"
+        ":done\r\n"
+        "echo {\"phase\":\"done\",\"percent\":100,\"message\":\"done\"}\r\n");
+
+    LoopbackServer server;
+    server.Start({});
+    const FontProfileAssignment assignments[]{
+        {L"Baskerville", body}, {L"Helvetica", ui}, {L"Baskerville-Bold", temp.path / L"." / body.filename()},
+    };
+    std::atomic_bool cancel{false};
+    std::wstring error;
+    std::vector<int> points;
+    const auto run = [&](bool cancel_build) {
+        points.clear();
+        return RunBatchWithFeed(game, server.Url(L"/offline/font-builder.json"), L"", assignments, false,
+            cancel, [&](int value, const std::wstring& message) {
+                points.push_back(value);
+                if (message != L"interface") return;
+                SFH_REQUIRE(ReadFile(destination / L"A.font") == "old body");
+                SFH_REQUIRE(ReadFile(destination / L"B.font") == "old interface");
+                if (cancel_build) cancel = true;
+            }, error);
+    };
+    const auto fail = temp.path / L"ui.otf.fail";
+    WriteFile(fail, "fail second group");
+    SFH_REQUIRE(!run(false));
+    SFH_REQUIRE(error.find(L"14") != error.npos);
+    SFH_REQUIRE(ReadFile(destination / L"A.font") == "old body");
+    SFH_REQUIRE(ReadFile(destination / L"B.font") == "old interface");
+    SFH_REQUIRE(fs::remove(fail));
+
+    SFH_REQUIRE(!run(true));
+    SFH_REQUIRE(cancel && error == L"操作已取消");
+    SFH_REQUIRE(ReadFile(destination / L"A.font") == "old body");
+    SFH_REQUIRE(ReadFile(destination / L"B.font") == "old interface");
+
+    cancel = false;
+    SFH_REQUIRE(run(false));
+    const std::vector<int> expected{0, 20, 44, 69, 69, 81, 94, 97, 99, 100};
+    SFH_REQUIRE(points == expected);
+    SFH_REQUIRE(ReadFile(destination / L"A.font") == "new body");
+    SFH_REQUIRE(ReadFile(destination / L"B.font") == "new interface");
+}
+
+SFH_TEST(font_builder_batch_uses_utf8_mapping_only_for_multiple_sources_with_new_kit) {
+    TempDirectory temp;
+    const auto game = temp.path / L"构字 & ! %TEMP%";
+    const auto destination = game / L"SorceryFontHook/mods/fonts";
+    const auto body = temp.path / L"正文 & ! %TEMP% ^ (a).ttf";
+    const auto ui = temp.path / L"界面.otf";
+    WriteFile(body, "source font");
+    WriteFile(ui, "interface font");
+    PrepareInstalledKit(game, "--profile-sources");
+    WriteFile(game / L"SorceryFontHook/tools/font-builder/run-font-builder.cmd",
+        "@echo off\r\n"
+        "set \"out=%~4\\SorceryFontHook\\mods\\fonts\"\r\n"
+        "mkdir \"%out%\"\r\n"
+        "if \"%~5\"==\"--source-font\" goto single\r\n"
+        "if not \"%~5\"==\"--profile-sources\" exit /b 11\r\n"
+        "if not \"%~7\"==\"--mode\" exit /b 12\r\n"
+        "if not \"%~8\"==\"bitmap\" exit /b 13\r\n"
+        "if not \"%~9\"==\"--progress-json\" exit /b 14\r\n"
+        "type \"%~6\" >\"%out%\\A.font\"\r\n"
+        "goto done\r\n"
+        ":single\r\n"
+        "if not \"%~7\"==\"--profiles\" exit /b 15\r\n"
+        "if not \"%~8\"==\"Baskerville,Helvetica\" exit /b 16\r\n"
+        "type \"%~6\" >\"%out%\\A.font\"\r\n"
+        ":done\r\n"
+        "echo {\"phase\":\"done\",\"percent\":100,\"message\":\"done\"}\r\n");
+
+    LoopbackServer server;
+    server.Start({});
+    FontProfileAssignment assignments[]{{L"Baskerville", body}, {L"Helvetica", ui}};
+    const std::atomic_bool cancel{false};
+    std::wstring error;
+    const auto run = [&] {
+        std::vector<int> points;
+        SFH_REQUIRE(RunBatchWithFeed(game, server.Url(L"/offline/font-builder.json"), L"", assignments, true,
+            cancel, [&](int value, const std::wstring&) { points.push_back(value); }, error));
+        const std::vector<int> expected{0, 20, 94, 99, 100};
+        SFH_REQUIRE(points == expected);
+    };
+    run();
+    const auto document = sfh::native_json::parse_json(ReadFile(destination / L"A.font"), error);
+    SFH_REQUIRE(document && document->object_value.size() == 2);
+    for (const auto& [name, source] : {std::pair{"Baskerville", body}, std::pair{"Helvetica", ui}}) {
+        std::string value;
+        const auto utf8 = fs::canonical(source).u8string();
+        SFH_REQUIRE(sfh::native_json::string_member(*document, name, value, error));
+        SFH_REQUIRE(value == std::string(reinterpret_cast<const char*>(utf8.data()), utf8.size()));
+    }
+
+    assignments[1].source_font = temp.path / L"." / body.filename();
+    run();
+    SFH_REQUIRE(ReadFile(destination / L"A.font") == "source font");
 }
 
 }

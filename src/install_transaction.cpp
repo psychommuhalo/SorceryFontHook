@@ -1277,6 +1277,20 @@ PreparedUserConfig prepare_user_config_artifact(const InstallPaths& paths) {
     }
 }
 
+GenerationTransactionResult ensure_user_config_materialized(const InstallPaths& paths) {
+    const auto defaults = fs::path(paths.resource_root) / L"defaults/mods/SorceryFontHook.ini";
+    std::error_code ec;
+    if (!fs::is_regular_file(defaults, ec)) {
+        if (ec && ec != std::errc::no_such_file_or_directory)
+            return {false, L"Cannot inspect packaged default INI: " + defaults.wstring()};
+        return {true, {}};
+    }
+
+    auto prepared = prepare_user_config_artifact(paths);
+    if (!prepared.ok || !prepared.artifact) return {prepared.ok, std::move(prepared.error)};
+    return commit_installation_generation(paths.game_root, {*prepared.artifact});
+}
+
 InstallResult recover_installation(const InstallPaths& paths,
                                    const InstallManifest& manifest) {
     std::wstring error;

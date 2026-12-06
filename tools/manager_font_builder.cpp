@@ -34,6 +34,18 @@ constexpr std::uint64_t kArchiveLimit = 128ULL * 1024ULL * 1024ULL;
 constexpr std::uint64_t kExtractedLimit = 256ULL * 1024ULL * 1024ULL;
 constexpr std::size_t kEntryLimit = 4096;
 
+constexpr FontProfileSpec kFontProfiles[]{
+    {L"Baskerville", L"故事正文", L"正文与对话", true, true},
+    {L"Baskerville-Bold", L"正文粗体", L"加粗强调", true, true},
+    {L"Baskerville-BoldItalic", L"正文粗斜", L"战斗提示与粗斜强调", true, true},
+    {L"Baskerville-Italic", L"斜体与选项", L"内嵌斜体与底部选项", false, true},
+    {L"Helvetica", L"界面常规", L"菜单与提示文字", false, false},
+    {L"Helvetica-Bold", L"界面粗体", L"界面标题与按钮", false, false},
+    {L"Helvetica-Oblique", L"界面斜体", L"界面辅助斜体", false, false},
+    {L"Journal", L"手写笔记", L"背包与笔记手写体", false, false},
+    {L"ShangriLaNF", L"装饰标题", L"大标题与法术书花体", false, false},
+};
+
 using font_builder::Feed;
 
 struct BuilderInstall {
@@ -123,6 +135,10 @@ bool WriteBytes(const fs::path& path, std::span<const std::byte> bytes, std::wst
 }
 
 }  // namespace
+
+std::span<const FontProfileSpec> FontProfileCatalog() noexcept {
+    return kFontProfiles;
+}
 
 namespace font_builder {
 
@@ -410,6 +426,11 @@ void ReportProgressLine(std::string_view line, const FontBuilderProgress& progre
         if (parsed.ec != std::errc{} || parsed.ptr != percent_text.data() + percent_text.size()) value = 0;
     }
     std::wstring text = Utf8ToWide(message);
+    if (message == "Preparing font inputs") text = L"正在准备字体文件";
+    else if (message == "Building fallback subsets") text = L"正在生成备用字形";
+    else if (message == "Building font") text = L"正在构建字库";
+    else if (message == "Publishing font batch") text = L"正在整理字库";
+    else if (message == "Fonts installed") text = L"字库已生成";
     if (!profile.empty()) text = Utf8ToWide(profile) + L": " + text;
     if (phase == "error") error = text;
     if (progress && !text.empty()) progress((std::clamp)(value, 0, 100), text);
@@ -419,12 +440,14 @@ void ReportProgressLine(std::string_view line, const FontBuilderProgress& progre
 
 namespace {
 
-bool BuildEnvironment(const fs::path& root, const fs::path& game_root, const fs::path& font,
+bool BuildEnvironment(const fs::path& root, const fs::path& game_root, const fs::path& source,
                       std::wstring_view profiles, bool bitmap, std::wstring& block, std::wstring& error) {
+    const auto source_path = fs::path(source).make_preferred().wstring();
     const std::pair<std::wstring_view, std::wstring> arguments[]{
         {L"SFH_FONT_BUILDER_ROOT=", fs::path(root).make_preferred().wstring()},
         {L"SFH_FONT_BUILDER_GAME=", fs::path(game_root).make_preferred().wstring()},
-        {L"SFH_FONT_BUILDER_SOURCE=", fs::path(font).make_preferred().wstring()},
+        {L"SFH_FONT_BUILDER_SOURCE=", profiles.empty() ? L"" : source_path},
+        {L"SFH_FONT_BUILDER_PROFILE_SOURCES=", profiles.empty() ? source_path : L""},
         {L"SFH_FONT_BUILDER_PROFILES=", std::wstring(profiles)},
         {L"SFH_FONT_BUILDER_MODE=", bitmap ? L"bitmap" : L"sdf"},
     };
@@ -462,7 +485,7 @@ bool BuildEnvironment(const fs::path& root, const fs::path& game_root, const fs:
     return true;
 }
 
-bool RunBuilderProcess(const fs::path& root, const fs::path& game_root, const fs::path& font,
+bool RunBuilderProcess(const fs::path& root, const fs::path& game_root, const fs::path& source,
                        std::wstring_view profiles, bool bitmap, const std::atomic_bool& cancel,
                        const FontBuilderProgress& progress, std::wstring& error) {
     if (!CheckNotCancelled(cancel, error)) return false;
@@ -470,9 +493,13 @@ bool RunBuilderProcess(const fs::path& root, const fs::path& game_root, const fs
     const auto length = GetSystemDirectoryW(system.data(), static_cast<UINT>(system.size()));
     if (!length || length >= system.size()) return Fail(error, L"无法定位系统 cmd.exe");
     const auto cmd = fs::path(system.data()) / L"cmd.exe";
-    std::wstring command = LR"(cmd.exe /d /v:off /s /c "".\run-font-builder.cmd" --builder-root %SFH_FONT_BUILDER_ROOT% --game-root %SFH_FONT_BUILDER_GAME% --source-font %SFH_FONT_BUILDER_SOURCE% --profiles %SFH_FONT_BUILDER_PROFILES% --mode %SFH_FONT_BUILDER_MODE% --progress-json")";
+    std::wstring command = LR"(cmd.exe /d /v:off /s /c "".\run-font-builder.cmd" --builder-root %SFH_FONT_BUILDER_ROOT% --game-root %SFH_FONT_BUILDER_GAME%)";
+    command += profiles.empty()
+        ? L" --profile-sources %SFH_FONT_BUILDER_PROFILE_SOURCES%"
+        : L" --source-font %SFH_FONT_BUILDER_SOURCE% --profiles %SFH_FONT_BUILDER_PROFILES%";
+    command += LR"( --mode %SFH_FONT_BUILDER_MODE% --progress-json")";
     std::wstring environment;
-    if (!BuildEnvironment(root, game_root, font, profiles, bitmap, environment, error)) return false;
+    if (!BuildEnvironment(root, game_root, source, profiles, bitmap, environment, error)) return false;
     SECURITY_ATTRIBUTES security{sizeof(security), nullptr, TRUE};
     Handle read_pipe, write_pipe;
     if (!CreatePipe(&read_pipe.value, &write_pipe.value, &security, 0) ||
@@ -665,22 +692,18 @@ bool MakeBuildRoot(const fs::path& game_root, const std::atomic_bool& cancel,
     return true;
 }
 
-}  // namespace
+struct FontBuildGroup {
+    fs::path source_font;
+    std::vector<std::wstring_view> profiles;
+};
 
-bool font_builder::RunWithFeed(const fs::path& game_root, std::wstring_view official_url,
-                               std::wstring_view mirror_url, const fs::path& font,
-                               std::wstring_view profiles, bool bitmap, const std::atomic_bool& cancel,
-                               const FontBuilderProgress& progress, std::wstring& error) {
-    error.clear();
-    if (!CheckNotCancelled(cancel, error)) return false;
+bool RunBuilder(const fs::path& game_root, std::wstring_view official_url, std::wstring_view mirror_url,
+                std::span<const FontBuildGroup> groups, int profile_count, bool bitmap,
+                const std::atomic_bool& cancel, const FontBuilderProgress& progress, std::wstring& error) {
     std::error_code ec;
-    if (!fs::is_directory(game_root, ec) || !fs::is_regular_file(font, ec) || profiles.empty()) {
-        return Fail(error, L"构字参数无效");
-    }
+    if (!fs::is_directory(game_root, ec)) return Fail(error, L"构字参数无效");
     const auto game = fs::absolute(game_root, ec);
     if (ec) return Fail(error, L"无法解析游戏目录");
-    const auto source_font = fs::absolute(font, ec);
-    if (ec) return Fail(error, L"无法解析字体路径");
     if (progress) progress(0, L"准备构字工具");
 
     const auto temp_root = fs::temp_directory_path(ec);
@@ -692,13 +715,13 @@ bool font_builder::RunWithFeed(const fs::path& game_root, std::wstring_view offi
     const auto builder_root = game / L"SorceryFontHook/tools/font-builder";
     BuilderInstall installed;
     const bool usable_install = ReadInstalled(builder_root, installed) && BuilderFilesExist(builder_root, bitmap);
-    const auto feed_url = mirror_url.empty() ? std::wstring(official_url) : FeedUrl(mirror_url);
+    const auto feed_url = mirror_url.empty() ? std::wstring(official_url) : font_builder::FeedUrl(mirror_url);
     if (feed_url.empty()) return Fail(error, L"构字镜像地址无效");
     std::string feed_text;
     std::wstring feed_error;
     if (HttpFetchText(feed_url, kFeedLimit, 15000, &cancel, feed_text, feed_error)) {
         Feed selected;
-        if (!ParseFeed(feed_text, feed_url, selected, error)) return false;
+        if (!font_builder::ParseFeed(feed_text, feed_url, selected, error)) return false;
         if (!usable_install || installed.version != selected.version || installed.archive_sha256 != selected.archive_sha256) {
             const auto archive_url = ResolveAssetUrl(mirror_url, feed_url, selected.archive_url);
             if (archive_url.empty()) return Fail(error, L"构字工具包地址无效");
@@ -716,31 +739,125 @@ bool font_builder::RunWithFeed(const fs::path& game_root, std::wstring_view offi
         return Fail(error, feed_error.empty() ? L"无法取得构字工具清单" : feed_error);
     }
 
-    int build_percent = 20;
-    if (progress) progress(build_percent, L"启动构字进程");
-    if (!RunBuilderProcess(builder_root, workspace.path, source_font, profiles, bitmap, cancel,
-        [&](int value, const std::wstring& message) {
-            build_percent = (std::max)(build_percent, 20 + value * 74 / 100);
-            if (progress) progress(build_percent, message);
-        }, error)) return false;
+    const auto run = [&](const fs::path& source, std::wstring_view profiles, int start, int end) {
+        int build_percent = start;
+        if (!CheckNotCancelled(cancel, error)) return false;
+        if (progress) progress(start, L"启动构字进程");
+        return RunBuilderProcess(builder_root, workspace.path, source, profiles, bitmap, cancel,
+            [&](int value, const std::wstring& message) {
+                build_percent = (std::max)(build_percent, start + value * (end - start) / 100);
+                if (progress) progress(build_percent, message);
+            }, error);
+    };
+    std::string script;
+    if (groups.size() > 1 && !ReadBytes(builder_root / L"app/packages/packager/font_builder_cli.py",
+                                        kArchiveLimit, script, error)) return false;
+    if (script.find("--profile-sources") != script.npos) {
+        auto document = native_json::JsonValue::object();
+        for (const auto& group : groups) {
+            const auto path = group.source_font.u8string();
+            for (const auto profile : group.profiles) {
+                std::string name(profile.size(), '\0');
+                std::ranges::transform(profile, name.begin(), [](wchar_t ch) { return static_cast<char>(ch); });
+                document.object_value.emplace_back(std::move(name),
+                    native_json::JsonValue::string({reinterpret_cast<const char*>(path.data()), path.size()}));
+            }
+        }
+        const auto text = native_json::serialize_json(document);
+        const auto mapping = workspace.path / L"profile-sources.json";
+        if (!WriteBytes(mapping, std::as_bytes(std::span(text)), error) || !run(mapping, L"", 20, 94)) return false;
+    } else {
+        int done = 0;
+        for (const auto& group : groups) {
+            std::wstring profiles;
+            for (const auto name : group.profiles) {
+                if (!profiles.empty()) profiles += L',';
+                profiles += name;
+            }
+            const int start = 20 + 74 * done / profile_count;
+            done += static_cast<int>(group.profiles.size());
+            if (!run(group.source_font, profiles, start, 20 + 74 * done / profile_count)) return false;
+        }
+    }
 
     const auto output = workspace.path / L"SorceryFontHook/mods/fonts";
     const auto destination = game / L"SorceryFontHook/mods/fonts";
-    if (!DeployOutput(bitmap ? output : output / L"distance",
-                      bitmap ? destination : destination / L"distance", cancel, progress, error)) return false;
+    if (!font_builder::DeployOutput(bitmap ? output : output / L"distance",
+                                    bitmap ? destination : destination / L"distance", cancel, progress, error)) return false;
     if (progress) progress(100, L"构字完成");
     return true;
+}
+
+bool CheckBuilderMirror(const std::wstring& mirror_url, std::wstring& error) {
+    return mirror_url.empty() || _wcsnicmp(mirror_url.c_str(), L"https://", 8) == 0 ||
+        Fail(error, L"构字镜像须使用可信的 HTTPS 地址");
+}
+
+}  // namespace
+
+bool font_builder::RunWithFeed(const fs::path& game_root, std::wstring_view official_url,
+                               std::wstring_view mirror_url, const fs::path& font,
+                               std::wstring_view profiles, bool bitmap, const std::atomic_bool& cancel,
+                               const FontBuilderProgress& progress, std::wstring& error) {
+    error.clear();
+    if (!CheckNotCancelled(cancel, error)) return false;
+    std::error_code ec;
+    if (!fs::is_regular_file(font, ec) || profiles.empty()) return Fail(error, L"构字参数无效");
+    const auto source = fs::absolute(font, ec);
+    if (ec) return Fail(error, L"无法解析字体路径");
+    const FontBuildGroup groups[]{{source, {profiles}}};
+    return RunBuilder(game_root, official_url, mirror_url, groups, 1, bitmap, cancel, progress, error);
+}
+
+bool font_builder::RunBatchWithFeed(const fs::path& game_root, std::wstring_view official_url,
+                                    std::wstring_view mirror_url, std::span<const FontProfileAssignment> assignments,
+                                    bool bitmap, const std::atomic_bool& cancel, const FontBuilderProgress& progress,
+                                    std::wstring& error) {
+    error.clear();
+    if (!CheckNotCancelled(cancel, error)) return false;
+    const auto catalog = FontProfileCatalog();
+    if (assignments.empty() || assignments.size() > catalog.size()) return Fail(error, L"构字参数无效");
+    std::array<bool, std::size(kFontProfiles)> seen{};
+    std::vector<FontBuildGroup> groups;
+    for (const auto& assignment : assignments) {
+        const auto profile = std::ranges::find_if(catalog, [&](const auto& spec) {
+            return assignment.profile == spec.profile_name;
+        });
+        if (profile == catalog.end()) return Fail(error, L"未知字体配置：" + assignment.profile);
+        const auto index = static_cast<std::size_t>(profile - catalog.begin());
+        if (seen[index]) return Fail(error, L"字体配置重复：" + assignment.profile);
+        seen[index] = true;
+
+        const auto extension = assignment.source_font.extension().wstring();
+        std::error_code ec;
+        if ((_wcsicmp(extension.c_str(), L".ttf") != 0 && _wcsicmp(extension.c_str(), L".otf") != 0) ||
+            !fs::is_regular_file(assignment.source_font, ec)) {
+            return Fail(error, L"需要 .ttf 或 .otf 字体文件：" + assignment.source_font.wstring());
+        }
+        auto source = fs::canonical(assignment.source_font, ec);
+        if (ec) return Fail(error, L"无法解析字体路径");
+        const auto group = std::ranges::find(groups, source, &FontBuildGroup::source_font);
+        if (group == groups.end()) groups.push_back({std::move(source), {assignment.profile}});
+        else group->profiles.push_back(assignment.profile);
+    }
+    return RunBuilder(game_root, official_url, mirror_url, groups, static_cast<int>(assignments.size()),
+                      bitmap, cancel, progress, error);
 }
 
 bool RunFontBuilder(const fs::path& game_root, const std::wstring& mirror_url, const fs::path& font,
                     const std::wstring& profiles, bool bitmap, const std::atomic_bool& cancel,
                     const FontBuilderProgress& progress, std::wstring& error) {
-    if (!CheckNotCancelled(cancel, error)) return false;
-    if (!mirror_url.empty() && _wcsnicmp(mirror_url.c_str(), L"https://", 8) != 0) {
-        return Fail(error, L"构字镜像须使用可信的 HTTPS 地址");
-    }
+    if (!CheckNotCancelled(cancel, error) || !CheckBuilderMirror(mirror_url, error)) return false;
     return font_builder::RunWithFeed(game_root, kFontBuilderFeedUrl, mirror_url, font, profiles,
                                     bitmap, cancel, progress, error);
+}
+
+bool RunFontBuilderBatch(const fs::path& game_root, const std::wstring& mirror_url,
+                         std::span<const FontProfileAssignment> assignments, bool bitmap,
+                         const std::atomic_bool& cancel, const FontBuilderProgress& progress, std::wstring& error) {
+    if (!CheckNotCancelled(cancel, error) || !CheckBuilderMirror(mirror_url, error)) return false;
+    return font_builder::RunBatchWithFeed(game_root, kFontBuilderFeedUrl, mirror_url, assignments,
+                                         bitmap, cancel, progress, error);
 }
 
 }  // namespace sfh::launcher

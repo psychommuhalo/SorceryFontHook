@@ -1601,6 +1601,30 @@ SFH_TEST(install_transaction_generation_allows_nested_paths_only_in_resource_sco
     SFH_REQUIRE(read_binary(game.resource() / L"mods" / L"config.ini") == expected);
 }
 
+SFH_TEST(install_transaction_main_ini_materialization_is_idempotent) {
+    TemporaryGame game;
+    const InstallPaths paths{game.root().wstring(), {}, game.resource().wstring(), {}};
+    const auto main = game.resource() / L"mods/SorceryFontHook.ini";
+    const auto defaults = game.resource() / L"defaults/mods/SorceryFontHook.ini";
+    SFH_REQUIRE(sfh::installer::ensure_user_config_materialized(paths).ok);
+    SFH_REQUIRE(!std::filesystem::exists(main.parent_path()));
+    SFH_REQUIRE(std::filesystem::create_directories(defaults));
+    SFH_REQUIRE(sfh::installer::ensure_user_config_materialized(paths).ok);
+    SFH_REQUIRE(!std::filesystem::exists(main.parent_path()));
+    SFH_REQUIRE(std::filesystem::remove(defaults));
+
+    write_bytes(defaults, "[general]\nfont_scale=1.15\n[language]\nprofile=zh-CN\n");
+    const auto expected = read_binary(defaults);
+    SFH_REQUIRE(sfh::installer::ensure_user_config_materialized(paths).ok);
+    SFH_REQUIRE(read_binary(main) == expected);
+
+    write_bytes(main, "[general]\nfont_scale=1.65\n[language]\nprofile=original\n");
+    const auto customized = read_binary(main);
+    SFH_REQUIRE(sfh::installer::ensure_user_config_materialized(paths).ok);
+    SFH_REQUIRE(read_binary(main) == customized && read_binary(defaults) == expected);
+    SFH_REQUIRE(!std::filesystem::exists(game.root() / L".installation-generation.journal"));
+}
+
 SFH_TEST(install_transaction_main_ini_imports_legacy_without_overwriting_main_values) {
     Fixture fixture;
     const auto main = fixture.game.resource() / L"mods/SorceryFontHook.ini";
@@ -1612,10 +1636,7 @@ SFH_TEST(install_transaction_main_ini_imports_legacy_without_overwriting_main_va
         "[general]\nfont_scale=1.0\nmap_label_scale=1.0\n[language]\nprofile=zh-CN\n"
         "[punctuation]\nenabled=on\n[punctuation_replace]\n!!=!\n");
     const auto original = read_binary(main);
-    auto prepared = sfh::installer::prepare_user_config_artifact(fixture.paths);
-    SFH_REQUIRE(prepared.ok && prepared.artifact.has_value());
-    SFH_REQUIRE(sfh::installer::commit_installation_generation(
-        fixture.game.root().wstring(), {*prepared.artifact}).ok);
+    SFH_REQUIRE(sfh::installer::ensure_user_config_materialized(fixture.paths).ok);
     const auto bytes = read_binary(main);
     const std::string merged(reinterpret_cast<const char*>(bytes.data()), bytes.size());
     SFH_REQUIRE(merged.starts_with(std::string(reinterpret_cast<const char*>(original.data()), original.size())));
@@ -1623,8 +1644,8 @@ SFH_TEST(install_transaction_main_ini_imports_legacy_without_overwriting_main_va
     SFH_REQUIRE(merged.find("[punctuation_replace]\n,,=,") != merged.npos);
     SFH_REQUIRE(merged.find("map_label_scale=1.0") == merged.npos);
     SFH_REQUIRE(std::filesystem::exists(legacy));
-    auto repeated = sfh::installer::prepare_user_config_artifact(fixture.paths);
-    SFH_REQUIRE(repeated.ok && !repeated.artifact);
+    SFH_REQUIRE(sfh::installer::ensure_user_config_materialized(fixture.paths).ok);
+    SFH_REQUIRE(read_binary(main) == bytes);
 }
 
 SFH_TEST(install_transaction_main_ini_migration_rejects_concurrent_edits) {

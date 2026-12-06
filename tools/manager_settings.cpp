@@ -1,5 +1,6 @@
 #define WIN32_LEAN_AND_MEAN
 #include "sfh/manager_settings.h"
+#include "sfh/install_transaction.h"
 #include "sfh/launcher_policy.h"
 #include "../src/install_state_reader_internal.h"
 
@@ -418,6 +419,24 @@ bool save_manager_settings(const std::wstring& game_root, const ManagerSettings&
     if (!language.ok) return fail(error, language.error);
     if (!source.player.recoded && source.player.text == text) return true;
     return replace_ini(fs::path(game_root) / L"SorceryFontHook" / main_ini, source.player, text, error);
+}
+
+bool materialize_and_save_manager_settings(const std::wstring& game_root, const ManagerSettings& settings,
+                                           std::wstring& error) {
+    if (game_root.empty() || game_root.find(L'\0') != game_root.npos)
+        return fail(error, L"请选择游戏的完整目录。");
+    std::error_code ec;
+    auto root = fs::absolute(fs::path(game_root), ec).lexically_normal();
+    if (ec) return fail(error, L"无法确定游戏的完整目录：" + game_root);
+    if (!root.has_filename() && root.has_relative_path()) root = root.parent_path();
+    const auto normalized_root = root.wstring();
+    const auto hook = root / L"SorceryFontHook";
+    if (GetFileAttributesW((hook / main_ini).c_str()) == INVALID_FILE_ATTRIBUTES && missing(GetLastError())) {
+        const installer::InstallPaths paths{normalized_root, {}, hook.wstring(), (root / L"backup").wstring()};
+        auto materialized = installer::ensure_user_config_materialized(paths);
+        if (!materialized.ok) return fail(error, std::move(materialized.error));
+    }
+    return save_manager_settings(normalized_root, settings, error);
 }
 
 bool load_default_manager_settings(const std::wstring& game_root, ManagerSettings& settings, std::wstring& error) {

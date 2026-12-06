@@ -704,6 +704,12 @@ bool RunManagerOperation(const EntryPaths& paths, EntryRole role, ManagerStage s
         result = install ? run_install_transaction(transaction_paths, manifest)
                          : repair_installation(transaction_paths, manifest);
     }
+    if (result.ok && role != EntryRole::uninstall) {
+        stage(window, L"正在检查玩家设置…");
+        auto config = ensure_user_config_materialized(transaction_paths);
+        failure = std::move(config.error);
+        return config.ok;
+    }
     failure = std::move(result.error);
     return result.ok;
 }

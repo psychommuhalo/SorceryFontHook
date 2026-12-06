@@ -35,6 +35,18 @@ struct ObbAssetBundle {
     DecodedImage flag_left;       // common.obb/choice-flag-left.ktx (PBGRA)
     DecodedImage flag_right;      // common.obb/choice-flag-right.ktx (PBGRA)
     DecodedImage linen_scrap;     // common.obb/canvas1.ktx (PBGRA)
+    float linen_scrap_pad_x_ratio{};  // Padding on one side / original texture width
+    float linen_scrap_pad_y_ratio{};  // Padding on one side / original texture height
+    DecodedImage canvas_highlight;
+    DecodedImage stitches;
+    DecodedImage toggle_track;
+    DecodedImage gem_blue;
+    DecodedImage gem_red;
+    DecodedImage gem_off;
+    DecodedImage brass_ring;
+    DecodedImage gold_medallion;
+    DecodedImage red_seal;
+    DecodedImage red_seal_hi;
     DecodedImage separator;       // common.obb/settings-menu-item-separator.png (PBGRA)
     DecodedImage feathered_map;   // s1.obb/S1_map.crn inked + Gaussian-blurred radial feather (PBGRA)
     std::vector<MonsterRef> monsters;  // All numeric illustrations in s1.obb & s2.obb
@@ -52,6 +64,11 @@ bool DecodeCrunchToBgra(std::span<const std::uint8_t> crn_bytes, std::uint32_t p
 
 // Convert straight BGRA32 in place to premultiplied BGRA32 (for Direct2D).
 void PremultiplyBgraInPlace(DecodedImage& img);
+
+// Add transparent padding and composite the image over its blurred alpha shadow in PBGRA.
+// Display dimensions still describe the unpadded artwork.
+void BakeSoftAlphaShadow(DecodedImage& img, int pad_px, int blur_radius,
+                         int offset_x, int offset_y, float peak_alpha);
 
 // Load runtime UI textures + monster catalog from the game's local OBB archives.
 // Missing OBBs simply leave the corresponding images empty so the UI degrades gracefully.

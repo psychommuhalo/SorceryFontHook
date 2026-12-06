@@ -70,6 +70,8 @@ struct GenerationTransactionResult {
     std::wstring error;
 };
 
+GenerationTransactionResult ensure_user_config_materialized(const InstallPaths& paths);
+
 struct PreparedGenerationArtifactResult {
     bool ok{};
     GenerationArtifact artifact;
