@@ -33,8 +33,8 @@ CI_FILES = ("SHA256SUMS.txt", release_lock.LOCK_FILE_NAME)
 _NATIVE_FILES = {
     "SorceryFontHook.dll": {"kernel32.dll", "api-ms-win-core-synch-l1-2-0.dll"},
     "SorceryFontHookLauncher.exe": {
-        "bcrypt.dll", "user32.dll", "d2d1.dll", "dwrite.dll", "dwmapi.dll",
-        "ole32.dll", "shell32.dll", "gdi32.dll", "kernel32.dll",
+        "bcrypt.dll", "comctl32.dll", "user32.dll", "d2d1.dll", "dwrite.dll",
+        "dwmapi.dll", "ole32.dll", "shell32.dll", "gdi32.dll", "kernel32.dll",
     },
     "SorceryFontHookUninstaller.exe": {"user32.dll", "kernel32.dll"},
 }
