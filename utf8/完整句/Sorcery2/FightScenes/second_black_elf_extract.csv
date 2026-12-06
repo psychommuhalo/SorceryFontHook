@@ -1,0 +1,460 @@
+﻿Sorcery2.second_black_elf.weakeningText.enemyWeak,"The Black Elf stumbles suddenly, drooling from the sides of his mouth."
+Sorcery2.second_black_elf.weakeningText.playerWeak,The other Black Elf claps and cheers as you weaken.
+Sorcery2.second_black_elf.failingText.enemyFailing,"'Stand still,' the creature pants. 'My blade is searching for you.' "
+Sorcery2.second_black_elf.failingText.playerFailing,The Black Elf giggles as you stumble to the floor of the tent.
+Sorcery2.second_black_elf.endText.victorious,"The Black Elf tumbles backwards into the pile of mattresses, either dead or unconscious - it is impossible to tell."
+Sorcery2.second_black_elf.endText.defeated,"You stagger and fall, and the Black Elf plunges his blade into your throat with a giggle of glee."
+Sorcery2.second_black_elf.situationContent.opening.plays.playerLines.strong.0.0,"You rush at him, madly swinging your own blade."
+Sorcery2.second_black_elf.situationContent.opening.plays.playerLines.weak.0.0,"You stab sharply forwards, hoping to take him by surprise."
+Sorcery2.second_black_elf.situationContent.opening.plays.playerLines.dodge.0.0,"You step back across the floor of the tent, cutting as you go."
+Sorcery2.second_black_elf.situationContent.opening.plays.playerLines.defend.0.0,You drop down into a low crouch. 
+Sorcery2.second_black_elf.situationContent.opening.plays.monsterLines.strong.0.0.0,"The Black Elf lumbers forward, crying murder! "
+Sorcery2.second_black_elf.situationContent.opening.plays.monsterLines.strong.0.0.1.then,You chop him brutally down.
+Sorcery2.second_black_elf.situationContent.opening.plays.monsterLines.strong.0.0.1.else.0.then,You repel his blow as best you can.
+Sorcery2.second_black_elf.situationContent.opening.plays.monsterLines.strong.0.0.1.else.0.else,His blade stings you.
+Sorcery2.second_black_elf.situationContent.opening.plays.monsterLines.weak.0.0.0,"Turning his blade across his body, he tumbles towards you. "
+Sorcery2.second_black_elf.situationContent.opening.plays.monsterLines.weak.0.0.1.then,You overpower him easily.
+Sorcery2.second_black_elf.situationContent.opening.plays.monsterLines.weak.0.0.1.else.0,The blow lands 
+Sorcery2.second_black_elf.situationContent.opening.plays.monsterLines.weak.0.0.1.else.1.then,on your defending blade
+Sorcery2.second_black_elf.situationContent.opening.plays.monsterLines.weak.0.0.1.else.1.else,painfully
+Sorcery2.second_black_elf.situationContent.opening.plays.monsterLines.weak.0.0.1.else.2,.
+Sorcery2.second_black_elf.situationContent.opening.plays.monsterLines.dodge.0.0,"The Black Elf drops back, sword moving out waspishly. He is smarter fighter than his fallen friend."
+Sorcery2.second_black_elf.situationContent.opening.plays.monsterLines.defend.0.0,"The Black Elf drops away, covering his body with the blade."
+Sorcery2.second_black_elf.situationContent.opening.formatStrings.0.0.0.0,The second Black Elf draws a short sword and cackles with glee. 
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0,dashes
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1,rushes
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.2,charges
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0,forwards
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1,towards you
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.5,", "
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.0,but you 
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.1.cycle.0,turn
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.1.cycle.1,deflect
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.1.cycle.2,push back
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.2, the 
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.3.cycle.0,force
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.3.cycle.1,impact
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.4, of the 
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.5.cycle.0,blow
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.5.cycle.1,attack
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.0.cycle.0,wasting
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.0.cycle.1,throwing
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.1, his energy 
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.2.sequence.0.0,against your 
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.2.sequence.0.1.cycle.0,defence
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.2.sequence.0.1.cycle.1,raised blade
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.7,.
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0,Foolishly
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1,Once again
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.1,", "
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.0,picks this moment to try and
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.1,chooses poorly to
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.2,tries to
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0,swing
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1,stroke
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.2,sweep
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.3,slice
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.7, his 
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.cycle.0,blade
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.cycle.1,sword
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.cycle.0,across your neck
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.cycle.1,through your veins
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.cycle.2,into your skull
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.11,. 
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.12.sequence.0,He slices through the cloth of the tent but does no more than nick your skin.
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,flicks out
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,stings with
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.2,lashes out
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.3,move quickly with
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3, his 
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,blade
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,sword
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5,", "
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.0,landing
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1,planting
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7, a 
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.cycle.0,waspish blow
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.cycle.1,passing cut
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.cycle.2,light slice
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.0,against
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.1,on
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11, your 
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.12.cycle.0,defences
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.12.cycle.1,raised sword
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.12.cycle.2,up-turned blade
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.13,.
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0.0,clambers back 
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0.1.sequence.0,across the piled mattresses
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1,drops back across the tent
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3,.
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.1, moves to the other side of the fire. 
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.sequence.0,"'Stranger,' he murmurs. 'You should have known better than to raise your sword to us."
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.0,hangs back
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.1,moves the other way
+Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.defend.2.0.3,.
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.0.0.0.0,You 
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,drop back
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,move away
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.2,circle away
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.3,shift
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.0,across the hut
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.1,across the mattresses
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.2,to the other side of the brazier
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.0.0.0.4,.  
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.1.0.0.0,You 
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,stay
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,remain
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0,low
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.1,down
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.2,crouched
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.1.0.0.4,.  
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.2.0.0.0,You 
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,bide your time
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,wait
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2.0,circle the tent 
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2.1.sequence.0,warily
+Sorcery2.second_black_elf.situationContent.playerDefends.formatStrings.2.0.0.2,.  
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.0,Charging forwards across the tent
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.1,Rushing forwards
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.1,", you "
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.0,swing
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.1,slice
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.0,sideways
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.1,downwards
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.2,"to one side,"
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.5, to 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0,split
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.1,cut
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.cycle.0.0,in 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.cycle.0.1.cycle.0,two
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.cycle.0.1.cycle.1,half
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.cycle.1.0,down 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.cycle.1.1.sequence.0,where he stands
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.11,.
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.0,Leaping across the brazier
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.1,Racing over the mattresses
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.2,Moving swiftly
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.1,", you "
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.2.cycle.0,bring
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.2.cycle.1,move
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.2.cycle.2,swing
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.3, your 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0,blade
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.1,sword
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.6.cycle.0,down
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.6.cycle.1,to bear
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.7, on the creature's skull.
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.0,The third Elf gasps in alarm as you
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.1,You
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.0,rush
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.1,leap
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.2,hurry
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.3," forward, "
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.0,swinging
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.1,aiming
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.2,delivering
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.5, a 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.6.cycle.0,powerful
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.6.cycle.1,strong
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.6.cycle.2,heavy
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.7, blow. 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,You 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,sting
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,lurch forward
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, for 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0,shoulder
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1,sword-arm
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.2,arm
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.3,groin
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.4,eye
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.6,.
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,You catch him wide-open 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.sequence.0,and off-balance
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.sequence.1,again
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.2,", and your blade "
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0,plunges deep
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1,sinks into his flesh
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.4,. 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.0,He gasps and his misty eyes thin to slits of pain.
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.1,He cannot take more of this.
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,His sword is 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.then," you come in below and knock him backwards into the wall of the tent. He almost loses his balance, but then regains his feet"
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.else,"not covering his body. You leap back, and blood follows your blade."
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,You 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,catch him as
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1,wait until
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2, he 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0,rushes in
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,swoops
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,close
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,near
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.6,. He is 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.0,knocked
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.1,sent
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.8, backwards
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.9.cycle.0, into the water
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.9.cycle.1,", reeling"
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.10,. 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.11.sequence.0,"'Lucky luck,' he whines; but you have scared him."
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,", but "
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.0,your opponent
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,has enough balance
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1,is cautious enough
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4, to 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.0,turn
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.1,catch
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.2,glide up
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.3,lean back
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6, and 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7.cycle.0,deflect
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7.cycle.1,rebuff
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7.cycle.2,knock aside
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.8, most of the 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.9.cycle.0,force of the
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.11.cycle.0,blow
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.11.cycle.1,impact
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.11.cycle.2,strike
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.12,.
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,", but the Elf "
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0,hurries
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.1,dashes
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.2,leans
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0,back
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1,away
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.4,", "
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.sequence.0,until he is on the far side of the tent.
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.sequence.1.0.cycle.0,out of your reach
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.sequence.1.0.cycle.1,where you cannot reach him
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.sequence.1.1,.
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.0.cycle.0,Quickly
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.0.cycle.1,Efficiently
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.0.cycle.2,Moving swiftly
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.1,", he "
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.cycle.0,whips
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.cycle.1,turns
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.cycle.2,snaps
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.4.cycle.0,his blade
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.4.cycle.1,his narrow sword
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.cycle.0,in front of his face
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.cycle.1,up to cover his body
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.7, and 
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.8.cycle.0,stops your blow
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.8.cycle.1,your blow is blocked
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.8.cycle.2,you can only catch him the smallest graze
+Sorcery2.second_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.9,.
+Sorcery2.second_black_elf.situationContent.playerLeads.formatStrings.1.0.0.0.cycle.0,You press your advantage.
+Sorcery2.second_black_elf.situationContent.playerLeads.formatStrings.1.0.0.0.cycle.1,Another attack.
+Sorcery2.second_black_elf.situationContent.playerLeads.formatStrings.1.0.0.0.cycle.2,You will not give up now.
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.0,Readying
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.1,Swinging
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.1, a 
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.0,heavy
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.1,massive
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.4.cycle.0,stroke
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.4.cycle.1,blow
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.5,", you leave yourself "
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.cycle.0,open
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.cycle.1,exposed
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.cycle.2,in danger
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.7,.
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.1.0.0,With your sword up and back you 
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.0,are off-balance
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.1,cannot cover yourself in time
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.strong.1.0.2,.
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.0,Sweeping
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.1,Cutting
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.2,Slashing
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.3,Pivoting
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.4,Thrusting
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.5,Lashing out
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.6,Arcing
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.0,wide
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.1,low
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.2,sideways
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.3, leaves you 
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.0,open
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.1,unprotected
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.2,undefended
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.3,vulnerable
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.5,.
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You 
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,lurch forward
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,strike
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.0,try to 
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.0,slice
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.1,cut
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.2, him from 
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.0,the left
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.1,the right
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.2,above
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2,", but "
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.0,he is 
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.0,stronger
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.1,more determined
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.0,it is 
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.0,too weak
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.1,easily overpowered
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,", and he "
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0,rushes
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1,leaps
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.2,charges madly
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.3,darts
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2," forwards, "
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0,blade arcing through the air
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1,sword flashing
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.0,", "
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.1.cycle.0,knocking you back
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.1.cycle.1,beating you down
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.1.cycle.2,getting past your sword
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.1.cycle.3,striking home
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5,.
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,", and he "
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.0,dives
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.1,charges
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2," forwards, "
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.0,his sword slashing through the air
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1,cutting sharply
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.2,going for your heart
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4,.
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,He 
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.sequence.0,leaps through the air only to land 
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.sequence.1,places
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2," a slight, stinging jab."
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,He 
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.sequence.0,"giggles, as he"
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2, places a quick sword-point on your skin.
+Sorcery2.second_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.2.0,"He nicks you, drawing blood."
+Sorcery2.second_black_elf.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.0.0.cycle.0,Then
+Sorcery2.second_black_elf.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.0.0.cycle.1,"A moment later,"
+Sorcery2.second_black_elf.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.0.2.cycle.0,everything changes
+Sorcery2.second_black_elf.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.0.2.cycle.1.1, is on you
+Sorcery2.second_black_elf.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.0.2.cycle.2,you are on the defensive
+Sorcery2.second_black_elf.situationContent.monsterLeads.formatStrings.0.0.0.1,. 
+Sorcery2.second_black_elf.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.0,bests you again
+Sorcery2.second_black_elf.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1,keeps coming
+Sorcery2.second_black_elf.situationContent.monsterLeads.formatStrings.1.0.0.3,. 
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0,"You reach down to steady yourself, but touch the brazier, scalding your hand!"
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.0,You tumble into the pile of straw-filled mattresses. The Elves laugh.
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1,"You trip over the body of the First Elf, but he doesn't seem to notice."
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,shrieks
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,screams
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.2,giggles madly
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.3, as blood 
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0.0,leaks onto 
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0.1.cycle.0,his shirt
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0.1.cycle.1,his tunic leg
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1,drips onto the surface of the river below him
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.5,.
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, is badly 
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,bruised
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,winded
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2,bleeding
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.0.0.3,.
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.0,He 
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.0,stumbles back onto the grass
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.1,trips over
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.2,is pushed back by the blow
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.2, and 
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.0,crawls away
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.1,pants for a moment
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.2,spits out a tooth
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.3,curses you
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.4, before 
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.cycle.0,getting up
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.cycle.1,standing again
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.cycle.2,rising
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.6,.
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.0.cycle.0,You hear a
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.0.cycle.1,His bones
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.0.cycle.2,There is a
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.2.cycle.0,crack
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.2.cycle.1,whimper
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.3, as your 
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.4.cycle.0,blade
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.4.cycle.1,stroke
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.6.cycle.0,hits
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.6.cycle.1,impacts
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.6.cycle.2,breaks across
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.7, his 
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.8.cycle.0,arm
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.8.cycle.1,back
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.8.cycle.2,leg
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.9,.
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.0,yelps
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.1,grimaces
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.2,grunts
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.3,gasps
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3,.
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.random.0,rubs
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.random.1,squeezes
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.random.2,clutches
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3, his 
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.random.0,arm
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.random.1,leg
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.random.2,chest
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.random.3,skull
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.random.4,midriff
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6.random.0,ruefully
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6.random.1,in pain
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.7,.
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.0,He 
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.then.0.random.0,grimaces
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.then.0.random.1,grunts in frustration
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.then.0.random.2,frowns
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.then.1,. 
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.then.2.random.0,You are mocking his pride
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.then.2.random.1,", his pride wounded"
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.else.0.random.0,grins
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.else.0.random.1,chuckles
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.else.0.random.2,breathes
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.else.0.random.3,mutters
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.else.1, with 
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.else.2.cycle.0,pleasure
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.else.2.cycle.1,relief
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.else.2.cycle.2,glee
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.else.4.sequence.0,at escaping mostly unharmed
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.else.4.sequence.1,", still in one piece"
+Sorcery2.second_black_elf.situationContent.damageCaused.plays.monsterLines.defend.0.0.2,.
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,raises
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,draws
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3, his blade 
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0,back
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1,upwards
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5,.
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,giggles
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,laughs at you
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,cackles
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.3,moans a little
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3, and 
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.sequence.0,makes a rude gesture with his fingers
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.sequence.1,beckons your forward
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.sequence.2,and stick two fingers into his nostrils as a sign of contempt
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.sequence.3,scratches the ground with the tip of his sword
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5,.
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,edges
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,circles
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,dodges
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.3,steps
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0,left
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1,right
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.2,back
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.3,up
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5,.
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1, is 
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,shivering and shaking
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,quivering where he stands
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2,visibly shaking
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.3,chattering to himself
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.4,murmuring and mumbling crazily
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3,.
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0,takes
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1,moves
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.2,shifts
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3, a 
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4.cycle.0,few quick steps
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4.cycle.1,short distance
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4.cycle.2,across the hut
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.6.cycle.0,backwards
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.6.cycle.1,away from you
+Sorcery2.second_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.7,.

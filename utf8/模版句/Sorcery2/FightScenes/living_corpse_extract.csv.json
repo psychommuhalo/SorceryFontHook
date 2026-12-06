@@ -1,0 +1,2200 @@
+[
+  {
+    "key": "Sorcery2.living_corpse.weakeningText.enemyWeak",
+    "original": "The Corpse wobbles in mid-air, arms crashing into legs. You have confused it.",
+    "translation": "腐尸在半空中摇晃，手臂和双腿相互碰撞纠缠。你成功干扰了它。",
+    "stage": 1,
+    "context": "例句：【The Corpse wobbles in mid-air, arms crashing into legs. You have confused it.】\n完整句子：The Corpse wobbles in mid-air, arms crashing into legs. You have confused it.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.weakeningText.playerWeak",
+    "original": "Dirty fingernails rake your side. You are bleeding heavily and your enemy is still coming.",
+    "translation": "肮脏的指甲抠烂了你的侧腹。你血流如注，而你的敌人仍在逼近。",
+    "stage": 1,
+    "context": "例句：【Dirty fingernails rake your side. You are bleeding heavily and your enemy is still coming.】\n完整句子：Dirty fingernails rake your side. You are bleeding heavily and your enemy is still coming.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.failingText.enemyFailing",
+    "original": "Tendons and ligaments are poking out from the Corpse's flesh. Can it feel pain? You cannot say.",
+    "translation": "肌腱和韧带从这具腐尸的皮肉中刺出。它能感觉到痛吗？你无从知晓。",
+    "stage": 1,
+    "context": "例句：【Tendons and ligaments are poking out from the Corpse's flesh. Can it feel pain? You cannot say.】\n完整句子：Tendons and ligaments are poking out from the Corpse's flesh. Can it feel pain? You cannot say.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.failingText.playerFailing",
+    "original": "You stagger backwards, pursued by the ragged head. You cannot take much more of this!",
+    "translation": "你踉跄后退，那颗残破的头颅紧追不舍。你快撑不住了！",
+    "stage": 1,
+    "context": "例句：【You stagger backwards, pursued by the ragged head. You cannot take much more of this!】\n完整句子：You stagger backwards, pursued by the ragged head. You cannot take much more of this!\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.endText.victorious",
+    "original": "Then your blade lands into the creature's brain. The head falls to the floor and the other limbs go limp in an instant.",
+    "translation": "紧接着，你的利刃劈开了这怪物的脑壳。头颅砸落在地，其余的断肢也瞬间瘫软下来。",
+    "stage": 1,
+    "context": "例句：【Then your blade lands into the creature's brain. The head falls to the floor and the other limbs go limp in an instant.】\n完整句子：Then your blade lands into the creature's brain. The head falls to the floor and the other limbs go limp in an instant.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.endText.defeated",
+    "original": "Then one of the legs catches you square in the lungs. You stagger back, falling over your own feet, straight into the outstretched claws of a hand. Fingernails disappear into your eyes…",
+    "translation": "紧接着，一条断腿结结实实地踹中了你的肺部。你踉跄后退，被自己的脚绊倒，径直撞向一只伸展着利爪的断手。那十指尖锐的指甲狠狠刺入你的双眼……",
+    "stage": 1,
+    "context": "例句：【Then one of the legs catches you square in the lungs. You stagger back, falling over your own feet, straight into the outstretched claws of a hand. Fingernails disappear into your eyes…】\n完整句子：Then one of the legs catches you square in the lungs. You stagger back, falling over your own feet, straight into the outstretched claws of a hand. Fingernails disappear into your eyes…\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.strong.0.0.__template__",
+    "original": "You raise your sword swiftly ⟦WastingEffortAsYour:01⟧.",
+    "translation": "你迅速举起长剑⟦WastingEffortAsYour:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦WastingEffortAsYour:01⟧ = {, wasting effort as your blow falls short|{and carve the thing out of the air|, but you leave yourself unprotected. The creature bites a chunk of flesh from your arm}}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.strong.0.0.1.then",
+    "original": ", wasting effort as your blow falls short",
+    "translation": "，却因攻击落空而白费力气",
+    "stage": 1,
+    "context": "例句：You raise your sword swiftly 【, wasting effort as your blow falls short】.\n完整句子：You raise your sword swiftly {, wasting effort as your blow falls short|and carve the thing out of the air|, but you leave yourself unprotected. The creature bites a chunk of flesh from your arm}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.opening.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦WastingEffortAsYour:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.then",
+    "original": "and carve the thing out of the air",
+    "translation": "，将这怪物从半空中斩落",
+    "stage": 1,
+    "context": "例句：You raise your sword swiftly 【and carve the thing out of the air】.\n完整句子：You raise your sword swiftly {, wasting effort as your blow falls short|and carve the thing out of the air|, but you leave yourself unprotected. The creature bites a chunk of flesh from your arm}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.opening.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦WastingEffortAsYour:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.else",
+    "original": ", but you leave yourself unprotected. The creature bites a chunk of flesh from your arm",
+    "translation": "，却也因此暴露了破绽。这怪物一口从你手臂上撕下了一块肉",
+    "stage": 1,
+    "context": "例句：You raise your sword swiftly 【, but you leave yourself unprotected. The creature bites a chunk of flesh from your arm】.\n完整句子：You raise your sword swiftly {, wasting effort as your blow falls short|and carve the thing out of the air|, but you leave yourself unprotected. The creature bites a chunk of flesh from your arm}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.opening.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦WastingEffortAsYour:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.weak.0.0.__template__",
+    "original": "You swing your sword with desperate haste. ⟦TheMonsterSnarlsAt:01⟧.",
+    "translation": "你绝望而仓促地挥舞长剑。⟦TheMonsterSnarlsAt:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterSnarlsAt:01⟧ = {The monster snarls at you|{The corpse dodges, coming for your eyes|It connects with a smell of rotting meat}}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.weak.0.0.1.then",
+    "original": "The monster snarls at you",
+    "translation": "这怪物冲你发出阵阵嘶吼",
+    "stage": 1,
+    "context": "例句：You swing your sword with desperate haste. 【The monster snarls at you】.\n完整句子：You swing your sword with desperate haste. {The monster snarls at you|The corpse dodges, coming for your eyes|It connects with a smell of rotting meat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.opening.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦TheMonsterSnarlsAt:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.weak.0.0.1.else.0.then",
+    "original": "The corpse dodges, coming for your eyes",
+    "translation": "腐尸闪身躲过，直取你的双眼",
+    "stage": 1,
+    "context": "例句：You swing your sword with desperate haste. 【The corpse dodges, coming for your eyes】.\n完整句子：You swing your sword with desperate haste. {The monster snarls at you|The corpse dodges, coming for your eyes|It connects with a smell of rotting meat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.opening.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦TheMonsterSnarlsAt:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.weak.0.0.1.else.0.else",
+    "original": "It connects with a smell of rotting meat",
+    "translation": "剑锋劈中目标，散发出一股腐肉的恶臭",
+    "stage": 1,
+    "context": "例句：You swing your sword with desperate haste. 【It connects with a smell of rotting meat】.\n完整句子：You swing your sword with desperate haste. {The monster snarls at you|The corpse dodges, coming for your eyes|It connects with a smell of rotting meat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.opening.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦TheMonsterSnarlsAt:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.dodge.0.0.__template__",
+    "original": "You dodge backwards, flicking your sword out in front of you. ⟦TheCorpseFloatsOut:01⟧.",
+    "translation": "你向后闪躲，顺势在身前舞动长剑。⟦TheCorpseFloatsOut:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheCorpseFloatsOut:01⟧ = {The corpse floats out of reach|{The corpse slaps you back|The corpse howls as the metal touches it}}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.dodge.0.0.1.then",
+    "original": "The corpse floats out of reach",
+    "translation": "腐尸漂浮着退出了攻击范围",
+    "stage": 1,
+    "context": "例句：You dodge backwards, flicking your sword out in front of you. 【The corpse floats out of reach】.\n完整句子：You dodge backwards, flicking your sword out in front of you. {The corpse floats out of reach|The corpse slaps you back|The corpse howls as the metal touches it}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.opening.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦TheCorpseFloatsOut:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.dodge.0.0.1.else.0.then",
+    "original": "The corpse slaps you back",
+    "translation": "腐尸一巴掌把你扇退",
+    "stage": 1,
+    "context": "例句：You dodge backwards, flicking your sword out in front of you. 【The corpse slaps you back】.\n完整句子：You dodge backwards, flicking your sword out in front of you. {The corpse floats out of reach|The corpse slaps you back|The corpse howls as the metal touches it}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.opening.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦TheCorpseFloatsOut:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.dodge.0.0.1.else.0.else",
+    "original": "The corpse howls as the metal touches it",
+    "translation": "冰冷的金属触及腐尸时，它发出了凄厉的嚎叫",
+    "stage": 1,
+    "context": "例句：You dodge backwards, flicking your sword out in front of you. 【The corpse howls as the metal touches it】.\n完整句子：You dodge backwards, flicking your sword out in front of you. {The corpse floats out of reach|The corpse slaps you back|The corpse howls as the metal touches it}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.opening.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦TheCorpseFloatsOut:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.defend.0.0.__template__",
+    "original": "You raise your ⟦Shield:01⟧ ⟦InReply:02⟧ and drop back across the street.",
+    "translation": "你举起⟦Shield:01⟧⟦InReply:02⟧，退向街道另一侧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Shield:01⟧ = {shield|sword}\n⟦InReply:02⟧ = {in reply,|∅}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.defend.0.0.1.then",
+    "original": "shield",
+    "translation": "盾牌",
+    "stage": 1,
+    "context": "例句：You raise your 【shield】 in reply, and drop back across the street.\n完整句子：You raise your {shield|sword} {in reply,} and drop back across the street.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.opening.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Shield:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.defend.0.0.1.else",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：You raise your 【sword】 in reply, and drop back across the street.\n完整句子：You raise your {shield|sword} {in reply,} and drop back across the street.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.opening.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Shield:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.defend.0.0.3.then",
+    "original": "in reply,",
+    "translation": "予以还击",
+    "stage": 1,
+    "context": "例句：You raise your shield 【in reply,】 and drop back across the street.\n完整句子：You raise your {shield|sword} {in reply,} and drop back across the street.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.opening.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦InReply:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.monsterLines.strong.0.0",
+    "original": "The corpse reaches for you, teeth snapping, legs kicking, fingernails going for your eyes.",
+    "translation": "腐尸向你扑来，上下颚咔咔作响，断腿胡乱踢踹，尖锐的指甲直抠你的双眼。",
+    "stage": 1,
+    "context": "例句：【The corpse reaches for you, teeth snapping, legs kicking, fingernails going for your eyes.】\n完整句子：The corpse reaches for you, teeth snapping, legs kicking, fingernails going for your eyes.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.monsterLines.weak.0.0",
+    "original": "The parts of the corpse try to surround you, with one leg attempting to throttle your neck.",
+    "translation": "腐尸的残肢断臂企图将你包围，其中一条断腿甚至试图勒住你的脖颈。",
+    "stage": 1,
+    "context": "例句：【The parts of the corpse try to surround you, with one leg attempting to throttle your neck.】\n完整句子：The parts of the corpse try to surround you, with one leg attempting to throttle your neck.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.monsterLines.dodge.0.0",
+    "original": "The head floats up to stare you in the eyes, while the leg aims a kick for your midriff.",
+    "translation": "那颗头颅浮上半空，死死盯着你的双眼，与此同时，一条断腿踹向你的腹部。",
+    "stage": 1,
+    "context": "例句：【The head floats up to stare you in the eyes, while the leg aims a kick for your midriff.】\n完整句子：The head floats up to stare you in the eyes, while the leg aims a kick for your midriff.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.monsterLines.defend.0.0",
+    "original": "The corpse floats back, torso coming up to protect the head.",
+    "translation": "腐尸漂浮着后退，无头躯干升起以护住它的头颅。",
+    "stage": 1,
+    "context": "例句：【The corpse floats back, torso coming up to protect the head.】\n完整句子：The corpse floats back, torso coming up to protect the head.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.formatStrings.0.0.0.__template__",
+    "original": "⟦MONSTERTEXT:01⟧ ⟦PLAYERTEXT:02⟧",
+    "translation": "⟦MONSTERTEXT:01⟧⟦PLAYERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MONSTERTEXT:01⟧ = [MONSTER TEXT]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.__template__",
+    "original": "⟦TheMonster:01⟧ hovers forward in a sudden flurry of hair and dead skin. You fall over yourself trying to escape its reach.",
+    "translation": "⟦TheMonster:01⟧伴着一阵飞舞的乱发与死皮突然向前扑来。你为了躲避它的攻击，慌乱中摔了个四脚朝天。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Makes:02⟧ a ⟦Terrifying:03⟧ ⟦Bite:04⟧, but you ⟦KeepYourselfCalmAnd:05⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Makes:02⟧一次⟦Terrifying:03⟧⟦Bite:04⟧，但你⟦KeepYourselfCalmAnd:05⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Makes:02⟧ = {makes|attempts}\n⟦Terrifying:03⟧ = {terrifying|∅}\n⟦Bite:04⟧ = {bite|kick|strangle}\n⟦KeepYourselfCalmAnd:05⟧ = {keep yourself calm and knock it back with your sword|keep yourself {safe|covered} {as best you can|∅}}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.2.cycle.0",
+    "original": "makes",
+    "translation": "发动了",
+    "stage": 1,
+    "context": "例句：[The monster] 【makes】 a terrifying bite, but you keep yourself calm and knock it back with your sword.\n完整句子：{[The monster] hovers forward in a sudden flurry of hair and dead skin. You fall over yourself trying to escape its reach.|[The monster] {makes|attempts} a {terrifying|∅} {bite|kick|strangle}, but you {keep yourself calm and knock it back with your sword|keep yourself {safe|covered} {as best you can|∅}}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.__template__\n所属槽位：⟦Makes:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.2.cycle.1",
+    "original": "attempts",
+    "translation": "企图发动",
+    "stage": 1,
+    "context": "例句：[The monster] 【attempts】 a terrifying bite, but you keep yourself calm and knock it back with your sword.\n完整句子：{[The monster] hovers forward in a sudden flurry of hair and dead skin. You fall over yourself trying to escape its reach.|[The monster] {makes|attempts} a {terrifying|∅} {bite|kick|strangle}, but you {keep yourself calm and knock it back with your sword|keep yourself {safe|covered} {as best you can|∅}}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.__template__\n所属槽位：⟦Makes:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.4.cycle.0",
+    "original": "terrifying",
+    "translation": "骇人的",
+    "stage": 1,
+    "context": "例句：[The monster] makes a 【terrifying】 bite, but you keep yourself calm and knock it back with your sword.\n完整句子：{[The monster] hovers forward in a sudden flurry of hair and dead skin. You fall over yourself trying to escape its reach.|[The monster] {makes|attempts} a {terrifying|∅} {bite|kick|strangle}, but you {keep yourself calm and knock it back with your sword|keep yourself {safe|covered} {as best you can|∅}}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.__template__\n所属槽位：⟦Terrifying:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.6.cycle.0",
+    "original": "bite",
+    "translation": "撕咬",
+    "stage": 1,
+    "context": "例句：[The monster] makes a terrifying 【bite】, but you keep yourself calm and knock it back with your sword.\n完整句子：{[The monster] hovers forward in a sudden flurry of hair and dead skin. You fall over yourself trying to escape its reach.|[The monster] {makes|attempts} a {terrifying|∅} {bite|kick|strangle}, but you {keep yourself calm and knock it back with your sword|keep yourself {safe|covered} {as best you can|∅}}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.__template__\n所属槽位：⟦Bite:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.6.cycle.1",
+    "original": "kick",
+    "translation": "踢踹",
+    "stage": 1,
+    "context": "例句：[The monster] makes a terrifying 【kick】, but you keep yourself calm and knock it back with your sword.\n完整句子：{[The monster] hovers forward in a sudden flurry of hair and dead skin. You fall over yourself trying to escape its reach.|[The monster] {makes|attempts} a {terrifying|∅} {bite|kick|strangle}, but you {keep yourself calm and knock it back with your sword|keep yourself {safe|covered} {as best you can|∅}}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.__template__\n所属槽位：⟦Bite:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.6.cycle.2",
+    "original": "strangle",
+    "translation": "勒绞",
+    "stage": 1,
+    "context": "例句：[The monster] makes a terrifying 【strangle】, but you keep yourself calm and knock it back with your sword.\n完整句子：{[The monster] hovers forward in a sudden flurry of hair and dead skin. You fall over yourself trying to escape its reach.|[The monster] {makes|attempts} a {terrifying|∅} {bite|kick|strangle}, but you {keep yourself calm and knock it back with your sword|keep yourself {safe|covered} {as best you can|∅}}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.__template__\n所属槽位：⟦Bite:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.sequence.0",
+    "original": "keep yourself calm and knock it back with your sword",
+    "translation": "强作镇定，挥剑把它击退",
+    "stage": 1,
+    "context": "例句：[The monster] makes a terrifying bite, but you 【keep yourself calm and knock it back with your sword】.\n完整句子：{[The monster] hovers forward in a sudden flurry of hair and dead skin. You fall over yourself trying to escape its reach.|[The monster] {makes|attempts} a {terrifying|∅} {bite|kick|strangle}, but you {keep yourself calm and knock it back with your sword|keep yourself {safe|covered} {as best you can|∅}}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.__template__\n所属槽位：⟦KeepYourselfCalmAnd:05⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.sequence.1.__template__",
+    "original": "keep yourself ⟦Safe:01⟧ ⟦AsBestYouCan:02⟧",
+    "translation": "⟦AsBestYouCan:02⟧⟦Safe:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Safe:01⟧ = {safe|covered}\n⟦AsBestYouCan:02⟧ = {as best you can|∅}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.sequence.1.1.cycle.0",
+    "original": "safe",
+    "translation": "护得自己周全",
+    "stage": 1,
+    "context": "例句：[The monster] makes a terrifying bite, but you keep yourself 【safe】 as best you can.\n完整句子：{[The monster] hovers forward in a sudden flurry of hair and dead skin. You fall over yourself trying to escape its reach.|[The monster] {makes|attempts} a {terrifying|∅} {bite|kick|strangle}, but you {keep yourself calm and knock it back with your sword|keep yourself {safe|covered} {as best you can|∅}}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.sequence.1.__template__\n所属槽位：⟦Safe:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.sequence.1.1.cycle.1",
+    "original": "covered",
+    "translation": "做出了防御",
+    "stage": 1,
+    "context": "例句：[The monster] makes a terrifying bite, but you keep yourself 【covered】 as best you can.\n完整句子：{[The monster] hovers forward in a sudden flurry of hair and dead skin. You fall over yourself trying to escape its reach.|[The monster] {makes|attempts} a {terrifying|∅} {bite|kick|strangle}, but you {keep yourself calm and knock it back with your sword|keep yourself {safe|covered} {as best you can|∅}}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.sequence.1.__template__\n所属槽位：⟦Safe:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.sequence.1.3.sequence.0",
+    "original": "as best you can",
+    "translation": "尽你所能地",
+    "stage": 1,
+    "context": "例句：[The monster] makes a terrifying bite, but you keep yourself safe 【as best you can】.\n完整句子：{[The monster] hovers forward in a sudden flurry of hair and dead skin. You fall over yourself trying to escape its reach.|[The monster] {makes|attempts} a {terrifying|∅} {bite|kick|strangle}, but you {keep yourself calm and knock it back with your sword|keep yourself {safe|covered} {as best you can|∅}}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.sequence.1.__template__\n所属槽位：⟦AsBestYouCan:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Lunges:02⟧, ⟦LegsFlyingUpEither:03⟧. ⟦ItsFingersCurlAnd:04⟧ ⟦ButYouHangBack:05⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Lunges:02⟧，⟦LegsFlyingUpEither:03⟧。⟦ItsFingersCurlAnd:04⟧⟦ButYouHangBack:05⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Lunges:02⟧ = {lunges|leers forward|bites and claws}\n⟦LegsFlyingUpEither:03⟧ = {legs flying up either side to squash your skull|detached head barrelling into your stomach|snarling a smile of dead teeth|{going for your throat|vicious}}\n⟦ItsFingersCurlAnd:04⟧ = {Its fingers curl and claw as they reach for you.|∅}\n⟦ButYouHangBack:05⟧ = {But you {hang back|lean back}|∅}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "lunges",
+    "translation": "猛扑而来",
+    "stage": 1,
+    "context": "例句：[The monster] 【lunges】, legs flying up either side to squash your skull. Its fingers curl and claw as they reach for you. But you hang back.\n完整句子：[The monster] {lunges|leers forward|bites and claws}, {legs flying up either side to squash your skull|detached head barrelling into your stomach|snarling a smile of dead teeth|going for your throat|vicious}. {Its fingers curl and claw as they reach for you.|∅} {But you {hang back|lean back}|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Lunges:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "leers forward",
+    "translation": "向前逼近",
+    "stage": 1,
+    "context": "例句：[The monster] 【leers forward】, legs flying up either side to squash your skull. Its fingers curl and claw as they reach for you. But you hang back.\n完整句子：[The monster] {lunges|leers forward|bites and claws}, {legs flying up either side to squash your skull|detached head barrelling into your stomach|snarling a smile of dead teeth|going for your throat|vicious}. {Its fingers curl and claw as they reach for you.|∅} {But you {hang back|lean back}|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Lunges:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.2",
+    "original": "bites and claws",
+    "translation": "撕咬抓挠着",
+    "stage": 1,
+    "context": "例句：[The monster] 【bites and claws】, legs flying up either side to squash your skull. Its fingers curl and claw as they reach for you. But you hang back.\n完整句子：[The monster] {lunges|leers forward|bites and claws}, {legs flying up either side to squash your skull|detached head barrelling into your stomach|snarling a smile of dead teeth|going for your throat|vicious}. {Its fingers curl and claw as they reach for you.|∅} {But you {hang back|lean back}|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Lunges:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.0",
+    "original": "legs flying up either side to squash your skull",
+    "translation": "两条断腿从两侧飞起，企图夹碎你的头骨",
+    "stage": 1,
+    "context": "例句：[The monster] lunges, 【legs flying up either side to squash your skull】. Its fingers curl and claw as they reach for you. But you hang back.\n完整句子：[The monster] {lunges|leers forward|bites and claws}, {legs flying up either side to squash your skull|detached head barrelling into your stomach|snarling a smile of dead teeth|going for your throat|vicious}. {Its fingers curl and claw as they reach for you.|∅} {But you {hang back|lean back}|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LegsFlyingUpEither:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.1",
+    "original": "detached head barrelling into your stomach",
+    "translation": "那颗游离的头颅如炮弹般撞向你的腹部",
+    "stage": 1,
+    "context": "例句：[The monster] lunges, 【detached head barrelling into your stomach】. Its fingers curl and claw as they reach for you. But you hang back.\n完整句子：[The monster] {lunges|leers forward|bites and claws}, {legs flying up either side to squash your skull|detached head barrelling into your stomach|snarling a smile of dead teeth|going for your throat|vicious}. {Its fingers curl and claw as they reach for you.|∅} {But you {hang back|lean back}|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LegsFlyingUpEither:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.2",
+    "original": "snarling a smile of dead teeth",
+    "translation": "咧开满嘴死气沉沉的牙齿咆哮着",
+    "stage": 1,
+    "context": "例句：[The monster] lunges, 【snarling a smile of dead teeth】. Its fingers curl and claw as they reach for you. But you hang back.\n完整句子：[The monster] {lunges|leers forward|bites and claws}, {legs flying up either side to squash your skull|detached head barrelling into your stomach|snarling a smile of dead teeth|going for your throat|vicious}. {Its fingers curl and claw as they reach for you.|∅} {But you {hang back|lean back}|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LegsFlyingUpEither:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.3.0.cycle.0",
+    "original": "going for your throat",
+    "translation": "直取你的咽喉",
+    "stage": 1,
+    "context": "例句：[The monster] lunges, 【going for your throat】. Its fingers curl and claw as they reach for you. But you hang back.\n完整句子：[The monster] {lunges|leers forward|bites and claws}, {legs flying up either side to squash your skull|detached head barrelling into your stomach|snarling a smile of dead teeth|going for your throat|vicious}. {Its fingers curl and claw as they reach for you.|∅} {But you {hang back|lean back}|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LegsFlyingUpEither:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.3.0.cycle.1",
+    "original": "vicious",
+    "translation": "攻势极其凶狠",
+    "stage": 1,
+    "context": "例句：[The monster] lunges, 【vicious】. Its fingers curl and claw as they reach for you. But you hang back.\n完整句子：[The monster] {lunges|leers forward|bites and claws}, {legs flying up either side to squash your skull|detached head barrelling into your stomach|snarling a smile of dead teeth|going for your throat|vicious}. {Its fingers curl and claw as they reach for you.|∅} {But you {hang back|lean back}|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LegsFlyingUpEither:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.sequence.0",
+    "original": "Its fingers curl and claw as they reach for you.",
+    "translation": "它向你伸出双手，十指扭曲成利爪。",
+    "stage": 1,
+    "context": "例句：[The monster] lunges, legs flying up either side to squash your skull. 【Its fingers curl and claw as they reach for you.】 But you hang back.\n完整句子：[The monster] {lunges|leers forward|bites and claws}, {legs flying up either side to squash your skull|detached head barrelling into your stomach|snarling a smile of dead teeth|going for your throat|vicious}. {Its fingers curl and claw as they reach for you.|∅} {But you {hang back|lean back}|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦ItsFingersCurlAnd:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.cycle.0.__template__",
+    "original": "But you ⟦HangBack:01⟧",
+    "translation": "但你⟦HangBack:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦HangBack:01⟧ = {hang back|lean back}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.cycle.0.1.cycle.0",
+    "original": "hang back",
+    "translation": "退缩了",
+    "stage": 1,
+    "context": "例句：[The monster] lunges, legs flying up either side to squash your skull. Its fingers curl and claw as they reach for you. But you 【hang back】.\n完整句子：[The monster] {lunges|leers forward|bites and claws}, {legs flying up either side to squash your skull|detached head barrelling into your stomach|snarling a smile of dead teeth|going for your throat|vicious}. {Its fingers curl and claw as they reach for you.|∅} {But you {hang back|lean back}|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.cycle.0.__template__\n所属槽位：⟦HangBack:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.cycle.0.1.cycle.1",
+    "original": "lean back",
+    "translation": "后仰避开了",
+    "stage": 1,
+    "context": "例句：[The monster] lunges, legs flying up either side to squash your skull. Its fingers curl and claw as they reach for you. But you 【lean back】.\n完整句子：[The monster] {lunges|leers forward|bites and claws}, {legs flying up either side to squash your skull|detached head barrelling into your stomach|snarling a smile of dead teeth|going for your throat|vicious}. {Its fingers curl and claw as they reach for you.|∅} {But you {hang back|lean back}|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.cycle.0.__template__\n所属槽位：⟦HangBack:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Bites:02⟧ at you ⟦Manically:03⟧. ⟦PassersByOnThe:04⟧",
+    "translation": "⟦TheMonster:01⟧⟦Bites:02⟧，⟦Manically:03⟧。⟦PassersByOnThe:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Bites:02⟧ = {bites|grasps|kicks}\n⟦Manically:03⟧ = {manically|with a terrible grin|grunting and groaning}\n⟦PassersByOnThe:04⟧ = {Passers-by on the street are stopping to watch in horror.|∅}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "bites",
+    "translation": "疯癫狂乱",
+    "stage": 1,
+    "context": "例句：[The monster] 【bites】 at you manically. Passers-by on the street are stopping to watch in horror.\n完整句子：[The monster] {bites|grasps|kicks} at you {manically|with a terrible grin|grunting and groaning}. {Passers-by on the street are stopping to watch in horror.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Bites:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "grasps",
+    "translation": "带着骇人的惨笑",
+    "stage": 1,
+    "context": "例句：[The monster] 【grasps】 at you manically. Passers-by on the street are stopping to watch in horror.\n完整句子：[The monster] {bites|grasps|kicks} at you {manically|with a terrible grin|grunting and groaning}. {Passers-by on the street are stopping to watch in horror.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Bites:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.2",
+    "original": "kicks",
+    "translation": "发出阵阵痛苦的呻吟",
+    "stage": 1,
+    "context": "例句：[The monster] 【kicks】 at you manically. Passers-by on the street are stopping to watch in horror.\n完整句子：[The monster] {bites|grasps|kicks} at you {manically|with a terrible grin|grunting and groaning}. {Passers-by on the street are stopping to watch in horror.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Bites:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0",
+    "original": "manically",
+    "translation": "撕咬着你",
+    "stage": 1,
+    "context": "例句：[The monster] bites at you 【manically】. Passers-by on the street are stopping to watch in horror.\n完整句子：[The monster] {bites|grasps|kicks} at you {manically|with a terrible grin|grunting and groaning}. {Passers-by on the street are stopping to watch in horror.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Manically:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1",
+    "original": "with a terrible grin",
+    "translation": "抓挠着你",
+    "stage": 1,
+    "context": "例句：[The monster] bites at you 【with a terrible grin】. Passers-by on the street are stopping to watch in horror.\n完整句子：[The monster] {bites|grasps|kicks} at you {manically|with a terrible grin|grunting and groaning}. {Passers-by on the street are stopping to watch in horror.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Manically:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.2",
+    "original": "grunting and groaning",
+    "translation": "踢踹着你",
+    "stage": 1,
+    "context": "例句：[The monster] bites at you 【grunting and groaning】. Passers-by on the street are stopping to watch in horror.\n完整句子：[The monster] {bites|grasps|kicks} at you {manically|with a terrible grin|grunting and groaning}. {Passers-by on the street are stopping to watch in horror.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Manically:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.sequence.0",
+    "original": "Passers-by on the street are stopping to watch in horror.",
+    "translation": "街上的行人纷纷停下脚步，惊恐地注视着这一幕。",
+    "stage": 1,
+    "context": "例句：[The monster] bites at you manically. 【Passers-by on the street are stopping to watch in horror.】\n完整句子：[The monster] {bites|grasps|kicks} at you {manically|with a terrible grin|grunting and groaning}. {Passers-by on the street are stopping to watch in horror.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦PassersByOnThe:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Circles:02⟧ ⟦TheOtherWay:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Circles:02⟧⟦TheOtherWay:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Circles:02⟧ = {circles|shifts|weaves}\n⟦TheOtherWay:03⟧ = {the other way|across the street|away over the gutter}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0",
+    "original": "circles",
+    "translation": "绕行着",
+    "stage": 1,
+    "context": "例句：[The monster] 【circles】 the other way.\n完整句子：[The monster] {circles|shifts|weaves} {the other way|across the street|away over the gutter}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Circles:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1",
+    "original": "shifts",
+    "translation": "移动着",
+    "stage": 1,
+    "context": "例句：[The monster] 【shifts】 the other way.\n完整句子：[The monster] {circles|shifts|weaves} {the other way|across the street|away over the gutter}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Circles:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.2",
+    "original": "weaves",
+    "translation": "迂回穿梭着",
+    "stage": 1,
+    "context": "例句：[The monster] 【weaves】 the other way.\n完整句子：[The monster] {circles|shifts|weaves} {the other way|across the street|away over the gutter}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Circles:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0",
+    "original": "the other way",
+    "translation": "退向另一侧",
+    "stage": 1,
+    "context": "例句：[The monster] circles 【the other way】.\n完整句子：[The monster] {circles|shifts|weaves} {the other way|across the street|away over the gutter}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦TheOtherWay:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1",
+    "original": "across the street",
+    "translation": "穿过街道",
+    "stage": 1,
+    "context": "例句：[The monster] circles 【across the street】.\n完整句子：[The monster] {circles|shifts|weaves} {the other way|across the street|away over the gutter}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦TheOtherWay:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.2",
+    "original": "away over the gutter",
+    "translation": "越过排水沟飘远",
+    "stage": 1,
+    "context": "例句：[The monster] circles 【away over the gutter】.\n完整句子：[The monster] {circles|shifts|weaves} {the other way|across the street|away over the gutter}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦TheOtherWay:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦FloatsDown:02⟧ ⟦Opposite:03⟧ you⟦Waiting:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦FloatsDown:02⟧⟦Opposite:03⟧，⟦Waiting:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦FloatsDown:02⟧ = {floats down|hovers low}\n⟦Opposite:03⟧ = {opposite|away from}\n⟦Waiting:04⟧ = {, waiting|, circling like a swarm of bees|∅}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0",
+    "original": "floats down",
+    "translation": "在你的正前方",
+    "stage": 1,
+    "context": "例句：[The monster] 【floats down】 opposite you, waiting.\n完整句子：[The monster] {floats down|hovers low} {opposite|away from} you{, waiting|, circling like a swarm of bees|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦FloatsDown:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1",
+    "original": "hovers low",
+    "translation": "在远离你的地方",
+    "stage": 1,
+    "context": "例句：[The monster] 【hovers low】 opposite you, waiting.\n完整句子：[The monster] {floats down|hovers low} {opposite|away from} you{, waiting|, circling like a swarm of bees|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦FloatsDown:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.0",
+    "original": "opposite",
+    "translation": "缓缓降下",
+    "stage": 1,
+    "context": "例句：[The monster] floats down 【opposite】 you, waiting.\n完整句子：[The monster] {floats down|hovers low} {opposite|away from} you{, waiting|, circling like a swarm of bees|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Opposite:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.1",
+    "original": "away from",
+    "translation": "低空盘旋",
+    "stage": 1,
+    "context": "例句：[The monster] floats down 【away from】 you, waiting.\n完整句子：[The monster] {floats down|hovers low} {opposite|away from} you{, waiting|, circling like a swarm of bees|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Opposite:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.6.sequence.0",
+    "original": ", waiting",
+    "translation": "静静地等待着",
+    "stage": 1,
+    "context": "例句：[The monster] floats down opposite you【, waiting】.\n完整句子：[The monster] {floats down|hovers low} {opposite|away from} you{, waiting|, circling like a swarm of bees|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Waiting:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.6.sequence.1",
+    "original": ", circling like a swarm of bees",
+    "translation": "如同蜂群般环绕飞舞",
+    "stage": 1,
+    "context": "例句：[The monster] floats down opposite you【, circling like a swarm of bees】.\n完整句子：[The monster] {floats down|hovers low} {opposite|away from} you{, waiting|, circling like a swarm of bees|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Waiting:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.__template__",
+    "original": "You ⟦DropBack:01⟧, raising your ⟦Shield:02⟧ ⟦ToProtectYourBody:03⟧.  ⟦MONSTERTEXT:04⟧",
+    "translation": "你⟦DropBack:01⟧，举起你的⟦Shield:02⟧⟦ToProtectYourBody:03⟧。⟦MONSTERTEXT:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦DropBack:01⟧ = {drop back|edge away {across the cobbles|∅}}\n⟦Shield:02⟧ = {shield|sword}\n⟦ToProtectYourBody:03⟧ = {to protect your body|∅}\n⟦MONSTERTEXT:04⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0",
+    "original": "drop back",
+    "translation": "向后退去",
+    "stage": 1,
+    "context": "例句：You 【drop back】, raising your shield to protect your body.  [MONSTER TEXT]You circle away from [the monster]. [MONSTER TEXT]\n完整句子：You {drop back|edge away {across the cobbles|∅}}, raising your {shield|sword} {to protect your body|∅}.  [MONSTER TEXT]You {circle away from|pace around} [the monster]. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦DropBack:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1.__template__",
+    "original": "edge away ⟦AcrossTheCobbles:01⟧",
+    "translation": "缓缓拉开距离⟦AcrossTheCobbles:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦AcrossTheCobbles:01⟧ = {across the cobbles|∅}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1.1.sequence.0",
+    "original": "across the cobbles",
+    "translation": "，沿着鹅卵石路",
+    "stage": 1,
+    "context": "例句：You edge away 【across the cobbles】, raising your shield to protect your body.  [MONSTER TEXT]You circle away from [the monster]. [MONSTER TEXT]\n完整句子：You {drop back|edge away {across the cobbles|∅}}, raising your {shield|sword} {to protect your body|∅}.  [MONSTER TEXT]You {circle away from|pace around} [the monster]. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1.__template__\n所属槽位：⟦AcrossTheCobbles:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.3.then",
+    "original": "shield",
+    "translation": "盾牌",
+    "stage": 1,
+    "context": "例句：You drop back, raising your 【shield】 to protect your body.  [MONSTER TEXT]You circle away from [the monster]. [MONSTER TEXT]\n完整句子：You {drop back|edge away {across the cobbles|∅}}, raising your {shield|sword} {to protect your body|∅}.  [MONSTER TEXT]You {circle away from|pace around} [the monster]. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦Shield:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.3.else",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：You drop back, raising your 【sword】 to protect your body.  [MONSTER TEXT]You circle away from [the monster]. [MONSTER TEXT]\n完整句子：You {drop back|edge away {across the cobbles|∅}}, raising your {shield|sword} {to protect your body|∅}.  [MONSTER TEXT]You {circle away from|pace around} [the monster]. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦Shield:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.5.sequence.0",
+    "original": "to protect your body",
+    "translation": "以护住躯干",
+    "stage": 1,
+    "context": "例句：You drop back, raising your shield 【to protect your body】.  [MONSTER TEXT]You circle away from [the monster]. [MONSTER TEXT]\n完整句子：You {drop back|edge away {across the cobbles|∅}}, raising your {shield|sword} {to protect your body|∅}.  [MONSTER TEXT]You {circle away from|pace around} [the monster]. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦ToProtectYourBody:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.1.0.__template__",
+    "original": "You ⟦CircleAwayFrom:01⟧ ⟦TheMonster:02⟧. ⟦MONSTERTEXT:03⟧",
+    "translation": "你⟦CircleAwayFrom:01⟧⟦TheMonster:02⟧踱步。⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦CircleAwayFrom:01⟧ = {circle away from|pace around}\n⟦TheMonster:02⟧ = [the monster]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0",
+    "original": "circle away from",
+    "translation": "绕开",
+    "stage": 1,
+    "context": "例句：You drop back, raising your shield to protect your body.  [MONSTER TEXT]You 【circle away from】 [the monster]. [MONSTER TEXT]\n完整句子：You {drop back|edge away {across the cobbles|∅}}, raising your {shield|sword} {to protect your body|∅}.  [MONSTER TEXT]You {circle away from|pace around} [the monster]. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.1.0.__template__\n所属槽位：⟦CircleAwayFrom:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1",
+    "original": "pace around",
+    "translation": "围着",
+    "stage": 1,
+    "context": "例句：You drop back, raising your shield to protect your body.  [MONSTER TEXT]You 【pace around】 [the monster]. [MONSTER TEXT]\n完整句子：You {drop back|edge away {across the cobbles|∅}}, raising your {shield|sword} {to protect your body|∅}.  [MONSTER TEXT]You {circle away from|pace around} [the monster]. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.1.0.__template__\n所属槽位：⟦CircleAwayFrom:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.1.0.0.__template__",
+    "original": "You stay ⟦Low:01⟧.  ⟦MONSTERTEXT:02⟧",
+    "translation": "你保持着⟦Low:01⟧。⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Low:01⟧ = {low|down|ready|poised}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0",
+    "original": "low",
+    "translation": "低姿态",
+    "stage": 1,
+    "context": "例句：You stay 【low】.  [MONSTER TEXT]\n完整句子：You stay {low|down|ready|poised}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1",
+    "original": "down",
+    "translation": "低位蹲伏",
+    "stage": 1,
+    "context": "例句：You stay 【down】.  [MONSTER TEXT]\n完整句子：You stay {low|down|ready|poised}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.2",
+    "original": "ready",
+    "translation": "随时待发的戒备",
+    "stage": 1,
+    "context": "例句：You stay 【ready】.  [MONSTER TEXT]\n完整句子：You stay {low|down|ready|poised}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.3",
+    "original": "poised",
+    "translation": "蓄势待发的姿势",
+    "stage": 1,
+    "context": "例句：You stay 【poised】.  [MONSTER TEXT]\n完整句子：You stay {low|down|ready|poised}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.2.0.0.__template__",
+    "original": "You ⟦BideYourTime:01⟧.  ⟦MONSTERTEXT:02⟧",
+    "translation": "你⟦BideYourTime:01⟧。⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦BideYourTime:01⟧ = {bide your time|wait|circle around [the monster]}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0",
+    "original": "bide your time",
+    "translation": "静候良机",
+    "stage": 1,
+    "context": "例句：You 【bide your time】.  [MONSTER TEXT]\n完整句子：You {bide your time|wait|circle around [the monster]}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦BideYourTime:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1",
+    "original": "wait",
+    "translation": "按兵不动",
+    "stage": 1,
+    "context": "例句：You 【wait】.  [MONSTER TEXT]\n完整句子：You {bide your time|wait|circle around [the monster]}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦BideYourTime:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2.__template__",
+    "original": "circle around ⟦TheMonster:01⟧",
+    "translation": "游移环伺着⟦TheMonster:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.strong.0.0",
+    "original": "You swing hard.",
+    "translation": "你用力挥剑。",
+    "stage": 1,
+    "context": "例句：【You swing hard.】\n完整句子：You swing hard.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.strong.1.0",
+    "original": "You chop with your sword.",
+    "translation": "你挥剑劈砍。",
+    "stage": 1,
+    "context": "例句：【You chop with your sword.】\n完整句子：You chop with your sword.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.strong.2.0",
+    "original": "You wield your sword like a meat cleaver.",
+    "translation": "你把长剑抡得像把剁肉刀。",
+    "stage": 1,
+    "context": "例句：【You wield your sword like a meat cleaver.】\n完整句子：You wield your sword like a meat cleaver.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.strong.3.0",
+    "original": "You bring your sword down.",
+    "translation": "你一剑劈下。",
+    "stage": 1,
+    "context": "例句：【You bring your sword down.】\n完整句子：You bring your sword down.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.weak.0.0",
+    "original": "You aim a blow for its head.",
+    "translation": "你瞄准它的头颅一击。",
+    "stage": 1,
+    "context": "例句：【You aim a blow for its head.】\n完整句子：You aim a blow for its head.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.weak.1.0",
+    "original": "You chop at its legs.",
+    "translation": "你砍向它的双腿。",
+    "stage": 1,
+    "context": "例句：【You chop at its legs.】\n完整句子：You chop at its legs.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.weak.2.0",
+    "original": "You slice for its heart.",
+    "translation": "你挥剑直取它的心脏。",
+    "stage": 1,
+    "context": "例句：【You slice for its heart.】\n完整句子：You slice for its heart.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.weak.3.0",
+    "original": "You swing your blade fast.",
+    "translation": "你出剑如风。",
+    "stage": 1,
+    "context": "例句：【You swing your blade fast.】\n完整句子：You swing your blade fast.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "You ⟦Rush:01⟧ forward ⟦AndStab:02⟧.",
+    "translation": "你向前⟦Rush:01⟧，⟦AndStab:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Rush:01⟧ = {rush|hurry}\n⟦AndStab:02⟧ = {and stab|, lunging}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0",
+    "original": "rush",
+    "translation": "猛冲",
+    "stage": 1,
+    "context": "例句：You 【rush】 forward and stab.\n完整句子：You {rush|hurry} forward {and stab|, lunging}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Rush:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1",
+    "original": "hurry",
+    "translation": "急扑",
+    "stage": 1,
+    "context": "例句：You 【hurry】 forward and stab.\n完整句子：You {rush|hurry} forward {and stab|, lunging}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Rush:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0",
+    "original": "and stab",
+    "translation": "一剑刺出",
+    "stage": 1,
+    "context": "例句：You rush forward 【and stab】.\n完整句子：You {rush|hurry} forward {and stab|, lunging}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦AndStab:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1",
+    "original": ", lunging",
+    "translation": "顺势突刺",
+    "stage": 1,
+    "context": "例句：You rush forward 【, lunging】.\n完整句子：You {rush|hurry} forward {and stab|, lunging}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦AndStab:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.__template__",
+    "original": "Dodging ⟦Back:01⟧ across the ⟦Street:02⟧, you swing low.",
+    "translation": "你向⟦Back:01⟧闪躲，横穿过⟦Street:02⟧，顺势压低身形挥出一击。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Back:01⟧ = {back|away}\n⟦Street:02⟧ = {street|road}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0",
+    "original": "back",
+    "translation": "后方",
+    "stage": 1,
+    "context": "例句：Dodging 【back】 across the street, you swing low.\n完整句子：Dodging {back|away} across the {street|road}, you swing low.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Back:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.1",
+    "original": "away",
+    "translation": "远处",
+    "stage": 1,
+    "context": "例句：Dodging 【away】 across the street, you swing low.\n完整句子：Dodging {back|away} across the {street|road}, you swing low.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Back:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.0",
+    "original": "street",
+    "translation": "街道",
+    "stage": 1,
+    "context": "例句：Dodging back across the 【street】, you swing low.\n完整句子：Dodging {back|away} across the {street|road}, you swing low.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Street:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.1",
+    "original": "road",
+    "translation": "大路",
+    "stage": 1,
+    "context": "例句：Dodging back across the 【road】, you swing low.\n完整句子：Dodging {back|away} across the {street|road}, you swing low.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Street:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.2.0.__template__",
+    "original": "You side-swipe, ⟦Moving:01⟧ ⟦Left:02⟧.",
+    "translation": "你向⟦Moving:01⟧⟦Left:02⟧，顺势横扫一击。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Moving:01⟧ = {moving|ducking}\n⟦Left:02⟧ = {left|right}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.2.0.1.cycle.0",
+    "original": "moving",
+    "translation": "左侧",
+    "stage": 1,
+    "context": "例句：You side-swipe, 【moving】 left.\n完整句子：You side-swipe, {moving|ducking} {left|right}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.2.0.__template__\n所属槽位：⟦Moving:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.2.0.1.cycle.1",
+    "original": "ducking",
+    "translation": "右侧",
+    "stage": 1,
+    "context": "例句：You side-swipe, 【ducking】 left.\n完整句子：You side-swipe, {moving|ducking} {left|right}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.2.0.__template__\n所属槽位：⟦Moving:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.2.0.3.cycle.0",
+    "original": "left",
+    "translation": "平移",
+    "stage": 1,
+    "context": "例句：You side-swipe, moving 【left】.\n完整句子：You side-swipe, {moving|ducking} {left|right}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.2.0.__template__\n所属槽位：⟦Left:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.2.0.3.cycle.1",
+    "original": "right",
+    "translation": "矮身",
+    "stage": 1,
+    "context": "例句：You side-swipe, moving 【right】.\n完整句子：You side-swipe, {moving|ducking} {left|right}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.2.0.__template__\n所属槽位：⟦Left:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": "The ⟦Corpse:01⟧ is ⟦WideOpen:02⟧, as it ⟦KicksInto:03⟧ you. ⟦YouCutAChunk:04⟧",
+    "translation": "这⟦Corpse:01⟧在向你⟦WideOpen:02⟧时，变得⟦KicksInto:03⟧。⟦YouCutAChunk:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Corpse:01⟧ = {Corpse|demon|torso}\n⟦WideOpen:02⟧ = {wide open|undefended|exposed}\n⟦KicksInto:03⟧ = {kicks into|reaches for|bites at}\n⟦YouCutAChunk:04⟧ = {You cut a chunk of dead flesh clean away.|You slice into one of the legs.|You knock back the head and it bounces across the cobbles.|You spill entrails from the torso.|∅}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0",
+    "original": "Corpse",
+    "translation": "腐尸",
+    "stage": 1,
+    "context": "例句：The 【Corpse】 is wide open, as it kicks into you. You cut a chunk of dead flesh clean away.\n完整句子：The {Corpse|demon|torso} is {wide open|undefended|exposed}, as it {kicks into|reaches for|bites at} you. {You cut a chunk of dead flesh clean away.|You slice into one of the legs.|You knock back the head and it bounces across the cobbles.|You spill entrails from the torso.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Corpse:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1",
+    "original": "demon",
+    "translation": "恶魔",
+    "stage": 1,
+    "context": "例句：The 【demon】 is wide open, as it kicks into you. You cut a chunk of dead flesh clean away.\n完整句子：The {Corpse|demon|torso} is {wide open|undefended|exposed}, as it {kicks into|reaches for|bites at} you. {You cut a chunk of dead flesh clean away.|You slice into one of the legs.|You knock back the head and it bounces across the cobbles.|You spill entrails from the torso.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Corpse:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.2",
+    "original": "torso",
+    "translation": "残躯",
+    "stage": 1,
+    "context": "例句：The 【torso】 is wide open, as it kicks into you. You cut a chunk of dead flesh clean away.\n完整句子：The {Corpse|demon|torso} is {wide open|undefended|exposed}, as it {kicks into|reaches for|bites at} you. {You cut a chunk of dead flesh clean away.|You slice into one of the legs.|You knock back the head and it bounces across the cobbles.|You spill entrails from the torso.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Corpse:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0",
+    "original": "wide open",
+    "translation": "踢踹",
+    "stage": 1,
+    "context": "例句：The Corpse is 【wide open】, as it kicks into you. You cut a chunk of dead flesh clean away.\n完整句子：The {Corpse|demon|torso} is {wide open|undefended|exposed}, as it {kicks into|reaches for|bites at} you. {You cut a chunk of dead flesh clean away.|You slice into one of the legs.|You knock back the head and it bounces across the cobbles.|You spill entrails from the torso.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦WideOpen:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1",
+    "original": "undefended",
+    "translation": "伸出爪子",
+    "stage": 1,
+    "context": "例句：The Corpse is 【undefended】, as it kicks into you. You cut a chunk of dead flesh clean away.\n完整句子：The {Corpse|demon|torso} is {wide open|undefended|exposed}, as it {kicks into|reaches for|bites at} you. {You cut a chunk of dead flesh clean away.|You slice into one of the legs.|You knock back the head and it bounces across the cobbles.|You spill entrails from the torso.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦WideOpen:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2",
+    "original": "exposed",
+    "translation": "撕咬",
+    "stage": 1,
+    "context": "例句：The Corpse is 【exposed】, as it kicks into you. You cut a chunk of dead flesh clean away.\n完整句子：The {Corpse|demon|torso} is {wide open|undefended|exposed}, as it {kicks into|reaches for|bites at} you. {You cut a chunk of dead flesh clean away.|You slice into one of the legs.|You knock back the head and it bounces across the cobbles.|You spill entrails from the torso.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦WideOpen:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.0",
+    "original": "kicks into",
+    "translation": "破绽百出",
+    "stage": 1,
+    "context": "例句：The Corpse is wide open, as it 【kicks into】 you. You cut a chunk of dead flesh clean away.\n完整句子：The {Corpse|demon|torso} is {wide open|undefended|exposed}, as it {kicks into|reaches for|bites at} you. {You cut a chunk of dead flesh clean away.|You slice into one of the legs.|You knock back the head and it bounces across the cobbles.|You spill entrails from the torso.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦KicksInto:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.1",
+    "original": "reaches for",
+    "translation": "毫无防备",
+    "stage": 1,
+    "context": "例句：The Corpse is wide open, as it 【reaches for】 you. You cut a chunk of dead flesh clean away.\n完整句子：The {Corpse|demon|torso} is {wide open|undefended|exposed}, as it {kicks into|reaches for|bites at} you. {You cut a chunk of dead flesh clean away.|You slice into one of the legs.|You knock back the head and it bounces across the cobbles.|You spill entrails from the torso.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦KicksInto:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.2",
+    "original": "bites at",
+    "translation": "防线大开",
+    "stage": 1,
+    "context": "例句：The Corpse is wide open, as it 【bites at】 you. You cut a chunk of dead flesh clean away.\n完整句子：The {Corpse|demon|torso} is {wide open|undefended|exposed}, as it {kicks into|reaches for|bites at} you. {You cut a chunk of dead flesh clean away.|You slice into one of the legs.|You knock back the head and it bounces across the cobbles.|You spill entrails from the torso.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦KicksInto:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.sequence.0",
+    "original": "You cut a chunk of dead flesh clean away.",
+    "translation": "你利落削下一大块死肉。",
+    "stage": 1,
+    "context": "例句：The Corpse is wide open, as it kicks into you. 【You cut a chunk of dead flesh clean away.】\n完整句子：The {Corpse|demon|torso} is {wide open|undefended|exposed}, as it {kicks into|reaches for|bites at} you. {You cut a chunk of dead flesh clean away.|You slice into one of the legs.|You knock back the head and it bounces across the cobbles.|You spill entrails from the torso.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦YouCutAChunk:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.sequence.1",
+    "original": "You slice into one of the legs.",
+    "translation": "你一剑砍进它的一条腿里。",
+    "stage": 1,
+    "context": "例句：The Corpse is wide open, as it kicks into you. 【You slice into one of the legs.】\n完整句子：The {Corpse|demon|torso} is {wide open|undefended|exposed}, as it {kicks into|reaches for|bites at} you. {You cut a chunk of dead flesh clean away.|You slice into one of the legs.|You knock back the head and it bounces across the cobbles.|You spill entrails from the torso.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦YouCutAChunk:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.sequence.2",
+    "original": "You knock back the head and it bounces across the cobbles.",
+    "translation": "你将那头颅击飞，任其在鹅卵石路上弹跳。",
+    "stage": 1,
+    "context": "例句：The Corpse is wide open, as it kicks into you. 【You knock back the head and it bounces across the cobbles.】\n完整句子：The {Corpse|demon|torso} is {wide open|undefended|exposed}, as it {kicks into|reaches for|bites at} you. {You cut a chunk of dead flesh clean away.|You slice into one of the legs.|You knock back the head and it bounces across the cobbles.|You spill entrails from the torso.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦YouCutAChunk:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.sequence.3",
+    "original": "You spill entrails from the torso.",
+    "translation": "你劈开了它的躯干，任凭肠子洒落一地。",
+    "stage": 1,
+    "context": "例句：The Corpse is wide open, as it kicks into you. 【You spill entrails from the torso.】\n完整句子：The {Corpse|demon|torso} is {wide open|undefended|exposed}, as it {kicks into|reaches for|bites at} you. {You cut a chunk of dead flesh clean away.|You slice into one of the legs.|You knock back the head and it bounces across the cobbles.|You spill entrails from the torso.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦YouCutAChunk:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": "As ⟦TheMonster:01⟧ ⟦Approaches:02⟧, your blade ⟦Lands:03⟧ deep ⟦IntoALeg:04⟧. ⟦BlackGunkOozesDown:05⟧",
+    "translation": "当⟦TheMonster:01⟧⟦Approaches:02⟧时，你的利刃深深⟦Lands:03⟧，⟦IntoALeg:04⟧。⟦BlackGunkOozesDown:05⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦Approaches:02⟧ = {approaches|comes closer|lumbers in}\n⟦Lands:03⟧ = {lands|slices|cuts}\n⟦IntoALeg:04⟧ = {into a leg|almost severing one arm|slicing off an ear|cutting into the torso|∅}\n⟦BlackGunkOozesDown:05⟧ = {Black gunk oozes down your blade.|∅}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0",
+    "original": "approaches",
+    "translation": "逼近",
+    "stage": 1,
+    "context": "例句：As [the monster] 【approaches】, your blade lands deep into a leg. Black gunk oozes down your blade.\n完整句子：As [the monster] {approaches|comes closer|lumbers in}, your blade {lands|slices|cuts} deep {into a leg|almost severing one arm|slicing off an ear|cutting into the torso|∅}. {Black gunk oozes down your blade.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Approaches:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1",
+    "original": "comes closer",
+    "translation": "靠近",
+    "stage": 1,
+    "context": "例句：As [the monster] 【comes closer】, your blade lands deep into a leg. Black gunk oozes down your blade.\n完整句子：As [the monster] {approaches|comes closer|lumbers in}, your blade {lands|slices|cuts} deep {into a leg|almost severing one arm|slicing off an ear|cutting into the torso|∅}. {Black gunk oozes down your blade.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Approaches:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.2",
+    "original": "lumbers in",
+    "translation": "笨拙地袭来",
+    "stage": 1,
+    "context": "例句：As [the monster] 【lumbers in】, your blade lands deep into a leg. Black gunk oozes down your blade.\n完整句子：As [the monster] {approaches|comes closer|lumbers in}, your blade {lands|slices|cuts} deep {into a leg|almost severing one arm|slicing off an ear|cutting into the torso|∅}. {Black gunk oozes down your blade.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Approaches:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0",
+    "original": "lands",
+    "translation": "砍中",
+    "stage": 1,
+    "context": "例句：As [the monster] approaches, your blade 【lands】 deep into a leg. Black gunk oozes down your blade.\n完整句子：As [the monster] {approaches|comes closer|lumbers in}, your blade {lands|slices|cuts} deep {into a leg|almost severing one arm|slicing off an ear|cutting into the torso|∅}. {Black gunk oozes down your blade.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Lands:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1",
+    "original": "slices",
+    "translation": "划过",
+    "stage": 1,
+    "context": "例句：As [the monster] approaches, your blade 【slices】 deep into a leg. Black gunk oozes down your blade.\n完整句子：As [the monster] {approaches|comes closer|lumbers in}, your blade {lands|slices|cuts} deep {into a leg|almost severing one arm|slicing off an ear|cutting into the torso|∅}. {Black gunk oozes down your blade.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Lands:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.2",
+    "original": "cuts",
+    "translation": "切入",
+    "stage": 1,
+    "context": "例句：As [the monster] approaches, your blade 【cuts】 deep into a leg. Black gunk oozes down your blade.\n完整句子：As [the monster] {approaches|comes closer|lumbers in}, your blade {lands|slices|cuts} deep {into a leg|almost severing one arm|slicing off an ear|cutting into the torso|∅}. {Black gunk oozes down your blade.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Lands:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.0",
+    "original": "into a leg",
+    "translation": "砍进它的一条腿里",
+    "stage": 1,
+    "context": "例句：As [the monster] approaches, your blade lands deep 【into a leg】. Black gunk oozes down your blade.\n完整句子：As [the monster] {approaches|comes closer|lumbers in}, your blade {lands|slices|cuts} deep {into a leg|almost severing one arm|slicing off an ear|cutting into the torso|∅}. {Black gunk oozes down your blade.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦IntoALeg:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.1",
+    "original": "almost severing one arm",
+    "translation": "几乎斩断它的一条手臂",
+    "stage": 1,
+    "context": "例句：As [the monster] approaches, your blade lands deep 【almost severing one arm】. Black gunk oozes down your blade.\n完整句子：As [the monster] {approaches|comes closer|lumbers in}, your blade {lands|slices|cuts} deep {into a leg|almost severing one arm|slicing off an ear|cutting into the torso|∅}. {Black gunk oozes down your blade.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦IntoALeg:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.2",
+    "original": "slicing off an ear",
+    "translation": "削掉了它的一只耳朵",
+    "stage": 1,
+    "context": "例句：As [the monster] approaches, your blade lands deep 【slicing off an ear】. Black gunk oozes down your blade.\n完整句子：As [the monster] {approaches|comes closer|lumbers in}, your blade {lands|slices|cuts} deep {into a leg|almost severing one arm|slicing off an ear|cutting into the torso|∅}. {Black gunk oozes down your blade.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦IntoALeg:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.3",
+    "original": "cutting into the torso",
+    "translation": "切开了它的躯干",
+    "stage": 1,
+    "context": "例句：As [the monster] approaches, your blade lands deep 【cutting into the torso】. Black gunk oozes down your blade.\n完整句子：As [the monster] {approaches|comes closer|lumbers in}, your blade {lands|slices|cuts} deep {into a leg|almost severing one arm|slicing off an ear|cutting into the torso|∅}. {Black gunk oozes down your blade.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦IntoALeg:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.9.sequence.0",
+    "original": "Black gunk oozes down your blade.",
+    "translation": "黑色的粘液顺着你的剑刃蜿蜒流下。",
+    "stage": 1,
+    "context": "例句：As [the monster] approaches, your blade lands deep into a leg. 【Black gunk oozes down your blade.】\n完整句子：As [the monster] {approaches|comes closer|lumbers in}, your blade {lands|slices|cuts} deep {into a leg|almost severing one arm|slicing off an ear|cutting into the torso|∅}. {Black gunk oozes down your blade.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦BlackGunkOozesDown:05⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦MidLungeHoversAway:02⟧.",
+    "translation": "⟦TheMonster:01⟧⟦MidLungeHoversAway:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦MidLungeHoversAway:02⟧ = {, mid-lunge, {hovers|bobs} away from your {blade|swing}|{shifts|floats} backwards, bouncing across the cobbles|clusters away, {avoiding|dodging} most of the blow|leans to one side|spits and dribbles}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.__template__",
+    "original": ", mid-lunge, ⟦Hovers:01⟧ away from your ⟦Blade:02⟧",
+    "translation": "在猛扑的半途中，⟦Hovers:01⟧躲开了你的⟦Blade:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Hovers:01⟧ = {hovers|bobs}\n⟦Blade:02⟧ = {blade|swing}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.1.cycle.0",
+    "original": "hovers",
+    "translation": "飘然",
+    "stage": 1,
+    "context": "例句：[The monster] , mid-lunge, 【hovers】 away from your blade.\n完整句子：[The monster] {, mid-lunge, {hovers|bobs} away from your {blade|swing}|{shifts|floats} backwards, bouncing across the cobbles|clusters away, {avoiding|dodging} most of the blow|leans to one side|spits and dribbles}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.__template__\n所属槽位：⟦Hovers:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.1.cycle.1",
+    "original": "bobs",
+    "translation": "上下浮动着",
+    "stage": 1,
+    "context": "例句：[The monster] , mid-lunge, 【bobs】 away from your blade.\n完整句子：[The monster] {, mid-lunge, {hovers|bobs} away from your {blade|swing}|{shifts|floats} backwards, bouncing across the cobbles|clusters away, {avoiding|dodging} most of the blow|leans to one side|spits and dribbles}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.__template__\n所属槽位：⟦Hovers:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.3.cycle.0",
+    "original": "blade",
+    "translation": "剑锋",
+    "stage": 1,
+    "context": "例句：[The monster] , mid-lunge, hovers away from your 【blade】.\n完整句子：[The monster] {, mid-lunge, {hovers|bobs} away from your {blade|swing}|{shifts|floats} backwards, bouncing across the cobbles|clusters away, {avoiding|dodging} most of the blow|leans to one side|spits and dribbles}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.__template__\n所属槽位：⟦Blade:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.3.cycle.1",
+    "original": "swing",
+    "translation": "挥击",
+    "stage": 1,
+    "context": "例句：[The monster] , mid-lunge, hovers away from your 【swing】.\n完整句子：[The monster] {, mid-lunge, {hovers|bobs} away from your {blade|swing}|{shifts|floats} backwards, bouncing across the cobbles|clusters away, {avoiding|dodging} most of the blow|leans to one side|spits and dribbles}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.__template__\n所属槽位：⟦Blade:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1.__template__",
+    "original": "⟦Shifts:01⟧ backwards, bouncing across the cobbles",
+    "translation": "⟦Shifts:01⟧，在鹅卵石路上弹跳着退去",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Shifts:01⟧ = {shifts|floats}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1.0.cycle.0",
+    "original": "shifts",
+    "translation": "向后平移",
+    "stage": 1,
+    "context": "例句：[The monster] 【shifts】 backwards, bouncing across the cobbles.\n完整句子：[The monster] {, mid-lunge, {hovers|bobs} away from your {blade|swing}|{shifts|floats} backwards, bouncing across the cobbles|clusters away, {avoiding|dodging} most of the blow|leans to one side|spits and dribbles}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1.__template__\n所属槽位：⟦Shifts:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1.0.cycle.1",
+    "original": "floats",
+    "translation": "向后漂浮",
+    "stage": 1,
+    "context": "例句：[The monster] 【floats】 backwards, bouncing across the cobbles.\n完整句子：[The monster] {, mid-lunge, {hovers|bobs} away from your {blade|swing}|{shifts|floats} backwards, bouncing across the cobbles|clusters away, {avoiding|dodging} most of the blow|leans to one side|spits and dribbles}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1.__template__\n所属槽位：⟦Shifts:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2.__template__",
+    "original": "clusters away, ⟦Avoiding:01⟧ most of the blow",
+    "translation": "将残肢聚拢着退开，⟦Avoiding:01⟧大部分的攻击",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Avoiding:01⟧ = {avoiding|dodging}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2.1.cycle.0",
+    "original": "avoiding",
+    "translation": "避开了",
+    "stage": 1,
+    "context": "例句：[The monster] clusters away, 【avoiding】 most of the blow.\n完整句子：[The monster] {, mid-lunge, {hovers|bobs} away from your {blade|swing}|{shifts|floats} backwards, bouncing across the cobbles|clusters away, {avoiding|dodging} most of the blow|leans to one side|spits and dribbles}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2.__template__\n所属槽位：⟦Avoiding:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2.1.cycle.1",
+    "original": "dodging",
+    "translation": "闪过了",
+    "stage": 1,
+    "context": "例句：[The monster] clusters away, 【dodging】 most of the blow.\n完整句子：[The monster] {, mid-lunge, {hovers|bobs} away from your {blade|swing}|{shifts|floats} backwards, bouncing across the cobbles|clusters away, {avoiding|dodging} most of the blow|leans to one side|spits and dribbles}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2.__template__\n所属槽位：⟦Avoiding:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.3",
+    "original": "leans to one side",
+    "translation": "向一侧倾斜身躯",
+    "stage": 1,
+    "context": "例句：[The monster] 【leans to one side】.\n完整句子：[The monster] {, mid-lunge, {hovers|bobs} away from your {blade|swing}|{shifts|floats} backwards, bouncing across the cobbles|clusters away, {avoiding|dodging} most of the blow|leans to one side|spits and dribbles}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦MidLungeHoversAway:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.4",
+    "original": "spits and dribbles",
+    "translation": "吐出浑浊的黏液滴落一地",
+    "stage": 1,
+    "context": "例句：[The monster] 【spits and dribbles】.\n完整句子：[The monster] {, mid-lunge, {hovers|bobs} away from your {blade|swing}|{shifts|floats} backwards, bouncing across the cobbles|clusters away, {avoiding|dodging} most of the blow|leans to one side|spits and dribbles}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦MidLungeHoversAway:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ ⟦FloatsAwayAcrossThe:02⟧.",
+    "translation": "，因为⟦TheMonster:01⟧⟦FloatsAwayAcrossThe:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦FloatsAwayAcrossThe:02⟧ = {floats away across the street|gathers its parts around its head|covers its face with his legs|turns its torso spine forwards to protect itself|dodges back}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0",
+    "original": "floats away across the street",
+    "translation": "飘过街道远远退开",
+    "stage": 1,
+    "context": "例句：, as [the monster] 【floats away across the street】.\n完整句子：, as [the monster] {floats away across the street|gathers its parts around its head|covers its face with his legs|turns its torso spine forwards to protect itself|dodges back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦FloatsAwayAcrossThe:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1",
+    "original": "gathers its parts around its head",
+    "translation": "把残肢断臂聚拢在头颅周围",
+    "stage": 1,
+    "context": "例句：, as [the monster] 【gathers its parts around its head】.\n完整句子：, as [the monster] {floats away across the street|gathers its parts around its head|covers its face with his legs|turns its torso spine forwards to protect itself|dodges back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦FloatsAwayAcrossThe:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.2",
+    "original": "covers its face with his legs",
+    "translation": "用断腿护住了面部",
+    "stage": 1,
+    "context": "例句：, as [the monster] 【covers its face with his legs】.\n完整句子：, as [the monster] {floats away across the street|gathers its parts around its head|covers its face with his legs|turns its torso spine forwards to protect itself|dodges back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦FloatsAwayAcrossThe:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.3",
+    "original": "turns its torso spine forwards to protect itself",
+    "translation": "将躯干扭转，以脊椎朝前进行防御",
+    "stage": 1,
+    "context": "例句：, as [the monster] 【turns its torso spine forwards to protect itself】.\n完整句子：, as [the monster] {floats away across the street|gathers its parts around its head|covers its face with his legs|turns its torso spine forwards to protect itself|dodges back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦FloatsAwayAcrossThe:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.4",
+    "original": "dodges back",
+    "translation": "向后闪躲避开",
+    "stage": 1,
+    "context": "例句：, as [the monster] 【dodges back】.\n完整句子：, as [the monster] {floats away across the street|gathers its parts around its head|covers its face with his legs|turns its torso spine forwards to protect itself|dodges back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦FloatsAwayAcrossThe:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.__template__",
+    "original": "⟦TimeToBestThis:01⟧. ⟦PLAYERTEXT:02⟧  ⟦MONSTERTEXT:03⟧ ",
+    "translation": "⟦TimeToBestThis:01⟧。⟦PLAYERTEXT:02⟧  ⟦MONSTERTEXT:03⟧ ",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TimeToBestThis:01⟧ = {Time to best this hideous monstrosity|You settle the rising bile in your stomach and ready your blade|You {prepare|ready} your {sword|strength}}\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0",
+    "original": "Time to best this hideous monstrosity",
+    "translation": "是时候终结这只丑陋的怪物了",
+    "stage": 1,
+    "context": "例句：【Time to best this hideous monstrosity】. [PLAYER TEXT]  [MONSTER TEXT] \n完整句子：{Time to best this hideous monstrosity|You settle the rising bile in your stomach and ready your blade|You {prepare|ready} your {sword|strength}}. [PLAYER TEXT]  [MONSTER TEXT] \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦TimeToBestThis:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1",
+    "original": "You settle the rising bile in your stomach and ready your blade",
+    "translation": "你强压下胃里的翻腾，准备好你的利刃",
+    "stage": 1,
+    "context": "例句：【You settle the rising bile in your stomach and ready your blade】. [PLAYER TEXT]  [MONSTER TEXT] \n完整句子：{Time to best this hideous monstrosity|You settle the rising bile in your stomach and ready your blade|You {prepare|ready} your {sword|strength}}. [PLAYER TEXT]  [MONSTER TEXT] \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦TimeToBestThis:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2.__template__",
+    "original": "You ⟦Prepare:01⟧ your ⟦Sword:02⟧",
+    "translation": "你⟦Prepare:01⟧，握紧了你的⟦Sword:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Prepare:01⟧ = {prepare|ready}\n⟦Sword:02⟧ = {sword|strength}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2.1.cycle.0",
+    "original": "prepare",
+    "translation": "做好了准备",
+    "stage": 1,
+    "context": "例句：You 【prepare】 your sword. [PLAYER TEXT]  [MONSTER TEXT] \n完整句子：{Time to best this hideous monstrosity|You settle the rising bile in your stomach and ready your blade|You {prepare|ready} your {sword|strength}}. [PLAYER TEXT]  [MONSTER TEXT] \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2.__template__\n所属槽位：⟦Prepare:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2.1.cycle.1",
+    "original": "ready",
+    "translation": "蓄势待发",
+    "stage": 1,
+    "context": "例句：You 【ready】 your sword. [PLAYER TEXT]  [MONSTER TEXT] \n完整句子：{Time to best this hideous monstrosity|You settle the rising bile in your stomach and ready your blade|You {prepare|ready} your {sword|strength}}. [PLAYER TEXT]  [MONSTER TEXT] \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2.__template__\n所属槽位：⟦Prepare:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2.3.cycle.0",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：You prepare your 【sword】. [PLAYER TEXT]  [MONSTER TEXT] \n完整句子：{Time to best this hideous monstrosity|You settle the rising bile in your stomach and ready your blade|You {prepare|ready} your {sword|strength}}. [PLAYER TEXT]  [MONSTER TEXT] \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2.3.cycle.1",
+    "original": "strength",
+    "translation": "力量",
+    "stage": 1,
+    "context": "例句：You prepare your 【strength】. [PLAYER TEXT]  [MONSTER TEXT] \n完整句子：{Time to best this hideous monstrosity|You settle the rising bile in your stomach and ready your blade|You {prepare|ready} your {sword|strength}}. [PLAYER TEXT]  [MONSTER TEXT] \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.1.0.0.__template__",
+    "original": "You ⟦ContinueTheHideousFight:01⟧. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "你⟦ContinueTheHideousFight:01⟧。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ContinueTheHideousFight:01⟧ = {continue the hideous fight|push forwards|waste no time|keep going}\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.0",
+    "original": "continue the hideous fight",
+    "translation": "继续这场骇人的恶战",
+    "stage": 1,
+    "context": "例句：You 【continue the hideous fight】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {continue the hideous fight|push forwards|waste no time|keep going}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦ContinueTheHideousFight:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.1",
+    "original": "push forwards",
+    "translation": "向前推进",
+    "stage": 1,
+    "context": "例句：You 【push forwards】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {continue the hideous fight|push forwards|waste no time|keep going}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦ContinueTheHideousFight:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.2",
+    "original": "waste no time",
+    "translation": "不浪费半点时间",
+    "stage": 1,
+    "context": "例句：You 【waste no time】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {continue the hideous fight|push forwards|waste no time|keep going}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦ContinueTheHideousFight:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.3",
+    "original": "keep going",
+    "translation": "坚持战斗",
+    "stage": 1,
+    "context": "例句：You 【keep going】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {continue the hideous fight|push forwards|waste no time|keep going}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦ContinueTheHideousFight:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__",
+    "original": "Your ⟦Sword:01⟧ ⟦Cleaves:02⟧ ⟦PieceAfterPieceOf:03⟧ ⟦From:04⟧ the ⟦FloatingCreatureS:05⟧ ⟦Skin:06⟧. ⟦PLAYERTEXT:07⟧ ⟦MONSTERTEXT:08⟧",
+    "translation": "你的⟦Sword:01⟧⟦Cleaves:02⟧⟦PieceAfterPieceOf:03⟧⟦From:04⟧这⟦FloatingCreatureS:05⟧⟦Skin:06⟧。⟦PLAYERTEXT:07⟧⟦MONSTERTEXT:08⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Sword:01⟧ = {sword|blade|weapon}\n⟦Cleaves:02⟧ = {cleaves|cuts}\n⟦PieceAfterPieceOf:03⟧ = {piece after piece of flesh|dead skin|deep gashes}\n⟦From:04⟧ = {from|into}\n⟦FloatingCreatureS:05⟧ = {floating creature's|foul thing's}\n⟦Skin:06⟧ = {skin|grey flesh|hide}\n⟦PLAYERTEXT:07⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:08⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.1.cycle.0",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：Your 【sword】 cleaves piece after piece of flesh from the floating creature's skin. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Your {sword|blade|weapon} {cleaves|cuts} {piece after piece of flesh|dead skin|deep gashes} {from|into} the {floating creature's|foul thing's} {skin|grey flesh|hide}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦Sword:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.1.cycle.1",
+    "original": "blade",
+    "translation": "利刃",
+    "stage": 1,
+    "context": "例句：Your 【blade】 cleaves piece after piece of flesh from the floating creature's skin. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Your {sword|blade|weapon} {cleaves|cuts} {piece after piece of flesh|dead skin|deep gashes} {from|into} the {floating creature's|foul thing's} {skin|grey flesh|hide}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦Sword:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.1.cycle.2",
+    "original": "weapon",
+    "translation": "武器",
+    "stage": 1,
+    "context": "例句：Your 【weapon】 cleaves piece after piece of flesh from the floating creature's skin. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Your {sword|blade|weapon} {cleaves|cuts} {piece after piece of flesh|dead skin|deep gashes} {from|into} the {floating creature's|foul thing's} {skin|grey flesh|hide}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦Sword:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.3.cycle.0",
+    "original": "cleaves",
+    "translation": "劈落而下，带走",
+    "stage": 1,
+    "context": "例句：Your sword 【cleaves】 piece after piece of flesh from the floating creature's skin. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Your {sword|blade|weapon} {cleaves|cuts} {piece after piece of flesh|dead skin|deep gashes} {from|into} the {floating creature's|foul thing's} {skin|grey flesh|hide}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦Cleaves:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.3.cycle.1",
+    "original": "cuts",
+    "translation": "凶狠切入，留下",
+    "stage": 1,
+    "context": "例句：Your sword 【cuts】 piece after piece of flesh from the floating creature's skin. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Your {sword|blade|weapon} {cleaves|cuts} {piece after piece of flesh|dead skin|deep gashes} {from|into} the {floating creature's|foul thing's} {skin|grey flesh|hide}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦Cleaves:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.5.cycle.0",
+    "original": "piece after piece of flesh",
+    "translation": "一块又一块的烂肉",
+    "stage": 1,
+    "context": "例句：Your sword cleaves 【piece after piece of flesh】 from the floating creature's skin. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Your {sword|blade|weapon} {cleaves|cuts} {piece after piece of flesh|dead skin|deep gashes} {from|into} the {floating creature's|foul thing's} {skin|grey flesh|hide}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦PieceAfterPieceOf:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.5.cycle.1",
+    "original": "dead skin",
+    "translation": "一片又一片的死皮",
+    "stage": 1,
+    "context": "例句：Your sword cleaves 【dead skin】 from the floating creature's skin. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Your {sword|blade|weapon} {cleaves|cuts} {piece after piece of flesh|dead skin|deep gashes} {from|into} the {floating creature's|foul thing's} {skin|grey flesh|hide}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦PieceAfterPieceOf:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.5.cycle.2",
+    "original": "deep gashes",
+    "translation": "一道又一道深深的豁口",
+    "stage": 1,
+    "context": "例句：Your sword cleaves 【deep gashes】 from the floating creature's skin. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Your {sword|blade|weapon} {cleaves|cuts} {piece after piece of flesh|dead skin|deep gashes} {from|into} the {floating creature's|foul thing's} {skin|grey flesh|hide}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦PieceAfterPieceOf:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.7.cycle.0",
+    "original": "from",
+    "translation": "，剥离开",
+    "stage": 1,
+    "context": "例句：Your sword cleaves piece after piece of flesh 【from】 the floating creature's skin. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Your {sword|blade|weapon} {cleaves|cuts} {piece after piece of flesh|dead skin|deep gashes} {from|into} the {floating creature's|foul thing's} {skin|grey flesh|hide}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦From:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.7.cycle.1",
+    "original": "into",
+    "translation": "，深深刻进",
+    "stage": 1,
+    "context": "例句：Your sword cleaves piece after piece of flesh 【into】 the floating creature's skin. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Your {sword|blade|weapon} {cleaves|cuts} {piece after piece of flesh|dead skin|deep gashes} {from|into} the {floating creature's|foul thing's} {skin|grey flesh|hide}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦From:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.9.cycle.0",
+    "original": "floating creature's",
+    "translation": "悬浮怪物",
+    "stage": 1,
+    "context": "例句：Your sword cleaves piece after piece of flesh from the 【floating creature's】 skin. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Your {sword|blade|weapon} {cleaves|cuts} {piece after piece of flesh|dead skin|deep gashes} {from|into} the {floating creature's|foul thing's} {skin|grey flesh|hide}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦FloatingCreatureS:05⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.9.cycle.1",
+    "original": "foul thing's",
+    "translation": "污秽畸变体",
+    "stage": 1,
+    "context": "例句：Your sword cleaves piece after piece of flesh from the 【foul thing's】 skin. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Your {sword|blade|weapon} {cleaves|cuts} {piece after piece of flesh|dead skin|deep gashes} {from|into} the {floating creature's|foul thing's} {skin|grey flesh|hide}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦FloatingCreatureS:05⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.11.cycle.0",
+    "original": "skin",
+    "translation": "的表皮",
+    "stage": 1,
+    "context": "例句：Your sword cleaves piece after piece of flesh from the floating creature's 【skin】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Your {sword|blade|weapon} {cleaves|cuts} {piece after piece of flesh|dead skin|deep gashes} {from|into} the {floating creature's|foul thing's} {skin|grey flesh|hide}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦Skin:06⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.11.cycle.1",
+    "original": "grey flesh",
+    "translation": "的灰白血肉",
+    "stage": 1,
+    "context": "例句：Your sword cleaves piece after piece of flesh from the floating creature's 【grey flesh】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Your {sword|blade|weapon} {cleaves|cuts} {piece after piece of flesh|dead skin|deep gashes} {from|into} the {floating creature's|foul thing's} {skin|grey flesh|hide}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦Skin:06⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.11.cycle.2",
+    "original": "hide",
+    "translation": "的外皮",
+    "stage": 1,
+    "context": "例句：Your sword cleaves piece after piece of flesh from the floating creature's 【hide】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Your {sword|blade|weapon} {cleaves|cuts} {piece after piece of flesh|dead skin|deep gashes} {from|into} the {floating creature's|foul thing's} {skin|grey flesh|hide}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦Skin:06⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__",
+    "original": "With your ⟦Sword:01⟧ ⟦Back:02⟧, you are ⟦WideOpen:03⟧. ⟦AnArmGraspingAn:04⟧",
+    "translation": "随着你的⟦Sword:01⟧⟦Back:02⟧，你此刻⟦WideOpen:03⟧。⟦AnArmGraspingAn:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Sword:01⟧ = {sword|blade|sword-arm}\n⟦Back:02⟧ = {back|raised|wide|high}\n⟦WideOpen:03⟧ = {wide open|vulnerable|exposed|unprotected|off-balance}\n⟦AnArmGraspingAn:04⟧ = {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：With your 【sword】 back, you are wide open. An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.\n完整句子：With your {sword|blade|sword-arm} {back|raised|wide|high}, you are {wide open|vulnerable|exposed|unprotected|off-balance}. {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Sword:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "blade",
+    "translation": "利刃",
+    "stage": 1,
+    "context": "例句：With your 【blade】 back, you are wide open. An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.\n完整句子：With your {sword|blade|sword-arm} {back|raised|wide|high}, you are {wide open|vulnerable|exposed|unprotected|off-balance}. {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Sword:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.2",
+    "original": "sword-arm",
+    "translation": "持剑的手臂",
+    "stage": 1,
+    "context": "例句：With your 【sword-arm】 back, you are wide open. An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.\n完整句子：With your {sword|blade|sword-arm} {back|raised|wide|high}, you are {wide open|vulnerable|exposed|unprotected|off-balance}. {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Sword:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0",
+    "original": "back",
+    "translation": "向后蓄力",
+    "stage": 1,
+    "context": "例句：With your sword 【back】, you are wide open. An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.\n完整句子：With your {sword|blade|sword-arm} {back|raised|wide|high}, you are {wide open|vulnerable|exposed|unprotected|off-balance}. {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Back:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1",
+    "original": "raised",
+    "translation": "高高举起",
+    "stage": 1,
+    "context": "例句：With your sword 【raised】, you are wide open. An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.\n完整句子：With your {sword|blade|sword-arm} {back|raised|wide|high}, you are {wide open|vulnerable|exposed|unprotected|off-balance}. {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Back:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2",
+    "original": "wide",
+    "translation": "大幅挥动",
+    "stage": 1,
+    "context": "例句：With your sword 【wide】, you are wide open. An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.\n完整句子：With your {sword|blade|sword-arm} {back|raised|wide|high}, you are {wide open|vulnerable|exposed|unprotected|off-balance}. {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Back:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.3",
+    "original": "high",
+    "translation": "抬至高位",
+    "stage": 1,
+    "context": "例句：With your sword 【high】, you are wide open. An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.\n完整句子：With your {sword|blade|sword-arm} {back|raised|wide|high}, you are {wide open|vulnerable|exposed|unprotected|off-balance}. {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Back:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.0",
+    "original": "wide open",
+    "translation": "门户大开",
+    "stage": 1,
+    "context": "例句：With your sword back, you are 【wide open】. An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.\n完整句子：With your {sword|blade|sword-arm} {back|raised|wide|high}, you are {wide open|vulnerable|exposed|unprotected|off-balance}. {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦WideOpen:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.1",
+    "original": "vulnerable",
+    "translation": "破绽尽露",
+    "stage": 1,
+    "context": "例句：With your sword back, you are 【vulnerable】. An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.\n完整句子：With your {sword|blade|sword-arm} {back|raised|wide|high}, you are {wide open|vulnerable|exposed|unprotected|off-balance}. {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦WideOpen:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.2",
+    "original": "exposed",
+    "translation": "毫无防备",
+    "stage": 1,
+    "context": "例句：With your sword back, you are 【exposed】. An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.\n完整句子：With your {sword|blade|sword-arm} {back|raised|wide|high}, you are {wide open|vulnerable|exposed|unprotected|off-balance}. {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦WideOpen:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.3",
+    "original": "unprotected",
+    "translation": "失去掩护",
+    "stage": 1,
+    "context": "例句：With your sword back, you are 【unprotected】. An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.\n完整句子：With your {sword|blade|sword-arm} {back|raised|wide|high}, you are {wide open|vulnerable|exposed|unprotected|off-balance}. {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦WideOpen:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.4",
+    "original": "off-balance",
+    "translation": "重心不稳",
+    "stage": 1,
+    "context": "例句：With your sword back, you are 【off-balance】. An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.\n完整句子：With your {sword|blade|sword-arm} {back|raised|wide|high}, you are {wide open|vulnerable|exposed|unprotected|off-balance}. {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦WideOpen:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.sequence.0",
+    "original": "An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.",
+    "translation": "一只抓住脚踝的断臂化作了一把战锤，抡中你的太阳穴，砸得你头晕目眩。",
+    "stage": 1,
+    "context": "例句：With your sword back, you are wide open. 【An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.】\n完整句子：With your {sword|blade|sword-arm} {back|raised|wide|high}, you are {wide open|vulnerable|exposed|unprotected|off-balance}. {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦AnArmGraspingAn:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.sequence.1",
+    "original": "The torso thunders into you, knocking the wind from your lungs.",
+    "translation": "那具躯干猛烈撞击着你，震得你肺里的空气被尽数挤出。",
+    "stage": 1,
+    "context": "例句：With your sword back, you are wide open. 【The torso thunders into you, knocking the wind from your lungs.】\n完整句子：With your {sword|blade|sword-arm} {back|raised|wide|high}, you are {wide open|vulnerable|exposed|unprotected|off-balance}. {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦AnArmGraspingAn:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.sequence.2",
+    "original": "The head sinks foul teeth into your leg.",
+    "translation": "那颗头颅把腥臭的獠牙咬进你的腿里。",
+    "stage": 1,
+    "context": "例句：With your sword back, you are wide open. 【The head sinks foul teeth into your leg.】\n完整句子：With your {sword|blade|sword-arm} {back|raised|wide|high}, you are {wide open|vulnerable|exposed|unprotected|off-balance}. {An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.|The torso thunders into you, knocking the wind from your lungs.|The head sinks foul teeth into your leg.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦AnArmGraspingAn:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__",
+    "original": "⟦MidSwing:01⟧, you are ⟦Open:02⟧. ⟦ThereIsHairEverywhere:03⟧",
+    "translation": "⟦MidSwing:01⟧，你变得⟦Open:02⟧。⟦ThereIsHairEverywhere:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MidSwing:01⟧ = {Mid-swing|Mid-move|Swingin}\n⟦Open:02⟧ = {open|vulnerable}\n⟦ThereIsHairEverywhere:03⟧ = {There is hair everywhere as the head gets close enough to try and bite out your eyes.|One foot lands in your stomach, then its knee is in your groin.|∅}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.0",
+    "original": "Mid-swing",
+    "translation": "招式挥至半途的瞬间",
+    "stage": 1,
+    "context": "例句：【Mid-swing】, you are open. There is hair everywhere as the head gets close enough to try and bite out your eyes.\n完整句子：{Mid-swing|Mid-move|Swingin}, you are {open|vulnerable}. {There is hair everywhere as the head gets close enough to try and bite out your eyes.|One foot lands in your stomach, then its knee is in your groin.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦MidSwing:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.1",
+    "original": "Mid-move",
+    "translation": "移动的间隙",
+    "stage": 1,
+    "context": "例句：【Mid-move】, you are open. There is hair everywhere as the head gets close enough to try and bite out your eyes.\n完整句子：{Mid-swing|Mid-move|Swingin}, you are {open|vulnerable}. {There is hair everywhere as the head gets close enough to try and bite out your eyes.|One foot lands in your stomach, then its knee is in your groin.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦MidSwing:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.2",
+    "original": "Swingin",
+    "translation": "挥剑的瞬间",
+    "stage": 1,
+    "context": "例句：【Swingin】, you are open. There is hair everywhere as the head gets close enough to try and bite out your eyes.\n完整句子：{Mid-swing|Mid-move|Swingin}, you are {open|vulnerable}. {There is hair everywhere as the head gets close enough to try and bite out your eyes.|One foot lands in your stomach, then its knee is in your groin.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦MidSwing:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.0",
+    "original": "open",
+    "translation": "破绽百出",
+    "stage": 1,
+    "context": "例句：Mid-swing, you are 【open】. There is hair everywhere as the head gets close enough to try and bite out your eyes.\n完整句子：{Mid-swing|Mid-move|Swingin}, you are {open|vulnerable}. {There is hair everywhere as the head gets close enough to try and bite out your eyes.|One foot lands in your stomach, then its knee is in your groin.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Open:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.1",
+    "original": "vulnerable",
+    "translation": "破绽尽露",
+    "stage": 1,
+    "context": "例句：Mid-swing, you are 【vulnerable】. There is hair everywhere as the head gets close enough to try and bite out your eyes.\n完整句子：{Mid-swing|Mid-move|Swingin}, you are {open|vulnerable}. {There is hair everywhere as the head gets close enough to try and bite out your eyes.|One foot lands in your stomach, then its knee is in your groin.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Open:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.0",
+    "original": "There is hair everywhere as the head gets close enough to try and bite out your eyes.",
+    "translation": "眼前突然发丝乱舞，那颗头颅已经逼近你的脸，妄图咬瞎你的双眼。",
+    "stage": 1,
+    "context": "例句：Mid-swing, you are open. 【There is hair everywhere as the head gets close enough to try and bite out your eyes.】\n完整句子：{Mid-swing|Mid-move|Swingin}, you are {open|vulnerable}. {There is hair everywhere as the head gets close enough to try and bite out your eyes.|One foot lands in your stomach, then its knee is in your groin.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦ThereIsHairEverywhere:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.1",
+    "original": "One foot lands in your stomach, then its knee is in your groin.",
+    "translation": "一只脚踹在你的肚子上，紧接着膝盖猛烈顶向你的要害。",
+    "stage": 1,
+    "context": "例句：Mid-swing, you are open. 【One foot lands in your stomach, then its knee is in your groin.】\n完整句子：{Mid-swing|Mid-move|Swingin}, you are {open|vulnerable}. {There is hair everywhere as the head gets close enough to try and bite out your eyes.|One foot lands in your stomach, then its knee is in your groin.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦ThereIsHairEverywhere:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "⟦YourAttackTurnsQuickly:01⟧, and you ⟦BlockHisGraspingFingers:02⟧",
+    "translation": "⟦YourAttackTurnsQuickly:01⟧，随后⟦BlockHisGraspingFingers:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YourAttackTurnsQuickly:01⟧ = {Your attack turns quickly to defence|Grateful for your caution|You turn your stance about quickly|You shift your weight}\n⟦BlockHisGraspingFingers:02⟧ = {block his grasping fingers as best you can before they reach your eyes!|knock away the tearing limbs desperately.|battle with the head and thumping torso as it batters you.|fight against a leg and arm as they come for you.|defend.}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.0",
+    "original": "Your attack turns quickly to defence",
+    "translation": "你迅速由攻转守",
+    "stage": 1,
+    "context": "例句：【Your attack turns quickly to defence】, and you block his grasping fingers as best you can before they reach your eyes!\n完整句子：{Your attack turns quickly to defence|Grateful for your caution|You turn your stance about quickly|You shift your weight}, and you {block his grasping fingers as best you can before they reach your eyes!|knock away the tearing limbs desperately.|battle with the head and thumping torso as it batters you.|fight against a leg and arm as they come for you.|defend.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦YourAttackTurnsQuickly:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.1",
+    "original": "Grateful for your caution",
+    "translation": "幸好你行事谨慎",
+    "stage": 1,
+    "context": "例句：【Grateful for your caution】, and you block his grasping fingers as best you can before they reach your eyes!\n完整句子：{Your attack turns quickly to defence|Grateful for your caution|You turn your stance about quickly|You shift your weight}, and you {block his grasping fingers as best you can before they reach your eyes!|knock away the tearing limbs desperately.|battle with the head and thumping torso as it batters you.|fight against a leg and arm as they come for you.|defend.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦YourAttackTurnsQuickly:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.2",
+    "original": "You turn your stance about quickly",
+    "translation": "你迅速变换姿态",
+    "stage": 1,
+    "context": "例句：【You turn your stance about quickly】, and you block his grasping fingers as best you can before they reach your eyes!\n完整句子：{Your attack turns quickly to defence|Grateful for your caution|You turn your stance about quickly|You shift your weight}, and you {block his grasping fingers as best you can before they reach your eyes!|knock away the tearing limbs desperately.|battle with the head and thumping torso as it batters you.|fight against a leg and arm as they come for you.|defend.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦YourAttackTurnsQuickly:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.3",
+    "original": "You shift your weight",
+    "translation": "你及时调整重心",
+    "stage": 1,
+    "context": "例句：【You shift your weight】, and you block his grasping fingers as best you can before they reach your eyes!\n完整句子：{Your attack turns quickly to defence|Grateful for your caution|You turn your stance about quickly|You shift your weight}, and you {block his grasping fingers as best you can before they reach your eyes!|knock away the tearing limbs desperately.|battle with the head and thumping torso as it batters you.|fight against a leg and arm as they come for you.|defend.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦YourAttackTurnsQuickly:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.0",
+    "original": "block his grasping fingers as best you can before they reach your eyes!",
+    "translation": "赶在那乱抓的手指戳瞎你的双眼之前，拼尽全力将其格挡下来！",
+    "stage": 1,
+    "context": "例句：Your attack turns quickly to defence, and you 【block his grasping fingers as best you can before they reach your eyes!】\n完整句子：{Your attack turns quickly to defence|Grateful for your caution|You turn your stance about quickly|You shift your weight}, and you {block his grasping fingers as best you can before they reach your eyes!|knock away the tearing limbs desperately.|battle with the head and thumping torso as it batters you.|fight against a leg and arm as they come for you.|defend.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦BlockHisGraspingFingers:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.1",
+    "original": "knock away the tearing limbs desperately.",
+    "translation": "绝望地击飞了那些试图撕碎你的残肢断臂。",
+    "stage": 1,
+    "context": "例句：Your attack turns quickly to defence, and you 【knock away the tearing limbs desperately.】\n完整句子：{Your attack turns quickly to defence|Grateful for your caution|You turn your stance about quickly|You shift your weight}, and you {block his grasping fingers as best you can before they reach your eyes!|knock away the tearing limbs desperately.|battle with the head and thumping torso as it batters you.|fight against a leg and arm as they come for you.|defend.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦BlockHisGraspingFingers:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.2",
+    "original": "battle with the head and thumping torso as it batters you.",
+    "translation": "与不断冲撞你的头颅和身躯展开了殊死搏斗。",
+    "stage": 1,
+    "context": "例句：Your attack turns quickly to defence, and you 【battle with the head and thumping torso as it batters you.】\n完整句子：{Your attack turns quickly to defence|Grateful for your caution|You turn your stance about quickly|You shift your weight}, and you {block his grasping fingers as best you can before they reach your eyes!|knock away the tearing limbs desperately.|battle with the head and thumping torso as it batters you.|fight against a leg and arm as they come for you.|defend.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦BlockHisGraspingFingers:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.3",
+    "original": "fight against a leg and arm as they come for you.",
+    "translation": "奋力抵挡着朝你袭来的断腿和断臂。",
+    "stage": 1,
+    "context": "例句：Your attack turns quickly to defence, and you 【fight against a leg and arm as they come for you.】\n完整句子：{Your attack turns quickly to defence|Grateful for your caution|You turn your stance about quickly|You shift your weight}, and you {block his grasping fingers as best you can before they reach your eyes!|knock away the tearing limbs desperately.|battle with the head and thumping torso as it batters you.|fight against a leg and arm as they come for you.|defend.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦BlockHisGraspingFingers:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.4",
+    "original": "defend.",
+    "translation": "摆出防御姿态。",
+    "stage": 1,
+    "context": "例句：Your attack turns quickly to defence, and you 【defend.】\n完整句子：{Your attack turns quickly to defence|Grateful for your caution|You turn your stance about quickly|You shift your weight}, and you {block his grasping fingers as best you can before they reach your eyes!|knock away the tearing limbs desperately.|battle with the head and thumping torso as it batters you.|fight against a leg and arm as they come for you.|defend.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦BlockHisGraspingFingers:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦MayBeSlowBut:02⟧ is ⟦Ferociously:03⟧ ⟦Strong:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦MayBeSlowBut:02⟧有着⟦Ferociously:03⟧⟦Strong:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = {[The monster]|The creature}\n⟦MayBeSlowBut:02⟧ = {{may be slow, but it|∅}|∅}\n⟦Ferociously:03⟧ = {ferociously|inhumanly|demonically}\n⟦Strong:04⟧ = {strong|powerful}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.cycle.1",
+    "original": "The creature",
+    "translation": "这怪物",
+    "stage": 1,
+    "context": "例句：【The creature】 may be slow, but it is ferociously strong.\n完整句子：{[The monster]|The creature} {{may be slow, but it|∅}} is {ferociously|inhumanly|demonically} {strong|powerful}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦TheMonster:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.0.sequence.0",
+    "original": "may be slow, but it",
+    "translation": "虽然动作有些迟缓，但它",
+    "stage": 1,
+    "context": "例句：[The monster] 【may be slow, but it】 is ferociously strong.\n完整句子：{[The monster]|The creature} {{may be slow, but it|∅}} is {ferociously|inhumanly|demonically} {strong|powerful}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦MayBeSlowBut:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0",
+    "original": "ferociously",
+    "translation": "残暴无比的",
+    "stage": 1,
+    "context": "例句：[The monster] may be slow, but it is 【ferociously】 strong.\n完整句子：{[The monster]|The creature} {{may be slow, but it|∅}} is {ferociously|inhumanly|demonically} {strong|powerful}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Ferociously:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1",
+    "original": "inhumanly",
+    "translation": "非人的",
+    "stage": 1,
+    "context": "例句：[The monster] may be slow, but it is 【inhumanly】 strong.\n完整句子：{[The monster]|The creature} {{may be slow, but it|∅}} is {ferociously|inhumanly|demonically} {strong|powerful}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Ferociously:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.2",
+    "original": "demonically",
+    "translation": "恶魔般的",
+    "stage": 1,
+    "context": "例句：[The monster] may be slow, but it is 【demonically】 strong.\n完整句子：{[The monster]|The creature} {{may be slow, but it|∅}} is {ferociously|inhumanly|demonically} {strong|powerful}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Ferociously:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0",
+    "original": "strong",
+    "translation": "力量",
+    "stage": 1,
+    "context": "例句：[The monster] may be slow, but it is ferociously 【strong】.\n完整句子：{[The monster]|The creature} {{may be slow, but it|∅}} is {ferociously|inhumanly|demonically} {strong|powerful}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Strong:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.1",
+    "original": "powerful",
+    "translation": "强悍体魄",
+    "stage": 1,
+    "context": "例句：[The monster] may be slow, but it is ferociously 【powerful】.\n完整句子：{[The monster]|The creature} {{may be slow, but it|∅}} is {ferociously|inhumanly|demonically} {strong|powerful}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Strong:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦CreaksAndCracks:02⟧ as it ⟦TearsOpenYourSkin:03⟧!",
+    "translation": "⟦TheMonster:01⟧⟦CreaksAndCracks:02⟧，同时⟦TearsOpenYourSkin:03⟧！",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦CreaksAndCracks:02⟧ = {creaks and cracks|hisses and snarls|bends and splinters|seems to dribble sap from its mouth}\n⟦TearsOpenYourSkin:03⟧ = {tears open your skin|skewers you|drives splinters into your flesh}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "creaks and cracks",
+    "translation": "发出令人牙酸的骨骼碎裂声",
+    "stage": 1,
+    "context": "例句：[The monster] 【creaks and cracks】 as it tears open your skin!\n完整句子：[The monster] {creaks and cracks|hisses and snarls|bends and splinters|seems to dribble sap from its mouth} as it {tears open your skin|skewers you|drives splinters into your flesh}!\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦CreaksAndCracks:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "hisses and snarls",
+    "translation": "疯狂地嘶叫，发出阵阵低吼",
+    "stage": 1,
+    "context": "例句：[The monster] 【hisses and snarls】 as it tears open your skin!\n完整句子：[The monster] {creaks and cracks|hisses and snarls|bends and splinters|seems to dribble sap from its mouth} as it {tears open your skin|skewers you|drives splinters into your flesh}!\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦CreaksAndCracks:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.2",
+    "original": "bends and splinters",
+    "translation": "身躯剧烈扭曲，不断崩碎",
+    "stage": 1,
+    "context": "例句：[The monster] 【bends and splinters】 as it tears open your skin!\n完整句子：[The monster] {creaks and cracks|hisses and snarls|bends and splinters|seems to dribble sap from its mouth} as it {tears open your skin|skewers you|drives splinters into your flesh}!\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦CreaksAndCracks:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.3",
+    "original": "seems to dribble sap from its mouth",
+    "translation": "口中似乎正流出浑浊的汁液",
+    "stage": 1,
+    "context": "例句：[The monster] 【seems to dribble sap from its mouth】 as it tears open your skin!\n完整句子：[The monster] {creaks and cracks|hisses and snarls|bends and splinters|seems to dribble sap from its mouth} as it {tears open your skin|skewers you|drives splinters into your flesh}!\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦CreaksAndCracks:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "tears open your skin",
+    "translation": "撕开了你的皮肉",
+    "stage": 1,
+    "context": "例句：[The monster] creaks and cracks as it 【tears open your skin】!\n完整句子：[The monster] {creaks and cracks|hisses and snarls|bends and splinters|seems to dribble sap from its mouth} as it {tears open your skin|skewers you|drives splinters into your flesh}!\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦TearsOpenYourSkin:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1",
+    "original": "skewers you",
+    "translation": "将你直接贯穿",
+    "stage": 1,
+    "context": "例句：[The monster] creaks and cracks as it 【skewers you】!\n完整句子：[The monster] {creaks and cracks|hisses and snarls|bends and splinters|seems to dribble sap from its mouth} as it {tears open your skin|skewers you|drives splinters into your flesh}!\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦TearsOpenYourSkin:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.2",
+    "original": "drives splinters into your flesh",
+    "translation": "把碎骨尖刺扎进了你的血肉",
+    "stage": 1,
+    "context": "例句：[The monster] creaks and cracks as it 【drives splinters into your flesh】!\n完整句子：[The monster] {creaks and cracks|hisses and snarls|bends and splinters|seems to dribble sap from its mouth} as it {tears open your skin|skewers you|drives splinters into your flesh}!\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦TearsOpenYourSkin:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦StabsAndSkewers:02⟧ you⟦MovingAsSlowlyAs:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦StabsAndSkewers:02⟧ you⟦MovingAsSlowlyAs:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦StabsAndSkewers:02⟧ = {stabs and skewers|jabs and pierces|spikes and prods}\n⟦MovingAsSlowlyAs:03⟧ = {{, moving as slowly as a nightmare as it does so|∅}|∅}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "stabs and skewers",
+    "translation": "对你猛刺狂戳",
+    "stage": 1,
+    "context": "例句：[The monster] 【stabs and skewers】 you, moving as slowly as a nightmare as it does so.\n完整句子：[The monster] {stabs and skewers|jabs and pierces|spikes and prods} you{{, moving as slowly as a nightmare as it does so|∅}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦StabsAndSkewers:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "jabs and pierces",
+    "translation": "戳刺穿透你的身体",
+    "stage": 1,
+    "context": "例句：[The monster] 【jabs and pierces】 you, moving as slowly as a nightmare as it does so.\n完整句子：[The monster] {stabs and skewers|jabs and pierces|spikes and prods} you{{, moving as slowly as a nightmare as it does so|∅}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦StabsAndSkewers:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.2",
+    "original": "spikes and prods",
+    "translation": "用尖刺突袭你",
+    "stage": 1,
+    "context": "例句：[The monster] 【spikes and prods】 you, moving as slowly as a nightmare as it does so.\n完整句子：[The monster] {stabs and skewers|jabs and pierces|spikes and prods} you{{, moving as slowly as a nightmare as it does so|∅}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦StabsAndSkewers:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.then.0.sequence.0",
+    "original": ", moving as slowly as a nightmare as it does so",
+    "translation": "带着噩梦般令人窒息的迟缓",
+    "stage": 1,
+    "context": "例句：[The monster] stabs and skewers you【, moving as slowly as a nightmare as it does so】.\n完整句子：[The monster] {stabs and skewers|jabs and pierces|spikes and prods} you{{, moving as slowly as a nightmare as it does so|∅}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦MovingAsSlowlyAs:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.0.0.__template__",
+    "original": "Then ⟦TheMonster:01⟧ is ⟦AllOver:02⟧ you. ⟦PLAYERTEXT:03⟧ ",
+    "translation": "紧接着，⟦TheMonster:01⟧已⟦AllOver:02⟧你。⟦PLAYERTEXT:03⟧ ",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦AllOver:02⟧ = {all over|surrounding|on}\n⟦PLAYERTEXT:03⟧ = [PLAYER TEXT]"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.0",
+    "original": "all over",
+    "translation": "扑得你满身都是",
+    "stage": 1,
+    "context": "例句：Then [the monster] is 【all over】 you. [PLAYER TEXT] [The monster] floats across the street and is on you. [PLAYER TEXT]\n完整句子：Then [the monster] is {all over|surrounding|on} you. [PLAYER TEXT] [The monster] {floats|bobs|swarms} {across the street|∅} and is on you. [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦AllOver:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.1",
+    "original": "surrounding",
+    "translation": "从四面八方将你包围",
+    "stage": 1,
+    "context": "例句：Then [the monster] is 【surrounding】 you. [PLAYER TEXT] [The monster] floats across the street and is on you. [PLAYER TEXT]\n完整句子：Then [the monster] is {all over|surrounding|on} you. [PLAYER TEXT] [The monster] {floats|bobs|swarms} {across the street|∅} and is on you. [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦AllOver:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.2",
+    "original": "on",
+    "translation": "死死缠上了",
+    "stage": 1,
+    "context": "例句：Then [the monster] is 【on】 you. [PLAYER TEXT] [The monster] floats across the street and is on you. [PLAYER TEXT]\n完整句子：Then [the monster] is {all over|surrounding|on} you. [PLAYER TEXT] [The monster] {floats|bobs|swarms} {across the street|∅} and is on you. [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦AllOver:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Floats:02⟧ ⟦AcrossTheStreet:03⟧ and is on you. ⟦PLAYERTEXT:04⟧",
+    "translation": "⟦TheMonster:01⟧⟦Floats:02⟧⟦AcrossTheStreet:03⟧，瞬间贴到了你身上。⟦PLAYERTEXT:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Floats:02⟧ = {floats|bobs|swarms}\n⟦AcrossTheStreet:03⟧ = {across the street|∅}\n⟦PLAYERTEXT:04⟧ = [PLAYER TEXT]"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.1.0.2.cycle.0",
+    "original": "floats",
+    "translation": "漂浮着",
+    "stage": 1,
+    "context": "例句：Then [the monster] is all over you. [PLAYER TEXT] [The monster] 【floats】 across the street and is on you. [PLAYER TEXT]\n完整句子：Then [the monster] is {all over|surrounding|on} you. [PLAYER TEXT] [The monster] {floats|bobs|swarms} {across the street|∅} and is on you. [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.1.0.__template__\n所属槽位：⟦Floats:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.1.0.2.cycle.1",
+    "original": "bobs",
+    "translation": "上下飘动着",
+    "stage": 1,
+    "context": "例句：Then [the monster] is all over you. [PLAYER TEXT] [The monster] 【bobs】 across the street and is on you. [PLAYER TEXT]\n完整句子：Then [the monster] is {all over|surrounding|on} you. [PLAYER TEXT] [The monster] {floats|bobs|swarms} {across the street|∅} and is on you. [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.1.0.__template__\n所属槽位：⟦Floats:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.1.0.2.cycle.2",
+    "original": "swarms",
+    "translation": "如蜂群般涌动着",
+    "stage": 1,
+    "context": "例句：Then [the monster] is all over you. [PLAYER TEXT] [The monster] 【swarms】 across the street and is on you. [PLAYER TEXT]\n完整句子：Then [the monster] is {all over|surrounding|on} you. [PLAYER TEXT] [The monster] {floats|bobs|swarms} {across the street|∅} and is on you. [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.1.0.__template__\n所属槽位：⟦Floats:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.1.0.4.sequence.0",
+    "original": "across the street",
+    "translation": "穿过街道",
+    "stage": 1,
+    "context": "例句：Then [the monster] is all over you. [PLAYER TEXT] [The monster] floats 【across the street】 and is on you. [PLAYER TEXT]\n完整句子：Then [the monster] is {all over|surrounding|on} you. [PLAYER TEXT] [The monster] {floats|bobs|swarms} {across the street|∅} and is on you. [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.1.0.__template__\n所属槽位：⟦AcrossTheStreet:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.1.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦KeepsComing:02⟧. ⟦PLAYERTEXT:03⟧",
+    "translation": "⟦TheMonster:01⟧⟦KeepsComing:02⟧。⟦PLAYERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦KeepsComing:02⟧ = {keeps coming|doesn't give up|shows no fear}\n⟦PLAYERTEXT:03⟧ = [PLAYER TEXT]"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.0",
+    "original": "keeps coming",
+    "translation": "步步紧逼",
+    "stage": 1,
+    "context": "例句：[The monster] 【keeps coming】. [PLAYER TEXT]\n完整句子：[The monster] {keeps coming|doesn't give up|shows no fear}. [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦KeepsComing:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1",
+    "original": "doesn't give up",
+    "translation": "死缠烂打",
+    "stage": 1,
+    "context": "例句：[The monster] 【doesn't give up】. [PLAYER TEXT]\n完整句子：[The monster] {keeps coming|doesn't give up|shows no fear}. [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦KeepsComing:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.2",
+    "original": "shows no fear",
+    "translation": "毫无惧色",
+    "stage": 1,
+    "context": "例句：[The monster] 【shows no fear】. [PLAYER TEXT]\n完整句子：[The monster] {keeps coming|doesn't give up|shows no fear}. [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦KeepsComing:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__",
+    "original": "You are bleeding⟦ALot:01⟧.",
+    "translation": "你正在流血⟦ALot:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ALot:01⟧ = {∅| a lot| badly|∅}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.0.0.1.sequence.1",
+    "original": " a lot",
+    "translation": "，血流不止",
+    "stage": 1,
+    "context": "例句：You are bleeding【 a lot】.\n完整句子：You are bleeding{∅| a lot| badly|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦ALot:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.0.0.1.sequence.2",
+    "original": " badly",
+    "translation": "，伤势极重",
+    "stage": 1,
+    "context": "例句：You are bleeding【 badly】.\n完整句子：You are bleeding{∅| a lot| badly|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦ALot:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__",
+    "original": "Blood ⟦IsLeaking:01⟧ from ⟦YourEye:02⟧.",
+    "translation": "鲜血从⟦IsLeaking:01⟧中⟦YourEye:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦IsLeaking:01⟧ = {is leaking|springs|drips}\n⟦YourEye:02⟧ = {your eye|your arms|your throat|your face}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0",
+    "original": "is leaking",
+    "translation": "你的眼角",
+    "stage": 1,
+    "context": "例句：Blood 【is leaking】 from your eye.\n完整句子：Blood {is leaking|springs|drips} from {your eye|your arms|your throat|your face}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦IsLeaking:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1",
+    "original": "springs",
+    "translation": "你的双臂",
+    "stage": 1,
+    "context": "例句：Blood 【springs】 from your eye.\n完整句子：Blood {is leaking|springs|drips} from {your eye|your arms|your throat|your face}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦IsLeaking:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.2",
+    "original": "drips",
+    "translation": "你的咽喉",
+    "stage": 1,
+    "context": "例句：Blood 【drips】 from your eye.\n完整句子：Blood {is leaking|springs|drips} from {your eye|your arms|your throat|your face}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦IsLeaking:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0",
+    "original": "your eye",
+    "translation": "不断渗出",
+    "stage": 1,
+    "context": "例句：Blood is leaking from 【your eye】.\n完整句子：Blood {is leaking|springs|drips} from {your eye|your arms|your throat|your face}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦YourEye:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1",
+    "original": "your arms",
+    "translation": "喷涌而出",
+    "stage": 1,
+    "context": "例句：Blood is leaking from 【your arms】.\n完整句子：Blood {is leaking|springs|drips} from {your eye|your arms|your throat|your face}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦YourEye:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.2",
+    "original": "your throat",
+    "translation": "滴答落下",
+    "stage": 1,
+    "context": "例句：Blood is leaking from 【your throat】.\n完整句子：Blood {is leaking|springs|drips} from {your eye|your arms|your throat|your face}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦YourEye:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.3",
+    "original": "your face",
+    "translation": "不断流出",
+    "stage": 1,
+    "context": "例句：Blood is leaking from 【your face】.\n完整句子：Blood {is leaking|springs|drips} from {your eye|your arms|your throat|your face}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦YourEye:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__",
+    "original": "You are ⟦Sent:01⟧ ⟦Crashing:02⟧ ⟦Backwards:03⟧.",
+    "translation": "你被⟦Sent:01⟧⟦Crashing:02⟧⟦Backwards:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Sent:01⟧ = {sent|knocked}\n⟦Crashing:02⟧ = {crashing|flying|stumbling}\n⟦Backwards:03⟧ = {backwards|back}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0",
+    "original": "sent",
+    "translation": "打得",
+    "stage": 1,
+    "context": "例句：You are 【sent】 crashing backwards.\n完整句子：You are {sent|knocked} {crashing|flying|stumbling} {backwards|back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Sent:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1",
+    "original": "knocked",
+    "translation": "震得",
+    "stage": 1,
+    "context": "例句：You are 【knocked】 crashing backwards.\n完整句子：You are {sent|knocked} {crashing|flying|stumbling} {backwards|back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Sent:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.0",
+    "original": "crashing",
+    "translation": "重重摔向",
+    "stage": 1,
+    "context": "例句：You are sent 【crashing】 backwards.\n完整句子：You are {sent|knocked} {crashing|flying|stumbling} {backwards|back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Crashing:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.1",
+    "original": "flying",
+    "translation": "倒飞向",
+    "stage": 1,
+    "context": "例句：You are sent 【flying】 backwards.\n完整句子：You are {sent|knocked} {crashing|flying|stumbling} {backwards|back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Crashing:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.2",
+    "original": "stumbling",
+    "translation": "踉跄退向",
+    "stage": 1,
+    "context": "例句：You are sent 【stumbling】 backwards.\n完整句子：You are {sent|knocked} {crashing|flying|stumbling} {backwards|back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Crashing:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.0",
+    "original": "backwards",
+    "translation": "后方",
+    "stage": 1,
+    "context": "例句：You are sent crashing 【backwards】.\n完整句子：You are {sent|knocked} {crashing|flying|stumbling} {backwards|back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Backwards:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.1",
+    "original": "back",
+    "translation": "后面",
+    "stage": 1,
+    "context": "例句：You are sent crashing 【back】.\n完整句子：You are {sent|knocked} {crashing|flying|stumbling} {backwards|back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Backwards:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.__template__",
+    "original": "You ⟦Stumble:01⟧ and ⟦Hit:02⟧ your ⟦Head:03⟧ ⟦Painfully:04⟧ as you ⟦Fall:05⟧.",
+    "translation": "你脚下⟦Stumble:01⟧，⟦Hit:02⟧你的⟦Head:03⟧⟦Painfully:04⟧，那时你正⟦Fall:05⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Stumble:01⟧ = {stumble|stagger|trip}\n⟦Hit:02⟧ = {hit|bash|strike}\n⟦Head:03⟧ = {head|back}\n⟦Painfully:04⟧ = {painfully|∅}\n⟦Fall:05⟧ = {fall|tumble}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.0",
+    "original": "stumble",
+    "translation": "踉跄不稳",
+    "stage": 1,
+    "context": "例句：You 【stumble】 and hit your head painfully as you fall.\n完整句子：You {stumble|stagger|trip} and {hit|bash|strike} your {head|back} {painfully|∅} as you {fall|tumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Stumble:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.1",
+    "original": "stagger",
+    "translation": "步履蹒跚",
+    "stage": 1,
+    "context": "例句：You 【stagger】 and hit your head painfully as you fall.\n完整句子：You {stumble|stagger|trip} and {hit|bash|strike} your {head|back} {painfully|∅} as you {fall|tumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Stumble:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.2",
+    "original": "trip",
+    "translation": "被绊了一下",
+    "stage": 1,
+    "context": "例句：You 【trip】 and hit your head painfully as you fall.\n完整句子：You {stumble|stagger|trip} and {hit|bash|strike} your {head|back} {painfully|∅} as you {fall|tumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Stumble:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.0",
+    "original": "hit",
+    "translation": "撞到了",
+    "stage": 1,
+    "context": "例句：You stumble and 【hit】 your head painfully as you fall.\n完整句子：You {stumble|stagger|trip} and {hit|bash|strike} your {head|back} {painfully|∅} as you {fall|tumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Hit:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.1",
+    "original": "bash",
+    "translation": "磕破了",
+    "stage": 1,
+    "context": "例句：You stumble and 【bash】 your head painfully as you fall.\n完整句子：You {stumble|stagger|trip} and {hit|bash|strike} your {head|back} {painfully|∅} as you {fall|tumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Hit:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.2",
+    "original": "strike",
+    "translation": "猛烈击中了",
+    "stage": 1,
+    "context": "例句：You stumble and 【strike】 your head painfully as you fall.\n完整句子：You {stumble|stagger|trip} and {hit|bash|strike} your {head|back} {painfully|∅} as you {fall|tumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Hit:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.0",
+    "original": "head",
+    "translation": "脑袋",
+    "stage": 1,
+    "context": "例句：You stumble and hit your 【head】 painfully as you fall.\n完整句子：You {stumble|stagger|trip} and {hit|bash|strike} your {head|back} {painfully|∅} as you {fall|tumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Head:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.1",
+    "original": "back",
+    "translation": "后背",
+    "stage": 1,
+    "context": "例句：You stumble and hit your 【back】 painfully as you fall.\n完整句子：You {stumble|stagger|trip} and {hit|bash|strike} your {head|back} {painfully|∅} as you {fall|tumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Head:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.0",
+    "original": "painfully",
+    "translation": "，痛彻心扉",
+    "stage": 1,
+    "context": "例句：You stumble and hit your head 【painfully】 as you fall.\n完整句子：You {stumble|stagger|trip} and {hit|bash|strike} your {head|back} {painfully|∅} as you {fall|tumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Painfully:04⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.9.cycle.0",
+    "original": "fall",
+    "translation": "倒下",
+    "stage": 1,
+    "context": "例句：You stumble and hit your head painfully as you 【fall】.\n完整句子：You {stumble|stagger|trip} and {hit|bash|strike} your {head|back} {painfully|∅} as you {fall|tumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Fall:05⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.9.cycle.1",
+    "original": "tumble",
+    "translation": "翻倒摔下",
+    "stage": 1,
+    "context": "例句：You stumble and hit your head painfully as you 【tumble】.\n完整句子：You {stumble|stagger|trip} and {hit|bash|strike} your {head|back} {painfully|∅} as you {fall|tumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Fall:05⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__",
+    "original": "You ⟦ShakeYourHead:01⟧ ⟦ToClear:02⟧ the ⟦Fog:03⟧ of pain.",
+    "translation": "你⟦ShakeYourHead:01⟧⟦ToClear:02⟧那一⟦Fog:03⟧剧痛。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ShakeYourHead:01⟧ = {shake your head|grit your teeth}\n⟦ToClear:02⟧ = {to clear|against|from}\n⟦Fog:03⟧ = {fog|haze|wave}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0",
+    "original": "shake your head",
+    "translation": "用力摇晃着脑袋",
+    "stage": 1,
+    "context": "例句：You 【shake your head】 to clear the fog of pain.\n完整句子：You {shake your head|grit your teeth} {to clear|against|from} the {fog|haze|wave} of pain.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦ShakeYourHead:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1",
+    "original": "grit your teeth",
+    "translation": "咬紧牙关",
+    "stage": 1,
+    "context": "例句：You 【grit your teeth】 to clear the fog of pain.\n完整句子：You {shake your head|grit your teeth} {to clear|against|from} the {fog|haze|wave} of pain.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦ShakeYourHead:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.0",
+    "original": "to clear",
+    "translation": "，以驱散",
+    "stage": 1,
+    "context": "例句：You shake your head 【to clear】 the fog of pain.\n完整句子：You {shake your head|grit your teeth} {to clear|against|from} the {fog|haze|wave} of pain.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦ToClear:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.1",
+    "original": "against",
+    "translation": "，试图抵御",
+    "stage": 1,
+    "context": "例句：You shake your head 【against】 the fog of pain.\n完整句子：You {shake your head|grit your teeth} {to clear|against|from} the {fog|haze|wave} of pain.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦ToClear:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.2",
+    "original": "from",
+    "translation": "硬挺过",
+    "stage": 1,
+    "context": "例句：You shake your head 【from】 the fog of pain.\n完整句子：You {shake your head|grit your teeth} {to clear|against|from} the {fog|haze|wave} of pain.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦ToClear:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.5.cycle.0",
+    "original": "fog",
+    "translation": "团迷雾般的",
+    "stage": 1,
+    "context": "例句：You shake your head to clear the 【fog】 of pain.\n完整句子：You {shake your head|grit your teeth} {to clear|against|from} the {fog|haze|wave} of pain.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Fog:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.5.cycle.1",
+    "original": "haze",
+    "translation": "片朦胧的",
+    "stage": 1,
+    "context": "例句：You shake your head to clear the 【haze】 of pain.\n完整句子：You {shake your head|grit your teeth} {to clear|against|from} the {fog|haze|wave} of pain.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Fog:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.5.cycle.2",
+    "original": "wave",
+    "translation": "阵潮水般的",
+    "stage": 1,
+    "context": "例句：You shake your head to clear the 【wave】 of pain.\n完整句子：You {shake your head|grit your teeth} {to clear|against|from} the {fog|haze|wave} of pain.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Fog:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.__template__",
+    "original": "You ⟦Gasp:01⟧ from the ⟦Blow:02⟧. ⟦ThatWasTooClose:03⟧",
+    "translation": "你⟦Gasp:01⟧，全拜那记⟦Blow:02⟧。⟦ThatWasTooClose:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Gasp:01⟧ = {gasp|wheeze|shiver}\n⟦Blow:02⟧ = {blow|impact}\n⟦ThatWasTooClose:03⟧ = {That was too close.|∅}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.0",
+    "original": "gasp",
+    "translation": "倒吸一口凉气",
+    "stage": 1,
+    "context": "例句：You 【gasp】 from the blow. That was too close.\n完整句子：You {gasp|wheeze|shiver} from the {blow|impact}. {That was too close.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Gasp:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.1",
+    "original": "wheeze",
+    "translation": "拉风箱般地咳喘",
+    "stage": 1,
+    "context": "例句：You 【wheeze】 from the blow. That was too close.\n完整句子：You {gasp|wheeze|shiver} from the {blow|impact}. {That was too close.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Gasp:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.2",
+    "original": "shiver",
+    "translation": "止不住地阵阵发抖",
+    "stage": 1,
+    "context": "例句：You 【shiver】 from the blow. That was too close.\n完整句子：You {gasp|wheeze|shiver} from the {blow|impact}. {That was too close.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Gasp:01⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.cycle.0",
+    "original": "blow",
+    "translation": "记重击",
+    "stage": 1,
+    "context": "例句：You gasp from the 【blow】. That was too close.\n完整句子：You {gasp|wheeze|shiver} from the {blow|impact}. {That was too close.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Blow:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.cycle.1",
+    "original": "impact",
+    "translation": "记撞击",
+    "stage": 1,
+    "context": "例句：You gasp from the 【impact】. That was too close.\n完整句子：You {gasp|wheeze|shiver} from the {blow|impact}. {That was too close.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Blow:02⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.5.sequence.0",
+    "original": "That was too close.",
+    "translation": "刚才真是千钧一发。",
+    "stage": 1,
+    "context": "例句：You gasp from the blow. 【That was too close.】\n完整句子：You {gasp|wheeze|shiver} from the {blow|impact}. {That was too close.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/living_corpse_extract.csv.json::Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦ThatWasTooClose:03⟧"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.strong.0.0.1.else.__template__",
+    "original": "⟦AndCarveTheThing:01⟧",
+    "translation": "⟦AndCarveTheThing:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦AndCarveTheThing:01⟧ = {and carve the thing out of the air|, but you leave yourself unprotected. The creature bites a chunk of flesh from your arm}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.weak.0.0.1.else.__template__",
+    "original": "⟦TheCorpseDodgesComing:01⟧",
+    "translation": "⟦TheCorpseDodgesComing:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheCorpseDodgesComing:01⟧ = {The corpse dodges, coming for your eyes|It connects with a smell of rotting meat}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.opening.plays.playerLines.dodge.0.0.1.else.__template__",
+    "original": "⟦TheCorpseSlapsYou:01⟧",
+    "translation": "⟦TheCorpseSlapsYou:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheCorpseSlapsYou:01⟧ = {The corpse slaps you back|The corpse howls as the metal touches it}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonsterHoversForward:01⟧",
+    "translation": "⟦TheMonsterHoversForward:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterHoversForward:01⟧ = {[The monster] hovers forward in a sudden flurry of hair and dead skin. You fall over yourself trying to escape its reach.|[The monster] {makes|attempts} a {terrifying|∅} {bite|kick|strangle}, but you {keep yourself calm and knock it back with your sword|keep yourself {safe|covered} {as best you can|∅}}.}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.3.__template__",
+    "original": "⟦GoingForYourThroat:01⟧",
+    "translation": "⟦GoingForYourThroat:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦GoingForYourThroat:01⟧ = {going for your throat|vicious}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.__template__",
+    "original": "⟦MayBeSlowBut:01⟧",
+    "translation": "⟦MayBeSlowBut:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MayBeSlowBut:01⟧ = {may be slow, but it|∅}"
+  },
+  {
+    "key": "Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.then.__template__",
+    "original": "⟦MovingAsSlowlyAs:01⟧",
+    "translation": "⟦MovingAsSlowlyAs:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MovingAsSlowlyAs:01⟧ = {, moving as slowly as a nightmare as it does so|∅}"
+  }
+]

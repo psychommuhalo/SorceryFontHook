@@ -1,0 +1,425 @@
+﻿Sorcery2.slime_eater.weakeningText.enemyWeak,"The Slime Eater lifts up from the water, then crashes back down, bits of its body bubbling and boiling."
+Sorcery2.slime_eater.weakeningText.playerWeak,"You are gasping for breath, injured and worn down, and the smell of the sewer enters deep into your lungs."
+Sorcery2.slime_eater.failingText.enemyFailing,"The Slime Eater staggers backwards into the filthy water, screaming and howling."
+Sorcery2.slime_eater.failingText.playerFailing,"Your stomach turns as you see the Slime Eater's claws are red with your blood, and it slinks away into the sewage!"
+Sorcery2.slime_eater.endText.victorious,"The Slime Eater roars up, exposing a soft area beneath its chin. You strike with your sword and it sinks in deep, bringing a fountain of thick green ooze.<br>And then - silence."
+Sorcery2.slime_eater.endText.defeated,"You stagger, and the Slime Eater, sensing your weakness, towers over you. For a moment you can see the true madness and hatred in its eyes - and then its paws are pushing down on your head, pressing your face under the filthy water. You are too weak to fight back. "
+Sorcery2.slime_eater.situationContent.opening.plays.playerLines.strong.0.0.0,Killing it quickly will be your best chance of avoiding losing your last meal.<br>You swing your 
+Sorcery2.slime_eater.situationContent.opening.plays.playerLines.strong.0.0.1.then,biting
+Sorcery2.slime_eater.situationContent.opening.plays.playerLines.strong.0.0.2, sword in a mighty arc.
+Sorcery2.slime_eater.situationContent.opening.plays.playerLines.weak.0.0.0,You thrust your 
+Sorcery2.slime_eater.situationContent.opening.plays.playerLines.weak.0.0.1.then,razor-sharp
+Sorcery2.slime_eater.situationContent.opening.plays.playerLines.weak.0.0.2," sword out in front of you, hoping to skewer the monster's flesh."
+Sorcery2.slime_eater.situationContent.opening.plays.playerLines.dodge.0.0.0,"You sidestep through the sewer as the creature lumbers forward, then swipe with your "
+Sorcery2.slime_eater.situationContent.opening.plays.playerLines.dodge.0.0.1.then,biting
+Sorcery2.slime_eater.situationContent.opening.plays.playerLines.dodge.0.0.2, sword.
+Sorcery2.slime_eater.situationContent.opening.plays.playerLines.defend.0.0.0,"You drop back through the water, and raise your "
+Sorcery2.slime_eater.situationContent.opening.plays.playerLines.defend.0.0.1.then,sharpened
+Sorcery2.slime_eater.situationContent.opening.plays.playerLines.defend.0.0.2," sword, hoping to defend yourself."
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.strong.0.0.1," skulks in the water, then rises up and charges! "
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.then.0,"You drop, chopping "
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.then.1.then,clean
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.then.2," into its body, cutting in deeply"
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.else,Its ferocity takes you by surprise
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.strong.0.0.2.then.1,.
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0.then,Your attack turns into a hurried defence
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0.else,"You brace yourself as the creature's arms come down, pushing your head into the water"
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.strong.0.0.2.else.1,.
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.weak.0.0.1, stops a short way from you and swipes with its enormous paws
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.weak.0.0.2.then,", catching you on the side of the skull"
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.weak.0.0.2.else.0,You chop it 
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.weak.0.0.2.else.1.then,viciously
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.weak.0.0.2.else.2," away, drawing thick green blood that mixes with the filthy water"
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.weak.0.0.3,.
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.dodge.0.0.0,But 
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.dodge.0.0.2, is cautious. It stops and splashes at the water with a clawed paw
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.dodge.0.0.3.then,. The wave makes you cough and splutter
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.dodge.0.0.4.then,", hoping to turn your blade"
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.dodge.0.0.5,.
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.defend.0.0.0,But 
+Sorcery2.slime_eater.situationContent.opening.plays.monsterLines.defend.0.0.2,", for all its gobbing, is afraid. It slinks quietly into the water, all but its eyes disappearing into the muck."
+Sorcery2.slime_eater.situationContent.opening.formatStrings.0.0.0.0,"The Slime Eater growls at you, filth and fetid waste spilling from between its blubbering lips. "
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.cycle.0.0.cycle.0,You are not
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.cycle.0.0.cycle.1,Not
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.cycle.0.2.cycle.0,a moment too soon
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.cycle.0.2.cycle.1,mistaken
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.cycle.0.3,.
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.cycle.1.0,Your defence 
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.cycle.1.1.cycle.0,saves
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.cycle.1.1.cycle.1,spares
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.cycle.1.2, you.
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.sequence.0,"Emitting a foul gobbet of filth from between its blubbery lips,"
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.sequence.1,"Moving fast and sloppily,"
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.sequence.2,"Pushing forward through the thick water,"
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0,thumps
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1,rushes
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.2,reaches
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.0,forward
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.1,for you
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.strong.0.0.9,", hoping to pull you apart."
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,swipes
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,reaches for you
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.2,flings sewage at you
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.weak.0.0.3,", but you "
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0,dodge
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1,duck
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.2,stay low
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.weak.0.0.5,. 
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1, stays 
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,low
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,close to the water
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.2,down
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3, and 
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,tries
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,rushes
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5, to 
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.0,ram you
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1,knock you down
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7,. You 
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.cycle.0,dodge
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.cycle.1,duck to one side
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9, as best you can.
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0,sinks down low into sewage
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1,growls and gobbles
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.2,snarls
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.3,spits and drools sewage
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.0.0.3,.
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0,sidles
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1,shifts
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.2,treads
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.3,slides
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.0,through
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.1,across
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.1.0.5, the 
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.1.0.6.cycle.0,water
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.1.0.6.cycle.1,sewer
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.1.0.6.cycle.2,sewage
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.1.0.7.sequence.0,", only its eyes visible"
+Sorcery2.slime_eater.situationContent.playerDefends.plays.monsterLines.defend.1.0.8,.
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.then,"Warily, you move into a defensive crouch"
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.else.0,You 
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.else.1.cycle.0,can almost smell
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.else.1.cycle.1,sense
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.else.2, the creature 
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.else.3.cycle.0,growing enraged
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.else.3.cycle.1,getting angry
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.else.3.cycle.2,coming for your flesh
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.else.4,", and "
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.else.5.cycle.0,duck
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.else.5.cycle.1,drop
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.else.5.cycle.2,move
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.else.6, quickly 
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.else.7.cycle.0,backwards through the sewer
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.else.7.cycle.1,into a crouch
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.0.else.7.cycle.2,into a guarded stance
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.0.0.0.1,. 
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.1.0.0.0,You 
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,remain
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,stay
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0,hidden
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.1,low
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.2,covered
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.1.0.0.4,. 
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.0,You 
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,edge
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,circle
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,ease
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0,left
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.1,right
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.4, around 
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.1,the creature
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.2,the foul beast
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.6,", keeping your "
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.0,guard
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.1,sword
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.2,blade
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.3,defences
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.4,readiness
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.9.cycle.0,up
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.9.cycle.1,high
+Sorcery2.slime_eater.situationContent.playerDefends.formatStrings.2.0.0.10,. 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.0,"Rushing forward, "
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.1,"Splashing through the mud, "
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2,"Screaming, "
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.strong.0.0.1, you 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.0,charge
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.1,race
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.2,rush
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.0,at
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.1,into
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.strong.0.0.7.then.0.sequence.0, with your lethal blade
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.strong.0.0.7.then.0.sequence.1,with your sharpened weapon
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.strong.0.0.8, .
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.0,Standing firm
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.1,Dropping your weight
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.2,Back against a tree
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.1,", you "
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.0,swing
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.1,chop
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.2,deliver
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.3, a 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.4.then.0.cycle.0,vicious
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.4.then.0.cycle.1,slicing
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.4.then.0.cycle.2,cutting
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.4.else.0.cycle.0,mighty
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.4.else.0.cycle.1,heavy
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.4.else.0.cycle.2,strong
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.6.cycle.0,blow at
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.6.cycle.1,stroke against
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.6.cycle.2,swing at
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.weak.0.0.9,.
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.0,Sidestepping
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.1,Feinting left
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.2,Quick as a flash
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.dodge.0.0.1,", you "
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.0,slash out
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.1,slice
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.2,slash
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.then.0.cycle.0,viciously
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.then.0.cycle.1,bitingly
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.then.0.cycle.2,cuttingly
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.dodge.0.0.5, at 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.playerLines.dodge.0.0.7,.
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", "
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.random.0,catching
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.random.1,meeting
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.random.2,engaging
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.4, as it 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.random.0,rears up
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.random.1,opens it jaws
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.random.2,swats at you with a hand
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.random.3,"roars, about to attack"
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.random.4,lifts its arms
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.6,! 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.0,You plunge your 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.1.cycle.0,sword
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.1.cycle.1,blade
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.2, deep into its 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.3.sequence.0,blubbery
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.4, hide
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.0,Your 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.1.cycle.0,sword
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.1.cycle.1,weapon
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.2, cuts deep
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.2.0,You feel the blade sink into 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.2.2, side
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.strong.0.0.8,.
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", "
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,just as
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1,at the same moment as
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.random.0,comes for
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.random.1,charges
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.random.2,tries to rush
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.random.3,rears to attack
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.weak.0.0.6, you! 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.0,You cut its attack down
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.1,You cut it deep
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.2,You catch it exposed
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.3,You sink your blade into it
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.4,You make it bleed green ooze
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.weak.0.0.8,.
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,", catching "
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2, a 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,light blow
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1,passing cut
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.2,cutting blow
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4,.
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.0,", "
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.1.cycle.0,slipping
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.1.cycle.1,landing
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.2, a light 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.0,blow
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.1,jab
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.2,slice
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.3,cut
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.4,stab
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.5.cycle.0,past
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.5.cycle.1,below
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.9.cycle.0.0.cycle.0,clawed
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.9.cycle.0.0.cycle.1,taloned
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.9.cycle.0.2.cycle.0,hands
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.9.cycle.0.2.cycle.1,paws
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.9.cycle.0.2.cycle.2,grasp
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.9.cycle.1.0,thick 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.9.cycle.1.1.cycle.0,arms
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.9.cycle.1.1.cycle.1,neck
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.dodge.1.0.10,.
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.0,Low
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.1,Sunk
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.0.0.1, in the 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.0,water
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.1,filth
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.0.0.3,", "
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.cycle.0,the monster
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.cycle.1,the Slime Eater
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.0.0.5, escapes 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.cycle.0,mostly unharmed
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.cycle.1,your sword
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.0.0.7,.
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.1.0.0,But you cannot 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.1.0.1.random.0,cut
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.1.0.1.random.1,swipe
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.1.0.2, through the 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.random.0,sludge
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.random.1,water
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.1.0.4, with enough 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.1.0.5.random.0,force
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.1.0.5.random.1,power
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.1.0.6, to 
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.1.0.7.random.0,do the creature harm
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.1.0.7.random.1,hurt the monster
+Sorcery2.slime_eater.situationContent.playerLeads.plays.monsterLines.defend.1.0.8,.
+Sorcery2.slime_eater.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0.0.then,You attack the creature.
+Sorcery2.slime_eater.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0.0.else,You risk an attack.
+Sorcery2.slime_eater.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1,The smell is getting worse.
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.0,"For a moment, you think the creature will have your head in a single swipe!"
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0,You almost fumble your sword into the dark water. That would have been certain death.
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.playerLines.weak.1.0.0.sequence.0,"You struggle to regain your balance, but not until you have been badly wounded."
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.playerLines.weak.2.0.0.sequence.0.0,Your own attack is forgotten as you try regain your balance
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.playerLines.weak.2.0.0.sequence.0.1.sequence.0, in the filth
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.playerLines.weak.2.0.0.sequence.0.2,.
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You 
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.0,defend yourself as best you can
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.1,dodge behind a tree and cover your nose from the stench
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.0,"roll across the mud, away from "
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2,.
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0.0.cycle.0,reaches out
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0.0.cycle.1,grabs at you
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0.1, with 
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0.2.cycle.0,"long, clawed hands"
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0.2.cycle.1,hooked claws
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1.0,spits 
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1.1.cycle.0,a fountain of foul gloop at you out
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1.1.cycle.1,filth into your face
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2.0.cycle.0,launches
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2.0.cycle.1,rises
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2.1, up 
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2.2.sequence.0,out of the water
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2.3, and 
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2.4.cycle.0,thumps
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2.4.cycle.1,thunders
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2.5, down
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3,.
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,charges
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,rushes forward
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.2,stomps towards you
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3,", and "
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.0,leaps
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.1,bounds
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.2,jumps
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.3,roars
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5,. 
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.then,You are spared by your reflexes.
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.else.0,and it is on you
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.else.1.sequence.0,", claws and gloop and teeth and terrible smell."
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.0,sidles
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.1,shifts
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0.1, through the 
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.0,water
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.1,foul sewer
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.2,brackish water
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1.0,leans across the 
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1.1.cycle.0,sewer
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1.1.cycle.1,tunnel
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3,", "
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0,knocking
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.1,hitting
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.2,striking
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6.cycle.0.0,you 
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6.cycle.0.1.cycle.0,over
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6.cycle.0.1.cycle.1,down
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6.cycle.1,into you
+Sorcery2.slime_eater.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7,.
+Sorcery2.slime_eater.situationContent.monsterLeads.formatStrings.0.0.0.0.then.0,Then you 
+Sorcery2.slime_eater.situationContent.monsterLeads.formatStrings.0.0.0.0.then.1.cycle.0,"step forward, and the ground slopes down. You almost go under. Fighting for balance, you gasp for breath and retch"
+Sorcery2.slime_eater.situationContent.monsterLeads.formatStrings.0.0.0.0.then.1.cycle.1,make an error
+Sorcery2.slime_eater.situationContent.monsterLeads.formatStrings.0.0.0.0.then.1.cycle.2,over-reach
+Sorcery2.slime_eater.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2,", "
+Sorcery2.slime_eater.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.0,and leave yourself open
+Sorcery2.slime_eater.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.1.0,and the 
+Sorcery2.slime_eater.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.1.1.sequence.0,foul
+Sorcery2.slime_eater.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.1.2, creature attacks
+Sorcery2.slime_eater.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.2.0,and 
+Sorcery2.slime_eater.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.2.2, is on you
+Sorcery2.slime_eater.situationContent.monsterLeads.formatStrings.0.0.0.0.then.4,.
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.weak.0.0.0,Blood 
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,trickles
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,drips
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.2,oozes
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.0,"over the hilt of your sword, making it slippery"
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.1,into your boots
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.2,from the cuts on your arms
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.3,into the filthy water
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.weak.0.0.4,.
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.0.random.0,A few more cuts
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.0.random.1,More punishment
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.1, like that 
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.2.cycle.0.0,will 
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.2.cycle.0.1.random.0,kill you
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.2.cycle.0.1.random.1,finish you
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.2.cycle.1,and the bear will crush you
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.3,.
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.else.0.cycle.0,You shrug off the pain.
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.else.0.cycle.1,You keep the creature ready in your sights.
+Sorcery2.slime_eater.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.else.0.cycle.2,The Slime Eater growls and rears its claws!
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.strong.0.0.1, flesh begins to boil strangely.
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.strong.1.0.1, is dribbling and drooling as it breathes.
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.strong.2.0.0,"You have cut a deep, oozing wound in "
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.strong.2.0.2, side.
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.strong.3.0.0,Blood is now coursing freely down 
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.strong.3.0.2, flesh.
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, mouth is thick with blood.
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.weak.1.0.1, has lost a claw from one arm.
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.weak.2.0.1, growls in fearsome pain.
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.0,grunts
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.1,growls
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.2,blubbers
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.defend.0.0.3, as it 
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0,slinks back
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.1,sidles back through the water
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.2,drops down into the water
+Sorcery2.slime_eater.situationContent.damageCaused.plays.monsterLines.defend.0.0.5,.
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0.1," begins to lift its bulk out of the water, sending ripples down the sewer"
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1,The water around the monster begins to move
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2,The creature's head is lifting up
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.3.0,The 
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.3.1.cycle.0,monster
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.3.1.cycle.1,creature
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.3.2," is moving under the water, sending out waves"
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1,.
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,reaches
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,stretches its
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3, long 
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0,", clawed"
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5, arms 
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.cycle.0.0,out of the 
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.cycle.0.1.cycle.0,thick water
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.cycle.0.1.cycle.1,sewer
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.cycle.1,towards you
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7,.
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,sinks
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,drops
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,slides
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0,lower
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1,down
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5, into the 
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.0,water
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.1,sewer
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.2,sewage
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7.sequence.0,", its eyes on you"
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7.sequence.1,", watching you intently"
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7.sequence.2,", sending up bubbles of sewage"
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.8,.
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,drops
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,disappears
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2,slips
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.3,slides
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0,under the water
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1,into the sewer
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.2,under
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.3,down
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5,", "
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.0,almost out of sight
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.1,almost invisible
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.2,its great bulk hidden from view
+Sorcery2.slime_eater.situationContent.monstersPlan.plays.monsterLines.defend.0.0.7,.

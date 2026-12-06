@@ -1,0 +1,608 @@
+﻿Sorcery2.second_dwarf.weakeningText.enemyWeak,"The Dwarf staggers back and reels. 'By Throff's beard,' he curses."
+Sorcery2.second_dwarf.weakeningText.playerWeak,The last blow has winded you badly.
+Sorcery2.second_dwarf.failingText.enemyFailing,"The Dwarf rubs his sore head. 'By Courga's fat nipples,' he swears."
+Sorcery2.second_dwarf.failingText.playerFailing,Thick blood is running down your chin.
+Sorcery2.second_dwarf.endText.victorious,"The Dwarf turns twice and sits down. 'By Slangg's bald head,' he declares. 'I give in.'"
+Sorcery2.second_dwarf.endText.defeated,"A final swing sends you down, and then the Dwarf stamps on your throat. His fellows settle their bets while you quietly expire."
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.strong.0.0.0,You 
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.strong.0.0.1.random.0,go
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.strong.0.0.1.random.1,launch
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.strong.0.0.1.random.2,charge
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.strong.0.0.3.random.0,straight
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.strong.0.0.3.random.1,right
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.strong.0.0.4, for his 
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.strong.0.0.5.random.0,throat
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.strong.0.0.5.random.1,skull
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.strong.0.0.5.random.2,kidneys
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.strong.0.0.6,.
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.weak.0.0.0,You 
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.weak.0.0.1.random.0,waste no time
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.weak.0.0.1.random.1,don't hang about
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.weak.0.0.1.random.2,don't pause for breath
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.weak.0.0.2,", and "
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.weak.0.0.3.random.0,swing hard
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.weak.0.0.3.random.1,throw a heavy punch
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.weak.0.0.4,.
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.0,You 
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.1.random.0,dodge
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.1.random.1,leap
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.1.random.2,duck
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.1.random.3,step
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.3.random.0,sideways
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.3.random.1,to one side
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.4, and 
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.5.random.0,lash
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.5.random.1,strike
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.6, out with a 
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.7.random.0,kick
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.7.random.1,slap
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.8,.
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.defend.0.0.0,You 
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.defend.0.0.1.random.0,put up
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.defend.0.0.1.random.1,raise
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.defend.0.0.1.random.2,lift
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.defend.0.0.2, your own 
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.defend.0.0.3.random.0,fists
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.defend.0.0.3.random.1,guard
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.defend.0.0.5.then.0,and 
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.defend.0.0.5.then.1.random.0,circle
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.defend.0.0.5.then.1.random.1,pace around him
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.defend.0.0.5.else.0,to 
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.defend.0.0.5.else.1.random.0,block
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.defend.0.0.5.else.1.random.1,guard yourself
+Sorcery2.second_dwarf.situationContent.opening.plays.playerLines.defend.0.0.6,.
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.0,He 
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.1.random.0,launches
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.1.random.1,swings
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.1.random.2,throws
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.2, a 
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.3.random.0,round-house
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.3.random.1,haymaker
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.3.random.2,fat
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.4, punch at your 
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.5.random.0,midriff
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.5.random.1,chest
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.6,.
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.weak.0.0.0,He 
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.weak.0.0.1.random.0,lunges
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.weak.0.0.1.random.1,reaches
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.weak.0.0.2, for you 
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.weak.0.0.3.random.0,clumsily
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.weak.0.0.3.random.1,threateningly
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.weak.0.0.4,.
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.0,He 
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.1.random.0,tries to land
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.1.random.1,attempts to land
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.1.random.2,starts off with
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.2, a 
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.3.random.0,light
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.3.random.1,left
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.3.random.2,right
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.5.random.0,jab
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.5.random.1,hook
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.5.random.2,punch
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.6,.
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.0,He 
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.1.random.0,raises
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.1.random.1,lifts
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.1.random.2,puts up
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.2, his 
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.3.random.0,fists defensively
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.3.random.1,guard
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.3.random.2,defence
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.3.random.3,arms to protect himself
+Sorcery2.second_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.4,.
+Sorcery2.second_dwarf.situationContent.opening.formatStrings.0.0.0.0,The Dwarf spits and eyes you levelly. 
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0,'I'll teach you to treat us like idiots!' he cries.
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.1, He 
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.0,comes at
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.1,lumbers towards
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.3, you 
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.0,regardless
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.1,carelessly
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.5,. You 
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.random.0,block
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.random.1,deflect
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.random.2,stop
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.7, his 
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.random.0,haymaker
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.random.1,farm-hand's
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.9, blows
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.random.0,", leaving him panting"
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.random.1,", leaving him gasping"
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.11,.
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0,"'I'll show you what tough is!' he cries, as he comes for you"
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.1,. You 
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.0,catch and throw
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.1,turn
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.2,push
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.3,deflect
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.3, his 
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.random.0,punches
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.random.1,effort
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.random.2,blows
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.0,away
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.1,aside
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.2,back
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.7,.
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,He 
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.random.0,jumps
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.random.1,feints
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.random.2,dodges
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.random.3,shifts
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.random.0,sideways
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.random.1,left
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.random.2,right
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4,", then tries to land a "
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.random.0,quick
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.random.1,light
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.random.2,stinging
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.random.0,jab
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.random.1,punch
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8,", but you "
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.random.0,block it
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.random.1,duck
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.random.2,lean away
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.random.3,dodge it
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10,. 
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.0,He 
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.random.0,circles
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.random.1,shifts away
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.random.2,weaves
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.random.0,the other way
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.random.1,across the floor
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.random.2,across the bar
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.random.3,between the tables
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.4,.
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.0,He 
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.random.0,stays
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.random.1,crouches
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.random.2,keeps
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.random.3,hunches
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.random.0,low
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.random.1,down
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.random.0,himself
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.random.1,as well
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.random.2,too
+Sorcery2.second_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.6,.
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.0,You 
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.1.random.0,drop
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.1.random.1,step
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.1.random.2,move
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.3.random.0,back
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.3.random.1,away
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.4,", "
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.5.random.0,raising
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.5.random.1,lifting
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.5.random.2,bringing up
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.6, your 
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.7.random.0,fists
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.7.random.1,guard
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.8, to 
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.9.random.0,protect
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.9.random.1,cover
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.10, your 
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.11.random.0,body
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.11.random.1,chest
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.11.random.2,face
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.0.0.12,.  
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.1.0.0,You 
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.1.0.1.random.0,circle away from
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.1.0.1.random.1,pace around
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.0.1.0.4,. 
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.1.0.0.0,You stay 
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.1.0.0.1.random.0,low
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.1.0.0.1.random.1,down
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.1.0.0.1.random.2,ready
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.1.0.0.1.random.3,poised
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.1.0.0.2,.  
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.2.0.0.0,You 
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.2.0.0.1.random.0,bide your time
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.2.0.0.1.random.1,wait
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.2.0.0.1.random.2,circle around him
+Sorcery2.second_dwarf.situationContent.playerDefends.formatStrings.2.0.0.2,.  
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.strong.0.0,You swing a heavy punch into his head.
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.strong.1.0,You bring you knee up into his chest.
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.strong.2.0,"You grab him, and lift him into the air, before throwing him down."
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.strong.3.0,You launch a heavy punch on his throat.
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.weak.0.0,You punch him heavily in the back.
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.weak.1.0,You rush up close and head-butt him.
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.weak.2.0,You knock him backwards into the dust and kick him.
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.weak.3.0,"You grab him by the scruff of his neck and with your other hand, punch him deep in the stomach."
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.random.0,Hurrying
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.random.1,Pushing
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.random.0,"forward, quickly"
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.random.1,deeply
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.3,", you "
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.random.0,aim to break his skull
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.random.1,go for his eye
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.random.2,aim for his midriff
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.5,.
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,You 
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.random.0,sting
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.random.1,lurch forward
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.2, for his 
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.0,shoulder
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.1,arm
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.2,groin
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.4,.
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,He's 
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.random.0,clumsy and wide-open
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.random.1,off-balance and tottering
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.strong.0.0.2,. 
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.0,'Filthy tallie!' he cries.
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.1,'Svinn-slave!' he curses.
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,You 
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.0,take him entirely by surprise
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.1,have him by surprise
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.2,take him by storm
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.strong.1.0.2,.
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.random.0,has his guard down
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.random.1,can do nothing
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.random.2,can't keep up
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.random.3,"tries to throw a punch, but you knock it aside"
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.weak.0.0.3,.
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,He 
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.random.0,ducks
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.random.1,steps
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.random.2,shifts
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.random.3,dodges
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.random.0,quickly
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.random.1,rapidly
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.random.0,to one side
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.random.1,left
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.random.2,back
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.random.3,away
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6,. 
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.0,"Quickly,"
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.1,"Move swiftly,"
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.2,"Ducking,"
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.random.0,lifts
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.random.1,raises
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.random.2,puts up
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.5, his 
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.random.0,guard
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.random.1,fists
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.random.2,arms
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.7,", to "
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.8.random.0,cover
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.8.random.1,protect
+Sorcery2.second_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.9, himself.
+Sorcery2.second_dwarf.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.0,Enough of this
+Sorcery2.second_dwarf.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.1,You set your stance
+Sorcery2.second_dwarf.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.2,You narrow your eyes and concentrate
+Sorcery2.second_dwarf.situationContent.playerLeads.formatStrings.0.0.0.1,. 
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.random.0,Swinging back
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.random.1,Throwing your own
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.random.2,Mid-punch yourself
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.random.3,With your fists back
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.1,", you "
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.random.0,leave yourself open
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.random.1,are undefended
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.random.2,can't cover your body
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.random.3,are off-balance
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.random.4,are off-centre
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.3,.
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.random.0,Sweeping
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.random.1,Thumping
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.random.2,Pivoting
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.random.3,Lashing out
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.random.4,Arcing your fists
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.random.0,wide
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.random.1,low
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.random.2,sideways
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.3, leaves you 
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.random.0,open
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.random.1,unprotected
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.random.2,undefended
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.random.3,vulnerable
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.5,.
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You 
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.0,lurch forward
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.1,strike
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.0,try to 
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.1.cycle.0,punch
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.1.cycle.1,uppercut
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.2, him from 
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.3.random.0,the left
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.3.random.1,the right
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.3.random.2,above
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2,", but "
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1, is 
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.2.random.0,stronger
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.2.random.1,more determined
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.0,it is 
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.random.0,too weak
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.random.1,easily overpowered
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,", and he "
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.random.0,charges
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.random.1,lurches
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.random.2,lunges
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2, with 
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.random.0,every ounce of his strength
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.random.1,all the force he can
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.random.2,everything he's got
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0, into your belly
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5,", "
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.random.0,knocking you back
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.random.1,beating you down
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.random.2,getting past your guard
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.random.3,striking home
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7,.
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0,With 
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.random.0,a great cry
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.random.1,all the force he can muster
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2,", he "
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.random.0,unleashes
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.random.1,jabs with
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.random.2,makes
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4, a 
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.random.0,powerful blow
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.random.1,strong attack
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6,.
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.random.0,Punching hard and heavy
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.random.1,Throwing a deep punch
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1,", "
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.0,swings at you
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.1,goes for you
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.2,tries to knock you down
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5,.
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,He 
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.random.0,lands
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.random.1,scores
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2, a 
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.random.0,slight
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.random.1,fast
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4,", "
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.random.0,stinging
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.random.1,painful
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.random.2,dead-arm
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.random.0,jab
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.random.1,punch
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.random.2,strike
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.0,on your 
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.1.random.0,right shoulder
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.1.random.1,left
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.1.random.2,chin
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.1.random.3,side
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.10,.
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,He 
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.random.0,chucks
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.random.1,throws
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.random.2,lobs
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.random.0,handful of dust
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.random.1,a few scattered stones
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.random.2,a small rock
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4, at your 
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.random.0,head
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.random.1,face
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.random.2,eyes
+Sorcery2.second_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6,.
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.0.random.0,Then
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.0.random.1,A moment later
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.0.random.2,Seconds later
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.2.random.0,the brute
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.4.random.0,gets
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.4.random.1,has
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.0.0,the 
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.0.1.random.0,upper hand
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.0.1.random.1,better blow
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.1.0,you 
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.1.1.random.0,dodging back
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.1.1.random.1,on the retreat
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.7,. 
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.2.random.0,dodges
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.2.random.1,jumps
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.2.random.2,moves
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.4.random.0,forward
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.4.random.1,at you
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.5,", "
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.6.random.0,then
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.6.random.1,and then
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.7, is 
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.8.random.0,on you
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.8.random.1,in your face
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.9,. 
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.1.0.0.0,He 
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.1.0.0.1.random.0,bests you again
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.1.0.0.1.random.1,keeps coming
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.1.0.0.1.random.2,fights tough and hard
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.1.0.0.1.random.3,lands another
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.1.0.0.1.random.4,swings again
+Sorcery2.second_dwarf.situationContent.monsterLeads.formatStrings.1.0.0.2,. 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.0,fall down
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.1,stagger
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.2,stumble
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.2,", "
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.3.random.0,hitting
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.3.random.1,smashing
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.3.random.2,bashing
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.4, your 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.5.random.0,jaw
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.5.random.1,teeth
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.5.random.2,chin
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.6, on 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.7.random.0,the ground
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.7.random.1,the dirt
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.7.random.2,the earth
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.8,.
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.0,You are 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.0,badly bruised at
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.1,bleeding from
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.2, the 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.0,stomach
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.1,leg
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.2,arm
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.3,chest
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.4,shoulder
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.4,.
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.0,Blood 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.1.random.0,is leaking
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.1.random.1,springs
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.2, from 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.0,your eye
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.1,your split lip
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.2,your knuckles
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.4,. 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.5.sequence.0,The other Dwarves cheer and curse.
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.0,You are 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.1.random.0,sent
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.1.random.1,knocked
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.3.random.0,crashing
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.3.random.1,flying
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.3.random.2,stumbling
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.5.random.0,backwards
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.5.random.1,back
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.6,.
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You shake 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.random.0,your head
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.random.1,yourself
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.0.0.2, to clear the 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.0,fog
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.1,haze
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.0.0.4,.
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.0,You 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.random.0,gasp
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.random.1,wheeze
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.random.2,pant
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.2, from the 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.random.0,blow
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.random.1,impact
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.random.2,effort
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.4,.
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.0.0,'You'll have to 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.0.1.random.0,do better
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.0.1.random.1,try harder
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.0.2,",'"
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.1.0,'Are you hoping to 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.1.1.random.0,tickle me
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.1.1.random.1,make me laugh
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.1.2, to death?'
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.2.0,"'Don't worry, you'll get "
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.2.1.cycle.0,the hang of it soon
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.2.1.cycle.1,smarter when you grow up
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.2.2,",'"
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.0,'
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.1.random.0,Keep 'em coming
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.1.random.1,Don't stop now
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.2,", "
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.3.random.0,Grandpa
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.3.random.1,your brute
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.3.random.2,savage
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.3.random.3,gorilla-man
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.4,",'"
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.4.0,'Put some 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.4.1.random.0,weight
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.4.1.random.1,spirit
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.4.2," into the next one,'"
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.1, you 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.2.random.0,growl
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.2.random.1,goad
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.2.random.2,taunt
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.2.random.3,tease
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.3,.
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.0.1, swears and curses as blood drips from his lip.
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.0,The other Dwarves 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.1.random.0,watch
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.1.random.1,stare
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.2,", "
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.3.random.0,stunned for a moment into silence
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.3.random.1,breath baited
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.3.random.2,afraid their friend will be killed
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.4,.
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.1, is 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.2.random.0,cursing you
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.2.random.1,swearing at you
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.2.random.2,turning the air blue
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.3.random.0, with vigour
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.4,.
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.3.1, is 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.3.2.random.0,limping and staggering
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.3.2.random.1,stumbling
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.3.2.random.2,propping himself up on the walls.
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, is 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.random.0,badly
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.random.0,bruised
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.random.1,winded
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.random.2,bleeding
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.weak.0.0.5,.
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.0,rubs
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.1,squeezes
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.2,clutches
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3, his 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.random.0,arm
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.random.1,leg
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.random.2,chest
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.random.3,skull
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.random.4,midriff
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6.random.0,ruefully
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6.random.1,in pain
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7,.
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.0,grins
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.1,chuckles
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.2,breathes
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.3,mutters
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.3, with 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.random.0,pleasure
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.random.1,relief
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.random.2,glee
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.0,at escaping unharmed
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.1,", still in one piece"
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.0,. 'You 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.1.random.0,punch
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.1.random.1,hit
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.1.random.2,fight
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.2, like a 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.3.random.0,Svinn child
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.3.random.1,rodent
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.3.random.2,old man
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.4,",' he declares"
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.0,. 'Like fighting 
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.1.random.0,a child
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.1.random.1,an idiot
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.1.random.2,a goat
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.2,",' he says"
+Sorcery2.second_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.7,.
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.0,The 
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.1.random.0,muscles
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.1.random.1,biceps
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.2, in 
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.5.random.0,arm
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.5.random.1,shoulder
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.7.random.0,tighten
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.7.random.1,flex
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.7.random.2,stiffen
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.8,.
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.1.2.random.0,crunches
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.1.2.random.1,squeezes
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.1.3, his fist.
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.0.0,"'I'll crush you, tallie!' "
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.0.2, growls.
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.1.0,"'I'd have all your sort chopped down to size,' "
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.1.2, grumbles.
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.0,beckons to you
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.1.0,gestures for you to try and hit him 
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.1.1.then,again
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.2,makes a rude gesture at you
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.3,goads you
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.4,taunts you
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.5,looks down at you
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3,.
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.0,feints
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.1,dodges
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.2,jerks
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.3,twitches
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.0,left
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.1,right
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.2,back
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5,.
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.0,steps
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.1,paces
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.2,circles
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.3,edges
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.random.0,back
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.random.1,left
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.random.2,right
+Sorcery2.second_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5,.

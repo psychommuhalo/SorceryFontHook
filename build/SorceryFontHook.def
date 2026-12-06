@@ -1,0 +1,3 @@
+LIBRARY "SorceryFontHook"
+EXPORTS
+    SorceryFontHook_ShutdownForTest

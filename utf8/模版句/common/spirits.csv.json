@@ -1,0 +1,898 @@
+[
+  {
+    "key": "Adder",
+    "original": "The Adder is a slow and solid creature, though like all snakes, she has no honour, and her only thoughts are of poison. Yet the Adder is the only snake that will allow you to step over her without biting your ankle out of sheer meanness.",
+    "translation": "蝰蛇。迟缓而稳健。虽如所有蛇类般毫无荣誉感，满脑子只有毒液，但她是唯一会容忍你跨过身去，而不会出于纯粹的恶意反咬一口的蛇。",
+    "stage": 5,
+    "context": "例句：The Adder is a slow and solid creature, though like all snakes, she has no honour, and her only thoughts are of poison. Yet the Adder is the only snake that will allow you to step over her without biting your ankle out of sheer meanness.\n完整句子：The Adder is a slow and solid creature, though like all snakes, she has no honour, and her only thoughts are of poison. Yet the Adder is the only snake that will allow you to step over her without biting your ankle out of sheer meanness.\n上文：\n下文："
+  },
+  {
+    "key": "Adder_name",
+    "original": "Adder",
+    "translation": "蝰蛇",
+    "stage": 5,
+    "context": "例句：Adder\n完整句子：Adder\n上文：\n下文："
+  },
+  {
+    "key": "Antelope",
+    "original": "The Antelope has a nose for danger and when it comes, will always choose to run - and run fast, and run well. But even at his greatest pace, he always knows where he places his feet.",
+    "translation": "羚羊。危险的嗅探者。危机降临时，他总是选择逃跑——跑得飞快，跑得漂亮。即便全速疾驰，他亦深谙落脚之处。",
+    "stage": 5,
+    "context": "例句：The Antelope has a nose for danger and when it comes, will always choose to run - and run fast, and run well. But even at his greatest pace, he always knows where he places his feet.\n完整句子：The Antelope has a nose for danger and when it comes, will always choose to run - and run fast, and run well. But even at his greatest pace, he always knows where he places his feet.\n上文：\n下文："
+  },
+  {
+    "key": "Antelope_name",
+    "original": "Antelope",
+    "translation": "羚羊",
+    "stage": 5,
+    "context": "例句：Antelope\n完整句子：Antelope\n上文：\n下文："
+  },
+  {
+    "key": "Ape",
+    "original": "A strong beast, intelligent and prudent, who takes great pride in acting faithfully. To be depended upon.",
+    "translation": "猿。一头强壮的野兽，聪慧且审慎。祂以忠诚行事为荣，值得托付。",
+    "stage": 5,
+    "context": "例句：A strong beast, intelligent and prudent, who takes great pride in acting faithfully. To be depended upon.\n完整句子：A strong beast, intelligent and prudent, who takes great pride in acting faithfully. To be depended upon.\n上文：\n下文："
+  },
+  {
+    "key": "Ape_name",
+    "original": "Ape",
+    "translation": "猿",
+    "stage": 5,
+    "context": "例句：Ape\n完整句子：Ape\n上文：\n下文："
+  },
+  {
+    "key": "Armadillo",
+    "original": "The Armadillo is a cowardly and confused creature who ambles blindly into dire peril, yet will shrink beneath his armoured shell at the first sign of shadows.",
+    "translation": "犰狳。胆小且迷糊。祂能漫不经心地踱进致命的险境，却又能在凶兆乍现时就缩进坚硬的甲壳。",
+    "stage": 5,
+    "context": "例句：The Armadillo is a cowardly and confused creature who ambles blindly into dire peril, yet will shrink beneath his armoured shell at the first sign of shadows.\n完整句子：The Armadillo is a cowardly and confused creature who ambles blindly into dire peril, yet will shrink beneath his armoured shell at the first sign of shadows.\n上文：\n下文："
+  },
+  {
+    "key": "Armadillo_name",
+    "original": "Armadillo",
+    "translation": "犰狳",
+    "stage": 5,
+    "context": "例句：Armadillo\n完整句子：Armadillo\n上文：\n下文："
+  },
+  {
+    "key": "Asp",
+    "original": "The Asp is cruel and dishonest, a slider and a slitherer and a weaver of intrigues, who has been the undoing of Kings. She strikes and kills swiftly, and then disappears without trace.",
+    "translation": "毒蝰。残忍且虚伪。她潜行着、游走着，编织着一连串的阴谋，是诸王毁灭的根源。她出击迅猛，一击致命，随后消失得无影无踪。",
+    "stage": 5,
+    "context": "例句：The Asp is cruel and dishonest, a slider and a slitherer and a weaver of intrigues, who has been the undoing of Kings. She strikes and kills swiftly, and then disappears without trace.\n完整句子：The Asp is cruel and dishonest, a slider and a slitherer and a weaver of intrigues, who has been the undoing of Kings. She strikes and kills swiftly, and then disappears without trace.\n上文：\n下文："
+  },
+  {
+    "key": "Asp_name",
+    "original": "Asp",
+    "translation": "毒蝰",
+    "stage": 5,
+    "context": "例句：Asp\n完整句子：Asp\n上文：\n下文："
+  },
+  {
+    "key": "Baboon",
+    "original": "Strong, social and intelligent, the Baboon will shy from danger, preferring to live in the safety of the trees rather than risk exposure on the ground.",
+    "translation": "狒。强壮、合群且聪慧的生物。祂会畏缩于危险，宁愿栖身于安全的树冠，也不愿冒着暴露的风险踏足地面。",
+    "stage": 5,
+    "context": "例句：Strong, social and intelligent, the Baboon will shy from danger, preferring to live in the safety of the trees rather than risk exposure on the ground.\n完整句子：Strong, social and intelligent, the Baboon will shy from danger, preferring to live in the safety of the trees rather than risk exposure on the ground.\n上文：\n下文："
+  },
+  {
+    "key": "Baboon_name",
+    "original": "Baboon",
+    "translation": "狒狒",
+    "stage": 3,
+    "context": "例句：Baboon\n完整句子：Baboon\n上文：\n下文："
+  },
+  {
+    "key": "Bat",
+    "original": "The Bat is a flighty creature of the night, clever enough to find the secret ways and hidden treasures of the dark - but not so bold as to always collect them for itself.",
+    "translation": "蝙蝠。黑夜中行踪飘忽的生灵。祂足够聪明，能寻得幽暗中的秘道与珍宝，却没胆大到将其尽数占为己有。",
+    "stage": 5,
+    "context": "例句：The Bat is a flighty creature of the night, clever enough to find the secret ways and hidden treasures of the dark - but not so bold as to always collect them for itself.\n完整句子：The Bat is a flighty creature of the night, clever enough to find the secret ways and hidden treasures of the dark - but not so bold as to always collect them for itself.\n上文：\n下文："
+  },
+  {
+    "key": "Bat_name",
+    "original": "Bat",
+    "translation": "蝙蝠",
+    "stage": 5,
+    "context": "例句：Bat\n完整句子：Bat\n上文：\n下文："
+  },
+  {
+    "key": "Beetle",
+    "original": "The Beetle is a creature of the dirt and soil, who scuttles from rock to rock and stone to stone, taking no risks and yet always in grave danger.",
+    "translation": "甲虫。尘土与泥垢中的生灵。祂在岩缝间穿行，从不冒险，却始终身处险境。",
+    "stage": 5,
+    "context": "例句：The Beetle is a creature of the dirt and soil, who scuttles from rock to rock and stone to stone, taking no risks and yet always in grave danger.\n完整句子：The Beetle is a creature of the dirt and soil, who scuttles from rock to rock and stone to stone, taking no risks and yet always in grave danger.\n上文：\n下文："
+  },
+  {
+    "key": "Beetle_name",
+    "original": "Beetle",
+    "translation": "甲虫",
+    "stage": 5,
+    "context": "例句：Beetle\n完整句子：Beetle\n上文：\n下文："
+  },
+  {
+    "key": "Boar",
+    "original": "The Boar is a slow-witted beast, but a valiant one. She does not make plans, but prefers to rush headlong in, charging whenever trouble is in sight.",
+    "translation": "野猪。头脑简单，却骁勇善战。她从不制定计划，一旦见到麻烦，便会不顾一切地发起冲锋。",
+    "stage": 5,
+    "context": "例句：The Boar is a slow-witted beast, but a valiant one. She does not make plans, but prefers to rush headlong in, charging whenever trouble is in sight.\n完整句子：The Boar is a slow-witted beast, but a valiant one. She does not make plans, but prefers to rush headlong in, charging whenever trouble is in sight.\n上文：\n下文："
+  },
+  {
+    "key": "Boar_name",
+    "original": "Boar",
+    "translation": "野猪",
+    "stage": 5,
+    "context": "例句：Boar\n完整句子：Boar\n上文：\n下文："
+  },
+  {
+    "key": "Camel",
+    "original": "The Camel is a creature of long legs and short sight, and he walks and walks without needing to see his destination on the horizon. A Camel is self-sufficient and unflappable, but he rarely turns, not even when the sands beneath him give way.",
+    "translation": "骆驼。长腿而目光短浅。他走啊走，无需看见地平线上的终点。他自给自足，处变不惊，哪怕脚下的沙地塌陷，他也极少转向。",
+    "stage": 5,
+    "context": "例句：The Camel is a creature of long legs and short sight, and he walks and walks without needing to see his destination on the horizon. A Camel is self-sufficient and unflappable, but he rarely turns, not even when the sands beneath him give way.\n完整句子：The Camel is a creature of long legs and short sight, and he walks and walks without needing to see his destination on the horizon. A Camel is self-sufficient and unflappable, but he rarely turns, not even when the sands beneath him give way.\n上文：\n下文："
+  },
+  {
+    "key": "Camel_name",
+    "original": "Camel",
+    "translation": "骆驼",
+    "stage": 5,
+    "context": "例句：Camel\n完整句子：Camel\n上文：\n下文："
+  },
+  {
+    "key": "Cheetah",
+    "original": "The Cheetah is the fastest of all the animals, capable of spanning great distances, escaping danger, and changing his mind in moments. But in full flight, the Cheetah finds it hard to slow down, and will often miss things in his furious hurry.",
+    "translation": "猎豹。百兽中的速度之王，能跨越千里、逃离险境，并在瞬间改变主意。但在极速飞驰中，他难以减速，常因那狂乱的匆忙而错失事物。",
+    "stage": 5,
+    "context": "例句：The Cheetah is the fastest of all the animals, capable of spanning great distances, escaping danger, and changing his mind in moments. But in full flight, the Cheetah finds it hard to slow down, and will often miss things in his furious hurry.\n完整句子：The Cheetah is the fastest of all the animals, capable of spanning great distances, escaping danger, and changing his mind in moments. But in full flight, the Cheetah finds it hard to slow down, and will often miss things in his furious hurry.\n上文：\n下文："
+  },
+  {
+    "key": "Cheetah_name",
+    "original": "Cheetah",
+    "translation": "猎豹",
+    "stage": 5,
+    "context": "例句：Cheetah\n完整句子：Cheetah\n上文：\n下文："
+  },
+  {
+    "key": "Cobra",
+    "original": "The Cobra lives in perpetual fear of his own poison, and in the end, all Cobras will die of their own viciousness. This makes them cruel, and cowardly, and cautious.",
+    "translation": "眼镜蛇。终生活在对自己毒液的恐惧中，最终亦将死于自己的恶毒。这让他变得残忍、怯懦而谨慎。",
+    "stage": 5,
+    "context": "例句：The Cobra lives in perpetual fear of his own poison, and in the end, all Cobras will die of their own viciousness. This makes them cruel, and cowardly, and cautious.\n完整句子：The Cobra lives in perpetual fear of his own poison, and in the end, all Cobras will die of their own viciousness. This makes them cruel, and cowardly, and cautious.\n上文：\n下文："
+  },
+  {
+    "key": "Cobra_name",
+    "original": "Cobra",
+    "translation": "眼镜蛇",
+    "stage": 5,
+    "context": "例句：Cobra\n完整句子：Cobra\n上文：\n下文："
+  },
+  {
+    "key": "Cougar",
+    "original": "The Cougar is passionless, a creature of heat and sun, whose every breath is calm and quiet. The Cougar does not hunt, but waits for his prey to wander beneath his claws.",
+    "translation": "美洲狮。无情的生灵，属于烈日与骄阳。他的每一次呼吸都平稳安寂。他从不主动狩猎，只是等待猎物步入他的利爪之下。",
+    "stage": 5,
+    "context": "例句：The Cougar is passionless, a creature of heat and sun, whose every breath is calm and quiet. The Cougar does not hunt, but waits for his prey to wander beneath his claws.\n完整句子：The Cougar is passionless, a creature of heat and sun, whose every breath is calm and quiet. The Cougar does not hunt, but waits for his prey to wander beneath his claws.\n上文：\n下文："
+  },
+  {
+    "key": "Cougar_name",
+    "original": "Cougar",
+    "translation": "美洲狮",
+    "stage": 5,
+    "context": "例句：Cougar\n完整句子：Cougar\n上文：\n下文："
+  },
+  {
+    "key": "Courga",
+    "original": "Courga is the God of Grace. He is bountiful, generous, and full of great cheer. But he does not approve of ill-will or evil doing.",
+    "translation": "库尔嘉。慈悲之神。他博施济众、慷慨大方、充满喜乐。然而，他绝不容许恶意与邪行。",
+    "stage": 5,
+    "context": "例句：Courga is the God of Grace. He is bountiful, generous, and full of great cheer. But he does not approve of ill-will or evil doing.\n完整句子：Courga is the God of Grace. He is bountiful, generous, and full of great cheer. But he does not approve of ill-will or evil doing.\n上文：\n下文："
+  },
+  {
+    "key": "Courga_name",
+    "original": "Courga",
+    "translation": "库尔嘉",
+    "stage": 5,
+    "context": "例句：Courga\n完整句子：Courga\n上文：\n下文："
+  },
+  {
+    "key": "Crocodile",
+    "original": "The Crocodile spends most of her time underwater, not daring to peek above the surface, because although she is powerful she knows her jaws are also her greatest weakness. She lives in fear of being trapped with her mouth open - so she keeps it closed, except to kill.",
+    "translation": "鳄鱼。她大半时光都潜伏在水下，不敢浮出水面窥探。虽然她力量惊人，却深知那对巨颚亦是她最大的弱点。她终日生活在张口受制的恐惧中——因此，除非需要杀戮，她绝不张口。",
+    "stage": 5,
+    "context": "例句：The Crocodile spends most of her time underwater, not daring to peek above the surface, because although she is powerful she knows her jaws are also her greatest weakness. She lives in fear of being trapped with her mouth open - so she keeps it closed, except to kill.\n完整句子：The Crocodile spends most of her time underwater, not daring to peek above the surface, because although she is powerful she knows her jaws are also her greatest weakness. She lives in fear of being trapped with her mouth open - so she keeps it closed, except to kill.\n上文：\n下文："
+  },
+  {
+    "key": "Crocodile_name",
+    "original": "Crocodile",
+    "translation": "鳄鱼",
+    "stage": 5,
+    "context": "例句：Crocodile\n完整句子：Crocodile\n上文：\n下文："
+  },
+  {
+    "key": "Crow",
+    "original": "Wise, insightful and cautious, the Crow lives to an old age, growing lines around his eyes. He shies from trouble, preferring escape to confrontation.",
+    "translation": "乌鸦。睿智、敏锐而谨慎。他极其长寿，眼角刻满了岁月的纹路。他习惯回避麻烦，宁愿逃离也不愿对峙。",
+    "stage": 5,
+    "context": "例句：Wise, insightful and cautious, the Crow lives to an old age, growing lines around his eyes. He shies from trouble, preferring escape to confrontation.\n完整句子：Wise, insightful and cautious, the Crow lives to an old age, growing lines around his eyes. He shies from trouble, preferring escape to confrontation.\n上文：\n下文："
+  },
+  {
+    "key": "Crow_name",
+    "original": "Crow",
+    "translation": "乌鸦",
+    "stage": 5,
+    "context": "例句：Crow\n完整句子：Crow\n上文：\n下文："
+  },
+  {
+    "key": "Dolphin",
+    "original": "Quick and carefree, the Dolphin is happy to leap and skim his way through the world. He is brave, but not rash.",
+    "translation": "海豚。迅捷且无忧无虑。他乐于在世间跳跃、掠波而行。勇敢，却不鲁莽。",
+    "stage": 5,
+    "context": "例句：Quick and carefree, the Dolphin is happy to leap and skim his way through the world. He is brave, but not rash.\n完整句子：Quick and carefree, the Dolphin is happy to leap and skim his way through the world. He is brave, but not rash.\n上文：\n下文："
+  },
+  {
+    "key": "Dolphin_name",
+    "original": "Dolphin",
+    "translation": "海豚",
+    "stage": 5,
+    "context": "例句：Dolphin\n完整句子：Dolphin\n上文：\n下文："
+  },
+  {
+    "key": "Donkey",
+    "original": "The Donkey is a foolish creature, cowardly and prone to silliness. But he is no clown: forever thwarted, in his dark heart he dreams bitterly of becoming a Horse.",
+    "translation": "驴。愚蠢、胆小且荒唐。但他并非小丑：在屡遭挫败的阴暗内心，他苦涩地梦想着成为一匹骏马。",
+    "stage": 5,
+    "context": "例句：The Donkey is a foolish creature, cowardly and prone to silliness. But he is no clown: forever thwarted, in his dark heart he dreams bitterly of becoming a Horse.\n完整句子：The Donkey is a foolish creature, cowardly and prone to silliness. But he is no clown: forever thwarted, in his dark heart he dreams bitterly of becoming a Horse.\n上文：\n下文："
+  },
+  {
+    "key": "Donkey_name",
+    "original": "Donkey",
+    "translation": "驴",
+    "stage": 5,
+    "context": "例句：Donkey\n完整句子：Donkey\n上文：\n下文："
+  },
+  {
+    "key": "Eagle",
+    "original": "When the Eagle swoops the other beasts scatter because they know her to be cruel and relentless, a bold hunter who only lowers herself to kill.",
+    "translation": "鹰。残忍而冷酷。当她俯冲时，百兽四散。她是傲慢的猎手，唯有在杀戮时才会自降身段。",
+    "stage": 5,
+    "context": "例句：When the Eagle swoops the other beasts scatter because they know her to be cruel and relentless, a bold hunter who only lowers herself to kill.\n完整句子：When the Eagle swoops the other beasts scatter because they know her to be cruel and relentless, a bold hunter who only lowers herself to kill.\n上文：\n下文："
+  },
+  {
+    "key": "Eagle_name",
+    "original": "Eagle",
+    "translation": "鹰",
+    "stage": 5,
+    "context": "例句：Eagle\n完整句子：Eagle\n上文：\n下文："
+  },
+  {
+    "key": "Effe",
+    "original": "Effe is the chuckling Goddess of Chance, who plays with the lives of mortals fairly, but without mercy.",
+    "translation": "艾菲。轻笑的际遇女神。她公正地玩弄凡人的命运，却从不施舍怜悯。",
+    "stage": 5,
+    "context": "例句：Effe is the chuckling Goddess of Chance, who plays with the lives of mortals fairly, but without mercy.\n完整句子：Effe is the chuckling Goddess of Chance, who plays with the lives of mortals fairly, but without mercy.\n上文：\n下文："
+  },
+  {
+    "key": "Effe_name",
+    "original": "Effe",
+    "translation": "艾菲",
+    "stage": 5,
+    "context": "例句：Effe\n完整句子：Effe\n上文：\n下文："
+  },
+  {
+    "key": "Eilmon",
+    "original": "Eilmon is the Whale God. It moves in cool grace through the oceans.",
+    "translation": "艾尔蒙。鲸之神。祂带着清冷的优雅，游弋于重洋之中。",
+    "stage": 5,
+    "context": "例句：Eilmon is the Whale God. It moves in cool grace through the oceans.\n完整句子：Eilmon is the Whale God. It moves in cool grace through the oceans.\n上文：\n下文："
+  },
+  {
+    "key": "Eilmon_name",
+    "original": "Eilmon",
+    "translation": "艾尔蒙",
+    "stage": 5,
+    "context": "例句：Eilmon\n完整句子：Eilmon\n上文：\n下文："
+  },
+  {
+    "key": "Elephant",
+    "original": "The Elephant is an ancient creature, slow and sure of foot, who never chooses to be brave when being steadfast will suffice.",
+    "translation": "象。古老的生灵，步伐缓慢而沉稳。只要坚韧足以解决问题，他便绝不诉诸勇气。",
+    "stage": 5,
+    "context": "例句：The Elephant is an ancient creature, slow and sure of foot, who never chooses to be brave when being steadfast will suffice.\n完整句子：The Elephant is an ancient creature, slow and sure of foot, who never chooses to be brave when being steadfast will suffice.\n上文：\n下文："
+  },
+  {
+    "key": "Elephant_name",
+    "original": "Elephant",
+    "translation": "象",
+    "stage": 5,
+    "context": "例句：Elephant\n完整句子：Elephant\n上文：\n下文："
+  },
+  {
+    "key": "Elk",
+    "original": "The Elk is a large, lonesome creature who crushes smaller ones beneath his hooves as he moves through his forests.",
+    "translation": "驼鹿。庞大而孤独。当他穿过森林时，足蹄会无意间踏碎弱小的生灵。",
+    "stage": 5,
+    "context": "例句：The Elk is a large, lonesome creature who crushes smaller ones beneath his hooves as he moves through his forests.\n完整句子：The Elk is a large, lonesome creature who crushes smaller ones beneath his hooves as he moves through his forests.\n上文：\n下文："
+  },
+  {
+    "key": "Elk_name",
+    "original": "Elk",
+    "translation": "驼鹿",
+    "stage": 5,
+    "context": "例句：Elk\n完整句子：Elk\n上文：\n下文："
+  },
+  {
+    "key": "Fish",
+    "original": "Your spirit is awash, at sea and confused.",
+    "translation": "你的灵魂正被漫卷淹没，如泛舟海上，茫然无依。",
+    "stage": 5,
+    "context": "例句：Your spirit is awash, at sea and confused.\n完整句子：Your spirit is awash, at sea and confused.\n上文：\n下文："
+  },
+  {
+    "key": "Fish_name",
+    "original": "Fish",
+    "translation": "鱼",
+    "stage": 5,
+    "context": "例句：Fish\n完整句子：Fish\n上文：\n下文："
+  },
+  {
+    "key": "Fox",
+    "original": "The Fox is cunning and always has a scheme. He is a great burglar, and dines well off those around him who never seem to see him come or go.",
+    "translation": "狐狸。狡黠且总有诡计。他是高明的小偷，神出鬼没，视周围人为盘中餐，而后者甚至从未察觉他何时来、何时去。",
+    "stage": 5,
+    "context": "例句：The Fox is cunning and always has a scheme. He is a great burglar, and dines well off those around him who never seem to see him come or go.\n完整句子：The Fox is cunning and always has a scheme. He is a great burglar, and dines well off those around him who never seem to see him come or go.\n上文：\n下文："
+  },
+  {
+    "key": "Fox_name",
+    "original": "Fox",
+    "translation": "狐狸",
+    "stage": 5,
+    "context": "例句：Fox\n完整句子：Fox\n上文：\n下文："
+  },
+  {
+    "key": "Gazelle",
+    "original": "The Gazelle is a creature made from the wind: one who never stops, never rests, and moves so fast that he will always be hunted, if only by his own fears.",
+    "translation": "瞪羚。风塑成的生灵。他永不停歇，永不安歇，疾驰如风，以至于总在被追逐——哪怕追逐他的只是自身的恐惧。",
+    "stage": 5,
+    "context": "例句：The Gazelle is a creature made from the wind: one who never stops, never rests, and moves so fast that he will always be hunted, if only by his own fears.\n完整句子：The Gazelle is a creature made from the wind: one who never stops, never rests, and moves so fast that he will always be hunted, if only by his own fears.\n上文：\n下文："
+  },
+  {
+    "key": "Gazelle_name",
+    "original": "Gazelle",
+    "translation": "瞪羚",
+    "stage": 5,
+    "context": "例句：Gazelle\n完整句子：Gazelle\n上文：\n下文："
+  },
+  {
+    "key": "Goat",
+    "original": "The Goat is cunning and devious, always scheming and planning as he chews his beard. But for all his wits he has few brains, and often makes mistakes.",
+    "translation": "山羊。诡诈而奸滑。总是一边捋着胡须一边筹划阴谋。但无论多机灵，他终究缺乏智慧，时常犯错。",
+    "stage": 5,
+    "context": "例句：The Goat is cunning and devious, always scheming and planning as he chews his beard. But for all his wits he has few brains, and often makes mistakes.\n完整句子：The Goat is cunning and devious, always scheming and planning as he chews his beard. But for all his wits he has few brains, and often makes mistakes.\n上文：\n下文："
+  },
+  {
+    "key": "Goat_name",
+    "original": "Goat",
+    "translation": "山羊",
+    "stage": 5,
+    "context": "例句：Goat\n完整句子：Goat\n上文：\n下文："
+  },
+  {
+    "key": "Gorilla",
+    "original": "The king of the Great Apes, a creature of honour and good faith, who accepts both danger and misfortune as travelling-companions without hesitation.",
+    "translation": "猩猩。巨猿之王。一位崇尚荣誉、恪守信义的存在，祂坦然与危险和厄运为伴，从未有过半分迟疑。",
+    "stage": 5,
+    "context": "例句：The king of the Great Apes, a creature of honour and good faith, who accepts both danger and misfortune as travelling-companions without hesitation.\n完整句子：The king of the Great Apes, a creature of honour and good faith, who accepts both danger and misfortune as travelling-companions without hesitation.\n上文：\n下文："
+  },
+  {
+    "key": "Gorilla_name",
+    "original": "Gorilla",
+    "translation": "猩猩",
+    "stage": 5,
+    "context": "例句：Gorilla\n完整句子：Gorilla\n上文：\n下文："
+  },
+  {
+    "key": "Hare",
+    "original": "Skittish and smart, the Hare bounds away from danger and can always sense the snare before it closes around his neck. But he does not always have the sense to turn back until it is too late.",
+    "translation": "野兔。惊惶而聪敏。他总能跃离险境，总能在陷阱收紧前察觉危机。但他并不总是懂得适时回头，醒悟时往往为时已晚。",
+    "stage": 5,
+    "context": "例句：Skittish and smart, the Hare bounds away from danger and can always sense the snare before it closes around his neck. But he does not always have the sense to turn back until it is too late.\n完整句子：Skittish and smart, the Hare bounds away from danger and can always sense the snare before it closes around his neck. But he does not always have the sense to turn back until it is too late.\n上文：\n下文："
+  },
+  {
+    "key": "Hare_name",
+    "original": "Hare",
+    "translation": "野兔",
+    "stage": 5,
+    "context": "例句：Hare\n完整句子：Hare\n上文：\n下文："
+  },
+  {
+    "key": "Hornet",
+    "original": "The Hornet is a big, angry creature, but one who hides within the clouds of her own rage and rarely lashes out. Her sting is not enough to keep her safe, or so she believes, so she rarely flies in the open.",
+    "translation": "大黄蜂。体型巨大、性情凶猛，却总是隐藏在自身愤怒的迷雾中。她极少主动攻击，认为尾刺不足以保护自己，因此鲜少在开阔地带飞行。",
+    "stage": 5,
+    "context": "例句：The Hornet is a big, angry creature, but one who hides within the clouds of her own rage and rarely lashes out. Her sting is not enough to keep her safe, or so she believes, so she rarely flies in the open.\n完整句子：The Hornet is a big, angry creature, but one who hides within the clouds of her own rage and rarely lashes out. Her sting is not enough to keep her safe, or so she believes, so she rarely flies in the open.\n上文：\n下文："
+  },
+  {
+    "key": "Hornet_name",
+    "original": "Hornet",
+    "translation": "大黄蜂",
+    "stage": 5,
+    "context": "例句：Hornet\n完整句子：Hornet\n上文：\n下文："
+  },
+  {
+    "key": "Horse",
+    "original": "The Horse is lofty, strong and cautious. A Horse in full gallop is a noble sight, whether it be away from danger or towards it: but wise men know the Horse cannot always tell the difference.",
+    "translation": "马。高傲、强壮而谨慎。马儿疾驰是高贵的景象，无论祂是奔向危险还是逃离危险；但智者知道，马儿自己往往分不清这两者。",
+    "stage": 5,
+    "context": "例句：The Horse is lofty, strong and cautious. A Horse in full gallop is a noble sight, whether it be away from danger or towards it: but wise men know the Horse cannot always tell the difference.\n完整句子：The Horse is lofty, strong and cautious. A Horse in full gallop is a noble sight, whether it be away from danger or towards it: but wise men know the Horse cannot always tell the difference.\n上文：\n下文："
+  },
+  {
+    "key": "Horse_name",
+    "original": "Horse",
+    "translation": "马",
+    "stage": 5,
+    "context": "例句：Horse\n完整句子：Horse\n上文：\n下文："
+  },
+  {
+    "key": "Hyena",
+    "original": "The Hyena is a cruel animal, ready to hurt and ready to laugh. But she is not as bold as she would have herself believe, and at the sign of true trouble she is gone, leave nothing but her chuckling behind.",
+    "translation": "鬣狗。残忍的野兽，时刻准备伤害与嘲笑。但她并不如自诩的那般大胆，一旦麻烦临头，她便消失得无影无踪，只留下那一串怪笑回荡在身后。",
+    "stage": 5,
+    "context": "例句：The Hyena is a cruel animal, ready to hurt and ready to laugh. But she is not as bold as she would have herself believe, and at the sign of true trouble she is gone, leave nothing but her chuckling behind.\n完整句子：The Hyena is a cruel animal, ready to hurt and ready to laugh. But she is not as bold as she would have herself believe, and at the sign of true trouble she is gone, leave nothing but her chuckling behind.\n上文：\n下文："
+  },
+  {
+    "key": "Hyena_name",
+    "original": "Hyena",
+    "translation": "鬣狗",
+    "stage": 5,
+    "context": "例句：Hyena\n完整句子：Hyena\n上文：\n下文："
+  },
+  {
+    "key": "Ibex",
+    "original": "The Ibex is a dim-witted creature, given to grazing on the thin, bare slopes of the mountains of the Other World. She often stumbles, but rarely falls.",
+    "translation": "羱羊。愚钝的生灵，偏爱在彼岸群山那贫瘠、荒芜的山坡上吃草。她时常踉跄，却极少跌倒。",
+    "stage": 5,
+    "context": "例句：The Ibex is a dim-witted creature, given to grazing on the thin, bare slopes of the mountains of the Other World. She often stumbles, but rarely falls.\n完整句子：The Ibex is a dim-witted creature, given to grazing on the thin, bare slopes of the mountains of the Other World. She often stumbles, but rarely falls.\n上文：\n下文："
+  },
+  {
+    "key": "Ibex_name",
+    "original": "Ibex",
+    "translation": "羱羊",
+    "stage": 5,
+    "context": "例句：Ibex\n完整句子：Ibex\n上文：\n下文："
+  },
+  {
+    "key": "Jackal",
+    "original": "The Jackal is a cruel and clever beast, who takes no risks and makes no mistakes, and will travel great distances to secure his chosen prize. A Jackal is a powerful friend, but the most dangerous of all enemies.",
+    "translation": "豺。残忍而聪慧的野兽。他不冒风险，不犯错误，为攫取猎物不惜远涉万里。他是强力的盟友，亦是最危险的宿敌。",
+    "stage": 5,
+    "context": "例句：The Jackal is a cruel and clever beast, who takes no risks and makes no mistakes, and will travel great distances to secure his chosen prize. A Jackal is a powerful friend, but the most dangerous of all enemies.\n完整句子：The Jackal is a cruel and clever beast, who takes no risks and makes no mistakes, and will travel great distances to secure his chosen prize. A Jackal is a powerful friend, but the most dangerous of all enemies.\n上文：\n下文："
+  },
+  {
+    "key": "Jackal_name",
+    "original": "Jackal",
+    "translation": "豺",
+    "stage": 5,
+    "context": "例句：Jackal\n完整句子：Jackal\n上文：\n下文："
+  },
+  {
+    "key": "Jaguar",
+    "original": "The Jaguar is a careless creature, but one of great strength. She will use her power to run headlong just for the joy of running, never stopping to check the path beneath her paws.",
+    "translation": "美洲豹。鲁莽而强壮的生灵。她会仅为了奔跑的喜悦而全力冲刺，从不驻足审视脚下的道路。",
+    "stage": 5,
+    "context": "例句：The Jaguar is a careless creature, but one of great strength. She will use her power to run headlong just for the joy of running, never stopping to check the path beneath her paws.\n完整句子：The Jaguar is a careless creature, but one of great strength. She will use her power to run headlong just for the joy of running, never stopping to check the path beneath her paws.\n上文：\n下文："
+  },
+  {
+    "key": "Jaguar_name",
+    "original": "Jaguar",
+    "translation": "美洲豹",
+    "stage": 5,
+    "context": "例句：Jaguar\n完整句子：Jaguar\n上文：\n下文："
+  },
+  {
+    "key": "Leopard",
+    "original": "Quick and cruel, the Leopard's skin is patterned with the wide, horrified eyes of her victims. She rushes her enemies with claws outstretched, then drags them, half-dead, half-alive, back into the undergrowth to finish at her leisure.",
+    "translation": "花豹。迅捷而残忍。她的皮毛上布满斑纹，绘满了受害者那圆睁而惊恐的双眼。她张开利爪扑向敌人，随后将那些奄奄一息的猎物拖入灌木丛深处，从容不迫地完成最后一击。",
+    "stage": 5,
+    "context": "例句：Quick and cruel, the Leopard's skin is patterned with the wide, horrified eyes of her victims. She rushes her enemies with claws outstretched, then drags them, half-dead, half-alive, back into the undergrowth to finish at her leisure.\n完整句子：Quick and cruel, the Leopard's skin is patterned with the wide, horrified eyes of her victims. She rushes her enemies with claws outstretched, then drags them, half-dead, half-alive, back into the undergrowth to finish at her leisure.\n上文：\n下文："
+  },
+  {
+    "key": "Leopard_name",
+    "original": "Leopard",
+    "translation": "花豹",
+    "stage": 5,
+    "context": "例句：Leopard\n完整句子：Leopard\n上文：\n下文："
+  },
+  {
+    "key": "Lion",
+    "original": "The Lion is a prideful creature but rightly so - with his languid strength he is ruler of the plains over which he prowls. Inside his chest is his enormous heart, and though he knows no fear himself, he understands well the fear felt by his prey.",
+    "translation": "雄狮。骄傲的生灵，但他确实有此资本。他那慵懒的力量足以统治巡视的平原。他的胸膛里跳动着一颗硕大的心脏，尽管自己无所畏惧，却深知猎物的胆战心惊。",
+    "stage": 5,
+    "context": "例句：The Lion is a prideful creature but rightly so - with his languid strength he is ruler of the plains over which he prowls. Inside his chest is his enormous heart, and though he knows no fear himself, he understands well the fear felt by his prey.\n完整句子：The Lion is a prideful creature but rightly so - with his languid strength he is ruler of the plains over which he prowls. Inside his chest is his enormous heart, and though he knows no fear himself, he understands well the fear felt by his prey.\n上文：\n下文："
+  },
+  {
+    "key": "Lion_name",
+    "original": "Lion",
+    "translation": "雄狮",
+    "stage": 5,
+    "context": "例句：Lion\n完整句子：Lion\n上文：\n下文："
+  },
+  {
+    "key": "Lioness",
+    "original": "The Lioness is a protector and guardian, fearless yet prudent. She knows her own strength, and understands the impact of every blow delivered by her powerful claw.",
+    "translation": "雌狮。守护者与卫士，无畏而审慎。她深知自己的力量，亦明白每一记重爪落下的分量。",
+    "stage": 5,
+    "context": "例句：The Lioness is a protector and guardian, fearless yet prudent. She knows her own strength, and understands the impact of every blow delivered by her powerful claw.\n完整句子：The Lioness is a protector and guardian, fearless yet prudent. She knows her own strength, and understands the impact of every blow delivered by her powerful claw.\n上文：\n下文："
+  },
+  {
+    "key": "Lioness_name",
+    "original": "Lioness",
+    "translation": "雌狮",
+    "stage": 5,
+    "context": "例句：Lioness\n完整句子：Lioness\n上文：\n下文："
+  },
+  {
+    "key": "Lorag",
+    "original": "Lorag is the ghost of a long-dead wizard and the founder of Kharé. His curse has made him into your God. You feel his sneering and his cold contempt.",
+    "translation": "洛拉格。他是早已作古的巫师亡魂，亦是卡雷城的奠基者。他的诅咒已使他成为了你的神灵。你能感受到他的嘲弄与彻骨的轻蔑。",
+    "stage": 5,
+    "context": "例句：Lorag is the ghost of a long-dead wizard and the founder of Kharé. His curse has made him into your God. You feel his sneering and his cold contempt.\n完整句子：Lorag is the ghost of a long-dead wizard and the founder of Kharé. His curse has made him into your God. You feel his sneering and his cold contempt.\n上文：\n下文："
+  },
+  {
+    "key": "Lorag_name",
+    "original": "Lorag",
+    "translation": "洛拉格",
+    "stage": 5,
+    "context": "例句：Lorag\n完整句子：Lorag\n上文：\n下文："
+  },
+  {
+    "key": "Mongoose",
+    "original": "The Mongoose is a cautious creature, always fearful of his own ruin, and always mindful that life is precarious.",
+    "translation": "獴。谨慎的生灵，总是担心自身的毁灭，深知生命的脆弱与无常。",
+    "stage": 5,
+    "context": "例句：The Mongoose is a cautious creature, always fearful of his own ruin, and always mindful that life is precarious.\n完整句子：The Mongoose is a cautious creature, always fearful of his own ruin, and always mindful that life is precarious.\n上文：\n下文："
+  },
+  {
+    "key": "Mongoose_name",
+    "original": "Mongoose",
+    "translation": "獴",
+    "stage": 5,
+    "context": "例句：Mongoose\n完整句子：Mongoose\n上文：\n下文："
+  },
+  {
+    "key": "Monkey",
+    "original": "Intelligent but cheeky, the Monkey understands others but does not respect them. He is quick to turn his tail, but not rash: what he lacks in courage he makes up for in caution.",
+    "translation": "猴。机灵却顽劣，他洞察人心却从无敬意，见势不妙便溜之大吉。但他并非鲁莽：他以谨慎弥补了勇气的缺失。",
+    "stage": 5,
+    "context": "例句：Intelligent but cheeky, the Monkey understands others but does not respect them. He is quick to turn his tail, but not rash: what he lacks in courage he makes up for in caution.\n完整句子：Intelligent but cheeky, the Monkey understands others but does not respect them. He is quick to turn his tail, but not rash: what he lacks in courage he makes up for in caution.\n上文：\n下文："
+  },
+  {
+    "key": "Monkey_name",
+    "original": "Monkey",
+    "translation": "猴",
+    "stage": 5,
+    "context": "例句：Monkey\n完整句子：Monkey\n上文：\n下文："
+  },
+  {
+    "key": "Mule",
+    "original": "The Mule is a beast whose whole life is an apology. The Mule fears death above all things, because for a Mule, who can never breed, death is truly final.",
+    "translation": "骡。这头野兽的一生就是一场赎罪。祂最畏惧死亡，因为对于无法繁衍的骡子而言，死亡意味着彻底的终结。",
+    "stage": 5,
+    "context": "例句：The Mule is a beast whose whole life is an apology. The Mule fears death above all things, because for a Mule, who can never breed, death is truly final.\n完整句子：The Mule is a beast whose whole life is an apology. The Mule fears death above all things, because for a Mule, who can never breed, death is truly final.\n上文：\n下文："
+  },
+  {
+    "key": "Mule_name",
+    "original": "Mule",
+    "translation": "骡",
+    "stage": 5,
+    "context": "例句：Mule\n完整句子：Mule\n上文：\n下文："
+  },
+  {
+    "key": "Panther",
+    "original": "The Panther is a creature of balanced heart, prone to long journeys that are taken with great strides.",
+    "translation": "黑豹。心境沉稳的生灵，习惯以稳健而有力的步伐长途奔袭。",
+    "stage": 5,
+    "context": "例句：The Panther is a creature of balanced heart, prone to long journeys that are taken with great strides.\n完整句子：The Panther is a creature of balanced heart, prone to long journeys that are taken with great strides.\n上文：\n下文："
+  },
+  {
+    "key": "Panther_name",
+    "original": "Panther",
+    "translation": "黑豹",
+    "stage": 5,
+    "context": "例句：Panther\n完整句子：Panther\n上文：\n下文："
+  },
+  {
+    "key": "Pig",
+    "original": "The Pig is known for his cunning and quick wit, which is fortunate, because he is rash and impulsive and would soon come to grief if his brains were not fine enough to help him escape the stickiest situations.",
+    "translation": "豕。以狡黠与机智闻名。这实属万幸，若非那颗脑袋足够灵光，能帮他脱离那些最棘手的泥潭，他早就因鲁莽冲动而遭殃了。",
+    "stage": 5,
+    "context": "例句：The Pig is known for his cunning and quick wit, which is fortunate, because he is rash and impulsive and would soon come to grief if his brains were not fine enough to help him escape the stickiest situations.\n完整句子：The Pig is known for his cunning and quick wit, which is fortunate, because he is rash and impulsive and would soon come to grief if his brains were not fine enough to help him escape the stickiest situations.\n上文：\n下文："
+  },
+  {
+    "key": "Pig_name",
+    "original": "Pig",
+    "translation": "豕",
+    "stage": 5,
+    "context": "例句：Pig\n完整句子：Pig\n上文：\n下文："
+  },
+  {
+    "key": "Puma",
+    "original": "The Puma is the strongest beast of the forest - she wastes no energy on thought or feeling but instead lives by her powerful paws, her razor-sharp claws and her great shoulders. A Puma is happiest sleeping, or stalking; but to run is undignified.",
+    "translation": "山狮。森林中最强壮的野兽。她不把精力浪费在思虑与情感上，而是凭借有力的脚掌、锋利的爪牙与宽厚的肩膀生存。她最爱睡觉或潜行，奔跑对她而言有失尊严。",
+    "stage": 5,
+    "context": "例句：The Puma is the strongest beast of the forest - she wastes no energy on thought or feeling but instead lives by her powerful paws, her razor-sharp claws and her great shoulders. A Puma is happiest sleeping, or stalking; but to run is undignified.\n完整句子：The Puma is the strongest beast of the forest - she wastes no energy on thought or feeling but instead lives by her powerful paws, her razor-sharp claws and her great shoulders. A Puma is happiest sleeping, or stalking; but to run is undignified.\n上文：\n下文："
+  },
+  {
+    "key": "Puma_name",
+    "original": "Puma",
+    "translation": "山狮",
+    "stage": 5,
+    "context": "例句：Puma\n完整句子：Puma\n上文：\n下文："
+  },
+  {
+    "key": "Rat",
+    "original": "The Rat is quick and reckless, a great adventurer, but one with no honour. His teeth are sharp and his mind is quick, and he will always tear another down so he may leap higher for himself.",
+    "translation": "硕鼠。迅捷而鲁莽，是伟大的冒险家，却毫无荣誉感可言。他牙齿锋利，头脑灵光，总是践踏他人以求攀上高处。",
+    "stage": 5,
+    "context": "例句：The Rat is quick and reckless, a great adventurer, but one with no honour. His teeth are sharp and his mind is quick, and he will always tear another down so he may leap higher for himself.\n完整句子：The Rat is quick and reckless, a great adventurer, but one with no honour. His teeth are sharp and his mind is quick, and he will always tear another down so he may leap higher for himself.\n上文：\n下文："
+  },
+  {
+    "key": "Rat_name",
+    "original": "Rat",
+    "translation": "硕鼠",
+    "stage": 5,
+    "context": "例句：Rat\n完整句子：Rat\n上文：\n下文："
+  },
+  {
+    "key": "Raven",
+    "original": "The Raven is a clever, careless bird, of great bravery and ancient intelligence.",
+    "translation": "渡鸦。一种聪明、无拘无束的鸟，极其勇敢且拥有古老的智慧。",
+    "stage": 5,
+    "context": "例句：The Raven is a clever, careless bird, of great bravery and ancient intelligence.\n完整句子：The Raven is a clever, careless bird, of great bravery and ancient intelligence.\n上文：\n下文："
+  },
+  {
+    "key": "Raven_name",
+    "original": "Raven",
+    "translation": "渡鸦",
+    "stage": 5,
+    "context": "例句：Raven\n完整句子：Raven\n上文：\n下文："
+  },
+  {
+    "key": "Salamander",
+    "original": "The Salamander is a small, fiery creature, hot of temper but with little force. He does not breathe fire, but prefers to turn, and hide, and dream of the days when he was once a Dragon.",
+    "translation": "火蜥蜴。弱小而火爆的生灵，脾气急躁却力量微薄。他不会吐火，更倾向于躲藏，总是沉湎昔日身为巨龙荣光的旧梦。",
+    "stage": 5,
+    "context": "例句：The Salamander is a small, fiery creature, hot of temper but with little force. He does not breathe fire, but prefers to turn, and hide, and dream of the days when he was once a Dragon.\n完整句子：The Salamander is a small, fiery creature, hot of temper but with little force. He does not breathe fire, but prefers to turn, and hide, and dream of the days when he was once a Dragon.\n上文：\n下文："
+  },
+  {
+    "key": "Salamander_name",
+    "original": "Salamander",
+    "translation": "火蜥蜴",
+    "stage": 5,
+    "context": "例句：Salamander\n完整句子：Salamander\n上文：\n下文："
+  },
+  {
+    "key": "Scorpion",
+    "original": "The Scorpion is a creature quick to anger who always assumes the worst. One of the most hated of all animals, she brandishes her sting with petty and meticulous cruelty.",
+    "translation": "蝎子。易怒且总作最坏的打算。作为最遭人憎恶的动物之一，她挥舞尾刺，施以卑劣而精准的暴行。",
+    "stage": 5,
+    "context": "例句：The Scorpion is a creature quick to anger who always assumes the worst. One of the most hated of all animals, she brandishes her sting with petty and meticulous cruelty.\n完整句子：The Scorpion is a creature quick to anger who always assumes the worst. One of the most hated of all animals, she brandishes her sting with petty and meticulous cruelty.\n上文：\n下文："
+  },
+  {
+    "key": "Scorpion_name",
+    "original": "Scorpion",
+    "translation": "蝎子",
+    "stage": 5,
+    "context": "例句：Scorpion\n完整句子：Scorpion\n上文：\n下文："
+  },
+  {
+    "key": "Shark",
+    "original": "The Shark is the coldest, most powerful of the beasts. She shuns any warm thing, preferring even the blood she drinks to be cold. No Shark has ever been befriended, tamed or trapped. The Shark moves in silence and kills with vigour.",
+    "translation": "鲨。百兽中最冷酷、最强大的存在。她避开一切温暖之物，甚至偏好饮下冰冷的鲜血。无人能与鲨鱼为友，无人能将其驯服，亦无人能将其囚困。她在寂静中巡游，在迅猛中杀戮。",
+    "stage": 5,
+    "context": "例句：The Shark is the coldest, most powerful of the beasts. She shuns any warm thing, preferring even the blood she drinks to be cold. No Shark has ever been befriended, tamed or trapped. The Shark moves in silence and kills with vigour.\n完整句子：The Shark is the coldest, most powerful of the beasts. She shuns any warm thing, preferring even the blood she drinks to be cold. No Shark has ever been befriended, tamed or trapped. The Shark moves in silence and kills with vigour.\n上文：\n下文："
+  },
+  {
+    "key": "Shark_name",
+    "original": "Shark",
+    "translation": "鲨",
+    "stage": 5,
+    "context": "例句：Shark\n完整句子：Shark\n上文：\n下文："
+  },
+  {
+    "key": "Shrew",
+    "original": "The Shrew is a timid creature of dark spaces and endless digging, but one who is doomed to make mistakes. Too often does his long nose stick out into the open, to be raked by vicious claws.",
+    "translation": "鼩鼱。畏缩于幽暗之地的生灵，终日挖掘，却注定犯错。他那长鼻子总是不合时宜地探出洞穴，引来利爪的凶狠抓掠。",
+    "stage": 5,
+    "context": "例句：The Shrew is a timid creature of dark spaces and endless digging, but one who is doomed to make mistakes. Too often does his long nose stick out into the open, to be raked by vicious claws.\n完整句子：The Shrew is a timid creature of dark spaces and endless digging, but one who is doomed to make mistakes. Too often does his long nose stick out into the open, to be raked by vicious claws.\n上文：\n下文："
+  },
+  {
+    "key": "Shrew_name",
+    "original": "Shrew",
+    "translation": "鼩鼱",
+    "stage": 5,
+    "context": "例句：Shrew\n完整句子：Shrew\n上文：\n下文："
+  },
+  {
+    "key": "Slangg",
+    "original": "Slangg is the God of Malice. He does not cause harm, but wishes you ill; he does not lead you astray, but ensures the wrong decision is always within reach. He does not forgive, but reminds you constantly of your folly.",
+    "translation": "斯朗格。恶意之神。他不致人损伤，却以此为愿；他不引人迷途，却以此为乐，确保那错误的抉择总是触手可及。他从不宽恕，只是不断提醒着你的愚行。",
+    "stage": 5,
+    "context": "例句：Slangg is the God of Malice. He does not cause harm, but wishes you ill; he does not lead you astray, but ensures the wrong decision is always within reach. He does not forgive, but reminds you constantly of your folly.\n完整句子：Slangg is the God of Malice. He does not cause harm, but wishes you ill; he does not lead you astray, but ensures the wrong decision is always within reach. He does not forgive, but reminds you constantly of your folly.\n上文：\n下文："
+  },
+  {
+    "key": "Slangg_name",
+    "original": "Slangg",
+    "translation": "斯朗格",
+    "stage": 5,
+    "context": "例句：Slangg\n完整句子：Slangg\n上文：\n下文："
+  },
+  {
+    "key": "Spider",
+    "original": "The Spider is a cunning creature, whose webs of lies and deceit are cruelly strong. But when threatened, she is not so prideful as to hesitate before hurrying away into a crack or beneath a stone.",
+    "translation": "蜘蛛。狡诈的生灵。她那由谎言与欺骗交织而成的蛛网坚韧得近乎残忍。面对威胁时，她从不因傲慢而迟疑，会迅速躲进石缝或岩石之下。",
+    "stage": 5,
+    "context": "例句：The Spider is a cunning creature, whose webs of lies and deceit are cruelly strong. But when threatened, she is not so prideful as to hesitate before hurrying away into a crack or beneath a stone.\n完整句子：The Spider is a cunning creature, whose webs of lies and deceit are cruelly strong. But when threatened, she is not so prideful as to hesitate before hurrying away into a crack or beneath a stone.\n上文：\n下文："
+  },
+  {
+    "key": "Spider_name",
+    "original": "Spider",
+    "translation": "蜘蛛",
+    "stage": 5,
+    "context": "例句：Spider\n完整句子：Spider\n上文：\n下文："
+  },
+  {
+    "key": "Squirrel",
+    "original": "The Squirrel is a skittish creature, easily frightened and often fleeing her own shadow. But for all that, she is a gifted guide, a clever climber, and a great solver of traps and puzzles.",
+    "translation": "松鼠。胆小的生灵，她易受惊吓，常常会被自己的影子吓跑。尽管如此，她却是天才的向导、攀爬的高手，拆解机关陷阱与谜题的大师。",
+    "stage": 5,
+    "context": "例句：The Squirrel is a skittish creature, easily frightened and often fleeing her own shadow. But for all that, she is a gifted guide, a clever climber, and a great solver of traps and puzzles.\n完整句子：The Squirrel is a skittish creature, easily frightened and often fleeing her own shadow. But for all that, she is a gifted guide, a clever climber, and a great solver of traps and puzzles.\n上文：\n下文："
+  },
+  {
+    "key": "Squirrel_name",
+    "original": "Squirrel",
+    "translation": "松鼠",
+    "stage": 5,
+    "context": "例句：Squirrel\n完整句子：Squirrel\n上文：\n下文："
+  },
+  {
+    "key": "Throff",
+    "original": "Throff is the Goddess of the Earth. She is wise and loyal, but though she supports the weak, her rage can be furious.",
+    "translation": "萨洛芙。大地女神。她睿智且忠诚。尽管她扶持弱者，但其愤怒一旦爆发，便如雷霆万钧。",
+    "stage": 5,
+    "context": "例句：Throff is the Goddess of the Earth. She is wise and loyal, but though she supports the weak, her rage can be furious.\n完整句子：Throff is the Goddess of the Earth. She is wise and loyal, but though she supports the weak, her rage can be furious.\n上文：\n下文："
+  },
+  {
+    "key": "Throff_name",
+    "original": "Throff",
+    "translation": "萨洛芙",
+    "stage": 5,
+    "context": "例句：Throff\n完整句子：Throff\n上文：\n下文："
+  },
+  {
+    "key": "Tiger",
+    "original": "The Tiger is a proud creature, but a stealthy one, who often seeks a cold revenge for the most accidental of affronts. No-one ever has tamed a Tiger, though many Tigers have pretended friendship to get closer to a kill.",
+    "translation": "虎。高傲的生灵，却也行踪诡秘。即便是最无意的冒犯，他亦会寻求冷酷的复仇。从未有人能驯服老虎，尽管许多老虎会伪装友善，但那只是为了让他离猎杀目标能更近一步。",
+    "stage": 5,
+    "context": "例句：The Tiger is a proud creature, but a stealthy one, who often seeks a cold revenge for the most accidental of affronts. No-one ever has tamed a Tiger, though many Tigers have pretended friendship to get closer to a kill.\n完整句子：The Tiger is a proud creature, but a stealthy one, who often seeks a cold revenge for the most accidental of affronts. No-one ever has tamed a Tiger, though many Tigers have pretended friendship to get closer to a kill.\n上文：\n下文："
+  },
+  {
+    "key": "Tiger_name",
+    "original": "Tiger",
+    "translation": "虎",
+    "stage": 5,
+    "context": "例句：Tiger\n完整句子：Tiger\n上文：\n下文："
+  },
+  {
+    "key": "Tortoise",
+    "original": "The Tortoise is an old and cautious beast, with no curiosity left in her hide. She is always happier to duck into the safety of her shell, rather than stick her neck outside.",
+    "translation": "陆龟。古老而谨慎的兽类，那厚重的躯壳下对世界已无半分好奇。比起伸长脖子张望，她更乐于缩进安全的龟壳。",
+    "stage": 5,
+    "context": "例句：The Tortoise is an old and cautious beast, with no curiosity left in her hide. She is always happier to duck into the safety of her shell, rather than stick her neck outside.\n完整句子：The Tortoise is an old and cautious beast, with no curiosity left in her hide. She is always happier to duck into the safety of her shell, rather than stick her neck outside.\n上文：\n下文："
+  },
+  {
+    "key": "Tortoise_name",
+    "original": "Tortoise",
+    "translation": "陆龟",
+    "stage": 5,
+    "context": "例句：Tortoise\n完整句子：Tortoise\n上文：\n下文："
+  },
+  {
+    "key": "Vixen",
+    "original": "The Vixen is creature of high cunning and low morals. She will lie, cheat, swindle and sidle her way out of trouble and into riches, always taking care to cover her trail.",
+    "translation": "雌狐。她诡计多端，毫无道德可言。她撒谎、欺骗、诈取，侧身溜出困境，再顺势敛财，且总是不忘掩盖行踪。",
+    "stage": 5,
+    "context": "例句：The Vixen is creature of high cunning and low morals. She will lie, cheat, swindle and sidle her way out of trouble and into riches, always taking care to cover her trail.\n完整句子：The Vixen is creature of high cunning and low morals. She will lie, cheat, swindle and sidle her way out of trouble and into riches, always taking care to cover her trail.\n上文：\n下文："
+  },
+  {
+    "key": "Vixen_name",
+    "original": "Vixen",
+    "translation": "雌狐",
+    "stage": 5,
+    "context": "例句：Vixen\n完整句子：Vixen\n上文：\n下文："
+  },
+  {
+    "key": "Vulture",
+    "original": "The Vulture is a distant, lonely creature, who lives in the cold upper air and only comes down when death has already been dealt by another. He sheds no tears, takes no risks, and sings no songs.",
+    "translation": "秃鹫。孤高且寂寞的生灵，栖息在寒冷的高空，唯有当死亡已由他人降临时才会屈尊而下。他不流眼泪，不冒风险，亦不咏歌谣。",
+    "stage": 5,
+    "context": "例句：The Vulture is a distant, lonely creature, who lives in the cold upper air and only comes down when death has already been dealt by another. He sheds no tears, takes no risks, and sings no songs.\n完整句子：The Vulture is a distant, lonely creature, who lives in the cold upper air and only comes down when death has already been dealt by another. He sheds no tears, takes no risks, and sings no songs.\n上文：\n下文："
+  },
+  {
+    "key": "Vulture_name",
+    "original": "Vulture",
+    "translation": "秃鹫",
+    "stage": 5,
+    "context": "例句：Vulture\n完整句子：Vulture\n上文：\n下文："
+  },
+  {
+    "key": "Wasp",
+    "original": "The Wasp is a nasty creature who would be feared, if he did not fear others so much himself. The Wasp will blunder into trouble and then buzz away just as quickly. Pity those he stings as he passes.",
+    "translation": "黄蜂。恶毒的生灵，若非他自己如此畏惧他人，本该令人心生恐惧。他总是一头撞进麻烦，又迅速嗡嗡离去。可怜那些与他擦身而过时被蛰伤的人吧。",
+    "stage": 5,
+    "context": "例句：The Wasp is a nasty creature who would be feared, if he did not fear others so much himself. The Wasp will blunder into trouble and then buzz away just as quickly. Pity those he stings as he passes.\n完整句子：The Wasp is a nasty creature who would be feared, if he did not fear others so much himself. The Wasp will blunder into trouble and then buzz away just as quickly. Pity those he stings as he passes.\n上文：\n下文："
+  },
+  {
+    "key": "Wasp_name",
+    "original": "Wasp",
+    "translation": "黄蜂",
+    "stage": 5,
+    "context": "例句：Wasp\n完整句子：Wasp\n上文：\n下文："
+  },
+  {
+    "key": "Whale",
+    "original": "A slow, careful creature, of great wisdom and deep honour. The Whale moves through deep, dark places, but leaves barely a ripple on the surface.",
+    "translation": "鲸。缓慢、谨慎，拥有伟大的智慧与崇高的荣誉感。祂穿行于幽暗深海，水面上几乎不留一丝波纹。",
+    "stage": 5,
+    "context": "例句：A slow, careful creature, of great wisdom and deep honour. The Whale moves through deep, dark places, but leaves barely a ripple on the surface.\n完整句子：A slow, careful creature, of great wisdom and deep honour. The Whale moves through deep, dark places, but leaves barely a ripple on the surface.\n上文：\n下文："
+  },
+  {
+    "key": "Whale_name",
+    "original": "Whale",
+    "translation": "鲸",
+    "stage": 5,
+    "context": "例句：Whale\n完整句子：Whale\n上文：\n下文："
+  },
+  {
+    "key": "Wolf",
+    "original": "The Wolf is a loner, a creature without fear or compassion, who ranges vast distances, happy to walk the solitary way.",
+    "translation": "狼。独行者。他无畏亦无情，纵横于广袤荒野，甘愿踏上这孤独之旅。",
+    "stage": 5,
+    "context": "例句：The Wolf is a loner, a creature without fear or compassion, who ranges vast distances, happy to walk the solitary way.\n完整句子：The Wolf is a loner, a creature without fear or compassion, who ranges vast distances, happy to walk the solitary way.\n上文：\n下文："
+  },
+  {
+    "key": "Wolf_name",
+    "original": "Wolf",
+    "translation": "狼",
+    "stage": 5,
+    "context": "例句：Wolf\n完整句子：Wolf\n上文：\n下文："
+  },
+  {
+    "key": "Yb'ran",
+    "original": "Yb'ran the Life-Changer is God of the Gods: a truly supreme being - supremely powerful, and supremely distant.",
+    "translation": "易布-兰。生命转易者，众神之神：一位真正的至高存在——力量通天，却又遥不可及。",
+    "stage": 5,
+    "context": "例句：Yb'ran the Life-Changer is God of the Gods: a truly supreme being - supremely powerful, and supremely distant.\n完整句子：Yb'ran the Life-Changer is God of the Gods: a truly supreme being - supremely powerful, and supremely distant.\n上文：\n下文："
+  },
+  {
+    "key": "Yb'ran_name",
+    "original": "Yb'ran",
+    "translation": "易布-兰",
+    "stage": 5,
+    "context": "例句：Yb'ran\n完整句子：Yb'ran\n上文：\n下文："
+  },
+  {
+    "key": "other",
+    "original": "Your Spirit Guide is a swirl of unformed stars, as lost as your soul.",
+    "translation": "你的守护灵是一团混沌未分的星云，正如你的灵魂一般迷失。",
+    "stage": 5,
+    "context": "例句：Your Spirit Guide is a swirl of unformed stars, as lost as your soul.\n完整句子：Your Spirit Guide is a swirl of unformed stars, as lost as your soul.\n上文：\n下文："
+  },
+  {
+    "key": "other_name",
+    "original": "other",
+    "translation": "其他",
+    "stage": 5,
+    "context": "例句：other\n完整句子：other\n上文：\n下文："
+  }
+]

@@ -1,0 +1,604 @@
+[
+  {
+    "key": "BIG",
+    "original": "When this spell is cast on the caster’s own body, it will inflate the body to three times normal size. This increases the power of the caster and is especially useful against large opponents, but must be used with caution in confined spaces!",
+    "translation": "当此法术施于施法者自身时，其身体将膨胀至正常尺寸的三倍。此举可增强施法者的力量，尤其适用于对抗大体型的对手，但在狭窄空间使用时必须格外谨慎！",
+    "stage": 5,
+    "context": "例句：When this spell is cast on the caster’s own body, it will inflate the body to three times normal size. This increases the power of the caster and is especially useful against large opponents, but must be used with caution in confined spaces!\n完整句子：When this spell is cast on the caster’s own body, it will inflate the body to three times normal size. This increases the power of the caster and is especially useful against large opponents, but must be used with caution in confined spaces!\n上文：\n下文："
+  },
+  {
+    "key": "DOP",
+    "original": "This spell may be used to open any locked door. Casting the spell works directly on the lock tumblers and the door may be opened freely. If the door is bolted from the inside, the bolts will be undone. The spell will not work on doors sealed by magic.",
+    "translation": "此法术可用于开启任何上锁的门。施法时直接作用于锁芯，门便可自由开启。若门从内部插上门闩，门闩亦会被解除。该法术对被魔法封印的门无效。",
+    "stage": 5,
+    "context": "例句：This spell may be used to open any locked door. Casting the spell works directly on the lock tumblers and the door may be opened freely. If the door is bolted from the inside, the bolts will be undone. The spell will not work on doors sealed by magic.\n完整句子：This spell may be used to open any locked door. Casting the spell works directly on the lock tumblers and the door may be opened freely. If the door is bolted from the inside, the bolts will be undone. The spell will not work on doors sealed by magic.\n上文：\n下文："
+  },
+  {
+    "key": "DOZ",
+    "original": "This spell may be cast upon any creature, reducing its movements and reactions to about a sixth of its normal speed. Thus the creature appears to move as in a dream sequence, making it much easier to evade or defeat.",
+    "translation": "此法术可对任何生物施放，使其行动与反应速度降至正常状态的大约六分之一。受术者的动作会显得如同梦境般迟缓，从而大大降低其威胁性，使其更容易被躲避或击败。",
+    "stage": 5,
+    "context": "例句：This spell may be cast upon any creature, reducing its movements and reactions to about a sixth of its normal speed. Thus the creature appears to move as in a dream sequence, making it much easier to evade or defeat.\n完整句子：This spell may be cast upon any creature, reducing its movements and reactions to about a sixth of its normal speed. Thus the creature appears to move as in a dream sequence, making it much easier to evade or defeat.\n上文：\n下文："
+  },
+  {
+    "key": "DUD",
+    "original": "By casting this spell, the caster can create an illusion of treasure. Gold pieces, silver coins, gems and jewels can be created at will and used to distract, pay, or bribe creatures. Illusionary riches will disappear as soon as the caster is out of sight.",
+    "translation": "施法者可借此法术创造出宝藏的幻象。金币、银币、宝石与珠宝皆可随意生成，用于分散注意、支付或贿赂生物。一旦施法者离去，这些幻象财富便会立刻消失。",
+    "stage": 5,
+    "context": "例句：By casting this spell, the caster can create an illusion of treasure. Gold pieces, silver coins, gems and jewels can be created at will and used to distract, pay, or bribe creatures. Illusionary riches will disappear as soon as the caster is out of sight.\n完整句子：By casting this spell, the caster can create an illusion of treasure. Gold pieces, silver coins, gems and jewels can be created at will and used to distract, pay, or bribe creatures. Illusionary riches will disappear as soon as the caster is out of sight.\n上文：\n下文："
+  },
+  {
+    "key": "DUཫ",
+    "original": "When cast at a creature holding an object, such as a weapon, this spell will make the creature clumsy and uncoordinated. It will drop the object, fumble to pick it up, and drop it again.",
+    "translation": "当对持有物品（如武器）的生物施放该法术时，目标会变得笨拙且动作失调。其手中的物品会掉落，并在目标手忙脚乱地捡起后再次失手掉落。",
+    "stage": 5,
+    "context": "例句：When cast at a creature holding an object, such as a weapon, this spell will make the creature clumsy and uncoordinated. It will drop the object, fumble to pick it up, and drop it again.\n完整句子：When cast at a creature holding an object, such as a weapon, this spell will make the creature clumsy and uncoordinated. It will drop the object, fumble to pick it up, and drop it again.\n上文：\n下文："
+  },
+  {
+    "key": "FOF",
+    "original": "This powerful spell creates a physical barrier in front of the caster which is capable of keeping out all intruders. The resulting force-field is both extremely strong and flexible.",
+    "translation": "这道强力法术能在施法者面前制造一道物理屏障，足以阻挡所有入侵者。其形成的力场既坚不可摧，又极具韧性。",
+    "stage": 5,
+    "context": "例句：This powerful spell creates a physical barrier in front of the caster which is capable of keeping out all intruders. The resulting force-field is both extremely strong and flexible.\n完整句子：This powerful spell creates a physical barrier in front of the caster which is capable of keeping out all intruders. The resulting force-field is both extremely strong and flexible.\n上文：\n下文："
+  },
+  {
+    "key": "FOG",
+    "original": "This spell may only be cast in a closed room with no windows. Once cast, the room turns pitch black in the eyes of all but the caster – even though torches and candles may still be burning. Therefore, nearby creatures will be temporarily blinded.",
+    "translation": "此法术只能在无窗的密闭空间内施展。施法后，除施法者本人外，空间对所有其他生物而言将陷入完全的黑暗——即使火把或蜡烛仍在燃烧。因此，周围的生物将会被暂时致盲。",
+    "stage": 5,
+    "context": "例句：This spell may only be cast in a closed room with no windows. Once cast, the room turns pitch black in the eyes of all but the caster – even though torches and candles may still be burning. Therefore, nearby creatures will be temporarily blinded.\n完整句子：This spell may only be cast in a closed room with no windows. Once cast, the room turns pitch black in the eyes of all but the caster – even though torches and candles may still be burning. Therefore, nearby creatures will be temporarily blinded.\n上文：\n下文："
+  },
+  {
+    "key": "GOB",
+    "original": "This creation spell requires any number of teeth of Goblins. The spell may be cast onto these teeth to create one, two, or an army of Goblins, who may be commanded to fight an enemy or perform any other duties.",
+    "translation": "此创造法术需要任意数量的地精牙齿。施法者可将法术施加于这些牙齿之上，以创造一只、两只乃至整支地精军队。这些被召唤的地精可受命攻击敌人或执行其他任何任务。",
+    "stage": 5,
+    "context": "例句：This creation spell requires any number of teeth of Goblins. The spell may be cast onto these teeth to create one, two, or an army of Goblins, who may be commanded to fight an enemy or perform any other duties.\n完整句子：This creation spell requires any number of teeth of Goblins. The spell may be cast onto these teeth to create one, two, or an army of Goblins, who may be commanded to fight an enemy or perform any other duties.\n上文：\n下文："
+  },
+  {
+    "key": "GOB_requirements",
+    "original": "a Goblin's tooth",
+    "translation": "一颗地精牙齿",
+    "stage": 5,
+    "context": "例句：a Goblin's tooth\n完整句子：a Goblin's tooth\n上文：\n下文："
+  },
+  {
+    "key": "HOT",
+    "original": "The spell creates a fireball, which can be thrown by the caster towards a target. The fireball will cause severe burns on impact, but will then quickly extinguish.",
+    "translation": "此法术能制造一枚火球，施法者可将其投向目标。火球在撞击时会造成严重烧伤，随后迅速熄灭。",
+    "stage": 5,
+    "context": "例句：The spell creates a fireball, which can be thrown by the caster towards a target. The fireball will cause severe burns on impact, but will then quickly extinguish.\n完整句子：The spell creates a fireball, which can be thrown by the caster towards a target. The fireball will cause severe burns on impact, but will then quickly extinguish.\n上文：\n下文："
+  },
+  {
+    "key": "HOW",
+    "original": "This spell is to be used in perilous situations when information about the safest way of escape is desired. The caster will receive a psychic inclination towards one route, or a means of defence if one is present.",
+    "translation": "此法术适用于身处险境、需要判断最安全逃生路线的情况。施法者将获得心灵指引，得到某条可以脱身的路径；若附近存在可行的防御手段，指引也可能引导施法者发现它。",
+    "stage": 5,
+    "context": "例句：This spell is to be used in perilous situations when information about the safest way of escape is desired. The caster will receive a psychic inclination towards one route, or a means of defence if one is present.\n完整句子：This spell is to be used in perilous situations when information about the safest way of escape is desired. The caster will receive a psychic inclination towards one route, or a means of defence if one is present.\n上文：\n下文："
+  },
+  {
+    "key": "HUF",
+    "original": "This spell is cast on a Galehorn, a trumpet-like instrument with a discordant note, causing the Horn to create a tremendous wind. The wind is capable of blowing over man-sized creatures, but can also blow things off shelves, over ledges, and the like.",
+    "translation": "此法术需施放在一种名为狂风号角的乐器上——它外形类似喇叭，音调刺耳不谐。法术会使号角释放出一股强劲无比的狂风，足以掀翻与人等体型的生物，也能将物品从架子上、边缘处或高处吹落。",
+    "stage": 5,
+    "context": "例句：This spell is cast on a Galehorn, a trumpet-like instrument with a discordant note, causing the Horn to create a tremendous wind. The wind is capable of blowing over man-sized creatures, but can also blow things off shelves, over ledges, and the like.\n完整句子：This spell is cast on a Galehorn, a trumpet-like instrument with a discordant note, causing the Horn to create a tremendous wind. The wind is capable of blowing over man-sized creatures, but can also blow things off shelves, over ledges, and the like.\n上文：\n下文："
+  },
+  {
+    "key": "HUF_requirements",
+    "original": "a Galehorn",
+    "translation": "一只狂风号角",
+    "stage": 5,
+    "context": "例句：a Galehorn\n完整句子：a Galehorn\n上文：\n下文："
+  },
+  {
+    "key": "JIG",
+    "original": "When cast, the recipient will get an uncontrollable urge to dance. The caster can make any creature dance merry jigs by playing a small bamboo flute, thereby exhausting a creature or providing time to escape.",
+    "translation": "施展此法术时，目标会不由自主地产生跳舞的冲动。施法者只需吹奏一支竹笛，便能让任何生物跳起欢快的吉格舞，直至精疲力尽，从而为自己争取逃脱时机。",
+    "stage": 5,
+    "context": "例句：When cast, the recipient will get an uncontrollable urge to dance. The caster can make any creature dance merry jigs by playing a small bamboo flute, thereby exhausting a creature or providing time to escape.\n完整句子：When cast, the recipient will get an uncontrollable urge to dance. The caster can make any creature dance merry jigs by playing a small bamboo flute, thereby exhausting a creature or providing time to escape.\n上文：\n下文："
+  },
+  {
+    "key": "JIG_requirements",
+    "original": "a bamboo flute",
+    "translation": "一支竹笛",
+    "stage": 5,
+    "context": "例句：a bamboo flute\n完整句子：a bamboo flute\n上文：\n下文："
+  },
+  {
+    "key": "KID",
+    "original": "While wearing a Bracelet of Bone, the caster of this spell can concentrate on a particular illusion, and this illusion will become real to others. However, affected creatures must be intelligent, and the caster must not act counter to the illusion!",
+    "translation": "该法术需要施法者佩戴骨环。法术生效时，施法者可以专注于某个特定的幻象，使该幻象在他人眼中变得真实。然而，受影响的生物必须具备智慧，并且施法者的行为不得与幻象相矛盾，否则法术将会失效。",
+    "stage": 5,
+    "context": "例句：While wearing a Bracelet of Bone, the caster of this spell can concentrate on a particular illusion, and this illusion will become real to others. However, affected creatures must be intelligent, and the caster must not act counter to the illusion!\n完整句子：While wearing a Bracelet of Bone, the caster of this spell can concentrate on a particular illusion, and this illusion will become real to others. However, affected creatures must be intelligent, and the caster must not act counter to the illusion!\n上文：\n下文："
+  },
+  {
+    "key": "KID_requirements",
+    "original": "a bracelet of bone",
+    "translation": "一只骨环",
+    "stage": 5,
+    "context": "例句：a bracelet of bone\n完整句子：a bracelet of bone\n上文：\n下文："
+  },
+  {
+    "key": "KIN",
+    "original": "In battle, a Gold-Backed Mirror must be pointed at a creature when this spell is cast. An exact replica of the enemy will then be created under the caster’s control. However, should either creature die, both will disappear.",
+    "translation": "在战斗中施放此法术时，施法者必须将一面金背镜对准目标生物。随后，魔法将创造出一个与敌人完全一致的复制体，并由施法者操控。然而，一旦其中任意一方死亡，两个存在都会同时消失。",
+    "stage": 5,
+    "context": "例句：In battle, a Gold-Backed Mirror must be pointed at a creature when this spell is cast. An exact replica of the enemy will then be created under the caster’s control. However, should either creature die, both will disappear.\n完整句子：In battle, a Gold-Backed Mirror must be pointed at a creature when this spell is cast. An exact replica of the enemy will then be created under the caster’s control. However, should either creature die, both will disappear.\n上文：\n下文："
+  },
+  {
+    "key": "KIN_requirements",
+    "original": "a Gold-Backed Mirror",
+    "translation": "一面金背镜",
+    "stage": 5,
+    "context": "例句：a Gold-Backed Mirror\n完整句子：a Gold-Backed Mirror\n上文：\n下文："
+  },
+  {
+    "key": "LAW",
+    "original": "Casting this spell at a non-intelligent attacking creature allows the caster to take control of the attacker’s will for a short time. The attack will cease and the creature will immediately come under the control of the caster.",
+    "translation": "对正在发起攻击的无智慧生物施放此术，可让施法者短时间内控制其意志。它将停止攻击，并会立即听命于施法者。",
+    "stage": 5,
+    "context": "例句：Casting this spell at a non-intelligent attacking creature allows the caster to take control of the attacker’s will for a short time. The attack will cease and the creature will immediately come under the control of the caster.\n完整句子：Casting this spell at a non-intelligent attacking creature allows the caster to take control of the attacker’s will for a short time. The attack will cease and the creature will immediately come under the control of the caster.\n上文：\n下文："
+  },
+  {
+    "key": "NAཥ",
+    "original": "Effective only against living creatures, this spell causes them to quickly to fall asleep. It is used in conjunction with a Brass Pendulum. The spell concentrates the creature’s attention on the Pendulum, which the caster must swing slowly to and fro.",
+    "translation": "此法术仅对活物有效，能使其迅速入睡。需与黄铜摆锤配合使用。法术将生物的注意力集中在摆锤上，施法者必须缓慢地来回摆动摆锤。",
+    "stage": 5,
+    "context": "例句：Effective only against living creatures, this spell causes them to quickly to fall asleep. It is used in conjunction with a Brass Pendulum. The spell concentrates the creature’s attention on the Pendulum, which the caster must swing slowly to and fro.\n完整句子：Effective only against living creatures, this spell causes them to quickly to fall asleep. It is used in conjunction with a Brass Pendulum. The spell concentrates the creature’s attention on the Pendulum, which the caster must swing slowly to and fro.\n上文：\n下文："
+  },
+  {
+    "key": "NAཥ_requirements",
+    "original": "a brass pendulum",
+    "translation": "一个黄铜摆锤",
+    "stage": 5,
+    "context": "例句：a brass pendulum\n完整句子：a brass pendulum\n上文：\n下文："
+  },
+  {
+    "key": "NIF",
+    "original": "This spell causes the air to fill with a nauseating stench so vile that any creature catching a whiff will need to vomit. This includes the caster, unless they are wearing nose plugs. The effect is more pronounced on creatures with large noses.",
+    "translation": "施放此法术后，空气中会弥漫起一股令人作呕的恶臭。其气味污秽无比，任何闻到的生物都会忍不住呕吐。施法者自身也不能幸免——除非佩戴鼻塞。该魔法对鼻子较大的生物的效果尤为显著。",
+    "stage": 5,
+    "context": "例句：This spell causes the air to fill with a nauseating stench so vile that any creature catching a whiff will need to vomit. This includes the caster, unless they are wearing nose plugs. The effect is more pronounced on creatures with large noses.\n完整句子：This spell causes the air to fill with a nauseating stench so vile that any creature catching a whiff will need to vomit. This includes the caster, unless they are wearing nose plugs. The effect is more pronounced on creatures with large noses.\n上文：\n下文："
+  },
+  {
+    "key": "NIF_requirements",
+    "original": "nose plugs",
+    "translation": "鼻塞",
+    "stage": 5,
+    "context": "例句：nose plugs\n完整句子：nose plugs\n上文：\n下文："
+  },
+  {
+    "key": "NIP",
+    "original": "The caster must cast this spell on his or her own body. The caster will then become exceedingly quick and may run, speak, think or fight at three-times normal speed. However, this spell requires the caster to sniff Yellow Powder before casting.",
+    "translation": "施展此法前施法者本人需要嗅吸黄色粉末，随后施法者会变得异常迅捷，奔跑、说话、思考与战斗的速度均提升至正常的三倍。",
+    "stage": 5,
+    "context": "例句：The caster must cast this spell on his or her own body. The caster will then become exceedingly quick and may run, speak, think or fight at three-times normal speed. However, this spell requires the caster to sniff Yellow Powder before casting.\n完整句子：The caster must cast this spell on his or her own body. The caster will then become exceedingly quick and may run, speak, think or fight at three-times normal speed. However, this spell requires the caster to sniff Yellow Powder before casting.\n上文：\n下文："
+  },
+  {
+    "key": "NIP_requirements",
+    "original": "Yellow Powder",
+    "translation": "黄粉",
+    "stage": 5,
+    "context": "例句：Yellow Powder\n完整句子：Yellow Powder\n上文：\n下文："
+  },
+  {
+    "key": "PEP",
+    "original": "A Potion of Fire Water, taken while casting this spell, will give the caster double or triple their normal strength. The effects are temporary, but usually last long enough to aid in battle or enable some feat of super-strength.",
+    "translation": "饮用火焰水剂后施展此法术，施法者将获得双倍或三倍于平常的力量。效果虽为暂时，但通常足以持续至战斗结束，或助其完成某项超常力量的事情。",
+    "stage": 5,
+    "context": "例句：A Potion of Fire Water, taken while casting this spell, will give the caster double or triple their normal strength. The effects are temporary, but usually last long enough to aid in battle or enable some feat of super-strength.\n完整句子：A Potion of Fire Water, taken while casting this spell, will give the caster double or triple their normal strength. The effects are temporary, but usually last long enough to aid in battle or enable some feat of super-strength.\n上文：\n下文："
+  },
+  {
+    "key": "PEP_requirements",
+    "original": "Fire Water",
+    "translation": "火焰水剂",
+    "stage": 5,
+    "context": "例句：Fire Water\n完整句子：Fire Water\n上文：\n下文："
+  },
+  {
+    "key": "POཥ",
+    "original": "A potent little spell, but one which calls for great mental concentration, this spell must be cast on small pebbles, which will then explode when thrown. These explosions produce great force as well as a loud bang.",
+    "translation": "一道威力不小却需要高度精神集中的法术。它必须施放在小鹅卵石上，随后这些石子在被掷出时会发生爆炸。爆炸不仅产生强大的冲击力，还会伴随震耳欲聋的巨响。",
+    "stage": 5,
+    "context": "例句：A potent little spell, but one which calls for great mental concentration, this spell must be cast on small pebbles, which will then explode when thrown. These explosions produce great force as well as a loud bang.\n完整句子：A potent little spell, but one which calls for great mental concentration, this spell must be cast on small pebbles, which will then explode when thrown. These explosions produce great force as well as a loud bang.\n上文：\n下文："
+  },
+  {
+    "key": "POཥ_requirements",
+    "original": "a pebble",
+    "translation": "一颗鹅卵石",
+    "stage": 5,
+    "context": "例句：a pebble\n完整句子：a pebble\n上文：\n下文："
+  },
+  {
+    "key": "RAZ",
+    "original": "To perform this spell, beeswax is required. By rubbing the wax on any bladed weapon and casting this spell, the blade will become razor-sharp and do at least double its normal damage.",
+    "translation": "施展此法术需要蜂蜡。将蜂蜡涂抹于任何刃状武器上并施放此法术，刀刃将变得锋利无比，至少造成双倍于常规的伤害。",
+    "stage": 3,
+    "context": "例句：To perform this spell, beeswax is required. By rubbing the wax on any bladed weapon and casting this spell, the blade will become razor-sharp and do at least double its normal damage.\n完整句子：To perform this spell, beeswax is required. By rubbing the wax on any bladed weapon and casting this spell, the blade will become razor-sharp and do at least double its normal damage.\n上文：\n下文："
+  },
+  {
+    "key": "RAZ_requirements",
+    "original": "beeswax",
+    "translation": "蜂蜡",
+    "stage": 5,
+    "context": "例句：beeswax\n完整句子：beeswax\n上文：\n下文："
+  },
+  {
+    "key": "RAཥ",
+    "original": "To use this spell, the caster must be wearing a Green-Haired Wig. In conjunction with this wig, the spell will allow the caster to understand the language of, and communicate with, creatures speaking a non-human tongue.",
+    "translation": "该法术需要施法者佩戴绿色假发。法术生效期间，施法者将能理解非人类生物的语言，并与之交流。",
+    "stage": 5,
+    "context": "例句：To use this spell, the caster must be wearing a Green-Haired Wig. In conjunction with this wig, the spell will allow the caster to understand the language of, and communicate with, creatures speaking a non-human tongue.\n完整句子：To use this spell, the caster must be wearing a Green-Haired Wig. In conjunction with this wig, the spell will allow the caster to understand the language of, and communicate with, creatures speaking a non-human tongue.\n上文：\n下文："
+  },
+  {
+    "key": "RAཥ_requirements",
+    "original": "a green-haired wig",
+    "translation": "一顶绿色假发",
+    "stage": 5,
+    "context": "例句：a green-haired wig\n完整句子：a green-haired wig\n上文：\n下文："
+  },
+  {
+    "key": "RES",
+    "original": "When cast upon a dead humanoid sprinkled with Holy Water, this spell will bring that corpse back to life. Resurrection takes some time and will leave the creature dull and dozy, though it may still answer questions. An ex-corpse can be killed again as normal.",
+    "translation": "当此法术作用于一具经圣水洒过的人形尸体时，可使其复活。复活过程需要一定时间，且复活后的生物会显得迟钝、恍惚，但仍能回答问题。被复活的躯体仍可像普通生物一样被再次杀死。",
+    "stage": 5,
+    "context": "例句：When cast upon a dead humanoid sprinkled with Holy Water, this spell will bring that corpse back to life. Resurrection takes some time and will leave the creature dull and dozy, though it may still answer questions. An ex-corpse can be killed again as normal.\n完整句子：When cast upon a dead humanoid sprinkled with Holy Water, this spell will bring that corpse back to life. Resurrection takes some time and will leave the creature dull and dozy, though it may still answer questions. An ex-corpse can be killed again as normal.\n上文：\n下文："
+  },
+  {
+    "key": "RES_requirements",
+    "original": "Holy Water",
+    "translation": "圣水",
+    "stage": 5,
+    "context": "例句：Holy Water\n完整句子：Holy Water\n上文：\n下文："
+  },
+  {
+    "key": "ROK",
+    "original": "Special Stone Dust must be thrown at a creature as this spell is being cast. Within seconds, the intended victim will petrify, quickly becoming a grey stone statue.",
+    "translation": "施法时，必须将特制石粉掷向目标生物。数秒之内，被选定的受害者便会开始石化，迅速变成一尊灰色的石像。",
+    "stage": 5,
+    "context": "例句：Special Stone Dust must be thrown at a creature as this spell is being cast. Within seconds, the intended victim will petrify, quickly becoming a grey stone statue.\n完整句子：Special Stone Dust must be thrown at a creature as this spell is being cast. Within seconds, the intended victim will petrify, quickly becoming a grey stone statue.\n上文：\n下文："
+  },
+  {
+    "key": "ROK_requirements",
+    "original": "Stone Dust",
+    "translation": "特制石粉",
+    "stage": 5,
+    "context": "例句：Stone Dust\n完整句子：Stone Dust\n上文：\n下文："
+  },
+  {
+    "key": "SAP",
+    "original": "The effect of this spell, which is only useful in combat, is to demoralize an opponent so that his will to win is lost. Any creature so demoralized will be easier to defeat – though victory is still not certain.",
+    "translation": "此法术仅在战斗中有效，其作用在于瓦解敌人的斗志，使其失去求胜的意志。被动摇心志的生物将更容易被击败——不过，胜利仍非必然。",
+    "stage": 5,
+    "context": "例句：The effect of this spell, which is only useful in combat, is to demoralize an opponent so that his will to win is lost. Any creature so demoralized will be easier to defeat – though victory is still not certain.\n完整句子：The effect of this spell, which is only useful in combat, is to demoralize an opponent so that his will to win is lost. Any creature so demoralized will be easier to defeat – though victory is still not certain.\n上文：\n下文："
+  },
+  {
+    "key": "SIX",
+    "original": "This spell is cast onto the caster’s own body and creates multiple images of the caster, all capable of casting spells and attacking. Each will perform identical actions and most creatures will be unable to tell which is the real figure.",
+    "translation": "此法术作用于施法者自身，能创造出多个与施法者完全相同的幻影分身。这些分身皆可施展法术并发起攻击，且所有分身会执行完全一致的动作，绝大多数生物难以分辨其中真身。",
+    "stage": 5,
+    "context": "例句：This spell is cast onto the caster’s own body and creates multiple images of the caster, all capable of casting spells and attacking. Each will perform identical actions and most creatures will be unable to tell which is the real figure.\n完整句子：This spell is cast onto the caster’s own body and creates multiple images of the caster, all capable of casting spells and attacking. Each will perform identical actions and most creatures will be unable to tell which is the real figure.\n上文：\n下文："
+  },
+  {
+    "key": "SOB",
+    "original": "Casting this spell requires the tooth of a Snattacat, and when cast, will summon a new Snattacat whom the caster may control.",
+    "translation": "施放此法术需要一颗斯纳塔猫兽的牙齿。当法术生效时，将召唤出一只新的斯纳塔猫兽，施法者可以对其进行控制。",
+    "stage": 5,
+    "context": "例句：Casting this spell requires the tooth of a Snattacat, and when cast, will summon a new Snattacat whom the caster may control.\n完整句子：Casting this spell requires the tooth of a Snattacat, and when cast, will summon a new Snattacat whom the caster may control.\n上文：\n下文："
+  },
+  {
+    "key": "SOB_requirements",
+    "original": "a Snattacat's tooth",
+    "translation": "一颗斯纳塔猫兽的牙齿",
+    "stage": 5,
+    "context": "例句：a Snattacat's tooth\n完整句子：a Snattacat's tooth\n上文：\n下文："
+  },
+  {
+    "key": "SSS",
+    "original": "This spell enables the caster to force information from Serpents.",
+    "translation": "此法术使施法者能够从蛇类生物处强行获取信息。",
+    "stage": 5,
+    "context": "例句：This spell enables the caster to force information from Serpents.\n完整句子：This spell enables the caster to force information from Serpents.\n上文：\n下文："
+  },
+  {
+    "key": "SSS_requirements",
+    "original": "a Serpent Ring",
+    "translation": "一枚蛇形戒指",
+    "stage": 5,
+    "context": "例句：a Serpent Ring\n完整句子：a Serpent Ring\n上文：\n下文："
+  },
+  {
+    "key": "SUN",
+    "original": "This spell may only be cast upon the yellow Sun Jewel. Once cast, the Jewel will glow, either brilliantly – to dazzle attacking creatures – or just light enough to act as a torch.",
+    "translation": "此法术仅能作用于黄色日曜石。施法后，宝石便会开始发光——既可释放出耀眼的强光，用以迷惑或震慑来袭的生物；也能仅用于照明，充当火把提供光线。",
+    "stage": 5,
+    "context": "例句：This spell may only be cast upon the yellow Sun Jewel. Once cast, the Jewel will glow, either brilliantly – to dazzle attacking creatures – or just light enough to act as a torch.\n完整句子：This spell may only be cast upon the yellow Sun Jewel. Once cast, the Jewel will glow, either brilliantly – to dazzle attacking creatures – or just light enough to act as a torch.\n上文：\n下文："
+  },
+  {
+    "key": "SUN_requirements",
+    "original": "a Sun Jewel",
+    "translation": "一颗日曜石",
+    "stage": 5,
+    "context": "例句：a Sun Jewel\n完整句子：a Sun Jewel\n上文：\n下文："
+  },
+  {
+    "key": "SUS",
+    "original": "This spell may be cast when the caster suspects a trap, and it will indicate telepathically to the caster the danger and the best protective action. If already trapped, this spell may be used to minimize the effects in certain cases.",
+    "translation": "当施法者怀疑存在陷阱时，可施展此法术。该法术将通过心灵指引向施法者揭示危险所在，并提供最佳防护方案。若已身陷陷阱，此法术在某些情况下亦能用于缓解其影响。",
+    "stage": 5,
+    "context": "例句：This spell may be cast when the caster suspects a trap, and it will indicate telepathically to the caster the danger and the best protective action. If already trapped, this spell may be used to minimize the effects in certain cases.\n完整句子：This spell may be cast when the caster suspects a trap, and it will indicate telepathically to the caster the danger and the best protective action. If already trapped, this spell may be used to minimize the effects in certain cases.\n上文：\n下文："
+  },
+  {
+    "key": "TEL",
+    "original": "To activate this spell, the caster must wear a cloth skullcap. The user may then read the mind of any intelligent creature nearby, learning its weaknesses, the contents of nearby rooms, and other such details.",
+    "translation": "要激活此法术，施法者必须戴上一顶圆顶帽。之后，施法者可读取附近任何智慧生物的思想，了解其弱点、附近房间的内容以及其他类似细节。",
+    "stage": 5,
+    "context": "例句：To activate this spell, the caster must wear a cloth skullcap. The user may then read the mind of any intelligent creature nearby, learning its weaknesses, the contents of nearby rooms, and other such details.\n完整句子：To activate this spell, the caster must wear a cloth skullcap. The user may then read the mind of any intelligent creature nearby, learning its weaknesses, the contents of nearby rooms, and other such details.\n上文：\n下文："
+  },
+  {
+    "key": "TEL_requirements",
+    "original": "a skullcap",
+    "translation": "一只圆顶帽",
+    "stage": 5,
+    "context": "例句：a skullcap\n完整句子：a skullcap\n上文：\n下文："
+  },
+  {
+    "key": "TOP",
+    "original": "When cast upon a strand of golden hair, this will create a tower of significant height and wide enough for the caster to stand upon.",
+    "translation": "当法术施展于一缕金发时，便能筑起一座高耸而宽阔的塔楼，足以让施法者安然立于其上。",
+    "stage": 5,
+    "context": "例句：When cast upon a strand of golden hair, this will create a tower of significant height and wide enough for the caster to stand upon.\n完整句子：When cast upon a strand of golden hair, this will create a tower of significant height and wide enough for the caster to stand upon.\n上文：\n下文："
+  },
+  {
+    "key": "TOP_requirements",
+    "original": "a Golden Hair",
+    "translation": "一缕金发",
+    "stage": 5,
+    "context": "例句：a Golden Hair\n完整句子：a Golden Hair\n上文：\n下文："
+  },
+  {
+    "key": "WAL",
+    "original": "The casting of this spell creates an invisible wall in front of the caster. This wall is impervious to all missiles, creatures or other material objects. Hence, it is a very useful defensive spell.",
+    "translation": "此法术可在施法者面前筑起一道隐形墙。这堵墙能阻隔所有飞矢、生物或其他实体物质。因此，这是一道极其实用的防御法术。",
+    "stage": 5,
+    "context": "例句：The casting of this spell creates an invisible wall in front of the caster. This wall is impervious to all missiles, creatures or other material objects. Hence, it is a very useful defensive spell.\n完整句子：The casting of this spell creates an invisible wall in front of the caster. This wall is impervious to all missiles, creatures or other material objects. Hence, it is a very useful defensive spell.\n上文：\n下文："
+  },
+  {
+    "key": "WOK",
+    "original": "This spell requires a gold coin, which is placed on the caster’s wrist. When the spell is cast, it will transform into an invisible metal shield; but the coin will be lost.",
+    "translation": "此法术施法时需将一枚金币置于施法者手腕处。金币将化作一面隐形的金属护盾，但金币本身会随之消失。",
+    "stage": 5,
+    "context": "例句：This spell requires a gold coin, which is placed on the caster’s wrist. When the spell is cast, it will transform into an invisible metal shield; but the coin will be lost.\n完整句子：This spell requires a gold coin, which is placed on the caster’s wrist. When the spell is cast, it will transform into an invisible metal shield; but the coin will be lost.\n上文：\n下文："
+  },
+  {
+    "key": "WOK_requirements",
+    "original": "one Gold Piece",
+    "translation": "一枚金币",
+    "stage": 5,
+    "context": "例句：one Gold Piece\n完整句子：one Gold Piece\n上文：\n下文："
+  },
+  {
+    "key": "YAP",
+    "original": "This spell allows the caster to understand the languages of, and communicate with, most animals. It will be ineffective unless the caster is wearing a Green-Haired Wig.",
+    "translation": "该法术需要施法者佩戴绿色假发。法术生效期间，此法术可使施法者理解并与大多数动物交流。",
+    "stage": 5,
+    "context": "例句：This spell allows the caster to understand the languages of, and communicate with, most animals. It will be ineffective unless the caster is wearing a Green-Haired Wig.\n完整句子：This spell allows the caster to understand the languages of, and communicate with, most animals. It will be ineffective unless the caster is wearing a Green-Haired Wig.\n上文：\n下文："
+  },
+  {
+    "key": "YAP_requirements",
+    "original": "a green-haired wig",
+    "translation": "一顶绿色假发",
+    "stage": 5,
+    "context": "例句：a green-haired wig\n完整句子：a green-haired wig\n上文：\n下文："
+  },
+  {
+    "key": "YAZ",
+    "original": "Casting the spell while wearing a Pearl Ring will render the caster invisible to any reasonably intelligent creature. Less intelligent creatures will only be partially convinced, and creatures with ears will still be able to hear the caster when they move.",
+    "translation": "施展此法术时，施法者需佩戴一枚珍珠戒指。法术生效后，施法者将对所有具备一定智慧的生物完全隐形。不过，对于智力较低的生物，隐形效果会打折扣；而拥有听觉能力的生物，仍可在施法者移动时捕捉到声响。",
+    "stage": 5,
+    "context": "例句：Casting the spell while wearing a Pearl Ring will render the caster invisible to any reasonably intelligent creature. Less intelligent creatures will only be partially convinced, and creatures with ears will still be able to hear the caster when they move.\n完整句子：Casting the spell while wearing a Pearl Ring will render the caster invisible to any reasonably intelligent creature. Less intelligent creatures will only be partially convinced, and creatures with ears will still be able to hear the caster when they move.\n上文：\n下文："
+  },
+  {
+    "key": "YAZ_requirements",
+    "original": "a Pearl Ring",
+    "translation": "一枚珍珠戒指",
+    "stage": 5,
+    "context": "例句：a Pearl Ring\n完整句子：a Pearl Ring\n上文：\n下文："
+  },
+  {
+    "key": "YOB",
+    "original": "Casting this spell requires the tooth of a Giant, and when cast, will summon a new Giant whom the caster may control. The Giant will then disappear when his duty is done.",
+    "translation": "施放此法术需要一颗巨人牙齿。当法术生效时，将召唤出一名新的巨人。施法者可以对其进行操控，巨人完成任务后便会消失。",
+    "stage": 5,
+    "context": "例句：Casting this spell requires the tooth of a Giant, and when cast, will summon a new Giant whom the caster may control. The Giant will then disappear when his duty is done.\n完整句子：Casting this spell requires the tooth of a Giant, and when cast, will summon a new Giant whom the caster may control. The Giant will then disappear when his duty is done.\n上文：\n下文："
+  },
+  {
+    "key": "YOB_requirements",
+    "original": "a Giant's tooth",
+    "translation": "一颗巨人牙齿",
+    "stage": 5,
+    "context": "例句：a Giant's tooth\n完整句子：a Giant's tooth\n上文：\n下文："
+  },
+  {
+    "key": "ZAP",
+    "original": "An extremely powerful weapon, this spell creates a blast of lightning which shoots from the caster’s hand. It is effective against virtually all living creatures without a magical defence. But it takes great concentration to use.",
+    "translation": "一种极其强力的武器。此法术能从施法者掌中轰出一道雷电。除了拥有魔法防御的生物外，它几乎对所有活物有效。但施展此术需要消耗极高的专注力。",
+    "stage": 5,
+    "context": "例句：An extremely powerful weapon, this spell creates a blast of lightning which shoots from the caster’s hand. It is effective against virtually all living creatures without a magical defence. But it takes great concentration to use.\n完整句子：An extremely powerful weapon, this spell creates a blast of lightning which shoots from the caster’s hand. It is effective against virtually all living creatures without a magical defence. But it takes great concentration to use.\n上文：\n下文："
+  },
+  {
+    "key": "ZEN",
+    "original": "In order to cast this spell, the caster must wear a Jewel-Studded Medallion around his neck. Casting the spell will then allow the caster to float in the air. A magician may hover for as long as desired and may float around at will.",
+    "translation": "施法者需在颈部佩戴特制的宝石垂饰来施展此法术。一旦施法完成，施法者便能悬浮于空中，并可自由悬停或移动，持续时间不受限制。",
+    "stage": 5,
+    "context": "例句：In order to cast this spell, the caster must wear a Jewel-Studded Medallion around his neck. Casting the spell will then allow the caster to float in the air. A magician may hover for as long as desired and may float around at will.\n完整句子：In order to cast this spell, the caster must wear a Jewel-Studded Medallion around his neck. Casting the spell will then allow the caster to float in the air. A magician may hover for as long as desired and may float around at will.\n上文：\n下文："
+  },
+  {
+    "key": "ZEN_requirements",
+    "original": "a Jewel-Studded Medallion",
+    "translation": "一枚宝石垂饰",
+    "stage": 5,
+    "context": "例句：a Jewel-Studded Medallion\n完整句子：a Jewel-Studded Medallion\n上文：\n下文："
+  },
+  {
+    "key": "ZEδ",
+    "original": "This is the most formidable spell in lore, but no-one knows why. In all recorded history this spell has been cast only once, by a powerful Necromancer from Throben who was never seen again. Its effects are unknown. The Necromancer’s notes were found, but were crazed and unclear. Treat with extreme caution.",
+    "translation": "这是传说中最为强大的法术，却无人知晓其起源。有史以来，此术仅被施展过一次——由一位来自索罗本的强大亡灵巫师所释放，而此后他便彻底消失无踪。其效果至今仍是一个谜。虽然后人找到了那位亡灵巫师的笔记，但其中的内容癫狂难辨。务必以极度谨慎的态度对待。",
+    "stage": 5,
+    "context": "例句：This is the most formidable spell in lore, but no-one knows why. In all recorded history this spell has been cast only once, by a powerful Necromancer from Throben who was never seen again. Its effects are unknown. The Necromancer’s notes were found, but were crazed and unclear. Treat with extreme caution.\n完整句子：This is the most formidable spell in lore, but no-one knows why. In all recorded history this spell has been cast only once, by a powerful Necromancer from Throben who was never seen again. Its effects are unknown. The Necromancer’s notes were found, but were crazed and unclear. Treat with extreme caution.\n上文：\n下文："
+  },
+  {
+    "key": "ZIཥ",
+    "original": "This spell enables the caster to teleport a short distance. Transportation can occur through soft materials such as wood and clay, but not through stone or metal. This spell requires a Ring of Green Metal from Craggen Rock, but is somewhat unreliable and can have disastrous results!",
+    "translation": "该法术需要一枚来自碎岩峰的绿金戒指，它允许施法者进行短距离瞬间移动。传送可以穿越木头、黏土等柔软材质，但无法穿越石头或金属。特别注意的是，法术效果并不稳定，可能带来灾难性的后果。",
+    "stage": 5,
+    "context": "例句：This spell enables the caster to teleport a short distance. Transportation can occur through soft materials such as wood and clay, but not through stone or metal. This spell requires a Ring of Green Metal from Craggen Rock, but is somewhat unreliable and can have disastrous results!\n完整句子：This spell enables the caster to teleport a short distance. Transportation can occur through soft materials such as wood and clay, but not through stone or metal. This spell requires a Ring of Green Metal from Craggen Rock, but is somewhat unreliable and can have disastrous results!\n上文：\n下文："
+  },
+  {
+    "key": "ZIཥ_requirements",
+    "original": "a green ring",
+    "translation": "一枚绿金戒指",
+    "stage": 5,
+    "context": "例句：a green ring\n完整句子：a green ring\n上文：\n下文："
+  },
+  {
+    "key": "ZOB",
+    "original": "Casting this spell requires the tooth of a Rock Demon, and when cast, will summon a new Demon whom the caster may control.",
+    "translation": "施放此法术需要一颗岩魔的牙齿。当法术生效时，将召唤一只新的岩魔，施法者可以对其进行控制。",
+    "stage": 5,
+    "context": "例句：Casting this spell requires the tooth of a Rock Demon, and when cast, will summon a new Demon whom the caster may control.\n完整句子：Casting this spell requires the tooth of a Rock Demon, and when cast, will summon a new Demon whom the caster may control.\n上文：\n下文："
+  },
+  {
+    "key": "ZOB_requirements",
+    "original": "a Rock Demon tooth",
+    "translation": "一颗岩魔的牙齿",
+    "stage": 5,
+    "context": "例句：a Rock Demon tooth\n完整句子：a Rock Demon tooth\n上文：\n下文："
+  },
+  {
+    "key": "preface",
+    "original": "This volume contains the 48 spells of the high craft, as discovered and passed down from generation to generation of Sorcerers from the earliest days of the eastern world.\nEach spell is formed of three letters, and each spell will take energy to cast. Furthermore, some spells will fail without the use of a particular item or focus.",
+    "translation": "本卷收录了四十八道高等秘术，这些法术自东方世界混沌初开之时，由先代术士发掘并世代相传至今。\n每道法术由三个字母组成，施放时需消耗能量。此外，若无特定的物品或法器，部分法术将无法生效。",
+    "stage": 5,
+    "context": "例句：This volume contains the 48 spells of the high craft, as discovered and passed down from generation to generation of Sorcerers from the earliest days of the eastern world.\nEach spell is formed of three letters, and each spell will take energy to cast. Furthermore, some spells will fail without the use of a particular item or focus.\n完整句子：This volume contains the 48 spells of the high craft, as discovered and passed down from generation to generation of Sorcerers from the earliest days of the eastern world.\nEach spell is formed of three letters, and each spell will take energy to cast. Furthermore, some spells will fail without the use of a particular item or focus.\n上文：\n下文："
+  },
+  {
+    "key": "δIཫ",
+    "original": "A good defensive spell, this can be cast at any attacking creature, to muddle its mind. However, it must be handled with caution, as a deranged creature may act unpredictably.",
+    "translation": "一道优秀的防护法术，可对任何攻击性生物施展，以扰乱其心智。但需谨慎使用，因为精神错乱的生物其行为往往难以预测。",
+    "stage": 5,
+    "context": "例句：A good defensive spell, this can be cast at any attacking creature, to muddle its mind. However, it must be handled with caution, as a deranged creature may act unpredictably.\n完整句子：A good defensive spell, this can be cast at any attacking creature, to muddle its mind. However, it must be handled with caution, as a deranged creature may act unpredictably.\n上文：\n下文："
+  },
+  {
+    "key": "δOC",
+    "original": "Medicinal potions will, while this spell is active, heal any creature who drinks them. The potions may be used by the caster but will not bring a being that has actually died back to life.",
+    "translation": "在此法术生效期间，药水将治愈任何饮用的生物。施法者可使用这些药水，但无法使已经死亡的存在复生。",
+    "stage": 5,
+    "context": "例句：Medicinal potions will, while this spell is active, heal any creature who drinks them. The potions may be used by the caster but will not bring a being that has actually died back to life.\n完整句子：Medicinal potions will, while this spell is active, heal any creature who drinks them. The potions may be used by the caster but will not bring a being that has actually died back to life.\n上文：\n下文："
+  },
+  {
+    "key": "δOC_requirements",
+    "original": "a medicinal potion",
+    "translation": "一瓶治疗药水",
+    "stage": 5,
+    "context": "例句：a medicinal potion\n完整句子：a medicinal potion\n上文：\n下文："
+  },
+  {
+    "key": "φAL",
+    "original": "This spell is useful if the caster is caught in a pit trap or falls from a considerable height. When cast, it makes the caster’s body as light as a feather. The caster will float down through the air and land gently on the ground.",
+    "translation": "此法术在施法者陷入坑洞陷阱或从高处坠落时尤为实用。施放后，施法者的身体会变得如羽毛般轻盈，能够缓缓飘落，最终安全着地。",
+    "stage": 5,
+    "context": "例句：This spell is useful if the caster is caught in a pit trap or falls from a considerable height. When cast, it makes the caster’s body as light as a feather. The caster will float down through the air and land gently on the ground.\n完整句子：This spell is useful if the caster is caught in a pit trap or falls from a considerable height. When cast, it makes the caster’s body as light as a feather. The caster will float down through the air and land gently on the ground.\n上文：\n下文："
+  },
+  {
+    "key": "φAR",
+    "original": "In conjunction with an Orb of Crystal, this spell will enable its caster to see a little way into the future. The Orb must be held in the hands, and very little control can be exercised on exactly what will be seen.",
+    "translation": "该法术需配合水晶球施展，能让施法者窥见不久的未来。施法时必须双手持握水晶球，但所见景象的内容完全不受施法者本人意志掌控。",
+    "stage": 5,
+    "context": "例句：In conjunction with an Orb of Crystal, this spell will enable its caster to see a little way into the future. The Orb must be held in the hands, and very little control can be exercised on exactly what will be seen.\n完整句子：In conjunction with an Orb of Crystal, this spell will enable its caster to see a little way into the future. The Orb must be held in the hands, and very little control can be exercised on exactly what will be seen.\n上文：\n下文："
+  },
+  {
+    "key": "φAR_requirements",
+    "original": "a Crystal Orb",
+    "translation": "一个水晶球",
+    "stage": 5,
+    "context": "例句：a Crystal Orb\n完整句子：a Crystal Orb\n上文：\n下文："
+  },
+  {
+    "key": "φIX",
+    "original": "Applicable to both animate and inanimate objects, this spell has the effect of holding an opponent or object in one place, even in mid-air, until the caster leaves the vicinity. A Staff of Oak Sapling is required.",
+    "translation": "此法术既可作用于有生命的生物，也可作用于无生命的物体。其效果是将目标固定在原地，甚至可以将其悬停在空中，直到施法者离开附近区域为止。施放此法术时，必须持有一根橡木苗枝。",
+    "stage": 5,
+    "context": "例句：Applicable to both animate and inanimate objects, this spell has the effect of holding an opponent or object in one place, even in mid-air, until the caster leaves the vicinity. A Staff of Oak Sapling is required.\n完整句子：Applicable to both animate and inanimate objects, this spell has the effect of holding an opponent or object in one place, even in mid-air, until the caster leaves the vicinity. A Staff of Oak Sapling is required.\n上文：\n下文："
+  },
+  {
+    "key": "φIX_requirements",
+    "original": "a staff of Oak Sapling",
+    "translation": "一根橡木苗枝",
+    "stage": 5,
+    "context": "例句：a staff of Oak Sapling\n完整句子：a staff of Oak Sapling\n上文：\n下文："
+  },
+  {
+    "key": "ཉAK",
+    "original": "Casting this spell while wearing a Black Facemask will create a terrible fear within another’s mind. Brave creatures will suffer a cold sweat, while cowardly ones will be reduced to cowering jelly.",
+    "translation": "此法术需要施法者佩戴黑色面具，法术将会在目标心中释放出可怖的恐惧。勇敢的生物会冷汗直冒，而胆怯者则会被吓得瘫软跪地。",
+    "stage": 5,
+    "context": "例句：Casting this spell while wearing a Black Facemask will create a terrible fear within another’s mind. Brave creatures will suffer a cold sweat, while cowardly ones will be reduced to cowering jelly.\n完整句子：Casting this spell while wearing a Black Facemask will create a terrible fear within another’s mind. Brave creatures will suffer a cold sweat, while cowardly ones will be reduced to cowering jelly.\n上文：\n下文："
+  },
+  {
+    "key": "ཉAK_requirements",
+    "original": "a Black Facemask",
+    "translation": "一副黑色面具",
+    "stage": 5,
+    "context": "例句：a Black Facemask\n完整句子：a Black Facemask\n上文：\n下文："
+  },
+  {
+    "key": "ཉOD",
+    "original": "When this spell is cast, any creatures or humans nearby will take an immediate liking to the caster, and will offer aid and information. This illusion spell can only be performed if the caster is wearing a Jewel of Gold.",
+    "translation": "此法术为幻术类法术，施法者需要佩戴一块金辉石。当法术被施放时，附近的生物或人类会立刻对施法者产生好感，并主动提供帮助与情报分享。",
+    "stage": 5,
+    "context": "例句：When this spell is cast, any creatures or humans nearby will take an immediate liking to the caster, and will offer aid and information. This illusion spell can only be performed if the caster is wearing a Jewel of Gold.\n完整句子：When this spell is cast, any creatures or humans nearby will take an immediate liking to the caster, and will offer aid and information. This illusion spell can only be performed if the caster is wearing a Jewel of Gold.\n上文：\n下文："
+  },
+  {
+    "key": "ཉOD_requirements",
+    "original": "a Jewel of Gold",
+    "translation": "一块金辉石",
+    "stage": 5,
+    "context": "例句：a Jewel of Gold\n完整句子：a Jewel of Gold\n上文：\n下文："
+  },
+  {
+    "key": "ཉUཫ",
+    "original": "Casting this spell on a vial of glue will cause the glue to become super-sticky: sufficient to stick creatures to the floor or to walls, by throwing the vial at a creature’s feet, or by resting it on top of a door so that it falls when the door is opened.",
+    "translation": "将此法术施放在一小瓶胶水上，会使胶水变得异常黏稠——足以把生物牢牢粘在地面或墙壁上。施法者可以将瓶子掷向目标脚下，或将其放置在门顶，使其在开门时坠落生效。",
+    "stage": 5,
+    "context": "例句：Casting this spell on a vial of glue will cause the glue to become super-sticky: sufficient to stick creatures to the floor or to walls, by throwing the vial at a creature’s feet, or by resting it on top of a door so that it falls when the door is opened.\n完整句子：Casting this spell on a vial of glue will cause the glue to become super-sticky: sufficient to stick creatures to the floor or to walls, by throwing the vial at a creature’s feet, or by resting it on top of a door so that it falls when the door is opened.\n上文：\n下文："
+  },
+  {
+    "key": "ཉUཫ_requirements",
+    "original": "a vial of glue",
+    "translation": "一瓶胶水",
+    "stage": 5,
+    "context": "例句：a vial of glue\n完整句子：a vial of glue\n上文：\n下文："
+  },
+  {
+    "key": "ཫAG",
+    "original": "This spell protects its caster from most magic. It must be cast quickly, and works by neutralizing the attacking spell. This spell is thus a very powerful protective weapon.",
+    "translation": "此法术可保护施法者免受大多数魔法的伤害。它必须迅速施放，通过中和来袭的法术发挥作用，因此是一种极为强力的防护性法术。",
+    "stage": 5,
+    "context": "例句：This spell protects its caster from most magic. It must be cast quickly, and works by neutralizing the attacking spell. This spell is thus a very powerful protective weapon.\n完整句子：This spell protects its caster from most magic. It must be cast quickly, and works by neutralizing the attacking spell. This spell is thus a very powerful protective weapon.\n上文：\n下文："
+  },
+  {
+    "key": "ཫUD",
+    "original": "While casting, the caster must sprinkle grains of sand onto the floor, to create a pool of quicksand. Any creature stepping into the quicksand will slowly be sucked away.",
+    "translation": "施法时，施法者必须在地面撒下沙粒，形成一片流沙区域。任何踏入流沙的生物都将被缓慢吞噬。",
+    "stage": 5,
+    "context": "例句：While casting, the caster must sprinkle grains of sand onto the floor, to create a pool of quicksand. Any creature stepping into the quicksand will slowly be sucked away.\n完整句子：While casting, the caster must sprinkle grains of sand onto the floor, to create a pool of quicksand. Any creature stepping into the quicksand will slowly be sucked away.\n上文：\n下文："
+  },
+  {
+    "key": "ཫUD_requirements",
+    "original": "sand",
+    "translation": "沙子",
+    "stage": 5,
+    "context": "例句：sand\n完整句子：sand\n上文：\n下文："
+  }
+]

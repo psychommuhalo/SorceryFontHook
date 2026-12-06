@@ -1,0 +1,359 @@
+﻿Sorcery2.living_corpse.weakeningText.enemyWeak,"The Corpse wobbles in mid-air, arms crashing into legs. You have confused it.",腐尸在半空中摇晃，手臂和双腿相互碰撞纠缠。你成功干扰了它。
+Sorcery2.living_corpse.weakeningText.playerWeak,Dirty fingernails rake your side. You are bleeding heavily and your enemy is still coming.,肮脏的指甲抠烂了你的侧腹。你血流如注，而你的敌人仍在逼近。
+Sorcery2.living_corpse.failingText.enemyFailing,Tendons and ligaments are poking out from the Corpse's flesh. Can it feel pain? You cannot say.,肌腱和韧带从这具腐尸的皮肉中刺出。它能感觉到痛吗？你无从知晓。
+Sorcery2.living_corpse.failingText.playerFailing,"You stagger backwards, pursued by the ragged head. You cannot take much more of this!",你踉跄后退，那颗残破的头颅紧追不舍。你快撑不住了！
+Sorcery2.living_corpse.endText.victorious,Then your blade lands into the creature's brain. The head falls to the floor and the other limbs go limp in an instant.,紧接着，你的利刃劈开了这怪物的脑壳。头颅砸落在地，其余的断肢也瞬间瘫软下来。
+Sorcery2.living_corpse.endText.defeated,"Then one of the legs catches you square in the lungs. You stagger back, falling over your own feet, straight into the outstretched claws of a hand. Fingernails disappear into your eyes…",紧接着，一条断腿结结实实地踹中了你的肺部。你踉跄后退，被自己的脚绊倒，径直撞向一只伸展着利爪的断手。那十指尖锐的指甲狠狠刺入你的双眼……
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.strong.0.0.0,You raise your sword swiftly ,你迅速举起长剑
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.strong.0.0.1.then,", wasting effort as your blow falls short",，却因攻击落空而白费力气
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.then,and carve the thing out of the air,，将这怪物从半空中斩落
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.else,", but you leave yourself unprotected. The creature bites a chunk of flesh from your arm",，却也因此暴露了破绽。这怪物一口从你手臂上撕下了一块肉
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.strong.0.0.2,.,。
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.weak.0.0.0,You swing your sword with desperate haste. ,你绝望而仓促地挥舞长剑。
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.weak.0.0.1.then,The monster snarls at you,这怪物冲你发出阵阵嘶吼
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.weak.0.0.1.else.0.then,"The corpse dodges, coming for your eyes",腐尸闪身躲过，直取你的双眼
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.weak.0.0.1.else.0.else,It connects with a smell of rotting meat,剑锋劈中目标，散发出一股腐肉的恶臭
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.weak.0.0.2,.,。
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.dodge.0.0.0,"You dodge backwards, flicking your sword out in front of you. ",你向后闪躲，顺势在身前舞动长剑。
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.dodge.0.0.1.then,The corpse floats out of reach,腐尸漂浮着退出了攻击范围
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.dodge.0.0.1.else.0.then,The corpse slaps you back,腐尸一巴掌把你扇退
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.dodge.0.0.1.else.0.else,The corpse howls as the metal touches it,冰冷的金属触及腐尸时，它发出了凄厉的嚎叫
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.dodge.0.0.2,.,。
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.defend.0.0.0,You raise your ,你举起
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.defend.0.0.1.then,shield,盾牌
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.defend.0.0.1.else,sword,长剑
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.defend.0.0.3.then,"in reply,",予以还击
+Sorcery2.living_corpse.situationContent.opening.plays.playerLines.defend.0.0.4, and drop back across the street.,，退向街道另一侧。
+Sorcery2.living_corpse.situationContent.opening.plays.monsterLines.strong.0.0,"The corpse reaches for you, teeth snapping, legs kicking, fingernails going for your eyes.",腐尸向你扑来，上下颚咔咔作响，断腿胡乱踢踹，尖锐的指甲直抠你的双眼。
+Sorcery2.living_corpse.situationContent.opening.plays.monsterLines.weak.0.0,"The parts of the corpse try to surround you, with one leg attempting to throttle your neck.",腐尸的残肢断臂企图将你包围，其中一条断腿甚至试图勒住你的脖颈。
+Sorcery2.living_corpse.situationContent.opening.plays.monsterLines.dodge.0.0,"The head floats up to stare you in the eyes, while the leg aims a kick for your midriff.",那颗头颅浮上半空，死死盯着你的双眼，与此同时，一条断腿踹向你的腹部。
+Sorcery2.living_corpse.situationContent.opening.plays.monsterLines.defend.0.0,"The corpse floats back, torso coming up to protect the head.",腐尸漂浮着后退，无头躯干升起以护住它的头颅。
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.1, hovers forward in a sudden flurry of hair and dead skin. You fall over yourself trying to escape its reach.,伴着一阵飞舞的乱发与死皮突然向前扑来。你为了躲避它的攻击，慌乱中摔了个四脚朝天。
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.2.cycle.0,makes,发动了
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.2.cycle.1,attempts,企图发动
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.3, a ,一次
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.4.cycle.0,terrifying,骇人的
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.6.cycle.0,bite,撕咬
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.6.cycle.1,kick,踢踹
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.6.cycle.2,strangle,勒绞
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.7,", but you ",，但你
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.sequence.0,keep yourself calm and knock it back with your sword,强作镇定，挥剑把它击退
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.sequence.1.0,keep yourself ,尽你所能地
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.sequence.1.1.cycle.0,safe,护得自己周全
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.sequence.1.1.cycle.1,covered,做出了防御
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.sequence.1.3.sequence.0,as best you can, 
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.9,.,。
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,lunges,猛扑而来
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,leers forward,向前逼近
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.2,bites and claws,撕咬抓挠着
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.3,", ",，
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.0,legs flying up either side to squash your skull,两条断腿从两侧飞起，企图夹碎你的头骨
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.1,detached head barrelling into your stomach,那颗游离的头颅如炮弹般撞向你的腹部
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.2,snarling a smile of dead teeth,咧开满嘴死气沉沉的牙齿咆哮着
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.3.0.cycle.0,going for your throat,直取你的咽喉
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.3.0.cycle.1,vicious,攻势极其凶狠
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.5,. ,。
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.sequence.0,Its fingers curl and claw as they reach for you.,它向你伸出双手，十指扭曲成利爪。
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.cycle.0.0,But you ,但你
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.cycle.0.1.cycle.0,hang back,退缩了
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.cycle.0.1.cycle.1,lean back,后仰避开了
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.weak.0.0.9,.,。
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,bites,疯癫狂乱
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,grasps,带着骇人的惨笑
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.2,kicks,发出阵阵痛苦的呻吟
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3, at you ,，
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,manically,撕咬着你
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,with a terrible grin,抓挠着你
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.2,grunting and groaning,踢踹着你
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5,. ,。
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.sequence.0,Passers-by on the street are stopping to watch in horror.,街上的行人纷纷停下脚步，惊恐地注视着这一幕。
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0,circles,绕行着
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1,shifts,移动着
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.2,weaves,迂回穿梭着
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0,the other way,退向另一侧
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1,across the street,穿过街道
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.2,away over the gutter,越过排水沟飘远
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.0.0.5,.,。
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0,floats down,在你的正前方
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1,hovers low,在远离你的地方
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.0,opposite,缓缓降下
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.1,away from,低空盘旋
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.5, you,，
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.6.sequence.0,", waiting",静静地等待着
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.6.sequence.1,", circling like a swarm of bees",如同蜂群般环绕飞舞
+Sorcery2.living_corpse.situationContent.playerDefends.plays.monsterLines.defend.1.0.7,.,。
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.0,You ,你
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,drop back,向后退去
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1.0,edge away ,缓缓拉开距离
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1.1.sequence.0,across the cobbles,，沿着鹅卵石路
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.2,", raising your ",，举起你的
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.3.then,shield,盾牌
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.3.else,sword,长剑
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.5.sequence.0,to protect your body,以护住躯干
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.0.0.6,.  ,。
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.1.0.0,You ,你
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0,circle away from,绕开
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1,pace around,围着
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.0.1.0.4,. ,踱步。
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.1.0.0.0,You stay ,你保持着
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,low,低姿态
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,down,低位蹲伏
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.2,ready,随时待发的戒备
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.3,poised,蓄势待发的姿势
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.1.0.0.2,.  ,。
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,bide your time,静候良机
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,wait,按兵不动
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2.0,circle around ,游移环伺着
+Sorcery2.living_corpse.situationContent.playerDefends.formatStrings.2.0.0.2,.  ,。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.strong.0.0,You swing hard.,你用力挥剑。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.strong.1.0,You chop with your sword.,你挥剑劈砍。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.strong.2.0,You wield your sword like a meat cleaver.,你把长剑抡得像把剁肉刀。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.strong.3.0,You bring your sword down.,你一剑劈下。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.weak.0.0,You aim a blow for its head.,你瞄准它的头颅一击。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.weak.1.0,You chop at its legs.,你砍向它的双腿。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.weak.2.0,You slice for its heart.,你挥剑直取它的心脏。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.weak.3.0,You swing your blade fast.,你出剑如风。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,You ,你向前
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,rush,猛冲
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,hurry,急扑
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, forward ,，
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,and stab,一剑刺出
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,", lunging",顺势突刺
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.0.0.4,.,。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,Dodging ,你向
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0,back,后方
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.1,away,远处
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.2, across the ,闪躲，横穿过
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.0,street,街道
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.1,road,大路
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.1.0.4,", you swing low.",，顺势压低身形挥出一击。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.2.0.0,"You side-swipe, ",你向
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.2.0.1.cycle.0,moving,左侧
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.2.0.1.cycle.1,ducking,右侧
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.2.0.3.cycle.0,left,平移
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.2.0.3.cycle.1,right,矮身
+Sorcery2.living_corpse.situationContent.playerLeads.plays.playerLines.dodge.2.0.4,.,，顺势横扫一击。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,The ,这
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,Corpse,腐尸
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,demon,恶魔
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.2,torso,残躯
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.2, is ,在向你
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0,wide open,踢踹
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1,undefended,伸出爪子
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2,exposed,撕咬
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.4,", as it ",时，变得
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.0,kicks into,破绽百出
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.1,reaches for,毫无防备
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.2,bites at,防线大开
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.6, you. ,。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.sequence.0,You cut a chunk of dead flesh clean away.,你利落削下一大块死肉。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.sequence.1,You slice into one of the legs.,你一剑砍进它的一条腿里。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.sequence.2,You knock back the head and it bounces across the cobbles.,你将那头颅击飞，任其在鹅卵石路上弹跳。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.sequence.3,You spill entrails from the torso.,你劈开了它的躯干，任凭肠子洒落一地。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,As ,当
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0,approaches,逼近
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,comes closer,靠近
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.2,lumbers in,笨拙地袭来
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.4,", your blade ",时，你的利刃深深
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,lands,砍中
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,slices,划过
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.2,cuts,切入
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.6, deep ,，
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.0,into a leg,砍进它的一条腿里
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.1,almost severing one arm,几乎斩断它的一条手臂
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.2,slicing off an ear,削掉了它的一只耳朵
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.3,cutting into the torso,切开了它的躯干
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.8,. ,。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.weak.0.0.9.sequence.0,Black gunk oozes down your blade.,黑色的粘液顺着你的剑刃蜿蜒流下。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.0,", mid-lunge, ",在猛扑的半途中，
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.1.cycle.0,hovers,飘然
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.1.cycle.1,bobs,上下浮动着
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.2, away from your ,躲开了你的
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.3.cycle.0,blade,剑锋
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.3.cycle.1,swing,挥击
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1.0.cycle.0,shifts,向后平移
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1.0.cycle.1,floats,向后漂浮
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1.1," backwards, bouncing across the cobbles",，在鹅卵石路上弹跳着退去
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2.0,"clusters away, ",将残肢聚拢着退开，
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2.1.cycle.0,avoiding,避开了
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2.1.cycle.1,dodging,闪过了
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2.2, most of the blow,大部分的攻击
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.3,leans to one side,向一侧倾斜身躯
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.4,spits and dribbles,吐出浑浊的黏液滴落一地
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,", as ",，因为
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0,floats away across the street,飘过街道远远退开
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1,gathers its parts around its head,把残肢断臂聚拢在头颅周围
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.2,covers its face with his legs,用断腿护住了面部
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.3,turns its torso spine forwards to protect itself,将躯干扭转，以脊椎朝前进行防御
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.4,dodges back,向后闪躲避开
+Sorcery2.living_corpse.situationContent.playerLeads.plays.monsterLines.defend.0.0.4,.,。
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0,Time to best this hideous monstrosity,是时候终结这只丑陋的怪物了
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1,You settle the rising bile in your stomach and ready your blade,你强压下胃里的翻腾，准备好你的利刃
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2.0,You ,你
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2.1.cycle.0,prepare,做好了准备
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2.1.cycle.1,ready,蓄势待发
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2.2, your ,，握紧了你的
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2.3.cycle.0,sword,长剑
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2.3.cycle.1,strength,力量
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.0.0.0.1,. ,。
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.1.0.0.0,You ,你
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.0,continue the hideous fight,继续这场骇人的恶战
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.1,push forwards,向前推进
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.2,waste no time,不浪费半点时间
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.3,keep going,坚持战斗
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.1.0.0.2,. ,。
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.0,Your ,你的
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.1.cycle.0,sword,长剑
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.1.cycle.1,blade,利刃
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.1.cycle.2,weapon,武器
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.3.cycle.0,cleaves,劈落而下，带走
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.3.cycle.1,cuts,凶狠切入，留下
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.5.cycle.0,piece after piece of flesh,一块又一块的烂肉
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.5.cycle.1,dead skin,一片又一片的死皮
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.5.cycle.2,deep gashes,一道又一道深深的豁口
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.7.cycle.0,from,，剥离开
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.7.cycle.1,into,，深深刻进
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.8, the ,这
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.9.cycle.0,floating creature's,悬浮怪物
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.9.cycle.1,foul thing's,污秽畸变体
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.11.cycle.0,skin,的表皮
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.11.cycle.1,grey flesh,的灰白血肉
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.11.cycle.2,hide,的外皮
+Sorcery2.living_corpse.situationContent.playerLeads.formatStrings.2.0.0.12,. ,。
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,With your ,随着你的
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,sword,长剑
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,blade,利刃
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.2,sword-arm,持剑的手臂
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,back,向后蓄力
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,raised,高高举起
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,wide,大幅挥动
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.3,high,抬至高位
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.4,", you are ",，你此刻
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.0,wide open,门户大开
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.1,vulnerable,破绽尽露
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.2,exposed,毫无防备
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.3,unprotected,失去掩护
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.4,off-balance,重心不稳
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,. ,。
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.sequence.0,"An arm grasping an ankle has formed a mace, which connects with your temple, sending you reeling.",一只抓住脚踝的断臂化作了一把战锤，抡中你的太阳穴，砸得你头晕目眩。
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.sequence.1,"The torso thunders into you, knocking the wind from your lungs.",那具躯干猛烈撞击着你，震得你肺里的空气被尽数挤出。
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.sequence.2,The head sinks foul teeth into your leg.,那颗头颅把腥臭的獠牙咬进你的腿里。
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.0,Mid-swing,招式挥至半途的瞬间
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.1,Mid-move,移动的间隙
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.2,Swingin,挥剑的瞬间
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.1,", you are ",，你变得
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.0,open,破绽百出
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.1,vulnerable,破绽尽露
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.3,. ,。
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.0,There is hair everywhere as the head gets close enough to try and bite out your eyes.,眼前突然发丝乱舞，那颗头颅已经逼近你的脸，妄图咬瞎你的双眼。
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.1,"One foot lands in your stomach, then its knee is in your groin.",一只脚踹在你的肚子上，紧接着膝盖猛烈顶向你的要害。
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.0,Your attack turns quickly to defence,你迅速由攻转守
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.1,Grateful for your caution,幸好你行事谨慎
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.2,You turn your stance about quickly,你迅速变换姿态
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.3,You shift your weight,你及时调整重心
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1,", and you ",，随后
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.0,block his grasping fingers as best you can before they reach your eyes!,赶在那乱抓的手指戳瞎你的双眼之前，拼尽全力将其格挡下来！
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.1,knock away the tearing limbs desperately.,绝望地击飞了那些试图撕碎你的残肢断臂。
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.2,battle with the head and thumping torso as it batters you.,与不断冲撞你的头颅和身躯展开了殊死搏斗。
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.3,fight against a leg and arm as they come for you.,奋力抵挡着朝你袭来的断腿和断臂。
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.4,defend.,摆出防御姿态。
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.cycle.1,The creature,这怪物
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.0.sequence.0,"may be slow, but it",虽然动作有些迟缓，但它
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3, is ,有着
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0,ferociously,残暴无比的
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1,inhumanly,非人的
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.2,demonically,恶魔般的
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0,strong,力量
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.1,powerful,强悍体魄
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7,.,。
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,creaks and cracks,发出令人牙酸的骨骼碎裂声
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,hisses and snarls,疯狂地嘶叫，发出阵阵低吼
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.2,bends and splinters,身躯剧烈扭曲，不断崩碎
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.3,seems to dribble sap from its mouth,口中似乎正流出浑浊的汁液
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3, as it ,，同时
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0,tears open your skin,撕开了你的皮肉
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1,skewers you,将你直接贯穿
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.2,drives splinters into your flesh,把碎骨尖刺扎进了你的血肉
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5,!,！
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0,stabs and skewers,对你猛刺狂戳
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1,jabs and pierces,戳刺穿透你的身体
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.2,spikes and prods,用尖刺突袭你
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3, you, 
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.then.0.sequence.0,", moving as slowly as a nightmare as it does so",带着噩梦般令人窒息的迟缓
+Sorcery2.living_corpse.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.0.0.0,Then ,紧接着，
+Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.0.0.2, is ,已
+Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.0,all over,扑得你满身都是
+Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.1,surrounding,从四面八方将你包围
+Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.2,on,死死缠上了
+Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.0.0.4, you. ,你。
+Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.1.0.2.cycle.0,floats,漂浮着
+Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.1.0.2.cycle.1,bobs,上下飘动着
+Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.1.0.2.cycle.2,swarms,如蜂群般涌动着
+Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.1.0.4.sequence.0,across the street,穿过街道
+Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.0.1.0.5, and is on you. ,，瞬间贴到了你身上。
+Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.0,keeps coming,步步紧逼
+Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1,doesn't give up,死缠烂打
+Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.2,shows no fear,毫无惧色
+Sorcery2.living_corpse.situationContent.monsterLeads.formatStrings.1.0.0.3,. ,。
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You are bleeding,你正在流血
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.0.0.1.sequence.1, a lot,，血流不止
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.0.0.1.sequence.2, badly,，伤势极重
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.0.0.2,.,。
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.0,Blood ,鲜血从
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0,is leaking,你的眼角
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1,springs,你的双臂
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.2,drips,你的咽喉
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.2, from ,中
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0,your eye,不断渗出
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1,your arms,喷涌而出
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.2,your throat,滴答落下
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.3,your face,不断流出
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.strong.1.0.4,.,。
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.0,You are ,你被
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,sent,打得
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,knocked,震得
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.0,crashing,重重摔向
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.1,flying,倒飞向
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.2,stumbling,踉跄退向
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.0,backwards,后方
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.1,back,后面
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.0.0.6,.,。
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.0,You ,你脚下
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.0,stumble,踉跄不稳
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.1,stagger,步履蹒跚
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.2,trip,被绊了一下
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.2, and ,，
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.0,hit,撞到了
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.1,bash,磕破了
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.2,strike,猛烈击中了
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.4, your ,你的
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.0,head,脑袋
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.1,back,后背
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.0,painfully,，痛彻心扉
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.8, as you ,，那时你正
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.9.cycle.0,fall,倒下
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.9.cycle.1,tumble,翻倒摔下
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.weak.1.0.10,.,。
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0,shake your head,用力摇晃着脑袋
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1,grit your teeth,咬紧牙关
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.0,to clear,，以驱散
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.1,against,，试图抵御
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.2,from,硬挺过
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.4, the ,那一
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.5.cycle.0,fog,团迷雾般的
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.5.cycle.1,haze,片朦胧的
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.5.cycle.2,wave,阵潮水般的
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.0.0.6, of pain.,剧痛。
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.0,You ,你
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.0,gasp,倒吸一口凉气
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.1,wheeze,拉风箱般地咳喘
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.2,shiver,止不住地阵阵发抖
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.2, from the ,，全拜那记
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.cycle.0,blow,记重击
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.cycle.1,impact,记撞击
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.4,. ,。
+Sorcery2.living_corpse.situationContent.damageCaused.plays.playerLines.dodge.1.0.5.sequence.0,That was too close.,刚才真是千钧一发。

@@ -1,0 +1,304 @@
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include "sfh/manager_settings.h"
+#include "sfh/native_archive_io.h"
+#include "../tools/manager_obb_assets.h"
+#include "../tools/manager_pack_import.h"
+#include "../tools/manager_page_curl.h"
+#include "test_framework.h"
+#include "native_test_paths.h"
+
+#include <windows.h>
+#include <objbase.h>
+
+#include <cmath>
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <string>
+#include <vector>
+
+namespace sfh::launcher {
+namespace {
+namespace fs = std::filesystem;
+
+struct TempDir {
+    fs::path path;
+    explicit TempDir(const wchar_t* prefix) {
+        static std::uint64_t seq = 0;
+        path = fs::temp_directory_path() /
+               (std::wstring(prefix) + L"-" + std::to_wstring(GetCurrentProcessId()) + L"-" +
+                std::to_wstring(GetTickCount64()) + L"-" + std::to_wstring(++seq));
+        SFH_REQUIRE(fs::create_directories(path));
+    }
+    ~TempDir() {
+        std::error_code ec;
+        fs::remove_all(path, ec);
+    }
+};
+
+void WriteBytes(const fs::path& p, std::string_view data) {
+    fs::create_directories(p.parent_path());
+    std::ofstream out(p, std::ios::binary);
+    SFH_REQUIRE(out.write(data.data(), static_cast<std::streamsize>(data.size())).flush());
+}
+
+std::string ReadBytes(const fs::path& p) {
+    std::ifstream in(p, std::ios::binary);
+    SFH_REQUIRE(in);
+    return {std::istreambuf_iterator<char>(in), {}};
+}
+
+}  // namespace
+}  // namespace sfh::launcher
+
+namespace sfh::test {
+namespace {
+
+void AppendLe16(std::string& buf, std::uint16_t v) {
+    buf.push_back(static_cast<char>(v & 0xFFu));
+    buf.push_back(static_cast<char>((v >> 8) & 0xFFu));
+}
+
+void AppendLe32(std::string& buf, std::uint32_t v) {
+    buf.push_back(static_cast<char>(v & 0xFFu));
+    buf.push_back(static_cast<char>((v >> 8) & 0xFFu));
+    buf.push_back(static_cast<char>((v >> 16) & 0xFFu));
+    buf.push_back(static_cast<char>((v >> 24) & 0xFFu));
+}
+
+}  // namespace
+
+std::string make_locale_update_zip(const std::vector<std::pair<std::string, std::string>>& files, bool deflate) {
+    std::string body;
+    std::string cd;
+    for (const auto& [name, content] : files) {
+        std::string packed;
+        if (deflate) {
+            SFH_REQUIRE(content.size() <= 0xffff);
+            const auto size = static_cast<std::uint16_t>(content.size());
+            packed += '\x01';  // Final uncompressed block in a raw Deflate stream.
+            AppendLe16(packed, size);
+            AppendLe16(packed, static_cast<std::uint16_t>(~size));
+        }
+        packed += content;
+        const auto lfh_off = static_cast<std::uint32_t>(body.size());
+        AppendLe32(body, 0x04034b50u);
+        AppendLe16(body, 20);
+        AppendLe16(body, 0x0800u);  // UTF-8 filename flag
+        AppendLe16(body, deflate ? 8 : 0);
+        AppendLe16(body, 0);
+        AppendLe16(body, 0);
+        AppendLe32(body, 0);        // CRC unused by stored path
+        AppendLe32(body, static_cast<std::uint32_t>(packed.size()));
+        AppendLe32(body, static_cast<std::uint32_t>(content.size()));
+        AppendLe16(body, static_cast<std::uint16_t>(name.size()));
+        AppendLe16(body, 0);
+        body += name;
+        body += packed;
+
+        AppendLe32(cd, 0x02014b50u);
+        AppendLe16(cd, 20);
+        AppendLe16(cd, 20);
+        AppendLe16(cd, 0x0800u);
+        AppendLe16(cd, deflate ? 8 : 0);
+        AppendLe16(cd, 0);
+        AppendLe16(cd, 0);
+        AppendLe32(cd, 0);
+        AppendLe32(cd, static_cast<std::uint32_t>(packed.size()));
+        AppendLe32(cd, static_cast<std::uint32_t>(content.size()));
+        AppendLe16(cd, static_cast<std::uint16_t>(name.size()));
+        AppendLe16(cd, 0);
+        AppendLe16(cd, 0);
+        AppendLe16(cd, 0);
+        AppendLe16(cd, 0);
+        AppendLe32(cd, 0);
+        AppendLe32(cd, lfh_off);
+        cd += name;
+    }
+    const auto cd_off = static_cast<std::uint32_t>(body.size());
+    const auto cd_sz = static_cast<std::uint32_t>(cd.size());
+    body += cd;
+    AppendLe32(body, 0x06054b50u);
+    AppendLe16(body, 0);
+    AppendLe16(body, 0);
+    AppendLe16(body, static_cast<std::uint16_t>(files.size()));
+    AppendLe16(body, static_cast<std::uint16_t>(files.size()));
+    AppendLe32(body, cd_sz);
+    AppendLe32(body, cd_off);
+    AppendLe16(body, 0);
+    return body;
+}
+
+}  // namespace sfh::test
+
+namespace sfh::launcher {
+
+SFH_TEST(manager_settings_extended_toggles_and_snippet_sync) {
+    TempDir dir(L"sfh-ext-settings");
+    const fs::path release_ini = fs::path(__FILEW__).parent_path().parent_path() / L"config\\SorceryFontHook.release.ini";
+    const std::string defaults = ReadBytes(release_ini);
+    WriteBytes(dir.path / L"SorceryFontHook\\defaults\\mods\\SorceryFontHook.ini", defaults);
+    WriteBytes(dir.path / L"SorceryFontHook\\mods\\SorceryFontHook.ini", defaults);
+
+    ManagerSettings s;
+    std::wstring err;
+    SFH_REQUIRE(load_manager_settings(dir.path.wstring(), s, err));
+    SFH_REQUIRE(s.show_selector.has_value() && !*s.show_selector);
+    SFH_REQUIRE(s.punctuation_cleanup.has_value() && *s.punctuation_cleanup);
+    SFH_REQUIRE(s.dynamic_sentence_layout.has_value() && *s.dynamic_sentence_layout);
+
+    // Toggle switches & verify both [general] and [punctuation] update cleanly while preserving other sections
+    s.show_selector = true;
+    s.punctuation_cleanup = false;
+    s.dynamic_sentence_layout = false;
+    s.font_scale = 1.25f;
+    s.map_label_scale = 1.75f;
+    SFH_REQUIRE(save_manager_settings(dir.path.wstring(), s, err));
+
+    const std::string saved_ini = ReadBytes(dir.path / L"SorceryFontHook\\mods\\SorceryFontHook.ini");
+    SFH_REQUIRE(saved_ini.find("show_selector=on") != std::string::npos);
+    SFH_REQUIRE(saved_ini.find("combat_zh_punctuation_cleanup=off") != std::string::npos);
+    SFH_REQUIRE(saved_ini.find("dynamic_sentence_layout=off") != std::string::npos);
+    SFH_REQUIRE(saved_ini.find("[punctuation]\r\nenabled=off") != std::string::npos);
+    SFH_REQUIRE(saved_ini.find("[spirit_names]") != std::string::npos);
+
+    // 2-way INI snippet round-trip
+    const std::string snippet = format_manager_settings_snippet(s);
+    ManagerSettings parsed;
+    SFH_REQUIRE(parse_manager_settings_snippet(snippet, parsed, err));
+    SFH_REQUIRE(std::fabs(parsed.font_scale - 1.25f) < 0.001f);
+    SFH_REQUIRE(std::fabs(parsed.map_label_scale - 1.75f) < 0.001f);
+    SFH_REQUIRE(parsed.show_selector == true);
+    SFH_REQUIRE(parsed.punctuation_cleanup == false);
+    SFH_REQUIRE(parsed.dynamic_sentence_layout == false);
+
+    // Invalid snippet rejected cleanly
+    SFH_REQUIRE(!parse_manager_settings_snippet("[general]\nfont_scale=9.99\n", parsed, err));
+    SFH_REQUIRE(!err.empty());
+
+    // Packaged defaults loader returns release defaults
+    ManagerSettings def_s;
+    SFH_REQUIRE(load_default_manager_settings(dir.path.wstring(), def_s, err));
+    SFH_REQUIRE(std::fabs(def_s.font_scale - 1.15f) < 0.001f);
+    SFH_REQUIRE(std::fabs(def_s.map_label_scale - 1.50f) < 0.001f);
+    SFH_REQUIRE(def_s.show_selector == false);
+}
+
+SFH_TEST(manager_pack_import_authoritative_zip_and_directory) {
+    TempDir dir(L"sfh-pack-import");
+    const std::string payload("new\0data", 8);
+    installer::Sha256 digest{};
+    SFH_REQUIRE(installer::sha256_bytes(std::as_bytes(std::span(payload)), digest));
+    const auto hash = installer::hex_digest(digest, true);
+    const std::string manifest = "schema\tsorcery-font-hook-obb-install/v1\r\nrelease\t1\r\n"
+        "game\tSorcery!.exe\t8\t" + hash + "\r\nzlib\tzlib1.dll\t8\t" + hash +
+        "\r\nobb\tcommon.obb\t8\t" + hash +
+        "\r\nreplace\tcommon.obb\tStory.json\tlocalization/payload/common/Story.json.raw\t8\t" + hash +
+        "\t8\t" + hash + "\traw\r\n";
+    const auto resource = dir.path / L"SorceryFontHook";
+    const auto payload_path = resource / L"localization/payload/common/Story.json.raw";
+    const auto layout_path = resource / L"localization/runtime-layouts.json";
+    const auto coverage_path = resource / L"localization/font-coverage.txt";
+    const auto old_json = dir.path / L"Localization/story.json";
+    const auto unrelated = resource / L"localization/payload/keep.raw";
+    const auto original = dir.path / L"backup/common.obb";
+    WriteBytes(payload_path, "old data");
+    WriteBytes(old_json, "old source");
+    WriteBytes(unrelated, "keep");
+    WriteBytes(original, "original OBB");
+
+    const auto zip_path = dir.path / L"SorceryFontHook-LocaleUpdate.zip";
+    std::vector<std::pair<std::string, std::string>> files{
+        {"update.manifest.json", "{}"},
+        {"localization/install.manifest", manifest},
+        {"localization/payload/common/Story.json.raw", payload},
+        {"localization/runtime-layouts.json", "{}"},
+        {"localization/font-coverage.txt", "A"},
+    };
+    WriteBytes(zip_path, test::make_locale_update_zip(files, true));
+    const auto imported = ImportLocalizationPack(dir.path, zip_path, test::game_directory() / L"zlib1.dll");
+    SFH_REQUIRE(imported.ok && imported.files_imported == 4 && imported.routes_updated == 1);
+    SFH_REQUIRE(ReadBytes(resource / L"localization/install.manifest") == manifest);
+    SFH_REQUIRE(ReadBytes(payload_path) == payload && ReadBytes(layout_path) == "{}");
+    SFH_REQUIRE(ReadBytes(coverage_path) == "A");
+    SFH_REQUIRE(ReadBytes(old_json) == "old source" && ReadBytes(unrelated) == "keep");
+    SFH_REQUIRE(ReadBytes(original) == "original OBB");
+
+    const auto source = dir.path / L"update-folder";
+    WriteBytes(source / L"localization/install.manifest", manifest);
+    WriteBytes(source / L"localization/payload/common/Story.json.raw", payload);
+    WriteBytes(source / L"localization/runtime-layouts.json", R"({"layouts":[]})");
+    const auto imported_dir = ImportLocalizationPack(dir.path, source);
+    SFH_REQUIRE(imported_dir.ok && imported_dir.files_imported == 3);
+    SFH_REQUIRE(ReadBytes(coverage_path) == "A");
+
+    files[2].second = "bad data";
+    WriteBytes(zip_path, test::make_locale_update_zip(files, false));
+    const auto corrupt = ImportLocalizationPack(dir.path, zip_path);
+    SFH_REQUIRE(!corrupt.ok && !corrupt.error.empty());
+    SFH_REQUIRE(ReadBytes(payload_path) == payload && ReadBytes(layout_path) == R"({"layouts":[]})");
+
+    const auto legacy = ImportLocalizationPack(dir.path, old_json);
+    SFH_REQUIRE(!legacy.ok && legacy.error == L"请导入作者发布的权威译文更新包（LocaleUpdate.zip）");
+    const fs::path bad_zip = dir.path / L"evil.zip";
+    WriteBytes(bad_zip, test::make_locale_update_zip({{"localization/payload/../../escape", "blocked"}}, false));
+    SFH_REQUIRE(!ImportLocalizationPack(dir.path, bad_zip).ok);
+    SFH_REQUIRE(!fs::exists(dir.path / L"escape"));
+}
+
+SFH_TEST(manager_page_curl_geometry_and_chained_flips) {
+    // At rest corner (dist < 2), geometry requests opaque flat front page (zero underlying flash!)
+    const CurlGeometry rest = ComputeCurlGeometry(kLeafX1, kLeafY1);
+    SFH_REQUIRE(rest.flat_front);
+
+    // Mid-curl produces valid non-empty front, peeled, and reflected back polygons
+    const Vec2 mid = CurlArcPointForT(0.45f);
+    const CurlGeometry g = ComputeCurlGeometry(mid.x, mid.y);
+    SFH_REQUIRE(!g.flat_front);
+    SFH_REQUIRE(g.front_poly.size() >= 3 && g.peeled_poly.size() >= 3 && g.back_poly.size() == g.peeled_poly.size());
+
+    // Spine constraint keeps anchor within leaf radius
+    const Vec2 far_pt = ConstrainCurlToSpine(-500.0f, -500.0f);
+    SFH_REQUIRE(std::hypot(far_pt.x - kSpineX, far_pt.y - kLeafY1) <= kLeafW + 0.5f);
+
+    // Chained 0 -> 2 flip steps cleanly through spread 1 to spread 2 (instant under reduced motion)
+    CurlController ctrl;
+    int spread = 0;
+    ctrl.StartFlip(spread, 2, 1000);
+    SFH_REQUIRE(ctrl.active && ctrl.pair == 0 && ctrl.chain_to == 2);
+    SFH_REQUIRE(ctrl.Tick(1016, true, spread));
+    SFH_REQUIRE(spread == 1 && ctrl.active && ctrl.pair == 1);
+    SFH_REQUIRE(!ctrl.Tick(1032, true, spread));
+    SFH_REQUIRE(spread == 2 && !ctrl.active);
+}
+
+SFH_TEST(manager_obb_assets_decode_local_game_if_present) {
+    const fs::path game_root = fs::path(__FILEW__).parent_path().parent_path().parent_path();
+    if (!fs::is_regular_file(game_root / L"common.obb") || !fs::is_regular_file(game_root / L"s1.obb")) {
+        return;  // Skip smoothly in environments without game OBBs
+    }
+    const HRESULT hr = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+    ObbAssetBundle bundle;
+    LoadObbAssetBundle(game_root.wstring(), bundle);
+    SFH_REQUIRE(bundle.flag_left.valid() && bundle.flag_right.valid());
+    SFH_REQUIRE(bundle.linen_scrap.valid() && bundle.separator.valid());
+    SFH_REQUIRE(bundle.feathered_map.valid() && bundle.feathered_map.width == 320 && bundle.feathered_map.height == 320);
+    SFH_REQUIRE(bundle.monsters.size() >= 60);
+
+    DecodedImage monster;
+    SFH_REQUIRE(LoadMonsterImage(bundle.monsters.front(), game_root.wstring(), monster));
+    SFH_REQUIRE(monster.valid() && monster.display_width > 64 && monster.display_height > 64);
+
+    // Compose a Linear-Burn monster page using embedded leaf_right.png
+    const fs::path leaf_png = fs::path(__FILEW__).parent_path().parent_path() / L"tools\\manager_assets\\leaf_right.png";
+    const std::string png_raw = ReadBytes(leaf_png);
+    DecodedImage leaf;
+    SFH_REQUIRE(DecodeWicImage({reinterpret_cast<const std::uint8_t*>(png_raw.data()), png_raw.size()}, false, leaf));
+    DecodedImage page;
+    SFH_REQUIRE(ComposeLinearBurnMonsterPage(leaf, monster, false, page));
+    SFH_REQUIRE(page.valid() && page.width == 683 && page.height == 1024 && page.premultiplied);
+    if (SUCCEEDED(hr)) CoUninitialize();
+}
+
+}  // namespace sfh::launcher

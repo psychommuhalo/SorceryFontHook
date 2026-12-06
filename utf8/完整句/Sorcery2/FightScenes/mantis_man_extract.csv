@@ -1,0 +1,387 @@
+﻿Sorcery2.mantis_man.weakeningText.enemyWeak,"The Statue staggers suddenly, and its double-eyelid flickers across its eyes. You have injured it!",雕像猛地一个踉跄，双层眼睑在眼球上抽搐般快速眨动。你伤到它了！
+Sorcery2.mantis_man.weakeningText.playerWeak,A deep blow cuts into your side. You are bleeding heavily now and your enemy is still coming.,侧腹一阵剧痛，被切开了一道深深的创口。鲜血奔涌而出，但你的敌人依旧步步逼近。
+Sorcery2.mantis_man.failingText.enemyFailing,"The Mantis Man staggers, losing its balance on its tiny legs for a moment.",螳螂人身子一歪，细长的足肢顿时失去了平衡，踉跄欲倒。
+Sorcery2.mantis_man.failingText.playerFailing,The creature's arms slice into your side and twist. You howl in agony.,怪物的手臂割入你的侧腰，顺势用力一拧。你发出了痛苦的惨叫。
+Sorcery2.mantis_man.endText.victorious,"Then your blade lands deep. You cut again, twist, and the Mantis Man collapses into the dirt.",紧接着，你的利刃深深砍入敌人的身躯。你再次挥斩、搅动，螳螂人便倒在泥土中。
+Sorcery2.mantis_man.endText.defeated,"The final blow, when it comes, is devastatingly fast. Two arms, scissoring across your neck. For a moment, you seem to be three inches taller and then everything goes black…",最后的致命一击来得快如闪电。两臂如剪刀般瞬间夹断了你的脖颈。有那么一瞬间，你的视野似乎拔高了三寸，随后一切便陷入了死寂的黑暗……
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.strong.0.0.0,You raise your sword and aim to carve the thing in two. ,你高举长剑，妄图把这怪物一劈为二。
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.strong.0.0.1.then,", leaving yourself terribly exposed! You gasp with pain as the arms cut deep.",，却让自己破绽百出！敌人的利爪深深切入，你痛得倒吸冷气。
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.strong.0.0.1.else.0,You land a ,结果你这一击
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.strong.0.0.1.else.1.then,mere scratch,仅仅是擦伤了它
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.strong.0.0.1.else.1.else.0.then,powerful,势大力沉
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.strong.0.0.1.else.1.else.0.else,simple,只是普普通通
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.strong.0.0.1.else.1.else.1, blow, 
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.strong.0.0.1.else.2,.,。
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.weak.0.0.0,You swing your sword with desperate haste. ,你匆忙地挥剑反击。
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.weak.0.0.1.then,"But you are exposed, and the creature's arms cut deep!",但由于没有防备，怪物的手臂趁机深深切入了你的皮肉！
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.weak.0.0.1.else.0.then,You barely scratch it.,你勉强只在它身上留下了几道擦痕。
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.weak.0.0.1.else.0.else,You land a hit.,你成功击中了目标。
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.dodge.0.0.0,"You dodge backwards, flicking your sword out in front of you.",你抽身向后闪躲，剑锋挥出横在身前。
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.dodge.0.0.1.then, You barely scratch it.,你勉强擦伤了它。
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.dodge.0.0.1.else.0.then,You land a passing blow.,你借势斩出了一剑。
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.defend.0.0.0,You raise your ,面对攻势，你
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.defend.0.0.1.then,shield quickly,迅速举起盾牌
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.defend.0.0.1.else,sword defensively,摆出防御剑势
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.defend.0.0.2.then, in return,予以反击
+Sorcery2.mantis_man.situationContent.opening.plays.playerLines.defend.0.0.3,.,。
+Sorcery2.mantis_man.situationContent.opening.plays.monsterLines.strong.0.0,"Then the Mantis Man lunges, arms criss-crossed to sever your neck. ",紧接着螳螂人猛扑上来，双臂交叉成剪，直取你的首级。
+Sorcery2.mantis_man.situationContent.opening.plays.monsterLines.weak.0.0,Then it sweeps for your neck. ,它随即横扫向你的脖颈。
+Sorcery2.mantis_man.situationContent.opening.plays.monsterLines.dodge.0.0,It tries to scratch you.,它试着抓挠你。
+Sorcery2.mantis_man.situationContent.opening.plays.monsterLines.defend.0.0,"It hovers, a short distance from you, gauging you with evil eyes.",它在不远处徘徊，用邪恶的眼瞳阴森森地打量着你。
+Sorcery2.mantis_man.situationContent.opening.formatStrings.0.0.0.0,The Statue slashes its razor-blade arms through the air.  ,雕像挥舞着剃刀般锋利的手臂，撕裂了空气。
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.1," dashes forward, bounding across the dirt. You fall over yourself trying to escape of its reach.",飞奔向前，在泥地上纵身一跃。为了躲避它的攻击范围，你连滚带爬，狼狈不堪。
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.2.cycle.0,makes,发起
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.2.cycle.1,attempts,企图使出
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.3, a ,一记
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.4.cycle.0,terrifying,骇人的
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.6.cycle.0,strike,猛击
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.6.cycle.1,lunge,扑杀
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.6.cycle.2,skewer,穿刺
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.7,", but you ",，但你
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.then.0.cycle.0,stay behind your shield,躲在盾牌后
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.then.0.cycle.1,try to cover yourself,掩护自己
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.then.0.cycle.2,try to cover your body with your shield,用盾牌护住躯干
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.else.0.sequence.0,keep yourself calm and flick its talons away with your sword,保持冷静，用剑拨开它的利爪
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.else.0.sequence.1.0,keep yourself ,让自己
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.else.0.sequence.1.1.cycle.0,safe,保持安全
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.else.0.sequence.1.1.cycle.1,covered,守住了防线
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.else.1, as ,，这已是你
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.else.2.cycle.0,best,力所能及
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.else.2.cycle.1,well as,能做到
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.else.3, you can.,的极限。
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,lunges,猛扑而来
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,swipes,横挥利刃
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.3,", ",，
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.0,striking with its long arms,用它长长的双臂发动重击
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.1,reaching across the street,越过街道向你伸手
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.2,snarling an insect smile,虫面上狞笑着露出獠牙
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.3.0.cycle.0,going for your throat,直取你的咽喉
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.3.0.cycle.1,vicious,攻势凶悍异常
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.5,. ,。
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.sequence.0,Its spikes seem to grow as they reach for you.,当它朝你伸出前肢时，上面的尖刺仿佛在不断生长。
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.sequence.0.0.then,The shield takes most of the blow.,盾牌为你挡下了大部分冲击。
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,swipes,挥击
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,grasps,抓挠
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.2,slashes,劈砍
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3, at ,着
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.then,your shield,你的盾牌，
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.else,you,你，
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.0,indifferently,显得漠不关心
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1,almost bored,显得百无聊赖
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.2,carelessly,一副心不在焉
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7,. ,。
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0,circles,开始盘旋
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1,shifts,转换身位
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.2,weaves,迂回穿梭
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0,the other way,，折向另一个方位
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1,across the street,，穿过街道
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.2,around its pedestal,，游走于它的底座周围
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.3,between you and the pedestal,，游走于你与底座之间
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.5,.,。
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0,crouches,在你的对面伏下身子
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1,stoops,在你的对面弯下腰
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.3," down opposite you, ",，
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.0,waiting,静静等待着
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.1,endlessly patient,展现出无尽的耐心
+Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.5,.,。
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.0.0.0.0,"You drop back, raising your ",你向后退去，举起
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.0.0.0.1.then,shield,盾牌
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.0.0.0.1.else,sword,长剑
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.0.0.0.3.sequence.0,to protect your body as much as possible,，尽可能地护住周身
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.0.0.0.4,.  ,。
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.0.1.0.0,You ,你
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0,circle away from,远远绕开
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1,pace around,来回绕着
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.0.1.0.4,. ,踱步。
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.1.0.0.0,You stay ,你保持着
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,low,压低重心的姿势
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,down,伏低身体的姿势
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.2,ready,蓄势待发的架势
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.3,poised,随时准备出击的平衡
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.1.0.0.2,.  ,。
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,bide your time,耐心地等待时机
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,wait,静观其变
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,circle around the Statue,绕着雕像盘旋
+Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.2.0.0.2,.  ,。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.playerLines.strong.0.0,You swing hard.,你奋力挥击。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.playerLines.strong.1.0,You chop with your sword.,你挥剑劈砍。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.playerLines.strong.2.0,You wield your sword like an axe.,你像挥动斧头般舞动手中长剑。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.playerLines.strong.3.0,You bring your sword down.,你一剑劈下。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.playerLines.weak.0.0,You aim a blow for its bug-eyes.,你瞄准它的虫眼一击。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.playerLines.weak.1.0,You chop at its legs.,你朝着它的足肢挥剑砍去。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.playerLines.weak.2.0,You slice for the Statue.,你一剑向雕像斩去。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.playerLines.weak.3.0,You swing your blade fast.,你出剑如风。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.playerLines.dodge.0.0,You rush forward and stab.,你冲上前去突刺。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.playerLines.dodge.1.0,"Putting the pedestal between you and it, you swing.",你把底座挡在敌我之间，趁机挥出一剑。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.playerLines.dodge.2.0,"You side-swipe, moving left.",你向左移动，同时侧身挥击。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,The , 
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,Mantis Man,螳螂人
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,Statue,雕像
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.2, is , 
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0,wide open,空门大开
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1,undefended,毫不设防
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.4,", as it ",，正向你
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.0,stretches,探出
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.1,reaches,伸直
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.2,swings,挥动
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.6, its ,它那
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0,arms,双臂
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1,slicing forearms,锋利的前臂
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.8, for you. ,。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.sequence.0,You cleave a deep gash that oozes green blood.,你狠狠劈开一道渗出绿色体液的深深创口。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.sequence.1,You sword knocks sales to the ground.,你一剑把它的鳞片击碎，散落一地。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.sequence.2,The creature howls as it loses a talon to your blade.,怪物的利爪被你的剑锋斩断，痛得惨叫。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,As ,当
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0,approaches,逼近
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,comes closer,靠拢
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.2,lumbers in,笨拙地压上前来
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.weak.0.0.4,", your blade ",时，你的利刃
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,lands,狠狠命中
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,slices,凌厉划过
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.2,cuts,无情斩落
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.sequence.0,deep!,，深入骨髓！
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.sequence.1,in a spout of green blood!,，激起一阵绿色的血雨！
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.sequence.2,in!,，切入皮肉。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0,", mid-lunge, bends away from your blade",在猛扑的半空中扭动身躯，避开了你的剑锋
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1,"shifts backwards, prancing across the dirt",向后退缩，在泥地上跳跃躲闪
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2,"leans aside, avoiding most of the blow",侧身闪躲，避开了大部分的冲击
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.3,leans to one side,将身体向一侧倾斜
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.4,spits and recoils,喷出黏液，连连后退
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,", as ",，此时
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0,eyes turn briefly dark,的眼眸瞬间黯淡无光
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1,stoops,猛然俯下身子
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.2,hangs low,垂下肢体
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.3,shifts its arms up across its body,抬起双臂交叉护在身前
+Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.4,.,。
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0,Enough of this. You will not be defeated by an overgrown insect,受够了。你绝不会败给一只体型失控的巨型昆虫
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1.0,You ,你
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1.1.cycle.0,prepare,准备
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1.1.cycle.1,ready,积蓄
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1.2, your ,你的
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1.3.cycle.0,sword,长剑
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1.3.cycle.1,strength,力量
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.0.0.0.1,. ,。
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.1.0.0.0,You ,你
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0,press the advantage,乘胜追击
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1,show no mercy,毫不留情
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.1.0.0.2,. ,。
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.0,Your ,你的
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.1.cycle.0,sword,长剑
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.1.cycle.1,blade,利刃
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.1.cycle.2,weapon,武器
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.3.cycle.0,cleaves,凶狠劈砍
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.3.cycle.1,cuts,无情切割
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.5.cycle.0,piece after piece,，令大片大片的碎屑
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.5.cycle.1,fragment after fragment,，令一块接一块的碎屑
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.5.cycle.2,chips,，令飞溅的碎屑
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.7.cycle.0,from,崩落
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.7.cycle.1,into,深陷
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.8, the ,于
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.9.cycle.0,creature's,怪物的
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.9.cycle.1.0,Statue's ,雕像
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.9.cycle.1.1.sequence.0,chitinous,几丁质的
+Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.10, side. ,侧身。
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,With your ,由于你的
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,sword,长剑
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,blade,利刃
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.2,sword-arm,持剑手臂
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,back,向后收缩
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,raised,高高举起
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,wide,大开大合
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.3,high,悬在半空
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.4,", you are ",，导致你此时
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.0,wide open,门户大开
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.1,vulnerable,破绽尽露
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.2,exposed,毫无防备
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.3,unprotected,失去掩护
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.4,off-balance,重心不稳
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,. ,。
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.sequence.0,Razor-edged arms slice your flesh and the creature chitters with delight.,剃刀般锋利的手臂切开了你的血肉，怪物发出兴奋的吱吱声。
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.0,Mid-swing,挥剑的半途
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.1,Mid-move,移动的间隙
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.2,Swingin,挥剑的瞬间
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.1,", you are ",，你
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.0,open,暴露出破绽
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.1,vulnerable,显得极其脆弱
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.3,. ,。
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.0,The creature's,怪物的
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.6.cycle.0,arms,手臂
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.6.cycle.1,spines,骨刺
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.8.cycle.0,tear,猛烈撕扯着，
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.8.cycle.1,rip,粗暴撕裂着，
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.8.cycle.2,scratch,尖锐抓挠着，
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.10.random.0,at,径直划向
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.10.random.1,into,扎进
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.11, your ,你的
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.12.cycle.0,skin,皮肉
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.12.cycle.1,arm,手臂
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.12.cycle.2,face,面门
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.12.cycle.3,side,侧腹
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.13.sequence.0.0.then, despite your shield,，即使有盾牌也无济于事
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.14,. ,。
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.15.sequence.0,It pulls you close and you see deep into its black and terrible eyes.,它把你拉近，你深深望向那双漆黑可怖的眼睛。
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.0,Your attack turns quickly to defence,你迅速由攻转守
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.1,Grateful for your caution,幸好你行事谨慎
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.2,You turn your stance about quickly,你迅速变换姿态
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.3,You shift your weight,你及时调整重心
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1,", and you ",，
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.0,do you best to block his powerful arms before they reach your neck!,赶在它那孔武有力的双臂夹断你的脖颈前，拼尽全力进行格挡！
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.1,knock his blow aside as best you can.,竭尽所能将它的一击格挡开。
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.2,"battle with the creature as it reaches and grips, aiming to skewer your sides!",在怪物伸出利爪企图刺穿你侧腹的瞬间，与它殊死搏斗！
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.3,protect yourself.,保护住了自己。
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.cycle.1,The creature,这只怪物
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1, is ,的力量
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0,ferociously,凶残得
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1,inhumanly,远超常人得
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2,demonically,如恶魔般
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0,strong,惊人
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1,powerful,恐怖
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.sequence.0, and his arms are like scythes,，双臂更是宛如致命的镰刀
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6,.,。
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,grins a demonic smile,咧嘴露出恶魔般的狞笑
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,spits and snarls,嘶吼着喷出黏液
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.2,bends and creaks,在令人牙酸的嘎吱声中弯下身子
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.3,chitters inside its cheeks,口腔里发出虫鸣
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3, as it ,，同时
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0,tears open your skin,撕开了你的皮肤
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1,skewers you,将你贯穿
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.2,drives spines deep into your flesh,把骨刺钉入你的血肉
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5,!,！
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0,stabs and skewers,一顿疯狂穿刺
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1,jabs and pierces,猛烈地戳刺
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.2,spikes and prods,用尖刺不断捅向
+Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3, you.,你。
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.0.0.0,Then the ,紧接着这只
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.0,demon,恶魔
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1,Statue,雕像
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.2,monster,怪物
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.0.0.2, is ,就
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.0,on you,扑到了你身上
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.1,slicing at you,向你挥刀砍来
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.0.0.4,. ,。
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.0,You ,你
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.1.cycle.0,can see,能看到
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.1.cycle.1,watch,眼睁睁地看着
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.3.cycle.0,the creature's,怪物
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.3.cycle.2,the Statue's,雕像
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.5.cycle.0,jaws,的下颚
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.5.cycle.1,mandibles,巨螯
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.7.cycle.0,working,不断蠕动
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.7.cycle.1,grinding,磨搓发响
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.8, as it ,，
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.9.cycle.0,reaches,向你探出前肢
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.9.cycle.1,comes within reach of,逼近你的死角
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.10, you. ,。
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.0,cuts you again,再次了砍中你
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1,keeps coming,继续步步紧逼
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.1.0.0.3,. ,。
+Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.1.1.0.1, lashes at you. ,向你发起猛攻。
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You are ,一道
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0,bleeding from,止不住的血流涌出于
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1,cut deep in,深深的口子位于
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.0.0.2, the ,你的
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.0,leg,大腿
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.1,arm,手臂
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.2,chest,胸口
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.3,shoulder,肩膀
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.0.0.4,. ,。
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.0.0.5.sequence.0,The Statue raises an arm to lick your blood with a scaly tongue.,雕像抬起一只手臂，用长满鳞片的舌头舔舐着你的鲜血。
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.1.0.0,Blood ,鲜血
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0,is leaking,汩汩渗出，浸湿
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1,springs,飞溅而出，染红
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.2,drips,不断滴落，浸湿
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.1.0.2, from ,了
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0,your eye,你的眼角
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1,your arms,你的双臂
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.2,your throat,你的喉咙
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.3,your face,你的脸
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.1.0.4,. ,。
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.0.0.0,You are ,你被
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,sent,打得
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,knocked,击退得
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.0,crashing,横飞而出
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.1,flying,离地飞起
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.2,stumbling,步履踉跄
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.0,backwards,，向后退去
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.1,back,，后撤几步
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.0.0.7.cycle.0,into the hut wall,，撞在小屋的墙上
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.0.0.7.cycle.1,over the pedestal,，翻过了底座
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.0.0.7.cycle.2,across the street,，摔落至街道对面
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.0.0.8,.,。
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.0,You ,你
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.0,stumble,脚下一绊
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.1,stagger,身形踉跄
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.2,trip,跌了一跤
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.2, and ,，紧接着便
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.0,hit,撞到
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.1,bash,猛磕
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.2,strike,砸中
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.4, your ,了
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.0,head,头部，
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.1,back,后背，
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.0,painfully,痛苦万分地
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.8, as you , 
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.9.cycle.0,fall,摔倒在地
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.9.cycle.1,tumble,翻滚出去
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.10,.,。
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0,shake your head,甩了甩头，
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1,grit your teeth,咬紧牙关，
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.0,to clear,试图驱散
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.1,against,努力对抗
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.2,from,试图挣脱
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.4, the ,那
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.5.cycle.0,fog,迷雾般的
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.5.cycle.1,haze,阴霾般笼罩的
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.5.cycle.2,wave,潮水般袭来的
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.6, of pain.,剧痛。
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.1.0.0,You ,你痛得
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.0,gasp,倒吸冷气
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.1,wheeze,气喘吁吁
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.2,shiver,浑身发抖
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.1.0.2, from the ,，全拜那记
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.cycle.0,blow,猛击
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.cycle.1,impact,冲击
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.1.0.4,. ,所赐。
+Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.1.0.5.sequence.0,That was too close.,刚才实在是太险了。
+Sorcery2.mantis_man.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.0,The Statue does not even seem to flinch as a chunk of its flesh hits the floor.,当它身上的一大块血肉掉落在地时，雕像似乎连眉头都没有皱一下。
+Sorcery2.mantis_man.situationContent.damageCaused.plays.monsterLines.weak.0.0.0.sequence.0,"The creature is losing its spines, but it keeps coming.",怪物身上的骨刺正在脱落，但它依然死死咬住你不放。
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.cycle.1,The creature's,怪物
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.cycle.2,The thing's,这鬼东西
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,long,修长
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,vicious,恶毒
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2,cruel,残忍
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3, spines ,的骨刺
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1,seem to,似乎正
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.2,appear to,看上去正
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0,stretch,不断伸长
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1,grow,不断暴长
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.2,sharpen,变得愈发锐利
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.cycle.1,before  your eyes,，就在你眼前
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.cycle.3.0,as you ,，此时你正
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.cycle.3.1.then,wait,原地等待
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.cycle.3.1.else,watch,屏息凝视
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.cycle.4,with a creaking noise,，伴随着令人牙酸的嘎吱声
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.9,. ,。
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,prances,连蹦带跳地
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,jumps,纵身一跃
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,tiptoes,垫着脚尖
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0,forward,向前逼近
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.1,towards you,朝你扑来
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5,.,。
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,stiffens,浑身僵直
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,straightens up,挺直了身板
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,double-blinks its eyes,的双层眼睑眨动，抱着
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.3.0.cycle.0,waggles,来回摇摆
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.3.0.cycle.1,crosses and uncrosses,交叉又张开
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.3.1, its arms ,它的双臂
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.3.2.sequence.0,in a strange motion,，动作诡异至极
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.cycle.0.0, and ,，
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.cycle.0.1.cycle.0,towers over you,居高临下地俯视着你
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.cycle.0.1.cycle.1,stands erect,直立起身体
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.cycle.2.0,", ",，
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.cycle.2.1.cycle.0,tilting its head,歪着脑袋
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.cycle.2.1.cycle.1,rubbing its arms across one another,双臂相互摩擦着
+Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4,.,。

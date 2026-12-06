@@ -1,0 +1,318 @@
+﻿Sorcery1.roach-pig.weakeningText.enemyWeak,The Pig yelps and squeals.,甲壳猪发出惨叫与尖嚎。
+Sorcery1.roach-pig.weakeningText.playerWeak,You are seriously wounded.,你身受重伤。
+Sorcery1.roach-pig.failingText.enemyFailing,The Pig whines pathetically.,甲壳猪可怜地呜咽着。
+Sorcery1.roach-pig.failingText.playerFailing,You are on your last legs.,你已奄奄一息。
+Sorcery1.roach-pig.endText.victorious,"The creature squeals so loud you think your ears will burst - and then it falls back, hitting the earth with its hard shell and raising dust. It is, quite suddenly, quite dead. The trees fall silent once more.",这生物发出的尖叫震耳欲聋，你甚至觉得耳膜要裂开了——紧接着它向后倒去，坚硬的甲壳重重砸在地上，激起一片尘土。它死得很突然，也很彻底。树林重归寂静。
+Sorcery1.roach-pig.endText.defeated,You feel the life drain out of you as your blood leeches across the packed earth…,鲜血浸透坚实的泥土，你感到生命正从体内流逝……
+Sorcery1.roach-pig.situationContent.opening.plays.playerLines.strong.0.0.0,But you do no such thing. You swing your ,但你没有死。你将
+Sorcery1.roach-pig.situationContent.opening.plays.playerLines.strong.0.0.1.then,sharpened,锋利的
+Sorcery1.roach-pig.situationContent.opening.plays.playerLines.strong.0.0.2, sword like an axe.,长剑如斧头般挥下。
+Sorcery1.roach-pig.situationContent.opening.plays.playerLines.weak.0.0.0,But that would be foolish. You stab ,但那样做太蠢了。你
+Sorcery1.roach-pig.situationContent.opening.plays.playerLines.weak.0.0.1.then,your sharpened sword,挺起利剑
+Sorcery1.roach-pig.situationContent.opening.plays.playerLines.weak.0.0.2, for its throat.,直刺它的咽喉。
+Sorcery1.roach-pig.situationContent.opening.plays.playerLines.dodge.0.0.0,You try to push it away with the ,你试图用
+Sorcery1.roach-pig.situationContent.opening.plays.playerLines.dodge.0.0.1.then,keen,锋利的
+Sorcery1.roach-pig.situationContent.opening.plays.playerLines.dodge.0.0.2, edge of your blade.,剑刃将其逼退。
+Sorcery1.roach-pig.situationContent.opening.plays.playerLines.defend.0.0,"You crawl back from under its weight, readying your blade.",你从它的重压下爬了出来，重新架好长剑。
+Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.strong.0.0.0,"The pig charges forward, tusks levelled for your heart! ",甲壳猪猛冲向前，獠牙直指你的心脏！
+Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.strong.0.0.1.then,", and runs directly onto your sword!",，径直撞到了你的剑上！
+Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.then,"You panic, but too late!",你惊慌失措，但这太迟了！
+Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.else,You brace yourself.,你做好准备承受冲击。
+Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.weak.0.0,The pig lashes out with its front trotters.,甲壳猪用前蹄猛踢。
+Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.dodge.0.0,"The pig hunkers down, using the hard shell to batter you.",甲壳猪伏低身形，用坚硬的甲壳猛撞向你。
+Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.defend.0.0.0,The pig drops into a defensive crouch under its hardy shell. ,甲壳猪蹲伏身子，缩在坚固的甲壳下防御。
+Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.defend.0.0.1.then,It is a stand-off,局面陷入僵持
+Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.defend.0.0.1.else,Your blade bounces off its back,你的剑刃被它的后背弹开
+Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.defend.0.0.2,.,。
+Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.0,The pig ,甲壳猪
+Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.1.random.0,gnashes,咬牙切齿
+Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.1.random.1,grinds,磨着牙
+Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.2," its teeth, ",，
+Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.3.random.0,as though hoping you will simply leave it to its meal,仿佛希望你乖乖认命，任其享用
+Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.3.random.1,as though hoping to scare you into lying still while it feasts,仿佛想吓得你躺下不动任由它享用
+Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.4,. ,。
+Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.strong.0.0.1, charges you growling and huffing.,咆哮着喘着粗气向你冲来。
+Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.strong.1.0.1, tries to dig its tusks into your side.,试图将獠牙刺入你的侧腹。
+Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.strong.2.0.1, buffets against your sword.,猛烈撞击你的剑。
+Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.weak.0.0.1, flails at you with its hooves.,用蹄子胡乱蹬向你。
+Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.weak.1.0.1, knocks you backwards into a tree.,将你向后撞飞，撞到一棵树上。
+Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.weak.2.0.1, kicks and jabs at you with its shell.,一边猛踢，一边用甲壳顶撞你。
+Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1," swings its head, slashing its tusks.",猛甩脑袋，用獠牙横扫。
+Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.dodge.1.0.1," stays low, stabbing with its tusks.",保持低身位，用獠牙突刺。
+Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0,hunkers down too,也蹲伏下来
+Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1,has dropped low,压低了重心
+Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.2,retreats into its shell,缩回甲壳中
+Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.defend.0.0.3,.,。
+Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.0.0.0.0,You drop your guard down low. ,你放低防御架势。
+Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.1.0.0.0,You keep your sword raised,你高举长剑
+Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.1.0.0.1.sequence.0,",expecting to be rushed",，预判着即将到来的冲撞
+Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.1.0.0.2,. ,。
+Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.2.0.0.0,Your heart is ,你的心脏
+Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,hammering,剧烈跳动
+Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,pounding,砰砰直跳
+Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.2.0.0.2,. ,。
+Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0,You stay tense.,你保持紧绷状态。
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.0,", ",，
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,charging,向前疾冲
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,powering,发力突进
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.2," forward, ",，手中
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.3.then,vicious,凶狠的
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.4, sword ,长剑
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.5.cycle.0,biting,咬噬而出
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.5.cycle.1,swinging,挥舞开来
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.5.cycle.2,flashing,寒光闪烁
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0, for blood!,，意在见血！
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.1,.,。
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.2,into the creature's hide!,，刺入了那怪物的厚皮！
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.0.cycle.0,Backed up against a tree,你背靠着大树
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.0.cycle.1,Caught on the ground,你倒在地上
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.0.cycle.2,Almost falling,你重心不稳，几乎跌倒
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.1,", you ",，
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.2.sequence.0,"can barely swing your sword, but you",几乎难以挥剑，但仍
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.2.sequence.2,scream out as you,但你大吼一声，
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.0.cycle.0,muster all,鼓起全部
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.0.cycle.1,swing with all,挥出全部
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.0.cycle.2,use all,用尽全部
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.1, your strength,力量
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.1,attack,发动了攻击
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.5,.,。
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.weak.0.0.0,", cutting ",，
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.weak.0.0.2, down.,劈砍而下。
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.weak.1.0.0,", slicing ",，
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.weak.1.0.1.then,keenly,锋利地
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.weak.1.0.2, into ,切入
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.weak.1.0.4, hide.,皮层。
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,", ",，
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,slicing across,横切过
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,jabbing for,突刺向
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.2,sideswiping,侧扫向
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,the creature's,那生物的
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0,face,面门
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1,legs,四足
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.2,tusks,獠牙
+Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.6,.,。
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", as ",，正当
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0,charges for,冲向
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1,plunges toward,扑向
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2,powers at,猛冲向
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.4," you, ",你，
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.0,head low and tusks bared,头颅低垂，獠牙毕露
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.1,head down and teeth champing,低着头，牙齿磨得作响
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.2,teeth bared and tusks ready,呲牙咧嘴，蓄势待发
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.3,tusks lowered,獠牙低垂
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.6,. The ,之际。这头
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0,creature,生物
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1,pig,臭猪
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.2,monster,怪物
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.3,demonic thing,恶魔
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.cycle.0,drives,猛地
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.cycle.1,runs,直直
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.cycle.2,forces,强行
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.cycle.3,drives,猛地
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.10, itself ,将自己
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.11.cycle.0,deep,深深地
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.11.cycle.2,hard,重重地
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.12, onto your ,撞进了你的
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.13.cycle.0,blade,利刃里
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.13.cycle.1,sword,长剑里
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.14,!,！
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", as ",，此时
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0,swings its head,正甩动头颅
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,kicks its hooves,正踢出蹄子
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.2,bursts forward,正猛然前冲
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.4,", ",，
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,only to catch the blade more deeply,结果反而让剑刺得更深
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,into the path of your blade,正好撞在你的剑锋路径上
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.2,exposing the soft flesh of its neck,反而暴露出了颈部的软肉
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.3,meeting your blade with a sickening sound,迎面撞上你的剑锋，发出一声令人作呕的闷响
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.6,.,。
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.0,Your ,你的
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.0,blow,重击
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.1,sword,长剑
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.2,strike,突袭
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.3,swing,挥砍
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.0,lands,准确命中
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.1,his home,击中
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.2,finishes,深深没入
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.4, between its ,了它的
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.5.cycle.0,eyes,双眼
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.5.cycle.1,legs,大腿
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.5.cycle.2,shell and shoulder,甲壳与肩膀
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.5.cycle.3,hoof and knuckle,蹄子与关节
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.6,.,之间。
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,", as ",，正当
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2, tries to ,试图
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,butt you away,把你顶开
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1,knock you back,把你击退
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.2,knock you down,把你撞倒
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4,.,之时。
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.1.0.0,", as ",，正当
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.1.0.2, turns to knock you aside.,转身试图将你撞开之时。
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,But ,但是，
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0,most of,绝大部分
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.2,some of,大部分
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0,the blow,力道
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1,the force,劲力
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.2,the impact,攻势
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.3,your effort,攻击
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.4,your attack,都被弹开了
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0,bounces off,都被偏折了
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.1,is deflected by,都被偏斜了
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.2,is lost on,都未奏效
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.3,is shielded by,都被挡住了
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.6, its ,，被它那
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.0,chitinous,几丁质的
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.1,hard,坚硬的
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.2,heavy,沉重的
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.3,thick,厚实的
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.9.cycle.0,shell,甲壳
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.9.cycle.1,back,背脊
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.9.cycle.2,casing,硬甲
+Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.10,.,挡在外面。
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.0.0.0.0,Readying your ,你架起那
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.0.0.0.1.then,razor-like,如剃刀般锋利的
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.0.0.0.2," sword, you attack. ",长剑，发动了攻击。
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.0.0.0,You ,你
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0.0,batter ,将
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0.2, back,击退
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.0,drive towards ,再次向
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.2, once more,逼近
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.0.0.2,. ,。
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.1.0.0,You ,你再次
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.1.0.1.cycle.0,best,占了上风
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.1.0.1.cycle.1,overpower,压制住了
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.1.0.4, again. ,。
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.0,You ,你
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.1.cycle.0,make,使出
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.1.cycle.1,deliver,打出
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.1.cycle.2,perform,施展
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.2, another,另一记
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.1,Another,又是一记
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.2.cycle.0,excellent,精彩的
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.2.cycle.1,superb,绝妙的
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.2.cycle.2,good,漂亮的
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.4.cycle.0,stroke,斩击
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.4.cycle.1,hit,打击
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.4.cycle.2,blow,重击
+Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.5,. ,。
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.playerLines.strong.0.0,You draw back for a mighty swing.,你向后蓄力准备猛击。
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.playerLines.strong.1.0,"You are off-balance, sword raised.",你重心不稳，长剑高举。
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.playerLines.weak.0.0,You swipe with your sword.,你挥剑横扫。
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.playerLines.weak.1.0,You try to slice at its legs.,你试图挥剑砍它的腿。
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.playerLines.dodge.0.0,You try to jab forward.,你试图向前突刺。
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.playerLines.dodge.1.0,You attempt a cut.,你尝试发起一次斩击。
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.playerLines.defend.0.0,NEVER HAPPENS?,NEVER HAPPENS?
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.0.0,", but its thick tusks enter your skin and bury themselves deep.",但它那粗壮的獠牙刺穿了你的皮肤，深深扎入肉里。
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.0,"But you fall, and its",但这让你摔倒了，它的
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.1,Its,它的
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1, hooves batter at your ,蹄子重踏着你的
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2.cycle.0,skull,头骨
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2.cycle.1,side,侧腹
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3,.,。
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.weak.0.0,", but you stumble, and the creature's hooves are at your ribs.",，但你踉跄跌倒，这生物的蹄子已踩上了你的肋骨。
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.weak.1.0,", but it knocks you over in a single charge.",，但它仅用一次冲锋就把你撞翻在地。
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.dodge.0.0,", but it butts you aside with its tusks.",，但它用獠牙把你顶到一边。
+Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.dodge.1.0,", but it turns, catching you with the edge of its shell.",，但它猛然转身，用甲壳的边缘刮到了你。
+Sorcery1.roach-pig.situationContent.monsterLeads.formatStrings.0.0.0.0,Then ,随即
+Sorcery1.roach-pig.situationContent.monsterLeads.formatStrings.0.0.0.2, charges! ,发起了冲锋！
+Sorcery1.roach-pig.situationContent.monsterLeads.formatStrings.1.0.0.1, swings it head violently. ,猛烈地甩动着脑袋。
+Sorcery1.roach-pig.situationContent.monsterLeads.formatStrings.1.1.0.1, keeps on at you. ,紧咬着你不放。
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You have been ,你被
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0,gored,獠牙刺穿了
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1,trampled,狠狠践踏了
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2,knocked down,撞倒在地
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.0.0.2,.,。
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.0,Blood ,鲜血
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0,streams,流淌
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1,gushes,喷涌
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.2, from your ,自你的
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0,shoulder,肩膀
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1,leg,双腿
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.2,side,侧腹
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.4,.,。
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.weak.0.0.0,You fall,你倒了下去
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,", catching a rock on the back of your head",，后脑勺磕在一块石头上
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,badly,，摔得很重
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.2,", slipping on your own blood",，滑倒在自己的血泊中
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.weak.0.0.2,.,。
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You ,你痛得
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0,flinch,畏缩了一下
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1,wince,抽搐了一下
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.2,gasp,倒吸一口凉气
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.dodge.0.0.2, with pain.,。
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.defend.0.0,You turn the blow with your sword.,你挥剑卸开了这一击。
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.defend.1.0,You cover yourself well.,你护好了周身要害。
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.defend.2.0,You are mostly unharmed.,你基本没有受伤。
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.defend.3.0,You keep your sword tight.,你紧握长剑。
+Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.defend.4.0,You keep your body covered.,你护住身体，不露破绽。
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,hide,的兽皮
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,shoulder,的肩膀
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.2,leg,的腿
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.3,skull,的头骨
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.4,shell,的甲壳
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.5,fur,的毛皮
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0,explodes with,爆裂开来，喷出
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1,erupts with,喷出
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.2,leaks,渗漏出
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.6.cycle.0,thick,浓稠的
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.6.cycle.2,gooey,黏糊的
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.7, blood.,鲜血。
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,staggers,步履踉跄
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,stumbles,跌跌撞撞
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.3, as you ,，因为你
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.0,wound,击伤了
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.1,cut into,砍中了
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.2,butcher,残忍地切割着
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.5, it.,它。
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.1.0.1, wheezes and huffs.,呼哧带喘，呼吸粗重。
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.0,Blood,鲜血
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.1,Sweat,汗水
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.0,drips,滴落
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.1,trickles,流淌
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.2,oozes,渗出
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.0,onto the grass,，洒在草地上
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.1,between the tree roots,，渗入树根之间
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.2.0,through ,浸透了
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.2.2, fur,的毛皮
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.3,over the creature's back,流过那生物的脊背
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.4,from the creature's shell,源自那生物的甲壳
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0,The ,那
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.0,thick earth,厚实的土地
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.1,dirt,尘土
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.2,mud,泥浆
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2, soaks up ,吸饱了
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.0,blood,鲜血
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.1,sweat,汗水
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.2,thick blood,浓稠的血浆
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4,.,。
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.0,grunts,闷哼一声
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.1,snorts,喷着鼻息
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.2,huffs,怒气冲冲
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0.0.sequence.0,- but it is built to survive the impact of collapsing trees: it feels nothing from your blow,——但它身体的构造连大树倒塌的冲击都能承受，因此对你的打击毫无感觉
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0.0.sequence.1,but shows no injury,但看不出受了伤
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.1,and mutters,，低声咕哝着
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.2,", but seems unharmed",，但似乎毫发无伤
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.3,", unbothered",，毫不介意
+Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.5,.,。
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1, begins to paw the ground restlessly.,开始焦躁不安地刨地。
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1, braces its back legs.,绷紧后腿蓄力。
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.weak.1.0.1," adopts a thick, heavy stance.",摆出沉重敦实的架势。
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1, drops its head low.,低垂下头颅。
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.1, lowers its jaw ,压低嘴颚
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.0,as if to root in the dust,，仿佛要在尘土中拱掘
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.3,.,。
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.cycle.0,"Then,",随后，
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.cycle.2,"As you watch,",正当你注视之时，
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0,shell,的甲壳
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1,hard shell-covering,的坚硬护甲
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.2,casing,的外壳
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.0,distends,开始膨胀
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.1,flexes,开始蠕动
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.cycle.1,unnervingly,，令人不安
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.cycle.3,strangely,，显得十分怪异
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.9,. ,。
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.10.sequence.0,It is about to do something: but what?,它正要干点什么：但究竟想干什么？
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0,shell is drawn up,的甲壳高高耸起
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1,"head is low, by its shell",脑袋低垂，紧贴甲壳
+Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3,.,。

@@ -1,0 +1,690 @@
+﻿Sorcery2.vangorn.weakeningText.enemyWeak,Blood drips from the Murderer's chest. He curses you.
+Sorcery2.vangorn.weakeningText.playerWeak,You are weakening. This fight is becoming serious.
+Sorcery2.vangorn.failingText.enemyFailing,Vangorn's breath is coming in gasps. He is too old for this fight.
+Sorcery2.vangorn.failingText.playerFailing,You are almost without strength.
+Sorcery2.vangorn.endText.victorious,"He is off-balance and moving slowly, and the blade goes deep. He stumbles forward, eyes opening wide with surprise. 'You have finished me!' he declares. 'After so long undefeated…'"
+Sorcery2.vangorn.endText.defeated,"<br>But then, there is an unexpected backward arc of his sword - and you are on your back. Vangorn stands above you, face split with a wide smile. 'Do not expect generosity from a Murderer,' he declares. 'For we have a saying…'<br>But you do not hear it, as his blade has already reached your neck."
+Sorcery2.vangorn.situationContent.opening.plays.playerLines.strong.0.0,"You grip your sword firmly, then bring it up fast to deliver a heavy blow."
+Sorcery2.vangorn.situationContent.opening.plays.playerLines.weak.0.0,"You rush forward, hoping to catch him before he can respond."
+Sorcery2.vangorn.situationContent.opening.plays.playerLines.dodge.0.0.0,"You begin with a quick stab, expecting "
+Sorcery2.vangorn.situationContent.opening.plays.playerLines.dodge.0.0.2, to be cautious at first.
+Sorcery2.vangorn.situationContent.opening.plays.playerLines.defend.0.0.0,You drop into a defensive crouch immediately. 
+Sorcery2.vangorn.situationContent.opening.plays.playerLines.defend.0.0.2," is obviously a fine and well-trained swordsman, and you would do well to be cautious."
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.strong.0.0.2.then,comes in
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0.then,parries
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0.else,also moves
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.strong.0.0.3," fast, stepping to one side as he swings his blade. "
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.strong.0.0.4.then,<br>You catch it with your hilt.
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.strong.0.0.4.else.0.then,"But he has underestimated you, and you cut deep underneath his stroke."
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.strong.0.0.4.else.1.then,", and your own thrust is knocked aside."
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.weak.0.0.1, comes in with great skill. 
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.weak.0.0.2.then,You congratulate yourself for your caution.
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.weak.0.0.2.else.0.then,There is nothing you can do to stop it.
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.weak.0.0.2.else.1.then,", but he has under-estimated you."
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.dodge.0.0.1," drops back, "
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.dodge.0.0.2.then,"catching you with a passing blow as he moves, and laughing."
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.dodge.0.0.3.then,covering himself.
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.dodge.0.0.4.then,but you catch his attack on your own blade.
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.defend.0.0.1, covers himself
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.defend.0.0.2.then, as well
+Sorcery2.vangorn.situationContent.opening.plays.monsterLines.defend.0.0.3,.
+Sorcery2.vangorn.situationContent.opening.formatStrings.0.0.0.0,Vangorn raises his sword and stares at you along the length of the blade. 
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.0,", as he "
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.0,dances
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.1,powers
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.2,launches
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.3,rushes
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.2, forward
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.sequence.0,", crying out with glee"
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.4,. 
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.0,The attack
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.1,The strike
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.2,The attempt
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.3,It
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.6, only 
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.0,tires him out
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.1,exhausts him
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.8,", and you are "
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.9.cycle.0,mostly
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.9.cycle.1,largely
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.0,unharmed
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.1,unhurt
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.0.0.12,.
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.0,", as he "
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.1.cycle.0,attempts
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.1.cycle.1,pushes forward with
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.1.cycle.2,cuts the air with
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.2, a 
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.0,strong
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.1,forceful
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.2,singing
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.5.cycle.0,stroke
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.5.cycle.1,swing
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.6,. You 
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.7.cycle.0,parry
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.7.cycle.1,defend
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.9.cycle.0,efficiently
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.9.cycle.1,as best you can
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.strong.1.0.10,.
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.0,", as he "
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.0,tries
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.1,attempts
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.2,issues
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.2, a 
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.0,deep
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.1,heavy
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.2,roundhouse
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.0,slice
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.1,cut
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.2,incision
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.3,swipe
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.6,. You 
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.0,jump clear
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.1,duck
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.2,dive to one side
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.3,catch it on the hilt of your sword
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.4,dodge to the other side of the room
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.sequence.0, before the blow lands
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.weak.0.0.9,. 
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,His 
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.0,light blow
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.1,attack
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.2,swing
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0,sails
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1,whizzes
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2,flashes
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.0,over your head
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.1,past you on your left side
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6,. 
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.sequence.0,You are mostly unscathed.
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.sequence.1,", and he grimaces."
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.0.0.0.sequence.0,"He smiles as he steps back himself. 'Taking a break, are we? Should I offer you more ale?'"
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.0.0.0.sequence.1,"He paces away, flashing his sword around with a supple wrist and laughing."
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.0.0.0.sequence.2.0,", and he "
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.0.0.0.sequence.2.1.cycle.0,hangs back
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.0.0.0.sequence.2.1.cycle.1,waits
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.0.0.0.sequence.2.1.cycle.2,holds up
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.0.0.0.sequence.2.2, and 
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.0.0.0.sequence.2.3.cycle.0,watches
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.0.0.0.sequence.2.3.cycle.1,follows
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.0.0.0.sequence.2.4, you 
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.0.0.0.sequence.2.5.cycle.0,with heavy brows
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.0.0.0.sequence.2.5.cycle.1,in return
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.0.0.0.sequence.2.6,.
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.1.0.0,", and he "
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.0,circles
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.1.0.cycle.0,steps
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.1.0.cycle.1,paces
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.1.1, a little
+Sorcery2.vangorn.situationContent.playerDefends.plays.monsterLines.defend.1.0.2, away.
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.0.0.0,You 
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.0.0.1.sequence.0,"pace back across the cluttered room, dropping"
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.0.0.1.sequence.1.0.cycle.0,drop yourself
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.0.0.1.sequence.1.0.cycle.1,duck down
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.0.0.2, into a 
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.0,crouch
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.1,low stance
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.0.0.4,. 
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.1.0.0,You 
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.1.0.1.sequence.0,"sense an attack coming from the sneer at the corners of his mouth, and quickly ready"
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.1.0.1.sequence.1.0.cycle.0,whip up
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.1.0.1.sequence.1.0.cycle.1,raise
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.1.0.2, your 
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.1.0.3.cycle.0,defences
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.1.0.3.cycle.1,guard
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.1.0.4,. 
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.2.0.0,You ready yourself to 
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.2.0.1.cycle.0,block
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.2.0.1.cycle.1,protect yourself
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.0.2.0.2,. 
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0,Hold firming
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1,Staying steady
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.1.0.0.1,", you "
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.1.0.0.2.cycle.0,keep
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.1.0.0.2.cycle.1,hold
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.1.0.0.4.cycle.0,your sword high
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.1.0.0.4.cycle.1,your blade across your body
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.1.0.0.4.cycle.2,up your defence
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.1.0.0.5,.
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.2.0.0.0,You 
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,circle
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,pace
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,move
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.2.0.0.2, around him
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.0,", "
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.0,at arm's length
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.1,a sword's-length away
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.2,at a distance
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.3,slowly
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.1, carefully
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.2, watchfully
+Sorcery2.vangorn.situationContent.playerDefends.formatStrings.2.0.0.4,. 
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.strong.0.0.0,your 
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,swing
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,sweep
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.2,stroke
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.strong.0.0.2, is 
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0,deep
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1,heavy
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.2,masterful
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.3,powerful
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.strong.0.0.4,.
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.0,you 
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0,swing
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1,twist and lower
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.2,bring about
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.2, your sword 
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0.0,", "
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0.1.cycle.0,in towards
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0.1.cycle.1,aiming for
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0.2, his 
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0.3.cycle.0,chest
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0.3.cycle.1,heart
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0.3.cycle.2,side
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.1,fast
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.2,quickly
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.4.sequence.0,", aiming to knock the wind from his lungs"
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.0.0.5,.
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.1.0.0,you 
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.0,slash
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.1,cleave your blade
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.0,violently
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.1,mercilessly
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.1.0.4, across his 
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.1.0.5.cycle.0,chest
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.1.0.5.cycle.1,back
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.1.0.5.cycle.2,knees
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.weak.1.0.6,.
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,you 
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,sting
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,spike forwards
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.2,sweep low
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, with your 
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,blade
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,sword
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.dodge.0.0.4,", "
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0,low and fast
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1,mean and vicious
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.dodge.0.0.7.sequence.0,", saving your energy"
+Sorcery2.vangorn.situationContent.playerLeads.plays.playerLines.dodge.0.0.8,.
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", "
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,catching
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,striking
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.2,cutting
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.2, him 
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0,as he is off-balance
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1,as he moves to one side
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.0,", "
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.1.cycle.0,landing
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.1.cycle.1,placing
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.2, your 
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.3.cycle.0,blow
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.3.cycle.1,blade
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.5.cycle.0,underneath his
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.5.cycle.1,into his path
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.0.0.4,.
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,", "
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.0,easily
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.2,swiftly
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.3,magnificently
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.0,overpowering
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.1,outclassing
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.2,pushing aside
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.3,overcoming
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.1.0.4, his own 
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0,strong
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.1,heavy
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.random.0,attack
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.random.1,blow
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.random.2,sword-swing
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.strong.1.0.8,.
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", "
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,outclassing
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1,cutting through
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.2,knocking aside
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.weak.0.0.2, his own 
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,strong
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.2,slicing
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,sword-swing
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,swing
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.weak.0.0.6,.
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,But 
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.0.0,"the blow you land is only minor, because "
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.0.2, has turned quickly aside
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.0,his own move
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.1,his own strike
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.2,his reply
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.0,he 
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.1.cycle.0,meets it
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.1.cycle.1,parries
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.1.cycle.2,responds
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.2, with a 
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.3.cycle.0,stroke
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.3.cycle.1,move
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.4, that
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.1, is 
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.2.cycle.0,fast and careful
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.2.cycle.1,defensive
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.3.sequence.0,", and he is able to parry"
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.3.sequence.1,", and he turns away most of the blow"
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2,.
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,But the 
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0,impact
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.1,blow
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0,clangs against
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1,jumps back off
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.defend.0.0.4, his 
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0,turned sword
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.1,the hilt of his blade
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.2,weapon
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.3,raised weapon
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.defend.0.0.6,. He 
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.0,grins
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.1,grimaces with effort
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.2,smiles
+Sorcery2.vangorn.situationContent.playerLeads.plays.monsterLines.defend.0.0.8,. 
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0.0,You sense 
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0.1.then,over-confidence
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0.1.else,an opening
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0.2,", and determine to take advantage of it."
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1.0.cycle.0,Time to attack. 
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1.0.cycle.1,"Acting quickly, "
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1.0.cycle.2,"Leaping into action, "
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1.0.cycle.3,"Feinting left,"
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.0.sequence.0,"Vangorn roars with anger, sweeping clutter off a table-top as he swings his sword."
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.then.0.cycle.0,Cleverly
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.then.0.cycle.1,Smartly
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.then.0.cycle.2,Quickly
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.then.0.cycle.3,"Concentrating hard,"
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.then.1, you 
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.then.2.cycle.0,read his eyes
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.then.2.cycle.1,guess his move
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.then.2.cycle.2,read his footwork
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.then.3, and 
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.then.4.sequence.0,leap forward
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.then.4.sequence.1,sting him
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.then.4.sequence.2,launch a perfectly balanced attack
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.then.4.sequence.3,attack efficiently
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.else.0.cycle.0,Relentlessly
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.else.0.cycle.1,With determination
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.else.0.cycle.2,Doggedly
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.else.0.cycle.3,Furiously
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.else.1,", you "
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.else.2.cycle.0,cut and thrust
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.else.2.cycle.1,maintain the pace
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.else.2.cycle.2,flash your sword again
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.else.3,", keeping him "
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.else.4.cycle.0,pinned
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.2.else.4.cycle.1,off-balance
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.0.0.3,.  
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.1, is 
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.0,ready to 
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.1.sequence.0,hover back
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.1.sequence.1,leap aside
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.1,on his guard
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.2,ready to parry
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.3, as you 
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.4.cycle.0,come at
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.4.cycle.1,charge
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.5, him 
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.0,again
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.1,once more
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.0,", and so he "
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.1.cycle.0,avoids
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.1.cycle.1,dodges
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.2, your stroke
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.then.7,.
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.0,You send him back against the line of cupboards.
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.1.0,"For a moment, as "
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.1.2," laughs and smiles, you spy an opening to turn to your advantage."
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.2,"'You were well-trained,' Vangorn teases you. 'But I am a hero!'"
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.0,Your next 
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.1.cycle.0,strike
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.1.cycle.1,stroke
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.1.cycle.2,swing
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.0,is a 
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.1.cycle.0,merciless piece of
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.1.cycle.1,example of
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.3.cycle.0,fine
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.3.cycle.1,perfect
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.5.cycle.0,swordplay
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.5.cycle.1,fighting
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.1,pushes him back
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.2,weakens him further
+Sorcery2.vangorn.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.4,.
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,You 
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,attempt
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,swing
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.strong.0.0.2, a 
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,strong
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,heavy
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,deep and powerful
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.0,blow
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.1,attack
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,", only to be "
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.0,outclassed
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.1,overpowered
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.2,painfully knocked aside
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.strong.0.0.8,.
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,Your 
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,own stroke
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1,attempt to fight back
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, is 
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.0,overpowered
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.1,knocked aside
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.2,pushed away
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.weak.0.0.4,.
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.0,But with
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.1,Keeping
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1, your 
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.0,blade
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.1,sword
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.2,weapon
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.0,close
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.1,low
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.2,loose
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.3,ready
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5,", you are "
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6.cycle.0,ready
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6.cycle.1,able
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7, to 
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.0,parry
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.1,counter
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.2,react
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9,.
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0,You 
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0,parry
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1,counter
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0,as best you can
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1,your best
+Sorcery2.vangorn.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4,.
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.cycle.0,His own
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0,swing
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1,sword
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3, is 
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0,devastatingly
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1,punishingly
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.2,cruelly
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0,placed
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.1,deep
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.2,sharp
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.3,cruel
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7,.
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,His own 
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.0,blow
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.1,strike
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2, is 
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.random.0,of medium force
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.random.1,measured
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4,", "
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.0,enough
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.1,still more than enough
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6, to 
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0.0.cycle.0,knock
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0.0.cycle.1,send
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0.1, you 
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0.2.cycle.0,reeling
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0.2.cycle.1,backwards
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0.2.cycle.2,stumbling
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1.0.cycle.0,draw
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1.0.cycle.1,taste
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1.1, your blood
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8,.
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,", as he "
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.0,catches you with
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.1,lands
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.2,manages
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.0,a passing
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.1,a cutting gash
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.2,a light
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.0,slice
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1,cut
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6, across your cheek. 
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.then.0.sequence.0,He is teasing you.
+Sorcery2.vangorn.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.then.0.sequence.1,He is wearing you down; aiming perhaps to finish you with a feather.
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.0,laughs
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.1,shifts his feet
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.2,swings quickly
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.3,make a fast attack
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3,.
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.0.0.0.0.else.0.cycle.0,"In the next moment,"
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.0.0.0.0.else.0.cycle.1,Then
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.cycle.0,"he is on you, fast and skilful."
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.cycle.1,"he is diving forward, aiming for your throat!"
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.cycle.2,he is a flurry of flashing steel.
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.cycle.3.0,he leaps to your 
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.cycle.3.1.cycle.0,left
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.cycle.3.1.cycle.1,right
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.cycle.3.2, and attacks!
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.then,"Your blows meet, and rebound."
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.0.0,"Spinning his sword about, "
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.0.2, lands a deep blow across your chest. 
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.0.3.then,You defend as best you can.
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.0.3.else,"You are wide open, and the blade draws blood."
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.1.1," rushes forward, moving with great agility for his age, coming at you on your weaker side. "
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.1.2.then.0,"You are too slow to lift your guard, but you "
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.1.2.then.1.cycle.0,scramble
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.1.2.then.1.cycle.1,hurry
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.1.2.then.2, backwards across the room.
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.1.2.else,You land in an agonised heap by the doorway.
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.1.5," laughs - then drops back, readying his blade."
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.0,He 
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.1.cycle.0,scores
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.1.cycle.1,places
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.1.cycle.2,lands
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.1.cycle.3,puts in
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.2, another 
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.3.cycle.0,fine
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.3.cycle.1,slicing
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.3.cycle.2,deep
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.5.cycle.0,cut
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.5.cycle.1,hit
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.5.cycle.2,strike
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.6,. 
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.2.cycle.0.0,next quick jab is 
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.2.cycle.0.1.cycle.0,vicious
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.2.cycle.0.1.cycle.1,heavy
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.2.cycle.1,sword is quick to follow-up
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.2.cycle.2.0,attack is 
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.2.cycle.2.1.cycle.0,stinging
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.2.cycle.2.1.cycle.1,fast
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.3,", "
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.4.cycle.0,and
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.4.cycle.1,as
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.5, he 
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.6.cycle.0,steps aside from
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.6.cycle.1,dodges
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.6.cycle.2,avoids
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.7, your 
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.8.cycle.0,own
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.9, swing.
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.1.0.0,He 
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.0,"swings his blade the other way, pushing forward"
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.1,will not let you land a blow
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.2,will not make things easy
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.3.0.cycle.0,slices
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.3.0.cycle.1,swings
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.3.0.cycle.2,cuts
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.3.1, at you
+Sorcery2.vangorn.situationContent.monsterLeads.formatStrings.1.1.0.2,. 
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.0.0,The 
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.0.1.cycle.0,impact
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.0.1.cycle.1,cut
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.0.1.cycle.2,slice
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.0.2, of his
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.1,The
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.2,His
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.1, blow is 
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.2.cycle.0,deep
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.2.cycle.1,cruel
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.2.cycle.2,incisive
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.3, and 
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.4.random.0,sends
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.4.random.1,knocks
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.4.random.2,flings
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.5, you 
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.6.random.0,reeling
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.6.random.1,staggering
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.6.random.2,stumbling
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.8.cycle.0,across the room
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.8.cycle.1,into the furniture
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.8.cycle.2,over the table
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.9,. 
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.10.sequence.0,He wipes his blade against his boot.
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.strong.0.0.10.sequence.1,He smiles politely as he draws the blade out of your flesh.
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.0,"'You would do well to learn some manners,' he declares."
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.1, The 
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.2.cycle.0,impact
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.2.cycle.1,force
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.3, of 
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.4.cycle.0,his swing
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.4.cycle.1,his blow
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.4.cycle.2,it
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.6.cycle.0,catches
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.6.cycle.1,bruises
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.7, you in the 
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.8.random.0,ribs
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.8.random.1,stomach
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.8.random.2,side
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.8.random.3,back
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.8.random.4,kidneys
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.9,. 
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.10.sequence.0,With his free hand he pushes you back across the room.
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.weak.0.0.10.sequence.1,"You stagger quickly away, leaving a trail of blood on the floorboards."
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.0,"You are dazed, and stumble"
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.1,Sweat trickles before your eyes
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.2,Your heart is pounding fit to burst
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.3,The smell of death hangs about the tiny chamber
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.dodge.0.0.1,.
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0.0,", and "
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0.2, laughs appreciatively.
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1,"He nods to you, wisely."
+Sorcery2.vangorn.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2,"He raises one hand, to draw a finger in a line across his throat."
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.0,You 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.0.0.cycle.0,sink
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.0.0.cycle.1,bury
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.0.1, your 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.0.2.cycle.0,blade
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.0.2.cycle.1,sword
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.0.4.sequence.0,deep
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.0.5, into his 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.0.6.cycle.0,side
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.0.6.cycle.1,leg
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.1.0.cycle.0,wound
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.1.0.cycle.1,injure
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.1.1, him badly
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.2,. 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.3.sequence.0,Red blood soaks his cloak.
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.0.0.3.sequence.1,He grits his teeth. 'I've suffered worse.'
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.1.0.0,Your 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.1.0.1.cycle.0,blow
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.1.0.1.cycle.1,swing
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.1.0.2, makes him 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.1.0.3.cycle.0,stagger and gasp
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.1.0.3.cycle.1,gape
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.strong.1.0.4,.
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.0.0.0,You 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.0.0.1.cycle.0,knock
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.0.0.1.cycle.1,send
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.0.0.3.cycle.0,the Murderer
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.0.0.3.cycle.1,him
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.0.0.3.cycle.2,your opponent
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.0.0.5.cycle.0,staggering
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.0.0.5.cycle.1,stumbling
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.0.0.6, into a wall. 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.0.0.7.sequence.0,He seems more surprised than hurt.
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.0.0.7.sequence.1,"He laughs as he regains his balance. 'This cat has claws,' he remarks."
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.1.0.0,He 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.0,spits
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.1,dribbles
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.1.0.2, blood.
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.2.0.0,He 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.2.0.1.cycle.0,pauses
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.2.0.1.cycle.1,stops
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.2.0.2,", to "
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.2.0.3.sequence.0,tighten his belt around his visible paunch
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.2.0.3.sequence.1,pull down his gloves
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.2.0.3.sequence.2,adjust his grip on his sword-hilt
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.weak.2.0.4,.
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0,You 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.0.0.cycle.0,bruise
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.0.0.cycle.1,lightly injure
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.0.1, him
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.1.0.cycle.0,catch
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.1.0.cycle.1,nick
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.1.1, him a 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.1.2.cycle.0,light
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.1.3, wound
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2,. 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.sequence.0.0.then,"But with every scratch, he moves closer to death."
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.sequence.0.0.else,"It is a win, but not enough."
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0,You 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.0,knock
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.1,send
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2, him 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.0,reeling
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4, a few paces back 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.1.0.5.cycle.0,across the room
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6,.
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.defend.0.0.0,He is 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0,left breathless
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1,bruised
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.2,battered
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.3,shaken
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.defend.0.0.2, but 
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.cycle.0,otherwise unharmed
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.cycle.1,not seriously hurt
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.cycle.2,ready to come back stronger
+Sorcery2.vangorn.situationContent.damageCaused.plays.monsterLines.defend.0.0.4,.
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0,"Grimacing,"
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1,"Wiping his eyes,"
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2,"Breathing deeply,"
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0,murmurs
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1,whispers
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.2,mouths
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5, a 
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0,quick curse
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1,foul stream of swear-words
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.sequence.0,as he sets his stance
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.sequence.1,as he readies his blade
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.strong.0.0.9,.
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.0,'
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.1.then,What an arm! Let me see you do that again
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.1.else,Let me make it easy for you
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.2,",' the Murderer suggests. 'I'll stand still so you can hit me.'"
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.0,"'A good fighter, but overall, you waste more energy than you should,' Vangorn remarks"
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.1.then,", despite your bettering him"
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.2,. 'Whoever trained you would be most displeased.'
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.0,shifts
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.1,turns
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.1, his 
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.0,sword
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.1,blade
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.3, about
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1.0.cycle.0,swivels
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1.0.cycle.1,alters
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1.1, his grip
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.0.cycle.0,raises
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.0.cycle.1,lifts
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.1, the 
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.2.cycle.0,weapon
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.2.cycle.1,sword
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.4.cycle.0,to head-height
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.4.cycle.1,above his head
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.4.cycle.2,to eye-level
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.sequence.0,", so the blade lies across his body"
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.sequence.1,. The weapon flashes as it moves
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.sequence.2,", crouching low as he moves"
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4,.
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.0.0,'So you fancy yourself a 
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.0.1.then,swords'-mistress
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.0.1.else,swordsman
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.0.2,", do you?' Vangorn asks, stepping back and panting for breath."
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.0,'
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.1.then,Try that again
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.1.else,You can do better than that
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.2,",' Vangorn goads you."
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.0,"'With my next stroke,' he informs you coldly, '"
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.1.then,It will be your head that I take
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.1.else,I will take your head in return for that
+Sorcery2.vangorn.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.2,.'

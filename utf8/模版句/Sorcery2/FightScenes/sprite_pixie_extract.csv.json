@@ -1,0 +1,2543 @@
+[
+  {
+    "key": "Sorcery2.sprite_pixie.weakeningText.enemyWeak",
+    "original": "The Pixie is looked tired from holding the Sprite up in the air.",
+    "translation": "皮克精把小妖精举在半空中，看起来已经累坏了。",
+    "stage": 1,
+    "context": "例句：【The Pixie is looked tired from holding the Sprite up in the air.】\n完整句子：The Pixie is looked tired from holding the Sprite up in the air.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.weakeningText.playerWeak",
+    "original": "These two annoying creatures have managed to hurt you!",
+    "translation": "这两个烦人的小怪物居然伤到了你！",
+    "stage": 1,
+    "context": "例句：【These two annoying creatures have managed to hurt you!】\n完整句子：These two annoying creatures have managed to hurt you!\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.failingText.enemyFailing",
+    "original": "'Are you flappin' at all?' demands the Pixie of the Sprite. He is huffing and wheezing now.",
+    "translation": "“你到底有没有在扑腾翅膀啊？”皮克精质问小妖精。他现在正大口喘着粗气。",
+    "stage": 1,
+    "context": "例句：【'Are you flappin' at all?' demands the Pixie of the Sprite. He is huffing and wheezing now.】\n完整句子：'Are you flappin' at all?' demands the Pixie of the Sprite. He is huffing and wheezing now.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.failingText.playerFailing",
+    "original": "You are on your last legs. These creatures are wearing you down!",
+    "translation": "你已经到了强弩之末。这些小怪物正在一点点耗尽你的体力！",
+    "stage": 1,
+    "context": "例句：【You are on your last legs. These creatures are wearing you down!】\n完整句子：You are on your last legs. These creatures are wearing you down!\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.endText.victorious",
+    "original": "Finally, the Pixie gives up, and collapses to the dust, and the Sprite falls down with him.",
+    "translation": "终于，皮克精放弃了，瘫倒在尘土中，小妖精也跟着一起摔了下来。",
+    "stage": 1,
+    "context": "例句：【Finally, the Pixie gives up, and collapses to the dust, and the Sprite falls down with him.】\n完整句子：Finally, the Pixie gives up, and collapses to the dust, and the Sprite falls down with him.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.endText.defeated",
+    "original": "The Sprite lands a final punch, just as the Pixie head-butts you in the midriff. You collapse to the dust, quite exhausted by it all…",
+    "translation": "就在皮克精用头猛撞你腹部的同时，小妖精挥出了最后一拳。你瘫倒在尘土中，被这一切彻底耗尽了力气……",
+    "stage": 1,
+    "context": "例句：【The Sprite lands a final punch, just as the Pixie head-butts you in the midriff. You collapse to the dust, quite exhausted by it all…】\n完整句子：The Sprite lands a final punch, just as the Pixie head-butts you in the midriff. You collapse to the dust, quite exhausted by it all…\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.opening.plays.playerLines.strong.0.0",
+    "original": "You roll up your own sleeves and lay a roundhouse punch at the creature.",
+    "translation": "你卷起自己的袖子，朝这怪物打出一记摆拳。",
+    "stage": 1,
+    "context": "例句：【You roll up your own sleeves and lay a roundhouse punch at the creature.】\n完整句子：You roll up your own sleeves and lay a roundhouse punch at the creature.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.opening.plays.playerLines.weak.0.0",
+    "original": "You put up your guard, then strike hard.",
+    "translation": "你摆好防卫架势，接着重重出击。",
+    "stage": 1,
+    "context": "例句：【You put up your guard, then strike hard.】\n完整句子：You put up your guard, then strike hard.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.opening.plays.playerLines.dodge.0.0",
+    "original": "You dodge to one side, sweeping a kick at the Pixie.",
+    "translation": "你向一侧闪躲，顺势一脚扫向皮克精。",
+    "stage": 1,
+    "context": "例句：【You dodge to one side, sweeping a kick at the Pixie.】\n完整句子：You dodge to one side, sweeping a kick at the Pixie.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.opening.plays.playerLines.defend.0.0",
+    "original": "You dodge back, guard raised.",
+    "translation": "你向后闪躲，架起防备。",
+    "stage": 1,
+    "context": "例句：【You dodge back, guard raised.】\n完整句子：You dodge back, guard raised.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.strong.0.0.__template__",
+    "original": ", as the Sprite's claws come for your eyes, with surprising viciousness! ⟦ButYourOwnPunch:01⟧",
+    "translation": "，小妖精的利爪直取你的双眼，来势异常凶狠！ ⟦ButYourOwnPunch:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ButYourOwnPunch:01⟧ = {<br>But your own punch sends them both staggering back across the ring.|∅}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.strong.0.0.1.then",
+    "original": "<br>But your own punch sends them both staggering back across the ring.",
+    "translation": "<br>但你的重拳把它俩都打得踉跄着退到了擂台另一端。",
+    "stage": 1,
+    "context": "例句：, as the Sprite's claws come for your eyes, with surprising viciousness! 【<br>But your own punch sends them both staggering back across the ring.】\n完整句子：, as the Sprite's claws come for your eyes, with surprising viciousness! {<br>But your own punch sends them both staggering back across the ring.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ButYourOwnPunch:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.weak.0.0.__template__",
+    "original": ", as the Pixie frees one hand to punch you in the ribs. ⟦YouSlipPastTheir:01⟧",
+    "translation": "，与此同时，皮克精腾出一只手重击了你的肋骨。⟦YouSlipPastTheir:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouSlipPastTheir:01⟧ = {You slip past their defences.|∅}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.weak.0.0.1.then",
+    "original": "You slip past their defences.",
+    "translation": "你闪身穿过了它们的防线。",
+    "stage": 1,
+    "context": "例句：, as the Pixie frees one hand to punch you in the ribs. 【You slip past their defences.】\n完整句子：, as the Pixie frees one hand to punch you in the ribs. {You slip past their defences.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦YouSlipPastTheir:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.dodge.0.0.__template__",
+    "original": "The Sprite flaps its wings, and then kicks at your face. ⟦YourOwnBlowLands:01⟧",
+    "translation": "小妖精扑腾着翅膀，接着一脚踢向你的面庞。⟦YourOwnBlowLands:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YourOwnBlowLands:01⟧ = {Your own blow lands.|∅}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.dodge.0.0.1.then",
+    "original": "Your own blow lands.",
+    "translation": "你的攻击也随之命中。",
+    "stage": 1,
+    "context": "例句：The Sprite flaps its wings, and then kicks at your face. 【Your own blow lands.】\n完整句子：The Sprite flaps its wings, and then kicks at your face. {Your own blow lands.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦YourOwnBlowLands:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.defend.0.0.__template__",
+    "original": "The pair scurry quickly backwards⟦JustAsCautious:01⟧.",
+    "translation": "这对搭档迅速向后窜去⟦JustAsCautious:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦JustAsCautious:01⟧ = {, just as cautious|, almost avoiding your blow}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.defend.0.0.1.then",
+    "original": ", just as cautious",
+    "translation": "，显得同样谨慎",
+    "stage": 1,
+    "context": "例句：The pair scurry quickly backwards【, just as cautious】.\n完整句子：The pair scurry quickly backwards{, just as cautious|, almost avoiding your blow}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦JustAsCautious:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.defend.0.0.1.else",
+    "original": ", almost avoiding your blow",
+    "translation": "，险些避开了你的攻击",
+    "stage": 1,
+    "context": "例句：The pair scurry quickly backwards【, almost avoiding your blow】.\n完整句子：The pair scurry quickly backwards{, just as cautious|, almost avoiding your blow}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦JustAsCautious:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.opening.formatStrings.0.0.0.__template__",
+    "original": "The Sprite hops up onto the Pixie's shoulders, and begins to swing punches in the air! ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "小妖精跳上皮克精的肩膀，开始对着空气挥舞起拳头！⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Charge:02⟧ forward, the Sprite's wings ⟦BatteringAtTheAir:03⟧",
+    "translation": "⟦TheMonster:01⟧ 向前⟦Charge:02⟧，小妖精的翅膀⟦BatteringAtTheAir:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Charge:02⟧ = {charge|rush}\n⟦BatteringAtTheAir:03⟧ = {battering at the air|slashing out!}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0",
+    "original": "charge",
+    "translation": "发起冲锋",
+    "stage": 1,
+    "context": "例句：[The monster] 【charge】 forward, the Sprite's wings battering at the air\n完整句子：[The monster] {charge|rush} forward, the Sprite's wings {battering at the air|slashing out!}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Charge:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1",
+    "original": "rush",
+    "translation": "猛冲而去",
+    "stage": 1,
+    "context": "例句：[The monster] 【rush】 forward, the Sprite's wings battering at the air\n完整句子：[The monster] {charge|rush} forward, the Sprite's wings {battering at the air|slashing out!}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Charge:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0",
+    "original": "battering at the air",
+    "translation": "猛烈拍打着空气",
+    "stage": 1,
+    "context": "例句：[The monster] charge forward, the Sprite's wings 【battering at the air】\n完整句子：[The monster] {charge|rush} forward, the Sprite's wings {battering at the air|slashing out!}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦BatteringAtTheAir:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1",
+    "original": "slashing out!",
+    "translation": "向外划出了凌厉的弧线！",
+    "stage": 1,
+    "context": "例句：[The monster] charge forward, the Sprite's wings 【slashing out!】\n完整句子：[The monster] {charge|rush} forward, the Sprite's wings {battering at the air|slashing out!}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦BatteringAtTheAir:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.__template__",
+    "original": "⟦Long:01⟧ claws ⟦ComeFor:02⟧ your ⟦Eyes:03⟧!",
+    "translation": "⟦Long:01⟧利爪⟦ComeFor:02⟧你的⟦Eyes:03⟧！",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Long:01⟧ = {Long|Sharp}\n⟦ComeFor:02⟧ = {come for|slash at}\n⟦Eyes:03⟧ = {eyes|face}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.0.cycle.0",
+    "original": "Long",
+    "translation": "修长的",
+    "stage": 1,
+    "context": "例句：【Long】 claws come for your eyes!\n完整句子：{Long|Sharp} claws {come for|slash at} your {eyes|face}!\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Long:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.0.cycle.1",
+    "original": "Sharp",
+    "translation": "锋利的",
+    "stage": 1,
+    "context": "例句：【Sharp】 claws come for your eyes!\n完整句子：{Long|Sharp} claws {come for|slash at} your {eyes|face}!\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Long:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.cycle.0",
+    "original": "come for",
+    "translation": "直取",
+    "stage": 1,
+    "context": "例句：Long claws 【come for】 your eyes!\n完整句子：{Long|Sharp} claws {come for|slash at} your {eyes|face}!\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦ComeFor:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.cycle.1",
+    "original": "slash at",
+    "translation": "抓向",
+    "stage": 1,
+    "context": "例句：Long claws 【slash at】 your eyes!\n完整句子：{Long|Sharp} claws {come for|slash at} your {eyes|face}!\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦ComeFor:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.4.cycle.0",
+    "original": "eyes",
+    "translation": "双眼",
+    "stage": 1,
+    "context": "例句：Long claws come for your 【eyes】!\n完整句子：{Long|Sharp} claws {come for|slash at} your {eyes|face}!\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Eyes:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.4.cycle.1",
+    "original": "face",
+    "translation": "面庞",
+    "stage": 1,
+    "context": "例句：Long claws come for your 【face】!\n完整句子：{Long|Sharp} claws {come for|slash at} your {eyes|face}!\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Eyes:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.__template__",
+    "original": "The Pixie ⟦HeadButts:01⟧ your ⟦Chest:02⟧.",
+    "translation": "皮克精⟦HeadButts:01⟧你的⟦Chest:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦HeadButts:01⟧ = {head-butts|kicks}\n⟦Chest:02⟧ = {chest|leg|midriff}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.1.cycle.0",
+    "original": "head-butts",
+    "translation": "用头猛撞",
+    "stage": 1,
+    "context": "例句：The Pixie 【head-butts】 your chest.\n完整句子：The Pixie {head-butts|kicks} your {chest|leg|midriff}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.__template__\n所属槽位：⟦HeadButts:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.1.cycle.1",
+    "original": "kicks",
+    "translation": "踢向",
+    "stage": 1,
+    "context": "例句：The Pixie 【kicks】 your chest.\n完整句子：The Pixie {head-butts|kicks} your {chest|leg|midriff}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.__template__\n所属槽位：⟦HeadButts:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.3.cycle.0",
+    "original": "chest",
+    "translation": "胸口",
+    "stage": 1,
+    "context": "例句：The Pixie head-butts your 【chest】.\n完整句子：The Pixie {head-butts|kicks} your {chest|leg|midriff}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.__template__\n所属槽位：⟦Chest:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.3.cycle.1",
+    "original": "leg",
+    "translation": "腿部",
+    "stage": 1,
+    "context": "例句：The Pixie head-butts your 【leg】.\n完整句子：The Pixie {head-butts|kicks} your {chest|leg|midriff}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.__template__\n所属槽位：⟦Chest:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.3.cycle.2",
+    "original": "midriff",
+    "translation": "腹部",
+    "stage": 1,
+    "context": "例句：The Pixie head-butts your 【midriff】.\n完整句子：The Pixie {head-butts|kicks} your {chest|leg|midriff}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.__template__\n所属槽位：⟦Chest:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__",
+    "original": "The Pixie ⟦Paces:01⟧ ⟦Forward:02⟧, then ⟦Kicks:03⟧ at your ⟦Midriff:04⟧.",
+    "translation": "皮克精⟦Paces:01⟧⟦Forward:02⟧，接着⟦Kicks:03⟧你的⟦Midriff:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Paces:01⟧ = {paces|stomps}\n⟦Forward:02⟧ = {forward|over}\n⟦Kicks:03⟧ = {kicks|punches}\n⟦Midriff:04⟧ = {midriff|side|head}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.0",
+    "original": "paces",
+    "translation": "迈步",
+    "stage": 1,
+    "context": "例句：The Pixie 【paces】 forward, then kicks at your midriff.\n完整句子：The Pixie {paces|stomps} {forward|over}, then {kicks|punches} at your {midriff|side|head}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Paces:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.1",
+    "original": "stomps",
+    "translation": "重重跺着脚",
+    "stage": 1,
+    "context": "例句：The Pixie 【stomps】 forward, then kicks at your midriff.\n完整句子：The Pixie {paces|stomps} {forward|over}, then {kicks|punches} at your {midriff|side|head}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Paces:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.0",
+    "original": "forward",
+    "translation": "向前",
+    "stage": 1,
+    "context": "例句：The Pixie paces 【forward】, then kicks at your midriff.\n完整句子：The Pixie {paces|stomps} {forward|over}, then {kicks|punches} at your {midriff|side|head}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Forward:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.1",
+    "original": "over",
+    "translation": "逼近",
+    "stage": 1,
+    "context": "例句：The Pixie paces 【over】, then kicks at your midriff.\n完整句子：The Pixie {paces|stomps} {forward|over}, then {kicks|punches} at your {midriff|side|head}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Forward:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.0",
+    "original": "kicks",
+    "translation": "踢向",
+    "stage": 1,
+    "context": "例句：The Pixie paces forward, then 【kicks】 at your midriff.\n完整句子：The Pixie {paces|stomps} {forward|over}, then {kicks|punches} at your {midriff|side|head}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Kicks:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.1",
+    "original": "punches",
+    "translation": "一拳打向",
+    "stage": 1,
+    "context": "例句：The Pixie paces forward, then 【punches】 at your midriff.\n完整句子：The Pixie {paces|stomps} {forward|over}, then {kicks|punches} at your {midriff|side|head}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Kicks:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.0",
+    "original": "midriff",
+    "translation": "腹部",
+    "stage": 1,
+    "context": "例句：The Pixie paces forward, then kicks at your 【midriff】.\n完整句子：The Pixie {paces|stomps} {forward|over}, then {kicks|punches} at your {midriff|side|head}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Midriff:04⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.1",
+    "original": "side",
+    "translation": "侧腰",
+    "stage": 1,
+    "context": "例句：The Pixie paces forward, then kicks at your 【side】.\n完整句子：The Pixie {paces|stomps} {forward|over}, then {kicks|punches} at your {midriff|side|head}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Midriff:04⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.2",
+    "original": "head",
+    "translation": "脑袋",
+    "stage": 1,
+    "context": "例句：The Pixie paces forward, then kicks at your 【head】.\n完整句子：The Pixie {paces|stomps} {forward|over}, then {kicks|punches} at your {midriff|side|head}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Midriff:04⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.1.0.__template__",
+    "original": "The Sprite's wings ⟦FlashBackAndForth:01⟧.",
+    "translation": "小妖精的翅膀⟦FlashBackAndForth:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦FlashBackAndForth:01⟧ = {flash back and forth in your face|flutter and flash}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.1.0.1.cycle.0",
+    "original": "flash back and forth in your face",
+    "translation": "在你脸前来回闪动",
+    "stage": 1,
+    "context": "例句：The Sprite's wings 【flash back and forth in your face】.\n完整句子：The Sprite's wings {flash back and forth in your face|flutter and flash}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦FlashBackAndForth:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.1.0.1.cycle.1",
+    "original": "flutter and flash",
+    "translation": "扑腾闪烁着",
+    "stage": 1,
+    "context": "例句：The Sprite's wings 【flutter and flash】.\n完整句子：The Sprite's wings {flash back and forth in your face|flutter and flash}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦FlashBackAndForth:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.__template__",
+    "original": "The Pixie ⟦Swings:01⟧ a ⟦Quick:02⟧ punch⟦WhileTheSpriteKicks:03⟧.",
+    "translation": "皮克精⟦Swings:01⟧一记⟦Quick:02⟧猛拳⟦WhileTheSpriteKicks:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Swings:01⟧ = {swings|throws}\n⟦Quick:02⟧ = {quick|hefty}\n⟦WhileTheSpriteKicks:03⟧ = {, while the Sprite kicks at you|∅}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.1.cycle.0",
+    "original": "swings",
+    "translation": "挥出",
+    "stage": 1,
+    "context": "例句：The Pixie 【swings】 a quick punch, while the Sprite kicks at you.\n完整句子：The Pixie {swings|throws} a {quick|hefty} punch{, while the Sprite kicks at you|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Swings:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.1.cycle.1",
+    "original": "throws",
+    "translation": "打出",
+    "stage": 1,
+    "context": "例句：The Pixie 【throws】 a quick punch, while the Sprite kicks at you.\n完整句子：The Pixie {swings|throws} a {quick|hefty} punch{, while the Sprite kicks at you|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Swings:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.3.cycle.0",
+    "original": "quick",
+    "translation": "迅疾的",
+    "stage": 1,
+    "context": "例句：The Pixie swings a 【quick】 punch, while the Sprite kicks at you.\n完整句子：The Pixie {swings|throws} a {quick|hefty} punch{, while the Sprite kicks at you|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Quick:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.3.cycle.1",
+    "original": "hefty",
+    "translation": "沉重的",
+    "stage": 1,
+    "context": "例句：The Pixie swings a 【hefty】 punch, while the Sprite kicks at you.\n完整句子：The Pixie {swings|throws} a {quick|hefty} punch{, while the Sprite kicks at you|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Quick:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.5.sequence.0",
+    "original": ", while the Sprite kicks at you",
+    "translation": "，同时小妖精也朝你踢来",
+    "stage": 1,
+    "context": "例句：The Pixie swings a quick punch【, while the Sprite kicks at you】.\n完整句子：The Pixie {swings|throws} a {quick|hefty} punch{, while the Sprite kicks at you|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦WhileTheSpriteKicks:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__",
+    "original": "The Sprite ⟦Flutters:01⟧ its ⟦WingsTryingToCatch:02⟧.",
+    "translation": "小妖精⟦Flutters:01⟧它的⟦WingsTryingToCatch:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Flutters:01⟧ = {flutters|flickers}\n⟦WingsTryingToCatch:02⟧ = {wings, trying to catch you with their sharp tips|sharp-tipped wings}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.0",
+    "original": "flutters",
+    "translation": "扑腾着",
+    "stage": 1,
+    "context": "例句：The Sprite 【flutters】 its wings, trying to catch you with their sharp tips.\n完整句子：The Sprite {flutters|flickers} its {wings, trying to catch you with their sharp tips|sharp-tipped wings}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Flutters:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.1",
+    "original": "flickers",
+    "translation": "快速闪动着",
+    "stage": 1,
+    "context": "例句：The Sprite 【flickers】 its wings, trying to catch you with their sharp tips.\n完整句子：The Sprite {flutters|flickers} its {wings, trying to catch you with their sharp tips|sharp-tipped wings}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Flutters:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0",
+    "original": "wings, trying to catch you with their sharp tips",
+    "translation": "翅膀，试图用锋利的翼尖划伤你",
+    "stage": 1,
+    "context": "例句：The Sprite flutters its 【wings, trying to catch you with their sharp tips】.\n完整句子：The Sprite {flutters|flickers} its {wings, trying to catch you with their sharp tips|sharp-tipped wings}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦WingsTryingToCatch:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1",
+    "original": "sharp-tipped wings",
+    "translation": "尖锐的翅膀",
+    "stage": 1,
+    "context": "例句：The Sprite flutters its 【sharp-tipped wings】.\n完整句子：The Sprite {flutters|flickers} its {wings, trying to catch you with their sharp tips|sharp-tipped wings}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦WingsTryingToCatch:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.1.0.__template__",
+    "original": "The Pixie ⟦ThrowsAHandfulOf:01⟧.",
+    "translation": "皮克精⟦ThrowsAHandfulOf:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ThrowsAHandfulOf:01⟧ = {throws a handful of dust at your eyes|spits at you as he punches}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.1.0.1.cycle.0",
+    "original": "throws a handful of dust at your eyes",
+    "translation": "朝你的眼睛扬了一把尘土",
+    "stage": 1,
+    "context": "例句：The Pixie 【throws a handful of dust at your eyes】.\n完整句子：The Pixie {throws a handful of dust at your eyes|spits at you as he punches}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦ThrowsAHandfulOf:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.1.0.1.cycle.1",
+    "original": "spits at you as he punches",
+    "translation": "在挥拳的同时向你吐口水",
+    "stage": 1,
+    "context": "例句：The Pixie 【spits at you as he punches】.\n完整句子：The Pixie {throws a handful of dust at your eyes|spits at you as he punches}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦ThrowsAHandfulOf:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__",
+    "original": "The two creatures ⟦ShuffleBackAcrossThe:01⟧.",
+    "translation": "这两个小怪物⟦ShuffleBackAcrossThe:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ShuffleBackAcrossThe:01⟧ = {shuffle back across the ring|retreat}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.0",
+    "original": "shuffle back across the ring",
+    "translation": "拖着脚步退到了擂台另一边",
+    "stage": 1,
+    "context": "例句：The two creatures 【shuffle back across the ring】.\n完整句子：The two creatures {shuffle back across the ring|retreat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ShuffleBackAcrossThe:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.1",
+    "original": "retreat",
+    "translation": "向后退去",
+    "stage": 1,
+    "context": "例句：The two creatures 【retreat】.\n完整句子：The two creatures {shuffle back across the ring|retreat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ShuffleBackAcrossThe:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__",
+    "original": "The Pixie paces backwards⟦AndTheSpriteStruggles:01⟧.",
+    "translation": "皮克精向后退步⟦AndTheSpriteStruggles:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦AndTheSpriteStruggles:01⟧ = {, and the Sprite struggles to keep its balance|∅}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.sequence.0",
+    "original": ", and the Sprite struggles to keep its balance",
+    "translation": "，而小妖精则努力保持着平衡",
+    "stage": 1,
+    "context": "例句：The Pixie paces backwards【, and the Sprite struggles to keep its balance】.\n完整句子：The Pixie paces backwards{, and the Sprite struggles to keep its balance|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦AndTheSpriteStruggles:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.2.0.__template__",
+    "original": "The Sprite covers itself with its wings. ⟦CowardHissesThePixie:01⟧",
+    "translation": "小妖精用翅膀护住了自己。⟦CowardHissesThePixie:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦CowardHissesThePixie:01⟧ = {'Coward,' hisses the Pixie.|∅}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.2.0.1.sequence.0",
+    "original": "'Coward,' hisses the Pixie.",
+    "translation": "“胆小鬼，”皮克精低声骂道。",
+    "stage": 1,
+    "context": "例句：The Sprite covers itself with its wings. 【'Coward,' hisses the Pixie.】\n完整句子：The Sprite covers itself with its wings. {'Coward,' hisses the Pixie.|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.2.0.__template__\n所属槽位：⟦CowardHissesThePixie:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.0.0.0.__template__",
+    "original": "You ⟦DropYourGuardDown:01⟧. ⟦MONSTERTEXT:02⟧",
+    "translation": "你⟦DropYourGuardDown:01⟧。 ⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦DropYourGuardDown:01⟧ = {drop your {guard|weight} down low|crouch, expecting attack}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0.__template__",
+    "original": "drop your ⟦Guard:01⟧ down low",
+    "translation": "压低了⟦Guard:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Guard:01⟧ = {guard|weight}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0.1.cycle.0",
+    "original": "guard",
+    "translation": "防卫架势",
+    "stage": 1,
+    "context": "例句：You drop your 【guard】 down low. [MONSTER TEXT]\n完整句子：You {drop your {guard|weight} down low|crouch, expecting attack}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0.__template__\n所属槽位：⟦Guard:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0.1.cycle.1",
+    "original": "weight",
+    "translation": "重心",
+    "stage": 1,
+    "context": "例句：You drop your 【weight】 down low. [MONSTER TEXT]\n完整句子：You {drop your {guard|weight} down low|crouch, expecting attack}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0.__template__\n所属槽位：⟦Guard:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1",
+    "original": "crouch, expecting attack",
+    "translation": "蹲下身子，准备迎接攻击",
+    "stage": 1,
+    "context": "例句：You 【crouch, expecting attack】. [MONSTER TEXT]\n完整句子：You {drop your {guard|weight} down low|crouch, expecting attack}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦DropYourGuardDown:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.1.0.0.__template__",
+    "original": "You keep your fists raised⟦ExpectingToBeRushed:01⟧. ⟦MONSTERTEXT:02⟧",
+    "translation": "你保持双拳高举⟦ExpectingToBeRushed:01⟧。 ⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ExpectingToBeRushed:01⟧ = {,expecting to be rushed|not liking the look in the Sprite's eyes|∅}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.1.0.0.1.sequence.0",
+    "original": ",expecting to be rushed",
+    "translation": "，预料到对方会扑过来",
+    "stage": 1,
+    "context": "例句：You keep your fists raised【,expecting to be rushed】. [MONSTER TEXT]\n完整句子：You keep your fists raised{,expecting to be rushed|not liking the look in the Sprite's eyes|∅}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦ExpectingToBeRushed:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.1.0.0.1.sequence.1",
+    "original": "not liking the look in the Sprite's eyes",
+    "translation": "，觉得小妖精的眼神来者不善",
+    "stage": 1,
+    "context": "例句：You keep your fists raised【not liking the look in the Sprite's eyes】. [MONSTER TEXT]\n完整句子：You keep your fists raised{,expecting to be rushed|not liking the look in the Sprite's eyes|∅}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦ExpectingToBeRushed:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.2.0.0.__template__",
+    "original": "Your heart is ⟦Hammering:01⟧. ⟦YouStayTense:02⟧  ⟦MONSTERTEXT:03⟧",
+    "translation": "你的心脏正在⟦Hammering:01⟧。⟦YouStayTense:02⟧ ⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Hammering:01⟧ = {hammering|pounding}\n⟦YouStayTense:02⟧ = {You stay tense.|∅}\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0",
+    "original": "hammering",
+    "translation": "狂跳",
+    "stage": 1,
+    "context": "例句：Your heart is 【hammering】. You stay tense.  [MONSTER TEXT]\n完整句子：Your heart is {hammering|pounding}. {You stay tense.|∅}  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦Hammering:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1",
+    "original": "pounding",
+    "translation": "砰砰作响",
+    "stage": 1,
+    "context": "例句：Your heart is 【pounding】. You stay tense.  [MONSTER TEXT]\n完整句子：Your heart is {hammering|pounding}. {You stay tense.|∅}  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦Hammering:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0",
+    "original": "You stay tense.",
+    "translation": "你神经紧绷。",
+    "stage": 1,
+    "context": "例句：Your heart is hammering. 【You stay tense.】  [MONSTER TEXT]\n完整句子：Your heart is {hammering|pounding}. {You stay tense.|∅}  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦YouStayTense:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__",
+    "original": ", ⟦SwingingHardAt:01⟧ the ⟦Sprite:02⟧.",
+    "translation": "，⟦SwingingHardAt:01⟧⟦Sprite:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦SwingingHardAt:01⟧ = {{swinging|punching} {hard|quickly|powerfully} at|{charge|rush} {forward at|towards}}\n⟦Sprite:02⟧ = {Sprite|Pixie}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.__template__",
+    "original": "⟦Swinging:01⟧ ⟦Hard:02⟧ at",
+    "translation": "⟦Hard:02⟧⟦Swinging:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Swinging:01⟧ = {swinging|punching}\n⟦Hard:02⟧ = {hard|quickly|powerfully}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.0.cycle.0",
+    "original": "swinging",
+    "translation": "挥拳砸向",
+    "stage": 1,
+    "context": "例句：, 【swinging】 hard at the Sprite.\n完整句子：, {{swinging|punching} {hard|quickly|powerfully} at|charge|rush} {forward at|towards} the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.__template__\n所属槽位：⟦Swinging:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.0.cycle.1",
+    "original": "punching",
+    "translation": "重击",
+    "stage": 1,
+    "context": "例句：, 【punching】 hard at the Sprite.\n完整句子：, {{swinging|punching} {hard|quickly|powerfully} at|charge|rush} {forward at|towards} the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.__template__\n所属槽位：⟦Swinging:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.2.cycle.0",
+    "original": "hard",
+    "translation": "凶狠地",
+    "stage": 1,
+    "context": "例句：, swinging 【hard】 at the Sprite.\n完整句子：, {{swinging|punching} {hard|quickly|powerfully} at|charge|rush} {forward at|towards} the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.__template__\n所属槽位：⟦Hard:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.2.cycle.1",
+    "original": "quickly",
+    "translation": "迅速地",
+    "stage": 1,
+    "context": "例句：, swinging 【quickly】 at the Sprite.\n完整句子：, {{swinging|punching} {hard|quickly|powerfully} at|charge|rush} {forward at|towards} the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.__template__\n所属槽位：⟦Hard:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.2.cycle.2",
+    "original": "powerfully",
+    "translation": "强力地",
+    "stage": 1,
+    "context": "例句：, swinging 【powerfully】 at the Sprite.\n完整句子：, {{swinging|punching} {hard|quickly|powerfully} at|charge|rush} {forward at|towards} the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.__template__\n所属槽位：⟦Hard:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.__template__",
+    "original": "⟦Charge:01⟧ ⟦ForwardAt:02⟧",
+    "translation": "⟦Charge:01⟧，⟦ForwardAt:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Charge:01⟧ = {charge|rush}\n⟦ForwardAt:02⟧ = {forward at|towards}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.0.cycle.0",
+    "original": "charge",
+    "translation": "发起冲锋",
+    "stage": 1,
+    "context": "例句：, 【charge】 forward at the Sprite.\n完整句子：, {{swinging|punching} {hard|quickly|powerfully} at|charge|rush} {forward at|towards} the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.__template__\n所属槽位：⟦Charge:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.0.cycle.1",
+    "original": "rush",
+    "translation": "向前猛冲",
+    "stage": 1,
+    "context": "例句：, 【rush】 forward at the Sprite.\n完整句子：, {{swinging|punching} {hard|quickly|powerfully} at|charge|rush} {forward at|towards} the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.__template__\n所属槽位：⟦Charge:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.2.cycle.0",
+    "original": "forward at",
+    "translation": "直扑",
+    "stage": 1,
+    "context": "例句：, charge 【forward at】 the Sprite.\n完整句子：, {{swinging|punching} {hard|quickly|powerfully} at|charge|rush} {forward at|towards} the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.__template__\n所属槽位：⟦ForwardAt:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.2.cycle.1",
+    "original": "towards",
+    "translation": "直取",
+    "stage": 1,
+    "context": "例句：, charge 【towards】 the Sprite.\n完整句子：, {{swinging|punching} {hard|quickly|powerfully} at|charge|rush} {forward at|towards} the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.__template__\n所属槽位：⟦ForwardAt:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0",
+    "original": "Sprite",
+    "translation": "小妖精",
+    "stage": 1,
+    "context": "例句：, swinging hard at the 【Sprite】.\n完整句子：, {{swinging|punching} {hard|quickly|powerfully} at|charge|rush} {forward at|towards} the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Sprite:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1",
+    "original": "Pixie",
+    "translation": "皮克精",
+    "stage": 1,
+    "context": "例句：, swinging hard at the 【Pixie】.\n完整句子：, {{swinging|punching} {hard|quickly|powerfully} at|charge|rush} {forward at|towards} the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Sprite:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__",
+    "original": ", ⟦Hurling:01⟧ a ⟦MediumPunch:02⟧ at the ⟦Sprite:03⟧.",
+    "translation": "，向着⟦Sprite:03⟧⟦Hurling:01⟧一记⟦MediumPunch:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Hurling:01⟧ = {hurling|swinging}\n⟦MediumPunch:02⟧ = {medium punch|strong blow}\n⟦Sprite:03⟧ = {Sprite|Pixie}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0",
+    "original": "hurling",
+    "translation": "砸出",
+    "stage": 1,
+    "context": "例句：, 【hurling】 a medium punch at the Sprite.\n完整句子：, {hurling|swinging} a {medium punch|strong blow} at the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Hurling:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1",
+    "original": "swinging",
+    "translation": "挥出",
+    "stage": 1,
+    "context": "例句：, 【swinging】 a medium punch at the Sprite.\n完整句子：, {hurling|swinging} a {medium punch|strong blow} at the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Hurling:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0",
+    "original": "medium punch",
+    "translation": "中等力度的刺拳",
+    "stage": 1,
+    "context": "例句：, hurling a 【medium punch】 at the Sprite.\n完整句子：, {hurling|swinging} a {medium punch|strong blow} at the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦MediumPunch:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.1",
+    "original": "strong blow",
+    "translation": "强力的猛击",
+    "stage": 1,
+    "context": "例句：, hurling a 【strong blow】 at the Sprite.\n完整句子：, {hurling|swinging} a {medium punch|strong blow} at the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦MediumPunch:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.0",
+    "original": "Sprite",
+    "translation": "小妖精",
+    "stage": 1,
+    "context": "例句：, hurling a medium punch at the 【Sprite】.\n完整句子：, {hurling|swinging} a {medium punch|strong blow} at the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Sprite:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1",
+    "original": "Pixie",
+    "translation": "皮克精",
+    "stage": 1,
+    "context": "例句：, hurling a medium punch at the 【Pixie】.\n完整句子：, {hurling|swinging} a {medium punch|strong blow} at the {Sprite|Pixie}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Sprite:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "A ⟦QuickKick:01⟧ makes the ⟦Sprite:02⟧ ⟦StaggerAndAlmostFall:03⟧.",
+    "translation": "一记⟦QuickKick:01⟧让⟦Sprite:02⟧⟦StaggerAndAlmostFall:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦QuickKick:01⟧ = {quick kick|light jab}\n⟦Sprite:02⟧ = {Sprite|Pixie}\n⟦StaggerAndAlmostFall:03⟧ = {stagger and almost fall|stumble}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0",
+    "original": "quick kick",
+    "translation": "快速的踢击",
+    "stage": 1,
+    "context": "例句：A 【quick kick】 makes the Sprite stagger and almost fall.\n完整句子：A {quick kick|light jab} makes the {Sprite|Pixie} {stagger and almost fall|stumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦QuickKick:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1",
+    "original": "light jab",
+    "translation": "轻巧的刺拳",
+    "stage": 1,
+    "context": "例句：A 【light jab】 makes the Sprite stagger and almost fall.\n完整句子：A {quick kick|light jab} makes the {Sprite|Pixie} {stagger and almost fall|stumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦QuickKick:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0",
+    "original": "Sprite",
+    "translation": "小妖精",
+    "stage": 1,
+    "context": "例句：A quick kick makes the 【Sprite】 stagger and almost fall.\n完整句子：A {quick kick|light jab} makes the {Sprite|Pixie} {stagger and almost fall|stumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Sprite:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1",
+    "original": "Pixie",
+    "translation": "皮克精",
+    "stage": 1,
+    "context": "例句：A quick kick makes the 【Pixie】 stagger and almost fall.\n完整句子：A {quick kick|light jab} makes the {Sprite|Pixie} {stagger and almost fall|stumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Sprite:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0",
+    "original": "stagger and almost fall",
+    "translation": "踉跄着险些摔倒",
+    "stage": 1,
+    "context": "例句：A quick kick makes the Sprite 【stagger and almost fall】.\n完整句子：A {quick kick|light jab} makes the {Sprite|Pixie} {stagger and almost fall|stumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦StaggerAndAlmostFall:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1",
+    "original": "stumble",
+    "translation": "跌撞了一下",
+    "stage": 1,
+    "context": "例句：A quick kick makes the Sprite 【stumble】.\n完整句子：A {quick kick|light jab} makes the {Sprite|Pixie} {stagger and almost fall|stumble}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦StaggerAndAlmostFall:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": ", who has left himself ⟦Open:01⟧|who tries to ⟦RushYou:02⟧, but he ⟦Stumbles:03⟧.",
+    "translation": "，让他陷入了⟦Open:01⟧的境地|他本试图⟦RushYou:02⟧，自己却⟦Stumbles:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Open:01⟧ = {open|vulnerable}\n⟦RushYou:02⟧ = {rush you|charge at you}\n⟦Stumbles:03⟧ = {stumbles|falls}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0",
+    "original": "open",
+    "translation": "空门大开",
+    "stage": 1,
+    "context": "例句：, who has left himself 【open】|who tries to rush you, but he stumbles.\n完整句子：, who has left himself {open|vulnerable}|who tries to {rush you|charge at you}, but he {stumbles|falls}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Open:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1",
+    "original": "vulnerable",
+    "translation": "破绽百出",
+    "stage": 1,
+    "context": "例句：, who has left himself 【vulnerable】|who tries to rush you, but he stumbles.\n完整句子：, who has left himself {open|vulnerable}|who tries to {rush you|charge at you}, but he {stumbles|falls}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Open:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0",
+    "original": "rush you",
+    "translation": "向你猛扑",
+    "stage": 1,
+    "context": "例句：, who has left himself open|who tries to 【rush you】, but he stumbles.\n完整句子：, who has left himself {open|vulnerable}|who tries to {rush you|charge at you}, but he {stumbles|falls}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦RushYou:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1",
+    "original": "charge at you",
+    "translation": "向你冲锋",
+    "stage": 1,
+    "context": "例句：, who has left himself open|who tries to 【charge at you】, but he stumbles.\n完整句子：, who has left himself {open|vulnerable}|who tries to {rush you|charge at you}, but he {stumbles|falls}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦RushYou:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.0",
+    "original": "stumbles",
+    "translation": "跌撞了一下",
+    "stage": 1,
+    "context": "例句：, who has left himself open|who tries to rush you, but he 【stumbles】.\n完整句子：, who has left himself {open|vulnerable}|who tries to {rush you|charge at you}, but he {stumbles|falls}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Stumbles:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.1",
+    "original": "falls",
+    "translation": "摔倒了",
+    "stage": 1,
+    "context": "例句：, who has left himself open|who tries to rush you, but he 【falls】.\n完整句子：, who has left himself {open|vulnerable}|who tries to {rush you|charge at you}, but he {stumbles|falls}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Stumbles:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__",
+    "original": "He ⟦Stumbles:01⟧ ⟦Sideways:02⟧, his own ⟦Attack:03⟧ thrown ⟦Overcome:04⟧. ",
+    "translation": "他向⟦Sideways:02⟧⟦Stumbles:01⟧了一下，他自己的⟦Attack:03⟧被打得⟦Overcome:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Stumbles:01⟧ = {stumbles|staggers}\n⟦Sideways:02⟧ = {sideways|to one side}\n⟦Attack:03⟧ = {attack|charge}\n⟦Overcome:04⟧ = {overcome|off the one side}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.0",
+    "original": "stumbles",
+    "translation": "跌撞",
+    "stage": 1,
+    "context": "例句：He 【stumbles】 sideways, his own attack thrown overcome. \n完整句子：He {stumbles|staggers} {sideways|to one side}, his own {attack|charge} thrown {overcome|off the one side}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Stumbles:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.1",
+    "original": "staggers",
+    "translation": "踉跄",
+    "stage": 1,
+    "context": "例句：He 【staggers】 sideways, his own attack thrown overcome. \n完整句子：He {stumbles|staggers} {sideways|to one side}, his own {attack|charge} thrown {overcome|off the one side}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Stumbles:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.0",
+    "original": "sideways",
+    "translation": "侧面",
+    "stage": 1,
+    "context": "例句：He stumbles 【sideways】, his own attack thrown overcome. \n完整句子：He {stumbles|staggers} {sideways|to one side}, his own {attack|charge} thrown {overcome|off the one side}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Sideways:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.1",
+    "original": "to one side",
+    "translation": "一侧",
+    "stage": 1,
+    "context": "例句：He stumbles 【to one side】, his own attack thrown overcome. \n完整句子：He {stumbles|staggers} {sideways|to one side}, his own {attack|charge} thrown {overcome|off the one side}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Sideways:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0",
+    "original": "attack",
+    "translation": "攻击",
+    "stage": 1,
+    "context": "例句：He stumbles sideways, his own 【attack】 thrown overcome. \n完整句子：He {stumbles|staggers} {sideways|to one side}, his own {attack|charge} thrown {overcome|off the one side}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Attack:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.1",
+    "original": "charge",
+    "translation": "冲锋",
+    "stage": 1,
+    "context": "例句：He stumbles sideways, his own 【charge】 thrown overcome. \n完整句子：He {stumbles|staggers} {sideways|to one side}, his own {attack|charge} thrown {overcome|off the one side}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Attack:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.cycle.0",
+    "original": "overcome",
+    "translation": "溃散",
+    "stage": 1,
+    "context": "例句：He stumbles sideways, his own attack thrown 【overcome】. \n完整句子：He {stumbles|staggers} {sideways|to one side}, his own {attack|charge} thrown {overcome|off the one side}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Overcome:04⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.cycle.1",
+    "original": "off the one side",
+    "translation": "偏向了一侧",
+    "stage": 1,
+    "context": "例句：He stumbles sideways, his own attack thrown 【off the one side】. \n完整句子：He {stumbles|staggers} {sideways|to one side}, his own {attack|charge} thrown {overcome|off the one side}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Overcome:04⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": "The Sprite ⟦HasItsWingsWide:01⟧, and the ⟦Punch:02⟧ ⟦LandsHome:03⟧.",
+    "translation": "小妖精⟦HasItsWingsWide:01⟧，这一记⟦Punch:02⟧⟦LandsHome:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦HasItsWingsWide:01⟧ = {has its wings wide|is open}\n⟦Punch:02⟧ = {punch|blow}\n⟦LandsHome:03⟧ = {{lands|hits} home|connects}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0",
+    "original": "has its wings wide",
+    "translation": "翅膀大开",
+    "stage": 1,
+    "context": "例句：The Sprite 【has its wings wide】, and the punch lands home.\n完整句子：The Sprite {has its wings wide|is open}, and the {punch|blow} {{lands|hits} home|connects}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦HasItsWingsWide:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1",
+    "original": "is open",
+    "translation": "空门大开",
+    "stage": 1,
+    "context": "例句：The Sprite 【is open】, and the punch lands home.\n完整句子：The Sprite {has its wings wide|is open}, and the {punch|blow} {{lands|hits} home|connects}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦HasItsWingsWide:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0",
+    "original": "punch",
+    "translation": "挥拳",
+    "stage": 1,
+    "context": "例句：The Sprite has its wings wide, and the 【punch】 lands home.\n完整句子：The Sprite {has its wings wide|is open}, and the {punch|blow} {{lands|hits} home|connects}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Punch:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1",
+    "original": "blow",
+    "translation": "猛击",
+    "stage": 1,
+    "context": "例句：The Sprite has its wings wide, and the 【blow】 lands home.\n完整句子：The Sprite {has its wings wide|is open}, and the {punch|blow} {{lands|hits} home|connects}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Punch:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.__template__",
+    "original": "⟦Lands:01⟧ home",
+    "translation": "⟦Lands:01⟧要害",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Lands:01⟧ = {lands|hits}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.0.cycle.0",
+    "original": "lands",
+    "translation": "正中",
+    "stage": 1,
+    "context": "例句：The Sprite has its wings wide, and the punch 【lands】 home.\n完整句子：The Sprite {has its wings wide|is open}, and the {punch|blow} {{lands|hits} home|connects}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.__template__\n所属槽位：⟦Lands:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.0.cycle.1",
+    "original": "hits",
+    "translation": "击中",
+    "stage": 1,
+    "context": "例句：The Sprite has its wings wide, and the punch 【hits】 home.\n完整句子：The Sprite {has its wings wide|is open}, and the {punch|blow} {{lands|hits} home|connects}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.__template__\n所属槽位：⟦Lands:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1",
+    "original": "connects",
+    "translation": "结结实实地打中了",
+    "stage": 1,
+    "context": "例句：The Sprite has its wings wide, and the punch 【connects】.\n完整句子：The Sprite {has its wings wide|is open}, and the {punch|blow} {{lands|hits} home|connects}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LandsHome:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__",
+    "original": "The ⟦FlutteringOfSpriteS:01⟧ wings cannot ⟦Protect:02⟧ them.",
+    "translation": "⟦FlutteringOfSpriteS:01⟧翅膀无法⟦Protect:02⟧它们。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦FlutteringOfSpriteS:01⟧ = {fluttering of Sprite's|open}\n⟦Protect:02⟧ = {protect|cover}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.0",
+    "original": "fluttering of Sprite's",
+    "translation": "小妖精扑腾的",
+    "stage": 1,
+    "context": "例句：The 【fluttering of Sprite's】 wings cannot protect them.\n完整句子：The {fluttering of Sprite's|open} wings cannot {protect|cover} them.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦FlutteringOfSpriteS:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.1",
+    "original": "open",
+    "translation": "大张的",
+    "stage": 1,
+    "context": "例句：The 【open】 wings cannot protect them.\n完整句子：The {fluttering of Sprite's|open} wings cannot {protect|cover} them.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦FlutteringOfSpriteS:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.0",
+    "original": "protect",
+    "translation": "保护",
+    "stage": 1,
+    "context": "例句：The fluttering of Sprite's wings cannot 【protect】 them.\n完整句子：The {fluttering of Sprite's|open} wings cannot {protect|cover} them.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Protect:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.1",
+    "original": "cover",
+    "translation": "掩护",
+    "stage": 1,
+    "context": "例句：The fluttering of Sprite's wings cannot 【cover】 them.\n完整句子：The {fluttering of Sprite's|open} wings cannot {protect|cover} them.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Protect:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__",
+    "original": "They ⟦Hurry:01⟧ ⟦Backwards:02⟧ ⟦ToKeepThemselvesProtected:03⟧.",
+    "translation": "它们向⟦Backwards:02⟧⟦Hurry:01⟧，⟦ToKeepThemselvesProtected:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Hurry:01⟧ = {hurry|move|shift}\n⟦Backwards:02⟧ = {backwards|away}\n⟦ToKeepThemselvesProtected:03⟧ = {to keep themselves {protected|covered}|out of your reach}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0",
+    "original": "hurry",
+    "translation": "急忙退去",
+    "stage": 1,
+    "context": "例句：They 【hurry】 backwards to keep themselves protected.\n完整句子：They {hurry|move|shift} {backwards|away} {to keep themselves {protected|covered}|out of your reach}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Hurry:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.1",
+    "original": "move",
+    "translation": "移动",
+    "stage": 1,
+    "context": "例句：They 【move】 backwards to keep themselves protected.\n完整句子：They {hurry|move|shift} {backwards|away} {to keep themselves {protected|covered}|out of your reach}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Hurry:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.2",
+    "original": "shift",
+    "translation": "挪步",
+    "stage": 1,
+    "context": "例句：They 【shift】 backwards to keep themselves protected.\n完整句子：They {hurry|move|shift} {backwards|away} {to keep themselves {protected|covered}|out of your reach}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Hurry:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0",
+    "original": "backwards",
+    "translation": "后方",
+    "stage": 1,
+    "context": "例句：They hurry 【backwards】 to keep themselves protected.\n完整句子：They {hurry|move|shift} {backwards|away} {to keep themselves {protected|covered}|out of your reach}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Backwards:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1",
+    "original": "away",
+    "translation": "远处",
+    "stage": 1,
+    "context": "例句：They hurry 【away】 to keep themselves protected.\n完整句子：They {hurry|move|shift} {backwards|away} {to keep themselves {protected|covered}|out of your reach}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Backwards:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0.__template__",
+    "original": "to keep themselves ⟦Protected:01⟧",
+    "translation": "以⟦Protected:01⟧好自己",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Protected:01⟧ = {protected|covered}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0.1.cycle.0",
+    "original": "protected",
+    "translation": "保护",
+    "stage": 1,
+    "context": "例句：They hurry backwards to keep themselves 【protected】.\n完整句子：They {hurry|move|shift} {backwards|away} {to keep themselves {protected|covered}|out of your reach}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0.__template__\n所属槽位：⟦Protected:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0.1.cycle.1",
+    "original": "covered",
+    "translation": "掩护",
+    "stage": 1,
+    "context": "例句：They hurry backwards to keep themselves 【covered】.\n完整句子：They {hurry|move|shift} {backwards|away} {to keep themselves {protected|covered}|out of your reach}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0.__template__\n所属槽位：⟦Protected:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.1",
+    "original": "out of your reach",
+    "translation": "躲开你的攻击范围",
+    "stage": 1,
+    "context": "例句：They hurry backwards 【out of your reach】.\n完整句子：They {hurry|move|shift} {backwards|away} {to keep themselves {protected|covered}|out of your reach}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ToKeepThemselvesProtected:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__",
+    "original": "⟦Moving:01⟧ ⟦BackwardsQuickly:02⟧ across the ⟦Dirt:03⟧, the ⟦Pair:04⟧ ⟦Escape:05⟧ ⟦MostOf:06⟧ your ⟦Blow:07⟧.",
+    "translation": "⟦BackwardsQuickly:02⟧⟦Moving:01⟧穿过⟦Dirt:03⟧，这⟦Pair:04⟧⟦Escape:05⟧你⟦Blow:07⟧⟦MostOf:06⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Moving:01⟧ = {Moving|Shifting}\n⟦BackwardsQuickly:02⟧ = {backwards quickly|away}\n⟦Dirt:03⟧ = {dirt|ring}\n⟦Pair:04⟧ = {pair|two creatures}\n⟦Escape:05⟧ = {escape|survive}\n⟦MostOf:06⟧ = {most of|∅}\n⟦Blow:07⟧ = {blow|attack}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.0.cycle.0",
+    "original": "Moving",
+    "translation": "移动",
+    "stage": 1,
+    "context": "例句：【Moving】 backwards quickly across the dirt, the pair escape most of your blow.\n完整句子：{Moving|Shifting} {backwards quickly|away} across the {dirt|ring}, the {pair|two creatures} {escape|survive} {most of|∅} your {blow|attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Moving:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.0.cycle.1",
+    "original": "Shifting",
+    "translation": "挪步",
+    "stage": 1,
+    "context": "例句：【Shifting】 backwards quickly across the dirt, the pair escape most of your blow.\n完整句子：{Moving|Shifting} {backwards quickly|away} across the {dirt|ring}, the {pair|two creatures} {escape|survive} {most of|∅} your {blow|attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Moving:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.cycle.0",
+    "original": "backwards quickly",
+    "translation": "迅速向后",
+    "stage": 1,
+    "context": "例句：Moving 【backwards quickly】 across the dirt, the pair escape most of your blow.\n完整句子：{Moving|Shifting} {backwards quickly|away} across the {dirt|ring}, the {pair|two creatures} {escape|survive} {most of|∅} your {blow|attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦BackwardsQuickly:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.cycle.1",
+    "original": "away",
+    "translation": "向远处",
+    "stage": 1,
+    "context": "例句：Moving 【away】 across the dirt, the pair escape most of your blow.\n完整句子：{Moving|Shifting} {backwards quickly|away} across the {dirt|ring}, the {pair|two creatures} {escape|survive} {most of|∅} your {blow|attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦BackwardsQuickly:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.4.cycle.0",
+    "original": "dirt",
+    "translation": "泥地",
+    "stage": 1,
+    "context": "例句：Moving backwards quickly across the 【dirt】, the pair escape most of your blow.\n完整句子：{Moving|Shifting} {backwards quickly|away} across the {dirt|ring}, the {pair|two creatures} {escape|survive} {most of|∅} your {blow|attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Dirt:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.4.cycle.1",
+    "original": "ring",
+    "translation": "擂台",
+    "stage": 1,
+    "context": "例句：Moving backwards quickly across the 【ring】, the pair escape most of your blow.\n完整句子：{Moving|Shifting} {backwards quickly|away} across the {dirt|ring}, the {pair|two creatures} {escape|survive} {most of|∅} your {blow|attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Dirt:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.cycle.0",
+    "original": "pair",
+    "translation": "一对搭档",
+    "stage": 1,
+    "context": "例句：Moving backwards quickly across the dirt, the 【pair】 escape most of your blow.\n完整句子：{Moving|Shifting} {backwards quickly|away} across the {dirt|ring}, the {pair|two creatures} {escape|survive} {most of|∅} your {blow|attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Pair:04⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.cycle.1",
+    "original": "two creatures",
+    "translation": "两个怪物",
+    "stage": 1,
+    "context": "例句：Moving backwards quickly across the dirt, the 【two creatures】 escape most of your blow.\n完整句子：{Moving|Shifting} {backwards quickly|away} across the {dirt|ring}, the {pair|two creatures} {escape|survive} {most of|∅} your {blow|attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Pair:04⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.8.cycle.0",
+    "original": "escape",
+    "translation": "躲过了",
+    "stage": 1,
+    "context": "例句：Moving backwards quickly across the dirt, the pair 【escape】 most of your blow.\n完整句子：{Moving|Shifting} {backwards quickly|away} across the {dirt|ring}, the {pair|two creatures} {escape|survive} {most of|∅} your {blow|attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Escape:05⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.8.cycle.1",
+    "original": "survive",
+    "translation": "扛过了",
+    "stage": 1,
+    "context": "例句：Moving backwards quickly across the dirt, the pair 【survive】 most of your blow.\n完整句子：{Moving|Shifting} {backwards quickly|away} across the {dirt|ring}, the {pair|two creatures} {escape|survive} {most of|∅} your {blow|attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Escape:05⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.10.cycle.0",
+    "original": "most of",
+    "translation": "的大部分威力",
+    "stage": 1,
+    "context": "例句：Moving backwards quickly across the dirt, the pair escape 【most of】 your blow.\n完整句子：{Moving|Shifting} {backwards quickly|away} across the {dirt|ring}, the {pair|two creatures} {escape|survive} {most of|∅} your {blow|attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦MostOf:06⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.12.cycle.0",
+    "original": "blow",
+    "translation": "这记挥击",
+    "stage": 1,
+    "context": "例句：Moving backwards quickly across the dirt, the pair escape most of your 【blow】.\n完整句子：{Moving|Shifting} {backwards quickly|away} across the {dirt|ring}, the {pair|two creatures} {escape|survive} {most of|∅} your {blow|attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Blow:07⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.12.cycle.1",
+    "original": "attack",
+    "translation": "这次攻击",
+    "stage": 1,
+    "context": "例句：Moving backwards quickly across the dirt, the pair escape most of your 【attack】.\n完整句子：{Moving|Shifting} {backwards quickly|away} across the {dirt|ring}, the {pair|two creatures} {escape|survive} {most of|∅} your {blow|attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Blow:07⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.__template__",
+    "original": "⟦LooseningYourShoulders:01⟧, ⟦YouLandABlow:02⟧. ⟦PLAYERTEXT:03⟧ ⟦MONSTERTEXT:04⟧",
+    "translation": "⟦LooseningYourShoulders:01⟧后，⟦YouLandABlow:02⟧。 ⟦PLAYERTEXT:03⟧ ⟦MONSTERTEXT:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦LooseningYourShoulders:01⟧ = {Loosening your shoulders|Adjusting your stance|Shifting your weight|Moving fast}\n⟦YouLandABlow:02⟧ = {you land a blow|you get the upper hand|you cause some damage}\n⟦PLAYERTEXT:03⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:04⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0",
+    "original": "Loosening your shoulders",
+    "translation": "放松肩膀",
+    "stage": 1,
+    "context": "例句：【Loosening your shoulders】, you land a blow. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Loosening your shoulders|Adjusting your stance|Shifting your weight|Moving fast}, {you land a blow|you get the upper hand|you cause some damage}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦LooseningYourShoulders:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1",
+    "original": "Adjusting your stance",
+    "translation": "调整架势",
+    "stage": 1,
+    "context": "例句：【Adjusting your stance】, you land a blow. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Loosening your shoulders|Adjusting your stance|Shifting your weight|Moving fast}, {you land a blow|you get the upper hand|you cause some damage}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦LooseningYourShoulders:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2",
+    "original": "Shifting your weight",
+    "translation": "转移重心",
+    "stage": 1,
+    "context": "例句：【Shifting your weight】, you land a blow. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Loosening your shoulders|Adjusting your stance|Shifting your weight|Moving fast}, {you land a blow|you get the upper hand|you cause some damage}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦LooseningYourShoulders:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.3",
+    "original": "Moving fast",
+    "translation": "快速移动",
+    "stage": 1,
+    "context": "例句：【Moving fast】, you land a blow. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Loosening your shoulders|Adjusting your stance|Shifting your weight|Moving fast}, {you land a blow|you get the upper hand|you cause some damage}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦LooseningYourShoulders:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.0",
+    "original": "you land a blow",
+    "translation": "你成功打中一击",
+    "stage": 1,
+    "context": "例句：Loosening your shoulders, 【you land a blow】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Loosening your shoulders|Adjusting your stance|Shifting your weight|Moving fast}, {you land a blow|you get the upper hand|you cause some damage}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦YouLandABlow:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.1",
+    "original": "you get the upper hand",
+    "translation": "你占据了上风",
+    "stage": 1,
+    "context": "例句：Loosening your shoulders, 【you get the upper hand】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Loosening your shoulders|Adjusting your stance|Shifting your weight|Moving fast}, {you land a blow|you get the upper hand|you cause some damage}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦YouLandABlow:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.2",
+    "original": "you cause some damage",
+    "translation": "你造成了一些伤害",
+    "stage": 1,
+    "context": "例句：Loosening your shoulders, 【you cause some damage】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Loosening your shoulders|Adjusting your stance|Shifting your weight|Moving fast}, {you land a blow|you get the upper hand|you cause some damage}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦YouLandABlow:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.__template__",
+    "original": "You ⟦BatterThemBack:01⟧. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "你⟦BatterThemBack:01⟧。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦BatterThemBack:01⟧ = {batter them back|{drive|rush} {towards|over to} them once {more|again}}\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0",
+    "original": "batter them back",
+    "translation": "把它们狠狠击退",
+    "stage": 1,
+    "context": "例句：You 【batter them back】. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦BatterThemBack:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.__template__",
+    "original": "⟦Drive:01⟧ ⟦Towards:02⟧ them once ⟦More:03⟧",
+    "translation": "⟦More:03⟧一次向它们⟦Drive:01⟧⟦Towards:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Drive:01⟧ = {drive|rush}\n⟦Towards:02⟧ = {towards|over to}\n⟦More:03⟧ = {more|again}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.0.cycle.0",
+    "original": "drive",
+    "translation": "逼近",
+    "stage": 1,
+    "context": "例句：You 【drive】 towards them once more. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.__template__\n所属槽位：⟦Drive:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.0.cycle.1",
+    "original": "rush",
+    "translation": "猛冲",
+    "stage": 1,
+    "context": "例句：You 【rush】 towards them once more. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.__template__\n所属槽位：⟦Drive:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.2.cycle.0",
+    "original": "towards",
+    "translation": "而去",
+    "stage": 1,
+    "context": "例句：You drive 【towards】 them once more. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.__template__\n所属槽位：⟦Towards:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.2.cycle.1",
+    "original": "over to",
+    "translation": "过去",
+    "stage": 1,
+    "context": "例句：You drive 【over to】 them once more. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.__template__\n所属槽位：⟦Towards:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.4.cycle.0",
+    "original": "more",
+    "translation": "又",
+    "stage": 1,
+    "context": "例句：You drive towards them once 【more】. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.__template__\n所属槽位：⟦More:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.4.cycle.1",
+    "original": "again",
+    "translation": "再",
+    "stage": 1,
+    "context": "例句：You drive towards them once 【again】. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.__template__\n所属槽位：⟦More:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.1.0.__template__",
+    "original": "You ⟦Best:01⟧ ⟦TheMonster:02⟧ again. ⟦PLAYERTEXT:03⟧ ⟦MONSTERTEXT:04⟧",
+    "translation": "你再次⟦Best:01⟧ ⟦TheMonster:02⟧。⟦PLAYERTEXT:03⟧⟦MONSTERTEXT:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Best:01⟧ = {best|overpower}\n⟦TheMonster:02⟧ = [the monster]\n⟦PLAYERTEXT:03⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:04⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.1.0.1.cycle.0",
+    "original": "best",
+    "translation": "压制了",
+    "stage": 1,
+    "context": "例句：You batter them back. [PLAYER TEXT] [MONSTER TEXT]You 【best】 [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.1.0.__template__\n所属槽位：⟦Best:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.1.0.1.cycle.1",
+    "original": "overpower",
+    "translation": "制服了",
+    "stage": 1,
+    "context": "例句：You batter them back. [PLAYER TEXT] [MONSTER TEXT]You 【overpower】 [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.1.0.__template__\n所属槽位：⟦Best:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.__template__",
+    "original": "⟦YouMakeAnother:01⟧ ⟦Excellent:02⟧ ⟦Stroke:03⟧. ⟦PLAYERTEXT:04⟧ ⟦MONSTERTEXT:05⟧",
+    "translation": "⟦YouMakeAnother:01⟧⟦Excellent:02⟧的⟦Stroke:03⟧。 ⟦PLAYERTEXT:04⟧ ⟦MONSTERTEXT:05⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouMakeAnother:01⟧ = {You {make|deliver|perform} another|Another}\n⟦Excellent:02⟧ = {excellent|superb|good}\n⟦Stroke:03⟧ = {stroke|hit|blow}\n⟦PLAYERTEXT:04⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:05⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.__template__",
+    "original": "You ⟦Make:01⟧ another",
+    "translation": "你⟦Make:01⟧了又一次",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Make:01⟧ = {make|deliver|perform}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.1.cycle.0",
+    "original": "make",
+    "translation": "打出",
+    "stage": 1,
+    "context": "例句：You batter them back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You 【make】 another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.__template__\n所属槽位：⟦Make:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.1.cycle.1",
+    "original": "deliver",
+    "translation": "完成",
+    "stage": 1,
+    "context": "例句：You batter them back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You 【deliver】 another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.__template__\n所属槽位：⟦Make:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.1.cycle.2",
+    "original": "perform",
+    "translation": "造成",
+    "stage": 1,
+    "context": "例句：You batter them back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You 【perform】 another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.__template__\n所属槽位：⟦Make:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.1",
+    "original": "Another",
+    "translation": "又是一次",
+    "stage": 1,
+    "context": "例句：You batter them back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]【Another】 excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.__template__\n所属槽位：⟦YouMakeAnother:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.2.cycle.0",
+    "original": "excellent",
+    "translation": "出色",
+    "stage": 1,
+    "context": "例句：You batter them back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another 【excellent】 stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.__template__\n所属槽位：⟦Excellent:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.2.cycle.1",
+    "original": "superb",
+    "translation": "精妙绝伦",
+    "stage": 1,
+    "context": "例句：You batter them back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another 【superb】 stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.__template__\n所属槽位：⟦Excellent:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.2.cycle.2",
+    "original": "good",
+    "translation": "相当不错",
+    "stage": 1,
+    "context": "例句：You batter them back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another 【good】 stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.__template__\n所属槽位：⟦Excellent:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.4.cycle.0",
+    "original": "stroke",
+    "translation": "打击",
+    "stage": 1,
+    "context": "例句：You batter them back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent 【stroke】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.__template__\n所属槽位：⟦Stroke:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.4.cycle.1",
+    "original": "hit",
+    "translation": "命中",
+    "stage": 1,
+    "context": "例句：You batter them back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent 【hit】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.__template__\n所属槽位：⟦Stroke:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.4.cycle.2",
+    "original": "blow",
+    "translation": "重击",
+    "stage": 1,
+    "context": "例句：You batter them back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent 【blow】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter them back|drive|rush} {towards|over to} them once {more|again}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.__template__\n所属槽位：⟦Stroke:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__",
+    "original": "You ⟦Draw:01⟧ back for a ⟦MightySwing:02⟧.",
+    "translation": "你向后⟦Draw:01⟧，准备打出一次⟦MightySwing:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Draw:01⟧ = {draw|pull}\n⟦MightySwing:02⟧ = {mighty swing|strong punch|tough attack}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "draw",
+    "translation": "蓄力",
+    "stage": 1,
+    "context": "例句：You 【draw】 back for a mighty swing.\n完整句子：You {draw|pull} back for a {mighty swing|strong punch|tough attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Draw:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "pull",
+    "translation": "拉开身位",
+    "stage": 1,
+    "context": "例句：You 【pull】 back for a mighty swing.\n完整句子：You {draw|pull} back for a {mighty swing|strong punch|tough attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Draw:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0",
+    "original": "mighty swing",
+    "translation": "强力的挥击",
+    "stage": 1,
+    "context": "例句：You draw back for a 【mighty swing】.\n完整句子：You {draw|pull} back for a {mighty swing|strong punch|tough attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦MightySwing:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1",
+    "original": "strong punch",
+    "translation": "沉重的猛拳",
+    "stage": 1,
+    "context": "例句：You draw back for a 【strong punch】.\n完整句子：You {draw|pull} back for a {mighty swing|strong punch|tough attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦MightySwing:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2",
+    "original": "tough attack",
+    "translation": "狠辣的攻击",
+    "stage": 1,
+    "context": "例句：You draw back for a 【tough attack】.\n完整句子：You {draw|pull} back for a {mighty swing|strong punch|tough attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦MightySwing:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.__template__",
+    "original": "You are ⟦OffBalance:01⟧, ⟦FistsRaised:02⟧.",
+    "translation": "你⟦OffBalance:01⟧，⟦FistsRaised:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦OffBalance:01⟧ = {off-balance|exposed}\n⟦FistsRaised:02⟧ = {fists raised|arms back}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.0",
+    "original": "off-balance",
+    "translation": "失去了平衡",
+    "stage": 1,
+    "context": "例句：You are 【off-balance】, fists raised.\n完整句子：You are {off-balance|exposed}, {fists raised|arms back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦OffBalance:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.1",
+    "original": "exposed",
+    "translation": "暴露了破绽",
+    "stage": 1,
+    "context": "例句：You are 【exposed】, fists raised.\n完整句子：You are {off-balance|exposed}, {fists raised|arms back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦OffBalance:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.3.cycle.0",
+    "original": "fists raised",
+    "translation": "双拳高举",
+    "stage": 1,
+    "context": "例句：You are off-balance, 【fists raised】.\n完整句子：You are {off-balance|exposed}, {fists raised|arms back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦FistsRaised:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.3.cycle.1",
+    "original": "arms back",
+    "translation": "双臂后收",
+    "stage": 1,
+    "context": "例句：You are off-balance, 【arms back】.\n完整句子：You are {off-balance|exposed}, {fists raised|arms back}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦FistsRaised:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__",
+    "original": "You ⟦MakeA:01⟧ swing.",
+    "translation": "你⟦MakeA:01⟧一记挥击。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MakeA:01⟧ = {make a|∅}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0",
+    "original": "make a",
+    "translation": "打出了",
+    "stage": 1,
+    "context": "例句：You 【make a】 swing.\n完整句子：You {make a|∅} swing.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦MakeA:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.__template__",
+    "original": "You ⟦Sweep:01⟧ to ⟦Knock:02⟧ the ⟦PixieToTheGround:03⟧.",
+    "translation": "你⟦Sweep:01⟧意图⟦Knock:02⟧⟦PixieToTheGround:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Sweep:01⟧ = {sweep,|kick, aiming}\n⟦Knock:02⟧ = {knock|push|bash}\n⟦PixieToTheGround:03⟧ = {Pixie to the {ground|floor}|Sprite off the Pixie's shoulders}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.1.cycle.0",
+    "original": "sweep,",
+    "translation": "使出一记扫堂腿，",
+    "stage": 1,
+    "context": "例句：You 【sweep,】 to knock the Pixie to the ground.\n完整句子：You {sweep,|kick, aiming} to {knock|push|bash} the {Pixie to the {ground|floor}|Sprite off the Pixie's shoulders}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Sweep:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.1.cycle.1",
+    "original": "kick, aiming",
+    "translation": "踢出一脚，",
+    "stage": 1,
+    "context": "例句：You 【kick, aiming】 to knock the Pixie to the ground.\n完整句子：You {sweep,|kick, aiming} to {knock|push|bash} the {Pixie to the {ground|floor}|Sprite off the Pixie's shoulders}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Sweep:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.3.cycle.0",
+    "original": "knock",
+    "translation": "击倒",
+    "stage": 1,
+    "context": "例句：You sweep, to 【knock】 the Pixie to the ground.\n完整句子：You {sweep,|kick, aiming} to {knock|push|bash} the {Pixie to the {ground|floor}|Sprite off the Pixie's shoulders}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Knock:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.3.cycle.1",
+    "original": "push",
+    "translation": "推倒",
+    "stage": 1,
+    "context": "例句：You sweep, to 【push】 the Pixie to the ground.\n完整句子：You {sweep,|kick, aiming} to {knock|push|bash} the {Pixie to the {ground|floor}|Sprite off the Pixie's shoulders}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Knock:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.3.cycle.2",
+    "original": "bash",
+    "translation": "重击",
+    "stage": 1,
+    "context": "例句：You sweep, to 【bash】 the Pixie to the ground.\n完整句子：You {sweep,|kick, aiming} to {knock|push|bash} the {Pixie to the {ground|floor}|Sprite off the Pixie's shoulders}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Knock:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.5.cycle.0.__template__",
+    "original": "Pixie to the ⟦Ground:01⟧",
+    "translation": "皮克精，让它摔向⟦Ground:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Ground:01⟧ = {ground|floor}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.5.cycle.0.1.cycle.0",
+    "original": "ground",
+    "translation": "地面",
+    "stage": 1,
+    "context": "例句：You sweep, to knock the Pixie to the 【ground】.\n完整句子：You {sweep,|kick, aiming} to {knock|push|bash} the {Pixie to the {ground|floor}|Sprite off the Pixie's shoulders}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.5.cycle.0.__template__\n所属槽位：⟦Ground:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.5.cycle.0.1.cycle.1",
+    "original": "floor",
+    "translation": "地板",
+    "stage": 1,
+    "context": "例句：You sweep, to knock the Pixie to the 【floor】.\n完整句子：You {sweep,|kick, aiming} to {knock|push|bash} the {Pixie to the {ground|floor}|Sprite off the Pixie's shoulders}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.5.cycle.0.__template__\n所属槽位：⟦Ground:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.5.cycle.1",
+    "original": "Sprite off the Pixie's shoulders",
+    "translation": "小妖精，让它从皮克精的肩膀上跌落",
+    "stage": 1,
+    "context": "例句：You sweep, to knock the 【Sprite off the Pixie's shoulders】.\n完整句子：You {sweep,|kick, aiming} to {knock|push|bash} the {Pixie to the {ground|floor}|Sprite off the Pixie's shoulders}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦PixieToTheGround:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "You ⟦Attempt:01⟧ ⟦AnUpperCut:02⟧.",
+    "translation": "你⟦Attempt:01⟧一记⟦AnUpperCut:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Attempt:01⟧ = {attempt|swing}\n⟦AnUpperCut:02⟧ = {an upper-cut|a quick punch}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0",
+    "original": "attempt",
+    "translation": "尝试打出",
+    "stage": 1,
+    "context": "例句：You 【attempt】 an upper-cut.\n完整句子：You {attempt|swing} {an upper-cut|a quick punch}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Attempt:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1",
+    "original": "swing",
+    "translation": "挥出",
+    "stage": 1,
+    "context": "例句：You 【swing】 an upper-cut.\n完整句子：You {attempt|swing} {an upper-cut|a quick punch}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Attempt:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0",
+    "original": "an upper-cut",
+    "translation": "上勾拳",
+    "stage": 1,
+    "context": "例句：You attempt 【an upper-cut】.\n完整句子：You {attempt|swing} {an upper-cut|a quick punch}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦AnUpperCut:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1",
+    "original": "a quick punch",
+    "translation": "快速的刺拳",
+    "stage": 1,
+    "context": "例句：You attempt 【a quick punch】.\n完整句子：You {attempt|swing} {an upper-cut|a quick punch}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦AnUpperCut:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": ", but the Sprite's wings ⟦AreAroundYouSharp:01⟧.",
+    "translation": "，但小妖精的翅膀⟦AreAroundYouSharp:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦AreAroundYouSharp:01⟧ = {are around you, sharp edges in your flesh|are cutting at you|are blinding you so you can't defend against their punches}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0",
+    "original": "are around you, sharp edges in your flesh",
+    "translation": "已经包围了你，锋利的边缘割开了你的皮肉",
+    "stage": 1,
+    "context": "例句：, but the Sprite's wings 【are around you, sharp edges in your flesh】.\n完整句子：, but the Sprite's wings {are around you, sharp edges in your flesh|are cutting at you|are blinding you so you can't defend against their punches}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦AreAroundYouSharp:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1",
+    "original": "are cutting at you",
+    "translation": "正不断割伤你",
+    "stage": 1,
+    "context": "例句：, but the Sprite's wings 【are cutting at you】.\n完整句子：, but the Sprite's wings {are around you, sharp edges in your flesh|are cutting at you|are blinding you so you can't defend against their punches}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦AreAroundYouSharp:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.2",
+    "original": "are blinding you so you can't defend against their punches",
+    "translation": "遮蔽了你的视线，让你无法防御它们的挥拳",
+    "stage": 1,
+    "context": "例句：, but the Sprite's wings 【are blinding you so you can't defend against their punches】.\n完整句子：, but the Sprite's wings {are around you, sharp edges in your flesh|are cutting at you|are blinding you so you can't defend against their punches}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦AreAroundYouSharp:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__",
+    "original": ", but Pixie is ⟦Battering:01⟧ through ⟦YourAttack:02⟧.",
+    "translation": "，但皮克精的⟦Battering:01⟧突破了⟦YourAttack:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Battering:01⟧ = {battering|punching}\n⟦YourAttack:02⟧ = {your attack|past your arms}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.0",
+    "original": "battering",
+    "translation": "连续猛击",
+    "stage": 1,
+    "context": "例句：, but Pixie is 【battering】 through your attack.\n完整句子：, but Pixie is {battering|punching} through {your attack|past your arms}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Battering:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.1",
+    "original": "punching",
+    "translation": "重拳",
+    "stage": 1,
+    "context": "例句：, but Pixie is 【punching】 through your attack.\n完整句子：, but Pixie is {battering|punching} through {your attack|past your arms}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Battering:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.0",
+    "original": "your attack",
+    "translation": "你的攻击",
+    "stage": 1,
+    "context": "例句：, but Pixie is battering through 【your attack】.\n完整句子：, but Pixie is {battering|punching} through {your attack|past your arms}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦YourAttack:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1",
+    "original": "past your arms",
+    "translation": "你的双臂防线",
+    "stage": 1,
+    "context": "例句：, but Pixie is battering through 【past your arms】.\n完整句子：, but Pixie is {battering|punching} through {your attack|past your arms}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦YourAttack:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": ", but you ⟦Stumble:01⟧, and the ⟦Sprite:02⟧ ⟦Swings:03⟧ a ⟦Heavy:04⟧ ⟦Punch:05⟧⟦ThatKnocksYouDown:06⟧.",
+    "translation": "，但你却⟦Stumble:01⟧，接着⟦Sprite:02⟧⟦Swings:03⟧了一记⟦Heavy:04⟧⟦Punch:05⟧⟦ThatKnocksYouDown:06⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Stumble:01⟧ = {stumble|stagger|tumble}\n⟦Sprite:02⟧ = {Sprite|Pixie}\n⟦Swings:03⟧ = {swings|throws|chucks}\n⟦Heavy:04⟧ = {heavy|hefty|tough}\n⟦Punch:05⟧ = {punch|blow}\n⟦ThatKnocksYouDown:06⟧ = { that knocks you down|∅}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.0",
+    "original": "stumble",
+    "translation": "跌撞了一下",
+    "stage": 1,
+    "context": "例句：, but you 【stumble】, and the Sprite swings a heavy punch that knocks you down.\n完整句子：, but you {stumble|stagger|tumble}, and the {Sprite|Pixie} {swings|throws|chucks} a {heavy|hefty|tough} {punch|blow}{ that knocks you down|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Stumble:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.1",
+    "original": "stagger",
+    "translation": "踉跄了",
+    "stage": 1,
+    "context": "例句：, but you 【stagger】, and the Sprite swings a heavy punch that knocks you down.\n完整句子：, but you {stumble|stagger|tumble}, and the {Sprite|Pixie} {swings|throws|chucks} a {heavy|hefty|tough} {punch|blow}{ that knocks you down|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Stumble:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.2",
+    "original": "tumble",
+    "translation": "重重摔倒",
+    "stage": 1,
+    "context": "例句：, but you 【tumble】, and the Sprite swings a heavy punch that knocks you down.\n完整句子：, but you {stumble|stagger|tumble}, and the {Sprite|Pixie} {swings|throws|chucks} a {heavy|hefty|tough} {punch|blow}{ that knocks you down|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Stumble:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.0",
+    "original": "Sprite",
+    "translation": "小妖精",
+    "stage": 1,
+    "context": "例句：, but you stumble, and the 【Sprite】 swings a heavy punch that knocks you down.\n完整句子：, but you {stumble|stagger|tumble}, and the {Sprite|Pixie} {swings|throws|chucks} a {heavy|hefty|tough} {punch|blow}{ that knocks you down|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Sprite:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1",
+    "original": "Pixie",
+    "translation": "皮克精",
+    "stage": 1,
+    "context": "例句：, but you stumble, and the 【Pixie】 swings a heavy punch that knocks you down.\n完整句子：, but you {stumble|stagger|tumble}, and the {Sprite|Pixie} {swings|throws|chucks} a {heavy|hefty|tough} {punch|blow}{ that knocks you down|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Sprite:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.0",
+    "original": "swings",
+    "translation": "挥出",
+    "stage": 1,
+    "context": "例句：, but you stumble, and the Sprite 【swings】 a heavy punch that knocks you down.\n完整句子：, but you {stumble|stagger|tumble}, and the {Sprite|Pixie} {swings|throws|chucks} a {heavy|hefty|tough} {punch|blow}{ that knocks you down|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Swings:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.1",
+    "original": "throws",
+    "translation": "打出",
+    "stage": 1,
+    "context": "例句：, but you stumble, and the Sprite 【throws】 a heavy punch that knocks you down.\n完整句子：, but you {stumble|stagger|tumble}, and the {Sprite|Pixie} {swings|throws|chucks} a {heavy|hefty|tough} {punch|blow}{ that knocks you down|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Swings:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.2",
+    "original": "chucks",
+    "translation": "砸出",
+    "stage": 1,
+    "context": "例句：, but you stumble, and the Sprite 【chucks】 a heavy punch that knocks you down.\n完整句子：, but you {stumble|stagger|tumble}, and the {Sprite|Pixie} {swings|throws|chucks} a {heavy|hefty|tough} {punch|blow}{ that knocks you down|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Swings:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0",
+    "original": "heavy",
+    "translation": "沉重的",
+    "stage": 1,
+    "context": "例句：, but you stumble, and the Sprite swings a 【heavy】 punch that knocks you down.\n完整句子：, but you {stumble|stagger|tumble}, and the {Sprite|Pixie} {swings|throws|chucks} a {heavy|hefty|tough} {punch|blow}{ that knocks you down|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Heavy:04⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1",
+    "original": "hefty",
+    "translation": "势大力沉的",
+    "stage": 1,
+    "context": "例句：, but you stumble, and the Sprite swings a 【hefty】 punch that knocks you down.\n完整句子：, but you {stumble|stagger|tumble}, and the {Sprite|Pixie} {swings|throws|chucks} a {heavy|hefty|tough} {punch|blow}{ that knocks you down|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Heavy:04⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.2",
+    "original": "tough",
+    "translation": "狠辣的",
+    "stage": 1,
+    "context": "例句：, but you stumble, and the Sprite swings a 【tough】 punch that knocks you down.\n完整句子：, but you {stumble|stagger|tumble}, and the {Sprite|Pixie} {swings|throws|chucks} a {heavy|hefty|tough} {punch|blow}{ that knocks you down|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Heavy:04⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.0",
+    "original": "punch",
+    "translation": "重拳",
+    "stage": 1,
+    "context": "例句：, but you stumble, and the Sprite swings a heavy 【punch】 that knocks you down.\n完整句子：, but you {stumble|stagger|tumble}, and the {Sprite|Pixie} {swings|throws|chucks} a {heavy|hefty|tough} {punch|blow}{ that knocks you down|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Punch:05⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.1",
+    "original": "blow",
+    "translation": "猛击",
+    "stage": 1,
+    "context": "例句：, but you stumble, and the Sprite swings a heavy 【blow】 that knocks you down.\n完整句子：, but you {stumble|stagger|tumble}, and the {Sprite|Pixie} {swings|throws|chucks} a {heavy|hefty|tough} {punch|blow}{ that knocks you down|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Punch:05⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10.cycle.0",
+    "original": " that knocks you down",
+    "translation": "，将你击倒在地",
+    "stage": 1,
+    "context": "例句：, but you stumble, and the Sprite swings a heavy punch【 that knocks you down】.\n完整句子：, but you {stumble|stagger|tumble}, and the {Sprite|Pixie} {swings|throws|chucks} a {heavy|hefty|tough} {punch|blow}{ that knocks you down|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦ThatKnocksYouDown:06⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__",
+    "original": ", but the Pixie ⟦Bashes:01⟧ into your ⟦Stomach:02⟧⟦WindingYou:03⟧.",
+    "translation": "，但皮克精狠狠地⟦Bashes:01⟧了你的⟦Stomach:02⟧⟦WindingYou:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Bashes:01⟧ = {bashes|knocks|bangs}\n⟦Stomach:02⟧ = {stomach|side|lungs}\n⟦WindingYou:03⟧ = {, winding you|, making you cough and splutter|, knocking the air from your body}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.1.cycle.0",
+    "original": "bashes",
+    "translation": "猛击",
+    "stage": 1,
+    "context": "例句：, but the Pixie 【bashes】 into your stomach, winding you.\n完整句子：, but the Pixie {bashes|knocks|bangs} into your {stomach|side|lungs}{, winding you|, making you cough and splutter|, knocking the air from your body}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Bashes:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.1.cycle.1",
+    "original": "knocks",
+    "translation": "撞向",
+    "stage": 1,
+    "context": "例句：, but the Pixie 【knocks】 into your stomach, winding you.\n完整句子：, but the Pixie {bashes|knocks|bangs} into your {stomach|side|lungs}{, winding you|, making you cough and splutter|, knocking the air from your body}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Bashes:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.1.cycle.2",
+    "original": "bangs",
+    "translation": "砸中",
+    "stage": 1,
+    "context": "例句：, but the Pixie 【bangs】 into your stomach, winding you.\n完整句子：, but the Pixie {bashes|knocks|bangs} into your {stomach|side|lungs}{, winding you|, making you cough and splutter|, knocking the air from your body}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Bashes:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3.cycle.0",
+    "original": "stomach",
+    "translation": "胃部",
+    "stage": 1,
+    "context": "例句：, but the Pixie bashes into your 【stomach】, winding you.\n完整句子：, but the Pixie {bashes|knocks|bangs} into your {stomach|side|lungs}{, winding you|, making you cough and splutter|, knocking the air from your body}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Stomach:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3.cycle.1",
+    "original": "side",
+    "translation": "侧腹",
+    "stage": 1,
+    "context": "例句：, but the Pixie bashes into your 【side】, winding you.\n完整句子：, but the Pixie {bashes|knocks|bangs} into your {stomach|side|lungs}{, winding you|, making you cough and splutter|, knocking the air from your body}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Stomach:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3.cycle.2",
+    "original": "lungs",
+    "translation": "胸腔",
+    "stage": 1,
+    "context": "例句：, but the Pixie bashes into your 【lungs】, winding you.\n完整句子：, but the Pixie {bashes|knocks|bangs} into your {stomach|side|lungs}{, winding you|, making you cough and splutter|, knocking the air from your body}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Stomach:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.sequence.0",
+    "original": ", winding you",
+    "translation": "，打得你喘不过气来",
+    "stage": 1,
+    "context": "例句：, but the Pixie bashes into your stomach【, winding you】.\n完整句子：, but the Pixie {bashes|knocks|bangs} into your {stomach|side|lungs}{, winding you|, making you cough and splutter|, knocking the air from your body}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦WindingYou:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.sequence.1",
+    "original": ", making you cough and splutter",
+    "translation": "，让你止不住地咳嗽干呕",
+    "stage": 1,
+    "context": "例句：, but the Pixie bashes into your stomach【, making you cough and splutter】.\n完整句子：, but the Pixie {bashes|knocks|bangs} into your {stomach|side|lungs}{, winding you|, making you cough and splutter|, knocking the air from your body}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦WindingYou:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.sequence.2",
+    "original": ", knocking the air from your body",
+    "translation": "，把空气从你体内硬生生挤了出去",
+    "stage": 1,
+    "context": "例句：, but the Pixie bashes into your stomach【, knocking the air from your body】.\n完整句子：, but the Pixie {bashes|knocks|bangs} into your {stomach|side|lungs}{, winding you|, making you cough and splutter|, knocking the air from your body}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦WindingYou:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": ", but the Pixie ⟦Catches:01⟧ your ⟦Fist:02⟧, letting the Sprite ⟦KnockYouDown:03⟧.",
+    "translation": "，但皮克精⟦Catches:01⟧你的⟦Fist:02⟧，趁机让小妖精⟦KnockYouDown:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Catches:01⟧ = {catches|grabs}\n⟦Fist:02⟧ = {fist|flow}\n⟦KnockYouDown:03⟧ = {knock you down|punch you in the {head|eye}}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.0",
+    "original": "catches",
+    "translation": "接住了",
+    "stage": 1,
+    "context": "例句：, but the Pixie 【catches】 your fist, letting the Sprite knock you down.\n完整句子：, but the Pixie {catches|grabs} your {fist|flow}, letting the Sprite {knock you down|punch you in the {head|eye}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Catches:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.1",
+    "original": "grabs",
+    "translation": "抓住了",
+    "stage": 1,
+    "context": "例句：, but the Pixie 【grabs】 your fist, letting the Sprite knock you down.\n完整句子：, but the Pixie {catches|grabs} your {fist|flow}, letting the Sprite {knock you down|punch you in the {head|eye}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Catches:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.0",
+    "original": "fist",
+    "translation": "拳头",
+    "stage": 1,
+    "context": "例句：, but the Pixie catches your 【fist】, letting the Sprite knock you down.\n完整句子：, but the Pixie {catches|grabs} your {fist|flow}, letting the Sprite {knock you down|punch you in the {head|eye}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Fist:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.1",
+    "original": "flow",
+    "translation": "攻势",
+    "stage": 1,
+    "context": "例句：, but the Pixie catches your 【flow】, letting the Sprite knock you down.\n完整句子：, but the Pixie {catches|grabs} your {fist|flow}, letting the Sprite {knock you down|punch you in the {head|eye}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Fist:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.0",
+    "original": "knock you down",
+    "translation": "将你击倒",
+    "stage": 1,
+    "context": "例句：, but the Pixie catches your fist, letting the Sprite 【knock you down】.\n完整句子：, but the Pixie {catches|grabs} your {fist|flow}, letting the Sprite {knock you down|punch you in the {head|eye}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦KnockYouDown:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1.__template__",
+    "original": "punch you in the ⟦Head:01⟧",
+    "translation": "一拳打中你的⟦Head:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Head:01⟧ = {head|eye}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1.1.cycle.0",
+    "original": "head",
+    "translation": "脑袋",
+    "stage": 1,
+    "context": "例句：, but the Pixie catches your fist, letting the Sprite punch you in the 【head】.\n完整句子：, but the Pixie {catches|grabs} your {fist|flow}, letting the Sprite {knock you down|punch you in the {head|eye}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1.__template__\n所属槽位：⟦Head:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1.1.cycle.1",
+    "original": "eye",
+    "translation": "眼睛",
+    "stage": 1,
+    "context": "例句：, but the Pixie catches your fist, letting the Sprite punch you in the 【eye】.\n完整句子：, but the Pixie {catches|grabs} your {fist|flow}, letting the Sprite {knock you down|punch you in the {head|eye}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1.__template__\n所属槽位：⟦Head:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__",
+    "original": ", but the Pixie ⟦Dodges:01⟧ ⟦Sideways:02⟧. The Sprite ⟦Flies:03⟧ ⟦Over:04⟧⟦KicksYou:05⟧, ⟦And:06⟧ ⟦GoesBack:07⟧⟦ToThePixieS:08⟧.",
+    "translation": "，但皮克精向⟦Dodges:01⟧⟦Sideways:02⟧。小妖精⟦Flies:03⟧⟦Over:04⟧⟦KicksYou:05⟧，⟦And:06⟧⟦GoesBack:07⟧⟦ToThePixieS:08⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Dodges:01⟧ = {dodges|jumps|shifts}\n⟦Sideways:02⟧ = {sideways|backwards|away}\n⟦Flies:03⟧ = {flies|jumps}\n⟦Over:04⟧ = {over|across}\n⟦KicksYou:05⟧ = {, kicks you| and punches you}\n⟦And:06⟧ = {and|then}\n⟦GoesBack:07⟧ = {goes back|returns}\n⟦ToThePixieS:08⟧ = { to the Pixie's shoulders|∅}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.0",
+    "original": "dodges",
+    "translation": "侧面",
+    "stage": 1,
+    "context": "例句：, but the Pixie 【dodges】 sideways. The Sprite flies over, kicks you, and goes back to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Dodges:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.1",
+    "original": "jumps",
+    "translation": "后方",
+    "stage": 1,
+    "context": "例句：, but the Pixie 【jumps】 sideways. The Sprite 【jumps】 over, kicks you, and goes back to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Dodges:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.2",
+    "original": "shifts",
+    "translation": "远处",
+    "stage": 1,
+    "context": "例句：, but the Pixie 【shifts】 sideways. The Sprite flies over, kicks you, and goes back to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Dodges:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.0",
+    "original": "sideways",
+    "translation": "闪躲",
+    "stage": 1,
+    "context": "例句：, but the Pixie dodges 【sideways】. The Sprite flies over, kicks you, and goes back to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Sideways:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.1",
+    "original": "backwards",
+    "translation": "跳跃",
+    "stage": 1,
+    "context": "例句：, but the Pixie dodges 【backwards】. The Sprite flies over, kicks you, and goes back to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Sideways:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.2",
+    "original": "away",
+    "translation": "挪步",
+    "stage": 1,
+    "context": "例句：, but the Pixie dodges 【away】. The Sprite flies over, kicks you, and goes back to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Sideways:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.cycle.0",
+    "original": "flies",
+    "translation": "飞身",
+    "stage": 1,
+    "context": "例句：, but the Pixie dodges sideways. The Sprite 【flies】 over, kicks you, and goes back to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Flies:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.cycle.1",
+    "original": "jumps",
+    "translation": "跳跃",
+    "stage": 1,
+    "context": "例句：, but the Pixie 【jumps】 sideways. The Sprite 【jumps】 over, kicks you, and goes back to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Flies:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7.cycle.0",
+    "original": "over",
+    "translation": "越过",
+    "stage": 1,
+    "context": "例句：, but the Pixie dodges sideways. The Sprite flies 【over】, kicks you, and goes back to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Over:04⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7.cycle.1",
+    "original": "across",
+    "translation": "穿过",
+    "stage": 1,
+    "context": "例句：, but the Pixie dodges sideways. The Sprite flies 【across】, kicks you, and goes back to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Over:04⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.8.cycle.0",
+    "original": ", kicks you",
+    "translation": "，踢了你一脚",
+    "stage": 1,
+    "context": "例句：, but the Pixie dodges sideways. The Sprite flies over【, kicks you】, and goes back to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦KicksYou:05⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.8.cycle.1",
+    "original": " and punches you",
+    "translation": "，并打了你一拳",
+    "stage": 1,
+    "context": "例句：, but the Pixie dodges sideways. The Sprite flies over【 and punches you】, and goes back to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦KicksYou:05⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.10.cycle.0",
+    "original": "and",
+    "translation": "接着",
+    "stage": 1,
+    "context": "例句：, but the Pixie dodges sideways. The Sprite flies over, kicks you, 【and】 goes back to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦And:06⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.10.cycle.1",
+    "original": "then",
+    "translation": "然后",
+    "stage": 1,
+    "context": "例句：, but the Pixie dodges sideways. The Sprite flies over, kicks you, 【then】 goes back to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦And:06⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.12.cycle.0",
+    "original": "goes back",
+    "translation": "退回",
+    "stage": 1,
+    "context": "例句：, but the Pixie dodges sideways. The Sprite flies over, kicks you, and 【goes back】 to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦GoesBack:07⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.12.cycle.1",
+    "original": "returns",
+    "translation": "返回",
+    "stage": 1,
+    "context": "例句：, but the Pixie dodges sideways. The Sprite flies over, kicks you, and 【returns】 to the Pixie's shoulders.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦GoesBack:07⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.13.cycle.0",
+    "original": " to the Pixie's shoulders",
+    "translation": "到皮克精的肩膀上",
+    "stage": 1,
+    "context": "例句：, but the Pixie dodges sideways. The Sprite flies over, kicks you, and goes back【 to the Pixie's shoulders】.\n完整句子：, but the Pixie {dodges|jumps|shifts} {sideways|backwards|away}. The Sprite {flies|jumps} {over|across}{, kicks you| and punches you}, {and|then} {goes back|returns}{ to the Pixie's shoulders|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦ToThePixieS:08⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.__template__",
+    "original": ", but Sprite's wings ⟦TakeTheBlow:01⟧ while Pixie ⟦Kicks:02⟧ you in the ⟦Leg:03⟧.",
+    "translation": "，但小妖精用翅膀⟦TakeTheBlow:01⟧，与此同时，皮克精狠狠⟦Kicks:02⟧你的⟦Leg:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TakeTheBlow:01⟧ = {take the blow|cover themselves from the impact}\n⟦Kicks:02⟧ = {kicks|smacks}\n⟦Leg:03⟧ = {leg|shin}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.1.cycle.0",
+    "original": "take the blow",
+    "translation": "硬抗下了这一击",
+    "stage": 1,
+    "context": "例句：, but Sprite's wings 【take the blow】 while Pixie kicks you in the leg.\n完整句子：, but Sprite's wings {take the blow|cover themselves from the impact} while Pixie {kicks|smacks} you in the {leg|shin}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.__template__\n所属槽位：⟦TakeTheBlow:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.1.cycle.1",
+    "original": "cover themselves from the impact",
+    "translation": "护住它俩免受冲击",
+    "stage": 1,
+    "context": "例句：, but Sprite's wings 【cover themselves from the impact】 while Pixie kicks you in the leg.\n完整句子：, but Sprite's wings {take the blow|cover themselves from the impact} while Pixie {kicks|smacks} you in the {leg|shin}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.__template__\n所属槽位：⟦TakeTheBlow:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.3.cycle.0",
+    "original": "kicks",
+    "translation": "踢中",
+    "stage": 1,
+    "context": "例句：, but Sprite's wings take the blow while Pixie 【kicks】 you in the leg.\n完整句子：, but Sprite's wings {take the blow|cover themselves from the impact} while Pixie {kicks|smacks} you in the {leg|shin}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.__template__\n所属槽位：⟦Kicks:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.3.cycle.1",
+    "original": "smacks",
+    "translation": "猛击",
+    "stage": 1,
+    "context": "例句：, but Sprite's wings take the blow while Pixie 【smacks】 you in the leg.\n完整句子：, but Sprite's wings {take the blow|cover themselves from the impact} while Pixie {kicks|smacks} you in the {leg|shin}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.__template__\n所属槽位：⟦Kicks:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.5.cycle.0",
+    "original": "leg",
+    "translation": "腿部",
+    "stage": 1,
+    "context": "例句：, but Sprite's wings take the blow while Pixie kicks you in the 【leg】.\n完整句子：, but Sprite's wings {take the blow|cover themselves from the impact} while Pixie {kicks|smacks} you in the {leg|shin}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.__template__\n所属槽位：⟦Leg:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.5.cycle.1",
+    "original": "shin",
+    "translation": "胫骨",
+    "stage": 1,
+    "context": "例句：, but Sprite's wings take the blow while Pixie kicks you in the 【shin】.\n完整句子：, but Sprite's wings {take the blow|cover themselves from the impact} while Pixie {kicks|smacks} you in the {leg|shin}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.__template__\n所属槽位：⟦Leg:03⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.__template__",
+    "original": "⟦ThePixieTossesA:01⟧ ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦ThePixieTossesA:01⟧ ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ThePixieTossesA:01⟧ = {The Pixie tosses a handful of dirt into your eyes, throwing you off-balance.|Then [the monster] {charge|rush forward|are stamping forward across the ring}!}\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.0",
+    "original": "The Pixie tosses a handful of dirt into your eyes, throwing you off-balance.",
+    "translation": "皮克精朝你的眼睛扬了一把尘土，让你失去了平衡。",
+    "stage": 1,
+    "context": "例句：【The Pixie tosses a handful of dirt into your eyes, throwing you off-balance.】 [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{The Pixie tosses a handful of dirt into your eyes, throwing you off-balance.|Then [the monster] {charge|rush forward|are stamping forward across the ring}!} [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦ThePixieTossesA:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1.__template__",
+    "original": "Then ⟦TheMonster:01⟧ ⟦Charge:02⟧!",
+    "translation": "紧接着 ⟦TheMonster:01⟧ ⟦Charge:02⟧！",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦Charge:02⟧ = {charge|rush forward|are stamping forward across the ring}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1.3.cycle.0",
+    "original": "charge",
+    "translation": "发起冲锋",
+    "stage": 1,
+    "context": "例句：Then [the monster] 【charge】! [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{The Pixie tosses a handful of dirt into your eyes, throwing you off-balance.|Then [the monster] {charge|rush forward|are stamping forward across the ring}!} [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1.__template__\n所属槽位：⟦Charge:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1.3.cycle.1",
+    "original": "rush forward",
+    "translation": "猛冲向前",
+    "stage": 1,
+    "context": "例句：Then [the monster] 【rush forward】! [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{The Pixie tosses a handful of dirt into your eyes, throwing you off-balance.|Then [the monster] {charge|rush forward|are stamping forward across the ring}!} [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1.__template__\n所属槽位：⟦Charge:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1.3.cycle.2",
+    "original": "are stamping forward across the ring",
+    "translation": "重步迈过擂台逼近过来",
+    "stage": 1,
+    "context": "例句：Then [the monster] 【are stamping forward across the ring】! [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{The Pixie tosses a handful of dirt into your eyes, throwing you off-balance.|Then [the monster] {charge|rush forward|are stamping forward across the ring}!} [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1.__template__\n所属槽位：⟦Charge:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦KeepOnAtYou:02⟧. ⟦PLAYERTEXT:03⟧ ⟦MONSTERTEXT:04⟧",
+    "translation": "⟦TheMonster:01⟧ ⟦KeepOnAtYou:02⟧。 ⟦PLAYERTEXT:03⟧ ⟦MONSTERTEXT:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦KeepOnAtYou:02⟧ = {{keep on at you|don't let up|keep coming}|are {working together|co-ordinating their attacks} {confidently|well|seamlessly}}\n⟦PLAYERTEXT:03⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:04⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.0.0.cycle.0",
+    "original": "keep on at you",
+    "translation": "不断纠缠着你",
+    "stage": 1,
+    "context": "例句：[The monster] 【keep on at you】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {keep on at you|don't let up|keep coming|are {working together|co-ordinating their attacks} {confidently|well|seamlessly}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦KeepOnAtYou:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.0.0.cycle.1",
+    "original": "don't let up",
+    "translation": "攻势丝毫未减",
+    "stage": 1,
+    "context": "例句：[The monster] 【don't let up】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {keep on at you|don't let up|keep coming|are {working together|co-ordinating their attacks} {confidently|well|seamlessly}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦KeepOnAtYou:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.0.0.cycle.2",
+    "original": "keep coming",
+    "translation": "步步紧逼",
+    "stage": 1,
+    "context": "例句：[The monster] 【keep coming】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {keep on at you|don't let up|keep coming|are {working together|co-ordinating their attacks} {confidently|well|seamlessly}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦KeepOnAtYou:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.__template__",
+    "original": "are ⟦WorkingTogether:01⟧ ⟦Confidently:02⟧",
+    "translation": "正在⟦Confidently:02⟧⟦WorkingTogether:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦WorkingTogether:01⟧ = {working together|co-ordinating their attacks}\n⟦Confidently:02⟧ = {confidently|well|seamlessly}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.1.cycle.0",
+    "original": "working together",
+    "translation": "协同作战",
+    "stage": 1,
+    "context": "例句：[The monster] are 【working together】 confidently. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {keep on at you|don't let up|keep coming|are {working together|co-ordinating their attacks} {confidently|well|seamlessly}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.__template__\n所属槽位：⟦WorkingTogether:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.1.cycle.1",
+    "original": "co-ordinating their attacks",
+    "translation": "打出配合",
+    "stage": 1,
+    "context": "例句：[The monster] are 【co-ordinating their attacks】 confidently. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {keep on at you|don't let up|keep coming|are {working together|co-ordinating their attacks} {confidently|well|seamlessly}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.__template__\n所属槽位：⟦WorkingTogether:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.3.cycle.0",
+    "original": "confidently",
+    "translation": "充满自信地",
+    "stage": 1,
+    "context": "例句：[The monster] are working together 【confidently】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {keep on at you|don't let up|keep coming|are {working together|co-ordinating their attacks} {confidently|well|seamlessly}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.__template__\n所属槽位：⟦Confidently:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.3.cycle.1",
+    "original": "well",
+    "translation": "出色地",
+    "stage": 1,
+    "context": "例句：[The monster] are working together 【well】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {keep on at you|don't let up|keep coming|are {working together|co-ordinating their attacks} {confidently|well|seamlessly}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.__template__\n所属槽位：⟦Confidently:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.3.cycle.2",
+    "original": "seamlessly",
+    "translation": "天衣无缝地",
+    "stage": 1,
+    "context": "例句：[The monster] are working together 【seamlessly】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {keep on at you|don't let up|keep coming|are {working together|co-ordinating their attacks} {confidently|well|seamlessly}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.__template__\n所属槽位：⟦Confidently:02⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0",
+    "original": "You have split your lip. Blood dribbles down your chin.",
+    "translation": "你的嘴唇裂开了。鲜血顺着下巴滴落。",
+    "stage": 1,
+    "context": "例句：【You have split your lip. Blood dribbles down your chin.】\n完整句子：{You have split your lip. Blood dribbles down your chin.|A throbbing lump is growing on the side of your head.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1",
+    "original": "A throbbing lump is growing on the side of your head.",
+    "translation": "你的侧脑勺上正肿起一个阵阵作痛的大包。",
+    "stage": 1,
+    "context": "例句：【A throbbing lump is growing on the side of your head.】\n完整句子：{You have split your lip. Blood dribbles down your chin.|A throbbing lump is growing on the side of your head.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.0",
+    "original": "You gasp for breath, winded.",
+    "translation": "你上气不接下气，气喘吁吁。",
+    "stage": 1,
+    "context": "例句：【You gasp for breath, winded.】\n完整句子：{You gasp for breath, winded.|The Sprite and Pixie are beaming with pride at their treatment of you.|'A few more like that,' the Pixie remarks, 'and we'll have {her|him} on the dirt, I'd say.'|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1",
+    "original": "The Sprite and Pixie are beaming with pride at their treatment of you.",
+    "translation": "小妖精和皮克精对自己给你的这番“款待”满脸得意。",
+    "stage": 1,
+    "context": "例句：【The Sprite and Pixie are beaming with pride at their treatment of you.】\n完整句子：{You gasp for breath, winded.|The Sprite and Pixie are beaming with pride at their treatment of you.|'A few more like that,' the Pixie remarks, 'and we'll have {her|him} on the dirt, I'd say.'|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.2.__template__",
+    "original": "'A few more like that,' the Pixie remarks, 'and we'll have ⟦Her:01⟧ on the dirt, I'd say.'",
+    "translation": "“再来几下这样的，”皮克精评论道，“我敢说，我们就能把⟦Her:01⟧打趴在泥地里了。”",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Her:01⟧ = {her|him}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.2.1.then",
+    "original": "her",
+    "translation": "她",
+    "stage": 1,
+    "context": "例句：'A few more like that,' the Pixie remarks, 'and we'll have 【her】 on the dirt, I'd say.'\n完整句子：{You gasp for breath, winded.|The Sprite and Pixie are beaming with pride at their treatment of you.|'A few more like that,' the Pixie remarks, 'and we'll have {her|him} on the dirt, I'd say.'|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.2.__template__\n所属槽位：⟦Her:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.2.1.else",
+    "original": "him",
+    "translation": "他",
+    "stage": 1,
+    "context": "例句：'A few more like that,' the Pixie remarks, 'and we'll have 【him】 on the dirt, I'd say.'\n完整句子：{You gasp for breath, winded.|The Sprite and Pixie are beaming with pride at their treatment of you.|'A few more like that,' the Pixie remarks, 'and we'll have {her|him} on the dirt, I'd say.'|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.2.__template__\n所属槽位：⟦Her:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__",
+    "original": "You ⟦Flinch:01⟧ with pain.",
+    "translation": "你痛得⟦Flinch:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Flinch:01⟧ = {flinch|wince|gasp}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0",
+    "original": "flinch",
+    "translation": "本能地一缩",
+    "stage": 1,
+    "context": "例句：You 【flinch】 with pain.\n完整句子：You {flinch|wince|gasp} with pain.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Flinch:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1",
+    "original": "wince",
+    "translation": "直咧嘴",
+    "stage": 1,
+    "context": "例句：You 【wince】 with pain.\n完整句子：You {flinch|wince|gasp} with pain.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Flinch:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.2",
+    "original": "gasp",
+    "translation": "倒吸了一口凉气",
+    "stage": 1,
+    "context": "例句：You 【gasp】 with pain.\n完整句子：You {flinch|wince|gasp} with pain.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Flinch:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.defend.0.0",
+    "original": "You cover yourself well.",
+    "translation": "你护好了周身要害。",
+    "stage": 1,
+    "context": "例句：【You cover yourself well.】\n完整句子：You cover yourself well.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.defend.1.0",
+    "original": "You are mostly unharmed.",
+    "translation": "你几乎毫发无损。",
+    "stage": 1,
+    "context": "例句：【You are mostly unharmed.】\n完整句子：You are mostly unharmed.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.defend.2.0",
+    "original": "You keep your body covered.",
+    "translation": "你护住身体，不露破绽。",
+    "stage": 1,
+    "context": "例句：【You keep your body covered.】\n完整句子：You keep your body covered.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.0",
+    "original": "The Pixie curses to himself.",
+    "translation": "皮克精暗自咒骂着。",
+    "stage": 1,
+    "context": "例句：【The Pixie curses to himself.】\n完整句子：{The Pixie curses to himself.|<br>The Pixie tugs at the Sprite's leg. 'Do this {lady|man} in, won't you?'|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.__template__",
+    "original": "<br>The Pixie tugs at the Sprite's leg. 'Do this ⟦Lady:01⟧ in, won't you?'",
+    "translation": "<br>皮克精拽了拽小妖精的腿。“干掉这⟦Lady:01⟧，好吗？”",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Lady:01⟧ = {lady|man}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.1.then",
+    "original": "lady",
+    "translation": "女的",
+    "stage": 1,
+    "context": "例句：<br>The Pixie tugs at the Sprite's leg. 'Do this 【lady】 in, won't you?'\n完整句子：{The Pixie curses to himself.|<br>The Pixie tugs at the Sprite's leg. 'Do this {lady|man} in, won't you?'|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.__template__\n所属槽位：⟦Lady:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.1.else",
+    "original": "man",
+    "translation": "男的",
+    "stage": 1,
+    "context": "例句：<br>The Pixie tugs at the Sprite's leg. 'Do this 【man】 in, won't you?'\n完整句子：{The Pixie curses to himself.|<br>The Pixie tugs at the Sprite's leg. 'Do this {lady|man} in, won't you?'|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.__template__\n所属槽位：⟦Lady:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.weak.0.0.0.sequence.0",
+    "original": "<br>'Watch what you're doing!' the Sprite calls to the Pixie.",
+    "translation": "<br>长点眼睛！”小妖精对皮克精喊道。",
+    "stage": 1,
+    "context": "例句：【<br>'Watch what you're doing!' the Sprite calls to the Pixie.】\n完整句子：{<br>'Watch what you're doing!' the Sprite calls to the Pixie.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.sequence.0",
+    "original": "<br>'Good footwork,' the Sprite says to the Pixie, as the two stumble out of reach.",
+    "translation": "<br>“步法不错，”小妖精对皮克精说道，同时这两个家伙跌跌撞撞地退出了攻击范围。",
+    "stage": 1,
+    "context": "例句：【<br>'Good footwork,' the Sprite says to the Pixie, as the two stumble out of reach.】\n完整句子：{<br>'Good footwork,' the Sprite says to the Pixie, as the two stumble out of reach.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.defend.0.0.0.sequence.0",
+    "original": "<br>'That was close,' the Pixie grumbles.<br>'Too close,' the Sprite replies.",
+    "translation": "<br>“刚才好险，”皮克精嘟囔道。<br>“太险了，”小妖精答道。",
+    "stage": 1,
+    "context": "例句：【<br>'That was close,' the Pixie grumbles.<br>'Too close,' the Sprite replies.】\n完整句子：{<br>'That was close,' the Pixie grumbles.<br>'Too close,' the Sprite replies.|<br>'Let's have no more like that,' the Sprite remarks shrilly.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.defend.0.0.0.sequence.1",
+    "original": "<br>'Let's have no more like that,' the Sprite remarks shrilly.",
+    "translation": "<br>“别再来这种危险动作了，”小妖精尖声说道。",
+    "stage": 1,
+    "context": "例句：【<br>'Let's have no more like that,' the Sprite remarks shrilly.】\n完整句子：{<br>'That was close,' the Pixie grumbles.<br>'Too close,' the Sprite replies.|<br>'Let's have no more like that,' the Sprite remarks shrilly.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.0.0",
+    "original": "The Pixie paces at the ground restlessly and adjusts his shoulders.",
+    "translation": "皮克精焦躁不安地在地上踱步，调整着自己的肩膀。",
+    "stage": 1,
+    "context": "例句：【The Pixie paces at the ground restlessly and adjusts his shoulders.】\n完整句子：The Pixie paces at the ground restlessly and adjusts his shoulders.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.1.0",
+    "original": "The Sprite flaps its wings hard, and jumps from shoulder to shoulder.",
+    "translation": "小妖精用力扑腾着翅膀，在两边肩膀上跳来跳去。",
+    "stage": 1,
+    "context": "例句：【The Sprite flaps its wings hard, and jumps from shoulder to shoulder.】\n完整句子：The Sprite flaps its wings hard, and jumps from shoulder to shoulder.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.2.0.__template__",
+    "original": "'Just lamp ⟦Her:01⟧!' the Pixie mutters to the Sprite.",
+    "translation": "“直接揍⟦Her:01⟧！”皮克精对小妖精低声说道。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Her:01⟧ = {her|him}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.2.0.1.then",
+    "original": "her",
+    "translation": "她",
+    "stage": 1,
+    "context": "例句：'Just lamp 【her】!' the Pixie mutters to the Sprite.\n完整句子：'Just lamp {her|him}!' the Pixie mutters to the Sprite.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.2.0.__template__\n所属槽位：⟦Her:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.2.0.1.else",
+    "original": "him",
+    "translation": "他",
+    "stage": 1,
+    "context": "例句：'Just lamp 【him】!' the Pixie mutters to the Sprite.\n完整句子：'Just lamp {her|him}!' the Pixie mutters to the Sprite.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.2.0.__template__\n所属槽位：⟦Her:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.3.0",
+    "original": "The Sprite curses loudly.",
+    "translation": "小妖精大声咒骂起来。",
+    "stage": 1,
+    "context": "例句：【The Sprite curses loudly.】\n完整句子：The Sprite curses loudly.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.4.0",
+    "original": "The Pixie spits.",
+    "translation": "皮克精吐了口唾沫。",
+    "stage": 1,
+    "context": "例句：【The Pixie spits.】\n完整句子：The Pixie spits.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.weak.0.0",
+    "original": "The Pixie braces its back legs, ready to run.",
+    "translation": "皮克精后腿绷劲，做好了随时逃跑的准备。",
+    "stage": 1,
+    "context": "例句：【The Pixie braces its back legs, ready to run.】\n完整句子：The Pixie braces its back legs, ready to run.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.weak.1.0",
+    "original": "The Sprite settles its grip on the Pixie's shoulders, ready to swing.",
+    "translation": "小妖精在皮克精的肩膀上抓得更牢了，准备挥拳。",
+    "stage": 1,
+    "context": "例句：【The Sprite settles its grip on the Pixie's shoulders, ready to swing.】\n完整句子：The Sprite settles its grip on the Pixie's shoulders, ready to swing.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.weak.2.0",
+    "original": "'Now?' murmurs the Sprite to the Pixie, who nods.",
+    "translation": "“现在动手？”小妖精向皮克精低声询问道，后者点了点头。",
+    "stage": 1,
+    "context": "例句：【'Now?' murmurs the Sprite to the Pixie, who nods.】\n完整句子：'Now?' murmurs the Sprite to the Pixie, who nods.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.weak.3.0.__template__",
+    "original": "'This time,' the Pixie hisses up to the Sprite, 'try to knock ⟦Her:01⟧ over. Not out, but over.'",
+    "translation": "“这一次，”皮克精抬头对小妖精低声嘶吼，“尽量把⟦Her:01⟧击倒。不是打晕，是击倒。”",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Her:01⟧ = {her|him}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.weak.3.0.1.then",
+    "original": "her",
+    "translation": "她",
+    "stage": 1,
+    "context": "例句：'This time,' the Pixie hisses up to the Sprite, 'try to knock 【her】 over. Not out, but over.'\n完整句子：'This time,' the Pixie hisses up to the Sprite, 'try to knock {her|him} over. Not out, but over.'\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.weak.3.0.__template__\n所属槽位：⟦Her:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.weak.3.0.1.else",
+    "original": "him",
+    "translation": "他",
+    "stage": 1,
+    "context": "例句：'This time,' the Pixie hisses up to the Sprite, 'try to knock 【him】 over. Not out, but over.'\n完整句子：'This time,' the Pixie hisses up to the Sprite, 'try to knock {her|him} over. Not out, but over.'\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.weak.3.0.__template__\n所属槽位：⟦Her:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__",
+    "original": "'⟦SheS:01⟧ no push-over,' the Sprite murmurs. 'We're in trouble.'",
+    "translation": "“⟦SheS:01⟧可不是好惹的，”小妖精低声嘀咕，“我们有麻烦了。”",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦SheS:01⟧ = {She's|He's}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.then",
+    "original": "She's",
+    "translation": "她",
+    "stage": 1,
+    "context": "例句：'【She's】 no push-over,' the Sprite murmurs. 'We're in trouble.'\n完整句子：'{She's|He's} no push-over,' the Sprite murmurs. 'We're in trouble.'\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦SheS:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.else",
+    "original": "He's",
+    "translation": "他",
+    "stage": 1,
+    "context": "例句：'【He's】 no push-over,' the Sprite murmurs. 'We're in trouble.'\n完整句子：'{She's|He's} no push-over,' the Sprite murmurs. 'We're in trouble.'\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/sprite_pixie_extract.csv.json::Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦SheS:01⟧"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.dodge.1.0",
+    "original": "The Sprite covers itself with its wings. The Pixie still looks like causing trouble, though.",
+    "translation": "小妖精用翅膀护住了自己。不过，皮克精看起来依然想找点麻烦。",
+    "stage": 1,
+    "context": "例句：【The Sprite covers itself with its wings. The Pixie still looks like causing trouble, though.】\n完整句子：The Sprite covers itself with its wings. The Pixie still looks like causing trouble, though.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.dodge.2.0",
+    "original": "The Pixie is dodging backwards, even though the Sprite looks like it's about to swing.",
+    "translation": "皮克精正向后闪躲，尽管小妖精看起来正准备挥拳。",
+    "stage": 1,
+    "context": "例句：【The Pixie is dodging backwards, even though the Sprite looks like it's about to swing.】\n完整句子：The Pixie is dodging backwards, even though the Sprite looks like it's about to swing.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.dodge.3.0",
+    "original": "The Sprite is cowering, but the Pixie is coming for you!",
+    "translation": "小妖精正瑟缩着，但皮克精却朝你扑了过来！",
+    "stage": 1,
+    "context": "例句：【The Sprite is cowering, but the Pixie is coming for you!】\n完整句子：The Sprite is cowering, but the Pixie is coming for you!\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.defend.0.0",
+    "original": "The Pixie is pacing back across the ring.",
+    "translation": "皮克精正退步穿过擂台。",
+    "stage": 1,
+    "context": "例句：【The Pixie is pacing back across the ring.】\n完整句子：The Pixie is pacing back across the ring.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.defend.1.0",
+    "original": "The Sprite is gasping for breath. 'Get us out of here,' he mutters to the Pixie below.",
+    "translation": "小妖精上气不接下气。“带我们离开这里，”他对身下的皮克精低声说道。",
+    "stage": 1,
+    "context": "例句：【The Sprite is gasping for breath. 'Get us out of here,' he mutters to the Pixie below.】\n完整句子：The Sprite is gasping for breath. 'Get us out of here,' he mutters to the Pixie below.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.defend.2.0",
+    "original": "'You need a breather?' the Pixie asks the Sprite, who nods.",
+    "translation": "“你要喘口气吗？”皮克精问小妖精，后者点了点头。",
+    "stage": 1,
+    "context": "例句：【'You need a breather?' the Pixie asks the Sprite, who nods.】\n完整句子：'You need a breather?' the Pixie asks the Sprite, who nods.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.defend.3.0",
+    "original": "The Sprite points desperately backwards.",
+    "translation": "小妖精拼命向后指去。",
+    "stage": 1,
+    "context": "例句：【The Sprite points desperately backwards.】\n完整句子：The Sprite points desperately backwards.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.defend.4.0",
+    "original": "'Drop back!' hisses the Sprite. 'Back!'",
+    "translation": "“后退！”小妖精尖声喊道。“退后！”",
+    "stage": 1,
+    "context": "例句：【'Drop back!' hisses the Sprite. 'Back!'】\n完整句子：'Drop back!' hisses the Sprite. 'Back!'\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.0.__template__",
+    "original": "⟦KeepOnAtYou:01⟧",
+    "translation": "⟦KeepOnAtYou:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦KeepOnAtYou:01⟧ = {keep on at you|don't let up|keep coming}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__",
+    "original": "⟦YouHaveSplitYour:01⟧",
+    "translation": "⟦YouHaveSplitYour:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouHaveSplitYour:01⟧ = {You have split your lip. Blood dribbles down your chin.|A throbbing lump is growing on the side of your head.|∅}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__",
+    "original": "⟦YouGaspForBreath:01⟧",
+    "translation": "⟦YouGaspForBreath:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouGaspForBreath:01⟧ = {You gasp for breath, winded.|The Sprite and Pixie are beaming with pride at their treatment of you.|'A few more like that,' the Pixie remarks, 'and we'll have {her|him} on the dirt, I'd say.'|∅}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦ThePixieCursesTo:01⟧",
+    "translation": "⟦ThePixieCursesTo:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ThePixieCursesTo:01⟧ = {The Pixie curses to himself.|<br>The Pixie tugs at the Sprite's leg. 'Do this {lady|man} in, won't you?'|∅}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦WatchWhatYouRe:01⟧",
+    "translation": "⟦WatchWhatYouRe:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦WatchWhatYouRe:01⟧ = {<br>'Watch what you're doing!' the Sprite calls to the Pixie.|∅}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦GoodFootworkTheSprite:01⟧",
+    "translation": "⟦GoodFootworkTheSprite:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦GoodFootworkTheSprite:01⟧ = {<br>'Good footwork,' the Sprite says to the Pixie, as the two stumble out of reach.|∅}"
+  },
+  {
+    "key": "Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦ThatWasCloseThe:01⟧",
+    "translation": "⟦ThatWasCloseThe:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ThatWasCloseThe:01⟧ = {<br>'That was close,' the Pixie grumbles.<br>'Too close,' the Sprite replies.|<br>'Let's have no more like that,' the Sprite remarks shrilly.|∅}"
+  }
+]

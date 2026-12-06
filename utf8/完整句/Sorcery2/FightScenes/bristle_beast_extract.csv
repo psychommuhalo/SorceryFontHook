@@ -1,0 +1,562 @@
+﻿Sorcery2.bristle_beast.weakeningText.enemyWeak,The Beast dribbles and cries in a pitiful wail.,野兽流着涎水，发出凄厉悲惨的哀嚎。
+Sorcery2.bristle_beast.weakeningText.playerWeak,You are seriously wounded now.,你现在身受重伤。
+Sorcery2.bristle_beast.failingText.enemyFailing,"The Beast hisses and rattles its spines, clearly weakening.",野兽发出嘶嘶声，抖动着身上的尖刺，显然已是强弩之末。
+Sorcery2.bristle_beast.failingText.playerFailing,You are on your last legs.,你已到了油尽灯枯的地步。
+Sorcery2.bristle_beast.endText.victorious,"With a final swing, you bury your blade deep into the Bristle Beast. It twists on the metal, then curls up like an over-heated beetle and dies…",你奋力挥出最后一击，将利刃深深刺入钢鬃兽的体内。它在剑锋上痛苦扭动，随后像一只被烈火炙烤的甲虫般蜷缩起来，咽下最后一口气……
+Sorcery2.bristle_beast.endText.defeated,"The Beast buries its spines into your body and twists. One goes into your mouth, and then up into your brain.",野兽将尖刺狠狠扎进你的血肉并猛然扭动。其中一根刺穿了你的口腔，直贯入脑。
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.strong.0.0.0,You ,你
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.strong.0.0.1.then,"smile thinly in reply, and",回以一丝冷笑，
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.strong.0.0.2, swing your ,将手中
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.strong.0.0.3.then,sharpened,锋利的
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.strong.0.0.4," sword like an axe, hoping to prune the creature.",长剑如战斧般挥砍而出，企图将这头畜生劈成两半。
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.weak.0.0.0,You ,你
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.weak.0.0.1.then,"do not trouble him with a reply, but",懒得与他废话，直接
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.weak.0.0.2, stab ,将
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.weak.0.0.3.then,your sharpened sword,手中锋利的长剑
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.weak.0.0.4, for its throat.,刺向它的咽喉。
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.dodge.0.0.1.then,"ignore the man's goading, and",无视了那人的挑衅，
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.dodge.0.0.2, jab at the Beast with the edge of your blade.,挥舞剑刃向野兽猛刺。
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.defend.0.0.0,You ,你高举长剑，从那怪物身前
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.defend.0.0.1.then,hurry,匆忙退开
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.defend.0.0.1.else,pace,缓缓后撤
+Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.defend.0.0.2," back from the creature, sword raised.",。
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.strong.0.0.0,"Then the creature charges, jaws wide for your neck. ",紧接着，怪物猛扑而来，血盆大口直逼你的咽喉。
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.strong.0.0.1.then, It runs directly onto your sword!,它竟径直撞上了你的剑锋！
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.then,"You panic, but too late to cover yourself!",你心中一惊，却已来不及防御！
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.else,You brace yourself.,你稳住身形，严阵以待。
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.weak.0.0.0,The Beast lashes out with its claws,野兽挥舞利爪猛烈反扑
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.weak.0.0.1.then,", wounding you",，在你的身上留下血痕
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.weak.0.0.1.else,", but it cannot defend itself from your force",，却根本无法抵挡你的力量
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.weak.0.0.2,.,。
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.dodge.0.0.0,"The Beast hunkers low, ",野兽压低身姿，
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.dodge.0.0.1.then,cutting you with its spines,用背上的尖刺将你划伤
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.dodge.0.0.1.else,turning its spines to catch your blade,竖起尖刺硬生生架住了你的剑刃
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.dodge.0.0.2,.,。
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.defend.0.0.0,The Beast drops into a defensive crouch. ,野兽伏下身子，摆出防御姿态。
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.defend.0.0.1.then,It is a stand-off,一人一兽陷入了僵持
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.defend.0.0.1.else,Your blade barely scratches its hide,你的剑锋只在它的厚皮上留下一道浅痕
+Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.defend.0.0.2,.,。
+Sorcery2.bristle_beast.situationContent.opening.formatStrings.0.0.0.0,"The Bristle Beast bares its teeth, and the spines on its back spike up. ",钢鬃兽呲起獠牙，背上的尖刺根根倒竖。
+Sorcery2.bristle_beast.situationContent.opening.formatStrings.0.0.0.1.then.0.random.0,"'Bleed this intruder,' Lorag commands him, lazily.",“放干这闯入者的血，”洛拉格慵懒地命令道。
+Sorcery2.bristle_beast.situationContent.opening.formatStrings.0.0.0.1.then.0.random.1,"'Feed well, Ericius!' Lorag commands.",“饱餐一顿吧，艾瑞丘斯！”洛拉格高声下令。
+Sorcery2.bristle_beast.situationContent.opening.formatStrings.0.0.0.1.then.0.random.2,"'I'm afraid my friend is rather possessive,' Lorag says, stepping back.",“只怕我这位朋友的占有欲有点强。”洛拉格说着，向后退去。
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.strong.0.0.1," charges you, ",朝你猛冲而来，
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0,scales rippling,身上的鳞片泛起层层波纹
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1,spines pricked,背上的尖刺根根耸立
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.strong.0.0.3,.,。
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.strong.1.0.1, tries to ,试图
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.cycle.0,skewer its spines into your side,将尖刺扎进你的侧肋
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.cycle.1,swipe you with its claws,挥舞利爪将你开膛破肚
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.strong.1.0.3,.,。
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.strong.2.0.1, snaps its jaws against your raised sword.,一口咬向你高举的长剑。
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,flails,狂暴地挥舞着
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,kicks,猛烈地蹬踹着
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.0.0.3, at you with its ,它
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0,clawed feet,长满锐甲的足部
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1,claws,锋利的双爪
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.0.0.5,.,袭向你。
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.1.0.2.cycle.0,knocks,将你向后猛击
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.1.0.2.cycle.1,rushes,将你向后冲撞
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.1.0.3, you backwards ,，
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.1.0.4.then,into a tree,你重重地砸在树干
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.1.0.4.else,against the far wall,你重重地砸在远处的墙壁
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.1.0.5,.,上。
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.2.0.2.cycle.0,lashes at you,狠狠抽打出
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.2.0.2.cycle.1,whips out,猛然甩出
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.2.0.3, with its ,它那
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.2.0.4.cycle.0,spiny,长满尖刺的
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.2.0.5, tail.,尾巴，向你袭来。
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,swings its head,狂乱地甩动着头颅
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,spits forward,喷吐着粗气向前逼近
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3,", biting and snapping.",，疯狂地朝你撕咬。
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.1.0.2.cycle.0,stays,保持
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.1.0.2.cycle.1,keeps,始终
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.1.0.3," low, ",低伏着身躯
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.1.0.4.cycle.0,stabbing,发起突刺，
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.1.0.4.cycle.1,rushing you,向你猛扑而来，
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.1.0.5, with its ,直逼而来的正是它那
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.1.0.6.cycle.0,eyebrow spines,眉骨上的尖刺
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.1.0.6.cycle.1,spiny skull,长满棘刺的头颅
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.1.0.7,.,。
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0,hunkers down too,也俯下身子
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1,has dropped low,已经压低了身躯
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.2,retreats,开始后撤
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.3,curls up,蜷缩起身躯
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.4,lifts its spines defensively,竖起背刺摆出防御姿态
+Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.defend.0.0.3,.,。
+Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.0.0.0.0,You ,你
+Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,drop your guard down low,放低防备的姿态
+Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,crouch,蹲下身子
+Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.2,bring up your sword to cover your body,举剑护住周身
+Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.3,defend,摆出防御架势
+Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.0.0.0.2,. ,。
+Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.1.0.0.0,You keep your sword raised,你高举长剑保持戒备
+Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.1.0.0.1.sequence.0,",expecting to be rushed",，屏息以待它的猛扑
+Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.1.0.0.2,. ,。
+Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.2.0.0.0.cycle.0.0,Your heart is ,你的心脏在
+Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.2.0.0.0.cycle.0.1.cycle.0,hammering,剧烈狂跳
+Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.2.0.0.0.cycle.0.1.cycle.1,pounding,扑通作响
+Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.2.0.0.0.cycle.0.2,.,。
+Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.2.0.0.2.cycle.0,You stay tense.,你紧绷着神经。
+Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.2.0.0.2.cycle.1,You watch the beast's every move.,你死死盯住野兽的一举一动。
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.0,", ",，
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,charging,大步冲锋
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,powering,猛力突进
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.2, forward ,，
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.3.sequence.0.0.then, across the dirt,踏过满地泥土
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.3.sequence.0.0.else, across the corridor,穿过这条走廊
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.4,", sword ",，手中的长剑
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.5.cycle.0,biting,呼啸地砍下
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.5.cycle.1,swinging,呼啸着挥下
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.5.cycle.2,flashing,寒光闪烁
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0, for blood!,，誓要见血！
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.1,.,。
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.2.0,into the creature's ,，深深砍入这怪物
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.2.1.sequence.0,scaly,布满鳞甲的
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.2.2, hide!,厚皮！
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.0.cycle.0.0,Backed up against a ,你背靠着
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.0.cycle.0.1.then,tree,树干
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.0.cycle.0.1.else,wall,墙壁
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.0.cycle.1.0,Caught on the ,你被困在
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.0.cycle.1.1.then,ground,地上
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.0.cycle.1.1.else,carpet,地毯上
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.0.cycle.2,Almost falling,你摇摇欲坠
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.1,", you ",，
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.2.sequence.0,"can barely swing your sword, but you",几乎挥不开剑，却依然
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.2.sequence.2,scream out as you,大声咆哮着，
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.0.cycle.0,muster all,爆发出全部的
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.0.cycle.1,swing with all,毫无保留地倾注
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.0.cycle.2,use all,用尽了所有的
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.1, your strength,力量
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.1,attack,发起猛攻
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.5,.,。
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.weak.0.0.0,", ",，
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0,cutting,一剑砍中了
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1,chopping,重重劈中了
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.2,slicing,狠狠划伤了
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.0,down,，将其击溃在地
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.weak.0.0.6,.,。
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.weak.1.0.0,", slicing into ",，切开了
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.0,scaly hide,布满鳞片的厚皮
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.1,side,的侧腹
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.weak.1.0.4,.,。
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,", ",，
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,slicing across,斜劈向
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,jabbing for,直刺开
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.2,sideswiping,侧击了
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,the creature's,那怪物
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0,eyes,的双眼
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1,legs,的双腿
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.2,spines,的背刺
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.dodge.0.0.6,.,。
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", as ",，正当
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0,charges for,直冲向
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1,plunges toward,猛扑向
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2,powers at,疾冲袭向
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.4," you, ",你时，
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.0,head low and spines levelled,它低垂头颅、刺甲平端
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.1,teeth champing,口中獠牙开合
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.2,teeth bared and spines ready to impale,呲起獠牙、背刺竖立蓄势待发
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.3,tail lashing out,尾巴狂乱抽打着
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.6,. But ,。然而，
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.0,the ,这
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.1.cycle.0,creature,怪物
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.1.cycle.1,spiny beast,长刺的野兽
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.1.cycle.2,monster,怪物
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.1.cycle.3,demonic creature,恶魔造物
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1,it only,它只是
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.cycle.0,drives,猛烈
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.cycle.1,runs,径直
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.cycle.2,forces,强行
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.cycle.3,drives,凶悍
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.10, itself ,地
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.11.cycle.0,deep,深深
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.11.cycle.2,hard,结结实实
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.12, onto your ,撞上了你的
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.13.cycle.0,blade,利刃
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.13.cycle.1,sword,长剑
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.14,!,！
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", as ",，正当
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0,swings its head,疯狂甩动头颅
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,lashes with its claws,挥舞利爪猛击
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.2,twists its spines,扭动背上尖刺
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.3,bursts forward,猛然向前突进
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.4,", ",时，
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.0,only to catch your ,却反而被你的
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.1.cycle.0,blade,剑刃
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.1.cycle.1,sword,长剑
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.2, more ,刺得更
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.3.cycle.0,deeply,深
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.3.cycle.1,painfully,痛
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1.0,into the path of your ,却恰好撞上了你的
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1.1.cycle.0,swing,挥砍
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1.1.cycle.1,blade,剑锋
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.2,exposing the soft flesh of its neck,却暴露出脖颈上柔软的皮肉
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.3,meeting your blade with a sickening sound,却伴着令人毛骨悚然的撕裂声迎上了你的剑刃
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.6,.,。
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.0,Your ,你的
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.0,blow,痛击
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.1,sword,长剑
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.2,strike,猛击
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.3,swing,挥砍
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.0,lands,打中了
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.1,his home,命中了
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.2,finishes,深深没入
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.4, between its ,它的
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.5.cycle.0,eyes,双眼
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.5.cycle.1,legs,双腿
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.5.cycle.2,scales and spines,鳞片与尖刺
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.5.cycle.3,chin and breast-bone,下巴和胸骨
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.6,.,之间。
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,", as ",，此时
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2, tries to ,正试图
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,bash you back,将你猛力击退
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1,skewer you back,用尖刺将你逼退
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.2,whip you with its tail,用尾巴抽打你
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4,.,。
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.1.0.0,", as ",，此时
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.1.0.2, turns to knock you ,转身试图将你
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.0,aside,打向一旁
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.1.0,away,击退
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.1.1.sequence.0.0.then, from its master,，好让你远离它的主人
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.1.0.4,.,。
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,But ,但
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0,most of,大半的
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.2,some of,大部分
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0,the blow,力道
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1,the force,劲力
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.2,the impact,冲击力
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.3,your effort,力气
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.4,your attack,攻势
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0,bounces off,都被弹开了
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.1,is deflected by,都被挡住了
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.2,is lost on,都未奏效
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.3,is shielded by,都被挡住了
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.6, its ,，阻绝这一切的正是它那
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.0,scaly hide,布满鳞甲的厚皮
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.1,heavy back,厚实宽阔的脊背
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.2,upturned spines,根根倒竖的尖刺
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.8.sequence.0,", which has curled up defensively",，此时它已然蜷缩成团严密防守
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.8.sequence.1,", turned to take the blow",，它随即转头硬接了这一击
+Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.9,.,。
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.0,Readying,你架起
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.1,Levelling,你端平
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.0.0.0.1, your ,手中的
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.0,sword,长剑
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.1,blade,利刃
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.2,weapon,武器
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.0.0.0.3,", you ",，
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.0.0.0.4.cycle.0.0.then,retaliate,发起了反击
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.0.0.0.4.cycle.0.0.else,attack,发动了攻势
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.0.0.0.4.cycle.1,strike,迅猛出击
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.0.0.0.4.cycle.2,lunge,猛刺过去
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.0.0.0.5,. ,。
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.0,You ,你
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0.0,batter ,狠狠
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0.1.cycle.0.0,at ,痛击
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0.1.cycle.1.1, back ,逼退
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0.1.cycle.1.2.sequence.0,again,，就和之前一样
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0.2.then, towards the kitchen wall,一路退向厨房墙壁
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.0,drive towards ,再次向
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.2, once more,发起猛冲
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.2,. ,。
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.1.0.0,You ,你再次
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.1.0.1.cycle.0,best,击败了
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.1.0.1.cycle.1,overpower,压制住了
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.1.0.4, again. ,。
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.0,You ,你
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.1.cycle.0,make,打出了
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.1.cycle.1,deliver,使出了
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.1.cycle.2,perform,发动了
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.2, another,又一次
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.1,Another,又一次
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.2.cycle.0,excellent,精妙绝伦的
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.2.cycle.1,superb,绝妙的
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.2.cycle.2,good,状态绝佳的
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.4.cycle.0,stroke,挥砍
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.4.cycle.1,hit,斩击
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.4.cycle.2,blow,猛攻
+Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.5,. ,。
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,You ,你
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,draw back,向后退去
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,reach back,向后拉开架势
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.2,are open,露出了破绽
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.0.0.2, for a ,，准备蓄力给出
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,mighty,威力惊人的
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,heavy,无比沉重的
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,strong,强力的
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.0,swing,一记挥击
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.1,blow,一记猛击
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,.,。
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.1.0.0,You are ,你
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.0,off-balance,失去了平衡
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.1,exposed,要害毕露
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.2,too open,露出了破绽
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.1.0.2,", sword ",，手中的长剑
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.1.0.3.cycle.0,raised,高高举起
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.1.0.3.cycle.1,high,高悬在半空
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.1.0.3.cycle.2,swung up,猛然挥向空中
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.1.0.4,.,。
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,You ,你
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,swipe,横扫
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1,swing,挥砍
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.2,lash,猛挥
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, with your ,你那
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.0,sword,长剑
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.1,blade,利刃
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.0.0.4,.,。
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.1.0.0,You try to ,你试图
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.1.0.1.cycle.0,slice,划开
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.1.0.1.cycle.1,cut,割裂
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.1.0.1.cycle.2,chop,砍向
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.1.0.2, at its ,它的
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.1.0.3.cycle.0,legs,双腿
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.1.0.3.cycle.1,spines,背刺
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.1.0.3.cycle.2,scales,鳞片
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.1.0.4,.,。
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You try to ,你尝试向前
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,jab,猛刺
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,cut,劈砍
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2,slice,切斩
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0,forward,，攻向正前方
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1,the creature,，攻向这头怪兽
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.2,at the creature's spines,，攻向这怪兽的尖刺
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.,。
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0,You ,你
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0,attempt,尝试使出
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1,go for,试图发起
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.1.0.2, a ,一次
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0,cut,劈砍
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1,slash,挥斩
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.2,slice,切斩
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.3,swing,挥击
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4,.,。
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,", but its ",，但它的
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0,spines,背刺
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1,sharp claws,利爪
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0,enter,刺入了
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1,cut through,划开了
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4, your skin and bury themselves deep.,你的皮肤，深深扎进血肉之中。
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.0.0,But you ,可是你
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.0.1.then,stumble,脚下一绊
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.0.1.else,fumble,手上一滑
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.0.2,", and its",，随即它的
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.1,Its,它的
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1, claws batter at your ,利爪狠狠拍打在你的
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2.cycle.0,arm,手臂
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2.cycle.1,side,侧腹
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3,.,上。
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,", but you ",，但你
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.0,stumble,脚下一绊
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.1,stagger,一个踉跄
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.2,fumble,手上一滑
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.3,miss,一击落空
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2,", and ",，
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.0,the creature's,那怪物的
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.0,teeth,利齿
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.1,jaws,双颚
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6, are ,已经
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0.0.sequence.0,deep,深深
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0.1, in,刺入
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1,at,死死咬住
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8, your ,你的
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.0,leg,大腿
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.1,ribs,侧肋
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10,.,。
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,", but it ",，但它
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.0,knocks,狠狠一击
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.1,buffets,连番发力
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2, you ,将你击向
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.0,aside,一侧
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.1,back,后方
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.sequence.0,", sharp tongue lashing",，尖锐的长舌破空抽来
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,", but it turns, catching you with the the ",，但它一个转身，用
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.0,spikes,尖刺
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.1,spines,背刺
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.0,around its shoulders,狠狠刺中了你，那些锐甲长在它的肩头
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.1,along its tail,狠狠刺中了你，那些锐甲长在它的尾巴四周
+Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4,.,。
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.0,Then,紧接着，
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.1,"You pause for breath, and",你稍作喘息，
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.2,"The next moment,",下一瞬间，
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.3,Then,随后，
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.0.0.0.4.cycle.0,charges,发起了冲锋
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.0.0.0.4.cycle.1,rushes forward,猛冲向前
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.0.0.0.4.cycle.2,attacks,展开了攻击
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.0.0.0.5.sequence.0.0.then, in return,，以牙还牙
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.0.0.0.6,! ,！
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.0,swings it head violently,狂暴地甩动着头颅
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1,lowers its spines,压低了背上的尖刺
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.2,charges again,再次发起冲锋
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.3,pins you back,将你逼进死角
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.1.0.0.3,. ,。
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.1.1.0.2.cycle.0,keeps on at you,对你穷追猛打
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.1.1.0.2.cycle.1,won't give up,绝不善罢甘休
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.1.1.0.2.cycle.2,doesn't stop,攻势连绵不绝
+Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.1.1.0.3,. ,。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You have been ,你被
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0,gored,尖刺开膛破肚
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1,trampled,重重践踏在脚下
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2.0,knocked ,猛力击倒
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2.1.then,to the dirt,在泥地上
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2.1.else,to the floor,在地板上
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.0.0.2,. ,。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.0.0.3.then.0.sequence.0,"<br>'When he dies, Ericius, you may eat his eyeballs,' Lorag remarks from the doorway of his study.",<br>“等他死了，艾瑞丘斯，你就可以吃他的眼珠了，”洛拉格在书房门口说道。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.0.0.3.then.0.sequence.1,"<br>Lorag claps his hands. 'Very good, very good.'",<br>洛拉格拍了拍手。“太好了，干得漂亮。”
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.1.0.0,Blood ,鲜血
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0,streams,止不住地流淌
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1,oozes,不断地渗出
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.1.0.2, from your ,，染红了你的
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0,shoulder,肩膀
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1,leg,大腿
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.2,side,肋侧
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.1.0.4,.,。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.1.0.5.sequence.1,"<br>'Oh, very good, my beautiful,' Lorag murmurs.",<br>“哦，太棒了，我的小美人。”洛拉格低声呢喃着。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.weak.0.0.0,You fall,你摔倒在地
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0.0,", catching a ",，后脑勺重重磕在了
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0.1.then,rock,石头
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0.1.else,table-edge,桌沿
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0.2, on the back of your head,上
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,badly,，摔得很重
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.2,", slipping on your own blood",，滑倒在自己流下的血泊中
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.weak.0.0.2,.,。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You ,剧烈的疼痛让你
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0,flinch,畏缩后退
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1,wince,疼得龇牙咧嘴
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.2,gasp,倒吸一口凉气
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.dodge.0.0.2, with pain. ,。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.then.0.then.0.sequence.0,"<br>'I'm very glad you're such a useless fighter,' Lorag remarks coldly. 'I would hate for my beast to be injured.'",<br>“你是个这么没用的废物真让我高兴，”洛拉格冷冷地嘲讽道，“我可舍不得我的爱兽受伤。”
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.then.0.then.0.sequence.1.0.sequence.0,"<br>'I will bury your body,' Lorag declares, nobly. 'Once my creature has fed, of course.'",<br>“我会大发慈悲安葬你的尸首，”洛拉格装出一副高尚的做派宣布道，“当然，那得等我的小可爱饱餐一顿之后。”
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.defend.0.0,You turn the blow with your sword.,你用剑格挡开了这一击。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.defend.1.0,You cover yourself well.,你严密地护住了周身要害。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.defend.2.0,You are mostly unharmed.,你几乎毫发无损。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.defend.3.0,You keep your sword tight.,你紧紧握住手中的长剑。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.defend.4.0,You keep your body covered.,你保持着严密的防御姿态。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,scales,的鳞片
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,shoulder,的肩膀
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.2,leg,的大腿
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.3,skull,的脑袋
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.4,shell,的甲壳
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0,explodes with,爆裂开来，喷出
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1,erupts with,喷出
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.2,leaks,缓缓渗出
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.strong.0.0.6.cycle.0,thick,浓稠的
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.strong.0.0.6.cycle.2,gooey,黏糊的
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.strong.0.0.7, blood. ,鲜血。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.strong.0.0.8.then.0.sequence.0,<br>'Ericius!' Lorag demands. 'Kill this villain!',<br>“艾瑞丘斯！”洛拉格怒喝道，“给我杀了这个恶棍！”
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.strong.0.0.8.then.0.sequence.1,"'<br>My poor beast,' Lorag moans. 'Must I lose everybody I love?'",<br>“我可怜的小野兽，”洛拉格哀嚎起来，“难道我注定要失去我所爱的每一个生命吗？”
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,staggers,踉跄了一下
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,stumbles,跌撞后退
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.weak.0.0.3, as you ,，只因你
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.0,wound,击伤了
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.1,cut into,劈中了
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.2,butcher,残暴地重创了
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.weak.0.0.5, it.,它。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.0,spits and gnashes,猛啐一口，獠牙交错
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.1,growls and hisses,低吼咆哮，嘶鸣作响
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.2,flares its tongue,暴怒地吐出长舌
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.weak.1.0.3,.,。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.0,Blood,鲜血
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.1,Sweat,汗水
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.0,drips,滴落
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.1,trickles,流淌
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.2,oozes,汩汩渗出
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.0.0,onto the ,，洒在
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.0.1.then,grass,草地上
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.0.1.else,carpet,地毯上
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.1.0,between the ,，淌入
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.1.1.then,tree roots,树根的缝隙中
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.1.1.else,floorboards,地板的缝隙中
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.2.0,through ,，染透了
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.2.2, fur,的皮毛
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.3,over the creature's back,，漫过了怪物的背脊
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.4,from between the creature's scales,，从怪物鳞片的缝隙间涌出
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0,The ,那
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.then.0.cycle.0,thick earth,厚实的泥土
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.then.0.cycle.1,dirt,污垢
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.then.0.cycle.2,mud,泥浆
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.else.0.cycle.0,carpet,地毯
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.else.0.cycle.1,rug,毛毯
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.0,soaks up,大口吸收着
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.1.0,is wet with ,湿漉漉的，沾满了
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.2,absorbs more,吸收了更多的
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.3,is black with,被染成了暗色，因为浸透了
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.5.cycle.0,blood,鲜血
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.5.cycle.1,sweat,汗水
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.5.cycle.2,thick blood,浓稠的血液
+Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6,.,。
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,begins to paw,开始用爪子刨抓
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,claws at,猛烈地抓挠
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2,scratches,狠狠地刮擦
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.3,paws,用脚掌摩擦
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3, the ,着
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.then.0.cycle.0,ground,地面
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.then.0.cycle.1,earth,泥土
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.else,carpet,地毯
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0,restlessly,，显得烦躁不安
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.2,urgently,，显得急不可耐
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.3,angrily,，满面怒容
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7,.,。
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,braces,绷直了
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,stiffens,绷紧了
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,tenses,收紧了
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3, its ,它的
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0,back,后
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.2,hind,后
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5, legs.,腿。
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.cycle.0,adopts,摆出了
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.cycle.1,takes on,采取了
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.cycle.2,braces to,稳住下盘，化作
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.1.0.3, a ,一种
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.1.0.4.cycle.0,"thick, heavy",厚重如山的
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.1.0.4.cycle.1,tough,坚不可摧的
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.1.0.4.cycle.2,angry,狂怒的
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.1.0.4.cycle.3,aggressive,极具攻击性的
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.1.0.6.cycle.0,stance,防御姿态
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.1.0.6.cycle.1,pose,架势
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.1.0.7,.,。
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,drops,垂下
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,holds,压低
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3, its head ,了它的头颅，伏得
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0,low,很低
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1,down,贴近地面
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.0,drops,张开
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.1,lowers,压低
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.3, its jaw ,了下颚
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.then.0.sequence.0,as if to root in the dust,，仿佛要在尘土中挖掘寻根一般
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.5,.,。
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.2.cycle.0,rolls,卷起
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.2.cycle.1,drags,拖拽着
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.3, its ,它那
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.4.sequence.0,long,长长的
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.4.sequence.2,calloused,满是老茧的
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.5, tongue around its ,舌头，舔舐着它的
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.6.cycle.0,teeth,利齿
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.6.cycle.1,jaws,双颚
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.6.cycle.2.0.sequence.0,scaly,布满鳞甲的
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.6.cycle.2.1, mouth,嘴部
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.7,.,。
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.cycle.0,"Then,",紧接着，
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.cycle.2,"As you watch,",就在你的注视下，
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0,spines,的背刺
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1,scales,的鳞片
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.0,bend,开始弯曲
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.1,flex,隆起
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.2,split and distend,裂开并膨胀
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.3,move,蠕动
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.cycle.1,unnervingly,，让人毛骨悚然
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.cycle.3,strangely,，显得十分怪异
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.0.0.9,. ,。
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.0.0.10.sequence.0,It is about to do something: but what?,它正准备使出某种招式：但究竟想干什么？
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.sequence.0,head is pulled back,的头颅猛然向后仰起
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.sequence.1,spines are turned upwards,的背刺根根朝上倒竖
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.sequence.2,"tail is bent up above its back, scorpion-like",的尾巴像蝎子般高高翘起越过背部
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.sequence.3.0,is ,身躯
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.sequence.3.1.cycle.0,crouched,深深压低
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.sequence.3.1.cycle.1,down,伏贴地面
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.sequence.3.2, low,，保持低位
+Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3,.,。

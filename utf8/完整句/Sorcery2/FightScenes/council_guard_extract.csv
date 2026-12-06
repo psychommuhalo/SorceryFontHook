@@ -1,0 +1,739 @@
+﻿Sorcery2.council_guard.weakeningText.enemyWeak,"The Guard pants heavily. After so long simply guarding, he is clearly out of shape.",守卫气喘吁吁。做了这么久枯燥的守卫差事，他的身体显然已经大不如前了。
+Sorcery2.council_guard.weakeningText.playerWeak,The Guard has injured you badly. He grimaces.,守卫将你重创。他面露狰狞。
+Sorcery2.council_guard.failingText.enemyFailing,"His breath begins to heave. He is struggling to hold his halberd up, and the other guard is faring little better.",他开始剧烈喘息。他拼尽全力才勉强举起戟，而另一名守卫的处境也好不到哪去。
+Sorcery2.council_guard.failingText.playerFailing,You are almost without strength.,你已经几近力竭。
+Sorcery2.council_guard.endText.victorious,"It is enough to finish him. The Guard collapses backwards against the stone floor of the chamber. At the same time, you hear a second scream - the other fight has ended as well.",这一击足以了结他的性命。守卫仰面倒在密室的石地板上。与此同时，你听到了第二声惨叫——另一场战斗也结束了。
+Sorcery2.council_guard.endText.defeated,"A moment later you are on your back, and the Guard is raising his halberd to skewer your heart…",片刻之后，你仰面倒地，而守卫正高举长戟，准备刺穿你的心脏……
+Sorcery2.council_guard.situationContent.opening.plays.playerLines.strong.0.0,"You feel the weight of your sword, then bring it round to slice deeply across his chest.",你感受着手中长剑的重量，随即抡起剑刃，在他的胸前深深斩出一道血口。
+Sorcery2.council_guard.situationContent.opening.plays.playerLines.weak.0.0,You rush him quickly and smoothly.,你行云流水般迅速向他突进。
+Sorcery2.council_guard.situationContent.opening.plays.playerLines.dodge.0.0,You begin with a light jab.,你以一记轻巧的刺击起手。
+Sorcery2.council_guard.situationContent.opening.plays.playerLines.defend.0.0,"You drop into a defensive crouch immediately. The Guard is well-trained, and not to be taken lightly!",你立刻压低身姿转入防御。这名守卫训练有素，绝不可掉以轻心！
+Sorcery2.council_guard.situationContent.opening.plays.monsterLines.strong.0.0.1, reacts with his a hefty sweep of his weapon. ,予以还击，抡起武器扫出一记势大力沉的横击。
+Sorcery2.council_guard.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.then,The blow lands hard against your defending blade.,这一击狠狠砸在你用来格挡的剑上。
+Sorcery2.council_guard.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.else,Your blade is knocked aside!,你的剑被猛地弹开！
+Sorcery2.council_guard.situationContent.opening.plays.monsterLines.strong.0.0.4.then,"<br>You smile, as your own blow triumphs and sinks deep.",<br>你嘴角扬起一抹冷笑，因为你的攻击更胜一筹，手中的刀刃深深刺入了他。
+Sorcery2.council_guard.situationContent.opening.plays.monsterLines.weak.0.0.1," responds with a tough blow, balancing strength and impact. ",回敬了一记势大力沉的猛击，兼具了力量与冲击力。
+Sorcery2.council_guard.situationContent.opening.plays.monsterLines.weak.0.0.2.then,He slips the foot of his halberd neatly under your blade.,他灵巧地将戟柄底端滑入你的剑刃下方。
+Sorcery2.council_guard.situationContent.opening.plays.monsterLines.weak.0.0.3.then,"But he has misjudged your strength, and you knock him back.",但他低估了你的力量，被你一击震退。
+Sorcery2.council_guard.situationContent.opening.plays.monsterLines.dodge.0.0.1," turns his weapon about quickly, ",迅速调转武器，
+Sorcery2.council_guard.situationContent.opening.plays.monsterLines.dodge.0.0.2.then,needling at you.,如雨点般向你刺去。
+Sorcery2.council_guard.situationContent.opening.plays.monsterLines.dodge.0.0.3.then,but he cannot stop your blade.,却根本无法阻挡你的利刃。
+Sorcery2.council_guard.situationContent.opening.plays.monsterLines.defend.0.0.0,The Guard shifts his halberd to cover himself,守卫转动长戟，
+Sorcery2.council_guard.situationContent.opening.plays.monsterLines.defend.0.0.1.then, as well,同样
+Sorcery2.council_guard.situationContent.opening.plays.monsterLines.defend.0.0.2,.,护住了自己的周身。
+Sorcery2.council_guard.situationContent.opening.formatStrings.0.0.0.0,The Guard raises his halberd. He is ,守卫高举长戟。他
+Sorcery2.council_guard.situationContent.opening.formatStrings.0.0.0.1.then," clearly shaking with fear  - hardly surprising, since Flanker is already besting his comrade",显然正因恐惧而颤抖——这不足为奇，毕竟弗伦柯已经将他的同伴逼入了绝境
+Sorcery2.council_guard.situationContent.opening.formatStrings.0.0.0.1.else,looking furious,满面怒容
+Sorcery2.council_guard.situationContent.opening.formatStrings.0.0.0.2,. ,。
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.0,", as the Guard ",，因为守卫正
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.0,powers,发力
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.1,launches,猛扑
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.2,rushes,猛冲
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.2, forward ,向前
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.0,with a cry,，口中爆发出一声战吼
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.1,boldly,，姿态狂放
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.4,. It ,。这番猛攻
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.0,tires him out,耗费了他的体力
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.1,exhausts him,耗尽了他的气力
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.sequence.0,", but you are left breathless and weak",，但也让你陷入气喘吁吁、虚弱不堪的境地
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.7,.,。
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.0,", as he ",，此时他正
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.1.cycle.0,attempts,试图发动
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.1.cycle.1,pushes forward with,向前送出
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.1.cycle.2,cuts the air with,撕裂空气般斩出
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.2, a ,一记
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.0,strong,强力的
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.1,forceful,强悍的
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.4, stroke. ,挥砍。
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.5.sequence.0.1.then,"Flanker turns from his own fight to laugh deeply. 'I see you have lost none of your powers of foresight,' he remarks.",弗伦柯从自己的战斗中转过头来，放声大笑。“看来你那预见未来的本事一点没丢，”他打趣道。
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.5.sequence.0.1.else,"You step quickly back, narrowly avoiding Saxsmuth, who has been knocked across the room by a hefty blow.",你迅速后撤，险之又险地避开了被一记重击从房间另一头击飞过来的萨卡斯缪萨。
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.0,", as he tries a ",，因为他正试图发起一记
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.0,deep,极深的
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.1,heavy,沉重的
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.2,roundhouse,横扫的
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.0,bash,猛砸
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.1,wallop,痛击
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.2,thump,重叩
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.3,swing,挥砍
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.4,. You ,。你
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.0,dive to one side,猛扑向一侧闪避
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.1,catch it on the hilt of your sword,用剑格硬接下了这一击
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.sequence.0,", but even the impact is heavy and tiring",，但那沉重的冲击力依然让你双臂发麻、疲惫不堪
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.7,. ,。
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,His ,他这记
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.0,cutting blow,劈砍
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.1,attack,攻击
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.2,swing,挥击
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0,sails,轻盈地掠过
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1,whizzes,呼啸着划过
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2,flashes,堪堪擦过
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.0,close to your head,你的头皮
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.1,shy of your left side,你的左侧身躯
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6,.,。
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.sequence.0," You dart back, breath heaving.",你疾步后撤，大口喘息着。
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.sequence.1,You move fast across the room.,你以极快的速度穿过房间。
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.sequence.2,"You stagger out of the way, tripping on the stones.",你踉跄着躲开，差点被地上的石头绊倒。
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.sequence.3,Even a passing stroke from such a weapon is dangerous.,面对这种武器，哪怕只是被擦伤也极度危险。
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.0,", and he ",，随后他
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.0,hangs back,向后退开
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.1,waits,按兵不动
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.2,holds up,停下了动作
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.2, and watches you in return. ,，转而死死地盯着你。
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.sequence.0.0,"On the other side of the hall, ",在大厅的另一端，
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.sequence.0.1.then,"Flanker spins dramatically, slicing through the other guard's chest armour and drawing a fountain of blood. He pauses to pray.",弗伦柯以极其华丽的姿态旋转身躯，一剑斩开了另一名卫兵的胸甲，鲜血如泉水般喷涌而出。他停下动作，开始祈祷。
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.sequence.0.1.else,"Saxsmuth levels a heavy blow against the guard, only to be knocked back across the room with a sweep of his staff.",萨卡斯缪萨朝守卫劈出一记重击，却被对方长柄武器的一记横扫直接击飞，摔向房间的另一头。
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.1.0.0,", and he ",，随后他
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.0,circles,绕着圈
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.1,steps a little,小退几步
+Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.1.0.2, away.,退开了些许。
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.0.0.then,"Flanker swings fast, while you",弗伦柯迅猛挥剑，而你
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.0.0.else,"Saxsmuth levels a heavy blow, as you",萨卡斯缪萨劈出一记重击，同时你
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1,You,你
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.0.0.0.2.cycle.0,drop yourself,伏低身躯
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.0.0.0.2.cycle.1,duck down,猛然蹲下
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.0.0.0.3, into a crouch. ,，摆出蹲伏姿态。
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.0.1.0.0,You ,你
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0,whip up,迅速架起
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1,raise,举起
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.0.1.0.2, your defences. ,防御。
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.0.2.0.0,You ready yourself to block. ,你做好准备，随时准备格挡。
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.1.0.0.0,You ,你
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,hold firm,站稳脚跟
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,stay steady,保持镇定
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.1.0.0.2, and keep up your defence.,，死死维持着防守姿态。
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.1.1.0.0.cycle.0,'Afraid to try me?' he goads,“不敢跟我比划比划吗？”他出言挑衅
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.1.1.0.0.cycle.1,You keep up your defence,你继续保持防守
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.1.1.0.1,. ,。
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你绕着他
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,circle,打转
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,pace,踱步
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,move,游走
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.2, around him,着
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.0,", ",，
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.0,at arm's length,保持着一臂的距离
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.1,a sword's-length away,隔着一剑的距离
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.2,at a distance,始终保持着一定的距离
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.3,slowly,动作缓慢而谨慎
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.1, carefully,，小心翼翼
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.2, watchfully,，警惕万分
+Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.4,. ,。
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.strong.0.0.0,you rush forward with a ,你疾冲向前，挥出一记
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,"deep, heavy",极深且沉重的
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,masterful,精妙绝伦的
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.strong.0.0.2, slash.,斩击。
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.strong.1.0.0,you ,你的长剑
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.0,sweep,横扫过
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.1,cleave,重劈向
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.strong.1.0.2, your sword across his body,他的身躯
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.strong.1.0.3.sequence.0,", with powerful force",，裹挟着强悍的力道
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.strong.1.0.4,.,。
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.0.0.0,you ,你迅猛地
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0,swing,挥舞
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1,twist and lower,翻腕，压低
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.0.0.2, your sword fast,长剑
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0,", in towards his chest",，直取他的胸口
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.0.0.4,.,。
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.1.0.0,you ,你将剑刃
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.0,slash,狂暴地
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.1,cleave your blade,冷酷无情地
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.0,violently,斩过
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.1,mercilessly,重劈在
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.1.0.4, across his ,他的
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.1.0.5.cycle.0,chest,胸口
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.1.0.5.cycle.1,back,后背
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.1.0.5.cycle.2,knees,双膝
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.1.0.6,.,上。
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,you ,你
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,sting him,猛刺
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,spike forwards,疾刺
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.2,sweep low,猛挥
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, with your ,你那
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,blade,利刃
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,sword,长剑
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.4,", ",，动作
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0,low and fast,既低且快
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1,mean and vicious,阴狠毒辣
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.7.sequence.0,", saving your energy",，同时借机蓄力
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.8,. ,。
+Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.9.sequence.0,"'That door will be opened,' you declare. 'Whether you do it, or you are dead.'",“那扇门终会被打开，”你厉声宣告，“要么是你亲手去开，要么就是你死。”
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", catching him ",，在他
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.sequence.0,with his arms high,高举双臂防线大开
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.sequence.1,mid-swing,挥砍到一半旧力未尽
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.0.0.2,.,时抓住了破绽。
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,", ",，
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.0,easily,轻而易举地
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.2,swiftly,迅雷不及掩耳地
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.3,magnificently,漂亮地
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.0,overpowering,压制了
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.1,outclassing,破开了
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.2,pushing aside,拨开了
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.3,overcoming,化解了
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.4, his own ,他那
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0,strong,强力的
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.1,heavy,强劲的
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.random.0,attack,攻势
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.random.1,blow,重击
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.random.2,sword-swing,挥砍
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.8,.,。
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", ",，
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,overwhelming,彻底压倒了
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1,cutting through,直接斩断了
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.2,knocking aside,猛力格开了
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.weak.0.0.2, his own ,他那
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,strong,势大力沉的
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,staff-swing,长柄挥击
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,swing,挥砍
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.2,smash,猛砸
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.weak.0.0.6,.,。
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,But ,但他
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.0,his own move,自己的招式
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.1,his own strike,的这记回击
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.2,his reply,的这次应对
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.0,he ,那
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.1.cycle.0,meets it,迎击
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.1.cycle.1,parries,格挡
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.1.cycle.2,responds,反击
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.2, with a ,的
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.3.cycle.0,stroke,招式
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.3.cycle.1,move,动作
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.4, that,显得
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2, is ,如此
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,fast and careful,迅捷而谨慎
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1,defensive,极具防守意味
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.sequence.0,", and he is able to parry the very worst of the strike",，把你最要命的那下攻击给挡了下来
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.sequence.1,", and he turns away some of the force of your blow",，化解了你这一击的部分力道
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.0,His ,他将
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.1.cycle.0,own weapon,自己的武器
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.1.cycle.1,staff,长柄杖
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.2, is ,猛地
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.3.cycle.0,raised,举起
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.3.cycle.1,lifted,抬高
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.3.cycle.2,positioned across his body,横档在身前
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.5.cycle.0,in defence,进行防御
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.5.cycle.1,to protect himself,护住自身
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.6,.,。
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.0,But the ,但这股
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.1.cycle.0,impact,冲击力
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.1.cycle.1,blow,猛击
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.3.cycle.0,clangs against,当啷一声磕在
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.3.cycle.1,jumps back off,被硬生生弹开于
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.4, his ,他那
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.5.cycle.0,defending staff,用于格挡的长柄杖
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.5.cycle.1,lifted halberd,高举的长戟
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.5.cycle.2,weapon,武器
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.5.cycle.3,raised weapon,高举的武器
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.6, and you only ,上，你只给他
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.7.cycle.0,lay,留下了
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.7.cycle.1,place,造成了
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.7.cycle.2,land,带来
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.7.cycle.3,manage,勉强添了
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.8, a ,一道
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.9.cycle.0,minor,轻微的
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.9.cycle.1,small,小小的
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.9.cycle.2,light,轻浅的
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.9.cycle.3,little,微不足道的
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.11.cycle.0,wound,伤口
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.11.cycle.1,bruise,淤青
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.12,.,。
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.1, He ,他
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.random.0,grimaces with effort,吃力地咬着牙
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.random.1.0,smiles ,露出了一丝微笑
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.random.1.1.then,weakly,，透着几分虚弱
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.random.2,shows his teeth,咬紧牙关，面露狰狞
+Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.3,. ,。
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.0,Time to attack. ,进攻的时刻到了。
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.1,"Acting quickly, ",行动迅如疾风，
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.2,"Leaping into action, ",轮到你展开攻势了。
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.3,"Feinting left,",向左虚晃一招，
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.then.0.cycle.0,Cleverly,你巧妙地
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.then.0.cycle.1,Smartly,你机智地
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.then.0.cycle.2,Quickly,你迅速地
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.then.0.cycle.3,"With great skill,",凭借高超的技艺，你一眼就
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.then.1, you ,
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.then.2.cycle.0,read his intent,看穿了他的意图
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.then.2.cycle.1,guess his move,预判了他的动作
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.then.2.cycle.2,read his footwork,识破了他的步法
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.then.3, and ,，
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.then.4.cycle.0,"attack lightly, saving your energy while still wounding him",轻巧出击，在伤及他的同时保留了体力
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.then.4.cycle.1,needle him,如毒针般刺伤了他
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.then.5,.,。
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.else.0.cycle.0,Relentlessly,你毫不留情
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.else.0.cycle.1,With clear-minded determination,你出手干脆果决
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.else.0.cycle.2,Doggedly,你持续施压
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.else.0.cycle.3,Furiously,你狂怒不已
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.else.1,", you ",，
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.else.2.cycle.0,cut and thrust,劈砍突刺着
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.else.2.cycle.1,maintain the pace,维持着进攻节奏
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.else.2.cycle.2,flash your sword again,再次让剑锋闪耀寒芒
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.else.3,", keeping the Guard ",，将守卫
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.else.4.cycle.0,pinned,死死压制
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.else.4.cycle.1,off-balance,逼得失去平衡
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.else.5,.  ,。
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.1, is ,已
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.0,poised to ,摆好了架势
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.1.sequence.0,dodge behind a pillar,躲入石柱后
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.1.sequence.1,shift aside,侧闪一旁
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.1,on his guard,在原地严阵以待
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.2,ready to parry,摆开架势准备格挡
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.3, as you ,，面对你
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.4.cycle.0,come at,向他逼近
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.4.cycle.1,charge,向他猛冲
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.5, him ,
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.0,again,——又一次
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.1,once more,——再一次
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.0,", and so he ",，他也顺势
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.1.cycle.0,avoids,避开了
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.1.cycle.1,side-steps,侧步躲开了
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.2, your attack,你的攻击
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.7,.,。
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.0.0,"You send him plunging backwards across the flagstones and into the door, which booms at the impact. ",你将他击退，让他踉跄着倒退走过石板地，重重撞在门上发出一声巨响。
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.0.1.then,Flanker,弗伦柯
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.0.1.else,Saxsmuth,萨卡斯缪萨
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.0.2, laughs with amusement.,被逗得哈哈大笑。
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.1.0,"For a moment, the Guard is distracted by the other fight across the room. An easy error to turn to your advantage: ",有那么一瞬，守卫被房间另一头的战斗分了神。这是一个能轻易转化为你优势的致命破绽：
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.2.0,The fight has been going on too long for your liking. ,这场战斗拖延得实在太久，令你渐渐失去耐心。
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.0,Your next ,你的下一记
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.1.cycle.0,strike,猛击
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.1.cycle.1,stroke,挥斩
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.1.cycle.2,swing,挥砍
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.0,is a ,堪称
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.1.cycle.0,masterclass in,精妙
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.1.cycle.1,example of,绝妙
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.3.cycle.0,fine,的大师级
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.3.cycle.1,perfect,的典范
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.4, swordplay,剑术
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.1,puts him in his place,给他好好上了一课
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.2,weakens him further,进一步削弱了他
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.3,puts a seal on the encounter,为这场交锋盖棺定论
+Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.4,. ,。
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,You ,你
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,attempt,试图发起
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,swing,挥出
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.2, a ,一记
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,strong,强力的
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,heavy,沉重的
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,deep and powerful,极深且强悍的
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.0,blow,重击
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.1,attack,攻势
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,", only to be ",，结果却
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.0,outclassed,被技高一筹地化解
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.1,overpowered,被绝对的力量压制
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.2,painfully knocked aside,被猛力荡开，震得双臂剧痛
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.8,.,。
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,Your ,你
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,own stroke,的反击
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1,attempt to fight back,试图还击的动作
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, is ,被
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.0,overpowered,强行压制
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.1,knocked aside,一击荡开
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.2,pushed away,粗暴推开
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.4,. ,。
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.sequence.0.0,"<br>Meanwhile, ",<br>与此同时，
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.sequence.0.1.then,Flanker,弗伦柯
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.sequence.0.1.else,Saxsmuth,萨卡斯缪萨
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.sequence.0.2, and the other guard are locked in a close match of sparring blades. Both seem to be tiring.,正与另一名守卫短兵相接、打得难解难分。双方似乎都开始体力不支了。
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.0,With,让
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.1,Keeping,保持
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1, your ,你的
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.0,blade,利剑
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.1,sword,长剑
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.2,weapon,武器
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.0,close,贴近身侧
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.1,low,低垂
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.2,loose,虚握
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.3,ready,蓄势待发
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5,", you are ",，你已
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6.cycle.0,ready,做好准备
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6.cycle.1,able,时刻提防着
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7, to ,
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.0,parry,招架
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.1,counter,反击
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.2,react,应对
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9,.,。
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0,You ,你
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0,parry,做出了招架
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1,counter,展开了反击
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0,as best you can,，动作已经拼尽了全力
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1,your best,，表现出了你的最佳水准
+Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4,.,。
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.0,", ",，
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.1.sequence.0,pleased that,庆幸于
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.1.sequence.1,while,同时
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.1.sequence.2,and,并且看到
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.5.cycle.0,own hit,这一击
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.5.cycle.1,swing,的挥斩
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.5.cycle.2,stroke,的劈砍
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.6, is ,实在
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.7.cycle.0,wastefully strong,用力过猛而白费力气
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.7.cycle.1,hard and wasteful,刚猛却破绽百出
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.8,.,。
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.0,", ",，
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.1.cycle.0,as,就在
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.1.cycle.1,when,当
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.5.random.0,swing,的挥斩
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.5.random.1,blow,的重击
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.5.random.2,strike,的猛击
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.7.cycle.0,lands,落下了
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.7.cycle.1,hits home,击中了要害
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.7.cycle.2,strikes you,打在你身上
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.0.cycle.0,with,，伴随着
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.0.cycle.1,carrying,，裹挟着
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.0.cycle.2,delivering,，传递着
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.2.random.0,devastating,毁灭性的
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.2.random.1,punishing,惩罚般的
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.4.random.0,weight,沉重感
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.4.random.1,force,巨力
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.4.random.2,impact,冲击力
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.5,. ,。
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.6.sequence.0,"You double over, almost vomiting.",你痛得弯下了腰，险些呕吐。
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.1,.,。
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.sequence.2.0.then,Flanker,弗伦柯
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.sequence.2.0.else,The dwarf,矮人
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.sequence.2.1," calls out a warning - but it is too late, of course.",大声出言警告——但理所当然，已经太迟了。
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,His own ,他自己的
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.0,blow,这次挥砍
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.1,strike,这一击
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2, is ,虽然
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.random.0,of medium force,力道中等
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.random.1,measured,看似克制
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4,", but ",，但已
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.0,enough,足够
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.1,more than enough,绰绰有余地
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6, to ,将你
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0,knock,击退得
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1,send,打得
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8, you ,连连
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.0,reeling,踉跄
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.1,backwards,后退
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.2,stumbling,踉跄
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10,.,。
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,", as he ",，因为他
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.0,catches you with,趁机对你使出了
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.1,lands,成功落下了
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.2,manages,设法划出了
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.0,a flashing,一道闪电般的
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.1,a biting gash,一道极深的
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.0,slice,切削
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1,cut,劈砍
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6, across your cheek.,，正中你的脸颊。
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,", as he ",，随着他
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.0,cuts into you,切开你的血肉
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.1,swings deep,深深挥砍而下
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2, at your ,，目标直指你的
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.0,neck,脖颈
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.1,arm,手臂
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.2,leg,大腿
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.3,shoulder,肩膀
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4, with ,，用的是他那长戟的
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.sequence.0,the blade of,利刃
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.sequence.1,the spike of,尖刺
+Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6, his halberd.,。
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.0,growls deeply,发出一声低吼
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.1,laughs,大笑出声
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.2,shifts his feet,挪动了脚步
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.3,swings quickly,迅猛挥动武器
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.4,make a fast attack,发起了一次快攻
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3,.,。
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.0.cycle.0,"In the next moment,",下一瞬，
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.0.cycle.1,Then,紧接着，
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.0.1, is ,向你
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.0.2.random.0,charging,大步冲锋
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.0.2.random.1,rushing in,猛扑而来
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.0.3, for you.,。
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.1.1, is a blur of ,化作一团
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.1.2.random.0,movement,移动的残影
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.1.2.random.1,action,闪动的残影
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.1.3,.,。
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.2.1, leaps to your ,跃向你的
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.2.2.random.0,right,右侧
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.2.2.random.1,left,左侧
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.2.3, and attacks!,并发起攻击！
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.0.0,"Spinning his halberd, ",舞动着长戟，
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.0.2, lands a single slicing blow. ,劈出一记凌厉的斩击。
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.0.3.then,You defend as best you can.,你竭尽所能地进行防御。
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.0.3.else,"You are wide open, and each touch brings blood to your skin.",你空门大开，每一次触碰都在你的皮肤上留下血痕。
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.1.0,"The second guard cheers as your opponent races forward, using the length of his vicious halberd to attack from the side and sweep your feet out from under you. ",伴随着另一名卫兵的喝彩声，你的对手猛冲向前，利用他那把凶残长戟的长度优势从侧面攻来，一招横扫将你绊倒。
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.1.1.then,"You can't guard against such an blow, but you at least manage to land well.",你无从招架这一击，但至少摔得不算太难看。
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.1.1.else,"You land in a painful heap, your own sword-arm tangled beneath your body.",你重重摔倒在地，在痛楚中蜷成一团，持剑的手臂还被压在身下。
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.1.2," The Guard laughs - then drops back into his stance, anticipating revenge.",守卫放声大笑——随后又摆出防御架势，等待着你的复仇。
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.0,He ,他
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.1.cycle.0,scores,打出
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.1.cycle.1,lands,落下了
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.1.cycle.2,puts in,施展出
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.2, another ,又一次
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.3.cycle.0,fine,极其精准的
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.3.cycle.1,heavy,极其沉重的
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.5.cycle.0,hit,击打
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.5.cycle.1,strike,猛击
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.6,. ,。
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.2.cycle.0,"light, stinging jab",轻巧狠毒的刺击
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.2.cycle.1.0,"attack is fast, and ",的攻势快若闪电，
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.2.cycle.1.1.cycle.0,he,他
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.3, makes a ,简直是在
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.4.cycle.0,mockery,戏弄
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.4.cycle.1,fool,百般愚弄
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.5, of your own ,你的
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.6.cycle.0,attempts at swordplay,那些剑招
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.6.cycle.1,lunges,突刺
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.6.cycle.2.0.then,timid,胆怯
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.6.cycle.2.1.then,over-bearing,鲁莽
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.6.cycle.2.2, attack,的攻势
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.7,.,。
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.1.0.0,He ,他
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.1.0.1.cycle.0,keeps up the pressure on you,不断向你施压
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.1.0.1.cycle.1,will not let you land a blow,绝不让你打中哪怕一下
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.1.0.1.cycle.2,does not make things easy,一点也不打算手下留情
+Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.1.0.2,. ,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.2.cycle.0,knocks,一击
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.2.cycle.1,sends,猛力
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.2.cycle.2,has,直接
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.3, you ,将你打得连连
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.4.cycle.0,reeling,跌退
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.4.cycle.1,tumbling,翻滚
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.4.cycle.2,staggering,踉跄
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.6.cycle.0,to the floor,，撞向地面
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.6.cycle.1,backwards,，撞向后方
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.6.cycle.2,into a pillar,，撞向一根石柱
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.6.cycle.3,away from the guard,，撞向远离守卫的方向
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.7,.<br>,。<br>
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.8.cycle.0.0,Across the ,在
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.8.cycle.0.1.cycle.0,chamber,洞室的另一头
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.8.cycle.0.1.cycle.1,room,房间的另一头
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.8.cycle.1,In the corner of your eye,在你的眼角余光中
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.8.cycle.2,Nearby,在不远处
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.9,", you see ",，你瞥见
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.10.then,Flanker,弗伦柯
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.10.else,Saxsmuth,萨卡斯缪萨
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.12.cycle.0,suffering a similar set-back,也正遭遇着类似的挫败
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.12.cycle.1,staggering into a wall,踉跄着撞上墙壁
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.12.cycle.2,"fall, just narrowly avoiding you",摔倒在地，险些撞到你
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.12.cycle.3,"spin round, narrowly dodging the low blade of a halberd",急速转身，堪堪躲开一记长戟的下段横扫
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.12.cycle.4,fighting for his life,为了活命而苦战
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.13,. ,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.0,The ,那股
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,impact,冲击力
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,force of it,强悍的力道
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.0,catches,猛击在
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.1,bruises,挫伤了
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.4, you in the ,你的
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.5.random.0,ribs,侧肋
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.5.random.1,stomach,腹部
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.5.random.2,side,侧腹
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.5.random.3,back,后背
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.5.random.4,kidneys,后腰
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.6,. ,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.7.sequence.0.1.then,Flanker,弗伦柯
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.7.sequence.0.1.else,Saxsmuth,萨卡斯缪萨
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.7.sequence.0.2," looks over in concern. 'Fight better,' he hisses. ",关切地望了过来。“好好打，”他嘶声低吼。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.7.sequence.0.3.then,You are too hurt to argue back.,你疼得根本无力反驳。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.7.sequence.0.3.else,"Their words spur you on: to stand once more, and ready your blade.",这句话重新激起了你的斗志：你再次站起身，架起了利刃。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.0,You ,你向后
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.0,fall,仰倒
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.1,stumble,跌撞
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.2, back ,着
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.0,across the room,摔过房间
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.1,into a pillar,撞上一根石柱
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.2,against a wall,砸在一堵墙上
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.4,", ",，
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.0,but pick yourself up,但你挣扎着爬了起来
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.1,then gather your wits,但你随即稳住心神
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.0,once more,，再次面对大敌
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.1,for another round,，准备再战一轮
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.2,to go again,，准备继续战斗
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.8,.,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.0.0,For a moment you are ,有那么一会儿，你感到
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.0.1.cycle.0,dazed,头晕目眩
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.0.1.cycle.1,stunned,眼冒金星
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.0.1.cycle.2,spinning,天旋地转
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.1.0,You shake your head to clear the ,你用力摇了摇头，试图甩脱那股
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.1.1.cycle.0,pain,剧痛
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.1.1.cycle.1,fog,昏沉感
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.1,.,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.then.0,<br>Flanker is ,<br>弗伦柯正
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.then.1.cycle.0,eyeing his opponent coldly,冷冷地注视着他的对手
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.then.1.cycle.1,staring down his blade at his opponent,顺着剑刃死死盯住对手
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.then.1.cycle.2,smiling through his dark mask,在黑色面罩下露出一抹冷笑
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.then.2,. ,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.then.3.sequence.0,"'I can only imagine you have never fought such a one as I,' he remarks.",“我猜你这辈子都没和过我这种人交手过吧，”他嘲讽道。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.then.3.sequence.1,"'Amongst my guild, to kill is a pleasure,' he informs him.",“在我们公会，杀戮是一种享受，”他幽幽宣告。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.then.3.sequence.2,"'I will enjoy cleaning my blade on your heart,' he declares.",“我会很乐意用你的心脏来擦拭我的剑刃，”他扬言道。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.else.0,<br>Saxsmuth is roaring and ,<br>萨卡斯缪萨正咆哮连连，同时
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.else.1.cycle.0,spitting blood,大口吐着血
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.else.1.cycle.1,cursing,破口大骂
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.else.1.cycle.2,sweating like a horse,汗如雨下
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.else.2,. ,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.else.3.sequence.0,'You'll taste some dwarf iron before we're done here!' he shouts.,“在事情结束前，你会尝到矮人精钢的滋味的！”他大吼着。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.else.3.sequence.1,'I'll cut off your knees and then we'll have a fair fight!' he exclaims.,“我要砍断你的膝盖，然后我们再来一场公平决斗！”他狂呼。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.else.3.sequence.2,'I'll have you with my salad!' he declares.,“我要拿你来拌沙拉！”他咆哮道。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.0,You ,你
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.0,escape,逃过一劫，
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.1,are,依然
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.0,mostly,几乎
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.1,largely,基本上
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.5.cycle.0,uninjured,没有受伤
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.5.cycle.1,unhurt,未受什么伤害
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.5.cycle.2,unharmed,安然无恙
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.6,.,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.7.sequence.1.0.then,Flanker,弗伦柯
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.7.sequence.1.0.else,Saxsmuth,萨卡斯缪萨
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.7.sequence.1.1, is also ,也正
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.7.sequence.1.2.cycle.0,"circling his opponent, blades lowered",压低剑刃，绕着对手游走
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.7.sequence.1.2.cycle.1,defending himself,防卫着自身
+Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.7.sequence.1.3,.,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.0,You ,你一剑深深地
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.0,catch,劈中
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.1,wound,重创
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.2, him deep in the side. His tunic ,了他的侧肋。他的外袍
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.3.cycle.0,reddens,被鲜血染红
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.3.cycle.1,is soaking through,被鲜血浸透
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.4,. ,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.5.sequence.0.1.then,"'Well played, friend,' Flanker murmurs, from the other side of the hall.",“干得漂亮，朋友，”弗伦柯在大厅另一端低声赞道。
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.0,Your ,你的
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.1.cycle.0,blow,猛击
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.1.cycle.1,swing,挥砍
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.2, makes him ,打得他
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.3.cycle.0,stagger and gasp,跌跌撞撞、气喘吁吁
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.3.cycle.1,gape and panic,目瞪口呆、惊恐万分
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.4,. ,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.5.sequence.0,"'Please,' he murmurs, almost too quiet to hear. 'Can't you just leave?'",“求你了，”他喃喃自语，声音轻得几乎听不见。“你们就不能直接走人吗？”
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.0.sequence.1,He coughs.,他咳出了一口血。
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, You have ,你
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.random.0,winded,打得他喘不过气来
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.random.1,hurt,已经击伤了他
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.3, him. ,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.sequence.0,"'I can't let you through,' he mutters.",“我不能让你们过去，”他喃喃自语。
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.0,You cut a ,你划出了一道
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.0,deep,深可见骨的
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.1,light,轻浅的
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.random.0,gash,创口
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.random.1,slash,斩痕
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.4, across his ,，横贯他的
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.cycle.0,cheek,面颊
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.cycle.1,side,侧腹
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.cycle.2,arm,手臂
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.6,.,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0,You ,你
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.random.0,bruise,打肿了他
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.random.1,lightly injure,轻伤了他
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2, him.,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0,You ,你将他向后
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.0,knock,打退
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.1,send,逼退
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.2,push,推开
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2, him a ,了
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.0.0,few ,几
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.0.1.cycle.0,paces,小
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.0.1.cycle.1,steps,个脚
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.1,stride,一大
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4, back,步
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.5.cycle.0,", against a wall",，让他重重撞在墙上
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.5.cycle.1, across the hall,，让他倒退过大厅
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6,.,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.1, is ,被打得
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.0,left breathless,气喘吁吁
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.1,bruised,鼻青脸肿
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.2,battered,遍体鳞伤
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.3,shaken,心有余悸
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.3, but ,，但
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0,not seriously hurt,没有受到致命伤
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.1,mostly unhurt,基本安然无恙
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.2,largely unscathed,并无大碍
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.5,.,。
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.then.0.cycle.0,Flanker,弗伦柯
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.then.0.cycle.1,The assassin,那名刺客
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.else.0.cycle.0,Saxsmuth,萨卡斯缪萨
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.else.0.cycle.1,The dwarf,那名矮人
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.3.cycle.0,has just landed a crippling blow,刚刚打出了一记致残的重击
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.3.cycle.1,levels a serious wound,砍出了一道极其严重的伤口
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.3.cycle.2,lands a heavy blow,送出了一发狠毒的攻击
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.5.cycle.0,past the halberd of,，越过了
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.5.cycle.1,against,，直指
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.5.cycle.2,on,，狠狠砸在
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.7.cycle.0,the other guard,另一名守卫的长戟
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.7.cycle.1,his opponent,他的对手
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.8,. ,身上。
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.9.sequence.0,"Your opponent looks round, his face a picture of fear.",你的对手转头看去，脸上写满了恐惧。
+Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.9.sequence.1,The guard your are fighting steels his courage.,正在与你交锋的守卫重新鼓起了勇气。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1,Things are getting serious. The Guard is now fighting for his life.,局势变得严峻起来。这名守卫现在是在为自己的性命而战。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1, You see his ,你看到他的
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,arm,手臂
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,biceps,臂膀肌肉
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0,grow,愈发
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5, tense; he is ,紧绷；他正
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0,readying,准备着
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1,preparing,蓄势待发，准备
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.sequence.0,for a strong attack,发起一轮猛攻
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.sequence.1,to strike hard,狠狠给你一下
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.sequence.2,for an almighty blow,送出一记势大力沉的猛击
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.sequence.3,to bear down on you,向你施压
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.sequence.4,himself,全力以赴
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.9,. ,。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.10.sequence.0.1.then,'Be aware!' Flanker cries to you.,“当心！”弗伦柯对你大喊。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.10.sequence.0.1.else,'Watch that halberd!' grimaces Saxsmuth.,“盯紧那把长戟！”萨卡斯缪萨咬牙切齿地喊道。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.0,"His eyes narrow, in preparation for a great effort",他双眼微眯，准备爆发出全身的力气
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.1,His feet are braced on the stones below,他的双脚如生根般死死钉在地面的石板上
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.2,He looks ready to spring!,他看起来随时准备飞冲而出！
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.3.1, looks tense,显得极其紧绷
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1,.,。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0,A ,一抹
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.cycle.0,"thin, grim",冷酷而阴沉的
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.cycle.1,weary,疲惫不堪的
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.cycle.2,pained,痛苦万分的
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.cycle.3,direful,极度骇人的
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3.cycle.0,expression,神情
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3.cycle.1,smile,冷笑
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3.cycle.2,look,神色
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.0,crosses,掠过
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.1,passes across,浮现于
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6, the Guard's ,守卫的
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7.cycle.0,face,脸庞
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7.cycle.1,grim features,粗犷面庞
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7.cycle.2,mouth,嘴角
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7.cycle.3,brow,眉宇之间
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.8,. ,。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.9.sequence.0.1.then,"'Do not toy with this one,' Flanker advises the guard, despite his own struggles.",“别再和这家伙闹着玩了，”弗伦柯尽管自己也陷入苦战，依然开口警告这名守卫。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.9.sequence.0.1.else,Saxsmuth is roaring has he spins his own blade.  'I hate guardsmen! I hate them!',萨卡斯缪萨一边旋转剑刃一边咆哮着。“我最恨卫兵！我恨死他们了！”
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.1.0.0.sequence.0,You notice,你注意到
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.1.0.0.sequence.1,You spot that,你发现
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.1.0.1, his ,他的
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.cycle.0,knuckles are whitening,指关节正因用力而泛白
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.cycle.1,grip has tightened,握柄的手收得更紧了
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.cycle.2,hold on his staff is now stronger,握杖的力道加重了
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.cycle.3,he is readying himself,他正在蓄势待发
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.1.0.3,.,。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0,He ,他
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.0.0.random.0,turns,转动
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.0.0.random.1,alters,改变
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.0.0.random.2,shifts,挪动
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.0.0.random.3,changes,调整
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.0.1, his grip to hold his staff more loosely,手势，松了松握杖的力道
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.1,loosens his staff grip,放松了握杖的力道
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.2,changes grip,变换了长杖的握法
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.sequence.0,"; he seems to be preparing a simple jab. A chance to overpower him, perhaps?",；像是在预备一记直戳。也许这是压制他的好机会？
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.sequence.1,.,。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.sequence.1.1," spins the staff in his hand once, then back again, sweeping through the air with a swish and clatter.",手中的长杖旋了一圈，又倏地转回，带出一阵呼啸的破空声。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.1, He ,他
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.0,feints,虚晃一招
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.1,dodges,一个闪身
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.2,shifts his weight,重心微移
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.3,moves,移动脚步
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.4,circles,迂回兜圈
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.0,left,向左而去
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.1,right,向右而去
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.2,sideways,来到侧边
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.3,back,折返而去
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.4,away,向后退去
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.5,to your left,，来到你的左侧
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.6,onto his back foot,，向后撤步。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.5,.,。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.0,The other fight is raging fiercely.,另一边的战斗正打得如火如荼。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,The Guard's eyes follow your shoulders,守卫的目光死死咬着你肩膀的动作
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,He watches your footwork closely,他密切注视着你的步法
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3,.,。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.cycle.0,The Guard is moving his staff protectively,守卫充满防备地移动着他的长柄武器
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.cycle.1,The Guard is readying a defence,守卫正在摆出防御架势
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1.sequence.0,",  conserving his energy so that his next strike can be stronger",，以此积蓄力量，酝酿更强的一击
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2,. ,。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3.sequence.0.1.then,"'He is toying with you,' Flanker calls from across the room.",“他在耍你，”弗伦柯在房间另一头高声喊道。
+Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3.sequence.0.1.else,'Pummel him!' shouts Saxsmuth. 'Give them what they deserve!',“揍他！”萨卡斯缪萨大吼。“给这帮混蛋点颜色看看！”

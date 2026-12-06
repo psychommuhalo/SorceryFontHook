@@ -1,0 +1,543 @@
+﻿Sorcery1.first-goblin.weakeningText.enemyWeak,The monster is weakening.,怪物渐显颓势。
+Sorcery1.first-goblin.weakeningText.playerWeak,You are seriously injured.,你身受重伤。
+Sorcery1.first-goblin.failingText.enemyFailing,The creature is exhausted. He trips over a pile of old rocks and grumbles.,这怪物已是强弩之末。它脚下踉跄，绊在了一堆乱石上，嘴里咕哝个不停。
+Sorcery1.first-goblin.failingText.playerFailing,You are almost without strength.,你已几乎力竭。
+Sorcery1.first-goblin.endText.victorious,"The Goblin's body crashes into the dust. The other Goblins growl angrily, jabbering in their foul half-language.",那地精轰然倒地，激起一片尘土。其余的地精同伙愤怒咆哮，操着污秽的蹩脚语言叽里咕噜地叫嚷着。
+Sorcery1.first-goblin.endText.defeated,The final blow is too much for you. The last thing you see is a pick-axe descending towards your skull…,这最后一击成了压垮你的最后一根稻草。陷入黑暗前，你眼中只剩下一把呼啸落向头骨的十字镐……
+Sorcery1.first-goblin.situationContent.opening.plays.playerLines.strong.0.0.0,rushing in for a full-on ,猛冲上前，挥出一记势大力沉
+Sorcery1.first-goblin.situationContent.opening.plays.playerLines.strong.0.0.1.then,slicing,、横切而去
+Sorcery1.first-goblin.situationContent.opening.plays.playerLines.strong.0.0.2, assault.,的攻势，
+Sorcery1.first-goblin.situationContent.opening.plays.playerLines.weak.0.0,"delivering a fast, slicing blow, hoping to catch him off guard.",挥出一记快速的斩击，试图攻其不备。
+Sorcery1.first-goblin.situationContent.opening.plays.playerLines.dodge.0.0,"backing away, blade flicking out to catch the creature.",向后撤步，手腕随之一抖，剑锋直取那怪物。
+Sorcery1.first-goblin.situationContent.opening.plays.playerLines.defend.0.0,pulling it back to cover your body.,撤剑回防，护住身体。
+Sorcery1.first-goblin.situationContent.opening.plays.monsterLines.strong.0.0.1," snarls and bares its teeth, and swings its pick with all its might for your head!",龇出獠牙咆哮着，抡圆了十字镐，狠狠砸向你的脑袋！
+Sorcery1.first-goblin.situationContent.opening.plays.monsterLines.weak.0.0.1, hisses and goes for your throat with ,嘶声怪叫，挥起那
+Sorcery1.first-goblin.situationContent.opening.plays.monsterLines.weak.0.0.3, pick.,的十字镐直取你的咽喉。
+Sorcery1.first-goblin.situationContent.opening.plays.monsterLines.dodge.0.0.1," ducks to one side, trying to catch you in the ribs with ",侧身闪避，手中
+Sorcery1.first-goblin.situationContent.opening.plays.monsterLines.dodge.0.0.3, pick.,的十字镐顺势钩向你的肋部。
+Sorcery1.first-goblin.situationContent.opening.plays.monsterLines.defend.0.0.1," drops back, shaking with fear.",连连后退，吓得浑身发抖。
+Sorcery1.first-goblin.situationContent.opening.formatStrings.0.0.0.0,You fix the first Goblin with an icy stare and ,你用冰冷的目光死死盯着第一只地精，
+Sorcery1.first-goblin.situationContent.opening.formatStrings.0.0.0.1.then,flash your sharpened sword,亮出利刃
+Sorcery1.first-goblin.situationContent.opening.formatStrings.0.0.0.1.else,draw your sword,拔剑出鞘
+Sorcery1.first-goblin.situationContent.opening.formatStrings.0.0.0.2,", before ",，随即
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.1, growls,咆哮着
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.sequence.0, and goes for you full-force,，全力向你扑来
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.3,. You ,。你
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0,knock,猛撞
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1,bash,重击
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.2,beat,痛击
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.7, aside and it ,，将其打偏，它
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.0,staggers,踉跄几步
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.1,tumbles,翻滚几圈
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.sequence.0,"back, howling with rage!",，跌跌撞撞向后退去，狂怒地嚎叫！
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.sequence.1,.,。
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.1, swings ,挥舞着武器，
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.cycle.0,with all his might,用尽全力
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.cycle.1,wildly,动作胡乱
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.cycle.2,madly,几近疯狂
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.3,. The pick ,。镐尖
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.4.cycle.0,whistles over your head,紧贴头皮呼啸而过
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.4.cycle.1,sings through the air,破空，发出尖啸
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.4.cycle.2,flashes,寒光闪烁
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.5,.,。
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,launches,发起
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,springs forward with,扑上来发动
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.3, a ,了一次
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0,half-hearted,漫不经心
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1,weak,绵软无力
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.5, attack ,的攻击
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.sequence.0,with his pick,——用他那把十字镐
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.7,", but you knock it ",，却被你
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.cycle.0,aside,轻易荡开
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.cycle.1,away,击飞出去
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.9,.,。
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,tries to catch you,试图
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,attempts,尝试
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3, a ,发起一次
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,glancing,轻掠
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,speedy,迅捷
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5, blow but you ,突袭，但被你
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.0,deflect,架开
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1,turn,卸开
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.2,parry,格挡
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7, it.,了。
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.0,But ,但那
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.2, does the same. You ,也如法炮制。你们
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.0,watch,相互对峙
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.1,eye,相互打量
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.4, each other ,着
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.5.sequence.0,carefully,，眼神充满戒备
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.6,.,。
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.1.0.1, has ,也
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0,raised his guard as well,摆出了防御架势
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1,lifted its pick in defence,横起十字镐护身
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.1.0.3,.,。
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.0,disappears,消失
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.1,dives,钻
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.2,ducks low,伏低躲
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.3, behind ,到了
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.4.cycle.0,a cart,一辆推车
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.4.cycle.1,a pile of rubble,一堆瓦砾
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.4.cycle.2,two bystanders,两名旁观者
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.5,. ,后面。
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.6.cycle.0,You can see nothing but,视野中什么也看不见，除了
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.6.cycle.1,"For a moment, all you can see are",有那么一瞬间，你只能看见
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.6.cycle.2,Nothing is visible except for,你什么也没法看清，除了
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.7, its ,它
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.8.cycle.0,eyes,的双眼
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.8.cycle.1,ears,的耳朵
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.8.cycle.2,hooked toes,钩爪般的脚趾
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.8.cycle.3,bloodstains in the grass,留在草丛中的血迹
+Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.9,.,。
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.0.cycle.0,Fearful,你心存畏惧
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.0.cycle.1,Wary,你充满戒备
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.0.cycle.2,Cautious,你小心翼翼
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.1,", you ",地
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.2.cycle.0,duck,缩身躲
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.2.cycle.1,drop,退
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.3, back ,到
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.4.cycle.0,behind a stack of mining tools,一堆采矿工具后
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.4.cycle.1,around a heap a slag,一堆矿渣旁
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.4.cycle.2,behind a wall of barrels,一堵木桶墙后面
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.5,", ",，死死
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.6.cycle.0,watching,盯着
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.6.cycle.1,eyeing,注视着
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.9, closely. ,。
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.1.0.0.cycle.0,Quick as a flash,快如闪电般
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.1.0.0.cycle.1,On instinct,出于本能
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.1.0.1,", you drop into a crouch. ",，你猛地蹲下身。
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.1, is ,正
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.2.cycle.0,backing,逼迫
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.2.cycle.1,moving,驱赶
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.3, you towards ,着你退向
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.4.cycle.0,one of its friends,它的同伙身旁
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.4.cycle.1,the cave wall,岩壁
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.4.cycle.2,a pile of tools,一堆工具边
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.4.cycle.3,uneven ground,那片崎岖地面
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.5,. You drop to a crouch ,。你蹲伏在地
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.6.cycle.0,to,，以
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.6.cycle.1,and,，
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.7, hold your ground. ,稳住重心。
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.0.0.0,You stay ,你
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,low,伏低身体
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,on guard,严阵以待
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.0.0.2,. ,。
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.0.0.4,.,。
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.1.0.0,You keep your ,你将
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.1.0.1.cycle.0,guard,防御架势
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.1.0.1.cycle.1,blade,手中的利刃
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.1.0.3.cycle.0,high,摆好
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.1.0.3.cycle.1,raised,举起
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.1.0.3.cycle.2,up,竖在身前
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.1.0.4,. ,。
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.0,You ,你
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.1.cycle.0,slip,溜
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.1.cycle.1,hurry,急奔
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.1.cycle.2,dash,猛冲
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.1.cycle.3,dodge,闪身
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.1.cycle.4,scuttle,疾行
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.3.cycle.0,to,至
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.3.cycle.1,around,绕过
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.4, the other side of a ,那
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.5.cycle.0,mound,座
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.5.cycle.1,heap,堆
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.5.cycle.2,pile,摞
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.6, of ,巨大的
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.7.cycle.0,coal and rocks,煤块与碎石
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.7.cycle.1,iron ore,铁矿石
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.7.cycle.2,mud,泥巴
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.7.cycle.3,picks,镐头
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.7.cycle.4,axles,车轴
+Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.8,.,。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.0,you ,你
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.0,bring your ,扬起
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.1.then,razor-sharp,锋锐无比的
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.2, sword up,长剑
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.0,switch your ,变换
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.1.then,shimmering,寒光凛凛的
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.2, sword grip,剑锋
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.2, and ,，
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0,slash for its neck,斩向它的脖颈
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1,aim to sever its neck,意图斩断它的脖子
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.4,.,。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.0,you ,你
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.0,drive,奋力
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.1,force,强撑着
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.2, yourself forwards,猛冲向前
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.0,", hoping to take its head",，直取其首级
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.1,aiming for its heart,，瞄准它的心脏
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.2,with deadly intent,，带着致命的杀意
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.4,.,。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.2.0.0,this ,这
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.2.0.1.cycle.0,stroke,一击
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.2.0.1.cycle.1,blow,重击
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.2.0.2, had better ,最好能
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.2.0.3.cycle.0,count,得手
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.2.0.3.cycle.1,strike deep,见血
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.2.0.4.then, - your spell will not last forever,——你的法术已支撑不了太久
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.2.0.5,.,。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.0,you ,你
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0,dart,猛冲
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1,jump,纵身
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.2,leap,飞扑
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.2, forward and ,上前，
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0,drive,刺入
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.1,push,插入
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.0,the tip of your blade,那剑尖，
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1,your sword,那长剑，
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.7.then,easily,轻易地
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.8, into his ,洞穿了他的
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.0,arm,手臂
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.1,leg,腿部
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.2,side,侧腹
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.10,.,。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.0,keeping your weight back,你重心后移
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.1,holding your weight back,你稳住重心
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.2,balancing on a foot,你单脚保持平衡
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.1,", you ",，
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.2.cycle.0,cut,劈砍
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.2.cycle.1,slash,挥斩
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.2.cycle.2,swipe,横扫
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.4.cycle.0,to one side,向一侧
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.4.cycle.1,sideways,向那个侧面
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.4.cycle.2,across the creature's body,过怪物的躯干
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.5,.,。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,you catch ,你赏了
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, a ,一记
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,light,轻灵的
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,slashing,横向的
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.then,vicious,凶狠
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.6, cut on the ,斩击，正中那怪物的
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.7.cycle.0,leg,腿部
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.7.cycle.1,side,侧腹
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.7.cycle.2,skull,头骨
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.8,.,。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,you ,你
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0,flash,猛然挥出
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.1,snick,快速点出
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0.2, your ,手中
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.then,lethal,致命的
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0.4, blade out ,利刃
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0.5.cycle.0,like lightning,，快如闪电
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0.5.cycle.1,like a bolt of electricity,，宛如一道电光
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0.5.cycle.2,in a jab,，化作一记突刺
+Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0.6,.,。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,The creature has its pick ,怪物已
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,hefted,举起
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,raised,高举
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.2, for a ,十字镐准备
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0,strike,攻击
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1,blow,全力一击
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2,full assault,全力猛攻
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.0,", and has left itself",，却让自己
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.1,. The foolish creature is,。这愚蠢的生物此刻
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.6.cycle.0,wide open,弱点尽显
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.6.cycle.1,vulnerable,破绽百出
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.6.cycle.2,unprotected,毫无防备
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.7,.,。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.1.0.0.cycle.0,"When the creature growls, its eyes close. You catch it completely unawares.",趁那怪物闭眼咆哮之际，你杀了个它措手不及。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.1.0.0.cycle.1,The creature growls and you drive forward.,怪物咆哮着，而你猛攻向前。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.2.0.0,You feint for a moment ,你
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.2.0.1.cycle.0,against a barrel,利用木桶
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.2.0.1.cycle.1,around a pile of tools,绕过工具堆
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.2.0.2,", then ",佯攻，随即
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.2.0.3.cycle.0,leap,飞扑
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.2.0.3.cycle.1,push,猛冲
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.2.0.4, forward,向前
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.2.0.5.sequence.0, with all your force,，用尽全力
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.2.0.6,.,。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.1, own ,那
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.cycle.0,feeble,软弱无力的
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.cycle.1,weak,虚弱无力的
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.cycle.0,blow,一击
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.cycle.1,attack,攻势
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.cycle.2,swing,挥砍
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.cycle.3,cutting sweep,横扫
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.cycle.4,stroke,斩击
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.5, is ,被
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.cycle.0.0,easily ,你轻易
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.cycle.0.1.cycle.0,deflected,偏斜
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.cycle.0.1.cycle.1,knocked aside,格挡
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.cycle.0.1.cycle.2,turned away,化解
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.cycle.1.0,no ,轻易化解，根本构不成
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.cycle.1.1.cycle.0,threat,威胁
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.cycle.1.1.cycle.1,danger,危险
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.7,.,。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0,leaps,跳开
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1,reacts,反应过来
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3, to ,试图
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.0,protect,防御
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.1,cover,回防
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5," itself, but too ",，但
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6.cycle.0,late,为时已晚
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6.cycle.1,slowly,终究慢了一步
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7,.,。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.0,ducks,躲
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.1,lies,瘫
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.3, down beside a ,在
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.cycle.0,barrel of stones,碎石桶旁
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.cycle.1,pile of tools,工具堆旁
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.5, and ,，
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.cycle.0,yelps,不断哀嚎
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.cycle.1.0,wails ,不断惨叫
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.cycle.1.1.sequence.0,in its gibberish tongue,——用它那听不懂的语言
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.7,.,。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.0,"By sheer luck, ",算它走运，
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.2, pick ,的十字镐竟
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.0,takes,挡下了
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.1,catches,接住了
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.2,deflects,卸掉了
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.5.cycle.0,most,大部分
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.5.cycle.1,the worst of,最致命的
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.5.cycle.2,some,些许
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.6, of the blow.,攻击。
+Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.2.0.1, turns and runs across the clearing.,转身，横穿空地仓皇逃窜。
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.0.0.0.0,Then you are on ,紧接着你就追上了
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.0.0.0.2,. ,。
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.0.1.0.0,"Then the tables turn, and you dash forwards. ",局势逆转，你猛冲向前。
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.0.2.0.1, stumbles and you seize your chance. ,脚下一个踉跄，你抓住那一瞬机会。
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.0.0.0,You don't give the critter a moment to react. ,你不给这畜生半点喘息之机。
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.1.0.0.cycle.0,Chasing,紧追
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.1.0.0.cycle.1,Following,尾随
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.1.0.1, it around ,其后绕过
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.1.0.2.cycle.0,the side of,那一侧的
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.1.0.3, a ,一
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.1.0.4.cycle.0,mine-cart,辆矿车
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.1.0.4.cycle.1,pile of rocks,堆碎石
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.1.0.5,", ",，
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.2.0.0,The other goblins ,其他地精
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.2.0.1.cycle.0,"hang back,",畏缩不前
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.2.0.1.cycle.1,are,正
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.2.0.2, hissing and spitting as ,嘶嘶怪叫、唾沫四溅，此时
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.2.0.0.0,You keep up ,你
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.2.0.0.1.cycle.0,the pressure,步步紧逼
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.2.0.0.1.cycle.1,your attack,攻势不减
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.2.0.0.2.cycle.0, on the creature,，死咬着那怪物不放
+Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.2.0.0.3,. ,。
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,You are ,你
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,wide,完全
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.2," open, your sword raised ",漏出弱点，长剑
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,high mid-strike,僵在半空
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,too high,举得太高
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.4,.,。
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.2.cycle.0,comes,转身移动
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.2.cycle.1,moves,移动
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.4.cycle.0,underneath,，矮身躲开
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.4.cycle.1,below,，伏低避开
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.4.cycle.2,to overcome,，以化解
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.5, your attack.,你的攻势。
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.2.0.0,You have left yourself ,你让自己
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.2.0.1.sequence.0,wide,完全
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.2.0.2, open.,露出破绽。
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,You ,你
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,try for an attack,正欲出招
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1,rush forward,猛冲向前
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.2,", but your sword catches on a nearby ",，长剑却卡在了旁边的
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.0,mine-cart,矿车
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.1,tree-trunk,树干
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.4, and the ,上，
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.0,force,力道
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.1,momentum,劲力
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.6, is lost.,顿时全无。
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.0,You ,你
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.1.cycle.0,attempt,试图
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.1.cycle.1,go,尝试
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.1.cycle.2,move,上前
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.1.cycle.3,swing,挥剑
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.1.cycle.4,sidestep,侧步
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.2, to ,去
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.3.cycle.0,strike,击碎
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.3.cycle.1,break,打碎
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.3.cycle.2,shatter,打断
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.4, its ,它的
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.5.cycle.0,skull,头骨
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.5.cycle.1,back,脊背
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.6,", but ",，却
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.7.cycle.0,fumble,手上一滑
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.7.cycle.1,mess up the move,招式走样
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.7.cycle.2,lose your balance,失去了平衡
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.8,.,。
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You try to ,你试图
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,cover,回防
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,protect,保护
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2, yourself ,自己
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.sequence.0,and escape,并逃离
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,", but you ",，脚下却
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.0,stumble,绊了一跤
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.1,stagger,一个踉跄
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.2,fall,摔倒了
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6,.,。
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0,You ,你
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0,feint,虚晃
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1,dodge,闪身
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0,to one side,向一侧
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1,sideways,向侧面
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.2,backwards,向后
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4,", but can't escape ",，但终究没能躲过
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.0,in time,还是慢了一步
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.1.1, blow,的一击
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.6,.,。
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,", ",，
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0,launching,发起
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1,swinging,挥出
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2, a ,一记
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0,massive,沉重
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1,strong,强劲
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.2,vicious,凶狠
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4, lunge ,的突刺
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.sequence.0,for your neck,，直取你的脖颈
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6, with its pick!,，用的正是它那把十字镐！
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,", ",，
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.0,wobbling,摇晃
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.1,rushing,猛冲
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.2,waddling,蹒跚
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2, forward with a ,上前，
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.0,vicious blow,狠狠一击
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1,nasty sneer,发出一声下流的冷笑
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.2,evil grin,邪恶地咧嘴怪笑
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.3,savage blow,野蛮地挥出一击
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4,.,。
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,", ",，
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.0,reaching into,突破
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.1,pushing past,荡开
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2, your ,你的
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.0,defence,防御
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.1,blade,剑锋
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4, with a ,，
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.0,stinging blow,狠狠凿下
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1,waspish strike,毒蜂般猛刺而来
+Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6,.,。
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.0.0.0,Then ,紧接着，
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.0.0.2, is ,的攻击
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.0,on you like a storm,如暴风骤雨般袭来
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.1,at your throat,直锁你的咽喉
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.0.0.4,. ,。
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.1.0.1,. ,。
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.1.0.4.cycle.0,seizes its chance,抓住了战机
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.1.0.4.cycle.1,grabs the moment,把握住了这瞬息的破绽
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.1.0.5,. ,。
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.2.0.0,"Suddenly, you're under attack. ",攻势突如其来。
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.3.0.0,In the next clash it has you. ,在下一次交锋中，它得手了。
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.0.0.1,. ,。
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.0,Cackling,它咯咯怪笑
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1,Hissing,它嘶声作响
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.2,Spitting,它唾沫横飞
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.3,Grunting,它咆哮低吼
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.0.0.3,", it overpowers you easily. ",着，轻易压制了你。
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.1.0.2.cycle.0,maintains,维持着
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.1.0.2.cycle.1,keeps up,保持着
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.1.0.3, its ,它那
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.1.0.4.cycle.0,battering blows,连续重击
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.1.0.4.cycle.1,punishing attack,惩罚般的攻势
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.1.0.4.cycle.2,vicious pick-work,恶毒的镐法
+Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.1.0.5,. ,。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You ,这一击打得你
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0,reel,天旋地转
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1,stagger,踉跄摇晃
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2,are dizzy,感到头晕目眩
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.strong.0.0.2, from the blow.,。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.0,Blood ,鲜血
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0,trickles across your eyes,流下，迷住了你的双眼
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1,makes your fingers wet,浸湿了你的手指
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.2,splashes to the grass,溅洒在草地上
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.2,.,。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.0,You ,你
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,stagger,踉跄
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,tumble,翻滚
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.2,are driven,被逼
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.3.sequence.0,backwards,后退，
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.3.sequence.1,back,后退，
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.0,up a shallow rise,爬上一处浅坡
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.1,into a pile of stones,撞进一堆乱石
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.2,against a canvas hut,撞上一座帆布棚
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.3,close to the cave-mouth,退到洞口附近
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.4.0.sequence.0,into,退进
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.4.0.sequence.1,towards,退向
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.4.0.sequence.2,back into,退回
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.4.1, an ,一
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.4.2.cycle.0,region,片
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.4.2.cycle.1,area,块
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.4.3, of ,像是
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.4.4.cycle.0,thick mud,泥沼
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.4.4.cycle.1,longer grass,深草丛
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.6,.,的地方。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.0,cuts you,在你身上留下一道伤口
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.1,draws blood,让你流了血
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.2,slashes your arm,划破了你的手臂
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.0.0.3,.,。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.1.0.0,The blow draws ,这一击
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.0,blood,见红了
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.1,a little blood,带出了一丝鲜血
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.1.0.2,.,。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.0,The ,这
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.1.cycle.0,foul,肮脏的
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.1.cycle.1,vile,邪恶的
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.1.cycle.2,rancid,恶臭的
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.1.cycle.3,vicious,恶毒的
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.3.cycle.0,creature,生物
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.3.cycle.1,Goblin,地精
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.5.cycle.0,gobbles,贪婪地吞食
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.5.cycle.1,licks,舔舐
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.5.cycle.2,kisses,吸吮
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.6, the blood off its ,着
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.7.cycle.0,pick,十字镐
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.7.cycle.1,blade,利刃
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.7.cycle.2,stone-pick,石镐
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.7.cycle.3,weapon,武器
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.7.cycle.4,tool-blade,工具刃口
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.8,.,上的鲜血。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.0,You ,你
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.0,steel,坚定
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.1,ready,调整
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.2,hold,保持
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.3,keep,维持
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.2, your ,你的
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.0,nerve,意志
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.1,focus,专注
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.2.0,eyes on ,视线于
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.2.1.cycle.1,your opponent,你的对手
+Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.4,.,。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.strong.0.0.0,Your blow sends ,你的一击打得
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.strong.0.0.2, spinning backwards.,身形一歪，踉跄转着圈后退。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.strong.1.0.0,You force ,你逼得
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.strong.1.0.2," crashing backwards into a rack of mining tools, the other Goblins laughing at its misery.",撞进身后的矿工工具架里，引来其他地精一阵幸灾乐祸的哄笑。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.0.0.0,You catch ,你击中了
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.0.0.3.cycle.0,a glancing blow,，仅是一记擦伤
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.0.0.3.cycle.1,across his skull,的头骨
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.0.0.3.cycle.2,between the eyes,的双眼之间
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.0.0.4,.,。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.1.0.0,You send ,你打得
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.0,reeling,步履蹒跚
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.1,tumbling,连滚带爬
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.1.0.4,.,。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.2.0.1, blood is thick ,的血浆粘稠
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.2.0.2.sequence.0,and black and smelly,、漆黑腥臭
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.2.0.3,.,。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0,You ,你
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.0,nick,划伤了
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.1,scratch,抓破了
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.2,prick,刺破了
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.0,scaly hide,那鳞状的皮
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.1,thick skin,厚厚的硬皮
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6,.,。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.defend.0.0,The vile monster gnashes its teeth.,这邪恶的怪物咬牙切齿。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.defend.1.0,The foul creature cries with weird glee.,这肮脏的生物发出一声诡异而亢奋的尖啸。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.defend.2.0.1," pats its head, to check that it is still there.",摸了摸脑袋，确认头还在脖子上。
+Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.defend.3.0.1, makes a rude gesture at you.,冲你比了个下流的手势。
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1, bares its teeth and hisses.,龇牙咧嘴，发出嘶嘶声。
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1, growls and spits.,咆哮着啐了一口。
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.strong.2.0.0,"Flailing his pick high into the air, ",将十字镐高高抡起，
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.strong.2.0.2, issues a great cry!,仰天咆哮！
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,flexes,掂了掂
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,waves,挥了挥
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3, its pick,手中的十字镐
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.sequence.0,", but looks a little weakened",，却难掩疲态
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5,.,。
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1, watches you nervously.,一脸紧张地盯着你。
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.1, creeps to the other side of barrel.,溜到了木桶的另一侧。
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.1, hefts its pick with both hands.,双手举起十字镐，掂了掂分量。
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1," spits and hisses, ducking its head.",一边啐着唾沫一边嘶声怪叫，脑袋一缩。
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0,checks,回头查看
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1,glances nervously,紧张地回头张望
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3, over its shoulder.,。
+Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.defend.2.0.1, watches your shoulders.,死死盯着你的肩膀。

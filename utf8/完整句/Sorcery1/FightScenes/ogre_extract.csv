@@ -1,0 +1,549 @@
+﻿Sorcery1.ogre.weakeningText.enemyWeak,"The Ogre stumbles, suddenly, crashing into the machine, which almost buckles under the weight.",食人魔突然一个踉跄，猛地撞在那台机器上，压得它吱嘎作响，险些散架。
+Sorcery1.ogre.weakeningText.playerWeak,The Ogre swings its hammer triumphantly up and gobbles with laughter.,食人魔得意地高举起战锤，发出一串咕噜咕噜的狂笑声。
+Sorcery1.ogre.failingText.enemyFailing,The Ogre howls in rage and fear. It is a dumb creature and it cannot understand what is happening to it!,食人魔惊怒交加地咆哮着。这头愚蠢的生物根本搞不懂自己身上发生了什么！
+Sorcery1.ogre.failingText.playerFailing,The damp dripping from the ceiling is mixing with the blood running down your arms and face.,天花板上滴落的湿冷水珠，与你手臂和脸颊上流淌的鲜血交融在一起。
+Sorcery1.ogre.endText.victorious,"Then you swing again, and the sword cleaves into the Ogre's side. He gurgles unhappily as he slumps to the floor. You breathe a sigh of relief. You are still alive!",随即你再次挥剑，利刃深深劈入食人魔的侧腹。它喉头发出痛苦的咯血声，瘫倒在地。你长舒了一口气。你还活着！
+Sorcery1.ogre.endText.defeated,Then suddenly you stumble and that is all it takes: the Ogre's hammer comes crashing down on your skull and there is not time for you even to see stars…,突然，你脚下一个踉跄，胜负只在这一瞬间：食人魔的战锤对着你的脑壳轰然砸下，你还没来得及感到天旋地转便……
+Sorcery1.ogre.situationContent.opening.plays.playerLines.strong.0.0,"Taking a chance, you levy your sword for its thick neck. ",你决定放手一搏，挥剑直取它粗壮的脖颈。
+Sorcery1.ogre.situationContent.opening.plays.playerLines.weak.0.0.0,"You try to seize the advantage, with a deep lunge for the creature's ",你试图抢占先机，一记深刺直取这怪物的
+Sorcery1.ogre.situationContent.opening.plays.playerLines.weak.0.0.1.random.0,heart,心脏
+Sorcery1.ogre.situationContent.opening.plays.playerLines.weak.0.0.1.random.1,throat,咽喉
+Sorcery1.ogre.situationContent.opening.plays.playerLines.weak.0.0.2,.,。
+Sorcery1.ogre.situationContent.opening.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery1.ogre.situationContent.opening.plays.playerLines.dodge.0.0.1.random.0,swing,挥剑
+Sorcery1.ogre.situationContent.opening.plays.playerLines.dodge.0.0.1.random.1,try,试图
+Sorcery1.ogre.situationContent.opening.plays.playerLines.dodge.0.0.2, to catch him a ,来一记
+Sorcery1.ogre.situationContent.opening.plays.playerLines.dodge.0.0.3.random.0,passing,顺势一击
+Sorcery1.ogre.situationContent.opening.plays.playerLines.dodge.0.0.3.random.1,sidelong,侧身一斩
+Sorcery1.ogre.situationContent.opening.plays.playerLines.dodge.0.0.4, blow.,。
+Sorcery1.ogre.situationContent.opening.plays.playerLines.defend.0.0.0,You raise your ,你举起
+Sorcery1.ogre.situationContent.opening.plays.playerLines.defend.0.0.1.then,shield,盾牌
+Sorcery1.ogre.situationContent.opening.plays.playerLines.defend.0.0.1.else,sword,长剑
+Sorcery1.ogre.situationContent.opening.plays.playerLines.defend.0.0.2, to cover your body and move back across the floor.,护住身体，同时向后退去。
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.strong.0.0.0,", as ",，与此同时，
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.strong.0.0.2, brings it hammer down ,正
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.strong.0.0.3.then,as best it can,拼尽全力
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.strong.0.0.3.else,with full force,卯足了劲
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.strong.0.0.4, towards your skull! ,将战锤砸向你的脑袋！
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.strong.0.0.5.then.0.then,You rush out of the way of danger in the last moment!,在最后关头你冲出了危险区域！
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.strong.0.0.5.then.0.else,There's nothing you can do to stop it!,你对此根本无力阻挡！
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.strong.0.0.6.then,You take advantage of his brutish to land a heavy blow.,你利用它的笨拙狠狠赚了一击。
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.weak.0.0.0,", as ",，
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.weak.0.0.2, lunges ,向你
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.weak.0.0.3.then,clumsily,笨拙地
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.weak.0.0.4, at you. ,猛扑而来。
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.weak.0.0.5.then,You deflect the blow with some effort.,你费了点劲才格挡开这一击。
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.weak.0.0.6.then,"You could hardly be less grateful for its foolhardiness, as you step to one side, and skewer the beast.",面对这种自寻死路的鲁莽，你倒真该好好谢谢它。随即侧身闪过，顺势一剑将这畜生捅了个对穿。
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.dodge.0.0.0,", as ",，
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.dodge.0.0.2, tries ,试图
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.dodge.0.0.3.then,its hardest,拼尽全力
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.dodge.0.0.4, to swat you like a fly with its enormous hammer.,挥舞着巨大的战锤，想把你像苍蝇一样拍死。
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.defend.0.0.1," raises its hammer again, so large it could just as well be hiding behind a rock. ",再次举起战锤，那锤头大得简直像是一块能藏身其后的巨石。
+Sorcery1.ogre.situationContent.opening.plays.monsterLines.defend.0.0.2.then,"You circle each other, tense.",你们紧张地绕着圈子对峙。
+Sorcery1.ogre.situationContent.opening.formatStrings.0.0.0.0.then.1," stomps towards you, stumbling and shuffling but still huge and fearsome",重踏着向你逼近，跌跌撞撞、拖着步子，但依然庞大而狰狞
+Sorcery1.ogre.situationContent.opening.formatStrings.0.0.0.0.else.0,"For a huge beast, ",对于一头巨兽来说，
+Sorcery1.ogre.situationContent.opening.formatStrings.0.0.0.0.else.2, moves with surprising speed,的移动速度惊人地快
+Sorcery1.ogre.situationContent.opening.formatStrings.0.0.0.1,. ,。
+Sorcery1.ogre.situationContent.opening.formatStrings.0.0.0.2.then,"Its swings up its hammer, almost throwing it right at you.",它挥起战锤，简直像是扔一样地砸向你。
+Sorcery1.ogre.situationContent.opening.formatStrings.0.0.0.2.else,Its hammer swings up like an executioner's sword.,它的战锤像刽子手的处刑剑一般挥起。
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0,Just in time:,千钧一发之际：
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0,raises,悍然举起
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1,hefts,猛然抡起
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.5, its hammer ,它的重锤
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0,above its head,越过头顶
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1,high,高悬半空
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.7, and ,，
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.0,attempts to crush you,试图将你碾碎
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.1,tries to squash you,企图将你砸成肉泥
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.2,brings it down with all his power,倾注全身蛮力猛砸而下
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.9, in a single ,，祭出这一记
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.then.0.cycle.0,crazy,狂乱
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.then.0.cycle.1,messy,鲁莽
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.then.0.cycle.2,confused,浑沌
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.12.cycle.0,blow,重击
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.12.cycle.1,stroke,斩击
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.13,! ,！
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.14.then.0.sequence.0,"But the shield saves you, and the monster looks on in confusion as his blow rebounds! The creature is too stupid to figure out what is happening",但所幸盾牌救了你一命。面对攻击的反震，怪物一脸错愕地呆立当场——它的脑筋显然还转不过弯，不明白发生了什么
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.14.then.0.sequence.1.0.cycle.0,The shield deflects the impact,盾牌挡下了这记冲击
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.14.then.0.sequence.1.0.cycle.1,"You crouch behind the shield, safe",你缩身于盾牌后，毫发无损
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.14.else.0,You ,你
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.14.else.1.random.0,are just in time to dodge to one side,刚好及时闪向一侧
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.14.else.1.random.1,escape by a hair's-breadth,以毫厘之差惊险脱身
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.14.else.1.random.2,are only just quick enough to avoid it,你的动作总算够快，堪堪避过了这一劫
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.15,.,。
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0,", as ",，
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.then.0.cycle.0,carelessly,随意地
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.then.0.cycle.1,foolishly,毫无顾忌地
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.then.0.cycle.2,clumsily,胡乱地
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.0,swipes,横扫
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.1,swings,挥舞
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.6, its terrible hammer. ,着它那可怕的战锤。
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.then.0,You ,你
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.then.1.cycle.0,catch,迎向了
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.then.1.cycle.1,deflect,拨开了
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.then.2, the ,这股
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.then.3.cycle.0,impact,冲击
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.then.3.cycle.1,force,劲力
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.then.3.cycle.2,blow,重击
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.then.5.cycle.0,on the,，将其格挡在
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.then.5.cycle.1,using your,，力道全砸在手中的
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.then.6, shield,盾牌之上
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.else.0,You ,你
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.else.1.cycle.0,throw yourself to the wall,猛地扑向墙边寻求支撑
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.else.1.cycle.1,duck and roll under the table,俯身翻滚到桌台下方
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.else.1.cycle.2,press yourself against the rock for cover,紧贴在岩壁后寻求掩护
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.8,.,。
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,", as ",，就在
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0,jabs,向你发力突刺
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1,lunges,挺身猛扑过来
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.0,with its hammer,并挥动其重锤
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6,. ,之时。
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.then.0.sequence.0,The force on your shield knocks you a few paces back across the floor,盾牌上传来的巨力震得你踉跄而退，在地上滑出好几步
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.then.0.sequence.1.0,The shield ,盾牌
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.then.0.sequence.1.1.cycle.0,turns,拨开了
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.then.0.sequence.1.1.cycle.1,catches,承受了
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.then.0.sequence.1.1.cycle.2,deflects,架开了
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.then.0.sequence.1.2, most of the ,这一记
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.then.0.sequence.1.3.cycle.0,force,重击
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.then.0.sequence.1.3.cycle.1,impact,挥砍
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.then.0.sequence.1.4, of the ,的大部分
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.then.0.sequence.1.5.cycle.0,blow,劲道
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.then.0.sequence.1.5.cycle.1,swing,冲击
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.else.0,You ,你
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.else.1.cycle.0,step smartly aside,灵巧地闪向一侧
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.else.1.cycle.1,turn the blow with your sword,顺势用长剑拨开攻势
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.else.1.cycle.2,parry neatly,干脆利落地格挡开来
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.else.1.cycle.3,push it aside,把他推到一边
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8,.,。
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.defend.0.0.1, watches you stupidly in return.,也呆头呆脑地看着你。
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.defend.1.0.1, spits and waits.,啐了一口，等待着时机。
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.0,growls but doesn't attack,咆哮着，却不进攻
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.1,waits,等待着
+Sorcery1.ogre.situationContent.playerDefends.plays.monsterLines.defend.2.0.3,.,。
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.0.0.0,You drop ,你
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,down,伏低身子
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,back,向后退去
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.0.0.2,", ",，
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.0,protecting,以此护住周身
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.1,covering,寻找坚实遮蔽
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.2,defending,严密防守
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.0.0.4, yourself ,，
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.0.0.5.then.0.cycle.0,with,全靠手中的
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.0.0.5.then.0.cycle.1,behind,缩身于
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.0.0.5.then.1, your shield,你的盾牌之后
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.0.0.6,. ,。
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.1.0.0,Expecting ,预感到
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0.0.cycle.0,a storm,狂风暴雨般的攻势
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0.0.cycle.1,to be charged,对手的冲锋
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0.0.cycle.2,to be rushed,对手的突袭
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1,the worst,致命的打击
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.1.0.2,", you raise your ",，你举起了你的
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.1.0.3.then.0.sequence.0,invisible,无形的
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.1.0.3.then.1, shield,盾牌
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.1.0.3.else,guard,架势
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.0.1.0.4,. ,。
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.1.0.0.0,You stay ,你保持
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,low,伏低身体
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,down,低身姿态
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.2,back,靠后
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.1.0.0.2,. ,。
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.0.0.0,You keep up your ,你始终固守着自己的
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.0.0.1.then.0.cycle.0,shield,盾牌
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.0.0.1.then.0.cycle.1,defences,防线
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.0.0.1.else.0.cycle.0,defences,守势
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.0.0.1.else.0.cycle.1,sword,剑锋
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.0.0.1.else.0.cycle.2,guard,戒备
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.0.0.2,. ,。
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.1.0.0,You ,你绕着
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.1.0.1.cycle.0,move,桌案
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.1.0.1.cycle.1,circle,屋内
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.1.0.2, around the ,，
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.1.0.3.cycle.0,table,信步穿行
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.1.0.3.cycle.1,room,环绕周旋
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.1.0.4,", ",，
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.1.0.5.cycle.0,trying to keep distance between you and,试图拉开彼此间的距离，以此应对
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.1.0.5.cycle.1,staying away from,刻意避开对方的锋芒，以此应对
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.1.0.5.cycle.2,keeping out of reach of,始终游离在攻击范围之外，以此应对
+Sorcery1.ogre.situationContent.playerDefends.formatStrings.2.1.0.8,. ,。
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.0,Readying,你蓄起
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.1,Preparing,你酝酿
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.2,Mustering,你凝聚
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.1, a ,一记
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.2.then.0.cycle.0,piercing,穿刺般的
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.2.then.0.cycle.1,cutting,切割般的
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.2.then.0.cycle.2,slashing,斩击般的
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.2.else.0.cycle.0,forceful,刚猛有力的
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.2.else.0.cycle.1,heavy,势如万钧的
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.2.else.0.cycle.2,lumberjack,开山裂石般的
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.0,blow,重击
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.1,swing,挥砍
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.5,", you ",，
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0,hurtle,疾驰而出
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.1,charge,纵身冲锋
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.2,lunge,挺刃突刺
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.0,forwards,直奔前方
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.1,for your opponent,杀向对手
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.9,.,。
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.0,Moving ,你动作
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0,swiftly,敏捷
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1,quickly,飞快
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.2,efficiently,凌厉
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.2,", you ",，
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0,aim,瞄准
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.1,go,直取
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.2,thrust,刺出
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1,a straight lunge,一记直刺，直奔
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.6, for his ,他的
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.0,heart,心脏
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.1,eye,眼睛
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.2,chest,胸膛
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.3,ribs,肋骨
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.4,throat,咽喉
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.8.cycle.0.0.then.0, with your ,，凭借手中那柄
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.8.cycle.0.0.then.1.cycle.0,lethal,致命的
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.8.cycle.0.0.then.1.cycle.1,deadly,夺命的
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.8.cycle.0.0.then.1.cycle.2,sharpened,锋利的
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.8.cycle.0.0.then.3.cycle.0,blade,刀锋
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.8.cycle.0.0.then.3.cycle.1,sword,长剑
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.9,.,。
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,chase,乘胜追击
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,wound,击伤
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.2,punish,痛击
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, the Ogre with a ,食人魔，使出一记
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,passing blow,错身重击
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,worrying cut,刁钻的剑招
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.sequence.1,", hoping to make it waste its energy defending",，希望能消耗它防守的体力
+Sorcery1.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.5,.,。
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.strong.0.0.1," is wide open, hammer raised",弱点尽显，战锤高举
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.sequence.0,", and cannot defend himself",，已无力回防
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.strong.0.0.3,.,。
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,You meet in a ,你们
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.0,mighty clash,猛烈地撞在一起
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.1,exchange of blows,短兵相接
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.2,", but ",，但
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.0,you manage to force his blow aside,你成功挡下了他的攻击
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.1,come off the victor,你占据了上风
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.4,.,。
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", as ",，正当
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.weak.0.0.2, swings for your head.,挥向你的头颅之时。
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.weak.1.0.0,", as ",，正当
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.weak.1.0.2, stomps and batters the ground.,跺脚猛击地面之时。
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.weak.2.0.0,", as ",，正当
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.weak.2.0.2, swings.,挥舞武器之时。
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.sequence.0.0.then,stumbles,踉跄
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.sequence.0.0.else,turns,转身
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.sequence.0.1," away, as though not seeing the blow would stop it landing. But then you see its hide is like tough leather, and you can barely scratch it",避开，仿佛以为只要看不见，那一击就不会落在身上。但随即你发现它的皮如坚韧的老牛皮，你几乎伤不到它分毫
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.sequence.1.0.cycle.0,steps awkwardly aside,笨拙地侧步避开
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.sequence.1.0.cycle.1.0,ducks ,低头躲避
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.sequence.1.0.cycle.1.1.then,clumsily,，动作显得笨拙不堪
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.sequence.1.0.cycle.2.0.then,throws high,高举
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.sequence.1.0.cycle.2.0.else,hefts,举起
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.sequence.1.0.cycle.2.1, its hammer to catch your sword,战锤来架住你的长剑
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.0,blocks your blow with his hammer,用战锤格挡了你的攻击
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.1,defends staunchly,坚定地防御
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.2,holds its hammer in front of its body,将战锤横在身前
+Sorcery1.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.3,.,。
+Sorcery1.ogre.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.0,Steeling your courage,你坚定信心
+Sorcery1.ogre.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.1,Taking a chance,你冒险一试
+Sorcery1.ogre.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.2,Readying yourself,你做好准备
+Sorcery1.ogre.situationContent.playerLeads.formatStrings.0.0.0.1,", you move ",，
+Sorcery1.ogre.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.0,in,扭身而上
+Sorcery1.ogre.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.1,forwards,向前逼近
+Sorcery1.ogre.situationContent.playerLeads.formatStrings.0.0.0.3.sequence.0.0,", aiming to trap ",，意在把
+Sorcery1.ogre.situationContent.playerLeads.formatStrings.0.0.0.3.sequence.0.2, against the ,困在
+Sorcery1.ogre.situationContent.playerLeads.formatStrings.0.0.0.3.sequence.0.3.cycle.0,cave-wall,洞窟岩壁
+Sorcery1.ogre.situationContent.playerLeads.formatStrings.0.0.0.3.sequence.0.3.cycle.1,door,大门
+Sorcery1.ogre.situationContent.playerLeads.formatStrings.0.0.0.4,. ,边。
+Sorcery1.ogre.situationContent.playerLeads.formatStrings.1.0.0.0,You ,你再次
+Sorcery1.ogre.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0,strike,悍然挥剑
+Sorcery1.ogre.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1,lunge forwards,纵身突刺
+Sorcery1.ogre.situationContent.playerLeads.formatStrings.1.0.0.2, again. ,。
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.0,Your sword swings wide,你这一剑挥得太偏
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.1,You are wide open,你此刻弱点尽显
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.2,You are too exposed,你露出的破绽太大
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.1, as the blow ,，正撞上敌人的重击
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.0,strikes home,直取你的要害
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.1,connects,结结实实打在你身上
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.2,lands,结实地命中了你
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.3,.,。
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.strong.1.0.0,He ,他
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.0,smashes,粉碎了
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.1,thunders,雷霆般破开了
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.strong.1.0.2, through your own ,你的
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.strong.1.0.3.cycle.0,attack,攻势
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.strong.1.0.3.cycle.1,stroke,招式
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.strong.1.0.4,.,。
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0,You are caught off-balance.,你被打得重心不稳。
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.weak.1.0,He catches you off-guard.,他杀了你个措手不及。
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.weak.2.0,He catches you mid-movement.,他趁你动作未完，击中了你。
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,Your own ,你自己那
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,weak,绵软无力的
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,petty,微不足道的
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2, thrust is ,刺击被
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0,knocked aside,格挡在一旁
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1,batted away,轻易拨开
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.,。
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0,You try to ,你试图
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0,dodge,闪避
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1,move aside,躲开
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.1.0.2, but ,，但
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0,are not fast enough,速度不够快
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1,you are rooted to the spot with fear,恐惧让你定在原地动弹不得
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4,. ,。
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.sequence.0,The enormous hammer almost crushes you.,巨大的战锤差点把你砸扁。
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.2.0.0,You try to ,你试图
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.2.0.1.cycle.0,defend,防御
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.2.0.1.cycle.1,fight back,反击
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.2.0.2,", but you are off-balance ",，但重心不稳
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.2.0.3.sequence.0,. Your feet slide in the dust,。你的双脚在尘土里打滑
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.2.0.4,.,。
+Sorcery1.ogre.situationContent.monsterLeads.plays.playerLines.dodge.3.0,"There is a rock wall at your back, and no way to escape.",你背靠石墙，退无可退。
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1, raises its ,举起它那
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.sequence.0,hefty,沉重的
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3, hammer and brings it ,战锤，
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0,crushing,狠狠砸
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1,beating,猛击
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5, down,了下来
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.sequence.0.0, on ,，砸在
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.sequence.0.1.then,"your shield, which kicks back into your chest and skull",你的盾牌上，攻击的反震直冲你的胸口和脑门
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.sequence.0.1.else,you,你身上
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7,!,！
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.0,Grabbing you by the chest,一把揪住你的胸口
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.1,Swinging his fist,挥舞着拳头
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1,", ",，那
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4.cycle.0,throws,发力将你扔向
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4.cycle.1,bashes,顺势把你砸往
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5, you ,那
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6.cycle.0.0,against the machinery,台机器
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6.cycle.0.1.sequence.0.0,. You are almost skewered on a spindle,。你差点被上面的转轴刺穿
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6.cycle.0.1.sequence.0.1.then,", and only your shield saves you",，幸亏有盾牌救了你一命
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6.cycle.1,to the ground,坚硬的地面
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.7,.,。
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,lashes,横扫
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,bashes,向下猛砸
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3, out with its hammer,出手中重锤
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.0.0,", the ",，这记
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.0.1.cycle.0,blow,重击
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.0.1.cycle.1,force,劲道
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.0.3.cycle.0,knocking,震退
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.0.3.cycle.1,pushing,荡开
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.0.4, your shield back,了你的盾牌
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.1.0,", ",，
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.1.1.cycle.0,over the top,，越过盾牌顶端
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.1.1.cycle.1,to the left,，绕过盾牌左侧
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.1.2, of your shield,打到了你
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.2.0,. You ,。你
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.2.1.cycle.0,bring,抬起
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.2.1.cycle.1,move,举起
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.2.2, your shield up ,盾牌的动作虽
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.2.3.cycle.0,fast,飞快
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.2.3.cycle.1,quickly,迅捷
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.2.4.sequence.0,", but not quite fast enough",，却还是慢了半步
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.then.0.cycle.2.5,.,。
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.sequence.0,", almost taking the top of your head clean off!",，险些将你的天灵盖生生掀去！
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.sequence.1,.,。
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1, swipes for you with its hammer. ,挥起战锤向你横扫而来。
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.then.0,You ,你
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.then.1.cycle.0,lift,抬高
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.then.1.cycle.1,raise,抬起
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.then.1.cycle.2,bring up,架起
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.then.2, your shield ,盾牌
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.then.3.cycle.0,quickly,，动作无比迅速
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.then.3.cycle.1,as fast as you can,，竭尽全力
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.then.3.cycle.2,without waiting,，毫不迟疑
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.then.4,.,。
+Sorcery1.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1, punches at you.,一拳向你打来。
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.0.0.0,You ,你
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.0.0.cycle.0,attempt,试图
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.0.0.cycle.1,risk,冒险
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.0.1, an attack,发起攻击，燃起
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.0.cycle.0,muster,鼓起
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.0.cycle.1,steel,坚定
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.1, your ,你的
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.2.cycle.0,courage,勇气
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.2.cycle.1,heart,斗志
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.0,and suffer for it,，却为此付出了代价
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.1,but it fails,，却无功而返
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.0.0.4,. ,。
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.1.0.0,You ,你
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.1.0.1.cycle.0,spy,窥探
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.1.0.1.cycle.1,sense,察觉
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.1.0.2, an ,到一个
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.1.0.3.cycle.0,opening,空档
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.1.0.3.cycle.1,opportunity,良机
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.1.0.4,", but misjudge. ",，但判断失误了。
+Sorcery1.ogre.situationContent.monsterLeads.formatStrings.0.1.0.5.sequence.0.0.then,"Despite the monster's slow stupidity, it still gets the better of you.",尽管这怪物迟钝愚蠢，它还是压了你一头。
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You ,你
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0,stagger,踉跄着
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1,tumble,翻滚着
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.0,to the rock floor,摔在岩石地面上
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.1,against the wall,撞到墙上
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.strong.0.0.4,", stunned ",，整个人晕头转向
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.0,by the blow,，全是被那一击震的
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.strong.0.0.6,. ,。
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.strong.0.0.7.sequence.0,The Ogre pauses to scratch his armpit with his hammer.,食人魔停下来，用战锤挠了挠胳膊窝。
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.strong.1.0.0,You are ,你
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0,sent sprawling,被砸得狼狈伏地
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1,thrown backwards into a wall,被掀飞重重撞向墙壁
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.2,sent reeling into the machinery,踉跄着跌入一旁的机器中
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.strong.1.0.2, by ,，这全拜
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.strong.1.0.4, hammer.,的战锤之威。
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.0.0.0,You ,你
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,stagger,步履踉跄地
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,fall,身形失守地
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.0.0.2, backwards ,向后
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.0.0.3.sequence.0,into the machinery,撞入了机器的深处
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.0.0.3.sequence.1,against the sealed door,重重撞在紧闭的门上
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.0.0.3.sequence.2,tumbling over a pile of broken stone,翻过一堆乱石残垣，跌落在地
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.0.0.4,. ,。
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.1.0.0,The ,这一
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.0,blow,击
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.1,strike,打
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.2,impact,冲击
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.1.0.2, catches ,打中了
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.0,your arm,你的手臂
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.1,you in the side,你的侧腹
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.1.0.4, and you ,，让你
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.0,lose all feeling,失去知觉
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.1,gasp for breath,大口喘息
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.1.0.6,", almost ",，险些
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.0,dropping your sword,丢掉长剑
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.1,falling,摔倒
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.weak.1.0.8,.,。
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You are ,你
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.random.0,momentarily,一时
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.random.1,briefly,短暂地
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.random.0,dazed,感到恍惚
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.random.1,stunned,感觉发懵
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.dodge.0.0.4,.,。
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.defend.0.0.0,You are ,你
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.defend.0.0.1.random.0,mostly,大体
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.defend.0.0.1.random.1,largely,基本
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.defend.0.0.3.random.0,unhurt,未受伤害
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.defend.0.0.3.random.1,unscathed,毫发无伤
+Sorcery1.ogre.situationContent.damageCaused.plays.playerLines.defend.0.0.4,.,。
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,doubles over,疼得蜷缩成一团
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,chokes,痛苦得几乎窒息
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.0.0.3, in pain ,，深陷于
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.then.0,from your ,你那一记
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.then.1.cycle.0,piercing blow,贯穿的一击
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.then.1.cycle.1,slicing cut,撕裂的斩击
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.0.0.5,.,。
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.0,gasps and heaves,喘息起伏
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.1,grunts and squeals,哼叫尖鸣
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.1.0.3, at the force of the blow,，都是你这一击的巨力所致
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.then.0.sequence.0,", falling over backwards into his machine and almost getting stuck!",，向后仰面倒在它的机器上，差点被卡住！
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.else,.,。
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.2.0.0.cycle.0,Thick,浓稠的
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.2.0.0.cycle.1,Treacle-coloured,黑褐粘稠的
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.2.0.1, blood ,血
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.2.0.2.cycle.0,oozes,汩汩渗出
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.2.0.2.cycle.1,gushes,喷涌而出
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.2.0.3, from ,，自
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.2.0.6.cycle.0,head,的脑袋
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.2.0.6.cycle.1,eye,的眼睛
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.2.0.6.cycle.2,side,的侧腹
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.strong.2.0.7,.,。
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,staggers,踉跄着撞向
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,tumbles,翻滚着撞向
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2,falls,摔向
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.3,trips,被绊得撞向
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.0,against the cave wall,洞壁
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.1,to his knees,，随即双膝跪地
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.2,against the door,大门
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.3,into the chair,椅子
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.4,against the rock,岩石
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.weak.0.0.5,.,。
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.0,huffs and puffs.,气喘吁吁。
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.1,grunts with rage!,愤怒地咆哮！
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0,A little blood leaks from ,一丝鲜血从
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.0,arm,的手臂
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.1,leg,的腿上
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.2,skull,的头部
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.3,shoulder,的肩膀
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4,.,渗出。
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.defend.0.0.1, is left breathless,上气不接下气
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.then, and stung,，吃痛不已
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.else,", but otherwise unharmed",，但除此之外并无大碍
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.defend.0.0.3,.,。
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.defend.1.0.1, is ,只是
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.defend.1.0.2.then,grazed,被带出了浅浅的血痕
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.defend.1.0.2.else,not touched,未被你的剑锋触及
+Sorcery1.ogre.situationContent.damageCaused.plays.monsterLines.defend.1.0.3, by your blade.,。
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.then.0.cycle.0,slowly,动作迟缓地
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.then.0.cycle.1,dumbly,呆头呆脑地
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.then.0.cycle.2,idiotically,愚不可及地
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0,growls,对着你发出一声低吼
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1,flaps its jaw,对着你开合着下颌
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.2,licks its teeth,对着你舔了舔牙齿
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5, at you ,，
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1.0,and ,同时
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1.1.cycle.0,stamps his feet,重重地跺起脚来
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1.1.cycle.1,hefts his hammer,掂了掂手中的重锤
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1.1.cycle.2,beats his chest,捶打着自己的胸膛
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7,.,。
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.then.0.cycle.0,"Smelling your fear, ",嗅到了你的胆怯，
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.then.0.cycle.1,"Pushing for an advantage, ",试图扩大战果，
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.else.0.cycle.0,"Cautious but angry, ",虽心存戒备，却难掩怒火，
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.else.0.cycle.1,"Enraged but wary of you, ",暴怒却又对你心存忌惮，
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3.cycle.0,stomps,重踏
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3.cycle.1,paws,刨动
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4, the ,着
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.random.0,rock,岩石
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.random.1,dust,尘土
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.random.2,earth,泥土
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6, with one ,，用那只
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7.random.0,enormous foot,巨足
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7.random.1,heel,脚跟
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.8.sequence.0,", growling",，嘴里咆哮着
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.8.sequence.1,", preparing to swing",，准备挥击
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.9,.,。
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,"deep-set, stupid",那深陷而呆滞的
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,evil dark,那邪恶阴森的
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.0.cycle.0,deep,深不见底
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.0.cycle.1,bottomless,漆黑如墨
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.1, inky,的
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3, eyes ,双眼
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.0.0,are ,正
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.0.1.cycle.0,watching,盯着
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.0.1.cycle.1,following,窥伺
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.0.1.cycle.2,tracking,锁定
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.0.2, you ,着你，
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.0.3.cycle.0,closely,分秒不离
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.0.3.cycle.1,intently,目不转睛
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.1,follow your movements,正死死盯着你的一举一动
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5.sequence.0,", not wanting to take a risk",，不敢轻举妄动
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6,.,。
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.0.0.cycle.0,sniffs,正抽动鼻翼嗅着
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.0.0.cycle.1,smells at,在不断嗅闻着
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.0.1, the air,空气中的气息
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.1,grumbles and groans,发出一阵咕哝与呻吟
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.2,pauses to scratch himself,停下动作，自顾自地抓挠起来
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.3,is briefly distracted by a fly,由于一只苍蝇而一时分神
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.4,almost drops his hammer for no reason,抓握不稳，手中的重锤险些脱手
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.5,is distracted again by a fly,再次被那只讨厌的苍蝇引开了注意
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.6,breaks wind and smiles,放了个响屁，脸上竟浮现出一丝狞笑
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.3,.,。
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,raises,举起
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,lifts,抬起
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2,hefts,抡起
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3, its hammer ,它的重锤
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0.0,up across its body,横在身前
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0.1.sequence.0, defensively,以作防御
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5.sequence.0.0.then, and almost drops it in the process,，险些把锤子掉了
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6,.,。
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0,stomps,跺着脚
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1,rushes,猛冲
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.2,hurries,急忙
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.3,lumbers,笨重地挪
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4.cycle.0,back behind its machinery,回到那机器后方
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4.cycle.1,around the pile of slag rock,绕过那堆矿渣岩石
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4.cycle.2,to the other side of the room,到房间的另一头
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.1.0.5,", ",，
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.1.0.6.cycle.0,ducking out of sight,躲了起来
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.1.0.6.cycle.1,then peeks under one of the spigots,在其中一个龙头下方窥视
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.1.0.6.cycle.2,skulking out of reach,鬼鬼祟祟地躲在远处
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.1.0.6.cycle.3,and whimpers,发出一阵呜咽
+Sorcery1.ogre.situationContent.monstersPlan.plays.monsterLines.defend.1.0.7,.,。

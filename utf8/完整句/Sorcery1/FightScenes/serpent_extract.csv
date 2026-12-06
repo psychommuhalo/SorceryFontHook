@@ -1,0 +1,428 @@
+﻿Sorcery1.serpent.weakeningText.enemyWeak,The terrible creature is suffering: it can barely hold up its neck.,那可怕的生物正痛苦不堪：它几乎支撑不起自己的脖颈。
+Sorcery1.serpent.weakeningText.playerWeak,You are fighting for your life!,你正为保命而战！
+Sorcery1.serpent.failingText.enemyFailing,The Serpent's movements have become sluggish and pained.,巨蛇的动作已变得迟缓而痛苦。
+Sorcery1.serpent.failingText.playerFailing,You are exhausted. There is nowhere to run!,你已精疲力竭，无处可逃！
+Sorcery1.serpent.endText.victorious,"With a great cloud of dust, the head of the Serpent crashes to the ground, and the light in its eyes goes forever dark.",大蛇的头颅轰然坠地，激起漫天尘土，眼中最后一点光芒也彻底熄灭了。
+Sorcery1.serpent.endText.defeated,You collapse. The last thing you feel are razor-sharp teeth sliding deep into your neck…,你瘫倒在地。最后的知觉是那剃刀般锋利的毒牙深深刺入你的脖颈……
+Sorcery1.serpent.situationContent.opening.plays.playerLines.strong.0.0,"You swing out wildly, hoping to chop it in two.",你疯狂地挥剑，希望能将它一分为二。
+Sorcery1.serpent.situationContent.opening.plays.playerLines.weak.0.0.0,You slash out at ,你挥剑砍向
+Sorcery1.serpent.situationContent.opening.plays.playerLines.weak.0.0.2,", hoping to cut off its head.",，意图斩下它的头颅。
+Sorcery1.serpent.situationContent.opening.plays.playerLines.dodge.0.0,"You keep your guard high, stabbing out.",你严密防守，随即刺出一剑。
+Sorcery1.serpent.situationContent.opening.plays.playerLines.defend.0.0,"You drop into a defensive crouch, stepping well back.",你俯身防御，向后撤了一大步。
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.strong.0.0.0,", as ",，
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.strong.0.0.2, launches forward ,猛然发力向前冲去
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.strong.0.0.3.then,with inexorable speed,猝然前扑
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.strong.0.0.3.else,like lightning,如一道闪电般像前冲去
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.strong.0.0.4,.,。
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.weak.0.0.0,", as ",，
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.weak.0.0.3.then,yawns,血口大张，露出
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.weak.0.0.3.else,snaps at you,张口咬向你，露出
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.weak.0.0.4, with its razor-sharp fangs.,那剃刀般锋利的毒牙。
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.dodge.0.0.0,", as ",，
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.dodge.0.0.2," curls back, ",向后卷曲身躯，
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.dodge.0.0.3.then,knocking out carelessly,漫不经心地扫出
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.dodge.0.0.3.else,lashing out,猛地甩出
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.dodge.0.0.4, with its tail.,它的尾巴。
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.defend.0.0.0,", as ",，
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.defend.0.0.3.then,leans,向后倾身
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.defend.0.0.3.else,rears,昂起上身
+Sorcery1.serpent.situationContent.opening.plays.monsterLines.defend.0.0.4, back out of reach.,，躲到了攻击范围之外。
+Sorcery1.serpent.situationContent.opening.formatStrings.0.0.0.1, great coils are winding ,巨大的身躯正
+Sorcery1.serpent.situationContent.opening.formatStrings.0.0.0.2.then,slowly,缓慢地
+Sorcery1.serpent.situationContent.opening.formatStrings.0.0.0.3, around your feet. In a moment they will tighten and snap your ankles. ,缠向你的双脚。顷刻之间它们便会收紧，绞断你的脚踝。
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.0.then,Despite its dizziness,尽管头晕目眩，
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0,strikes!,仍发动了攻击！
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1,whips out with its tail.,依然甩出尾巴横扫。
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.5, You ,你
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0,desperately defend yourself,拼命防守
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1,leap out of the way,跳开躲避
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.7,.,。
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.then.0.cycle.0,looms shakily,摇摇晃晃地逼近着
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.then.0.cycle.1,oozes,缓缓蠕动着
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.then.0.cycle.2,lumbers,笨重地移动着
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.then.0.cycle.3,shudders,颤抖着
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0,screams,尖啸着
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.1,dives,俯冲
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0,through the grass,穿过草丛
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1,up,腾空而起
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.2,towards you,朝你逼近
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.5,", but you ",，但你
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.0.cycle.0,repel it,将其逼退
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.0.cycle.1,knock it aside,将其架开
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.1, with your ,，凭着
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.2.cycle.0,blade,利刃
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.2.cycle.1,sword,长剑
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.0,dodge quickly ,迅捷的身法，
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.1.cycle.0,to one side,侧身闪避
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.1.cycle.1,back,向后跃开
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.7,.,。
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1, tries to ,试图
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,knock you over,把你撞倒
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,swipe,发起横扫
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3, you with its ,，凭借它那
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,thick neck,粗壮的脖颈
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,vicious tail,阴狠的长尾
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5,", but you ",，但你
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.0,duck,伏低身子
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1,step quickly aside,迅捷地闪向一旁
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7,.,。
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0,coils around,盘绕着
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1,circles,绕着
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.3," you, ",你，
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0,hissing,发出嘶鸣
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1,threatening you,以此威胁你
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.5, but not ,却并未
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.cycle.0,connecting,真正接触
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.cycle.1,landing a blow,发起攻击
+Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.7,.,。
+Sorcery1.serpent.situationContent.playerDefends.formatStrings.0.0.0.0,You ,你
+Sorcery1.serpent.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,drop into a crouch,蹲下身子
+Sorcery1.serpent.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,fall back,向后退去
+Sorcery1.serpent.situationContent.playerDefends.formatStrings.0.0.0.2,.  ,。
+Sorcery1.serpent.situationContent.playerDefends.formatStrings.1.0.0.0,You stay ,你保持
+Sorcery1.serpent.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,low,低身姿态
+Sorcery1.serpent.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,crouched,蹲伏
+Sorcery1.serpent.situationContent.playerDefends.formatStrings.1.0.0.2,.  ,。
+Sorcery1.serpent.situationContent.playerDefends.formatStrings.2.0.0.0,You keep up your guard.  ,你保持防御姿态。
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.0,You ,你
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,cleave,劈开了
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,split,斩断了
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.2, the air with your ,遭的阵阵气浪，凭借手中那
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0,sword,柄长剑
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1,blade,柄利刃
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.2,sword-stroke,一记凌厉剑式
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.4,.,。
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.0,You ,你将利刃
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.0,bring,重重地
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.1,ram,向前
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.2,drive,深深地
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.2, your blade ,狠狠
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.0,in heavily,刺入
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.1,forwards,捅去
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.2,deep,扎进
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.4,.,。
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.0,Launching off your heels,你脚跟猛蹬地面
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.1,Risking your weight,你利用全身重量孤注一掷
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.0.0.1,", you ",，
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.0,lunge for the beast's neck!,直取那野兽的脖颈！
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.1,thrust forward.,向前突刺。
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.0,Swinging up,你挥剑挑起
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.1,Carving up,你发力上撩
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.1, from a low ,，从低矮的
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.2.cycle.0,crouch,蹲伏姿态
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.2.cycle.1,grip,下路架势
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.3,", you aim to sever ",中突施奇袭，誓要斩下
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.5, head!,的头颅！
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,You cut a ,你打出一记
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,side,侧向
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,sideways,侧面
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,blow,斩击
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,strike,重击
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.2,swipe,挥砍
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.4,.,。
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,"With the point of your blade, you aim to skewer ",你剑尖向下，意图将
+Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.1.0.2, to the earth.,钉死在地上。
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", ",，
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,cutting,砍入
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,slicing deep,深深切入
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.2,blade slipping,剑锋滑入
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.2, into the ,那
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0,soft flesh,柔软的血肉
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1,unguarded,无防备之处
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2,less scaly skin,鳞片稀疏的皮肤
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.4, of the snake's ,，狠狠砍入大蛇
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.0,exposed neck,暴露的颈部
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.1,underside,的身下
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.2,soft under-jaws,柔软的下颚
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.3,belly,的腹部
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.6,.,。
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", catching ",，击中
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0,unguarded,的空档
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,from behind,的后背
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.2,from the side,的侧面
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.0.0.4,.,。
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.0,", almost ",，险些
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.0,slicing off,削掉
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.1,severing,斩下
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.2, the viper's ,那毒蛇的
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.0,great teeth,毒牙
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.1,head,头颅
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.2,tail,长尾
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.4,.,。
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.0,slips,借势滑开
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.1,slithers,游走
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.1, away,而去
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1,recoils,猛然后缩
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2,rears back,仰身后撤
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.0,from beneath your blade,，竟从你的利刃之下脱身
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.1,quickly,，动作迅疾无比
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.2,desperately,，显得狼狈不堪
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,", but ",，但
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.0.0.2, recoils,猛然后缩
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.0,", hissing and spitting",，一边嘶鸣一边喷吐毒液
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.0.0.4,.,。
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.1.0.0,", but ",，但
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.1.0.2, slithers quickly away,飞快地游走
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.sequence.0, into the grass,进草丛里
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.sequence.1,out of reach,，躲到了攻击范围之外
+Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.1.0.4,.,。
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0,You wait as,你静观其变，只见
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.3," shifts, ",移动身躯，
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.4.then.0.cycle.0,carelessly,漫不经心地
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.4.then.0.cycle.1,foolishly,愚蠢地
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.5, exposing its ,暴露出它的
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.6.cycle.0,belly,腹部
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.6.cycle.1,neck,脖颈
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.7,. ,。
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.8.cycle.0,Then,随即
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.9, you attack ,你发动攻击
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.10.cycle.1,immediately,，不浪费任何机会
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.11,. ,。
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.1.0.0.cycle.0,An opening appears.,一个空档出现了。
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.1.0.0.cycle.1,The perfect moment to strike!,正是出击的绝佳时机！
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.2.0.0.cycle.0,Charging forward through the grass,你猛冲穿过草丛，
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.2.0.0.cycle.1,Suddenly,突然间，你
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.2.0.1,", you dive forwards. ",向前扑去。
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.2.cycle.0,is retreating,正欲撤退
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.2.cycle.1,turns,转身
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.2.cycle.2,moves sideways,向侧面移动
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.3, but you ,，但你
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.4.cycle.0,give chase,紧追不舍
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.4.cycle.1,won't let it escape,不肯放它逃走
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.4.cycle.2,keep on its tail,紧咬在它身后
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.5,. ,。
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.1.0.1, is now ,此刻
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.1.0.2.cycle.0,afraid,心生畏惧
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.1.0.2.cycle.1,wary,充满戒备
+Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.1.0.3,. ,。
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,Your own ,你那
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,strong,强劲的
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,forceful,有力的
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,blow,一击
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,swipe,重挥
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,swing,挥砍
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.4, is knocked aside by a sweep of the neck,被它脖颈的一扫给荡开了
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.0,", sending you reeling",，令你踉跄后退
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.1,pushing you off-balance,，令你重心不稳
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,.,。
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,You ,你
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,try,试图
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1,aim,意图
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, a cut across ,横斩
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.4," body, but it ",的躯干，但它用坚硬的尾尖
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.0,catches,架住
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.1,parries,格挡
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.6, the blow with its hard tail-tip.,了这一击。
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You try a ,你尝试发起一记
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,quick,快速的
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,sharp,凌厉的
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0,stab,刺击
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1,lunge,突刺
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.2,jab,戳刺
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,", but ",，但
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.cycle.0,moves like water,如流水般游动
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.cycle.1,arcs,拱起身躯
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.cycle.2,slithers aside,滑向一旁
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8, and ,，导致
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.sequence.0,your blade seems to pass straight through it,你的剑锋似乎径直滑过了它
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.sequence.1.0,you ,你
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.sequence.1.1.cycle.0,miss,一击落空
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.sequence.1.1.cycle.1,stumble forward,踉跄向前
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.10,.,。
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.0.cycle.0,Raising,你举起
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.0.cycle.1,Bringing up,你抬起
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.1, your ,那
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.cycle.0,sword,长剑
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.cycle.1,blade,利刃
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.cycle.2,weapon,武器
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.3, you ,，
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.0,defend yourself,进行防御
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.1,cover your body,护住身体
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.2,ready yourself,做好准备
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.3,prepare to block,准备格挡
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.5,.,。
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.0,You ,你
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.1.cycle.0,side-step,侧步闪避
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.1.cycle.1,move,移动
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.cycle.0,quickly,得飞快
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.cycle.1,smartly,得灵巧
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.cycle.2,suddenly,得突然
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.4,", ",，
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.5.cycle.0,trying,试图
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.5.cycle.1,hoping,希望
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.6, to put ,保持一定
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.7.cycle.0,a distance,距离
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.7.cycle.1,some space,空间
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.8, between you and ,，远离那
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.9.cycle.0,your enemy,敌人
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.9.cycle.1,the Serpent,巨蛇
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.9.cycle.2,the viper's flashing fangs,毒蛇寒光闪闪的毒牙
+Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.10,.,。
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0,bashes,猛砸向
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1,knocks,狠狠撞向
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3, you with ,你，
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0.0,a ,借着那
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0.1.then,careless,漫不经心的
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0.2, flick of its tail,一记甩尾
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1,a movement of its coils,借着那盘卷的身躯
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.2,its head,借着头部
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.0,", and its ",，紧接着其
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.1.cycle.0,deadly teeth,夺命的利齿
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.1.cycle.1,vicious fangs,阴狠的毒牙
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.1.cycle.2,heavy coils,沉重的身躯
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.2, come for your ,直取你的
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.3.cycle.0,eyes,双眼
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.3.cycle.1,side,侧腹
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.3.cycle.2,shoulder,肩膀
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.3.cycle.3,leg,腿部
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.3.cycle.4,back,后背
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.4.sequence.0,", catching a long bloody gash down your face",，在你身上留下一道长长的血痕
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6,.,。
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,knocks,将
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,sends,震得
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.2,flings,掀得
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3, you ,你
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0,backwards,向后撞去
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1,reeling,踉跄着
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5, into the grass. ,跌入草丛。
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.sequence.0,Your head spins.,你只觉一阵天旋地转。
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1, snatches a taste of your blood.,尝到了你的鲜血。
+Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1, knocks you sprawling with its coils.,用身躯将你撞得四脚朝天。
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.0,Then,随即
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1,Suddenly,突然间
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.3, is ,正
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.4.cycle.0,sliding across the grass,紧贴地面滑过草丛
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.4.cycle.1,slipping between the grass blades,穿梭于草叶间
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.4.cycle.2,rushing,咆哮着
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.5, towards you ,冲向你，
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.0, with lethal speed,，速度快如流星
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.2,with evil intent,，满怀恶意
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.7.then.0,", ",，
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.7.then.1.cycle.0,despite its stunned state,即便它处于惊愕之中
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.7.then.1.cycle.1,moving on instinct,全凭野兽本能驱使
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.7.then.1.cycle.2,despite its dizziness,尽管它头晕目眩
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.8,. ,。
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.1.0.0.1, stays close. ,紧逼不舍。
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.1.1.0.1, hounds and baffles you. ,对你穷追猛打，令你手忙脚乱。
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.0,You ,你
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.1.cycle.0,bellow in rage,发出狂怒的咆哮
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.1.cycle.1,howl in frustration,发出挫败的哀鸣
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.1.cycle.2,cry out,厉声大喝
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.2, at ,，吼向
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.4,", but it ",，但这
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.5.cycle.0,does no good,却毫无意义
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.5.cycle.1,is not afraid of you,根本吓不倒它
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.5.cycle.2,only attacks again,只是让它再次发起进攻
+Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.6,. ,。
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.0,Blood is trickling ,鲜血正
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0,down your arm,顺着你的手臂流下
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1,along your sword,沿着剑身流下
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2,over your eyes,淌过眼睛
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.3,into your boots,流进靴子里
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.2,.,。
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.0,The ,这
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0,attack,攻击
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1,blow,一击
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.2,impact,冲击
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.3,pain,剧痛
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.2, is ,的却
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0,punishing,令人难以招架
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1,painful,痛苦万分
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.2,severe,猛烈至极
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.4,.,。
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.2.0,The prairie wind snatches away your scream.,草原的疾风瞬间卷走了你的惨叫。
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.0,You ,你
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,scream,发出惨叫
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,cry out,痛呼一声
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.2,grimace,痛苦地龇牙
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.3,pant,急促地粗喘
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.2, as ,，就在
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.0,the creature,那怪物
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.1,the Serpent,那条巨蛇
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.0,draws blood,令你鲜血飞溅
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.1,gashes you,割开了一道深长的创口
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.2,takes a piece of your flesh,生生撕去了一块血肉
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.6,.,之时。
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0,grunt,闷哼一声
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1,groan,发出呻吟
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.0,. You,。你
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.1,", but you",，但你
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.2, - but you,——但你
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.3, have ,曾
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.0,had,受过
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.1,suffered,遭受过
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.5, worse.,比这更重的伤。
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.0,The ,脚下的
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.0,grass,草丛
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.1,earth,泥土
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.2, below is ,已
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.cycle.0,red,变得一片猩红
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.cycle.1,thick,变得粘稠腥秽
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.4, with ,，满是
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.5.cycle.0,blood,流淌的鲜血
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.5.cycle.1,your blood,你流出的鲜血
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.6,.,。
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.2.0,You tighten your slippery grip on your sword.,你握紧了手中滑腻的长剑。
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.defend.0.0,You escape mostly unscathed.,你逃过一劫，所幸并无大碍。
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.defend.1.0,You breathe a sigh of relief.,你松了一口气。
+Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.defend.2.0,You ready yourself for the next wave.,你准备好迎接下一波。
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.strong.0.0,You cut the monster deep in its soft belly.,你一剑深深砍入怪物柔软的腹部。
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.strong.1.0,Blood fountains down your blade.,鲜血顺着剑身喷涌而出。
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,head,的脑袋
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,great neck,粗壮的脖颈
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.0,tumbles,滚落
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.1,falls,坠下
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.2,collapses,瘫倒
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.6.cycle.0,backwards,向后，
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.7, into the grass.,跌入了草丛之中。
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.0,recoils,极度惊恐
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.1,slithers away,狂怒
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.3, in a ,地
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.cycle.0,wild panic,退缩
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.cycle.1,fury,游开
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.5,.,。
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0,You ,你
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.0,scrape,不断刮落
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.1,slice more,再度切开
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2, scales from its ,那些覆盖在它
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.0,back,背部上的鳞片
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.1,hide,厚皮上的鳞片
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.sequence.1,", creating weak spots",，给它造出几处弱点
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0,The creature ,那怪物
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.0,coils and rears,盘起身体昂起头
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.1,spits in pain and fury,痛苦而愤怒地喷吐毒液
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2,.,。
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.0,Thick blood ,浓稠的鲜血
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.1.cycle.0,leaks,正不断渗出
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.1.cycle.1,oozes,正汩汩涌动
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.3.cycle.0,from between,，从缝隙间
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.3.cycle.1,through,，穿透了
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.7.sequence.0,heavy,那层厚重
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.8, scales.,的鳞片。
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.defend.0.0.1," sidles away, hissing.",嘶嘶作响，向一侧扭身滑开。
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.defend.1.0.1, escapes your blow.,躲过了你的一击。
+Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.defend.2.0,"You are wearing it down, but only by a little.",你在一点点消耗它，但也仅此而已。
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0,The ,那
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1.cycle.0,creature's,怪物
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1.cycle.1,Serpent's,大蛇
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3.sequence.0.0.then,dizzy,眩晕
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4, eyes ,的双眼
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.0,glitter and glow,闪烁着光芒
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.1,are a-flame,燃烧着怒火
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.2,are fixed on you,死死盯着你
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6,.,。
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1, coils towards you,盘绕着身躯向你逼近
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.sequence.0,", moving with silent grace",，动作无声而优雅
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3,.,。
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1, snaps and bites ,不断咬合利齿，
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.then.0.cycle.0,slowly,动作迟缓地
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.then.0.cycle.1,lazily,没精打采地
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3, at the air between you.,咬向你们之间的虚空。
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,closes up its coils,收紧身躯
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,tightens its body,紧绷身体
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2,coils up,盘起身体
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3.sequence.0,", shrinking like melting snow",，仿佛融雪般消融萎缩
+Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4,.,。

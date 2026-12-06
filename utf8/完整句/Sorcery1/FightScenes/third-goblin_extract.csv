@@ -1,0 +1,171 @@
+﻿Sorcery1.third-goblin.weakeningText.enemyWeak,"The Goblin is panting heavily, and bleeding.",地精大口喘着粗气，浑身是血。
+Sorcery1.third-goblin.weakeningText.playerWeak,The Goblin has left you panting for breath.,地精逼得你气喘吁吁。
+Sorcery1.third-goblin.failingText.enemyFailing,The creature is exhausted.,这怪物已经筋疲力尽了。
+Sorcery1.third-goblin.failingText.playerFailing,You are almost at your last.,你快要到极限了。
+Sorcery1.third-goblin.endText.victorious,"It is the final blow. The Goblin drops to the dust, and the clearing falls quiet.",这是最后一击。地精倒在尘土中，空地重归寂静。
+Sorcery1.third-goblin.endText.defeated,"It is more than you can take. You crumple to the ground, breathing your last.",你再也支撑不住了。你瘫软在地，咽下了最后一口气。
+Sorcery1.third-goblin.situationContent.opening.plays.playerLines.strong.0.0,You show him the force of your blade.,你向他展示了剑刃的威力。
+Sorcery1.third-goblin.situationContent.opening.plays.playerLines.weak.0.0,You try a strong stroke.,你试着使出一记重击。
+Sorcery1.third-goblin.situationContent.opening.plays.playerLines.dodge.0.0,You cut and dodge.,你边砍边闪。
+Sorcery1.third-goblin.situationContent.opening.plays.playerLines.defend.0.0,You defend.,你进行防御。
+Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.strong.0.0.0,", and ",，而那
+Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.strong.0.0.2, swings at you hard.,拿着十字镐向你发出一记猛挥。
+Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.weak.0.0.0,", and ",，而那
+Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.weak.0.0.2, goes for your legs.,攻向你的双腿。
+Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.dodge.0.0.0,", and ",，而那
+Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.dodge.0.0.2, swipes his pick-axe.,挥动十字镐横扫。
+Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.defend.0.0.0,", and ",，而那
+Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.defend.0.0.2, jumps quickly back.,迅速向后跳开。
+Sorcery1.third-goblin.situationContent.opening.formatStrings.0.0.0.0,"This third Goblin is bigger than the others, and furious at the death of his comrades. He paces forward, menacingly. ",这第三只地精比其他的都要大，因同伴的死而暴怒。他步步逼近，杀气腾腾。
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.1, batters at you with his pick-axe.,挥舞十字镐猛击你。
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.1, makes a savage attack.,发起一次野蛮的攻击。
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.weak.1.0.0,the pick-axe ,十字镐
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.weak.1.0.1.cycle.0,swings in,挥来
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.weak.1.0.1.cycle.1,comes in,袭来
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.weak.1.0.2,", ",，
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.weak.1.0.3.cycle.0,aiming for your skull,直奔你的脑门
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.weak.1.0.3.cycle.1,moving at high speed,高速移动
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.weak.1.0.3.cycle.2,heavy and deadly,沉重而致命
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.weak.1.0.4,.,。
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,lunges,挥镐突刺
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,swipes,挥镐猛击
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.2,sweeps,挥镐横扫
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3, for your ,你的
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,left arm,左臂
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,right arm,右臂
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.2,chest,胸膛
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.3,face,面门
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5, with his pick-axe.,。
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.1," holds back as well, covering his body with his axe.",也按兵不动，用镐护住身体。
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.defend.1.0.0,there is a pause. ,片刻静默。
+Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.defend.1.0.2, waits.,站在那里。
+Sorcery1.third-goblin.situationContent.playerDefends.formatStrings.0.0.0.0,You get ready to defend yourself. ,你做好自卫准备。
+Sorcery1.third-goblin.situationContent.playerDefends.formatStrings.1.0.0.0,You ,你
+Sorcery1.third-goblin.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,stay low,伏低身子
+Sorcery1.third-goblin.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,stay covered,保持掩护
+Sorcery1.third-goblin.situationContent.playerDefends.formatStrings.1.0.0.2,. ,。
+Sorcery1.third-goblin.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你
+Sorcery1.third-goblin.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,hold your nerve,沉住气
+Sorcery1.third-goblin.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,wait for your moment,等待时机
+Sorcery1.third-goblin.situationContent.playerDefends.formatStrings.2.0.0.2, as ,，那
+Sorcery1.third-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0,with vicious force.,的攻击带着恶毒的力道。
+Sorcery1.third-goblin.situationContent.playerLeads.plays.playerLines.strong.1.0,", showing no mercy with your stroke.",，出手毫不留情。
+Sorcery1.third-goblin.situationContent.playerLeads.plays.playerLines.strong.2.0,with all your strength.,使出全力。
+Sorcery1.third-goblin.situationContent.playerLeads.plays.playerLines.strong.3.0,", a heavy, risky blow.",，真是一记沉重且冒险的攻击。
+Sorcery1.third-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0,fast and efficiently.,迅速而高效。
+Sorcery1.third-goblin.situationContent.playerLeads.plays.playerLines.weak.1.0,", leaping around a pile of stones with lightning speed.",，快如闪电般地绕过石堆跳跃。
+Sorcery1.third-goblin.situationContent.playerLeads.plays.playerLines.weak.2.0,", launching off the balls of your feet.",，以前脚掌发力猛冲。
+Sorcery1.third-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0,lightly and quickly.,轻盈而迅捷。
+Sorcery1.third-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0,risking a blow.,冒着挨打的风险。
+Sorcery1.third-goblin.situationContent.playerLeads.plays.playerLines.dodge.2.0,taking no chances.,稳扎稳打。
+Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.1, comes at you screaming; you take advantage of his carelessness.,尖叫着冲向你；你趁他大意发起了反击。
+Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.strong.1.0.1," charges, clambering over a low wall, but you push him back against it.",翻过矮墙冲来，但被你反推撞在墙上。
+Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.1, own blow is easily knocked away.,的攻击被轻易格挡开。
+Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.weak.1.0.1, own blow is knocked aside leaving him open.,的攻击被格挡开，导致弱点暴露在外。
+Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1, tries to parry but his blow is cut down.,试图格挡，但攻势被斩断。
+Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.0.0,It is ,
+Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.0.1.cycle.0.0,all ,拼尽了
+Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.0.1.cycle.0.2, can do,的全力
+Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.0.1.cycle.1,tough work for him,吃力万分
+Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.1.1, struggles,艰难挣扎
+Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.1, to ,，才
+Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.0,parry your blows,格挡住你的攻击
+Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.1,keep his defence up,维持住防御
+Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.3,.,。
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.0.0.0,Then you are on him ,接着你飞身而上
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.1.0.0,"Throwing caution to the wind, you go for him ",抛开顾虑冲向他
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.0.cycle.0,Racing,疾奔
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.0.cycle.1,Darting,飞窜
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.2.cycle.0,around one,绕过
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.2.cycle.1,between two,穿过
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.2.cycle.2,through one,穿过
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.3, of the ,一座
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.4.cycle.0,huts,小屋
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.4.cycle.1,slag-heaps,矿渣堆
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.5, you ,，你
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.6.cycle.0,catch him,抓住了他
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.6.cycle.1,attack him,攻击他
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.6.cycle.2,take him,拿下了他
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.8.cycle.0,by surprise,，以一种出其不意的方式
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.8.cycle.1,off-guard,，以一种趁其不备的方式
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.8.cycle.2,unawares,，以一种令他措手不及的方式
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.1.0.0.0,You strike again ,你再次攻击
+Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.1.1.0.0,You harry the creature back against the rock-wall of the clearing ,你不断骚扰逼迫，将那怪物逼到了空地的岩壁边
+Sorcery1.third-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0,your sword-arm is wide and your body open.,你挥剑幅度过大，身体暴露无遗。
+Sorcery1.third-goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0,you miss the blow until it is too late.,你未能挡下这一击，为时已晚。
+Sorcery1.third-goblin.situationContent.monsterLeads.plays.playerLines.strong.2.0,your own swing is wide of the mark.,你的挥砍偏得离谱。
+Sorcery1.third-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0,you can't match the force of the blow.,你的力量无法与这一击抗衡。
+Sorcery1.third-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0,the creature's ferocity overcomes you.,怪物的凶残压倒了你。
+Sorcery1.third-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0,your own blow is too feeble to make impact.,你的攻击太软弱，毫无效果。
+Sorcery1.third-goblin.situationContent.monsterLeads.plays.playerLines.dodge.1.0,your blade is knocked easily aside.,你的剑被轻易格挡开。
+Sorcery1.third-goblin.situationContent.monsterLeads.plays.playerLines.defend.0.0,you catch the force of it on your blade.,你用剑承受了这一击的力道。
+Sorcery1.third-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1, swings to crush your skull.,挥击意图粉碎你的头骨。
+Sorcery1.third-goblin.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1, hammers down the pick-axe.,将十字镐狠狠砸下。
+Sorcery1.third-goblin.situationContent.monsterLeads.plays.monsterLines.strong.2.0.1, seems to carve at the air with the axe.,似乎用镐劈开了空气。
+Sorcery1.third-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1, tries to catch you in the side.,试图击中你的侧腹。
+Sorcery1.third-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,"Racing away, ",疾奔逃开时，
+Sorcery1.third-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2, whips out with the axe for a glancing blow.,猛挥十字镐试图擦伤你。
+Sorcery1.third-goblin.situationContent.monsterLeads.formatStrings.0.0.0.0,"Then suddenly, he erupts, pounding forward. ",突然间，他爆发着猛冲向前。
+Sorcery1.third-goblin.situationContent.monsterLeads.formatStrings.0.1.0.0,A moment later he is after your blood. ,片刻之后，他便要嗜血伤人。
+Sorcery1.third-goblin.situationContent.monsterLeads.formatStrings.0.2.0.1, You react impulsively - ,你本能地做出反应——
+Sorcery1.third-goblin.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.0,keeps coming,攻势不减
+Sorcery1.third-goblin.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1,doesn't ease up,毫不放松
+Sorcery1.third-goblin.situationContent.monsterLeads.formatStrings.1.0.0.3,. ,。
+Sorcery1.third-goblin.situationContent.monsterLeads.formatStrings.1.1.0.0,Another blow lands. ,又一击命中了。
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.strong.0.0,The pick buries itself deep in your flesh.,十字镐深深嵌入你的血肉。
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.strong.1.0,Another heavy blow - your head spins.,又一记重击——打得你天旋地转。
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0,The pick catches you a sweltering blow.,十字镐给了你火辣辣的一击。
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.weak.1.0,You are knocked sideways into a pile of machinery.,你被横着打飞，撞进一堆机器里。
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.weak.2.0,"Racing back, you trip and fall on some iron bars.",急速后退时，你绊倒在几根铁条上。
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.dodge.0.0,The pick catches you a glancing blow.,十字镐擦伤了你。
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.0,You ,你
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.0,cover yourself,护住自己
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.1,raise your defence,举起防御
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.0,just in time,，万分及时
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.1,at the last moment,，就在那最后一刻
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.2,before the blow lands,，就在那攻击落下前一瞬
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.4,.,。
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.0,The ,那
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.1.cycle.0,swing,记挥砍
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.1.cycle.1,blow,一击
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.3.cycle.0,catches,击中了
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.3.cycle.1,connects with,重重砸在
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.3.cycle.2,clips,擦过了
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.3.cycle.3,slices fragments from,削去了一块
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.4, a nearby ,身旁的
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.5.cycle.0,tree-trunk,树干
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.5.cycle.1,crate,木箱
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.5.cycle.2,barrel,木桶
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.7.cycle.0,- you are safe,——你安然无恙
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.7.cycle.1,and misses you,，没能伤到你
+Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.8,.,。
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.strong.0.0.1," reels from your blow, coughing blood.",被你打得踉跄后退，咳着血。
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, collapses into a tree at the force of your blow.,被你的力道打得撞在树上瘫倒。
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1," almost stumbles, but catches himself.",险些跌倒，但他稳住了身形。
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.dodge.1.0,Your blow knocks him back.,你的攻击将他击退。
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.0.0.0,But ,但
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.cycle.0,escapes,逃开了，
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.cycle.1,is,自己
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.0.0.5.cycle.0,largely,基本
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.0.0.5.cycle.1,mostly,大体
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.0.0.7.cycle.0,unscathed,毫发无伤
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.0.0.7.cycle.1,unhurt,未受伤害
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.0.0.7.cycle.2,uninjured,没有受伤
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.0.0.7.cycle.3,not hurt,没被伤到
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.0.0.8,.,。
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.1.0.0,But ,但
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.1.0.3.cycle.0,caution,谨慎
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.1.0.3.cycle.1,quick work,敏捷的动作
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.1.0.3.cycle.2,long pick-axe,长柄十字镐
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.1.0.5.cycle.0,saves him,救了他
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.1.0.5.cycle.1,spares him,让他幸免于难
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.1.0.5.cycle.2,keeps him covered,护住了他
+Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.1.0.6,.,。
+Sorcery1.third-goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0,"From arm's-length, ",在一臂之距外，
+Sorcery1.third-goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2, hisses and glowers.,发出嘶嘶声，怒目而视。
+Sorcery1.third-goblin.situationContent.monstersPlan.plays.monsterLines.strong.1.0,The evil thing gibbers and paces the earth.,这邪恶的家伙在地上踱步，嘴里叽里咕噜。
+Sorcery1.third-goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1, flexes his wrists.,活动手腕。
+Sorcery1.third-goblin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1, shifts his weight.,调整重心。
+Sorcery1.third-goblin.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.1, watches you carefully.,警惕地注视着你。
+Sorcery1.third-goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1, paces closer.,踱步逼近。
+Sorcery1.third-goblin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1, swings his pick-axe.,挥舞十字镐。

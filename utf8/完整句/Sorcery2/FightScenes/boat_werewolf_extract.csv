@@ -1,0 +1,424 @@
+﻿Sorcery2.boat_werewolf.weakeningText.enemyWeak,"The Werewolf howls in rage, and the prisoners around weep and huddle from its anger.",狼人发出狂怒的嚎叫，周围的囚犯在这股怒火的威压下哭泣着缩成一团。
+Sorcery2.boat_werewolf.weakeningText.playerWeak,"You stumble, suddenly.<br>'Don't give up now,' calls one of the prisoners, from the far end of the hold. 'You're our only hope!'",你突然踉跄了一下。<br>“现在千万别放弃，”船舱深处的一名囚犯高声呼喊着，“你是我们唯一的希望！”
+Sorcery2.boat_werewolf.failingText.enemyFailing,"The Wolf is crawling now, baying and scratching at the wood below.",恶狼此刻正伏地爬行，一边狂吠，一边用利爪疯狂抓挠着脚下的木板。
+Sorcery2.boat_werewolf.failingText.playerFailing,You feel yourself fading. The world is a haze of blood and heat and matted fur.,你感到意识正在逐渐消散。整个世界化作了一片由鲜血、滚烫的热气以及纠结成团的兽毛交织而成的迷雾。
+Sorcery2.boat_werewolf.endText.victorious,"The Werewolf lifts its weak head, to glower at you with sad and angry eyes. You show no mercy, and skewer it with your blade.",狼人抬起虚弱的头颅，用满含悲凉与愤怒的眼神死死盯着你。你毫不留情，一剑刺穿了它的身躯。
+Sorcery2.boat_werewolf.endText.defeated,"The Werewolf's jaws close around your throat. You feel teeth sinking into your blood, and then a hot, violent fury flooding your veins. You scream in agony, as your body twists and mutates. You are being turned!",狼人的血盆大口死死咬住了你的咽喉。你感到尖牙刺破血肉，紧接着，一股滚烫而狂暴的怒火如决堤般灌注进你的静脉。你在剧痛中发出凄厉的惨叫，身体随之扭曲、突变。你正在被同化！
+Sorcery2.boat_werewolf.situationContent.opening.plays.playerLines.strong.0.0,There is no holding back. You charge headlong towards the creature.,已经没有退路可言。你义无反顾地朝这头凶兽猛冲过去。
+Sorcery2.boat_werewolf.situationContent.opening.plays.playerLines.weak.0.0,You swing your sword wildly for the gap between its armour and its skull.,你发狂般地挥舞利剑，径直劈向它铠甲与头骨之间的缝隙。
+Sorcery2.boat_werewolf.situationContent.opening.plays.playerLines.dodge.0.0,"You make a cautious stab, testing the Werewolf's strength.",你小心翼翼地刺出一剑，试图试探这狼人的虚实。
+Sorcery2.boat_werewolf.situationContent.opening.plays.playerLines.defend.0.0.0,You raise your ,你举起
+Sorcery2.boat_werewolf.situationContent.opening.plays.playerLines.defend.0.0.1.then,invisible shield,隐形盾
+Sorcery2.boat_werewolf.situationContent.opening.plays.playerLines.defend.0.0.1.else,sword,长剑
+Sorcery2.boat_werewolf.situationContent.opening.plays.playerLines.defend.0.0.2," to defend yourself, ",护住自己，预判着怪物的扑击。
+Sorcery2.boat_werewolf.situationContent.opening.plays.playerLines.defend.0.0.3.then,and hope your forcefield will keep its teeth at bay,期盼着力场能将它的獠牙挡在外面
+Sorcery2.boat_werewolf.situationContent.opening.plays.playerLines.defend.0.0.3.else,expecting the monster to spring,严阵以待，准备迎接怪物的凶猛扑击
+Sorcery2.boat_werewolf.situationContent.opening.plays.playerLines.defend.0.0.4,.,。
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.strong.0.0.1, rushes you,向你猛冲而来
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.strong.0.0.2.then, in return,，展开反扑
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.strong.0.0.3,.,。
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.strong.0.0.4.then,", only to skewer itself on your blade. It twists and writhes.",，却恰好撞在你的剑刃上将自己刺穿。它痛苦地扭动挣扎着。
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.strong.0.0.5.then.0,You scramble back as fast as possible,你拼尽全力连滚带爬地后退
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.strong.0.0.5.then.1.then,", bringing your shield up fast",，迅速举盾格挡
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.strong.0.0.5.then.2.then,", but you do not escape unscathed!",，但还是没能毫发无伤地逃脱！
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.strong.0.0.5.then.2.else,.,。
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.weak.0.0.2.cycle.0,bites at the air,对着空气乱咬
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.weak.0.0.2.cycle.1,snaps at you,朝你凶猛撕咬
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.weak.0.0.3,.,。
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.weak.0.0.4.then,", but your blow lands in a spurt of blood and fur",，但你的一击已经落下，激起一片血水与狼毛。
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.weak.0.0.4.else.0.else.0,", and you struggle to parry",，你只能苦苦招架
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.weak.0.0.4.else.0.else.1.then, with your shield,，举起护盾
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.weak.0.0.5,.,。
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.dodge.0.0.1, nips around you,在你身侧不断试探
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.dodge.0.0.2.then,", but with shield and sword you are well covered",，但仗着盾坚剑利，你防守得密不透风
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.dodge.0.0.3.then.0,", drawing ",，却仍被它咬出
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.dodge.0.0.3.then.1.then,deadly,致命的
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.dodge.0.0.3.then.2, blood,血口
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.dodge.0.0.4,.,。
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.defend.0.0.0.then.0,But ,然而
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.defend.0.0.0.then.2, circles around you cautiously,小心翼翼地在你周围盘旋
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.defend.0.0.1.then.1, paces away quickly,迅速拉开距离，在不远处徘徊
+Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.defend.0.0.2,.,。
+Sorcery2.boat_werewolf.situationContent.opening.formatStrings.0.0.0.1," turns twice in front of you, armour flashing, teeth dripping poison. ",在你面前转了两圈，身上的甲胄寒光闪烁，森森利齿间滴落着毒液。
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.cycle.0,The slavering beast,这头流涎的野兽
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.cycle.2,The vile wolf,那头邪恶的狼
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0,charges,猛冲向
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1,runs,直直冲向
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.2,goes,径直袭向
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.3, for your ,你的
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0,throat,咽喉
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1,neck,脖颈
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.2,blood,血肉
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.5,.,。
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,lashes out,猛然发动攻势
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,slashes at you,挥爪抓向你
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.2,slices the air between you,划破你身前的空气
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.0, with its claws.,，它的利爪闪烁着寒芒。
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.1,", trying to rip off your hide!",，企图将你生吞活剥！
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.2,with its vicious claws.,，凭借着它那凶恶的利爪。
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.0,gnashes,气急败坏地
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.1,snaps,凶相毕露地
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.0.0,at the air ,对着空气乱咬
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.0.1.sequence.0,between you,
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.1,its teeth,咬得牙齿作响
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.0.cycle.0,snarls,咆哮连连
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.0.cycle.1,swipes at you,挥爪扫向你
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.0,circles,盘旋绕圈，
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.0.cycle.0,circles,盘旋绕圈，
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.0.cycle.1,paces,来回踱步，
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.2.cycle.0,around,游走在你的周围
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.2.cycle.1,about,游走在你的四周
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3," you, ",，
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0,snapping at the air,对着空气乱咬
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1,snarling,咆哮连连
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.5,.,。
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0,holds back,按兵不动
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1,waits,静候时机
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.0,", pawing at the earth",，利爪刨动着泥土
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.1,its armour flashing in the moonlight,，甲胄在月光下闪烁
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.2,dribbling spittle through its fangs,，唾液顺着獠牙滴落
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.3,lifting its head to howl to the grey moon above,，昂首向着头顶那轮灰暗的月亮长啸
+Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.4,.,。
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.0,"You hold back, waiting, eyes not leaving the beast",你按兵不动，等待着，目光分毫不离那野兽
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.1.0,You crouch low,你压低身姿
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.1.1.then,", trusting in your magical field",，将安危托付于魔法力场
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.1.1.else.0.then, behind your shield,，缩在盾牌后
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.1.1.else.0.else,", with your sword ready",压低身形，利剑出鞘
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.2,"Around you, fallen prisoners scream and groan.",在你的周围，倒地的囚犯们正发出凄绝的惨叫与呻吟。
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.then.0.cycle.0,Even the slightest scratch causes your veins to fill with fire,哪怕是最细微的擦伤，也会让你的血管如烈火般灼烧
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.then.0.cycle.1,You cannot escape unharmed,你根本无法全身而退
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.else.0.sequence.0.0,", but you react fast, dropping ",，但你反应神速，迅速
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.else.0.sequence.0.1.then,down behind your shield,缩回护盾之后
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.else.0.sequence.0.1.else,back,向后退避
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.else.0.sequence.1.0,. You fling your ,。你猛地举起
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.else.0.sequence.1.1.then,shield,盾牌
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.else.0.sequence.1.1.else,sword,长剑
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.else.0.sequence.1.2, up and knock it away,将它击退
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.else.0.sequence.2,", but you duck. Fur and spittle flies past your head",，但你猛地低头闪避。皮毛与唾液贴着你的头皮飞过
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.1,.,。
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.0,You stay ,你保持着
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.1.cycle.0,low,伏低
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.1.cycle.1,crouched,蹲伏
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.1.cycle.2,poised,严阵以待
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.2,", and ",的姿态，
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.cycle.0,ready,蓄势待发
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.cycle.1,alert,保持警惕
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.cycle.2,on the defensive,采取守势
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.cycle.3,back,后撤几步
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.cycle.4,ready to run,准备逃跑
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.4,.,。
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.0,You are ,你虽然
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.1.cycle.0,panting with exhaustion,气喘吁吁，疲惫不堪
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.1.cycle.1,weakening,体力渐渐不支
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.2, but still ,，却依然
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.3.cycle.0,hang back,犹豫不前
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.3.cycle.1,hold your crouch,保持蹲伏
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.4.cycle.0,", afraid of the creature's snapping jaws and dripping fangs",，畏惧那怪物的撕咬和滴血的獠牙
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.4.cycle.1,", expecting an attack",，预判着攻击
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.5,.,。
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.then.0.cycle.0,Even the slightest scratch burns your skin.,哪怕是最轻微的擦伤也会灼烂你的皮肤。
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.then.0.cycle.1,A passing blow is still deadly.,哪怕只是擦边的一击也同样致命。
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.then.0.cycle.2,The monster's bite is poisoned and cruel.,怪物的撕咬淬毒且极其凶残。
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.else.0.cycle.0,At the last moment,就在最后一刻
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.else.0.cycle.1,In the nick of time,千钧一发之际
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.else.0.cycle.2,Without a heartbeat to spare,刻不容缓
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.else.0.cycle.3,Quick as a flash,快如闪电般
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.else.1,", you ",，你
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.else.2.cycle.0,dive aside.,扑向一旁。
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.else.2.cycle.1.0,bring your ,迅速举起
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.else.2.cycle.1.1.then,shield,盾牌
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.else.2.cycle.1.1.else,sword,长剑
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.else.2.cycle.1.2, around to defend yourself.,自卫。
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.else.2.cycle.2,leap out of the way.,跳开躲避。
+Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.else.2.cycle.3,scramble aside.,连滚带爬地躲开。
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.0,You put all your ,你将所有的
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.0,might,力量
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.1,strength,力气
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.2,power,劲力
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.2, into a ,倾注于
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0,sweep,猛挥
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1,swing,抡劈
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.4, of your ,出的
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.5.random.0,blade,利刃上
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.5.random.1,sword,利剑上
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.6.sequence.0,", hoping to finish the desperate creature in a stroke",，希望能一击了结这只走投无路的野兽
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.7,. ,。
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.0,The ,这一
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.1.cycle.0,blow,击
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.1.cycle.1,strike,斩
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.1.cycle.2,blade,剑
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.3.cycle.0,connects,结结实实地命中了
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.3.cycle.1,sinks deep,深深没入其血肉
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.3.cycle.2,cuts in,直接切开了它的防御
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.4.sequence.0,", despite the creature's armour",，尽管这生物身披重甲
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.5,.,。
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.0,You ,你
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0,bring,挥起
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1,turn,翻转
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.2,twist,旋动
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.2, your ,你那
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0.0.then,sharpened ,锋利的
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0.1,sword,长剑
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.1,blade,剑刃
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.2,grip,剑柄
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.0,about,划出一道弧线
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1,around,在空中转了一圈
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.6, for ,，发动了
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.7.then,another,又一次
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.7.else,a,一记
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.0,wild,狂野的
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.1,vicious,凶恶的
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.2,manic,疯狂的
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.11.cycle.0,blow,斩击
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.11.cycle.1,attack,攻击
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.12,.,。
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.13.else.0,", and the ",，这道
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.13.else.1.cycle.0,strike,猛击
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.13.else.1.cycle.1,blade,剑光
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.13.else.1.cycle.2,blow,斩击
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.13.else.3.cycle.0,catches the beast,击中了野兽
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.13.else.3.cycle.1,lands,结实地命中了它
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.13.else.3.cycle.2,cuts,直接切开了它的防御
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.13.else.5.sequence.0.0.then,bone-,—
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.13.else.6,deep.,—深可见骨。
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,risk,冒险使出
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,try,试着打出
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, a ,一记
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,lunge,突刺
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,jab,刺击
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.2,swipe,横扫
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.3,cut,斩击
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.4,.,。
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.0.0,"Not wanting to leave yourself open, you try a ",为了不露破绽，你使出一记
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.0.1.then,vicious,凶恶的
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.0.1.else,gentle,轻巧的
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.0.2, stinging strike.,刺击。
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.0,You lash out quickly,你迅速发起猛攻
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.1.then.0, with your ,，挥舞着手中那
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.1.then.1.cycle.0,lethal,致命的
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.1.then.1.cycle.1,sharpened,锋利的
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.1.then.1.cycle.2,razor-like,如剃刀般锋利的
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.1.then.2, blade,利刃
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.2,.,。
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.cycle.0,charges towards you,径直朝你猛冲而来
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.cycle.1,rushes forward,直直向前狂奔
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.3, with ,，
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.0,its jaws open,张开血盆大口
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.1,a snarl,咆哮声大作
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.2,a roar,咆哮着
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.0,", trying to knock you back with its weight",，企图用它沉重的身躯将你撞飞
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.1,", ready to tear out your heart",，准备直接挖出你的心脏
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.2,the taste of your blood driving it crazy,，你散发的血味令它陷入疯狂
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.6,.,。
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.sequence.0,rears back,仰起上身
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.sequence.1,"stands upright for a moment, towering over you",瞬间直立而起，如铁塔般巍然耸立
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.sequence.2,rears up,直立而起
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.3, and ,，随后
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.sequence.0,swipes you like a bear,像一头巨熊般向你挥击
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.sequence.1,bashes at you with its paws,挥舞着前爪对你一顿猛砸
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.sequence.2,swings its claws for your eyes,挥动利爪直取你的双眼
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.5,.,。
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0,hangs,稍作退避
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1,holds,向后退去
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3," back, ",，
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.0,swiping with its claws,胡乱挥舞着利爪
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.1,lashing out with its paws,挥动双爪连连拍击
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5,. ,。
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6.sequence.0,Its fur seems to bristle with electricity.,它身上的毛发仿佛通了电一般根根倒竖起来。
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,The ,这记
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0,blow,重击
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.1,strike,劈砍
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.2, hits ,击中了
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.4," armour, and slides away. ",的铠甲，却直接滑了开去。
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.0,But your ,但你的
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.1.cycle.0,sword,剑
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.1.cycle.1,blade,利刃
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.2, cannot penetrate ,根本无法刺穿
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.4, armour.,的铠甲。
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.0,But ,但
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.2," is hunched low, and your ",身子压得很低，导致你的
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.3.cycle.0,blade,利刃
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.3.cycle.1,sword,长剑
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.4, cannot ,够不着
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.5.cycle.0,reach it,它
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.5.cycle.1,touch it,它
+Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.6,.,。
+Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.1," crouches low, then all at once, springs across the heads of the other prisoners, coming for your throat. You fall back, raising ",伏低身子，随后猛然暴起，越过其他囚犯的头顶，直取你的咽喉。你踉跄后退，在怪物扑下的瞬间迅速举起
+Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.2.then,your shield quickly as,你的护盾
+Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.2.else,your sword,你的长剑
+Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.3," as the creature comes down. The wolf lands on the blade, screaming.",。这头恶狼直直撞在了利刃上，发出凄厉的惨叫。
+Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.1,"You draw back your blade for a strong blow, as the creature rushes forward, spittle flying from its slathering jaws. For a moment you almost hesitate - your blade must find a chink to pierce the creature's armour!",你向后高举剑刃，准备发起一次雷霆重击，与此同时，怪物狂奔而来，唾液从那张流着涎水的颚部飞溅而出。有那么一瞬间你几乎产生了迟疑——你的剑刃必须精准找到铠甲的缝隙，才能刺穿这怪物的防御！
+Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.0,You ,你
+Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.1.cycle.0,ready,调整好
+Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.1.cycle.1,steel,坚定
+Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.1.cycle.2,muster,振作
+Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.3.cycle.0,yourself,自己
+Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.3.cycle.1,your courage,勇气
+Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.3.cycle.2,all your strength,你全部的力量
+Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.5.cycle.0, and set your stance,，摆好架势
+Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.5.cycle.1, and raise your blade,，举起长剑
+Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.6,. ,。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.0,You raise your sword like an axe.,你像举起战斧一般高举起你的剑。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.1.0,"You are pushed back into the crowd of mutating bodies as you swing out, hoping by luck to pierce ",你挥剑时被逼退到了正在变异的尸体堆中，只能祈祷这一剑能侥幸刺穿
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.1.2, armour.,的铠甲。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.2,You turn with a wild swing.,你猛地转过身，疯狂地挥出一记重击。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.3.0,You ,你
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.3.1.cycle.0,charge,猛冲
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.3.1.cycle.1,race,疾奔
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.3.2," forward, ",上前，嘴里
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.3.3.sequence.0,screaming and hollering,歇斯底里地尖叫着
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.3.3.sequence.1,crying out,大声呐喊着
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.3.4,.,。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0.0,"Setting your stance, you stab forward, hoping to pierce ",你稳住下盘，挺剑前刺，试图直接贯穿
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0.2, very skull.,的头骨。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.1,"You hurry backwards across the tossing boards of the hull, then turn and swing. ",你踩着颠簸摇晃的船板连连后退，随后猛然转身挥出一剑。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.2,"You scramble up onto a rafter, hoping the height will give an advantage.",你手脚并用地爬上一根横梁，指望居高临下能为你带来优势。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.3,You swing a heavy stroke.,你挥出一记势大力沉的猛劈。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.sequence.0,You flick out your blade,你轻弹剑锋。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.sequence.1,"Dropping low, you try to frighten the creature back.",你伏低身子，试图把那生物吓退。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.sequence.2,You swing out a wary jab.,你谨慎地刺出一剑试探虚实。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,But ,但
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2, is ,正
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.0,charging forward,发起冲锋
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.1,too fast for you,快速冲来
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.2,"in full heat and unafraid, rushing with the force of an opened vein",处于狂热之中，无所畏惧，带着犹如血管爆裂般的狂暴力量横冲直撞
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.3,fast and strong,直冲而来，动作既迅猛又充满怪力
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.0,", and you are knocked ",，你被撞得
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.1.random.0,flying,离地飞起
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.1.random.1,backwards across the planks,在船板上连连后退
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.0,. ,。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.then.0.cycle.0,"The forcefield keeps out its teeth, but it crushes your arm.",虽然力场挡住了它的利齿，但那股冲击力却几乎碾碎了你的手臂。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.then.0.cycle.1,It squeezes you through the forcefield.,它硬生生透过力场将你死死挤压。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.then.0.cycle.2,It brings the terrible force of its jaws to bear on your bones.,它那张血盆大口释放出恐怖的咬合力，似乎要咬碎你的骨头。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.else.0,It sinks ,它将那
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.else.1.then,"deadly, poisoned",致命且淬毒的
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.else.3.cycle.0,teeth like daggers,匕首般的利齿
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.else.3.cycle.1,its fangs,毒牙
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.else.4, into your ,深深嵌入你的
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.else.5.random.0,forearm,前臂
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.else.5.random.1,leg,大腿
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.else.5.random.2,side,肋侧
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5,.,。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,But ,然而
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2, is ,已
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.0,a whirl of claws and swiping paws,化作了一团利爪与挥击的旋风
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1,ferocious and angry,凶猛且狂怒
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.2,mad with blood-lust,因嗜血的欲望而疯狂
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4,", and ",，
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.0,knocks your blow,一把格开了你的攻势
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.1,bashes you,狠狠地撞向了你
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.2,swipes you,挥出利爪猛击向你
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0,easily,，轻而易举地
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1,carelessly,，漫不经心地
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8, aside ,将你甩到一旁
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.then.0.cycle.0,", throwing you back across the hold",，将你一路砸向船舱深处
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.then.0.cycle.1,bruising you through your forcefield,，隔着力场将你震得遍体鳞伤
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.then.0.cycle.2,pressing your magical shield hard against your throat,，将你的魔法护盾死死压在你的咽喉上
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.else.0.cycle.0,as it comes for your blood,，只为吸食你的鲜血
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.else.0.cycle.1,", scraping long claws across your face",，长长的利爪在你脸上刮过
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.else.0.cycle.2,as it tries to rip you apart,，试图将你撕成碎片
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.else.1.then,", the deadly bite sinking into your skin",，那致命的撕咬随之深深没入你的肌肤
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10,.,。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.0.1," springs, knocking you back with its heavy weight.",猛扑过来，用它那沉重的身躯将你撞飞。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.2.cycle.0,snaps,朝你一口咬来
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.2.cycle.1,lashes out,猛然发动攻势
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.3, at you and ,，
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.4.cycle.0,snarls,咆哮连连
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.4.cycle.1,growls,低声嘶吼
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.5,.,。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.sequence.0.0.then,But even a passing scratch could be enough...,但哪怕只是擦破一点皮，也足够致命了……
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.0,swipes,朝你随手一挥
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.1,slashes,朝你横向一劈
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3, you with ,，
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.0,a paw,挥舞着一只前爪
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.1,its claws,挥舞着它的利爪
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5,", ",，
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.0,drawing blood,带出一串血珠
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.0,cutting flesh from your ,生生挖下一块肉来，从你的
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.1.random.0,arm,手臂
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.1.random.1,leg,大腿
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.1.random.2,side,肋侧
+Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7,.,。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.0,"Then the beast is charging, spittle flying from its open jaws.",紧接着这只凶兽便猛冲而来，张开的大嘴唾液飞溅。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.1,The Werewolf howls and launches itself you.,狼人发出一声嚎叫，朝你飞扑而至。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.0.0.0.5.then.0.sequence.0,You feel a burning in your veins.,你感到血管中燃起一阵极度灼热的痛苦。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.0.1," eyes gleam with madness. It is hungry for your flesh, and your very soul",的双眼闪烁着疯狂的光芒。它极度渴望着你的血肉，乃至你的灵魂
+Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.0.2.then,", and your forcefield will keep you protected only so long as you have the mental energy to maintain it",，而你的力场只能在你的精神力耗尽前为你提供庇护
+Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.0.3,.,。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.1.1, licks ,舔舐着
+Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.1.2.then,sweat from its mouth,嘴角的汗水
+Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.1.2.else,your blood off its teeth,牙齿上沾染的你的鲜血
+Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.1.3, and smiles,，露出狞笑
+Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.2.1," makes a deep growling noise, laughing",发出一声低沉的咆哮，听起来像是在笑
+Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.5,. ,。
+Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.6.then.0.sequence.0,You cannot take much more of this.,你已经快要支撑不住了。
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.playerLines.strong.0.0.0.then.0.sequence.0,"<br>The bite of the Werewolf will tear your veins open from the inside, and then it will transform you.",<br>狼人的咬击将从内部撕裂你的静脉，随后将你彻底同化。
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0,You are shaken but unharmed.,你惊魂未定，但好在毫发无损。
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1,You cannot hide forever.,你不可能永远躲下去。
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,limps back,一瘸一拐地退后
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,stumbles,踉跄了几步
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.3,", ",，
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0,bleeding heavily,伤口血流如注
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1,dripping blood onto the wood,鲜血滴答滴答地落在木板上
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.5,.,。
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.0,howls,嚎叫连连
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.1,moans,呻吟哀鸣
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.sequence.0,in an almost human voice,，那声音听起来简直像人类一般
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.sequence.1,and whimpers,，伴随着阵阵呜咽
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.strong.1.0.5,.,。
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, twists and barks at you.,扭过身躯，冲着你狂吠。
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.weak.1.0.1, is limping heavily.,跛得厉害。
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.weak.2.0,"The wolf's fur has been shredded at the shoulder, where its armour has a crack.",恶狼肩部的毛发已经被撕裂，那里的甲胄裂开了一道口子。
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.0,twists its head to lick at its wound with hunger,扭过头，饥渴地舔舐着自己的伤口
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.1,growls at you,冲你发出阵阵低吼
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1, whines at his injuries.,因伤痛而发出呜咽声。
+Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.defend.0.0.0.sequence.0,The prisoners sigh and moan.,囚犯们发出叹息与呻吟。
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0,"The Werewolf stops, to bare its teeth, dripping with drool and blood.",狼人停下脚步，龇起满口交织着涎水与鲜血的利齿。
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.2.cycle.0,hind legs,的后腿
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.2.cycle.1,front paws,的前爪
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.4.cycle.0,stiffen,紧绷
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.4.cycle.1,tense,绷紧
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.5,", ",，
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.6.cycle.0,preparing,准备
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.6.cycle.1,making ready,随时准备
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.7, to ,着
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.8.cycle.0,pounce,猛扑上来
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.8.cycle.1,spring,纵身蹿出
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.8.cycle.2,leap,跃起
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.8.cycle.3,attack,发动攻击
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.9,.,。
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0.0,drops to a crouch ,伏下身子
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0.1.sequence.0,against the boards,贴紧了甲板
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,crouches,趴低身躯
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,is tense and low,压低身姿，全身紧绷
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3,.,。
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.0,turns about on the spot,在原地打转
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.1,"weaves and winds, snapping its jaws",来回游走，不断地上下磕碰着颚骨
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.sequence.0,", scraping its claws agains the wood",，利爪在木板上刮擦出刺耳的声响
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4,.,。
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.0,"drops back across the hold, snapping and snarling",一路退向船舱另一端，同时疯狂地撕咬低吼
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.1,drops back a short way,稍稍向后退了半步
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.2,growls,发出一声低吼
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.3,shifts backwards through a pile of bodies,退避着穿过了一大堆尸体
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.3,.,。
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1, crouches ,趴低身躯
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0.0.cycle.0,down into,缩进
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0.0.cycle.1,low beneath,伏低在
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0.1, its armour and ,盔甲之下，
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0.2.cycle.0,snarls,狂吠着面对
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0.2.cycle.1,growls,低吼着面对
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1.0.cycle.0,behind,藏身于
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1.0.cycle.1,beyond,退避至
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1.2.cycle.0,a pile of wracked and twisted bodies,一堆扭曲残破的尸骸
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1.2.cycle.1,the heap of fallen prisoners,成堆倒地不起的囚犯
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1.2.cycle.2,"the pile of creatures, slowly growing fur and teeth themselves",那一群自身也正缓缓长出兽毛与利齿的变异躯体
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3,.,。
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0,howls,发出一声长嚎
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1,moans,痛苦地呻吟
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3, and ,，随后
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4.cycle.0,whimpers,呜咽不止
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4.cycle.1,howls,嚎叫连连
+Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.5,.,。

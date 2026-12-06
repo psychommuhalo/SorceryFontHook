@@ -1,0 +1,919 @@
+﻿Sorcery2.loopable_goblin.weakeningText.enemyWeak,The Goblin is weakening.,地精的气力正在衰竭。
+Sorcery2.loopable_goblin.weakeningText.playerWeak,You are seriously injured.,你受了重伤。
+Sorcery2.loopable_goblin.failingText.enemyFailing,The Goblin is almost defeated.,地精已经奄奄一息。
+Sorcery2.loopable_goblin.failingText.playerFailing,You are almost without strength.,你已经濒临极限。
+Sorcery2.loopable_goblin.endText.victorious,You have defeated the Goblin!,你击败了地精！
+Sorcery2.loopable_goblin.endText.defeated,The Goblin's last stroke ends your life. You fall to the floor…,地精最后的一击夺走了你的生命。你颓然倒地……
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.0.0.random.0,rush in,你猛冲入阵
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.0.0.random.1,lunge forwards,你向前飞扑
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.0.1, for a ,，发动
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.0.2.random.0,full-on,全面的
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.0.2.random.1,heavy,沉重的
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.0.2.random.2,strong,强横的
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.0.4.random.0,assault,猛攻
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.0.4.random.1,attack,袭击
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.1.0.random.0,swing hard,重劈
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.1.0.random.1,sweep your sword,剑扫
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.1.0.random.2,make a play,攻势
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.1.1, for the ,，直取这
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.1.2.random.0,creature's,生物的
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.1.2.random.1,monster's,怪物的
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.1.4.random.0,neck,脖颈
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.1.4.random.1,chest,胸口
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.1.4.random.2,throat,咽喉
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.1.4.random.3,head,头颅
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.0.random.0,aim,所在
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.0.random.1,attempt,破绽
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.0.random.2,try,要害
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.1, to ,，试图
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.0.0.random.0,cut,砍翻
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.0.0.random.1,knock,击倒
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.0.1, the ,这
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.0.2.random.0,creature,生物
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.0.2.random.1,monster,怪物
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.0.3, down in a ,，以求
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.0.4.random.0,stroke,一击得手，让
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.0.4.random.1,single play,一个回合内解决，让
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.1,slice him clean in two,把它一劈两半，让
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.2.0.random.0,drop,把它放倒，让
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.2.0.random.1,end,彻底了结，让
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.2.1, the ,这
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.2.2.random.0,creature,生物
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.2.2.random.1,monster,怪物
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.2.4.then,to the muck,栽进泥里
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.2.5, with one ,，凭这
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.2.6.random.0,blow,一记重击
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.2.6.random.1,swing,一记挥击
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.0.random.2.2.random.2.6.random.2,stroke,一记斩击
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.strong.0.0.1,.,。
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.0.random.0,deliver,你打出
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.0.random.1,swing with,你挥出
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.0.random.2,perform,你施展出
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.1, a ,一记
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.2.random.0,fast,极速的
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.2.random.1,quick,迅捷的
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.2.random.2,skilful,精妙的
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.3,", ",、
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.4.random.0,slicing,撕裂般的
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.4.random.1,cutting,切割般的
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.4.random.2,sweeping,横扫般的
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.6.random.0,blow,重击
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.6.random.1,attack,攻击
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.0,", ",，
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.1.random.0,hoping,期盼着能
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.1.random.1,aiming,刻意瞄准了
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.1.random.2,attempting,试图借此
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.2, to ,
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.0.0.random.0.0,catch the ,痛击这只
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.0.0.random.0.1.random.0,creature,造物
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.0.0.random.0.1.random.1,monster,怪物
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.0.0.random.1.0,connect while the ,趁这只
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.0.0.random.1.1.random.0,creature,怪物
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.0.0.random.1.1.random.1,monster,怪物
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.0.0.random.1.2, is,立足未稳时，攻其
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.0.1, off guard,不备
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.1.0.random.0,catch,措手不及
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.1.0.random.1,injure,弱点
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.1.1, the ,，彻底住压制这只
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.1.2.random.0,creature,怪物
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.1.2.random.1,monster,怪物
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.1.3, before it ,在其
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.1.4.random.0,is ready,有所防备
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.7.random.0.3.random.1.4.random.1,has found its footing,站稳脚跟
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.weak.0.0.8,.,之前。
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.0.random.0,back away,你向后退去
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.0.random.1,drop back,你后撤半步
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.0.random.2,move sideways,你侧向横移
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.1,", ",，手中的
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.2.random.0,blade,利刃
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.2.random.1,sword,长剑
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.4.random.0,flicking out,猛然探出
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.4.random.1,moving the other way,反向划过
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.4.random.2,swinging out,顺势挥出
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.5, to ,，只为
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.6.random.0,catch,精准命中
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.6.random.1,slice at,一剑斜劈
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.6.random.2,cut,斩中
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.8.random.0,the creature,这只造物
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.8.random.1,the Goblin,这只地精
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.8.random.2,your opponent,你的对手
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.dodge.0.0.9,.,。
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.defend.0.0.0.then.0.random.0,hunker down behind your forcefield,你缩在你的力场之后
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.defend.0.0.0.then.0.random.1,rely on your forcefield for protection,你依靠力场保护自己
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.defend.0.0.0.else.0.random.0.0,pull back your ,你收回你的
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.defend.0.0.0.else.0.random.0.1.random.0,sword,长剑
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.defend.0.0.0.else.0.random.0.1.random.1,blade,利刃
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.defend.0.0.0.else.0.random.1.0,bring your ,你高高架起你的
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.defend.0.0.0.else.0.random.1.1.random.0,sword,长剑
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.defend.0.0.0.else.0.random.1.1.random.1,guard,防守姿态
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.defend.0.0.0.else.0.random.1.2, up,，
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.defend.0.0.0.else.1, to cover your ,以此来护住自己的
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.defend.0.0.0.else.2.random.0,body,身躯
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.defend.0.0.0.else.2.random.1,neck,颈部
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.defend.0.0.0.else.2.random.2,head,头颅
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.defend.0.0.0.else.2.random.3,chest,胸膛
+Sorcery2.loopable_goblin.situationContent.opening.plays.playerLines.defend.0.0.1,.,。
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.2.random.0.0.random.0,snarls,嘶吼
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.2.random.0.0.random.1,squeals,尖啸
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.2.random.0.1, and ,着
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.2.random.0.2.random.0,bares,呲出
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.2.random.0.2.random.1,shows,亮出
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.2.random.0.3, its teeth,獠牙
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.2.random.1,growls,，发出低吼
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.2.random.2,yells out in anger,愤怒地大声咆哮
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.2.random.3,draws back its short sword,向后抽回它的短剑
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.2.random.4,gabbles menacingly,发出充满威胁的怪叫
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.3,", and ",，随后
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.4.then.0.cycle.0.0.random.0,crashes against,猛烈撞上
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.4.then.0.cycle.0.0.random.1,runs straight into,径直撞上
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.4.then.0.cycle.0.1, your ,你的
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.4.then.0.cycle.0.2.random.0,defence,防御
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.4.then.0.cycle.0.2.random.1,sword,剑锋
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.4.then.0.cycle.0.3,.,。
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.4.else.0.random.0.0,swings with all its ,倾尽它的全部
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.4.else.0.random.0.1.random.0,might,力量
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.4.else.0.random.0.1.random.1,strength,蛮力
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.4.else.0.random.0.2, for your ,，直取你的
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.4.else.0.random.0.3.random.0,throat,喉咙
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.4.else.0.random.0.3.random.1,head,头颅
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.4.else.0.random.0.3.random.2,neck,颈部
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.4.else.0.random.0.3.random.3,body,身躯
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.4.else.0.random.0.4,!,！
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.5.then.0,", leaving itself ",，却也使其自身
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.5.then.1.random.0,wide open,破绽百出
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.5.then.1.random.1,exposed,暴露无遗
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.5.then.1.random.2,defenceless,毫无防备
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.strong.0.0.5.then.2,!,！
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.2.random.0,hisses,发出嘶声
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.2.random.1,snarls,龇牙咧嘴
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.2.random.2,gibbers,怪叫连连
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.3, and ,，随后
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.4.random.0,goes,直冲
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.4.random.1,aims,瞄准
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.4.random.2,swings,猛挥
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.6.random.0,for your throat,你的咽喉而去
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.6.random.1,for your neck,你的脖颈而去
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.6.random.2,at you,向你袭来
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.7, with its ,，手中死死攥着那把
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.8.random.0,short,短小的
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.8.random.1,stubby,粗短的
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.8.random.2,little,小巧的
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.10.random.0,sword,短剑
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.10.random.1,blade,利刃
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.11,. ,。
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.12.then.0,You ,你趁机
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.12.then.1.random.0,score,斩出
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.12.then.1.random.1,land,命中
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.12.then.2, a ,了一记
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.12.then.3.random.0,deep,深及见骨的
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.12.then.3.random.1,wounding,撕裂血肉的
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.12.then.5.random.0,blow,重击
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.12.then.5.random.1,injury,创伤
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.12.then.5.random.2,hit,猛砍
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.weak.0.0.12.then.6,.,。
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.2.random.0,ducks,矮下身子
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.2.random.1,dodges,闪身躲避
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.2.random.2.0.then,splashes,踏过泥水
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.2.random.2.0.else,rushes,猛冲向前
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.4.random.0,to one side,向一侧移去
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.4.random.1,sideways,，横向迂回
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.4.random.2.0,through the ,，穿过那片
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.4.random.2.1.then,muck,烂泥
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.4.random.2.1.else,dirt,泥地
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.5,", ",，
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.6.random.0,trying,试图
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.6.random.1,hoping,期盼着能
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.6.random.2,aiming,瞄准时机
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.6.random.3,attempting,试图
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.7, to ,以此
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.8.random.0,catch,咬住
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.8.random.1,strike,重击
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.8.random.2,nick,划伤
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.8.random.3,cut,砍中
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.9, you in the ,你的
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.10.random.0,ribs,肋骨
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.10.random.1,side,侧腹
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.11, with its ,，手中挥舞着那把
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.12.random.0,short,短小的
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.12.random.1,stubby,粗短的
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.12.random.2,little,小巧的
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.14.random.0,sword,剑
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.14.random.1,blade,利刃
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.dodge.0.0.15,.,。
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.defend.0.0.2.random.0,drops,退缩着
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.defend.0.0.2.random.1,moves,移动着
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.defend.0.0.2.random.2,paces,踱步着
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.defend.0.0.2.random.3,jumps,跳跃着
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.defend.0.0.4.random.0,back,向后退去
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.defend.0.0.4.random.1,away,拉开距离
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.defend.0.0.5,", ",，
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.defend.0.0.6.random.0,shaking,浑身发抖
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.defend.0.0.6.random.1,quivering,不住战栗
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.defend.0.0.6.random.2,quaking,剧烈哆嗦
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.defend.0.0.7, with ,，体内充斥着
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.defend.0.0.8.random.0,fear,恐惧
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.defend.0.0.8.random.1,terror,骇惧
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.defend.0.0.8.random.2,adrenaline,狂飙的肾上腺素
+Sorcery2.loopable_goblin.situationContent.opening.plays.monsterLines.defend.0.0.9,.,。
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.0.random.0,The Goblin,地精
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.0.random.2,The creature,这怪物
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.2.random.0,marches,大步
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.2.random.1,races,狂奔着
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.2.random.2,rushes,冲锋
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.2.random.3,charges,猛冲
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.4.random.0.0.random.0,forwards,向前逼近
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.4.random.0.0.random.1,at you,向你扑来
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.4.random.0.2.then.0,through the ,，蹚过那片
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.4.random.0.2.then.1.random.0,sewer,下水道
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.4.random.0.2.then.1.random.1,muck,烂泥
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.4.random.0.2.then.1.random.2,filth,污物
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.4.random.0.2.else.0.random.0,across,横穿
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.4.random.0.2.else.0.random.1,over,越过
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.4.random.0.2.else.1, the ,那片
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.4.random.0.2.else.2.random.0,plain,平地
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.4.random.0.2.else.2.random.1,yard,庭院
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.4.random.1.0.random.0,towards,直奔
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.4.random.1.0.random.1,for,冲
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.4.random.1.1, you,你而去
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.5,. You ,。你
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.6.random.0.0.random.0,set your stance,摆好架势
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.6.random.0.0.random.1,steady your footing,稳住底盘
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.6.random.0.0.random.2,ready your sword-grip,握紧剑柄
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.6.random.0.0.random.3,try to gauge his size,试图估算它的体型
+Sorcery2.loopable_goblin.situationContent.opening.formatStrings.0.0.0.6.random.0.1,", and",，
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.0,growls,发出低吼
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.1,snarls,龇牙咧嘴
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.2,roars,疯狂咆哮
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.3,yelps,发出一声惨叫
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.random.0.0,and ,，并
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.random.0.1.random.0,goes,直奔
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.random.0.1.random.1,charges,猛冲
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.random.0.2, for you ,向你，
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.random.0.3.random.0,full-force,全力以赴地
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.random.0.3.random.1,madly,疯癫地
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.random.0.3.random.2,crazily,狂乱地
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.random.0.3.random.3.0.then,through the sewage,蹚过污水
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.4,. You ,。你将
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.random.0,knock,猛击
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.random.1,bash,重砸
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.random.2,beat,痛殴
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.random.3,turn,扭转
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.random.4,deflect,格挡
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.9.random.0,aside,到一旁
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.9.random.1,away,开
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.10, and it ,，而它
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.random.0,staggers,踉跄着
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.random.1,tumbles,跌滚着
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.13.random.0.0,back,退去
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.13.random.0.1.random.0,", howling with rage",，狂怒地嚎叫着
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.13.random.0.1.random.1,", complaining",，发出不满的嘟囔
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.13.random.0.1.random.2.0,scoring ,，却
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.13.random.0.1.random.2.1.then,nothing against your forcefield,对你的力场罩毫无办法
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.13.random.0.1.random.2.1.else,only a light wound,只造成了轻微的擦伤
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.13.random.0.2,!,！
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.13.random.1.0.then,into the dirt,栽进泥土中
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.13.random.1.0.else,into the filth,跌进污秽里
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.13.random.2,.,。
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.random.0,swings,挥舞武器
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.random.1,slices,猛斩
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.4.random.0,at you,向你，
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.random.0,with all his might,使出浑身解数
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.random.1,wildly,疯狂挥砍
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.random.2,madly,几近癫狂
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.7,. ,。
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.8.random.0,The,那把
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.8.random.1,Its,它的
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.10.random.0,sword,短剑
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.10.random.1,blade,利刃
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.12.then.0.cycle.0.0.random.0,bounces off,从你的力场罩上弹开
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.12.then.0.cycle.0.0.random.1,rebounds from,被震退
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.12.then.0.cycle.0.0.random.2.0,cannot ,无法
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.12.then.0.cycle.0.0.random.2.1.random.0,penetrate,穿透
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.12.then.0.cycle.0.0.random.2.1.random.1,get through,击穿
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.12.then.0.cycle.0.1, your forcefield,你的力场罩
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.12.else.0.random.0.0.random.0,whistles,呼啸而过
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.12.else.0.random.0.0.random.1,sails,飞掠而过
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.12.else.0.random.0.2.random.0,over your head,，越过你的头顶
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.12.else.0.random.0.2.random.1,to one side,，偏向了一侧
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.12.else.0.random.1.0.random.0,sings,在空气中锐鸣
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.12.else.0.random.1.0.random.1,keens,在空气中尖啸
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.12.else.0.random.1.1, through the air,，
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.12.else.0.random.2,flashes,闪烁着寒芒
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.13,.,。
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.0,launches,发动了
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.1,springs forward with,向前猛扑，打出
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.2,jumps out with,挥出
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.3,tries,尝试了
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.3, a ,一记
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.random.0,half-hearted,漫不经心的
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.random.1,weak,软弱无力的
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.0,attack,攻击
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.1,thrust,刺击
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.2,swing,挥砍
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.3,lunge,突刺
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.sequence.0.0,with its ,，用它那把
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.sequence.0.1.random.0,little blade,小刀
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.sequence.0.1.random.1,weapon,武器
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.9,", but ",，但是
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.0,your forcefield ,你的力场罩
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.0.0,holds it ,把它
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.0.1.random.0,back,挡下
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.0.1.random.1,at bay,牵制
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.1.0.random.0,prevents,阻止了
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.1.0.random.1,stops,截停了
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.1.0.random.2,keeps,阻挡了
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.1.2.random.0.0,it from ,它
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.1.2.random.0.1.random.0,hurting,伤害
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.1.2.random.0.1.random.1,damaging,重创
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.1.2.random.0.2, you,到你
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.1.2.random.1.0,you from ,你免受
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.1.2.random.1.1.random.0.0,being , 
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.1.2.random.1.1.random.0.1.random.0,harmed,伤及
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.1.2.random.1.1.random.0.1.random.1,hurt,伤及
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.1.2.random.1.1.random.1.0.random.0,injury,损伤
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.then.1.random.1.2.random.1.1.random.1.0.random.1,harm,伤害
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.else.0,you ,你把它
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.else.1.random.0,knock,击打
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.else.1.random.1,turn,扭转
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.else.1.random.2,push,推
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.else.2, it , 
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.else.3.random.0,aside,到一旁
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.else.3.random.1,away,到一边
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.11,.,。
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.random.0,tries,企图
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.random.1,attempts,尝试
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.random.1.0,to ,去
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.random.1.1.random.0,catch you,打出
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.random.1.1.random.1,land,命中
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5, a ,一记
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.random.0,glancing,轻掠而过的
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.random.1,speedy,快如闪电的
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.random.2,sideways,侧向迂回的
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.random.3,passing,擦肩而过的
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.random.0,blow,打击
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.random.1,cut,劈砍
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9, but ,，但是
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.then.0,your ,你的
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.then.1.random.0,forcefield,力场罩
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.then.1.random.1,protective spell,防护法术
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.then.3.random.0,protects,保护了
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.then.3.random.1,saves,救了
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.then.4, you,你
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.else.0,you ,你
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.else.1.random.0.0,are not caught ,并没有被
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.else.1.random.0.1.random.0,off-guard,打个措手不及
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.else.1.random.0.1.random.1,out,暗算到
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.else.1.random.1,are ready for it,早有防备
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.else.1.random.2,see it coming,看穿了它的动作
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.else.1.random.3.0.random.0,deflect,将其格挡
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.else.1.random.3.0.random.1,turn,将其扭转
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.else.1.random.3.0.random.2,parry,将其招架
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.else.1.random.3.1, it,开
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11,.,。
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.0,does the same,也做出了相同的动作
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1,also crouches,同样压低身姿
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.2.0,raises his own ,举起了它的
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.2.1.random.0,blade,利刃
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.2.1.random.1,guard,守势
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.3,. You ,。你们
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.random.0,watch,注视着
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.random.1,eye,紧盯着
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.random.2,circle,绕着圈打量
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.5, each other ,彼此，
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.random.0,carefully,小心翼翼
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.random.1,warily,警惕万分
+Sorcery2.loopable_goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.7,.,。
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.0.random.0,Fearful,你心存畏惧，
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.0.random.1,Wary,你充满戒备，
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.0.random.2,Cautious,你小心翼翼，
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.0.random.3,On instinct,你出于本能
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.1,", you ",向后
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.2.random.0,duck,躲闪
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.2.random.1,drop,退去
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.3," back, ",，
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.4.random.0.0.random.0,watching,注视着
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.4.random.0.0.random.1,eyeing,紧盯着
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.4.random.0.4.random.0,closely,，不放过它的任何动作
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.4.random.0.4.random.1,intently,，全神贯注
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.4.random.0.4.random.2,carefully,，极其谨慎
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.4.random.1.0,into a ,，同时顺势摆出
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.4.random.1.1.random.0,crouch,蹲伏姿态
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.4.random.1.1.random.1,defensive posture,防御姿态
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.0.0.0.5,. ,。
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.0.0.0,You ,你
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.0.0.1.random.0,stay,保持着
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.0.0.1.random.1,remain,维持着
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.0.0.3.random.0,low,低矮的身姿
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.0.0.3.random.1.0,on , 
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.0.0.3.random.1.1.random.0,your,你的
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.0.0.3.random.1.2, guard,防守姿态
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.0.0.4,. ,。
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.1.0.0,You ,你
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.1.0.1.random.0,keep,保持着
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.1.0.1.random.1,hold,维持着
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.1.0.2, your ,你的
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.1.0.3.random.0,guard,防守姿态
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.1.0.3.random.1,blade,利刃架势
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.1.0.5.random.0,high,高高架起
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.1.0.5.random.1,raised,向上抬升
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.1.0.5.random.2,up,高举过肩
+Sorcery2.loopable_goblin.situationContent.playerDefends.formatStrings.1.1.0.6,. ,。
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.0,you ,你
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.0.0.cycle.0,bring,抬起
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.0.0.cycle.1,lift,高举
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.0.1, your ,你的
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.0.2.random.0,sword,长剑
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.0.2.random.1,blade,利刃
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.0.3, up,切换
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.1.0.random.0,switch,变换
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.1.0.random.1,twist,扭转
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.1.0.random.2,turn,拨转
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.1.0.random.3,alter,改变
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.1.1, your ,你的
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.1.2.random.0,sword grip,握剑手势
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.1.2.random.1,weapon hold,持刀动作
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.random.1.2.random.2,stance,架势
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.2, and ,，
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.0.0.cycle.0,slash,猛斩
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.0.0.cycle.1,cut,劈砍
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.0.0.cycle.2,slash,横扫
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.0.2.random.0,for,直取
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.0.2.random.1,at,斩向
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.1.0.random.0,aim,瞄准
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.1.0.random.1,intend,打算
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.1.0.random.2,attempt,企图
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.1.1, to , 
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.1.2.random.0,sever,斩断
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.1.2.random.1,chop,劈开
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.1.2.random.2,cut into,切入
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.4, its ,它的
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.5.random.0,neck,颈部
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.5.random.1,throat,咽喉
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.5.random.2,head,脑袋
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.5.random.3,chest,胸膛
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.5.random.4,heart,心脏
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.6,.,。
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.0,you ,你
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.1.random.0,drive,驱使
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.1.random.1,force,强迫
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.2, yourself ,自己
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.3.random.0,forwards,向前迈进
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.3.random.1,onwards,继续前进
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.3.random.2.0.then.0,across the ,蹚过这片
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.3.random.2.0.then.1.random.0,water,积水
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.3.random.2.0.then.1.random.1,sewer,下水道
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.3.random.2.0.else.0,across the ,穿过这片
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.3.random.2.0.else.1.random.0,yard,庭院
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.3.random.2.0.else.1.random.1,dirt,泥地
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.4,.,。
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.0,you ,你向前
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.1.random.0,dart,突进
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.1.random.1,jump,跳跃
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.1.random.2,leap,飞跃
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.1.random.3,charge,冲锋
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.2, forward and ,，用尽全力
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.0,drive,刺出
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.1,push,推出
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.2,power,打出
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.0.0,the ,那
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.0.1.random.0,tip,尖端
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.0.1.random.1,edge,锋刃
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.0.1.random.2,side,侧边
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.0.2, of,属于
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.6, your ,你的
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.7.random.0,blade,利刃，
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.7.random.1,sword,长剑，
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.9.random.0,into,深深刺入
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.9.random.1,towards,直指
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.9.random.2,at,对准
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.10, its ,它的
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.11.random.0,arm,手臂
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.11.random.1,leg,腿部
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.11.random.2,side,侧腹
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.11.random.3,neck,颈部
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.11.random.4,chest,胸口
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.12,.,。
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.0.0.random.0,keeping,你保持
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.0.0.random.1,holding,你维持
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.0.1, your weight ,你的重心
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.0.2.random.0,back,靠后，放到
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.0.2.random.1,steady,平稳，放到
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.1.0.random.0,balancing on,平衡于
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.1.0.random.1,moving onto,转移至
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.1.2.random.0,a foot,一只脚上
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.1.2.random.1,your back foot,后脚上
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.1.2.random.2,backwards,后方
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.1,", you ",，你
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.2.random.0,cut,劈砍
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.2.random.1,slash,斩击
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.2.random.2,swipe,猛挥
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.4.random.0,to one side,向一侧
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.4.random.1,sideways,横向发力
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.4.random.2.0,across ,划过
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.4.random.2.1.random.0,the creature's,那怪物
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.4.random.2.1.random.1,the Goblin's,地精
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.4.random.2.3.random.0,body,的躯干
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.4.random.2.3.random.1,chest,的胸膛
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.4.random.2.3.random.2,skull,的脑袋
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.5,.,。
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,you ,你
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.random.0,catch,命中了
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.random.1,hit,击中了
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.random.2,slash,劈中了
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.random.3,flash,闪电般掠过了
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.random.4,snick,划伤了
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.1,the Goblin,地精
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.2,the creature,这怪物
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.4, a ,，留下了一道
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.random.0,light,极浅的
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.random.1,slashing,撕裂的
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.random.2,quick,轻轻的
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.random.3,startling,令人骇然的
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.7.random.0,cut,切口
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.7.random.1,slice,划痕
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.7.random.2,blow,重击
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.7.random.3,wound,伤口
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.8, on the ,，留在它的
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.9.random.0,leg,腿上
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.9.random.1,side,侧腹上
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.9.random.2,skull,头骨上
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.10,.,。
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.cycle.1,The creature,这只造物
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.cycle.2,The monster,这只怪物
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.1, has its ,将它的
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.random.0,sword,短剑
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.random.1,blade,利刃
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.random.2,weapon,武器
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.random.0,hefted,用力抡起
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.random.1,raised,高高举起
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.random.2,lifted,抬升起来
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.random.3,up,扬起
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.5, for a ,，准备发动一次
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.6.random.0,strike,猛击
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.6.random.1,blow,痛击
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.6.random.2,full assault,全面猛攻
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.random.0,", and has left itself",，这却让它自身
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.random.1,. The creature is,。这只造物现在
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.random.2,", leaving itself",，导致其自身
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.random.0,wide open,破绽百出
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.random.1,vulnerable,脆弱不堪
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.random.2,unprotected,毫无防备
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.random.3,exposed,暴露无遗
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.10,.,。
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.1, own ,那
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.random.0,feeble,软弱的
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.random.1,weak,无力的
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.random.2,medium,平庸的
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.random.0,blow,痛击
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.random.1,attack,攻击
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.random.2,swing,挥击
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.random.3,cutting sweep,横向扫击
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.random.4,stroke,劈斩
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.5, is , 
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.random.0.0,easily ,轻松便能被
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.random.0.1.random.0,deflected,格挡
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.random.0.1.random.1,knocked aside,击退
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.random.0.1.random.2,turned away,化解
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.random.1.0,no ,构不成任何
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.random.1.1.random.0,threat,威胁
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.random.1.1.random.1,danger,危险
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.7,.,。
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.random.0,leaps,跳跃躲闪
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.random.1,reacts,做出反应
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.random.2,moves,移动身躯
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3, to ,试图
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.random.0,protect,保护
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.random.1,cover,掩护
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.random.2,defend,防卫
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5," itself, but too ",自己，但实在是太
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6.random.0,late,迟
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6.random.1,slowly,慢
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7,.,了。
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.random.1.0.random.0,By sheer luck,纯靠运气
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.random.1.0.random.1,Fortuitously,纯属侥幸
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.random.1.1,",",，
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.random.0,sword,那把短剑
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.random.1,weapon,那把武器
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.random.2,blade,那把利刃
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.random.0,takes,承受了
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.random.1,catches,挡下了
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.random.2,deflects,偏移了
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.8.random.0,most,重击
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.8.random.1,the worst of,冲击
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.8.random.2,some,攻击
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.9, of the ,的
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.10.random.0,blow,大部分伤害
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.10.random.1,impact,最致命的部分
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.10.random.2,attack,部分威力
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.11,.,。
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.random.0,turns,转过身去
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.random.1,moves,挪动身躯
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.random.2,shifts,改变身位
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.random.3.0,dodges ,向
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.random.3.1.random.0,back,后躲闪
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.random.3.1.random.1,aside,一旁躲闪
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.3, and ,，
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.4.random.0,runs,奔跑着
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.4.random.1,races back,飞奔着
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.5, across the ,穿过那片
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.then.0.random.0,sewer,下水道
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.then.0.random.1,tunnel,隧道
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.then.0.random.2,water,积水
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.else.0.random.0,dirt,泥地
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.else.0.random.1,yard,庭院
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.else.0.random.2,earth,泥土
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.else.0.random.3,ground,地面
+Sorcery2.loopable_goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.7,.,。
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.0.0.0.0.random.0.0.random.0,Then,就在此时
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.0.0.0.0.random.0.0.random.1,A moment later,片刻之后
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.0.0.0.0.random.0.0.random.2,"Next,",接下来，
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.0.0.0.0.random.0.1, you are ,你
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.0.0.0.0.random.0.2.random.0,leading the fight,主导着这场战斗
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.0.0.0.0.random.0.2.random.1.0.random.0,seizing,夺取了
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.0.0.0.0.random.0.2.random.1.0.random.1,taking,占据了
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.0.0.0.0.random.0.2.random.1.1, the advantage,上风
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.0.0.0.0.random.0.2.random.2.0.random.0,on,咬住了
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.0.0.0.0.random.0.2.random.2.0.random.1,attacking,猛攻着
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.0.0.0.0.random.0.3,.,。
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.0.0.0.random.0,Chasing,你追逐着
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.0.0.0.random.1,Following,你尾随着
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.0.0.2.random.0,the creature,那怪物
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.0.0.2.random.2,it,它
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.0.0.3,", ",，
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.1.0.0,The ,那群
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.1.0.1.random.0,other,其他的
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.1.0.1.random.1,watching,旁观的
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.1.0.1.random.2,surrounding,周围的
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.1.0.3.random.0,Goblins,地精
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.1.0.3.random.1,creatures,怪物
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.1.0.4, are ,正
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.1.0.5.random.0,hissing and spitting,嘶嘶作响，狂喷口水
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.1.0.5.random.1,growling and stamping their feet,低吼连连，狂跺着脚
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.1.0.5.random.2,cheering and shouting,大声欢呼，高声尖叫
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.1.1.0.6, as ,，此时
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.2.0.0.0,You ,你
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.2.0.0.1.random.0,keep up,保持着
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.2.0.0.1.random.1,maintain,维持着
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.2.0.0.1.random.2,sustain,延续着
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.2.0.0.3.random.0,the pressure,这种压迫感
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.2.0.0.3.random.1,your attack,你的攻势
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.2.0.0.4.cycle.0.0, on ,，压制着
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.2.0.0.4.cycle.0.1.random.0,the creature,这怪物
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.2.0.0.4.cycle.0.1.random.2,the Goblin,这只地精
+Sorcery2.loopable_goblin.situationContent.playerLeads.formatStrings.2.0.0.5,. ,。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,You are ,你现在
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.random.0.0.random.0,wide, 
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.random.0.1, open,露出了破绽
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.random.1,exposed,破绽百出
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.2,", your ",，你的
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.random.0,sword,长剑
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.random.1,blade,利刃
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.random.0,raised,高举着
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.random.1,lifted,高高举起
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.0,high mid-strike,，停滞在挥击的半途
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.1,too high,，架得太高
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.2,up,，扬在上方
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.8,.,。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.2.random.0,comes,转身移动，
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.2.random.1,moves,移动位置，
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.4.random.0,underneath,钻入下方避开了
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.4.random.1,below,从下盘躲过了
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.4.random.2,to overcome,意图借此瓦解
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.5, your ,你的
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.6.random.0,attack,攻击
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.6.random.1,blow,重击
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.7,.,。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,You ,你
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.random.0,attempt,试图
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.random.1,go,前去
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.random.2,move,移动
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.random.3,swing,挥击
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.random.4,sidestep,侧滑一步，
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, to ,想要
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.random.0,strike,敲击
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.random.1,break,砸断
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.random.2,shatter,粉碎
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.4, its ,它的
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.random.0,skull,脑袋
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.random.1,back,脊背
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.random.2,chest,胸膛
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.6,", but ",，但却
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.random.0,fumble,手上一滑
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.random.1,stumble,脚步一绊
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.random.2,~lose your balance,失去了平衡
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.random.3,slip in your stroke,挥空了这一击
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.random.4.0,leave yourself ,让自己陷入了
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.random.4.1.random.0,unprotected,毫无防备的境地
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.random.4.1.random.1,open,空门大开的境地
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.8,.,。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0.0.random.0,feint,佯攻
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0.0.random.1,dodge,闪身躲避
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0.2.random.0,to one side,向一侧
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0.2.random.1,sideways,到侧边
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0.2.random.2,backwards,向后
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1.0,try to ,试图
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1.1.random.0,cover,掩护
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1.1.random.1,protect,保护
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1.2, yourself,你自己
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2,", but ",，但
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.random.0.0,can't escape ,无法躲开
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.random.0.1.random.0,in time,这一瞬的危机
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.random.0.1.random.1.1, blow,的重击
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.random.1.0,you ,你自己却
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.random.1.1.random.0,stumble,脚步一绊
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.random.1.1.random.1,stagger,踉跄不稳
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.random.1.1.random.2,fall,摔倒在地
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.random.1.1.random.3,are too slow,反应太慢
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.,。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,", ",，
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.random.0,launching,发动了
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.random.1,swinging,挥出了
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2, a ,一记
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.random.0,massive,威力巨大的
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.random.1,strong,强横的
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.random.2,vicious,恶毒的
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.random.0,lunge,突刺
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.random.1,sweep,横扫
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.random.2,cut,劈砍
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.random.3,blow,痛击
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.random.0.0,for your ,，直取你的
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.random.0.1.random.0,neck,脖颈
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.random.0.1.random.1,heart,心脏
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.random.0.1.random.2,side,侧腹
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.random.0.0, with its ,，用它那把
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.random.0.1.random.0,sword,短剑
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.random.0.1.random.1,blade,利刃
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.random.0.1.random.2,weapon,武器
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.random.0.2,!,。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.random.1,.,。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,", ",，
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.random.0,wobbling,摇摇晃晃地
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.random.1,rushing,直直冲撞着
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.random.2,waddling,步履蹒跚地
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.random.0,forward,向前逼近
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.random.1,towards you,向你袭来
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.random.2,closer,逐渐靠近
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4, with a ,，伴着一记
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.0,vicious,恶毒的
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.1,nasty,肮脏的
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.2,evil,邪恶的
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.3,savage,野蛮的
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.random.0,blow,痛击
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.random.1,sneer,冷笑
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.random.2,grin,狞笑
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.random.3,blow,猛砸
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8,.,。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,", ",，
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.random.0,reaching into,切入了
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.random.1,pushing past,蛮横地推开了
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.random.2,moving through,穿透了
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.random.3,overcoming,瓦解了
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2, your ,你的
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.random.0,defence,防御
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.random.1,blade,进攻
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4, with a ,，伴着一次
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.random.0,stinging,狠辣的
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.random.1,waspish,像黄蜂般狠毒刁钻的
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.random.2,lightning,快如闪电的
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.random.0,blow,痛击
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.random.1,strike,猛扑
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.random.2,cut,劈砍
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.random.3,slice,切割
+Sorcery2.loopable_goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.8,.,。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.0.0.0,Then ,随后
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.0.0.2, is , 
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.0.0.3.random.0,on you like a storm,如暴风骤雨般袭来
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.0.0.3.random.1,at your throat,直锁你的咽喉
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.0.0.4,. ,。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.1.0.1,. ,。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.1.0.4.random.0,seizes its chance,抓住了这个机会
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.1.0.4.random.1,grabs the moment,把握住了这一瞬间
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.1.0.5,. ,。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.2.0.0.random.0,"Suddenly, you're",突然间，你
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.2.0.0.random.1,Then you are,随后你便
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.2.0.1, under attack. ,遭到了攻击。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.3.0.0,In the next ,在下一
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.3.0.1.random.0,clash,次交锋
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.3.0.1.random.1,round,回合
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.3.0.1.random.2,moment,瞬间
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.0.3.0.2, it has you. ,就逮住了你。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.0.0.1,. ,。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.0.0.2.random.0,Cackling,伴随着刺耳的怪笑
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.0.0.2.random.1,Hissing,伴着嘶嘶声
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.0.0.2.random.2,Spitting,伴随着啐口水的唾骂声
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.0.0.2.random.3,Grunting,伴着呼噜声
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.0.0.3,", it ",，它
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.0.0.4.random.0,overpowers you easily,轻而易举地压制了你
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.0.0.4.random.1,lands a blow,命中了一记重击
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.0.0.4.random.2,wounds you,划伤了你
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.0.0.4.random.3,injures you,重创了你
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.0.0.5,. ,。
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.1.0.2.random.0,maintains,维持着
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.1.0.2.random.1,keeps up,继续着
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.1.0.3, its ,它那
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.1.0.4.random.0,battering blows,狂风骤雨般的痛击
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.1.0.4.random.1,punishing attack,毁灭性的攻势
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.1.0.4.random.2,vicious sword-work,凶残毒辣的剑术
+Sorcery2.loopable_goblin.situationContent.monsterLeads.formatStrings.1.1.0.5,. ,。
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You ,你因为这记
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.0,reel,重击
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.1,stagger,冲击
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.2,are dizzy,打击
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.0.0.2, from the ,而
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.0.0.3.random.0,blow,天旋地转
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.0.0.3.random.1,impact,头晕目眩
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.0.0.4,.,。
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.0,Blood ,鲜血
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.0,trickles across your eyes,顺着你的眼睛滑落
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.1,makes your fingers wet,浸湿了你的手指
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.2.0.then.0.random.0,mixes,与肮脏的
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.2.0.then.0.random.1,mingles,与脚下的下水道
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.2.0.then.1, with ,污水
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.2.0.then.2.random.0,the filthy water,混合在一起
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.2.0.then.2.random.1,the sewage below,交融在一起
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.2.0.else.0,splashes to the ,飞溅在
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.2.0.else.1.random.0,dirt,泥土里
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.2.0.else.1.random.1,ground,地面上
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.2.0.else.1.random.2,earth,大地上
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.2,.,。
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.0,You ,你被
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.1.random.0,stagger,踉跄着
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.1.random.1,tumble,跌滚着
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.1.random.2,are driven,逼迫着
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.0,backwards,向后退去
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.2,back,后退
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.random.0,a few steps,好几步
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.random.1,a pace,一步
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.random.2.0.then,against the wall,直至后背撞上墙壁
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.random.2.0.else,across the yard,横穿过大半个庭院
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.6,.,。
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.0,You ,你
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.1.random.0,steel,强打起
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.1.random.1,ready,准备好
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.1.random.2,hold,守住了
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.1.random.3,keep,保持住
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.1.random.4,steady,稳固了
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.2, your ,你的
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.3.random.0,nerve,胆魄
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.3.random.1,focus,专注力
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.3.random.2.0,gaze on ,视线，盯住
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.3.random.2.1.cycle.1,your opponent,你的对手
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.4,.,。
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0,You ,你
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.random.0,nick,划破了
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.random.1,scratch,擦伤了
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.random.2,prick,刺穿了
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.random.0,scaly hide,布满鳞片的毛皮
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.random.1,thick skin,厚实的皮肤
+Sorcery2.loopable_goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6,.,。
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0,The creature,这怪物
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.1,The monster,这怪物
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.2,The Goblin,这只地精
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.random.0,growls,冲你咆哮
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.random.1.0.random.0,bares,呲出
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.random.1.0.random.1,shows,亮出
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.random.1.1, its teeth,了它的獠牙
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3, and ,，
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.random.0,hisses,发出嘶声
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.random.1,spits,吐着唾沫
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.random.2.0,stamps its feet ,狂跺着它的脚，
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.random.2.1.sequence.0.0.then,in the muck,深陷在烂泥中
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.random.2.1.sequence.0.0.else,in the dirt,深陷在泥土里
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5,.,。
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.random.0,The creature,这只怪物
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.random.1,The monster,这只怪物
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.random.2,The Goblin,这只地精
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.0,flexes,活动着手腕，握紧
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.1,waves,挥舞起
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.2,hoists,高举起
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.3,hefts,抡起
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.4,flails,胡乱挥舞着
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3, its ,它的
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.random.0,short,短
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5, sword ,剑，
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.random.0,in the air,直指半空
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.random.2.0,but looks ,但看起来
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.random.2.1.sequence.0,a little,有一丝
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.random.2.3.random.0,weakened,衰弱
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.random.2.3.random.1,weak,无力
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.random.2.3.random.2,tired,疲惫
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7,.,。
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.random.0,The creature,这怪物
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.random.1,The monster,这怪物
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.random.2,The Goblin,这只地精
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.0,watches,注视着
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.1,eyes,盯着
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.2,eyeballs,盯着
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.3,follows,移动目光看着
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.4,tracks,锁定着
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.5,stares at,凝视着
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.random.0,you,你
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.random.1.0,your ,你的
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.random.1.1.random.0,movements,一举一动
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.random.1.1.random.1,stance,架势
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.random.0,nervously,，眼神显得十分紧张
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.random.1,cautiously,，显得极其谨慎
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.random.2,fearfully,，满眼恐惧
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.random.3,intently,，显得全神贯注
+Sorcery2.loopable_goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.7,.,。

@@ -1,0 +1,2200 @@
+[
+  {
+    "key": "Sorcery1.second-bandit.weakeningText.enemyWeak",
+    "original": "The Bandit can barely find his balance.",
+    "translation": "强盗身形摇晃，几乎站立不稳。",
+    "stage": 1,
+    "context": "例句：【The Bandit can barely find his balance.】\n完整句子：The Bandit can barely find his balance.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.weakeningText.playerWeak",
+    "original": "The air of the Hills, and the wounds you are receiving, are beginning to take their toll.",
+    "translation": "丘陵间稀薄的空气，加上累累伤痕，开始吞噬你的体力。",
+    "stage": 1,
+    "context": "例句：【The air of the Hills, and the wounds you are receiving, are beginning to take their toll.】\n完整句子：The air of the Hills, and the wounds you are receiving, are beginning to take their toll.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.failingText.enemyFailing",
+    "original": "The Bandit is limping now and cursing under his breath.",
+    "translation": "强盗此时一瘸一拐，嘴里还在低声咒骂。",
+    "stage": 1,
+    "context": "例句：【The Bandit is limping now and cursing under his breath.】\n完整句子：The Bandit is limping now and cursing under his breath.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.failingText.playerFailing",
+    "original": "A flush of shame crosses your face. You are almost finished, and the Cantopani Gate is still in view…",
+    "translation": "一丝羞愧掠过你的脸庞。你已是强弩之末，而坎托帕尼之门却仍近在眼前……",
+    "stage": 1,
+    "context": "例句：【A flush of shame crosses your face. You are almost finished, and the Cantopani Gate is still in view…】\n完整句子：A flush of shame crosses your face. You are almost finished, and the Cantopani Gate is still in view…\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.endText.victorious",
+    "original": "Your strike is more than the bandit can take. He falls to the ground, quite dead.",
+    "translation": "那强盗无力抵挡你这一击。他轰然倒地，气绝身亡。",
+    "stage": 1,
+    "context": "例句：【Your strike is more than the bandit can take. He falls to the ground, quite dead.】\n完整句子：Your strike is more than the bandit can take. He falls to the ground, quite dead.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.endText.defeated",
+    "original": "The Bandit's blow is harsh and deep and catches you in the lung. The last thing you hear is his yelp of surprise as you tumble to the ground, quite dead…",
+    "translation": "强盗这一击狠辣至极，深深贯穿了你的肺叶。在你倒地身亡之前，耳边最后传来的，却是他惊愕的短呼……",
+    "stage": 1,
+    "context": "例句：【The Bandit's blow is harsh and deep and catches you in the lung. The last thing you hear is his yelp of surprise as you tumble to the ground, quite dead…】\n完整句子：The Bandit's blow is harsh and deep and catches you in the lung. The last thing you hear is his yelp of surprise as you tumble to the ground, quite dead…\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.strong.0.0.__template__",
+    "original": "You raise your own sword for a brutal attack ⟦AndKnockHimTo:01⟧ ",
+    "translation": "你举剑发起一记凶狠的进攻⟦AndKnockHimTo:01⟧ ",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦AndKnockHimTo:01⟧ = {and knock him to the floor.|{, but there is real strength behind his flailing!|{. The clash is mighty!|, and crash against his defences.}}}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.strong.0.0.1.then",
+    "original": "and knock him to the floor.",
+    "translation": "，将他击倒在地。",
+    "stage": 1,
+    "context": "例句：You raise your own sword for a brutal attack 【and knock him to the floor.】 \n完整句子：You raise your own sword for a brutal attack {and knock him to the floor.|, but there is real strength behind his flailing!|. The clash is mighty!|, and crash against his defences.} \n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.opening.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦AndKnockHimTo:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.then",
+    "original": ", but there is real strength behind his flailing!",
+    "translation": "，但他看似慌乱的招架竟暗藏劲力！",
+    "stage": 1,
+    "context": "例句：You raise your own sword for a brutal attack 【, but there is real strength behind his flailing!】 \n完整句子：You raise your own sword for a brutal attack {and knock him to the floor.|, but there is real strength behind his flailing!|. The clash is mighty!|, and crash against his defences.} \n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.opening.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦AndKnockHimTo:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.else.0.then",
+    "original": ". The clash is mighty!",
+    "translation": "。兵刃相交，声势震耳！",
+    "stage": 1,
+    "context": "例句：You raise your own sword for a brutal attack 【. The clash is mighty!】 \n完整句子：You raise your own sword for a brutal attack {and knock him to the floor.|, but there is real strength behind his flailing!|. The clash is mighty!|, and crash against his defences.} \n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.opening.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦AndKnockHimTo:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.else.0.else",
+    "original": ", and crash against his defences.",
+    "translation": "，重重地砸在他的格挡上。",
+    "stage": 1,
+    "context": "例句：You raise your own sword for a brutal attack 【, and crash against his defences.】 \n完整句子：You raise your own sword for a brutal attack {and knock him to the floor.|, but there is real strength behind his flailing!|. The clash is mighty!|, and crash against his defences.} \n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.opening.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦AndKnockHimTo:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.weak.0.0.__template__",
+    "original": "You swing hard with your sword, aiming to cut him down in a stroke. ⟦ButYouAreOverpowered:01⟧⟦YourTwoBladesCrash:02⟧⟦YourBladeSlicesDeep:03⟧",
+    "translation": "你猛力挥剑，试图一击将他斩杀。⟦ButYouAreOverpowered:01⟧⟦YourTwoBladesCrash:02⟧⟦YourBladeSlicesDeep:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ButYouAreOverpowered:01⟧ = {But you are overpowered!|∅}\n⟦YourTwoBladesCrash:02⟧ = {Your two blades crash together!|∅}\n⟦YourBladeSlicesDeep:03⟧ = {Your blade slices deep.|∅}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.weak.0.0.1.then",
+    "original": "But you are overpowered!",
+    "translation": "但这强盗蛮力惊人，将你死死压制！",
+    "stage": 1,
+    "context": "例句：You swing hard with your sword, aiming to cut him down in a stroke. 【But you are overpowered!】Your two blades crash together!Your blade slices deep.\n完整句子：You swing hard with your sword, aiming to cut him down in a stroke. {But you are overpowered!}{Your two blades crash together!}{Your blade slices deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.opening.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦ButYouAreOverpowered:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.weak.0.0.2.then",
+    "original": "Your two blades crash together!",
+    "translation": "双剑相击，铮铮作响！",
+    "stage": 1,
+    "context": "例句：You swing hard with your sword, aiming to cut him down in a stroke. But you are overpowered!【Your two blades crash together!】Your blade slices deep.\n完整句子：You swing hard with your sword, aiming to cut him down in a stroke. {But you are overpowered!}{Your two blades crash together!}{Your blade slices deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.opening.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦YourTwoBladesCrash:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.weak.0.0.3.then",
+    "original": "Your blade slices deep.",
+    "translation": "你的利刃砍入极深。",
+    "stage": 1,
+    "context": "例句：You swing hard with your sword, aiming to cut him down in a stroke. But you are overpowered!Your two blades crash together!【Your blade slices deep.】\n完整句子：You swing hard with your sword, aiming to cut him down in a stroke. {But you are overpowered!}{Your two blades crash together!}{Your blade slices deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.opening.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦YourBladeSlicesDeep:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.dodge.0.0.__template__",
+    "original": "You dodge away quickly, positioning yourself on the other side of his fallen comrade. ⟦ButHisStrikeIs:01⟧⟦YourTwoBladesMeet:02⟧⟦YourBladeWoundsHim:03⟧",
+    "translation": "你迅速闪身，绕到了他倒下的同伙身侧。⟦ButHisStrikeIs:01⟧⟦YourTwoBladesMeet:02⟧⟦YourBladeWoundsHim:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ButHisStrikeIs:01⟧ = {But his strike is stronger than expected, and cuts you!|∅}\n⟦YourTwoBladesMeet:02⟧ = {Your two blades meet, then part once more.|∅}\n⟦YourBladeWoundsHim:03⟧ = {Your blade wounds him lightly.|∅}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.dodge.0.0.1.then",
+    "original": "But his strike is stronger than expected, and cuts you!",
+    "translation": "但他的攻击比你预想的更强，砍伤了你！",
+    "stage": 1,
+    "context": "例句：You dodge away quickly, positioning yourself on the other side of his fallen comrade. 【But his strike is stronger than expected, and cuts you!】Your two blades meet, then part once more.Your blade wounds him lightly.\n完整句子：You dodge away quickly, positioning yourself on the other side of his fallen comrade. {But his strike is stronger than expected, and cuts you!}{Your two blades meet, then part once more.}{Your blade wounds him lightly.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.opening.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦ButHisStrikeIs:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.dodge.0.0.2.then",
+    "original": "Your two blades meet, then part once more.",
+    "translation": "兵刃相交，随即分开。",
+    "stage": 1,
+    "context": "例句：You dodge away quickly, positioning yourself on the other side of his fallen comrade. But his strike is stronger than expected, and cuts you!【Your two blades meet, then part once more.】Your blade wounds him lightly.\n完整句子：You dodge away quickly, positioning yourself on the other side of his fallen comrade. {But his strike is stronger than expected, and cuts you!}{Your two blades meet, then part once more.}{Your blade wounds him lightly.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.opening.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦YourTwoBladesMeet:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.dodge.0.0.3.then",
+    "original": "Your blade wounds him lightly.",
+    "translation": "你的剑轻微划伤了他。",
+    "stage": 1,
+    "context": "例句：You dodge away quickly, positioning yourself on the other side of his fallen comrade. But his strike is stronger than expected, and cuts you!Your two blades meet, then part once more.【Your blade wounds him lightly.】\n完整句子：You dodge away quickly, positioning yourself on the other side of his fallen comrade. {But his strike is stronger than expected, and cuts you!}{Your two blades meet, then part once more.}{Your blade wounds him lightly.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.opening.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦YourBladeWoundsHim:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.defend.0.0",
+    "original": "You gather your wits, and drop into a defensive crouch.",
+    "translation": "你定下神来，蹲下身摆出防御姿态。",
+    "stage": 1,
+    "context": "例句：【You gather your wits, and drop into a defensive crouch.】\n完整句子：You gather your wits, and drop into a defensive crouch.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.monsterLines.strong.0.0",
+    "original": "The death of his friend seems to send the second Bandit flying into a rage. He starts to scream wildly as he hurtles forward!",
+    "translation": "同伴的死似乎让第二个强盗勃然大怒。他开始疯狂尖叫，猛冲过来！",
+    "stage": 1,
+    "context": "例句：【The death of his friend seems to send the second Bandit flying into a rage. He starts to scream wildly as he hurtles forward!】\n完整句子：The death of his friend seems to send the second Bandit flying into a rage. He starts to scream wildly as he hurtles forward!\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.monsterLines.weak.0.0",
+    "original": "The death of his friend send the second Bandit into a fit. He comes at you, slashing wildly!",
+    "translation": "同伴的死让第二个强盗陷入了癫狂。他向你扑来，疯狂乱砍！",
+    "stage": 1,
+    "context": "例句：【The death of his friend send the second Bandit into a fit. He comes at you, slashing wildly!】\n完整句子：The death of his friend send the second Bandit into a fit. He comes at you, slashing wildly!\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.monsterLines.dodge.0.0",
+    "original": "The death of his friend makes the second Bandit almost drop his sword in fear. He comes at you, as nervous as boy.",
+    "translation": "同伴的死让第二个强盗吓得差点丢掉手里的剑。他向你走来，像个惊慌失措的孩子。",
+    "stage": 1,
+    "context": "例句：【The death of his friend makes the second Bandit almost drop his sword in fear. He comes at you, as nervous as boy.】\n完整句子：The death of his friend makes the second Bandit almost drop his sword in fear. He comes at you, as nervous as boy.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.monsterLines.defend.0.0",
+    "original": "The death of his friend seems to send the second Bandit into a deep state of fear. He cowers behind his stubby little sword.",
+    "translation": "同伴的死似乎让这第二个强盗陷入了深深的恐惧。他缩在那柄粗短的小剑后面瑟瑟发抖。",
+    "stage": 2,
+    "context": "例句：【The death of his friend seems to send the second Bandit into a deep state of fear. He cowers behind his stubby little sword.】\n完整句子：The death of his friend seems to send the second Bandit into a deep state of fear. He cowers behind his stubby little sword.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.formatStrings.0.0.0.__template__",
+    "original": "⟦MONSTERTEXT:01⟧ ⟦PLAYERTEXT:02⟧",
+    "translation": "⟦MONSTERTEXT:01⟧⟦PLAYERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MONSTERTEXT:01⟧ = [MONSTER TEXT]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ tries to ⟦BatterYouDown:02⟧⟦ButYouTurnHis:03⟧.",
+    "translation": "⟦TheMonster:01⟧试图⟦BatterYouDown:02⟧⟦ButYouTurnHis:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦BatterYouDown:02⟧ = {batter you down|cut you in two}\n⟦ButYouTurnHis:03⟧ = {, but you turn his blow aside|. You parry smartly}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0",
+    "original": "batter you down",
+    "translation": "将你击垮",
+    "stage": 1,
+    "context": "例句：[The monster] tries to 【batter you down】, but you turn his blow aside.\n完整句子：[The monster] tries to {batter you down|cut you in two}{, but you turn his blow aside|. You parry smartly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦BatterYouDown:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1",
+    "original": "cut you in two",
+    "translation": "把你一分为二",
+    "stage": 1,
+    "context": "例句：[The monster] tries to 【cut you in two】, but you turn his blow aside.\n完整句子：[The monster] tries to {batter you down|cut you in two}{, but you turn his blow aside|. You parry smartly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦BatterYouDown:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.0",
+    "original": ", but you turn his blow aside",
+    "translation": "，但你格开了这一击",
+    "stage": 1,
+    "context": "例句：[The monster] tries to batter you down【, but you turn his blow aside】.\n完整句子：[The monster] tries to {batter you down|cut you in two}{, but you turn his blow aside|. You parry smartly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ButYouTurnHis:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.1",
+    "original": ". You parry smartly",
+    "translation": "。你巧妙地招架住了",
+    "stage": 1,
+    "context": "例句：[The monster] tries to batter you down【. You parry smartly】.\n完整句子：[The monster] tries to {batter you down|cut you in two}{, but you turn his blow aside|. You parry smartly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ButYouTurnHis:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ comes at you ⟦Wildly:02⟧. You ⟦RebuffHim:03⟧.",
+    "translation": "，就在⟦TheMonster:01⟧向你袭来，⟦Wildly:02⟧时。你⟦RebuffHim:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦Wildly:02⟧ = {wildly|forcefully|screaming and shouting}\n⟦RebuffHim:03⟧ = {rebuff him|knock him back}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.0",
+    "original": "wildly",
+    "translation": "状若疯狂",
+    "stage": 1,
+    "context": "例句：, as [the monster] comes at you 【wildly】. You rebuff him.\n完整句子：, as [the monster] comes at you {wildly|forcefully|screaming and shouting}. You {rebuff him|knock him back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Wildly:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.1",
+    "original": "forcefully",
+    "translation": "挟着万钧之势",
+    "stage": 1,
+    "context": "例句：, as [the monster] comes at you 【forcefully】. You rebuff him.\n完整句子：, as [the monster] comes at you {wildly|forcefully|screaming and shouting}. You {rebuff him|knock him back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Wildly:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.2",
+    "original": "screaming and shouting",
+    "translation": "尖叫嘶吼",
+    "stage": 1,
+    "context": "例句：, as [the monster] comes at you 【screaming and shouting】. You rebuff him.\n完整句子：, as [the monster] comes at you {wildly|forcefully|screaming and shouting}. You {rebuff him|knock him back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Wildly:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0.5.cycle.0",
+    "original": "rebuff him",
+    "translation": "挫败了它的攻势",
+    "stage": 1,
+    "context": "例句：, as [the monster] comes at you wildly. You 【rebuff him】.\n完整句子：, as [the monster] comes at you {wildly|forcefully|screaming and shouting}. You {rebuff him|knock him back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦RebuffHim:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0.5.cycle.1",
+    "original": "knock him back",
+    "translation": "将其震退",
+    "stage": 1,
+    "context": "例句：, as [the monster] comes at you wildly. You 【knock him back】.\n完整句子：, as [the monster] comes at you {wildly|forcefully|screaming and shouting}. You {rebuff him|knock him back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦RebuffHim:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ swings with great force. You parry in a flash of sparks!",
+    "translation": "，⟦TheMonster:01⟧大力挥砍。你举剑格挡，霎时间火星四溅！",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.weak.1.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ tries to run you through. You turn his blow aside.",
+    "translation": "，⟦TheMonster:01⟧试图刺穿你。你将那一击格挡开。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ makes a light attack. You knock it away.",
+    "translation": "，⟦TheMonster:01⟧发起试探性攻击。你将其击退。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.dodge.1.0.__template__",
+    "original": ", and knock ⟦Away:01⟧ ⟦TheMonsterS:02⟧ light attack.",
+    "translation": "，并⟦Away:01⟧⟦TheMonsterS:02⟧那记轻攻。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Away:01⟧ = {away|aside}\n⟦TheMonsterS:02⟧ = [the monster's]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.dodge.1.0.1.cycle.0",
+    "original": "away",
+    "translation": "击退了",
+    "stage": 1,
+    "context": "例句：, and knock 【away】 [the monster's] light attack.\n完整句子：, and knock {away|aside} [the monster's] light attack.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Away:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.dodge.1.0.1.cycle.1",
+    "original": "aside",
+    "translation": "格挡开了",
+    "stage": 1,
+    "context": "例句：, and knock 【aside】 [the monster's] light attack.\n完整句子：, and knock {away|aside} [the monster's] light attack.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Away:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ circles around you⟦AndAlmostTripsOver:02⟧.",
+    "translation": "⟦TheMonster:01⟧绕着你转圈⟦AndAlmostTripsOver:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦AndAlmostTripsOver:02⟧ = {, and almost trips over his dead comrade|∅}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.sequence.0",
+    "original": ", and almost trips over his dead comrade",
+    "translation": "，差点被他死去的同伙绊倒",
+    "stage": 1,
+    "context": "例句：[The monster] circles around you【, and almost trips over his dead comrade】.\n完整句子：[The monster] circles around you{, and almost trips over his dead comrade|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦AndAlmostTripsOver:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ cowers behind his blade.",
+    "translation": "⟦TheMonster:01⟧畏缩在他的剑后。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.defend.2.0.__template__",
+    "original": "⟦TheMonster:01⟧ covers himself, looking over his shoulder to see if he can run.",
+    "translation": "⟦TheMonster:01⟧护住身体，回头张望看是否能逃跑。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.0.0.0.__template__",
+    "original": "You ⟦Drop:01⟧ into a ⟦DefensiveStance:02⟧.  ⟦MONSTERTEXT:03⟧",
+    "translation": "你⟦Drop:01⟧摆出⟦DefensiveStance:02⟧。⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Drop:01⟧ = {drop|shift}\n⟦DefensiveStance:02⟧ = {defensive stance|crouch}\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0",
+    "original": "drop",
+    "translation": "俯身",
+    "stage": 1,
+    "context": "例句：You 【drop】 into a defensive stance.  [MONSTER TEXT]You drop back. [MONSTER TEXT]\n完整句子：You {drop|shift} into a {defensive stance|crouch}.  [MONSTER TEXT]You drop back. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦Drop:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1",
+    "original": "shift",
+    "translation": "变换体态",
+    "stage": 1,
+    "context": "例句：You 【shift】 into a defensive stance.  [MONSTER TEXT]You drop back. [MONSTER TEXT]\n完整句子：You {drop|shift} into a {defensive stance|crouch}.  [MONSTER TEXT]You drop back. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦Drop:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.0",
+    "original": "defensive stance",
+    "translation": "防御姿态",
+    "stage": 1,
+    "context": "例句：You drop into a 【defensive stance】.  [MONSTER TEXT]You drop back. [MONSTER TEXT]\n完整句子：You {drop|shift} into a {defensive stance|crouch}.  [MONSTER TEXT]You drop back. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦DefensiveStance:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.1",
+    "original": "crouch",
+    "translation": "蹲姿",
+    "stage": 1,
+    "context": "例句：You drop into a 【crouch】.  [MONSTER TEXT]You drop back. [MONSTER TEXT]\n完整句子：You {drop|shift} into a {defensive stance|crouch}.  [MONSTER TEXT]You drop back. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦DefensiveStance:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.0.1.0.__template__",
+    "original": "You drop back. ⟦MONSTERTEXT:01⟧",
+    "translation": "你后撤几步。⟦MONSTERTEXT:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MONSTERTEXT:01⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.__template__",
+    "original": "You ⟦Keep:01⟧ your ⟦Guard:02⟧ ⟦High:03⟧.  ⟦MONSTERTEXT:04⟧",
+    "translation": "你⟦Keep:01⟧着⟦Guard:02⟧⟦High:03⟧。⟦MONSTERTEXT:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Keep:01⟧ = {keep|hold}\n⟦Guard:02⟧ = {guard|blade|sword}\n⟦High:03⟧ = {high|up|raised|at the ready}\n⟦MONSTERTEXT:04⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0",
+    "original": "keep",
+    "translation": "保持",
+    "stage": 1,
+    "context": "例句：You 【keep】 your guard high.  [MONSTER TEXT]\n完整句子：You {keep|hold} your {guard|blade|sword} {high|up|raised|at the ready}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Keep:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1",
+    "original": "hold",
+    "translation": "握持",
+    "stage": 1,
+    "context": "例句：You 【hold】 your guard high.  [MONSTER TEXT]\n完整句子：You {keep|hold} your {guard|blade|sword} {high|up|raised|at the ready}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Keep:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0",
+    "original": "guard",
+    "translation": "防具",
+    "stage": 1,
+    "context": "例句：You keep your 【guard】 high.  [MONSTER TEXT]\n完整句子：You {keep|hold} your {guard|blade|sword} {high|up|raised|at the ready}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Guard:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.1",
+    "original": "blade",
+    "translation": "利刃",
+    "stage": 1,
+    "context": "例句：You keep your 【blade】 high.  [MONSTER TEXT]\n完整句子：You {keep|hold} your {guard|blade|sword} {high|up|raised|at the ready}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Guard:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.2",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：You keep your 【sword】 high.  [MONSTER TEXT]\n完整句子：You {keep|hold} your {guard|blade|sword} {high|up|raised|at the ready}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Guard:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.0",
+    "original": "high",
+    "translation": "高举",
+    "stage": 1,
+    "context": "例句：You keep your guard 【high】.  [MONSTER TEXT]\n完整句子：You {keep|hold} your {guard|blade|sword} {high|up|raised|at the ready}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦High:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.1",
+    "original": "up",
+    "translation": "向上",
+    "stage": 1,
+    "context": "例句：You keep your guard 【up】.  [MONSTER TEXT]\n完整句子：You {keep|hold} your {guard|blade|sword} {high|up|raised|at the ready}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦High:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.2",
+    "original": "raised",
+    "translation": "举起",
+    "stage": 1,
+    "context": "例句：You keep your guard 【raised】.  [MONSTER TEXT]\n完整句子：You {keep|hold} your {guard|blade|sword} {high|up|raised|at the ready}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦High:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.3",
+    "original": "at the ready",
+    "translation": "蓄势待发",
+    "stage": 1,
+    "context": "例句：You keep your guard 【at the ready】.  [MONSTER TEXT]\n完整句子：You {keep|hold} your {guard|blade|sword} {high|up|raised|at the ready}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦High:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.2.0.0.__template__",
+    "original": "You watch him fiercely. ⟦MONSTERTEXT:01⟧",
+    "translation": "你死死盯着他。⟦MONSTERTEXT:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MONSTERTEXT:01⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__",
+    "original": ", and ⟦Swing:01⟧ with ⟦ExpertPrecisionAndAll:02⟧.",
+    "translation": "，随即运起⟦Swing:01⟧，⟦ExpertPrecisionAndAll:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Swing:01⟧ = {swing|strike}\n⟦ExpertPrecisionAndAll:02⟧ = {expert precision and all of your strength|terrible might}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "swing",
+    "translation": "精妙的剑术与浑身解数",
+    "stage": 1,
+    "context": "例句：, and 【swing】 with expert precision and all of your strength.\n完整句子：, and {swing|strike} with {expert precision and all of your strength|terrible might}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Swing:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "strike",
+    "translation": "可怕的威力",
+    "stage": 1,
+    "context": "例句：, and 【strike】 with expert precision and all of your strength.\n完整句子：, and {swing|strike} with {expert precision and all of your strength|terrible might}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Swing:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0",
+    "original": "expert precision and all of your strength",
+    "translation": "猛然挥砍",
+    "stage": 1,
+    "context": "例句：, and swing with 【expert precision and all of your strength】.\n完整句子：, and {swing|strike} with {expert precision and all of your strength|terrible might}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦ExpertPrecisionAndAll:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1",
+    "original": "terrible might",
+    "translation": "猛然出击",
+    "stage": 1,
+    "context": "例句：, and swing with 【terrible might】.\n完整句子：, and {swing|strike} with {expert precision and all of your strength|terrible might}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦ExpertPrecisionAndAll:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__",
+    "original": ", and ⟦Rear:01⟧ back and bring your ⟦Sword:02⟧ ⟦DownOn:03⟧ his ⟦Head:04⟧.",
+    "translation": "，随即⟦Rear:01⟧蓄力，挥⟦Sword:02⟧⟦DownOn:03⟧他的⟦Head:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Rear:01⟧ = {rear|draw}\n⟦Sword:02⟧ = {sword|blade}\n⟦DownOn:03⟧ = {down on|swinging across}\n⟦Head:04⟧ = {head|chest}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.0",
+    "original": "rear",
+    "translation": "引身",
+    "stage": 1,
+    "context": "例句：, and 【rear】 back and bring your sword down on his head.\n完整句子：, and {rear|draw} back and bring your {sword|blade} {down on|swinging across} his {head|chest}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Rear:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.1",
+    "original": "draw",
+    "translation": "撤步",
+    "stage": 1,
+    "context": "例句：, and 【draw】 back and bring your sword down on his head.\n完整句子：, and {rear|draw} back and bring your {sword|blade} {down on|swinging across} his {head|chest}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Rear:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.0",
+    "original": "sword",
+    "translation": "剑",
+    "stage": 1,
+    "context": "例句：, and rear back and bring your 【sword】 down on his head.\n完整句子：, and {rear|draw} back and bring your {sword|blade} {down on|swinging across} his {head|chest}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.1",
+    "original": "blade",
+    "translation": "刀",
+    "stage": 1,
+    "context": "例句：, and rear back and bring your 【blade】 down on his head.\n完整句子：, and {rear|draw} back and bring your {sword|blade} {down on|swinging across} his {head|chest}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.5.cycle.0",
+    "original": "down on",
+    "translation": "劈向",
+    "stage": 1,
+    "context": "例句：, and rear back and bring your sword 【down on】 his head.\n完整句子：, and {rear|draw} back and bring your {sword|blade} {down on|swinging across} his {head|chest}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦DownOn:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.5.cycle.1",
+    "original": "swinging across",
+    "translation": "横扫",
+    "stage": 1,
+    "context": "例句：, and rear back and bring your sword 【swinging across】 his head.\n完整句子：, and {rear|draw} back and bring your {sword|blade} {down on|swinging across} his {head|chest}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦DownOn:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.7.cycle.0",
+    "original": "head",
+    "translation": "头颅",
+    "stage": 1,
+    "context": "例句：, and rear back and bring your sword down on his 【head】.\n完整句子：, and {rear|draw} back and bring your {sword|blade} {down on|swinging across} his {head|chest}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Head:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.7.cycle.1",
+    "original": "chest",
+    "translation": "胸膛",
+    "stage": 1,
+    "context": "例句：, and rear back and bring your sword down on his 【chest】.\n完整句子：, and {rear|draw} back and bring your {sword|blade} {down on|swinging across} his {head|chest}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Head:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__",
+    "original": "⟦GrabbingANearbyBranch:01⟧ you lash out with your blade.",
+    "translation": "⟦GrabbingANearbyBranch:01⟧你挥剑猛攻。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦GrabbingANearbyBranch:01⟧ = {Grabbing a nearby branch you swing it at his head, and as he reels|∅}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.0",
+    "original": "Grabbing a nearby branch you swing it at his head, and as he reels",
+    "translation": "你抓起一根树枝扫向他的头，趁他晕头转向之际，",
+    "stage": 1,
+    "context": "例句：【Grabbing a nearby branch you swing it at his head, and as he reels】 you lash out with your blade.\n完整句子：{Grabbing a nearby branch you swing it at his head, and as he reels|∅} you lash out with your blade.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦GrabbingANearbyBranch:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__",
+    "original": "You thrust⟦MakingSwiftProgressAcross:01⟧.",
+    "translation": "你向前突刺⟦MakingSwiftProgressAcross:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MakingSwiftProgressAcross:01⟧ = {, making swift progress across the dirt towards him|forwards}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.0",
+    "original": ", making swift progress across the dirt towards him",
+    "translation": "，脚踏泥土飞速逼近",
+    "stage": 1,
+    "context": "例句：You thrust【, making swift progress across the dirt towards him】.\n完整句子：You thrust{, making swift progress across the dirt towards him|forwards}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦MakingSwiftProgressAcross:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.1",
+    "original": "forwards",
+    "translation": "，直取对方",
+    "stage": 1,
+    "context": "例句：You thrust【forwards】.\n完整句子：You thrust{, making swift progress across the dirt towards him|forwards}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦MakingSwiftProgressAcross:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.2.0.__template__",
+    "original": "You ⟦Harry:01⟧ him with your blade.",
+    "translation": "你挥剑⟦Harry:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Harry:01⟧ = {harry|worry}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.2.0.1.cycle.0",
+    "original": "harry",
+    "translation": "不断袭扰",
+    "stage": 1,
+    "context": "例句：You 【harry】 him with your blade.\n完整句子：You {harry|worry} him with your blade.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.2.0.__template__\n所属槽位：⟦Harry:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.2.0.1.cycle.1",
+    "original": "worry",
+    "translation": "与之缠斗",
+    "stage": 1,
+    "context": "例句：You 【worry】 him with your blade.\n完整句子：You {harry|worry} him with your blade.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.2.0.__template__\n所属槽位：⟦Harry:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "⟦ReachingDownYouToss:01⟧ cut him as he ⟦Staggers:02⟧.",
+    "translation": "⟦ReachingDownYouToss:01⟧趁他⟦Staggers:02⟧之时砍中了他。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ReachingDownYouToss:01⟧ = {Reaching down, you toss a handful of dust into his eyes, and|You}\n⟦Staggers:02⟧ = {staggers|tries to turn|stumbles over his feet}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.sequence.0",
+    "original": "Reaching down, you toss a handful of dust into his eyes, and",
+    "translation": "你俯身抓起一把沙土扬进他眼里，随后",
+    "stage": 1,
+    "context": "例句：【Reaching down, you toss a handful of dust into his eyes, and】 cut him as he staggers.\n完整句子：{Reaching down, you toss a handful of dust into his eyes, and|You} cut him as he {staggers|tries to turn|stumbles over his feet}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦ReachingDownYouToss:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.sequence.1",
+    "original": "You",
+    "translation": "你",
+    "stage": 1,
+    "context": "例句：【You】 cut him as he staggers.\n完整句子：{Reaching down, you toss a handful of dust into his eyes, and|You} cut him as he {staggers|tries to turn|stumbles over his feet}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦ReachingDownYouToss:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.0",
+    "original": "staggers",
+    "translation": "踉跄",
+    "stage": 1,
+    "context": "例句：Reaching down, you toss a handful of dust into his eyes, and cut him as he 【staggers】.\n完整句子：{Reaching down, you toss a handful of dust into his eyes, and|You} cut him as he {staggers|tries to turn|stumbles over his feet}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Staggers:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.1",
+    "original": "tries to turn",
+    "translation": "试图转身",
+    "stage": 1,
+    "context": "例句：Reaching down, you toss a handful of dust into his eyes, and cut him as he 【tries to turn】.\n完整句子：{Reaching down, you toss a handful of dust into his eyes, and|You} cut him as he {staggers|tries to turn|stumbles over his feet}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Staggers:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.2",
+    "original": "stumbles over his feet",
+    "translation": "脚步错乱",
+    "stage": 1,
+    "context": "例句：Reaching down, you toss a handful of dust into his eyes, and cut him as he 【stumbles over his feet】.\n完整句子：{Reaching down, you toss a handful of dust into his eyes, and|You} cut him as he {staggers|tries to turn|stumbles over his feet}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Staggers:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": "His own ⟦Swing:01⟧ is knocked away.",
+    "translation": "他⟦Swing:01⟧被格挡开了。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Swing:01⟧ = {swing|blow}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0",
+    "original": "swing",
+    "translation": "挥来的一剑",
+    "stage": 1,
+    "context": "例句：His own 【swing】 is knocked away.\n完整句子：His own {swing|blow} is knocked away.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Swing:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1",
+    "original": "blow",
+    "translation": "攻来的一击",
+    "stage": 1,
+    "context": "例句：His own 【blow】 is knocked away.\n完整句子：His own {swing|blow} is knocked away.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Swing:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.strong.1.0",
+    "original": "His scream of rage turns to a cry of pain as your blow lands.",
+    "translation": "随着你的攻击命中，他的怒吼变成了痛呼。",
+    "stage": 1,
+    "context": "例句：【His scream of rage turns to a cry of pain as your blow lands.】\n完整句子：His scream of rage turns to a cry of pain as your blow lands.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.strong.2.0",
+    "original": "Your blade lands with a sickening crunch.",
+    "translation": "你的利刃砍在身上，发出令人毛骨悚然的碎裂声。",
+    "stage": 1,
+    "context": "例句：【Your blade lands with a sickening crunch.】\n完整句子：Your blade lands with a sickening crunch.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.strong.3.0",
+    "original": "He screams out as your blow connects.",
+    "translation": "你的攻击得手，他惨叫出声。",
+    "stage": 1,
+    "context": "例句：【He screams out as your blow connects.】\n完整句子：He screams out as your blow connects.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.weak.0.0",
+    "original": "His own half-hearted blow is knocked away.",
+    "translation": "他那毫无斗志的一击被格挡开来。",
+    "stage": 1,
+    "context": "例句：【His own half-hearted blow is knocked away.】\n完整句子：His own half-hearted blow is knocked away.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.weak.1.0",
+    "original": "You catch him beneath his own raised blade.",
+    "translation": "你趁他举剑露出空当，一击刺入他的下盘。",
+    "stage": 1,
+    "context": "例句：【You catch him beneath his own raised blade.】\n完整句子：You catch him beneath his own raised blade.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.weak.2.0",
+    "original": "You knock him off-balance and he staggers back up the hillside.",
+    "translation": "你把他击打得失去平衡，踉跄着退向山坡上方。",
+    "stage": 1,
+    "context": "例句：【You knock him off-balance and he staggers back up the hillside.】\n完整句子：You knock him off-balance and he staggers back up the hillside.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": "He ⟦ThinksBetterOfHis:01⟧",
+    "translation": "他⟦ThinksBetterOfHis:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ThinksBetterOfHis:01⟧ = {thinks better of his own attack, and defends instead.|defends in a panic.}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.0",
+    "original": "thinks better of his own attack, and defends instead.",
+    "translation": "打消了进攻的念头，转为守势。",
+    "stage": 1,
+    "context": "例句：He 【thinks better of his own attack, and defends instead.】\n完整句子：He {thinks better of his own attack, and defends instead.|defends in a panic.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦ThinksBetterOfHis:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1",
+    "original": "defends in a panic.",
+    "translation": "惊慌失措地防御自保。",
+    "stage": 1,
+    "context": "例句：He 【defends in a panic.】\n完整句子：He {thinks better of his own attack, and defends instead.|defends in a panic.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦ThinksBetterOfHis:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.dodge.1.0",
+    "original": "He tries to cut you, but you have all the momentum of the fight.",
+    "translation": "他试图砍你，但此时的你势不可挡。",
+    "stage": 1,
+    "context": "例句：【He tries to cut you, but you have all the momentum of the fight.】\n完整句子：He tries to cut you, but you have all the momentum of the fight.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.dodge.2.0",
+    "original": "You cut across his stumpy blade.",
+    "translation": "你一剑劈在他那把秃短的剑上。",
+    "stage": 1,
+    "context": "例句：【You cut across his stumpy blade.】\n完整句子：You cut across his stumpy blade.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.defend.0.0",
+    "original": "He raises his sword quickly to defend himself.",
+    "translation": "他急忙举剑自保。",
+    "stage": 1,
+    "context": "例句：【He raises his sword quickly to defend himself.】\n完整句子：He raises his sword quickly to defend himself.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.defend.1.0",
+    "original": "He yelps as he brings up his sword.",
+    "translation": "他举剑时发出一声惊叫。",
+    "stage": 1,
+    "context": "例句：【He yelps as he brings up his sword.】\n完整句子：He yelps as he brings up his sword.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.defend.2.0",
+    "original": "He parries, with his eyes shut in fear!",
+    "translation": "他闭着眼睛，惊恐地胡乱招架！",
+    "stage": 1,
+    "context": "例句：【He parries, with his eyes shut in fear!】\n完整句子：He parries, with his eyes shut in fear!\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.formatStrings.0.0.0.__template__",
+    "original": "⟦HeLooksDownAt:01⟧ you seize the moment to strike. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦HeLooksDownAt:01⟧你抓住机会发动攻击。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦HeLooksDownAt:01⟧ = {He looks down at his friend's body and|∅}\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0",
+    "original": "He looks down at his friend's body and",
+    "translation": "他低头看了一眼同伴的尸体，",
+    "stage": 1,
+    "context": "例句：【He looks down at his friend's body and】 you seize the moment to strike. [PLAYER TEXT] [MONSTER TEXT]You spy an opening and go on the attack. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{He looks down at his friend's body and|∅} you seize the moment to strike. [PLAYER TEXT] [MONSTER TEXT]You spy an opening and go on the attack. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦HeLooksDownAt:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.formatStrings.0.1.0.__template__",
+    "original": "You spy an opening and go on the attack. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "你窥见破绽，随即展开攻势。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.formatStrings.1.0.0.__template__",
+    "original": "You keep up the pressure. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "你持续施压。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.formatStrings.1.1.0.__template__",
+    "original": "You batter at his blade. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "你猛击他的剑刃。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.formatStrings.1.2.0.__template__",
+    "original": "You are easily the better swordsman. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "你的剑术显然更胜一筹。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.formatStrings.1.3.0.__template__",
+    "original": "The fight will be yours. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "胜利终将属于你。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__",
+    "original": ", as you ⟦Try:01⟧ to ⟦CutHimDown:02⟧ ⟦WithAStrongSwipe:03⟧.",
+    "translation": "，你⟦Try:01⟧将其⟦CutHimDown:02⟧⟦WithAStrongSwipe:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Try:01⟧ = {try|attempt|move}\n⟦CutHimDown:02⟧ = {cut him down|chop him in two|simply overpower him|overwhelm him}\n⟦WithAStrongSwipe:03⟧ = {with a strong swipe|∅|with brute force|∅|with sheer strength}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "try",
+    "translation": "意图",
+    "stage": 1,
+    "context": "例句：, as you 【try】 to cut him down with a strong swipe.\n完整句子：, as you {try|attempt|move} to {cut him down|chop him in two|simply overpower him|overwhelm him} {with a strong swipe|∅|with brute force|∅|with sheer strength}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Try:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "attempt",
+    "translation": "试图",
+    "stage": 1,
+    "context": "例句：, as you 【attempt】 to cut him down with a strong swipe.\n完整句子：, as you {try|attempt|move} to {cut him down|chop him in two|simply overpower him|overwhelm him} {with a strong swipe|∅|with brute force|∅|with sheer strength}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Try:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.2",
+    "original": "move",
+    "translation": "蓄势",
+    "stage": 1,
+    "context": "例句：, as you 【move】 to cut him down with a strong swipe.\n完整句子：, as you {try|attempt|move} to {cut him down|chop him in two|simply overpower him|overwhelm him} {with a strong swipe|∅|with brute force|∅|with sheer strength}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Try:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0",
+    "original": "cut him down",
+    "translation": "斩于马下",
+    "stage": 1,
+    "context": "例句：, as you try to 【cut him down】 with a strong swipe.\n完整句子：, as you {try|attempt|move} to {cut him down|chop him in two|simply overpower him|overwhelm him} {with a strong swipe|∅|with brute force|∅|with sheer strength}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦CutHimDown:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1",
+    "original": "chop him in two",
+    "translation": "劈成两半",
+    "stage": 1,
+    "context": "例句：, as you try to 【chop him in two】 with a strong swipe.\n完整句子：, as you {try|attempt|move} to {cut him down|chop him in two|simply overpower him|overwhelm him} {with a strong swipe|∅|with brute force|∅|with sheer strength}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦CutHimDown:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2",
+    "original": "simply overpower him",
+    "translation": "凭力量压制",
+    "stage": 1,
+    "context": "例句：, as you try to 【simply overpower him】 with a strong swipe.\n完整句子：, as you {try|attempt|move} to {cut him down|chop him in two|simply overpower him|overwhelm him} {with a strong swipe|∅|with brute force|∅|with sheer strength}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦CutHimDown:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.3",
+    "original": "overwhelm him",
+    "translation": "彻底击溃",
+    "stage": 1,
+    "context": "例句：, as you try to 【overwhelm him】 with a strong swipe.\n完整句子：, as you {try|attempt|move} to {cut him down|chop him in two|simply overpower him|overwhelm him} {with a strong swipe|∅|with brute force|∅|with sheer strength}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦CutHimDown:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.0",
+    "original": "with a strong swipe",
+    "translation": "，于是使出一记横扫千军的重击",
+    "stage": 1,
+    "context": "例句：, as you try to cut him down 【with a strong swipe】.\n完整句子：, as you {try|attempt|move} to {cut him down|chop him in two|simply overpower him|overwhelm him} {with a strong swipe|∅|with brute force|∅|with sheer strength}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦WithAStrongSwipe:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.2",
+    "original": "with brute force",
+    "translation": "，全凭一股蛮劲",
+    "stage": 1,
+    "context": "例句：, as you try to cut him down 【with brute force】.\n完整句子：, as you {try|attempt|move} to {cut him down|chop him in two|simply overpower him|overwhelm him} {with a strong swipe|∅|with brute force|∅|with sheer strength}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦WithAStrongSwipe:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.4",
+    "original": "with sheer strength",
+    "translation": "，于是爆发出纯粹的力量",
+    "stage": 1,
+    "context": "例句：, as you try to cut him down 【with sheer strength】.\n完整句子：, as you {try|attempt|move} to {cut him down|chop him in two|simply overpower him|overwhelm him} {with a strong swipe|∅|with brute force|∅|with sheer strength}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦WithAStrongSwipe:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__",
+    "original": ", as you ⟦Slice:01⟧ your ⟦Blade:02⟧ ⟦AroundInAWide:03⟧, leaving yourself ⟦Open:04⟧.",
+    "translation": "，此时你⟦Slice:01⟧你的⟦Blade:02⟧⟦AroundInAWide:03⟧，这令你⟦Open:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Slice:01⟧ = {slice|swing}\n⟦Blade:02⟧ = {blade|sword}\n⟦AroundInAWide:03⟧ = {around in a wide arc|across your body|low}\n⟦Open:04⟧ = {open|exposed|vulnerable}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0",
+    "original": "slice",
+    "translation": "划出",
+    "stage": 1,
+    "context": "例句：, as you 【slice】 your blade around in a wide arc, leaving yourself open.\n完整句子：, as you {slice|swing} your {blade|sword} {around in a wide arc|across your body|low}, leaving yourself {open|exposed|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Slice:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1",
+    "original": "swing",
+    "translation": "挥动",
+    "stage": 1,
+    "context": "例句：, as you 【swing】 your blade around in a wide arc, leaving yourself open.\n完整句子：, as you {slice|swing} your {blade|sword} {around in a wide arc|across your body|low}, leaving yourself {open|exposed|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Slice:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.0",
+    "original": "blade",
+    "translation": "利刃",
+    "stage": 1,
+    "context": "例句：, as you slice your 【blade】 around in a wide arc, leaving yourself open.\n完整句子：, as you {slice|swing} your {blade|sword} {around in a wide arc|across your body|low}, leaving yourself {open|exposed|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Blade:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.1",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：, as you slice your 【sword】 around in a wide arc, leaving yourself open.\n完整句子：, as you {slice|swing} your {blade|sword} {around in a wide arc|across your body|low}, leaving yourself {open|exposed|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Blade:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.0",
+    "original": "around in a wide arc",
+    "translation": "画出一道巨大的弧线",
+    "stage": 1,
+    "context": "例句：, as you slice your blade 【around in a wide arc】, leaving yourself open.\n完整句子：, as you {slice|swing} your {blade|sword} {around in a wide arc|across your body|low}, leaving yourself {open|exposed|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦AroundInAWide:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.1",
+    "original": "across your body",
+    "translation": "横扫过身前",
+    "stage": 1,
+    "context": "例句：, as you slice your blade 【across your body】, leaving yourself open.\n完整句子：, as you {slice|swing} your {blade|sword} {around in a wide arc|across your body|low}, leaving yourself {open|exposed|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦AroundInAWide:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.2",
+    "original": "low",
+    "translation": "压低了攻击走位",
+    "stage": 1,
+    "context": "例句：, as you slice your blade 【low】, leaving yourself open.\n完整句子：, as you {slice|swing} your {blade|sword} {around in a wide arc|across your body|low}, leaving yourself {open|exposed|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦AroundInAWide:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.cycle.0",
+    "original": "open",
+    "translation": "破绽百出",
+    "stage": 1,
+    "context": "例句：, as you slice your blade around in a wide arc, leaving yourself 【open】.\n完整句子：, as you {slice|swing} your {blade|sword} {around in a wide arc|across your body|low}, leaving yourself {open|exposed|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Open:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.cycle.1",
+    "original": "exposed",
+    "translation": "门户洞开",
+    "stage": 1,
+    "context": "例句：, as you slice your blade around in a wide arc, leaving yourself 【exposed】.\n完整句子：, as you {slice|swing} your {blade|sword} {around in a wide arc|across your body|low}, leaving yourself {open|exposed|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Open:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.cycle.2",
+    "original": "vulnerable",
+    "translation": "暴露出弱点",
+    "stage": 1,
+    "context": "例句：, as you slice your blade around in a wide arc, leaving yourself 【vulnerable】.\n完整句子：, as you {slice|swing} your {blade|sword} {around in a wide arc|across your body|low}, leaving yourself {open|exposed|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Open:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "You try a ⟦Fast:01⟧ ⟦Attack:02⟧, ⟦KeepingYourselfAsMuch:03⟧.",
+    "translation": "你试着使出一记⟦Fast:01⟧⟦Attack:02⟧，同时⟦KeepingYourselfAsMuch:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Fast:01⟧ = {fast|quick|light}\n⟦Attack:02⟧ = {attack|jab|cut}\n⟦KeepingYourselfAsMuch:03⟧ = {keeping yourself as much covered as you can|covering yourself|moving your feet nimbly|darting into his exposed left side|∅}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0",
+    "original": "fast",
+    "translation": "迅猛的",
+    "stage": 1,
+    "context": "例句：You try a 【fast】 attack, keeping yourself as much covered as you can.\n完整句子：You try a {fast|quick|light} {attack|jab|cut}, {keeping yourself as much covered as you can|covering yourself|moving your feet nimbly|darting into his exposed left side|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Fast:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1",
+    "original": "quick",
+    "translation": "快速的",
+    "stage": 1,
+    "context": "例句：You try a 【quick】 attack, keeping yourself as much covered as you can.\n完整句子：You try a {fast|quick|light} {attack|jab|cut}, {keeping yourself as much covered as you can|covering yourself|moving your feet nimbly|darting into his exposed left side|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Fast:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2",
+    "original": "light",
+    "translation": "轻灵的",
+    "stage": 1,
+    "context": "例句：You try a 【light】 attack, keeping yourself as much covered as you can.\n完整句子：You try a {fast|quick|light} {attack|jab|cut}, {keeping yourself as much covered as you can|covering yourself|moving your feet nimbly|darting into his exposed left side|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Fast:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0",
+    "original": "attack",
+    "translation": "攻击",
+    "stage": 1,
+    "context": "例句：You try a fast 【attack】, keeping yourself as much covered as you can.\n完整句子：You try a {fast|quick|light} {attack|jab|cut}, {keeping yourself as much covered as you can|covering yourself|moving your feet nimbly|darting into his exposed left side|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Attack:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1",
+    "original": "jab",
+    "translation": "刺击",
+    "stage": 1,
+    "context": "例句：You try a fast 【jab】, keeping yourself as much covered as you can.\n完整句子：You try a {fast|quick|light} {attack|jab|cut}, {keeping yourself as much covered as you can|covering yourself|moving your feet nimbly|darting into his exposed left side|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Attack:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.2",
+    "original": "cut",
+    "translation": "斩击",
+    "stage": 1,
+    "context": "例句：You try a fast 【cut】, keeping yourself as much covered as you can.\n完整句子：You try a {fast|quick|light} {attack|jab|cut}, {keeping yourself as much covered as you can|covering yourself|moving your feet nimbly|darting into his exposed left side|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Attack:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.0",
+    "original": "keeping yourself as much covered as you can",
+    "translation": "尽可能护住周身",
+    "stage": 1,
+    "context": "例句：You try a fast attack, 【keeping yourself as much covered as you can】.\n完整句子：You try a {fast|quick|light} {attack|jab|cut}, {keeping yourself as much covered as you can|covering yourself|moving your feet nimbly|darting into his exposed left side|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦KeepingYourselfAsMuch:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.1",
+    "original": "covering yourself",
+    "translation": "做好防御",
+    "stage": 1,
+    "context": "例句：You try a fast attack, 【covering yourself】.\n完整句子：You try a {fast|quick|light} {attack|jab|cut}, {keeping yourself as much covered as you can|covering yourself|moving your feet nimbly|darting into his exposed left side|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦KeepingYourselfAsMuch:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.2",
+    "original": "moving your feet nimbly",
+    "translation": "步法灵活地移动",
+    "stage": 1,
+    "context": "例句：You try a fast attack, 【moving your feet nimbly】.\n完整句子：You try a {fast|quick|light} {attack|jab|cut}, {keeping yourself as much covered as you can|covering yourself|moving your feet nimbly|darting into his exposed left side|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦KeepingYourselfAsMuch:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.3",
+    "original": "darting into his exposed left side",
+    "translation": "突入他暴露的左侧空当",
+    "stage": 1,
+    "context": "例句：You try a fast attack, 【darting into his exposed left side】.\n完整句子：You try a {fast|quick|light} {attack|jab|cut}, {keeping yourself as much covered as you can|covering yourself|moving your feet nimbly|darting into his exposed left side|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦KeepingYourselfAsMuch:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__",
+    "original": "You stab ⟦Quickly:01⟧, then ⟦Snatch:02⟧ your ⟦Sword:03⟧ back ⟦CloseToCoverYour:04⟧.",
+    "translation": "你⟦Quickly:01⟧地刺出一剑，随即⟦Snatch:02⟧你的⟦Sword:03⟧，⟦CloseToCoverYour:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Quickly:01⟧ = {quickly|rapidly|quickly}\n⟦Snatch:02⟧ = {snatch|whip|draw|pull}\n⟦Sword:03⟧ = {sword|blade|guard}\n⟦CloseToCoverYour:04⟧ = {close{ to cover your body|∅}|to your body}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0",
+    "original": "quickly",
+    "translation": "疾速",
+    "stage": 1,
+    "context": "例句：You stab 【quickly】, then snatch your sword back close to cover your body.\n完整句子：You stab {quickly|rapidly|quickly}, then {snatch|whip|draw|pull} your {sword|blade|guard} back {close{ to cover your body|∅}|to your body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Quickly:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1",
+    "original": "rapidly",
+    "translation": "迅猛",
+    "stage": 1,
+    "context": "例句：You stab 【rapidly】, then snatch your sword back close to cover your body.\n完整句子：You stab {quickly|rapidly|quickly}, then {snatch|whip|draw|pull} your {sword|blade|guard} back {close{ to cover your body|∅}|to your body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Quickly:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.2",
+    "original": "quickly",
+    "translation": "飞快",
+    "stage": 1,
+    "context": "例句：You stab 【quickly】, then snatch your sword back close to cover your body.\n完整句子：You stab {quickly|rapidly|quickly}, then {snatch|whip|draw|pull} your {sword|blade|guard} back {close{ to cover your body|∅}|to your body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Quickly:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0",
+    "original": "snatch",
+    "translation": "猛地抽回",
+    "stage": 1,
+    "context": "例句：You stab quickly, then 【snatch】 your sword back close to cover your body.\n完整句子：You stab {quickly|rapidly|quickly}, then {snatch|whip|draw|pull} your {sword|blade|guard} back {close{ to cover your body|∅}|to your body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Snatch:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1",
+    "original": "whip",
+    "translation": "旋即收束",
+    "stage": 1,
+    "context": "例句：You stab quickly, then 【whip】 your sword back close to cover your body.\n完整句子：You stab {quickly|rapidly|quickly}, then {snatch|whip|draw|pull} your {sword|blade|guard} back {close{ to cover your body|∅}|to your body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Snatch:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.2",
+    "original": "draw",
+    "translation": "敛回",
+    "stage": 1,
+    "context": "例句：You stab quickly, then 【draw】 your sword back close to cover your body.\n完整句子：You stab {quickly|rapidly|quickly}, then {snatch|whip|draw|pull} your {sword|blade|guard} back {close{ to cover your body|∅}|to your body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Snatch:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.3",
+    "original": "pull",
+    "translation": "扯回",
+    "stage": 1,
+    "context": "例句：You stab quickly, then 【pull】 your sword back close to cover your body.\n完整句子：You stab {quickly|rapidly|quickly}, then {snatch|whip|draw|pull} your {sword|blade|guard} back {close{ to cover your body|∅}|to your body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Snatch:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.0",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：You stab quickly, then snatch your 【sword】 back close to cover your body.\n完整句子：You stab {quickly|rapidly|quickly}, then {snatch|whip|draw|pull} your {sword|blade|guard} back {close{ to cover your body|∅}|to your body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Sword:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.1",
+    "original": "blade",
+    "translation": "利刃",
+    "stage": 1,
+    "context": "例句：You stab quickly, then snatch your 【blade】 back close to cover your body.\n完整句子：You stab {quickly|rapidly|quickly}, then {snatch|whip|draw|pull} your {sword|blade|guard} back {close{ to cover your body|∅}|to your body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Sword:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.2",
+    "original": "guard",
+    "translation": "架势",
+    "stage": 1,
+    "context": "例句：You stab quickly, then snatch your 【guard】 back close to cover your body.\n完整句子：You stab {quickly|rapidly|quickly}, then {snatch|whip|draw|pull} your {sword|blade|guard} back {close{ to cover your body|∅}|to your body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Sword:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.0.__template__",
+    "original": "close⟦ToCoverYourBody:01⟧",
+    "translation": "紧贴着身侧⟦ToCoverYourBody:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ToCoverYourBody:01⟧ = { to cover your body|∅}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.0.1.sequence.0",
+    "original": " to cover your body",
+    "translation": "以求护住周身",
+    "stage": 1,
+    "context": "例句：You stab quickly, then snatch your sword back close【 to cover your body】.\n完整句子：You stab {quickly|rapidly|quickly}, then {snatch|whip|draw|pull} your {sword|blade|guard} back {close{ to cover your body|∅}|to your body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.0.__template__\n所属槽位：⟦ToCoverYourBody:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.1",
+    "original": "to your body",
+    "translation": "至躯干近处",
+    "stage": 1,
+    "context": "例句：You stab quickly, then snatch your sword back 【to your body】.\n完整句子：You stab {quickly|rapidly|quickly}, then {snatch|whip|draw|pull} your {sword|blade|guard} back {close{ to cover your body|∅}|to your body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦CloseToCoverYour:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦RoarsLikeALion:02⟧ in reply and ⟦Swings:03⟧ for your ⟦Neck:04⟧! ",
+    "translation": "⟦TheMonster:01⟧⟦RoarsLikeALion:02⟧作为应答，并⟦Swings:03⟧你的⟦Neck:04⟧！",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦RoarsLikeALion:02⟧ = {roars like a lion|screams crazily}\n⟦Swings:03⟧ = {swings|goes}\n⟦Neck:04⟧ = {neck|legs|sword-arm}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0",
+    "original": "roars like a lion",
+    "translation": "发出狮子般的咆哮",
+    "stage": 1,
+    "context": "例句：[The monster] 【roars like a lion】 in reply and swings for your neck! \n完整句子：[The monster] {roars like a lion|screams crazily} in reply and {swings|goes} for your {neck|legs|sword-arm}! \n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦RoarsLikeALion:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1",
+    "original": "screams crazily",
+    "translation": "疯狂尖叫",
+    "stage": 1,
+    "context": "例句：[The monster] 【screams crazily】 in reply and swings for your neck! \n完整句子：[The monster] {roars like a lion|screams crazily} in reply and {swings|goes} for your {neck|legs|sword-arm}! \n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦RoarsLikeALion:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0",
+    "original": "swings",
+    "translation": "挥剑砍向",
+    "stage": 1,
+    "context": "例句：[The monster] roars like a lion in reply and 【swings】 for your neck! \n完整句子：[The monster] {roars like a lion|screams crazily} in reply and {swings|goes} for your {neck|legs|sword-arm}! \n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Swings:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1",
+    "original": "goes",
+    "translation": "直取",
+    "stage": 1,
+    "context": "例句：[The monster] roars like a lion in reply and 【goes】 for your neck! \n完整句子：[The monster] {roars like a lion|screams crazily} in reply and {swings|goes} for your {neck|legs|sword-arm}! \n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Swings:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0",
+    "original": "neck",
+    "translation": "脖颈",
+    "stage": 1,
+    "context": "例句：[The monster] roars like a lion in reply and swings for your 【neck】! \n完整句子：[The monster] {roars like a lion|screams crazily} in reply and {swings|goes} for your {neck|legs|sword-arm}! \n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Neck:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.1",
+    "original": "legs",
+    "translation": "双腿",
+    "stage": 1,
+    "context": "例句：[The monster] roars like a lion in reply and swings for your 【legs】! \n完整句子：[The monster] {roars like a lion|screams crazily} in reply and {swings|goes} for your {neck|legs|sword-arm}! \n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Neck:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.2",
+    "original": "sword-arm",
+    "translation": "持剑的手臂",
+    "stage": 1,
+    "context": "例句：[The monster] roars like a lion in reply and swings for your 【sword-arm】! \n完整句子：[The monster] {roars like a lion|screams crazily} in reply and {swings|goes} for your {neck|legs|sword-arm}! \n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Neck:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦RushesYouCrazily:02⟧.",
+    "translation": "⟦TheMonster:01⟧⟦RushesYouCrazily:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦RushesYouCrazily:02⟧ = {rushes you crazily|tumbles forward in a wild rush}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2.cycle.0",
+    "original": "rushes you crazily",
+    "translation": "发疯般冲向你",
+    "stage": 1,
+    "context": "例句：[The monster] 【rushes you crazily】.\n完整句子：[The monster] {rushes you crazily|tumbles forward in a wild rush}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦RushesYouCrazily:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2.cycle.1",
+    "original": "tumbles forward in a wild rush",
+    "translation": "跌跌撞撞地疯狂扑来",
+    "stage": 1,
+    "context": "例句：[The monster] 【tumbles forward in a wild rush】.\n完整句子：[The monster] {rushes you crazily|tumbles forward in a wild rush}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦RushesYouCrazily:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.2.0.__template__",
+    "original": "⟦TheMonster:01⟧ hurls himself into the air and down onto you.",
+    "translation": "⟦TheMonster:01⟧纵身跃起，朝你泰山压顶般扑来。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Stabs:02⟧ out ⟦Violently:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Stabs:02⟧，⟦Violently:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Stabs:02⟧ = {stabs|lashes}\n⟦Violently:03⟧ = {violently|wildly}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "stabs",
+    "translation": "猛地挺身一刺",
+    "stage": 1,
+    "context": "例句：[The monster] 【stabs】 out violently.\n完整句子：[The monster] {stabs|lashes} out {violently|wildly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Stabs:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "lashes",
+    "translation": "悍然发力横扫",
+    "stage": 1,
+    "context": "例句：[The monster] 【lashes】 out violently.\n完整句子：[The monster] {stabs|lashes} out {violently|wildly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Stabs:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "violently",
+    "translation": "攻势狠辣",
+    "stage": 1,
+    "context": "例句：[The monster] stabs out 【violently】.\n完整句子：[The monster] {stabs|lashes} out {violently|wildly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Violently:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1",
+    "original": "wildly",
+    "translation": "状若疯魔",
+    "stage": 1,
+    "context": "例句：[The monster] stabs out 【wildly】.\n完整句子：[The monster] {stabs|lashes} out {violently|wildly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Violently:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ fights ⟦Wildly:02⟧, like a ⟦CagedBeast:03⟧.",
+    "translation": "⟦TheMonster:01⟧的⟦Wildly:02⟧，宛如一头⟦CagedBeast:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Wildly:02⟧ = {wildly|madly}\n⟦CagedBeast:03⟧ = {caged beast|injured animal}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.1.0.2.cycle.0",
+    "original": "wildly",
+    "translation": "攻势异常狂野",
+    "stage": 1,
+    "context": "例句：[The monster] fights 【wildly】, like a caged beast.\n完整句子：[The monster] fights {wildly|madly}, like a {caged beast|injured animal}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Wildly:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.1.0.2.cycle.1",
+    "original": "madly",
+    "translation": "打法几近癫狂",
+    "stage": 1,
+    "context": "例句：[The monster] fights 【madly】, like a caged beast.\n完整句子：[The monster] fights {wildly|madly}, like a {caged beast|injured animal}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Wildly:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.cycle.0",
+    "original": "caged beast",
+    "translation": "困斗的猛兽",
+    "stage": 1,
+    "context": "例句：[The monster] fights wildly, like a 【caged beast】.\n完整句子：[The monster] fights {wildly|madly}, like a {caged beast|injured animal}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦CagedBeast:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.cycle.1",
+    "original": "injured animal",
+    "translation": "负伤的野兽",
+    "stage": 1,
+    "context": "例句：[The monster] fights wildly, like a 【injured animal】.\n完整句子：[The monster] fights {wildly|madly}, like a {caged beast|injured animal}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦CagedBeast:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.2.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Holds:02⟧ his weapon like a ⟦MeatCleaver:03⟧ ⟦AndAttemptsToTake:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Holds:02⟧他的武器，架势活像⟦MeatCleaver:03⟧⟦AndAttemptsToTake:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Holds:02⟧ = {holds|wields}\n⟦MeatCleaver:03⟧ = {meat-cleaver|butcher's boy}\n⟦AndAttemptsToTake:04⟧ = {and attempts to take you to pieces|∅}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.2.0.2.cycle.0",
+    "original": "holds",
+    "translation": "攥着",
+    "stage": 1,
+    "context": "例句：[The monster] 【holds】 his weapon like a meat-cleaver and attempts to take you to pieces.\n完整句子：[The monster] {holds|wields} his weapon like a {meat-cleaver|butcher's boy} {and attempts to take you to pieces|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Holds:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.2.0.2.cycle.1",
+    "original": "wields",
+    "translation": "挥舞着",
+    "stage": 1,
+    "context": "例句：[The monster] 【wields】 his weapon like a meat-cleaver and attempts to take you to pieces.\n完整句子：[The monster] {holds|wields} his weapon like a {meat-cleaver|butcher's boy} {and attempts to take you to pieces|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Holds:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.2.0.4.cycle.0",
+    "original": "meat-cleaver",
+    "translation": "把斩骨刀",
+    "stage": 1,
+    "context": "例句：[The monster] holds his weapon like a 【meat-cleaver】 and attempts to take you to pieces.\n完整句子：[The monster] {holds|wields} his weapon like a {meat-cleaver|butcher's boy} {and attempts to take you to pieces|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦MeatCleaver:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.2.0.4.cycle.1",
+    "original": "butcher's boy",
+    "translation": "个屠夫学徒",
+    "stage": 1,
+    "context": "例句：[The monster] holds his weapon like a 【butcher's boy】 and attempts to take you to pieces.\n完整句子：[The monster] {holds|wields} his weapon like a {meat-cleaver|butcher's boy} {and attempts to take you to pieces|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦MeatCleaver:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.2.0.6.sequence.0",
+    "original": "and attempts to take you to pieces",
+    "translation": "，企图把你大卸八块",
+    "stage": 1,
+    "context": "例句：[The monster] holds his weapon like a meat-cleaver 【and attempts to take you to pieces】.\n完整句子：[The monster] {holds|wields} his weapon like a {meat-cleaver|butcher's boy} {and attempts to take you to pieces|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦AndAttemptsToTake:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Stabs:02⟧ quickly. ",
+    "translation": "⟦TheMonster:01⟧⟦Stabs:02⟧，其势迅如疾雷。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Stabs:02⟧ = {stabs|jabs}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "stabs",
+    "translation": "挺身一刺",
+    "stage": 1,
+    "context": "例句：[The monster] 【stabs】 quickly. \n完整句子：[The monster] {stabs|jabs} quickly. \n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Stabs:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "jabs",
+    "translation": "猝然猛戳",
+    "stage": 1,
+    "context": "例句：[The monster] 【jabs】 quickly. \n完整句子：[The monster] {stabs|jabs} quickly. \n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Stabs:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__",
+    "original": "⟦TheMonsterS:01⟧ own ⟦Attack:02⟧ is ⟦Feeble:03⟧, but ⟦Stinging:04⟧.",
+    "translation": "⟦TheMonsterS:01⟧的⟦Attack:02⟧虽然⟦Feeble:03⟧，却⟦Stinging:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterS:01⟧ = [The monster's]\n⟦Attack:02⟧ = {attack|swing|blow}\n⟦Feeble:03⟧ = {feeble|weak}\n⟦Stinging:04⟧ = {stinging|waspish}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.0",
+    "original": "attack",
+    "translation": "攻击",
+    "stage": 1,
+    "context": "例句：[The monster's] own 【attack】 is feeble, but stinging.\n完整句子：[The monster's] own {attack|swing|blow} is {feeble|weak}, but {stinging|waspish}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Attack:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.1",
+    "original": "swing",
+    "translation": "挥砍",
+    "stage": 1,
+    "context": "例句：[The monster's] own 【swing】 is feeble, but stinging.\n完整句子：[The monster's] own {attack|swing|blow} is {feeble|weak}, but {stinging|waspish}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Attack:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.2",
+    "original": "blow",
+    "translation": "击打",
+    "stage": 1,
+    "context": "例句：[The monster's] own 【blow】 is feeble, but stinging.\n完整句子：[The monster's] own {attack|swing|blow} is {feeble|weak}, but {stinging|waspish}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Attack:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.0",
+    "original": "feeble",
+    "translation": "软弱无力",
+    "stage": 1,
+    "context": "例句：[The monster's] own attack is 【feeble】, but stinging.\n完整句子：[The monster's] own {attack|swing|blow} is {feeble|weak}, but {stinging|waspish}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Feeble:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.1",
+    "original": "weak",
+    "translation": "力道不足",
+    "stage": 1,
+    "context": "例句：[The monster's] own attack is 【weak】, but stinging.\n完整句子：[The monster's] own {attack|swing|blow} is {feeble|weak}, but {stinging|waspish}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Feeble:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.0",
+    "original": "stinging",
+    "translation": "刺痛难忍",
+    "stage": 1,
+    "context": "例句：[The monster's] own attack is feeble, but 【stinging】.\n完整句子：[The monster's] own {attack|swing|blow} is {feeble|weak}, but {stinging|waspish}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Stinging:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1",
+    "original": "waspish",
+    "translation": "像黄蜂般狠毒刁钻",
+    "stage": 1,
+    "context": "例句：[The monster's] own attack is feeble, but 【waspish】.\n完整句子：[The monster's] own {attack|swing|blow} is {feeble|weak}, but {stinging|waspish}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Stinging:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.formatStrings.0.0.0.__template__",
+    "original": "Then he catches you off-guard. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "随后他趁你猝不及防时攻了过来。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.formatStrings.0.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ is fighting for his life, but fighting hard. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦TheMonster:01⟧虽是垂死挣扎，却拼尽了全力。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.formatStrings.1.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ keeps on hammering you. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦TheMonster:01⟧持续不断地猛攻。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.formatStrings.1.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ doesn't let up. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦TheMonster:01⟧毫不松懈。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__",
+    "original": "You ⟦Stagger:01⟧ ⟦Backwards:02⟧, ⟦ClutchingAt:03⟧ the ⟦Bleeding:04⟧ ⟦Wound:05⟧.",
+    "translation": "你⟦Stagger:01⟧⟦Backwards:02⟧，⟦ClutchingAt:03⟧那道⟦Bleeding:04⟧⟦Wound:05⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Stagger:01⟧ = {stagger|stumble|fall|trip}\n⟦Backwards:02⟧ = {backwards|to one side|almost on your back}\n⟦ClutchingAt:03⟧ = {clutching at|pressing at|fingers over}\n⟦Bleeding:04⟧ = {bleeding|deep|painful|nasty}\n⟦Wound:05⟧ = {wound|gash}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "stagger",
+    "translation": "踉跄着",
+    "stage": 1,
+    "context": "例句：You 【stagger】 backwards, clutching at the bleeding wound.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Stagger:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "stumble",
+    "translation": "跌撞着",
+    "stage": 1,
+    "context": "例句：You 【stumble】 backwards, clutching at the bleeding wound.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Stagger:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2",
+    "original": "fall",
+    "translation": "颓然",
+    "stage": 1,
+    "context": "例句：You 【fall】 backwards, clutching at the bleeding wound.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Stagger:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.3",
+    "original": "trip",
+    "translation": "脚下一绊",
+    "stage": 1,
+    "context": "例句：You 【trip】 backwards, clutching at the bleeding wound.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Stagger:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.0",
+    "original": "backwards",
+    "translation": "向后退去",
+    "stage": 1,
+    "context": "例句：You stagger 【backwards】, clutching at the bleeding wound.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Backwards:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.1",
+    "original": "to one side",
+    "translation": "歪向一侧",
+    "stage": 1,
+    "context": "例句：You stagger 【to one side】, clutching at the bleeding wound.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Backwards:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.2",
+    "original": "almost on your back",
+    "translation": "几乎仰面翻倒",
+    "stage": 1,
+    "context": "例句：You stagger 【almost on your back】, clutching at the bleeding wound.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Backwards:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.0",
+    "original": "clutching at",
+    "translation": "死死按住",
+    "stage": 1,
+    "context": "例句：You stagger backwards, 【clutching at】 the bleeding wound.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦ClutchingAt:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.1",
+    "original": "pressing at",
+    "translation": "紧紧捂住",
+    "stage": 1,
+    "context": "例句：You stagger backwards, 【pressing at】 the bleeding wound.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦ClutchingAt:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.2",
+    "original": "fingers over",
+    "translation": "手指颤抖地覆在",
+    "stage": 1,
+    "context": "例句：You stagger backwards, 【fingers over】 the bleeding wound.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦ClutchingAt:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.0",
+    "original": "bleeding",
+    "translation": "鲜血淋漓的",
+    "stage": 1,
+    "context": "例句：You stagger backwards, clutching at the 【bleeding】 wound.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Bleeding:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.1",
+    "original": "deep",
+    "translation": "深可见骨的",
+    "stage": 1,
+    "context": "例句：You stagger backwards, clutching at the 【deep】 wound.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Bleeding:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.2",
+    "original": "painful",
+    "translation": "剧痛难忍的",
+    "stage": 1,
+    "context": "例句：You stagger backwards, clutching at the 【painful】 wound.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Bleeding:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.3",
+    "original": "nasty",
+    "translation": "触目惊心的",
+    "stage": 1,
+    "context": "例句：You stagger backwards, clutching at the 【nasty】 wound.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Bleeding:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.9.cycle.0",
+    "original": "wound",
+    "translation": "伤口上",
+    "stage": 1,
+    "context": "例句：You stagger backwards, clutching at the bleeding 【wound】.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Wound:05⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.9.cycle.1",
+    "original": "gash",
+    "translation": "裂口上",
+    "stage": 1,
+    "context": "例句：You stagger backwards, clutching at the bleeding 【gash】.\n完整句子：You {stagger|stumble|fall|trip} {backwards|to one side|almost on your back}, {clutching at|pressing at|fingers over} the {bleeding|deep|painful|nasty} {wound|gash}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Wound:05⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.weak.0.0",
+    "original": "The impact is enough to send you reeling.",
+    "translation": "这股冲击力足以让你站立不稳。",
+    "stage": 1,
+    "context": "例句：【The impact is enough to send you reeling.】\n完整句子：The impact is enough to send you reeling.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.weak.1.0",
+    "original": "You fall back against a sharp rock, which cuts your arm.",
+    "translation": "你向后倒在了一块尖锐的岩石上，划破了手臂。",
+    "stage": 1,
+    "context": "例句：【You fall back against a sharp rock, which cuts your arm.】\n完整句子：You fall back against a sharp rock, which cuts your arm.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.weak.2.0",
+    "original": "You can feel blood trickling down your legs and into your shoes.",
+    "translation": "你能感觉到鲜血正顺着双腿流进鞋子里。",
+    "stage": 1,
+    "context": "例句：【You can feel blood trickling down your legs and into your shoes.】\n完整句子：You can feel blood trickling down your legs and into your shoes.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.weak.3.0",
+    "original": "You are beginning to sweat.",
+    "translation": "你开始冒汗了。",
+    "stage": 1,
+    "context": "例句：【You are beginning to sweat.】\n完整句子：You are beginning to sweat.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__",
+    "original": "⟦TheMonsterS:01⟧ ⟦Sword:02⟧ ⟦Nicks:03⟧ you in the ⟦Side:04⟧.",
+    "translation": "⟦TheMonsterS:01⟧⟦Sword:02⟧⟦Nicks:03⟧了你的⟦Side:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterS:01⟧ = [The monster's]\n⟦Sword:02⟧ = {sword|swipe|sword-point|lucky blow}\n⟦Nicks:03⟧ = {nicks|scratches|gashes}\n⟦Side:04⟧ = {side|shoulder|leg|elbow}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.0",
+    "original": "sword",
+    "translation": "剑",
+    "stage": 1,
+    "context": "例句：[The monster's] 【sword】 nicks you in the side.\n完整句子：[The monster's] {sword|swipe|sword-point|lucky blow} {nicks|scratches|gashes} you in the {side|shoulder|leg|elbow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.1",
+    "original": "swipe",
+    "translation": "挥砍",
+    "stage": 1,
+    "context": "例句：[The monster's] 【swipe】 nicks you in the side.\n完整句子：[The monster's] {sword|swipe|sword-point|lucky blow} {nicks|scratches|gashes} you in the {side|shoulder|leg|elbow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.2",
+    "original": "sword-point",
+    "translation": "剑尖",
+    "stage": 1,
+    "context": "例句：[The monster's] 【sword-point】 nicks you in the side.\n完整句子：[The monster's] {sword|swipe|sword-point|lucky blow} {nicks|scratches|gashes} you in the {side|shoulder|leg|elbow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.3",
+    "original": "lucky blow",
+    "translation": "侥幸一击",
+    "stage": 1,
+    "context": "例句：[The monster's] 【lucky blow】 nicks you in the side.\n完整句子：[The monster's] {sword|swipe|sword-point|lucky blow} {nicks|scratches|gashes} you in the {side|shoulder|leg|elbow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.0",
+    "original": "nicks",
+    "translation": "割伤",
+    "stage": 1,
+    "context": "例句：[The monster's] sword 【nicks】 you in the side.\n完整句子：[The monster's] {sword|swipe|sword-point|lucky blow} {nicks|scratches|gashes} you in the {side|shoulder|leg|elbow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Nicks:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.1",
+    "original": "scratches",
+    "translation": "划伤",
+    "stage": 1,
+    "context": "例句：[The monster's] sword 【scratches】 you in the side.\n完整句子：[The monster's] {sword|swipe|sword-point|lucky blow} {nicks|scratches|gashes} you in the {side|shoulder|leg|elbow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Nicks:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.2",
+    "original": "gashes",
+    "translation": "砍伤",
+    "stage": 1,
+    "context": "例句：[The monster's] sword 【gashes】 you in the side.\n完整句子：[The monster's] {sword|swipe|sword-point|lucky blow} {nicks|scratches|gashes} you in the {side|shoulder|leg|elbow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Nicks:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.0",
+    "original": "side",
+    "translation": "侧腹",
+    "stage": 1,
+    "context": "例句：[The monster's] sword nicks you in the 【side】.\n完整句子：[The monster's] {sword|swipe|sword-point|lucky blow} {nicks|scratches|gashes} you in the {side|shoulder|leg|elbow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Side:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.1",
+    "original": "shoulder",
+    "translation": "肩膀",
+    "stage": 1,
+    "context": "例句：[The monster's] sword nicks you in the 【shoulder】.\n完整句子：[The monster's] {sword|swipe|sword-point|lucky blow} {nicks|scratches|gashes} you in the {side|shoulder|leg|elbow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Side:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.2",
+    "original": "leg",
+    "translation": "腿",
+    "stage": 1,
+    "context": "例句：[The monster's] sword nicks you in the 【leg】.\n完整句子：[The monster's] {sword|swipe|sword-point|lucky blow} {nicks|scratches|gashes} you in the {side|shoulder|leg|elbow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Side:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.3",
+    "original": "elbow",
+    "translation": "手肘",
+    "stage": 1,
+    "context": "例句：[The monster's] sword nicks you in the 【elbow】.\n完整句子：[The monster's] {sword|swipe|sword-point|lucky blow} {nicks|scratches|gashes} you in the {side|shoulder|leg|elbow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Side:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.defend.0.0",
+    "original": "You adjust your grip and square your shoulders.",
+    "translation": "你调整握剑的姿势，挺起胸膛。",
+    "stage": 1,
+    "context": "例句：【You adjust your grip and square your shoulders.】\n完整句子：You adjust your grip and square your shoulders.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.defend.1.0",
+    "original": "It is like fighting a child.",
+    "translation": "简直就像在打小孩。",
+    "stage": 2,
+    "context": "例句：【It is like fighting a child.】\n完整句子：It is like fighting a child.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0",
+    "original": "You watch his eyes carefully for his next move.",
+    "translation": "你仔细观察他的眼神，预判他的下一步动作。",
+    "stage": 1,
+    "context": "例句：【You watch his eyes carefully for his next move.】\n完整句子：You watch his eyes carefully for his next move.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.defend.3.0",
+    "original": "You breathe out heavily.",
+    "translation": "你沉重地呼出一口气。",
+    "stage": 1,
+    "context": "例句：【You breathe out heavily.】\n完整句子：You breathe out heavily.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.defend.4.0",
+    "original": "Sweat trickles from your brow.",
+    "translation": "汗水从你的额头滴落。",
+    "stage": 1,
+    "context": "例句：【Sweat trickles from your brow.】\n完整句子：Sweat trickles from your brow.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0",
+    "original": "You knock him down, bleeding hard.",
+    "translation": "你将他击倒在地，鲜血狂涌。",
+    "stage": 1,
+    "context": "例句：【You knock him down, bleeding hard.】\n完整句子：You knock him down, bleeding hard.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ staggers and falls, almost stabbing himself with his own sword.",
+    "translation": "⟦TheMonster:01⟧踉跄倒地，差点被自己的剑刺中。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Winces:02⟧ at the ⟦Blow:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Winces:02⟧，在这记⟦Blow:03⟧之下。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Winces:02⟧ = {winces|yelps|hisses}\n⟦Blow:03⟧ = {blow|impact}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "winces",
+    "translation": "疼得一阵抽搐",
+    "stage": 1,
+    "context": "例句：[The monster] 【winces】 at the blow.\n完整句子：[The monster] {winces|yelps|hisses} at the {blow|impact}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Winces:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "yelps",
+    "translation": "发出一声惨叫",
+    "stage": 1,
+    "context": "例句：[The monster] 【yelps】 at the blow.\n完整句子：[The monster] {winces|yelps|hisses} at the {blow|impact}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Winces:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2",
+    "original": "hisses",
+    "translation": "疼得倒吸冷气",
+    "stage": 1,
+    "context": "例句：[The monster] 【hisses】 at the blow.\n完整句子：[The monster] {winces|yelps|hisses} at the {blow|impact}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Winces:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "blow",
+    "translation": "重击",
+    "stage": 1,
+    "context": "例句：[The monster] winces at the 【blow】.\n完整句子：[The monster] {winces|yelps|hisses} at the {blow|impact}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Blow:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.1",
+    "original": "impact",
+    "translation": "冲击",
+    "stage": 1,
+    "context": "例句：[The monster] winces at the 【impact】.\n完整句子：[The monster] {winces|yelps|hisses} at the {blow|impact}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Blow:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__",
+    "original": "Blood ⟦Leaks:01⟧ ⟦Down:02⟧ ⟦TheMonsterS:03⟧ ⟦Legs:04⟧.",
+    "translation": "鲜血⟦Leaks:01⟧⟦Down:02⟧⟦TheMonsterS:03⟧⟦Legs:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Leaks:01⟧ = {leaks|seeps}\n⟦Down:02⟧ = {down|across}\n⟦TheMonsterS:03⟧ = [the monster's]\n⟦Legs:04⟧ = {legs|hair|filthy tunic}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.0",
+    "original": "leaks",
+    "translation": "流淌而下",
+    "stage": 1,
+    "context": "例句：Blood 【leaks】 down [the monster's] legs.\n完整句子：Blood {leaks|seeps} {down|across} [the monster's] {legs|hair|filthy tunic}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Leaks:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.1",
+    "original": "seeps",
+    "translation": "缓缓渗出",
+    "stage": 1,
+    "context": "例句：Blood 【seeps】 down [the monster's] legs.\n完整句子：Blood {leaks|seeps} {down|across} [the monster's] {legs|hair|filthy tunic}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Leaks:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.0",
+    "original": "down",
+    "translation": "，顺着身躯流下，浸染了",
+    "stage": 1,
+    "context": "例句：Blood leaks 【down】 [the monster's] legs.\n完整句子：Blood {leaks|seeps} {down|across} [the monster's] {legs|hair|filthy tunic}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Down:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.1",
+    "original": "across",
+    "translation": "，向着四处蔓延，浸染了",
+    "stage": 1,
+    "context": "例句：Blood leaks 【across】 [the monster's] legs.\n完整句子：Blood {leaks|seeps} {down|across} [the monster's] {legs|hair|filthy tunic}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Down:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.7.cycle.0",
+    "original": "legs",
+    "translation": "双腿",
+    "stage": 1,
+    "context": "例句：Blood leaks down [the monster's] 【legs】.\n完整句子：Blood {leaks|seeps} {down|across} [the monster's] {legs|hair|filthy tunic}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Legs:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.7.cycle.1",
+    "original": "hair",
+    "translation": "乱发",
+    "stage": 1,
+    "context": "例句：Blood leaks down [the monster's] 【hair】.\n完整句子：Blood {leaks|seeps} {down|across} [the monster's] {legs|hair|filthy tunic}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Legs:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.7.cycle.2",
+    "original": "filthy tunic",
+    "translation": "那件污秽的罩衫",
+    "stage": 1,
+    "context": "例句：Blood leaks down [the monster's] 【filthy tunic】.\n完整句子：Blood {leaks|seeps} {down|across} [the monster's] {legs|hair|filthy tunic}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Legs:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__",
+    "original": "You catch ⟦TheMonster:01⟧ a ⟦Slight:02⟧ ⟦Nick:03⟧. ⟦BloodSpringsToThe:04⟧",
+    "translation": "你在⟦TheMonster:01⟧身上留下了一道⟦Slight:02⟧⟦Nick:03⟧。⟦BloodSpringsToThe:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦Slight:02⟧ = {slight|tiny|minor}\n⟦Nick:03⟧ = {nick|cut|gash}\n⟦BloodSpringsToThe:04⟧ = {Blood springs to the surface of his clothing.|∅}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.0",
+    "original": "slight",
+    "translation": "轻微的",
+    "stage": 1,
+    "context": "例句：You catch [the monster] a 【slight】 nick. Blood springs to the surface of his clothing.\n完整句子：You catch [the monster] a {slight|tiny|minor} {nick|cut|gash}. {Blood springs to the surface of his clothing.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Slight:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.1",
+    "original": "tiny",
+    "translation": "微小的",
+    "stage": 1,
+    "context": "例句：You catch [the monster] a 【tiny】 nick. Blood springs to the surface of his clothing.\n完整句子：You catch [the monster] a {slight|tiny|minor} {nick|cut|gash}. {Blood springs to the surface of his clothing.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Slight:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.2",
+    "original": "minor",
+    "translation": "不大的",
+    "stage": 1,
+    "context": "例句：You catch [the monster] a 【minor】 nick. Blood springs to the surface of his clothing.\n完整句子：You catch [the monster] a {slight|tiny|minor} {nick|cut|gash}. {Blood springs to the surface of his clothing.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Slight:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.0",
+    "original": "nick",
+    "translation": "划痕",
+    "stage": 1,
+    "context": "例句：You catch [the monster] a slight 【nick】. Blood springs to the surface of his clothing.\n完整句子：You catch [the monster] a {slight|tiny|minor} {nick|cut|gash}. {Blood springs to the surface of his clothing.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Nick:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.1",
+    "original": "cut",
+    "translation": "伤口",
+    "stage": 1,
+    "context": "例句：You catch [the monster] a slight 【cut】. Blood springs to the surface of his clothing.\n完整句子：You catch [the monster] a {slight|tiny|minor} {nick|cut|gash}. {Blood springs to the surface of his clothing.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Nick:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.2",
+    "original": "gash",
+    "translation": "裂口",
+    "stage": 1,
+    "context": "例句：You catch [the monster] a slight 【gash】. Blood springs to the surface of his clothing.\n完整句子：You catch [the monster] a {slight|tiny|minor} {nick|cut|gash}. {Blood springs to the surface of his clothing.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Nick:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7.sequence.0",
+    "original": "Blood springs to the surface of his clothing.",
+    "translation": "鲜血顿时涌出了他的衣衫。",
+    "stage": 1,
+    "context": "例句：You catch [the monster] a slight nick. 【Blood springs to the surface of his clothing.】\n完整句子：You catch [the monster] a {slight|tiny|minor} {nick|cut|gash}. {Blood springs to the surface of his clothing.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦BloodSpringsToThe:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Deflects:02⟧ the blow, mostly ⟦ByLuck:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Deflects:02⟧了这一击，多半是⟦ByLuck:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Deflects:02⟧ = {deflects|turns|parries}\n⟦ByLuck:03⟧ = {by luck|on instinct|by sheer fortune}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.0",
+    "original": "deflects",
+    "translation": "格挡开",
+    "stage": 1,
+    "context": "例句：[The monster] 【deflects】 the blow, mostly by luck.\n完整句子：[The monster] {deflects|turns|parries} the blow, mostly {by luck|on instinct|by sheer fortune}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Deflects:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.1",
+    "original": "turns",
+    "translation": "扭转",
+    "stage": 1,
+    "context": "例句：[The monster] 【turns】 the blow, mostly by luck.\n完整句子：[The monster] {deflects|turns|parries} the blow, mostly {by luck|on instinct|by sheer fortune}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Deflects:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.2",
+    "original": "parries",
+    "translation": "招架住",
+    "stage": 1,
+    "context": "例句：[The monster] 【parries】 the blow, mostly by luck.\n完整句子：[The monster] {deflects|turns|parries} the blow, mostly {by luck|on instinct|by sheer fortune}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Deflects:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0",
+    "original": "by luck",
+    "translation": "靠运气",
+    "stage": 1,
+    "context": "例句：[The monster] deflects the blow, mostly 【by luck】.\n完整句子：[The monster] {deflects|turns|parries} the blow, mostly {by luck|on instinct|by sheer fortune}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ByLuck:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.1",
+    "original": "on instinct",
+    "translation": "出于本能",
+    "stage": 1,
+    "context": "例句：[The monster] deflects the blow, mostly 【on instinct】.\n完整句子：[The monster] {deflects|turns|parries} the blow, mostly {by luck|on instinct|by sheer fortune}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ByLuck:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.2",
+    "original": "by sheer fortune",
+    "translation": "全凭侥幸",
+    "stage": 1,
+    "context": "例句：[The monster] deflects the blow, mostly 【by sheer fortune】.\n完整句子：[The monster] {deflects|turns|parries} the blow, mostly {by luck|on instinct|by sheer fortune}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ByLuck:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ starts ⟦Yelling:02⟧ and ⟦Shouting:03⟧.",
+    "translation": "⟦TheMonster:01⟧开始⟦Yelling:02⟧，⟦Shouting:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Yelling:02⟧ = {yelling|screaming|wailing}\n⟦Shouting:03⟧ = {shouting|cursing at you|gnashing his teeth|panting for breath|swearing}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0",
+    "original": "yelling",
+    "translation": "放声狂吼",
+    "stage": 1,
+    "context": "例句：[The monster] starts 【yelling】 and shouting.\n完整句子：[The monster] starts {yelling|screaming|wailing} and {shouting|cursing at you|gnashing his teeth|panting for breath|swearing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Yelling:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1",
+    "original": "screaming",
+    "translation": "尖叫嘶吼",
+    "stage": 1,
+    "context": "例句：[The monster] starts 【screaming】 and shouting.\n完整句子：[The monster] starts {yelling|screaming|wailing} and {shouting|cursing at you|gnashing his teeth|panting for breath|swearing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Yelling:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2",
+    "original": "wailing",
+    "translation": "悲鸣哀号",
+    "stage": 1,
+    "context": "例句：[The monster] starts 【wailing】 and shouting.\n完整句子：[The monster] starts {yelling|screaming|wailing} and {shouting|cursing at you|gnashing his teeth|panting for breath|swearing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Yelling:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0",
+    "original": "shouting",
+    "translation": "声嘶力竭地咆哮起来",
+    "stage": 1,
+    "context": "例句：[The monster] starts yelling and 【shouting】.\n完整句子：[The monster] starts {yelling|screaming|wailing} and {shouting|cursing at you|gnashing his teeth|panting for breath|swearing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Shouting:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1",
+    "original": "cursing at you",
+    "translation": "对着你发出恶毒的咒骂",
+    "stage": 1,
+    "context": "例句：[The monster] starts yelling and 【cursing at you】.\n完整句子：[The monster] starts {yelling|screaming|wailing} and {shouting|cursing at you|gnashing his teeth|panting for breath|swearing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Shouting:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.2",
+    "original": "gnashing his teeth",
+    "translation": "把那口烂牙咬得咯咯作响",
+    "stage": 1,
+    "context": "例句：[The monster] starts yelling and 【gnashing his teeth】.\n完整句子：[The monster] starts {yelling|screaming|wailing} and {shouting|cursing at you|gnashing his teeth|panting for breath|swearing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Shouting:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.3",
+    "original": "panting for breath",
+    "translation": "剧烈地喘动着粗气",
+    "stage": 1,
+    "context": "例句：[The monster] starts yelling and 【panting for breath】.\n完整句子：[The monster] starts {yelling|screaming|wailing} and {shouting|cursing at you|gnashing his teeth|panting for breath|swearing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Shouting:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.4",
+    "original": "swearing",
+    "translation": "吐出一连串不堪入耳的秽语",
+    "stage": 1,
+    "context": "例句：[The monster] starts yelling and 【swearing】.\n完整句子：[The monster] starts {yelling|screaming|wailing} and {shouting|cursing at you|gnashing his teeth|panting for breath|swearing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Shouting:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ shifts ⟦HisGrip:02⟧ on his ⟦UselessLittle:03⟧ sword.",
+    "translation": "⟦TheMonster:01⟧调整了手上的握法⟦HisGrip:02⟧那柄毫无用处⟦UselessLittle:03⟧的佩剑。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦HisGrip:02⟧ = {his grip|his clutch|his hold}\n⟦UselessLittle:03⟧ = {∅|useless little|∅|pathetic little}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "his grip",
+    "translation": "紧了紧指间的力道",
+    "stage": 1,
+    "context": "例句：[The monster] shifts 【his grip】 on his useless little sword.\n完整句子：[The monster] shifts {his grip|his clutch|his hold} on his {∅|useless little|∅|pathetic little} sword.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦HisGrip:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "his clutch",
+    "translation": "变换了持剑的姿势",
+    "stage": 1,
+    "context": "例句：[The monster] shifts 【his clutch】 on his useless little sword.\n完整句子：[The monster] shifts {his grip|his clutch|his hold} on his {∅|useless little|∅|pathetic little} sword.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦HisGrip:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2",
+    "original": "his hold",
+    "translation": "，重新握稳了他",
+    "stage": 1,
+    "context": "例句：[The monster] shifts 【his hold】 on his useless little sword.\n完整句子：[The monster] shifts {his grip|his clutch|his hold} on his {∅|useless little|∅|pathetic little} sword.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦HisGrip:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.sequence.1",
+    "original": "useless little",
+    "translation": "那柄寒碜",
+    "stage": 1,
+    "context": "例句：[The monster] shifts his grip on his 【useless little】 sword.\n完整句子：[The monster] shifts {his grip|his clutch|his hold} on his {∅|useless little|∅|pathetic little} sword.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦UselessLittle:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.sequence.3",
+    "original": "pathetic little",
+    "translation": "那柄小小",
+    "stage": 1,
+    "context": "例句：[The monster] shifts his grip on his 【pathetic little】 sword.\n完整句子：[The monster] shifts {his grip|his clutch|his hold} on his {∅|useless little|∅|pathetic little} sword.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦UselessLittle:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ turns his little sword sideways⟦TryingToRememberHow:02⟧.",
+    "translation": "⟦TheMonster:01⟧将短剑横了过来⟦TryingToRememberHow:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦TryingToRememberHow:02⟧ = {, trying to remember how he was schooled|∅}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.sequence.0",
+    "original": ", trying to remember how he was schooled",
+    "translation": "，试图回想他学过的剑招",
+    "stage": 1,
+    "context": "例句：[The monster] turns his little sword sideways【, trying to remember how he was schooled】.\n完整句子：[The monster] turns his little sword sideways{, trying to remember how he was schooled|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦TryingToRememberHow:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Steps:02⟧ ⟦Back:03⟧ ⟦Quickly:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Steps:02⟧⟦Back:03⟧⟦Quickly:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Steps:02⟧ = {steps|shifts|moves}\n⟦Back:03⟧ = {back|away|from you|out of reach}\n⟦Quickly:04⟧ = {∅|quickly|fast|∅|in swift steps}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "steps",
+    "translation": "挪动步伐",
+    "stage": 1,
+    "context": "例句：[The monster] 【steps】 back quickly.\n完整句子：[The monster] {steps|shifts|moves} {back|away|from you|out of reach} {∅|quickly|fast|∅|in swift steps}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Steps:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "shifts",
+    "translation": "偏移身位",
+    "stage": 1,
+    "context": "例句：[The monster] 【shifts】 back quickly.\n完整句子：[The monster] {steps|shifts|moves} {back|away|from you|out of reach} {∅|quickly|fast|∅|in swift steps}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Steps:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2",
+    "original": "moves",
+    "translation": "移动脚步",
+    "stage": 1,
+    "context": "例句：[The monster] 【moves】 back quickly.\n完整句子：[The monster] {steps|shifts|moves} {back|away|from you|out of reach} {∅|quickly|fast|∅|in swift steps}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Steps:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0",
+    "original": "back",
+    "translation": "向后撤去",
+    "stage": 1,
+    "context": "例句：[The monster] steps 【back】 quickly.\n完整句子：[The monster] {steps|shifts|moves} {back|away|from you|out of reach} {∅|quickly|fast|∅|in swift steps}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Back:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1",
+    "original": "away",
+    "translation": "离你而去",
+    "stage": 1,
+    "context": "例句：[The monster] steps 【away】 quickly.\n完整句子：[The monster] {steps|shifts|moves} {back|away|from you|out of reach} {∅|quickly|fast|∅|in swift steps}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Back:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.2",
+    "original": "from you",
+    "translation": "拉开与你的距离",
+    "stage": 1,
+    "context": "例句：[The monster] steps 【from you】 quickly.\n完整句子：[The monster] {steps|shifts|moves} {back|away|from you|out of reach} {∅|quickly|fast|∅|in swift steps}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Back:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.3",
+    "original": "out of reach",
+    "translation": "直至脱离你的攻击范围",
+    "stage": 1,
+    "context": "例句：[The monster] steps 【out of reach】 quickly.\n完整句子：[The monster] {steps|shifts|moves} {back|away|from you|out of reach} {∅|quickly|fast|∅|in swift steps}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Back:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.1",
+    "original": "quickly",
+    "translation": "，动作轻快迅疾",
+    "stage": 1,
+    "context": "例句：[The monster] steps back 【quickly】.\n完整句子：[The monster] {steps|shifts|moves} {back|away|from you|out of reach} {∅|quickly|fast|∅|in swift steps}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Quickly:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.2",
+    "original": "fast",
+    "translation": "，速度飞快",
+    "stage": 1,
+    "context": "例句：[The monster] steps back 【fast】.\n完整句子：[The monster] {steps|shifts|moves} {back|away|from you|out of reach} {∅|quickly|fast|∅|in swift steps}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Quickly:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.4",
+    "original": "in swift steps",
+    "translation": "，步伐敏捷",
+    "stage": 1,
+    "context": "例句：[The monster] steps back 【in swift steps】.\n完整句子：[The monster] {steps|shifts|moves} {back|away|from you|out of reach} {∅|quickly|fast|∅|in swift steps}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Quickly:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonsterS:01⟧ ⟦Sword:02⟧ is shaking. ",
+    "translation": "⟦TheMonsterS:01⟧⟦Sword:02⟧在颤抖。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterS:01⟧ = [The monster's]\n⟦Sword:02⟧ = {sword|sword-point}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0",
+    "original": "sword",
+    "translation": "剑",
+    "stage": 1,
+    "context": "例句：[The monster's] 【sword】 is shaking. \n完整句子：[The monster's] {sword|sword-point} is shaking. \n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1",
+    "original": "sword-point",
+    "translation": "剑尖",
+    "stage": 1,
+    "context": "例句：[The monster's] 【sword-point】 is shaking. \n完整句子：[The monster's] {sword|sword-point} is shaking. \n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ is quivering ⟦InHisBoots:02⟧.",
+    "translation": "⟦TheMonster:01⟧早已吓得⟦InHisBoots:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦InHisBoots:02⟧ = {in his boots|where he stands|as he watches you}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0",
+    "original": "in his boots",
+    "translation": "瑟瑟发抖",
+    "stage": 1,
+    "context": "例句：[The monster] is quivering 【in his boots】.\n完整句子：[The monster] is quivering {in his boots|where he stands|as he watches you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦InHisBoots:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1",
+    "original": "where he stands",
+    "translation": "僵立在原地战栗不止",
+    "stage": 1,
+    "context": "例句：[The monster] is quivering 【where he stands】.\n完整句子：[The monster] is quivering {in his boots|where he stands|as he watches you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦InHisBoots:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.2",
+    "original": "as he watches you",
+    "translation": "浑身战栗，只敢偷偷看你",
+    "stage": 1,
+    "context": "例句：[The monster] is quivering 【as he watches you】.\n完整句子：[The monster] is quivering {in his boots|where he stands|as he watches you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦InHisBoots:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.2.0.__template__",
+    "original": "⟦TheMonster:01⟧'s eyes are ⟦Wide:02⟧ with fear.",
+    "translation": "⟦TheMonster:01⟧恐惧得⟦Wide:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Wide:02⟧ = {wide|large as twin new moons}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.2.0.2.cycle.0",
+    "original": "wide",
+    "translation": "双眼圆睁",
+    "stage": 1,
+    "context": "例句：[The monster]'s eyes are 【wide】 with fear.\n完整句子：[The monster]'s eyes are {wide|large as twin new moons} with fear.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.2.0.__template__\n所属槽位：⟦Wide:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.2.0.2.cycle.1",
+    "original": "large as twin new moons",
+    "translation": "眼白尽显，如两轮弯月",
+    "stage": 2,
+    "context": "例句：[The monster]'s eyes are 【large as twin new moons】 with fear.\n完整句子：[The monster]'s eyes are {wide|large as twin new moons} with fear.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-bandit_extract.csv.json::Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.2.0.__template__\n所属槽位：⟦Wide:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.strong.0.0.1.else.__template__",
+    "original": "⟦ButThereIsReal:01⟧",
+    "translation": "⟦ButThereIsReal:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ButThereIsReal:01⟧ = {, but there is real strength behind his flailing!|{. The clash is mighty!|, and crash against his defences.}}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.else.__template__",
+    "original": "⟦TheClashIsMighty:01⟧",
+    "translation": "⟦TheClashIsMighty:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheClashIsMighty:01⟧ = {. The clash is mighty!|, and crash against his defences.}"
+  }
+]

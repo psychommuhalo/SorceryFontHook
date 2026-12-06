@@ -1,0 +1,12 @@
+#include "launcher_manager_resource_ids.h"
+
+IDI_SFH_APP_ICON        ICON    "manager_assets/app_icon.ico"
+
+IDR_SFH_SP1_LEFT        RCDATA  "manager_assets/sp1_left.jpg"
+IDR_SFH_SP2_LEFT        RCDATA  "manager_assets/sp2_left.jpg"
+IDR_SFH_SP2_RIGHT       RCDATA  "manager_assets/sp2_right.jpg"
+IDR_SFH_LEAF_RIGHT      RCDATA  "manager_assets/leaf_right.png"
+IDR_SFH_PREVIEW_RIGHT   RCDATA  "manager_assets/preview_right.png"
+
+IDR_SFH_FONT_BODY       RCDATA  "manager_assets/sfh_ui_body.ttf"
+IDR_SFH_FONT_ITALIC     RCDATA  "manager_assets/sfh_ui_italic.ttf"

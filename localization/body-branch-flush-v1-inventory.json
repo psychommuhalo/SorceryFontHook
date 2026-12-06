@@ -1,0 +1,3854 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "accepted": 7,
+    "excluded": 378
+  },
+  "accepted": [
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par356/stitches/intro/content",
+      "window": [
+        1,
+        4
+      ],
+      "source_fingerprint": "910a57b598c91e94c378bf38d1a09a2348f9aac4e1378c44e2c72b7fd47bdcea"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/sendtheruffian/stitches/threat/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "fed64663669522c7c069c6d9a4216e2985054056f009baa54d4a321de775d0ab"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/by_arch_to_barracks/stitches/draw/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "596586660404346ea1f40b9559ca5942c8d9907279533c1bbf3d8b9a49a1f2c4"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/fire_gate_chat/stitches/__default_paragraph_11/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "9090f5ee6a401b8a8d0d51c54759cadff9c3087c84c21234a611819913801e33"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/get_past_council_guard_TEL/stitches/openit/content",
+      "window": [
+        0,
+        6
+      ],
+      "source_fingerprint": "ab537d94267f460b9878bb24a3c01bdf8b6964f03d87ed467e43c95c01a535c0"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par206/stitches/run/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "a3f46bc00a28997ca9bead5a70bc6e3e5a7af81d1ed6c5f425626deaad17e97d"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/run_from_cell/stitches/goodplan/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "9090f5ee6a401b8a8d0d51c54759cadff9c3087c84c21234a611819913801e33"
+    }
+  ],
+  "excluded": [
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/approach_elvin/stitches/toground/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "d6dd49b04faea60f159f9101af729a5a093a6a873cd4e1afd4b244347f313344",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/at_bridge_past_village/stitches/nogold/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "eef36374817625e04a09085fa28082ea8cf8998de03c1e3fd8244535f7803930",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/at_par144/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "f13d14229b802560e47d6d72f01a00bf64e5e7873b75451a56a4cfe2b2aadc77",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/at_the_gate/stitches/__default_paragraph_0/content",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "93adfad291e8c30a104997715d74b540ddf381842f084ca19eade2ea68123cc7",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/birStage2/stitches/askwater/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "44d607132c440ef1f94ecda17bfa11996cf632ec3a168b7131df06ec175aac63",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/black_lotus_NIF/stitches/walking/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "6382e14ed1809c69b2a28bdbb6e33a59302dffeda2b80e6cf3b1b291fb3d97b3",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/buy_axe/stitches/haggle/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "8e37f3706d555f13d863b6e0541d3897611e23d5dafe7348562a8072c608536d",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/buy_axe/stitches/intro/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "54d47ed9f42329a58ec4231e530aaaa7161d03dc5aad2145f61aedf9cf35f8b3",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/buy_broadsword/stitches/intro/content",
+      "window": [
+        6,
+        8
+      ],
+      "source_fingerprint": "54d47ed9f42329a58ec4231e530aaaa7161d03dc5aad2145f61aedf9cf35f8b3",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/buy_jewel/stitches/nouse/content",
+      "window": [
+        1,
+        5
+      ],
+      "source_fingerprint": "3a1c5bb1c02a162f489ace9ce20a4092ccfb15e3f0b0ad1f71473299f677418b",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/buy_jewel/stitches/nouse/content/4/otherwise",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "3eaa98ea2d9e59fdede4cb65dcdfbf5251e337dd865923fe4f1af3dececc1dec",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/buy_pipe/stitches/intro/content",
+      "window": [
+        2,
+        5
+      ],
+      "source_fingerprint": "abd93080450023eafdf500aa09ead9ace3454f14022380819cbbac1ed21d74d6",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/buy_potion/stitches/intro/content",
+      "window": [
+        2,
+        6
+      ],
+      "source_fingerprint": "ecc09d82f588ee124566d06a7257aaaa21b753723713bfdae13c33e6c2e98ccc",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/buy_teeth/stitches/intro/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "9240b00861eb5dedc871382ee1aca06f6d466a45bf125611ac8316106f33e506",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/cantopani_magic_SIX",
+      "window": [
+        1,
+        6
+      ],
+      "source_fingerprint": "f84d6c1183bbc69dfb24f4c9936803971f4c7fc454f6b897958c5d65f007d323",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/cavewomantalk/stitches/help/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "53331ec261c2386c99d8ba38ab5a366199038c7e22124b3a5ff8a3bdf084c2e5",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/d2fdead/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "2dcdb17df3b3630f2011a62435f8913ccecb2d1a17156a48c0185ebffa0de2ed",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/drop_off_rope_bridge/stitches/run4/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "d6dd49b04faea60f159f9101af729a5a093a6a873cd4e1afd4b244347f313344",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/endofBook/stitches/two/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "8bc53dd6c694c418df82c8e2c0838b102a1412855404f1ac858d965878ec6a67",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/escape_entirely",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "f1f920a1db3365b4cfed3ae1e9beb55467ac4b92800c7d2ab5425ba42e1b96ce",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/escape_entirely",
+      "window": [
+        3,
+        6
+      ],
+      "source_fingerprint": "a2daed45ac54dc9d4daccb3165e4850f89627d8c81f397e50ce515c26a7ecda3",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/get_book/stitches/__default_paragraph_5/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "45a2dadb89b00dc4a223bc31a4da482915eda2586c36f9c38a601d67ae31ce54",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/go_alone",
+      "window": [
+        5,
+        12
+      ],
+      "source_fingerprint": "ffa8910ccb03e16af4a119455252e2f29d03cede67c130f26c9844a0398f5814",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/leave_alehouse/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/leave_alehouse/stitches/nowwhat/content/0/then",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "9278a6a8c74d44d259a89d42e8b7065eebeb1e5d855ec1d347ca62cb5b26e640",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/leave_merchant_cantopani/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "0343f6d69357750dc8da59f8bd59b37d051e4bccaa639ad4cd853d37863b0cd8",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/manticore_MUD/stitches/right/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "53331ec261c2386c99d8ba38ab5a366199038c7e22124b3a5ff8a3bdf084c2e5",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/maze1/stitches/fallen/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "f551c46327b4aa17506abf426e133e653c599815785dc950e9aed2101101b34c",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/maze1/stitches/right/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "a2b2460c9d744892b607979496f2e09a80b7246ad6c5ab62524837e9b71ab961",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/maze1/stitches/straight/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "9da75e8516089436cbefc625c063bdda84f33032d6848f07218427aa06a37cf3",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/off_to_khare/stitches/onwards/content",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "0bfec1a7eb1a93c09b96f99b583d374518b45014dadce43c1e120052425e7577",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par102/stitches/back/content/0/then",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "6ca7ccb4e669601cfa3a5d87acca5624a0d30d7fd9b379d513b19f2c1cd1b1f2",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par102/stitches/haggle/content",
+      "window": [
+        1,
+        6
+      ],
+      "source_fingerprint": "b6c808204f50072bb7a5483ea76c05dd1c5d20f87e9d2e55ab6e15d6d1a97426",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par102/stitches/push_past/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "4bf4d98904319c40baea70bef8ce3b90ca15b2fbea13f6db57be91d67741f589",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par102_NIF",
+      "window": [
+        6,
+        8
+      ],
+      "source_fingerprint": "4b290bf1e5e0e4cc1e99acf4bda4cdc74fcf6925a9418aeb11ae12bd3390bc42",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par102_SAP/stitches/clear/content",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "58d15469ec1f4c0e1db03085e37440ecb5b31563fd182e8fdeb8c62c0ef2f64a",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par104/stitches/chase/content",
+      "window": [
+        8,
+        11
+      ],
+      "source_fingerprint": "956a3123967150701bd34cc79cd739f70aa3b61a7ba3baf9f75b217a74a8df3c",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par106_on/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "2c100d8e1e2c82bec19428a9929da4725eb5eae702a96620ce4ea7f84ca89716",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par108/stitches/intro/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "ac4a0a412c75467308b938e1b092359baf8e7bc1c6a5829679b51903fb265b0d",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par108/stitches/sleep/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "78d181032f1060b72486980d28ad64f44c3002b5f257f252e23f879f69f73f51",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par10_onwards/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "7583f38dcd344d8dd03318ade3142925a0f38526309dab6f4ffe28955922e4f6",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par113/stitches/foe/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "36b9c9678b3a81e5f355a5e43ee0fc8c4b4bab8cbe16fb0f953de02ca68bf862",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par113/stitches/rest/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "6d6746b3faf1989f5e08f231d1b4b8c4542d23b673884ae0d5b83ad202cd70b8",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par114/stitches/__default_paragraph_6/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "53331ec261c2386c99d8ba38ab5a366199038c7e22124b3a5ff8a3bdf084c2e5",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par117/stitches/fight/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "ced8a0dc9b5282c448cc097161298bb0240f053b38cfa96ce63372b43f9f40e0",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par128/stitches/intro/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "04f2b635f0981ef243eb344da6c954bec0aa114f6d6dc83521217e8ba7e210db",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par131backstory/stitches/five_minutes/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "55bcbca06fe347a71441e2af2bdb1f099b4c0f738d38fee012fb456f8a86d9eb",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par131backstory/stitches/intro/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "6d303abd56c9475a269a11531ea0e4c4ee331c302e9d759ecf4fb34bb262c395",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par132/stitches/spell/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "92eee7b696aa29d9c8c3a2ce677c0bed0f15a51e1a34d00df1df1045d294b6a5",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par134_on/stitches/intro/content",
+      "window": [
+        1,
+        5
+      ],
+      "source_fingerprint": "6617977a4b929b4d911908b072000c4432ba5b9b50837cb487f7a380cb560855",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par135_nomagic/stitches/do/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "a3288195777d3ba5f6fb3dc4391a3087c3fbd925f14e41e183874705825772bc",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par142/stitches/leave/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "3656b3145253d2ed93adca6027917d7f6c1f8809ec4556bb04a0f870dca424e5",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par146/stitches/intro/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "309fe190f481eb985843d40768a5c56bef9728c1e193b5fd7c0030f904d7382b",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par157/stitches/intro/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "0fd41b0497736dea57b1f519dc01a61375a92e9a2948a31f75796cc514422a3f",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par157/stitches/intro/content",
+      "window": [
+        6,
+        8
+      ],
+      "source_fingerprint": "07453db8ae3649816e5e5ee0a3e0cf139e1b320b77d457e0ab3fe6b3c2df0176",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par158nif/stitches/intro/content",
+      "window": [
+        1,
+        4
+      ],
+      "source_fingerprint": "d7a61a8fd1088ecb77b3aa1536f99f66101da1f196b46c9c98b00dce80237be7",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par161/stitches/room/content",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "38affc8204fa56ac19ca6c69c24d39004c34e04a58080e8c07d75ad372ba6f7c",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par161/stitches/today/content",
+      "window": [
+        2,
+        5
+      ],
+      "source_fingerprint": "8c6511937a70d06f4668b99c3c1edf0eab0c5c14f98fdc5ae58124411c58fcfc",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par169/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "2dcdb17df3b3630f2011a62435f8913ccecb2d1a17156a48c0185ebffa0de2ed",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par173/stitches/intro/content",
+      "window": [
+        2,
+        6
+      ],
+      "source_fingerprint": "bd8470e95d32a3404fae819bb74e4fe0b71553b9db8cd1a1ebcf89f2087aaf2a",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par177/stitches/search/content",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "3b5bb1159bfcf123dd29f58133fa7570099394c086be1df160d8532e4a42808a",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par186/stitches/search/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "8222421f8d3d701492a534d99c4d5f7511f3038e04f9487c0ffba12c077f3c63",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par187/stitches/__default_paragraph_0/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "a6d1fd931169a42948af8dfc5d91ebf931485ccf626f636e5d4cacedfe75e4c3",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par197/stitches/feel/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "a2b2460c9d744892b607979496f2e09a80b7246ad6c5ab62524837e9b71ab961",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par198/stitches/intro/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "18bc25e824706e9ff0f74dfa44d94f94d790d4a4bb7c9c403bc5bbbd6957a83d",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par1hub/stitches/top/content/0/sequence/0",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "f551c46327b4aa17506abf426e133e653c599815785dc950e9aed2101101b34c",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par201/stitches/work_faster/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "b71ab2353905aa29e8d558a6f751243e3ba7ad9b321c10af6649d31450990de4",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par203/stitches/fight/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "9e5b8f4304c05ae430b4d189aff82438a03a26e7a086ea0a966c6548386548ba",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par204/stitches/at/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "6e16c50fd178a60578cf232ba1401970f7a5de67ef5ef15d708f8ee1173769b0",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par204/stitches/at/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "cf968e2a1620e7538ddb90cd5b256933ca6f8d0889d6e4ba5b858ff8db71a2a6",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par204/stitches/at/content",
+      "window": [
+        8,
+        11
+      ],
+      "source_fingerprint": "ade4d694f0ad11582750100894673681509a0e633f733d097e2f3a18bfe35b48",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par21/stitches/headdown/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "2169863c97464efaae20e6feef9eaf179b7184ee89eeab6f084cd38d89cc5a6f",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par217/stitches/fight_third/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "bd325467a4dba479e517e0cb551d68c9042443dc737ccba5ef2d7be9430365ff",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par217/stitches/next_up/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par221/stitches/leave/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "759ead1912e91e5d8c55e4c8a1caececee5c2d6fbb7e6b8ab695350c94a06ca6",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par224/stitches/through_night/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "0efa9994ce01e9e131746ea28f3ff8bb9338a18e18e48121af769b03e09d44a2",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par226/stitches/none/content",
+      "window": [
+        2,
+        6
+      ],
+      "source_fingerprint": "3d33ef23dd8a3875dd70e3a09e931fb823354589093002792f706126ac55e784",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par228/stitches/charge/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par23/stitches/avoid/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "2c63cc72f6870936f46756b19faef0099d86bdfe73fc374618b411d97bbd79c4",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par230/stitches/nogold/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "1fc2ec5bfca08112f046a0a4c8810aa866520dad64dc62d7206bccf28bc9c410",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par231_onwards/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "08821ec8c9d8188e844c0252c830f3869a64cdabe8b97c361c15439e4fca5972",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par233/stitches/__default_paragraph_9/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "f04f068d3e2a2d1b997fff4c1ce8635aabae7b7ef8ba5586dc04847b96ca1ef9",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par233/stitches/__default_paragraph_9/content/3/otherwise",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "2d9d974d2fae081249eae82c76aee59e39a500c088777f2031a757446b6a3bdc",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par247/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par25/stitches/intro/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "53331ec261c2386c99d8ba38ab5a366199038c7e22124b3a5ff8a3bdf084c2e5",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par257/stitches/strike/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "16385d7d6128ebf9349707040d0725578a34151fb8909bef200aaa3bededa322",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par258/stitches/close/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par260/stitches/swim/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "23f6b7740697ad93371178bd446bfe6d9d59fb7685e3ffc9a773e5519be08973",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par267/stitches/intro/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "26dc58f8d66de8958d58c184797afb55cb6538de0ed66ef2817849d27a76490a",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par270/stitches/keep_climbing/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "d6dd49b04faea60f159f9101af729a5a093a6a873cd4e1afd4b244347f313344",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par278",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "eb2ac3f8cc43c4e19198fcd3827451f6e217482804fed62da1f3d3530ddc99a5",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par280/stitches/top/content/0/sequence/4",
+      "window": [
+        0,
+        3
+      ],
+      "source_fingerprint": "8a79a09c4fd2a8052ef55aaa89b845c3c4df4057ea71a15891c3c701a2a875df",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par283/stitches/intro/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "0fd41b0497736dea57b1f519dc01a61375a92e9a2948a31f75796cc514422a3f",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par307",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "e09364d759415980166b56401ba7cc9a6bae2d35d2d19eb82aa316c02ef1507b",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par32/stitches/while/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "b3f6ad1976d6c6992d7c23693aa36944c03f25754c7a97c988552837c0fc6355",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par33/stitches/fee/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "9cd9f57e680097bd73eabcf06bc018518565bcb234e1d3d85362ab18399cd0ee",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par369/stitches/watch/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "fc75587d5eadf1c606cc15d29878b2341a327d6df7dbb3ac1dd599c1621012d8",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par390/stitches/onward/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "e507322ca4acd5afa2df51f7605232a274a9867bd7e8aa9b9211906a84f3de27",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par420_ZAP/stitches/struck/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "b927dc198ea435e9abf0adead11ae53e516d2b980e90ee97594c46979b873cc5",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par425/stitches/cast/content",
+      "window": [
+        7,
+        10
+      ],
+      "source_fingerprint": "e9199d3a9a71b5bcff735df9896844e9fea95a6f1534c3f4a2c3e317d83ef548",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par47/stitches/fight/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "47484aa5a03b571557d6bc8b1a3c3ce97401dc54e45d6814013a1037e7569f6c",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par49/stitches/intro/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "ac4a0a412c75467308b938e1b092359baf8e7bc1c6a5829679b51903fb265b0d",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par51/stitches/intro/content",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "d6dd49b04faea60f159f9101af729a5a093a6a873cd4e1afd4b244347f313344",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par51/stitches/keep2/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "36b9c9678b3a81e5f355a5e43ee0fc8c4b4bab8cbe16fb0f953de02ca68bf862",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par54_with_fight_walkon/stitches/creep/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "27a4afa019bebe7662321a6aa7932e1234b20abdd901533e9754f980976c6bbb",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par54_with_fight_walkon/stitches/jumpsout/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par62_sleep/stitches/down/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "0fd41b0497736dea57b1f519dc01a61375a92e9a2948a31f75796cc514422a3f",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par62_sleep/stitches/sleep/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "bd40c03c7868e4895c54e4df93910c56f11b4ed2a470d6ea24535a9dfe9e8198",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par73/stitches/eat/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "a2b2460c9d744892b607979496f2e09a80b7246ad6c5ab62524837e9b71ab961",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par74/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "6f23c8feccf9a441494686763ad2ba7f7576fe8d438054e76a777694a199bb0c",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par76/stitches/intro/content",
+      "window": [
+        9,
+        11
+      ],
+      "source_fingerprint": "0fd41b0497736dea57b1f519dc01a61375a92e9a2948a31f75796cc514422a3f",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par82/stitches/down/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "5bcd3e9dfc6430713f3762d2d6ffa9a73f953fbdbc3856906b41c80788ff7eee",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par82/stitches/lookin/content",
+      "window": [
+        6,
+        8
+      ],
+      "source_fingerprint": "c1a26279ec1b0718e416fba49720df1de99cf1c799a9773640d040cf9bebf8f9",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par87/stitches/fight/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "d300b5db44b460a153e4fe0f6058c05dab0a68f1602fbec7c13666e3e8a36b6d",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par87/stitches/take/content",
+      "window": [
+        6,
+        10
+      ],
+      "source_fingerprint": "032b48a2e19fc14d627c01317371f6ef69bd5800c8bc9ee7f3d45793b4f708e7",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par92/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/par99_POP/stitches/intro/content",
+      "window": [
+        4,
+        7
+      ],
+      "source_fingerprint": "e9199d3a9a71b5bcff735df9896844e9fea95a6f1534c3f4a2c3e317d83ef548",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/sendtheruffian/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/sendtheruffian/stitches/intro/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/sendtheruffian/stitches/trust_me/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "7d72fd05f07fc98946689c0e177209d1c1e1af18adc5921ca2d145e666c80b4d",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/shorespellsucceed/stitches/climb/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "95f97884f72b54bfd16528d87e0a858e6584a4dcb8ba8218cbf29ef64723d3c3",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/toTrainFight/stitches/fight_done/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "7494ba3a0bfc3bf6b4170b71dd26e1c72991e2e7b8ca919634bfcc6101064dd8",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/toTrainFight/stitches/fight_done/content/3/then",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "f551c46327b4aa17506abf426e133e653c599815785dc950e9aed2101101b34c",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/trapC/stitches/dodge/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "eca95c20171b617b83d054b2cb05577bf6b9e66c714c48417fa5eee007dc59eb",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s1",
+      "source_pointer": "/stitches/trapC/stitches/run/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "597588fb42d281204528922cc8a80b768287a72ceada69e19ffe53fd80540558",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/alley_blocked_by_slime/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "e56ae20060cff844b8772675984e5c31c4a1b83f520312514b065b4039022f8f",
+      "reason": "non-tail-divert"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/back_out_from_fair",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "90e540e7a812c76cbc891abd58760a9ca6d0aee0b4e397399ef42bb79a196949",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/bear_pickpocket/stitches/__default_paragraph_0/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "b429851b5aba65b99188523277b5bc1f6cf31c00b9f382cc1621953a9d0aefc1",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/bear_pickpocket/stitches/__default_paragraph_16/content/0/then",
+      "window": [
+        1,
+        5
+      ],
+      "source_fingerprint": "871ac8d0c73675ac40363d55ab0b008474172a197b1f2555fa5991d5bbaf9e84",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/beer_tent/stitches/follow/content",
+      "window": [
+        4,
+        11
+      ],
+      "source_fingerprint": "33356f5ab86539ef36a6950846e2c89d1ae2865928b96ae89d675637363c4a0d",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/beggar_fight/stitches/noreally/content",
+      "window": [
+        4,
+        7
+      ],
+      "source_fingerprint": "829fc76c3578be39c354ea1cadddde3ac42732783ed9cd6305040ce4fd65bb6d",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/beggar_fight_done/stitches/goodluck/content",
+      "window": [
+        5,
+        7
+      ],
+      "source_fingerprint": "09d52a7a87326a99ca66d6dd90464a4fdb882a3292bd84a478b2db0fd0991b6b",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/buy_ladder/stitches/on/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "600c505bd935485fdf524feb478dbc6d9b06f760d222d2a1a56cc2fd268b3b7a",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/by_arch_to_barracks_NIF/stitches/intro/content",
+      "window": [
+        2,
+        5
+      ],
+      "source_fingerprint": "3b830af49c46ae6c828e6559fabbb938175108cfc3b122ccb5e03de724b6183c",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/by_blacksmith/stitches/downalley/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "7a45e4ac60787bbcda8f4101a551bdd32829e17e0c658555965685f1fd60041e",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/captured_by_goblins/stitches/tell/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "dffaaefccdd74315ab8d18bf0950bcd28ce27958452506d5e5c8fe565ba3aef6",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/captured_immediately/stitches/approach/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "fbad75e25742f4044ca615bb9ce3db597f01df95b502b75e9f38a4518424174b",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/captured_immediately/stitches/caught/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "64913944752bcc870cddb1b73359af7532b3f964f8d82ce8147f424c92ff969a",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/carpetshop/stitches/attack/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "ef79c5ec16044650ac9c8210c1c44e6f483d558b0cd58dd3ee05e288936a5fc9",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/carpetshop/stitches/top/content/0/sequence/2",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/championfightover/stitches/uponplatform/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "5386a2d6a76885ca158f2b2ff40e71061e040796d4902161827cdcdc60b2066e",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/climb_into_first_well/stitches/drop/content",
+      "window": [
+        3,
+        6
+      ],
+      "source_fingerprint": "e5f39f1ab8dd0909a4c666fdd5365084a0dcb3d3012e91f79b7557b48b6d23de",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/convince_hatch_guard_TEL/stitches/intro/content",
+      "window": [
+        4,
+        7
+      ],
+      "source_fingerprint": "aaa3ec17dfecb6e652b0260634208862a73bef247434e89a81c491f6fa15523e",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/council_chamber/stitches/inside/content",
+      "window": [
+        2,
+        8
+      ],
+      "source_fingerprint": "8a2814eeba66d69b4939536a052ed79fdd9e95ad44cd0a20785da5265717b05f",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/council_chamber/stitches/leave/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "d0804373d5f5813970b950599e7ddc823495ca4f91edc42ffc889ca8737a28f5",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/council_revealed/stitches/scene/content",
+      "window": [
+        4,
+        7
+      ],
+      "source_fingerprint": "8faed188bebbc9e0ef1d5a3836a9cbf63544c7b128cff8f59161aeb1d97d092b",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/courga_hub/stitches/lips/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "c3deef9ae6b09b74bd52bba32e83307d0684b1e8a87b9a60bbf8377f57865ea7",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/covered_market_FOG/stitches/pockets/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "fbc02f685fa2a15e575b614c78d56f7018b0df5759ecb36e5d7290db27019b9b",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/covered_market_FOG/stitches/stalls/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "e087312ba7e8af05522b9baa666c5620de36cb2424b8bb016e8eea0490b2d57d",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/crypt_in_darkness/stitches/tbox/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "b8355a3400803cc36830fb010de0f82b167212652783d3548948db629d341eef",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/deathwraith_attack_NIF/stitches/intro/content",
+      "window": [
+        1,
+        4
+      ],
+      "source_fingerprint": "90068cb077562456c4bdaf0bf6502aa9e98418467a37b08043f978945a23dc6e",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/deep_in_sewer/stitches/farjunc/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "16062620f0abb9cfede1d4e5cc1afaa20b1e260eb8b92bd8e6992910e2fb1e6d",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/deep_in_sewer/stitches/junc1/content",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "16062620f0abb9cfede1d4e5cc1afaa20b1e260eb8b92bd8e6992910e2fb1e6d",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/dwarf_shop_directions/stitches/fnob/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "a6d1fd931169a42948af8dfc5d91ebf931485ccf626f636e5d4cacedfe75e4c3",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/dwarf_shop_directions/stitches/going/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "4e4f7698fe262b55393647f0509d7b61c95245317b4396473e8b2deeecc3ea69",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/dwarf_shop_hub/stitches/lookg/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "17243d93426b796d205aaf03c252da792010579cbd5e6310faa6fa62e535e22b",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/endofBook/stitches/two/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "fa7816355a3b47321063488136aa393943154f2c5ccc02e778af45bd3a57dd82",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/enter_well_tunnel/stitches/butthen/content/0/then",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "759ead1912e91e5d8c55e4c8a1caececee5c2d6fbb7e6b8ab695350c94a06ca6",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/enter_well_tunnel/stitches/moveon/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "c4285404d2294f5733ba0556ff092b5b1ecd6776fddcbaf238c8b7e23925f615",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/explore_graveyard/stitches/stickto/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "9ac9b91f266fbcdbf2195b4b1675c8d1269222141e605dd50278737cee961648",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/explore_house/stitches/deadbat/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/explore_house/stitches/fightbat/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "25039dc84de8aadaa9bef521d4bb82f9b5110bcdf46eafd644805c8b7905f670",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/fair_hub/stitches/flankerseen/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "09032e80de36a10a0d6e77ea76bab9e060f95a3a81072b020204fb1c40c2351c",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/fish_pond_scene/stitches/fromvangorn/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "53331ec261c2386c99d8ba38ab5a366199038c7e22124b3a5ff8a3bdf084c2e5",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/flanker_p_help/stitches/__default_paragraph_1/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "a6d1fd931169a42948af8dfc5d91ebf931485ccf626f636e5d4cacedfe75e4c3",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/fruitvend/stitches/bombafruit/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "957fc9ebd135eb6b6db35e2183753299e009feae3d4aedeeaa3b642df934656a",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/fruitvend/stitches/buyb/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/fruitvend/stitches/fruit/content",
+      "window": [
+        2,
+        6
+      ],
+      "source_fingerprint": "dab95c7eb11c58db793ca995bd4525840c23b6c5bf02ba3a2e45cd5fe179cb21",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/fruitvend/stitches/talkto/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/fruitvend/stitches/thief/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "8dc93577932d334843ec365c72788d90e050eb1f6cfdbc9477bf1041868cd854",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/further_on_fair/stitches/lookat/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "99f28a51bca3e63a72791339df589133287457737dd9bb3deac1d33a543fccc0",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/gate_open_goblin_armies_combined/stitches/fill/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/gate_open_goblin_armies_combined/stitches/gogate/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "54e356cc19fe14102e9259e27b76c4b438761894fa9828bca5afddc9fa869842",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/gate_open_goblin_armies_combined/stitches/hide/content",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "14874168639ae515ff4b57e424b5e963282257d4e58078063ea9171184425f64",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/gate_sealed_goblins_stuck/stitches/cant/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/get_past_council_guard/stitches/attackthem/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "c2f2311c095221a9d02247365f005480b27275c78ac8cd1e5db57a823cb81756",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/giant_spider_GOB/stitches/kill/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "d6dd49b04faea60f159f9101af729a5a093a6a873cd4e1afd4b244347f313344",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/girl_a_lor/stitches/lor/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "c1f8c74e1abe28036573fcf84ba59e249f7b67d0080b7185083a74201a8c5cf5",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/go_inside_lorags_house/stitches/searching/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "107079959c96a38c09cdc536128b2bbcc8aa7722a4d1b46c6ccf4d776c2e495d",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/go_with_elvin_woman/stitches/name/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "b19a354010da5ca54e3ee04ced3f4f4762e6c6083257f55157fcd87adf7b2a13",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/goblins_approaching/stitches/cover/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/goblins_attack_gate/stitches/droptooneside/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "14874168639ae515ff4b57e424b5e963282257d4e58078063ea9171184425f64",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/goblins_attack_gate/stitches/rungate/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "a2b2460c9d744892b607979496f2e09a80b7246ad6c5ab62524837e9b71ab961",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/goblins_passed/stitches/lookatit/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "88fb2889b8062f070dc63edbf972c8420894c41bad16b05490088bf31e87ec80",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/goblins_prepare_to_attack/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/god_easy/stitches/__default_paragraph_11/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "ab01be0fc56310ea4e008b680abe470178fbdd40ec977a23f23322e3c6802487",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/god_impossible/stitches/silence/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "99f28a51bca3e63a72791339df589133287457737dd9bb3deac1d33a543fccc0",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/guard_convinced_gets_vik/stitches/cant/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "977927074c459f3f3fa72e6444783a42224d62291a5e719db1902523af996286",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/guard_lowers_rope_ladder/stitches/captain/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "68fdab00f8df883fde7d9277325ccb6bdf3a3f352d86dadd48ad8ec4ab259900",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/guard_lowers_rope_ladder/stitches/getboat/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "bba1c442d0c3d284c84b44390a27d3542500505331a6cea64a1d15c747d43b8a",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/guard_lowers_rope_ladder/stitches/hidewatch/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/guard_lowers_rope_ladder/stitches/kickoff/content",
+      "window": [
+        5,
+        7
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/guard_lowers_rope_ladder/stitches/swordslaver/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "fd562d6053c8781c4c46a101d2f478546449cd468a4c39911104c230f599f63e",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/guards_spotted_me/stitches/yes/content",
+      "window": [
+        0,
+        6
+      ],
+      "source_fingerprint": "1633c97431fed84bcd6d5692664a624b49ce58e9c4bd91843d2d01493a0334d0",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/hailguard/stitches/calls/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/hailguard/stitches/friend/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "430a294003ba06bc6e33adacb68a1e2129b9095f047e4edbbcc23d6b4204357f",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/hailguard/stitches/intomud/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "cf8b696abe8cf5332d0f46af7407742f8c3ae650a3b7d43847a712b2221b8db2",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/hailguard/stitches/wait2/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "84268d8649e690575bccdc21ba6893cc512d8b2f576714499b5cea3ab0a8e168",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/hailguard_TEL",
+      "window": [
+        5,
+        8
+      ],
+      "source_fingerprint": "d6585cc812ec3d4010c959def7b5bf748e7d974a1d0330e0d13e20eb0a2136fc",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/halfway_across_river/stitches/backup/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/halfway_across_river/stitches/diveunder/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "7f02c6e865d759a4ade57278f9d19cab95a83d8ca961aac883c9934a4ba13690",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/halfway_down_well/stitches/drop/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "d6dd49b04faea60f159f9101af729a5a093a6a873cd4e1afd4b244347f313344",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/halfway_down_well/stitches/moveon/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "2d6689b2be8136baa32adc0031ef2564711fed7f96e19ec60dd802adea4b7975",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/hearth_passage/stitches/inscription/content",
+      "window": [
+        4,
+        7
+      ],
+      "source_fingerprint": "234e0a7506c48cf1ad8455d8b53212ab2ed08a50e3b5808a0180139898060673",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/herb_rob/stitches/pay/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "ec967dcb2dc02f1025600e118c2779d153404a0a3371ea7350aed69dca74b292",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/in_clown_tent/stitches/getit/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "64913944752bcc870cddb1b73359af7532b3f964f8d82ce8147f424c92ff969a",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/innkeeper_game/stitches/lose/content",
+      "window": [
+        13,
+        15
+      ],
+      "source_fingerprint": "f789fd84a36d5958173e50880b0b86118b426c00d75b48d37ea10514fcc6460f",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/inside_the_gate/stitches/duck/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "de7eaa82d3532b5bb2301634977406e26a40bdeb32c35ade856210057dc8a9c2",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/inside_the_gate/stitches/hurryon/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "9bd7ab16597eafff3acfb87896c1455bafbfde89de9c58f9a8d3b8b67075a4af",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/junkrepair/stitches/crystal/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "d6c710070ea817df4412d2d29372f294659931f49d6108f47a9e1b63afc4549a",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/junkrepair/stitches/done/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "53331ec261c2386c99d8ba38ab5a366199038c7e22124b3a5ff8a3bdf084c2e5",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/ladder_sorted_onfrom120/stitches/__default_paragraph_26/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "963048451f08ce138c9c944a9999436c57ddac79d540e8b39951f35417acd5fb",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/leave_art_hut/stitches/give/content",
+      "window": [
+        5,
+        7
+      ],
+      "source_fingerprint": "1428a008310594a1cf3c709d30c10649398091ad08b56d15be5dc0fe9b5609d1",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/lorag_ghost_chat/stitches/leave/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "a2b2460c9d744892b607979496f2e09a80b7246ad6c5ab62524837e9b71ab961",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/lorag_trap/stitches/done/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/market_after_dark/stitches/pickplace/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "8fb5a4672a22e647d07d057be4c7fbdb84d93ada94de3d9d680f1dd863c532e5",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/market_directions/stitches/cantbribe/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "208a0e5362c088f6a2b1140a75b89848c5dabfd6a8e2e8d83d4f865235517871",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/market_directions/stitches/directions/content",
+      "window": [
+        2,
+        6
+      ],
+      "source_fingerprint": "87b44bbe84b3be21151451704dc6b8106229c1e3814eaa4cda114c7825a1610c",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/meat_bar/stitches/ale/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "99f28a51bca3e63a72791339df589133287457737dd9bb3deac1d33a543fccc0",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/meat_bar/stitches/rooms/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "6193b02b478e756fe4a4f25e643efe49e16f219f4cb708bc59388cdd6422f13b",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/mid_mainroad/stitches/gofromjoin/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "16062620f0abb9cfede1d4e5cc1afaa20b1e260eb8b92bd8e6992910e2fb1e6d",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/on_board_with_vik/stitches/gone/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "c1fcb4779ff6b7c4a869e9925612965ca2072e870038ac9faa6e62655d253c3e",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/on_from_par133/stitches/drink/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "9ca0e736561e655040b6d4050bc3242039a5b4787247b8f6efb20178ea398ce7",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/orcling_chat/stitches/lorag/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "d60ffcd0c46a83f2e2e818bca9b9c7336b5cfa7b9032234e4e8c527f62ee8869",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/orcling_chat/stitches/pay/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/orcling_chat/stitches/shake/content",
+      "window": [
+        3,
+        7
+      ],
+      "source_fingerprint": "18915a33a3e152fb2b45f0a88fcde0a47e2e6be3d7d565117725f221c039c56f",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/out_of_well_into_graveyard/stitches/intro/content",
+      "window": [
+        8,
+        10
+      ],
+      "source_fingerprint": "16062620f0abb9cfede1d4e5cc1afaa20b1e260eb8b92bd8e6992910e2fb1e6d",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/outside_cell_6_NIF/stitches/intro/content",
+      "window": [
+        1,
+        4
+      ],
+      "source_fingerprint": "efb1f2ea54245425346f4e4f35ef453142572df1edf94b55b93c79a24941572b",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/outside_jail/stitches/moreup/content",
+      "window": [
+        4,
+        7
+      ],
+      "source_fingerprint": "dffd09af55dbd42f731d97826aa012229d6aba0370394b9262ce7f50a1607cad",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/outside_jail_BIG/stitches/vault/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "a0313d5c244586155d6a83c21e262c10ebf7594ddb9eb359926534b042f90389",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/outside_shinvas_house_JIG/stitches/intro/content",
+      "window": [
+        3,
+        6
+      ],
+      "source_fingerprint": "9f73788d70d59611bc2a02dd970b90fa9a66c0aea2e80a8091df86f00c6faaa6",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par110_otherinn/stitches/sit/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "af1e66e4a972ca42f74deed352666ea2d25d017e93553cac2834fa45f91ca036",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par111/stitches/__default_paragraph_36/content",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "f01c528ca56c524e40bba41eb953e45d350bbd33e570838996d92f8ee689f5a4",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par12/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "53331ec261c2386c99d8ba38ab5a366199038c7e22124b3a5ff8a3bdf084c2e5",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par12/stitches/keylocketc/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "99f28a51bca3e63a72791339df589133287457737dd9bb3deac1d33a543fccc0",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par130/stitches/intro/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par131/stitches/intro/content/0/sequence/0",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "291a389f0174793af72a0a76581825e4cae8e8ee0a3b2f5a91e32e5b1ea32bee",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par132/stitches/letgo/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "f269822f9f00213c208dd0b47decafb8cbebf082d65f98539930a723de1bc91d",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par14/stitches/noble/content",
+      "window": [
+        2,
+        5
+      ],
+      "source_fingerprint": "5241e38ec52bbb076eb79df288aa5c1710d702d3b10a1f7138a213de6d12bd89",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par140/stitches/intro/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par141/stitches/__default_paragraph_12/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "26536286122ebc57f859742c4f8f92c50fa0c82ed6867e7145ba4b559c032467",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par141/stitches/__default_paragraph_6/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "533df83b3376fd980ab3441ba0a36b8c70bc8c95f7be2f5200a273be0954fa58",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par150/stitches/agirl/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par150/stitches/justsmoke/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "a7f6f3f65d2ba25afe8af7c59b975ef2d723ee8c79cdea10ebe5e095d50c9bb4",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par150/stitches/oldman/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par154/stitches/paynow/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "cea62ae1d31c1e25f7d3ffdc7dc1b5740b37c93f337c7defc458d47a0bb5bb9a",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par155",
+      "window": [
+        2,
+        5
+      ],
+      "source_fingerprint": "dffd09af55dbd42f731d97826aa012229d6aba0370394b9262ce7f50a1607cad",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par161/stitches/intro/content",
+      "window": [
+        3,
+        6
+      ],
+      "source_fingerprint": "8c6511937a70d06f4668b99c3c1edf0eab0c5c14f98fdc5ae58124411c58fcfc",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par161/stitches/steal/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "9120dbf42ebaf6ef8b5779e4be20a13c2aedd2ce184da7b631621e3d353c7935",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par164/stitches/attackwithwhat/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "3e824f67dc0c8e8196c70ea72d225adf2e769b469555605eb7da698d58293050",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par18/stitches/look/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "e7c55aead42bd668a584c34b4dd740d885c2e9ec486886002f2310f607383d2f",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par182/stitches/alive/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "d6dd49b04faea60f159f9101af729a5a093a6a873cd4e1afd4b244347f313344",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par183_YAP/stitches/where/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "e020acfd491e326b171f3abfcfb4f6183c4f67ec687d24cd66aaaa42bbf0fab7",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par183_YAP/stitches/who/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "a6d1fd931169a42948af8dfc5d91ebf931485ccf626f636e5d4cacedfe75e4c3",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par187/stitches/stepinside/content",
+      "window": [
+        6,
+        9
+      ],
+      "source_fingerprint": "94da6c004902294bc2efccb77d2d6d0276ea8f004eeedef1cfc313595297d481",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par191/stitches/knockeddown/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "53331ec261c2386c99d8ba38ab5a366199038c7e22124b3a5ff8a3bdf084c2e5",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par191/stitches/knockeddown/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "056ee4d92a22f4ce3b658def1c80a1736a07048505c8ff9294f66decdceebd6c",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par195/stitches/intro/content",
+      "window": [
+        8,
+        10
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par206/stitches/searchguard/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "9952d6c2fafc5d5bebb70af4172508ebb6827514929d16dcd7028ec6fed302d4",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par208/stitches/intro/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "53331ec261c2386c99d8ba38ab5a366199038c7e22124b3a5ff8a3bdf084c2e5",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par21/stitches/checkpack/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "cd4f61e8f9617e248b642d5b12ffa918f37887d793fdfa63e70ec4193df95fa4",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par21/stitches/out/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par21/stitches/trust/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "5303743f44f08c091dafb4c9408f3658f8be7a76ea08d6485bc7828f1ed9b38d",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par215/stitches/neardoor/content",
+      "window": [
+        2,
+        5
+      ],
+      "source_fingerprint": "5ea65346e7058e6bfe6723af0b95485146e9598a5892969b460456ada1a7d88a",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par221/stitches/giveback/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "094bd5c4017cbb118fe035c30614d77e2c60de8ff64b948144185d43479e6a8b",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par221/stitches/givebackcant/content/0/otherwise",
+      "window": [
+        0,
+        3
+      ],
+      "source_fingerprint": "9aa134366698848479c21d3175f49bb42fbe116bce19d3928ad5eca1350f9097",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par226/stitches/browsew/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "751b3b7c12a3725661de619eef4e99f5f613d6514f46fc51a9d7643b7915675b",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par226/stitches/haggledone/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "e65855639b042b9a02a224cb1e5c80e92364a9856219a29d38ee5009763fda44",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par235/stitches/shadow/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "8d74e633671bf7fdfce47601c895e9f378a93297fdec0e138b5f294f0f2ce4bd",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par239_from_horse/stitches/intro/content",
+      "window": [
+        3,
+        6
+      ],
+      "source_fingerprint": "84b7d85404d3828f1f8e17b3edf97902b68d499b4da4784095fa6aed7df34f2a",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par243/stitches/run/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "c70b27ed2f6a6c30aa150b10d9b666cbb36fa1c004ae55b0c9ef57e93ad6d68b",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par243_JIG/stitches/gofor/content",
+      "window": [
+        3,
+        6
+      ],
+      "source_fingerprint": "9e6def40d7c40cae3a995f4cb5c3a3d4d1093adc118010746318125511d6badd",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par243_JIG/stitches/intro/content",
+      "window": [
+        6,
+        8
+      ],
+      "source_fingerprint": "ec4bea125046d44b06446ce6c1722958773def8ebcd50993e3c00582c3c080f0",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par249/stitches/firedoor/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par249/stitches/flee/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "d0804373d5f5813970b950599e7ddc823495ca4f91edc42ffc889ca8737a28f5",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par249/stitches/runforit/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "c3afdfec1a16a56ecfebb2b199cea04818fdae370b2b200e1262816a385ee946",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par249/stitches/runforit/content/2/then",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "2704af2ec424e8306bd78b4b4da430a15abeaecd65f07d6259c7e6cba888684e",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par249/stitches/tinder_box/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "b8355a3400803cc36830fb010de0f82b167212652783d3548948db629d341eef",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par251/stitches/keepsearching/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "99f28a51bca3e63a72791339df589133287457737dd9bb3deac1d33a543fccc0",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par261_DOZ",
+      "window": [
+        1,
+        6
+      ],
+      "source_fingerprint": "53f7acc7ad5174d60b619e925c89ec7f21f0075c60781b6c6733ddeb0508573f",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par261_NIF/stitches/done/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "b711c87ecc372cfeca77a1e2e2cc3efc7a29eed26ceda8974afcb0962d4c2247",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par261_NIF/stitches/intro/content",
+      "window": [
+        1,
+        4
+      ],
+      "source_fingerprint": "b50bcfc392fbb68f600afdd13a1fc8b68b2d2f91818ed5f2c00c54bd32a6c1ca",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par262/stitches/result/content/0/otherwise/0/then",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "fab95a430e39457ec50354f970f9b4c439e81ec1116ab133ab0ca83cfeaa47fe",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par264/stitches/opts/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "50a705374be4c3bdd7e2c627d2d287b39b564de6f23a6774d6404e355f7a1e20",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par268/stitches/intro/content",
+      "window": [
+        3,
+        8
+      ],
+      "source_fingerprint": "4142db207514c79de37e0749e24845a8766d9837b114263e404de22267457470",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par27/stitches/bones/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "938a4ae307d9bd78c2c6874edd23329a600483f9f2f9526a66e27f27074e46ca",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par276/stitches/face/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "33d012ab09cf1e6ef8f078eb62c4f89acecc404bde4b75d1efdd99354cc71a6f",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par276/stitches/givething/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "dcb4fd6e63f96a64efc0164e9b0c313b8d289fc27bdf437ce209b9cf5dca306a",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par28/stitches/map/content/0/then/0/then",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "58e728cc904fac8e7072ff9850f43c9a92bb93cd3bf5e362273a5341e6ee8a19",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par286/stitches/no/content",
+      "window": [
+        0,
+        6
+      ],
+      "source_fingerprint": "2b2dfd4b244ec5faf3729bb5fd1f197e6f1e35b09f67b46d7594c8d6f7f1dc74",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par302_NIF",
+      "window": [
+        1,
+        4
+      ],
+      "source_fingerprint": "fc68e89ca19061437dbe3b75a0e719fd3b77caf0f02cfdc7d69d325d8f8bbb52",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par308/stitches/give/content",
+      "window": [
+        6,
+        10
+      ],
+      "source_fingerprint": "ae84e54634037f2a7ea63eb1f4ef73c3f5d9b8bf400c2aea891c74248d55b038",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par312/stitches/wake/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par316/stitches/on/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "e540bd49e41dc1c93994d58cac53a24a54aeb34a16dfe937e9a1e81d08d23384",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par318/stitches/get/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "20d5c0af9279eb20bb05c801c3d526d1d6df914554fdba8f89073b0f5d3dfc3e",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par321/stitches/over/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "7fc50b69929884f9d1378fa51a6bd26fdcd8c6a2d2ab94a48328c4289820dac1",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par325/stitches/wait/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "d6dd49b04faea60f159f9101af729a5a093a6a873cd4e1afd4b244347f313344",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par332/stitches/buy/content",
+      "window": [
+        5,
+        7
+      ],
+      "source_fingerprint": "661ee8299ec677869bfd4e3c2c9bcc3ec8f35561b10d64fbd928d2b08d5d9429",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par332/stitches/cost/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "3725dc6fa564cecb8522fc7c0788c616cc10575c1e2f176e73798bca49bbdadc",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par37/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "9120dbf42ebaf6ef8b5779e4be20a13c2aedd2ce184da7b631621e3d353c7935",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par37_LAW/stitches/throat/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par392/stitches/__default_paragraph_7/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "1afc620d9695b2c22d8061c1b5f41be7b4260f4e68917e68cd65f2ed8ab029a1",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par399/stitches/yes/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "95456db3cb0f2d1c6904cfa0aa0567426b52733a52790f0eb0ce63a152f6344f",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par43/stitches/top/content/0/sequence/1",
+      "window": [
+        5,
+        7
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par46askfordirections/stitches/wait/content",
+      "window": [
+        5,
+        8
+      ],
+      "source_fingerprint": "c89f82f54815ec25c8e42a265eeccb8a9f19b67d4dd8a94db9d085cdf87ff646",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par53/stitches/gesture/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "16062620f0abb9cfede1d4e5cc1afaa20b1e260eb8b92bd8e6992910e2fb1e6d",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par55/stitches/fight/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "89fc007f2169b246242abbaef75296c2fad8135b5e181a8543caf95539790e3d",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par55_NIF",
+      "window": [
+        1,
+        4
+      ],
+      "source_fingerprint": "92045865497f2fa45bb3ebf0fe68e6818f656bb95831d57a0ba29ee073f686e9",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par67/stitches/fight/content",
+      "window": [
+        6,
+        8
+      ],
+      "source_fingerprint": "892777ab2748979b8a32d5d2933608eddce86e72ec0f6159f1fdcd53ba4b224e",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par67_POP/stitches/intro/content",
+      "window": [
+        5,
+        8
+      ],
+      "source_fingerprint": "8afa3cd6c67024674b31e2fccea946bbc23287e5181e7b3c1db5889c778d40c4",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par77/stitches/attack/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "54ea69081f42a73ecc61a32052a4f3f75115c4161f1a4c0b4c81b8456b59804d",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par82/stitches/done/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "d0d19c6cb98a37e0de30ba579aaf9947cf9202300a791eb92caf9603e34d8bcf",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par83/stitches/rubbleclimb/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "84ec34e377efacf22083e70f60e46a939b6f77d350ded7349fd675895af647e7",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par83_BIG/stitches/wait/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "53331ec261c2386c99d8ba38ab5a366199038c7e22124b3a5ff8a3bdf084c2e5",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par85/stitches/intro/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "59a29a196ad46825b5f90a90279f011a5cb83cec97b0216471bee0d6a94c72d8",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par89/stitches/letgo/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "cd2d90892830a78a95ecfe9031732bfcf5cde733991ba9338e820ef86f5afb9d",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par89/stitches/okaygone/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "6950e529ba2545e3a15903fb2d3416416d3bd53b5701bf31977abddde9bc55c9",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par94_NIF",
+      "window": [
+        2,
+        5
+      ],
+      "source_fingerprint": "8e25fc6cc6dd5ff6d02234a146b2681b303562ecb8553773d29fe4bd2300530c",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par97_GOB/stitches/beggar/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "0b655b55c68ea02ff8ea395023565d0a21d91b359146f09f8ee80d71802ab62b",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par97_GOB/stitches/searchhim/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "11bd237c41b3d2e87d7b51a2705e471bbe198a0ae6521c5460f543810c0311c0",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/par98/stitches/settleup/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "9e765012727fda39f0c2c158109ab70573f79c91fc2607f3500898d9a0cb797f",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/passphrasegiven/stitches/__default_paragraph_16/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "9cb36ca1141ad8ea62fd9063a3a978e2b762260fdf2865149709ec4222953ca9",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/play_beggar_dice/stitches/four/content",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "dbedc8e19ecd267d687c5aad025e00f94294ed11cbba38b67396d3193099ea92",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/play_beggar_dice/stitches/fun/content",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "9f73749ec2e3469e64adac98c8d3cb2b1c43dd2096600b9c3f9381592f94c85f",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/play_dice_with_monk/stitches/rematch/content/0/sequence/2",
+      "window": [
+        0,
+        5
+      ],
+      "source_fingerprint": "352084c491b21fd7d82cf0351b4b65e7b5eabfba527bba469a57160533ef8ba4",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/play_sailor/stitches/intro/content",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "a5506ba4e1a04d5b4cb407987acf0a1a6484dfc196a3b92f473921c39599710a",
+      "reason": "non-tail-divert"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/play_with_idol/stitches/le/content",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "d602cc461faec4c80f43a5b646db72ebdb16bf603aefc1fa160b79184d7edc35",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/play_with_idol/stitches/re/content",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "c2719b2dd196876760d6d5e14cced18181f38c3c3d09563e441feff10f6e2d8e",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/play_with_idol/stitches/te/content",
+      "window": [
+        4,
+        6
+      ],
+      "source_fingerprint": "4360fb26d35e5554750cc4c6221cca85a1d92bb0962805058628ea826f3bdba9",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/playdiceredeye/stitches/openseyes/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "d6dd49b04faea60f159f9101af729a5a093a6a873cd4e1afd4b244347f313344",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/poacher_chat/stitches/__default_paragraph_3/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "f06b57feb5a341983dd23fbea276672437e8bfb261452666b98582ecd5a04fc3",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/recite_spelllines/stitches/failed/content",
+      "window": [
+        1,
+        5
+      ],
+      "source_fingerprint": "6d303abd56c9475a269a11531ea0e4c4ee331c302e9d759ecf4fb34bb262c395",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/red_eye_hub/stitches/askher/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "99f28a51bca3e63a72791339df589133287457737dd9bb3deac1d33a543fccc0",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/red_eye_hub/stitches/guideforward/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/red_eye_hub/stitches/top/content/0/sequence/0",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "a6d1fd931169a42948af8dfc5d91ebf931485ccf626f636e5d4cacedfe75e4c3",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/redeyedice/stitches/hi/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/rich_tombs_hub/stitches/riif/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "c3deef9ae6b09b74bd52bba32e83307d0684b1e8a87b9a60bbf8377f57865ea7",
+      "reason": "hard-control-boundary:option"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/run_from_cell/stitches/escape/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "9df2a87a09f817dcda06ddfb195e95b88cfc1cef9e4a9341e0338d87c2f16063",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/save_city/stitches/ready/content/0/then",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "4bf4d98904319c40baea70bef8ce3b90ca15b2fbea13f6db57be91d67741f589",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/shinva_tomb/stitches/tomb/content",
+      "window": [
+        3,
+        6
+      ],
+      "source_fingerprint": "ade4d694f0ad11582750100894673681509a0e633f733d097e2f3a18bfe35b48",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/ship_to_river/stitches/far/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "9120dbf42ebaf6ef8b5779e4be20a13c2aedd2ce184da7b631621e3d353c7935",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/shrine_closed/stitches/top/content/0/sequence/0",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "a6d1fd931169a42948af8dfc5d91ebf931485ccf626f636e5d4cacedfe75e4c3",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/sleep_in_market/stitches/cright/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/sleep_in_market/stitches/down/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "e0b2a6cbf9cb4545858362130c9ef5cf521a3b1eeea3a5d140c51815749379b9",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/sleep_in_market/stitches/nextconv/content",
+      "window": [
+        0,
+        6
+      ],
+      "source_fingerprint": "8f7b5b31e4eb400f777caeee5d427b73b708957572b87dfe389fe9b64e87b471",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/solve_guard_problem_NIF/stitches/intro/content",
+      "window": [
+        1,
+        4
+      ],
+      "source_fingerprint": "10cd2e103c89dfa848b04179e9bdb1327ff80127ab899d9b3559ab9aa9d153d1",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/solve_guard_problem_NIF/stitches/intro/content/3/then",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "d6dd49b04faea60f159f9101af729a5a093a6a873cd4e1afd4b244347f313344",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/spy_creature/stitches/nottalking/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "1428a008310594a1cf3c709d30c10649398091ad08b56d15be5dc0fe9b5609d1",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/statue_to_market/stitches/gotrack/content",
+      "window": [
+        0,
+        4
+      ],
+      "source_fingerprint": "41b1809c320ae3a2c60416ad315db2e376935cb84f2a149c57f709d12071c27c",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/stepincounciltrap/stitches/intro/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "4cea57c996867d2a87c241d4d20c850131d355c737fca597218ee4553e2d49ac",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/swim_up_or_die/stitches/upduct/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "9055a27963ea80d9c7e0ebc312c1786cfbb5ccdcf8a2f82031cdc9155cdce4ec",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/talk_blacksmith/stitches/steal/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "faa80998cb29589fd348ed9139b295f112f37e93020a34f666f088eb16f32ade",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/talk_to_dwarves/stitches/__default_paragraph_0/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "a0313d5c244586155d6a83c21e262c10ebf7594ddb9eb359926534b042f90389",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/talk_to_hook_thief/stitches/directions/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "99f28a51bca3e63a72791339df589133287457737dd9bb3deac1d33a543fccc0",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/talk_to_hook_thief/stitches/notthief/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "99f28a51bca3e63a72791339df589133287457737dd9bb3deac1d33a543fccc0",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/talk_to_hook_thief/stitches/tugloose/content",
+      "window": [
+        1,
+        5
+      ],
+      "source_fingerprint": "6d303abd56c9475a269a11531ea0e4c4ee331c302e9d759ecf4fb34bb262c395",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/talk_to_jeera_in_inn/stitches/crippled/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "52c95e1e6522ac232bfb44202488d9f6d2d7a0b336fd616c7dc5cdcca7c074c2",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/talk_to_shinva/stitches/__default_paragraph_26/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "83c628ddc56fd80f92c8aaeb5e8e80d0802d91f5585d9c6ba1420096492687d9",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/talk_to_theetah/stitches/tax/content",
+      "window": [
+        0,
+        6
+      ],
+      "source_fingerprint": "2a5cdd8ec4bbf1dfa88592196e45c2aa30a53eddf8eb06b3a1d57b2d7d1b5cd5",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/talk_to_wolf_man/stitches/__default_paragraph_42/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "19e97aedb86a5441a599b36dbd7d110d9b19e813773d06a7b055dc76a3f00568",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/talk_way_in_to_scholar/stitches/__default_paragraph_5/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "c321b553447f7f8befcbdedfa5d6b9821df1540c04ec9364b487d5fd19171f51",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/the_hall_of_the_mad_king/stitches/circlet/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/the_hall_of_the_mad_king/stitches/hisface/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "dc8200b52b51bc42497bb6d01abb12f5de8447f94e683afebb8e7200183cf05c",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/the_hall_of_the_mad_king/stitches/top/content/0/sequence/4",
+      "window": [
+        0,
+        3
+      ],
+      "source_fingerprint": "3f1c146c12f680a23713bef40717d7fbeffce7a00c42f4e3a28eac67954c2592",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/to_blacksmith",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "a3ffa0df4e82a6a85f9059025a1a0a5e3bccc754a89c4f9fcec8ff5060c68d76",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/to_par81/stitches/freeblim/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "f48f31c6556fb865f41cf7b03ef9edb6620142724b9cba01a108d596f8b1639c",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/to_par81/stitches/outskirts/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "f551c46327b4aa17506abf426e133e653c599815785dc950e9aed2101101b34c",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/track_from_vlada_to_wasteland/stitches/stick/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "95f97884f72b54bfd16528d87e0a858e6584a4dcb8ba8218cbf29ef64723d3c3",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/trapped_with_slime_eater/stitches/top/content/0/sequence/3",
+      "window": [
+        0,
+        3
+      ],
+      "source_fingerprint": "efb1f2ea54245425346f4e4f35ef453142572df1edf94b55b93c79a24941572b",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/vlada_game_hub/stitches/svinngrub/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "ff60fdfc103504639b91bbc3f424fd9739d2b55cee30d6b793d15e84b3774a76",
+      "reason": "unsupported-control-node"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/vlada_game_hub/stitches/top/content/0/sequence/0",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "910489ba0271d3148e886ac8d9a75144b4dfc33a7a90d383c3348100b2f7b77d",
+      "reason": "hard-control-boundary:doFuncs"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/voice_better_way/stitches/intro/content",
+      "window": [
+        1,
+        6
+      ],
+      "source_fingerprint": "e79a3484c9b36551892fe0a47986c193526da7a68456681c582fb4f97d3fb11c",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/voice_better_way/stitches/okay/content",
+      "window": [
+        3,
+        6
+      ],
+      "source_fingerprint": "8faed188bebbc9e0ef1d5a3836a9cbf63544c7b128cff8f59161aeb1d97d092b",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/wasteland_path_rejoins/stitches/map/content",
+      "window": [
+        3,
+        5
+      ],
+      "source_fingerprint": "9120dbf42ebaf6ef8b5779e4be20a13c2aedd2ce184da7b631621e3d353c7935",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/watch_man_challenge/stitches/done/content",
+      "window": [
+        0,
+        2
+      ],
+      "source_fingerprint": "666b977ad8c65287fabf0a8a78c85c48bf31b8f8e997ee0a1864ffc88b565a92",
+      "reason": "hard-control-boundary:action"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/werewolf_lowered_down/stitches/drawsword/content",
+      "window": [
+        2,
+        4
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/werewolf_lowered_down/stitches/retreat/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "111b1293363033561ccfd87ca97765816f8eb609062b7f48042891d7cd777bed",
+      "reason": "abi-not-proven"
+    },
+    {
+      "document": "s2",
+      "source_pointer": "/stitches/wolf_fight/stitches/actualfight/content",
+      "window": [
+        1,
+        3
+      ],
+      "source_fingerprint": "1c5fa5f4c7c4f3c3438e61fbc0c9f30b26526b231419222f0eb5a41fc0d8c78a",
+      "reason": "unsupported-control-node"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+name: 标签发布包
+
+on:
+  push:
+    tags:
+      - 'sorceryfonthook-final-*'
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: ${{ !github.event.deleted }}
+    runs-on: [self-hosted, Windows, X64, sorcery-release]
+    timeout-minutes: 360
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      SFH_JOB_DIR: sfh-${{ github.run_id }}-${{ github.run_attempt }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: 创建本次作业的空目录
+        id: checkout_dir
+        run: |
+          New-Item -ItemType Directory -Path (Join-Path $env:GITHUB_WORKSPACE $env:SFH_JOB_DIR) -ErrorAction Stop | Out-Null
+
+      - name: 检出推送的标签
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.ref }}
+          path: sfh-${{ github.run_id }}-${{ github.run_attempt }}/SorceryFontHook
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: 准备本机只读输入
+        working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
+        run: |
+          & $env:SFH_RELEASE_PYTHON -m packages.packager.release_ci prepare
+          exit $LASTEXITCODE
+
+      - name: 用已安装译文核对精灵与刺客两场战斗
+        working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
+        env:
+          SORCERY_REVIEW_TEST_BUNDLE: packages/paratranz-review/userscript/sorcery-paratranz-review.user.js
+        run: |
+          node --test packages/paratranz-review/tests/paratranz-review-bundle-installed.test.mjs
+          exit $LASTEXITCODE
+
+      - name: 构建玩家包和译文更新包并运行完整 C++ 检查
+        working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
+        run: |
+          & $env:SFH_RELEASE_PYTHON -m packages.packager.sorcery_build package --project-root . --ci-evidence --output-dir '.generated/release-package'
+          exit $LASTEXITCODE
+
+      - name: 核对版本 ZIP 并生成下载清单
+        id: delivery
+        working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
+        run: |
+          & $env:SFH_RELEASE_PYTHON -m packages.packager.release_ci stage
+          exit $LASTEXITCODE
+
+      - name: 上传本次发布包
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: SorceryFontHook-${{ github.ref_name }}
+          path: ${{ steps.delivery.outputs.directory }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+      - name: 清理本次作业目录
+        if: ${{ always() && steps.checkout_dir.outcome == 'success' }}
+        run: |
+          $root = (Resolve-Path -LiteralPath $env:GITHUB_WORKSPACE).Path
+          $job = (Resolve-Path -LiteralPath (Join-Path $root $env:SFH_JOB_DIR)).Path
+          if ((Split-Path -Parent $job) -ne $root -or (Split-Path -Leaf $job) -notmatch '^sfh-\d+-\d+$') { throw "作业目录异常：$job" }
+          Remove-Item -LiteralPath $job -Recurse -Force -ErrorAction Stop

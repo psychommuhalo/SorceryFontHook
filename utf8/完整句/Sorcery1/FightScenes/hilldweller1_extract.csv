@@ -1,0 +1,672 @@
+﻿Sorcery1.hilldweller1.weakeningText.enemyWeak,The wretch gobs blood onto the ground.,那家伙狠狠地往地上啐了一口血沫。
+Sorcery1.hilldweller1.weakeningText.playerWeak,The last blow makes your head spin. Your ears are ringing.,刚才那一击令你天旋地转，耳边嗡嗡作响。
+Sorcery1.hilldweller1.failingText.enemyFailing,"The man is staggering, barely able to stand.",他步履踉跄，摇摇欲坠。
+Sorcery1.hilldweller1.failingText.playerFailing,"You stagger and fall, blood dripping from your lip. This fight has turned serious!",你一个踉跄摔倒在地，嘴角淌下鲜血。这回是动真格的了！
+Sorcery1.hilldweller1.endText.victorious,"The peasant topples over, falling like a felled tree!",那村夫像根被伐倒的树干般轰然倒下！
+Sorcery1.hilldweller1.endText.defeated,A final haymaker in your chops sends you crashing out to the floor. The men's cheers are the last thing you hear…,最后一记重拳轰在你的面门，将你重重地砸在地板上。众人的欢呼声是你听到的最后声响……
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.strong.0.0.0,You ,你
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.strong.0.0.1.random.0,go,纵身
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.strong.0.0.1.random.1,launch,猛地
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.strong.0.0.1.random.2,charge,发力
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.strong.0.0.3.random.0,straight,直取
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.strong.0.0.3.random.1,right,径直扑向
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.strong.0.0.4, for his ,他的
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.strong.0.0.5.random.0,throat,咽喉
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.strong.0.0.5.random.1,skull,头颅
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.strong.0.0.5.random.2,kidneys,后腰
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.strong.0.0.6,.,。
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.weak.0.0.0,You ,你
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.weak.0.0.1.random.0,waste no time,没浪费时间
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.weak.0.0.1.random.1,don't hang about,毫不迟疑
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.weak.0.0.1.random.2,don't pause for breath,一口气都没歇
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.weak.0.0.2,", and ",，
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.weak.0.0.3.random.0,swing hard,猛力挥击
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.weak.0.0.3.random.1,throw a heavy punch,打出一记重拳
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.weak.0.0.4,.,。
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.1.random.0,dodge,闪身
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.1.random.1,leap,飞扑
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.1.random.2,duck,低身
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.1.random.3,step,跨步
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.3.random.0,sideways,向侧面
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.3.random.1,to one side,往旁边
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.4, and ,，顺势
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.5.random.0,lash,猛地
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.5.random.1,strike,狠狠
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.6, out with a ,给他来了一记
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.7.random.0,kick,侧踢
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.7.random.1,slap,耳光
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.8,.,。
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.0,You ,你
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.1.random.0,put up,架起
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.1.random.1,raise,举起
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.1.random.2,lift,抬高
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.2, your own ,了自己的
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.3.random.0,fists,双拳
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.3.random.1,guard,守势
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.5.then.0,and ,，
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.5.then.1.random.0,circle,绕行周旋
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.5.then.1.random.1,pace around him,围着他步步逼进
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.5.else.0,to ,，以求能
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.5.else.1.random.0,block,格挡招架
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.5.else.1.random.1,guard yourself,护住周身
+Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.6,.,。
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.0,He ,他
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.1.random.0,launches,轰出
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.1.random.1,swings,挥出
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.1.random.2,throws,打出
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.2, a ,一记
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.3.random.0,round-house,回旋
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.3.random.1,haymaker,大力抡
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.3.random.2,fat,重
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.4, punch at your ,拳，
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.5.random.0,head,直奔你的头颅
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.5.random.1,chest,砸向你的胸口
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.6,.,。
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.weak.0.0.0,He ,他
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.weak.0.0.1.random.0,lunges,猛扑向
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.weak.0.0.1.random.1,reaches,伸手抓向
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.weak.0.0.2, for you ,你，
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.weak.0.0.3.random.0,clumsily,姿态笨拙
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.weak.0.0.3.random.1,threateningly,气势汹汹
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.weak.0.0.4,.,。
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.dodge.0.0.0,He ,他
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.dodge.0.0.1.random.0,tries to land,试图打出
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.dodge.0.0.1.random.1,attempts to land,企图击中
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.dodge.0.0.1.random.2,starts off with,率先使出
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.dodge.0.0.2, a ,一记
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.dodge.0.0.3.random.0,light,轻
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.dodge.0.0.3.random.1,left,左
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.dodge.0.0.3.random.2,right,右
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.dodge.0.0.5.random.0,jab,刺拳
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.dodge.0.0.5.random.1,hook,勾拳
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.dodge.0.0.5.random.2,punch,直拳
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.dodge.0.0.6,.,。
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.defend.0.0.0,He ,他
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.defend.0.0.1.random.0,raises,举起
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.defend.0.0.1.random.1,lifts,抬起
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.defend.0.0.1.random.2,puts up,架起
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.defend.0.0.2, his ,其
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.defend.0.0.3.random.0,fists defensively,双拳防御
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.defend.0.0.3.random.1,guard,防御架势
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.defend.0.0.3.random.2,defence,防守姿态
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.defend.0.0.3.random.3,arms to protect himself,双臂护住自己
+Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.defend.0.0.4,.,。
+Sorcery1.hilldweller1.situationContent.opening.formatStrings.0.0.0.0,The first Hill-Dweller to step up is freakishly tall; so much so he has to crook his neck to fit inside the tent. ,第一个走上来的山民高得离谱，不得不歪着脖子才能钻进帐篷里。
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0,'I'll teach you to treat us like ruffians!' he cries.,“竟然把我们当无赖，我要给你点颜色看看！”他大叫道。
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.1, He ,他
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.0,comes at,不管不顾
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.1,lumbers towards,漫不经心
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.3, you ,地
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.0,regardless,逼近你
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.1,carelessly,笨重地冲向你
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.5,. You ,。你
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.random.0,block,格挡住
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.random.1,deflect,卸开
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.random.2,stop,截住
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.7, his ,了他
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.random.0,haymaker,大幅挥舞的
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.random.1,farm-hand's,庄稼汉式的
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.9, blows,重拳
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.random.0,", leaving him panting",，累得他气喘吁吁
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.random.1,", leaving him gasping",，令他上气不接下气
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.11,.,。
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0,"'I'll show you what a fight is like!' he cries, as he comes for you",“让你见识见识什么是干架！”他一边大喊一边冲来
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.1,. You ,，你
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.0,catch and throw,接住并甩开
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.1,turn,扭转
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.2,push,用力推开
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.3,deflect,架开
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.3, his ,他的
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.random.0,punches,拳头
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.random.1,effort,攻势
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.random.2,blows,重击
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.0,away,，使其落空
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.1,aside,到一旁
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.2,back,，并予以回击
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.7,.,。
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,He ,他
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.random.0,jumps,跳
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.random.1,feints,虚晃
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.random.2,dodges,闪身
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.random.3,shifts,移动
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.random.0,sideways,向侧面
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.random.1,left,向左
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.random.2,right,向右
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4,", then tries to land a ",，接着想要打出一记
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.random.0,quick,迅猛的
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.random.1,light,轻巧的
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.random.2,stinging,凌厉的
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.random.0,jab,刺拳
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.random.1,punch,直拳
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8,", but you ",，但你
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.random.0,block it,格挡了下来
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.random.1,duck,低头避过
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.random.2,lean away,侧身避让
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.random.3,dodge it,闪身躲开
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10,. ,。
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.0.0.0,He ,他
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.random.0,circles,开始绕圈
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.random.1,shifts away,撤步闪身
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.random.2,weaves,迂回穿梭
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.random.0,the other way,向反方向
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.random.1,across the floor,，穿过地板
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.random.2,across the bar,，越过吧台
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.random.3,between the tables,在桌椅之间
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.0.0.4,.,。
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.1.0.0,He ,他
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.random.0,stays,同样维持着
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.random.1,crouches,压低身形
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.random.2,keeps,紧紧守在
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.random.3,hunches,弓起了背部
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.random.0,low,低位的架势
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.random.1,down,伏向近地处
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.random.0,himself,，以此防护自己
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.random.1,as well,，和你一样
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.random.2,too,，像你一样
+Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.1.0.6,.,。
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.0,You ,你
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.1.random.0,drop,向后
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.1.random.1,step,往旁
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.1.random.2,move,撤身
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.3.random.0,back,退去
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.3.random.1,away,闪开
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.4,", ",，
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.5.random.0,raising,举起
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.5.random.1,lifting,抬起
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.5.random.2,bringing up,架起
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.6, your ,你的
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.7.random.0,fists,双拳
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.7.random.1,guard,防御架势
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.8, to ,以
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.9.random.0,protect,保护
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.9.random.1,cover,护住
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.10, your ,你的
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.11.random.0,body,躯干
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.11.random.1,chest,胸口
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.11.random.2,face,面门
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.12,.  ,。
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.1.0.0,You ,你
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.1.0.1.random.0,circle away from,拉开距离，环绕避开
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.1.0.1.random.1,pace around,踱步打量着
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.1.0.4,. ,。
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.1.0.0.0,You stay ,你保持
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.1.0.0.1.random.0,low,低身姿态
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.1.0.0.1.random.1,down,伏低身子
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.1.0.0.1.random.2,ready,蓄势待发
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.1.0.0.1.random.3,poised,严阵以待
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.1.0.0.2,.  ,。
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.2.0.0.1.random.0,bide your time,伺机而动
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.2.0.0.1.random.1,wait,静候时机
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.2.0.0.1.random.2,circle around him,绕着他移动
+Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.2.0.0.2,.  ,。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.strong.0.0,"Grabbing a nearby bottle, you break it across his face.",抄起手边的一个酒瓶，狠狠砸在他的脸上。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.strong.1.0,"You spin about, bringing your fist into his jaw.",你猛然回身，一拳轰在他的下颚上。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.strong.2.0,"Grabbing a stool, you break it into his back.",你抄起一张凳子，砸碎在他的背上。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.strong.3.0,You launch a heavy punch on his throat.,你猛击他的喉头。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.weak.0.0,You punch him heavily in the back.,你重重一拳打在他的背上。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.weak.1.0,You rush up close and head-butt him.,你冲上前去，用头猛撞他。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.weak.2.0,You knock him backwards over a table and kick him.,你将他向后打倒在桌子上，随即补上一脚。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.weak.3.0,"You grab him by the scruff of his neck and with your other hand, punch him deep in the stomach.",你一把揪住他的后颈，另一只手狠狠一拳捣进他的腹部。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.random.0,Hurrying,你急忙
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.random.1,Pushing,你奋力
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.random.0,"forward, quickly",向前，迅捷无比
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.random.1,deeply,深入切进
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.0.0.3,", you ",，
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.random.0,aim to break his skull,意图击碎他的头颅
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.random.1,go for his eye,直取他的眼珠
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.random.2,aim for his midriff,瞄准他的腹部
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.0.0.5,.,。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,You ,你
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.random.0,sting,猛刺向
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.random.1,lurch forward,猛扑向
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.1.0.2, for his ,他的
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.0,shoulder,肩膀
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.1,arm,手臂
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.2,groin,裆部
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.1.0.4,.,。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,He's ,他
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.random.0,clumsy and wide-open,笨拙且破绽百出
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.random.1,off-balance and tottering,失去平衡，摇摇欲坠
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.strong.0.0.2,. ,。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.0,'Filthy rat!' he cries.,“肮脏的老鼠！”他喊道。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.1,'Goblin-friend!' he curses.,“地精的走狗！”他咒骂道。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,You ,你
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.0,take him entirely by surprise,令他措手不及
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.1,have him by surprise,让他大吃一惊
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.2,take him by storm,以雷霆之势将其压制
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.strong.1.0.2,.,。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.random.0,has his guard down,毫无防备
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.random.1,can do nothing,无计可施
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.random.2,can't keep up,跟不上你的速度
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.random.3,"tries to throw a punch, but you knock it aside",试图出拳，但被你格挡开
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.weak.0.0.3,.,。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,He ,他
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.random.0,ducks,低头
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.random.1,steps,跨步
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.random.2,shifts,移动
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.random.3,dodges,闪身
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.random.0,quickly,，迅速
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.random.1,rapidly,，飞快地
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.random.0,to one side,到了一侧
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.random.1,left,到了左边
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.random.2,back,到了后方
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.random.3,away,到了远处
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6,. ,。
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.0,"Quickly,",动作迅疾，
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.1,"Move swiftly,",反应飞快，
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.2,"Ducking,",俯身一闪，
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.random.0,lifts,抬起
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.random.1,raises,举起
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.random.2,puts up,架起
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.5, his ,他的
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.random.0,guard,架势
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.random.1,fists,双拳
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.random.2,arms,双臂
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.7,", to ",，以此
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.8.random.0,cover,遮蔽
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.8.random.1,protect,护卫
+Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.9, himself.,自己。
+Sorcery1.hilldweller1.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.0,Enough of this,够了
+Sorcery1.hilldweller1.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.1,You set your stance,你摆好架势
+Sorcery1.hilldweller1.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.2,You narrow your eyes and concentrate,你眯起双眼，全神贯注
+Sorcery1.hilldweller1.situationContent.playerLeads.formatStrings.0.0.0.1,. ,。
+Sorcery1.hilldweller1.situationContent.playerLeads.formatStrings.1.0.0.0,You ,你再次
+Sorcery1.hilldweller1.situationContent.playerLeads.formatStrings.1.0.0.1.random.0,swing,挥击
+Sorcery1.hilldweller1.situationContent.playerLeads.formatStrings.1.0.0.1.random.1,punch,出拳
+Sorcery1.hilldweller1.situationContent.playerLeads.formatStrings.1.0.0.2, again. ,。
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.random.0,Swinging back,你大幅后摆蓄力
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.random.1,Throwing your own,你全力打出一招
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.random.2,Mid-punch yourself,出拳打到一半
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.random.3,With your fists back,双拳收回之际
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.strong.0.0.1,", you ",，你
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.random.0,leave yourself open,暴露出空档
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.random.1,are undefended,防御空虚
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.random.2,can't cover your body,无法护住身体
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.random.3,are off-balance,失去了平衡
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.random.4,are off-centre,重心不稳
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.strong.0.0.3,.,。
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.random.0,Sweeping,横扫
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.random.1,Thumping,重击
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.random.2,Pivoting,转身
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.random.3,Lashing out,猛攻
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.random.4,Arcing your fists,抡拳
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.random.0,wide,幅度过大
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.random.1,low,重心太低
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.random.2,sideways,向侧偏移
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.3, leaves you ,令你
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.random.0,open,破绽百出
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.random.1,unprotected,失去护卫
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.random.2,undefended,防御空虚
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.random.3,vulnerable,暴露弱点
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.5,.,。
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.0,lurch forward,猛扑向前
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.1,strike,发动攻击
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.0,try to ,试图以
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.1.cycle.0,punch,一记沉重直拳
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.1.cycle.1,uppercut,一记凌厉勾拳
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.2, him from ,猛击其
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.3.random.0,the left,左侧
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.3.random.1,the right,右侧
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.3.random.2,above,上方
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2,", but ",，但
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1, is ,的
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.2.random.0,stronger,力量更胜一筹
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.2.random.1,more determined,意志更坚定
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.0,it is ,这一招
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.random.0,too weak,显得绵软无力
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.random.1,easily overpowered,由于力竭，被对方轻易反制
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.,。
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,", and he ",，他
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.random.0,charges,竭尽全力
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.random.1,lurches,用尽全身力气
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.random.2,lunges,孤注一掷
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2, with ,地
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.random.0,every ounce of his strength,冲锋
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.random.1,all the force he can,突进
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.random.2,everything he's got,扑来
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4,", ",，
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.random.0,knocking you back,将你击退
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.random.1,beating you down,将你打倒
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.random.2,getting past your guard,突破了你的防御
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.random.3,striking home,正中要害
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6,.,。
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0,With ,他
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.random.0,a great cry,一声大吼
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.random.1,all the force he can muster,聚起全身力气
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2,", he ",，
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.random.0,unleashes,释放出
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.random.1,jabs with,打出
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.random.2,makes,使出
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4, a ,一记
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.random.0,powerful blow,强力重击
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.random.1,strong attack,猛烈攻击
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6,.,。
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.random.0,Grabbing,一把抓起
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.random.1,Laying his hands on,伸手抄起
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.random.2,Snatching up,夺过
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.random.0,a chair,一把椅子
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.random.1,a flagon,一个酒壶
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.random.2,a stone by the door,门口的一块石头
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3,", ",，
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.random.0,throws it at your head!,把它砸向你的脑袋！
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.random.1,breaks it over your skull!,将其在你头顶砸得粉碎！
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.random.2,pushes it at your heart!,把它推向你的心口！
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.random.3,lobs it at you!,将其向你抛来！
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,He ,他
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.random.0,lands,命中
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.random.1,scores,打中
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2, a ,了一记
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.random.0,slight,力道较轻
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.random.1,fast,快速
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4,", ",而
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.random.0,stinging,生疼的
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.random.1,painful,剧痛无比的
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.random.2,dead-arm,令你发麻的
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.random.0,jab,刺拳
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.random.1,punch,直拳
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.random.2,strike,击打
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.0,on your ,，落在你的
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.1.random.0,right shoulder,右肩
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.1.random.1,left,左肩
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.1.random.2,chin,下巴
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.1.random.3,side,身侧
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.10,.,。
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,He ,他
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.random.0,chucks,扔出
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.random.1,throws,投出
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.random.2,lobs,抛出
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.random.0,a bottle,一个瓶子
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.random.1,a plate,一个盘子
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.random.2,a bowl,一个碗
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.random.3,a coal from the fire,一块炉火中的煤炭
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4, at your ,，砸向你的
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.random.0,head,脑袋
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.random.1,face,面门
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.random.2,eyes,双眼
+Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6,.,。
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.0.random.0,Then,紧接着，
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.0.random.1,A moment later,片刻之后，
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.0.random.2,Seconds later,几秒后，
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.2.random.0,the brute,那野兽
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.4.random.0,gets,势头
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.4.random.1,has,显得
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.0.0,the ,更猛，
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.0.1.random.0,upper hand,占据了上风
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.0.1.random.1,better blow,挥出了更重的一击
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.1.0,you ,更加危险，逼得你
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.1.1.random.0,dodging back,向后躲闪
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.1.1.random.1,on the retreat,节节败退
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.7,. ,。
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.2.random.0,dodges,闪避
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.2.random.1,jumps,跃起
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.2.random.2,moves,腾挪
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.3, around ,绕过
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.4.random.0.0,a ,那
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.4.random.0.1.random.0,table,桌子
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.4.random.0.1.random.1,chair,椅子
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.4.random.1,the crowd,密集的人群
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.5,", ",，
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.6.random.0,then,随后
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.6.random.1,and then,紧接着
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.7, is ,便
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.8.random.0,on you,扑到了你近前
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.8.random.1,in your space,逼近你的身前
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.9,. ,。
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.1.0.0.0,He ,他
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.1.0.0.1.random.0,bests you again,再次压制住你
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.1.0.0.1.random.1,keeps coming,攻势不减
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.1.0.0.1.random.2,fights tough and hard,打得凶狠顽强
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.1.0.0.1.random.3,lands another,又得手一次
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.1.0.0.1.random.4,swings again,再次挥拳
+Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.1.0.0.2,. ,。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You ,你
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.0,fall down,摔倒在地
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.1,stagger,踉跄不稳
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.2,stumble,跌跌撞撞
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.2,", ",，
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.3.random.0,hitting,直撞得
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.3.random.1,smashing,磕碎了
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.3.random.2,bashing,磕破了
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.4, your ,你的
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.5.random.0,jaw,下颚
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.5.random.1,teeth,牙齿
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.5.random.2,chin,下巴
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.6, on ,在
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.7.random.0,the hard floor,那冰冷的硬地面上
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.7.random.1,the bar-top behind,身后的吧台边沿
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.7.random.2,a tabletop,厚实的桌面上
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.8,.,。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.1.0.0,You are ,一道
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.0,badly bruised at,严重的淤青浮现在
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.1,bleeding from,不止的血流涌出
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.1.0.2, the ,你的
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.0,stomach,腹部
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.1,leg,腿部
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.2,arm,手臂
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.3,chest,胸口
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.4,shoulder,肩膀
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.1.0.4,.,。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.0.0.0,Blood ,鲜血
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.0.0.1.random.0,is leaking,正汩汩渗出
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.0.0.1.random.1,springs,正猛然迸溅
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.0.0.2, from ,自
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.0,your eye,你模糊的眼角处
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.1,your split lip,你破裂的嘴唇间
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.2,your knuckles,你血肉模糊的指节缝隙
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.0.0.4,. ,。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.0.0.5.sequence.0,The other men bang the tables and cheer.,周围的看客们疯狂拍打着桌面，爆发出阵阵喝彩。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.0,You are ,你被
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.1.random.0,sent,这一击打得
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.1.random.1,knocked,撞得
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.3.random.0,crashing,轰然
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.3.random.1,flying,整个人飞起
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.3.random.2,stumbling,踉踉跄跄
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.5.random.0,backwards,向后退去，
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.5.random.1,back,倒退，
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.7.random.0,into,撞上
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.7.random.1,over,翻过
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.9.random.0,the fireplace,壁炉
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.9.random.1,a chair,一张椅子
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.9.random.2,the bar-top,吧台
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.9.random.3,a stack of beer-mugs,一堆啤酒杯
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.9.random.4,a water-barrel,一个水桶
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.10,. ,。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You shake ,你晃了晃
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.random.0,your head,脑袋
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.random.1,yourself,身体
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.0.0.2, to clear the ,，试图驱散
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.0,fog,那层迷雾
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.1,haze,眼前的模糊
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.0.0.4,.,。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.1.0.0,You ,你
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.random.0,gasp,大口地喘息
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.random.1,wheeze,拉风箱般地咳喘
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.random.2,pant,急促地粗喘
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.1.0.2, from the ,，皆因
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.random.0,blow,那记重击的余波
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.random.1,impact,刚才那一记猛撞
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.random.2,effort,刚才的一番恶战
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.1.0.4,.,。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.0.0,'You'll have to ,“你就
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.0.1.random.0,do better,这点能耐
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.0.1.random.1,try harder,这点本事
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.0.2,",'",吗，”
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.1.0,'Are you hoping to ,“你
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.1.1.random.0,tickle me,是在给我挠痒痒
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.1.1.random.1,make me laugh,是想笑死我
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.1.2, to death?',吗？”
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.2.0,"'Don't worry, you'll get ",“别急，你
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.2.1.cycle.0,the hang of it soon,再练练就会了
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.2.1.cycle.1,smarter when you grow up,长大点就学乖了
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.2.2,",'",，”
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.0,',“
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.1.random.0,Keep 'em coming,继续啊
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.1.random.1,Don't stop now,别停啊
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.2,", ",
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.3.random.0,Grandpa,老头子
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.3.random.1,your brute,蠢货
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.3.random.2,savage,你这野人
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.3.random.3,gorilla-man,黑猩猩
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.4,",'",，”
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.4.0,'Put some ,“下一拳
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.4.1.random.0,weight,加把劲
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.4.1.random.1,spirit,长点心
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.4.2," into the next one,'",，”
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.5.0,'You ,“你
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.5.1.random.0,fight,打架
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.5.1.random.1,box,出拳
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.5.2, like a ,像个
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.5.3.random.0,washer-woman,婆娘
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.5.3.random.1,goat-herd,放羊的
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.5.3.random.2,cheese-maker,卖菜的
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.5.4,",'",，”
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.1, you ,你
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.2.random.0,growl,吼道
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.2.random.1,goad,刺激着他
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.2.random.2,taunt,嘲弄道
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.2.random.3,tease,戏谑道
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.3,.,。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.0.1, swears and curses as blood drips from his lip.,咬牙切齿地咒骂着，鲜血滴滴答答地从他的唇角滑落。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.0,The other villagers ,其余的村民
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.1.random.0,watch,在一旁观望着
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.1.random.1,stare,死死盯着你们
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.2,", ",，
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.3.random.0,stunned for a moment into silence,震惊得一时鸦雀无声
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.3.random.1,breath baited,个个屏息敛声
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.3.random.2,afraid their friend will be killed,生怕他们的朋友被打死
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.4,.,。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.1, is ,正
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.2.random.0,cursing you,对着你咒骂不休
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.2.random.1,swearing at you,对你诅咒连连
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.2.random.2,turning the air blue,倾泻着污言秽语
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.3.random.0, with vigour,，其势汹汹
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.4,.,。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.3.1, is ,正
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.3.2.random.0,limping and staggering,一瘸一拐，踉跄而行。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.3.2.random.1,stumbling,因身形摇晃不稳，步履蹒跚。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.3.2.random.2,propping himself up on the walls.,扶着墙壁，勉强站立。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, is ,此时
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.random.0,badly,伤势极重，已
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.random.0,bruised,浑身淤青
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.random.1,winded,气息奄奄
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.random.2,bleeding,血流不止
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.0.0.5,.,。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.random.0,staggers,踉跄几步
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.random.1,stumbles,身形跌撞地
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.random.2,trips,脚下一绊
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.random.3,is knocked,被劲力击退后
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.3, backwards into ,向后倒去，撞在了
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.random.0,a table,一张桌台上
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.random.1,his bar,他的吧台上
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.random.2,a chair,一把椅子上
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.0.0,", sending ",，撞得
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.0.1.cycle.0,bottles,酒瓶
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.0.1.cycle.1,chairs,座椅
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.0.2, flying,漫天乱飞
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.1.0,", ",，
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.1.1.random.0,falling,撞倒了
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.1.1.random.1,knocking,撞翻了
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.1.3.random.0,over,这
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.1.3.random.1,into,那
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.1.4, a ,一
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.1.5.random.0,stack,叠
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.1.5.random.1,tower,摞
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.1.6, of ,的
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.1.7.random.0,plates,盘子
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.1.7.random.1,mugs,杯盏
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.2.0,", spilling ",，泼洒出的
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.2.1.random.0,beer,麦酒
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.2.1.random.1,water,清水
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.2.1.random.2,food,食物
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.2.1.random.3,bar-nuts,零嘴
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.2.3.cycle.0,everywhere,到处都是
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.2.3.cycle.1,all over the floor,满地狼藉
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.3,. The other villages catch him and push him back into the fight,。其他村民接住了他，又把他推回了战圈
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.7,.,。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.0,rubs,轻揉着
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.1,squeezes,紧紧攥着
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.2,clutches,死死捂住
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3, his ,自己的
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.random.0,arm,手臂
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.random.1,leg,大腿
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.random.2,chest,胸膛
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.random.3,skull,脑袋
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.random.4,midriff,腹部
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6.random.0,ruefully,，显得懊丧不已
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6.random.1,in pain,，疼得龇牙咧嘴
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7,.,。
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.0,grins,咧嘴一笑
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.1,chuckles,低声发笑
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.2,breathes,呼出一口气
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.3,mutters,咕哝着什么
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.3, with ,，
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.random.0,pleasure,随后得意了起来
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.random.1,relief,带着几分如释重负
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.random.2,glee,随后幸灾乐祸了起来
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.0,at escaping unharmed,，庆幸着自己的身法
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.1,", still in one piece",，庆幸着自己依旧安然无恙
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.0,. 'You ,。“你
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.1.random.0,punch,打拳
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.1.random.1,hit,打人
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.1.random.2,fight,打架
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.2, like a ,像个
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.3.random.0,llama,羊
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.3.random.1,goat,山羊
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.3.random.2,washer-woman,婆娘
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.3.random.3,dairy-farmer,奶农
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.4,",' he declares",，”他嘲讽道
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.0,. 'Like fighting ,。“打你就像打
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.1.random.0,a child,小孩
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.1.random.1,an idiot,白痴
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.1.random.2,a goat,山羊
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.2,",' he says",，”他说道
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.4.0,. 'Too much ,。“
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.4.1.random.0,beer,喝酒喝傻了
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.4.1.random.1,ale,喝酒喝智障了
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.4.1.random.2,food,吃东西吃成猪了
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.4.1.random.3,pride,摆架子傲是吧
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.4.2," in you,' he remarks",”他讥讽道
+Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.7,.,。
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.0,The ,那
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.1.random.0,muscles,块块肌肉
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.1.random.1,biceps,臂膀肌肉
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.2, in ,在
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.5.random.0,arm,的手臂
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.5.random.1,shoulder,的肩膀
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.7.random.0,tighten,上猛地绷紧
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.7.random.1,flex,隆起
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.7.random.2,stiffen,由于蓄力而僵实
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.8,.,。
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.1.2.random.0,crunches,用力捏着
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.1.2.random.1,squeezes,紧紧握住
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.1.3, his fist.,拳头，咔咔作响。
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.0.0,"'I'll crush you, yon interloper,' ",“我要把你碾成渣，你这哪里来的野种，”
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.0.2, growls.,咆哮道。
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.1.0,"'I'd have all your sort cooked,' ",“我要把你们这帮人都扔进锅里，”
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.1.2, grumbles.,嘟囔着
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.0,beckons to you,向你招手
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.1,gestures for you to try and hit him,向你勾了勾手指，让你来打他
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.2,makes a rude gesture at you,对你比了个下流的手势
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.3,goads you,不停地激怒你，试图逼你出手
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.4,taunts you,朝你冷嘲热讽
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.5,looks down at you,蔑视地看着你
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3,.,。
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.0,feints,虚晃一招，倾向
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.1,dodges,敏捷地闪向
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.2,jerks,抽身撤向
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.3,twitches,身形一歪，晃向
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.0,left,左侧
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.1,right,右侧
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.2,back,后方
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.0,steps,挪动步伐
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.1,paces,踱步
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.2,circles,游走
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.3,edges,侧身挪移
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.random.0,back,向后退避
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.random.1,left,往左移去
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.random.2,right,往右移去
+Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5,.,。

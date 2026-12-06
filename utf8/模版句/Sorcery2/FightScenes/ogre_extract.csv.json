@@ -1,0 +1,2046 @@
+[
+  {
+    "key": "Sorcery2.ogre.weakeningText.enemyWeak",
+    "original": "The Ogre stumbles, suddenly, crashing into the ropes at the side of the ring. A gasp goes up from the crowd!",
+    "translation": "食人魔突然一个踉跄，重重地撞在擂台边缘的围绳上。人群中爆发出阵阵惊呼！",
+    "stage": 1,
+    "context": "例句：【The Ogre stumbles, suddenly, crashing into the ropes at the side of the ring. A gasp goes up from the crowd!】\n完整句子：The Ogre stumbles, suddenly, crashing into the ropes at the side of the ring. A gasp goes up from the crowd!\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.ogre.weakeningText.playerWeak",
+    "original": "The Ogre beats its chest and pauses to lift its arms to the crowd, who roar in approval.",
+    "translation": "食人魔捶打着胸膛，停下动作向观众高举双臂，人群中随之爆发出阵阵喝彩。",
+    "stage": 1,
+    "context": "例句：【The Ogre beats its chest and pauses to lift its arms to the crowd, who roar in approval.】\n完整句子：The Ogre beats its chest and pauses to lift its arms to the crowd, who roar in approval.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.ogre.failingText.enemyFailing",
+    "original": "The Ogre howls with rage as it stumbles and hits the mat. For a moment, you even think it might stay down - but then slowly, like a crumbling cliff, it picks itself to its feet once more…",
+    "translation": "食人魔跌撞在垫子上，发出狂怒的嚎叫。有那么一瞬间，你甚至以为它爬不起来了。但随后，它像一座崩塌的悬崖般，缓慢地再次爬了起来……",
+    "stage": 1,
+    "context": "例句：【The Ogre howls with rage as it stumbles and hits the mat. For a moment, you even think it might stay down - but then slowly, like a crumbling cliff, it picks itself to its feet once more…】\n完整句子：The Ogre howls with rage as it stumbles and hits the mat. For a moment, you even think it might stay down - but then slowly, like a crumbling cliff, it picks itself to its feet once more…\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.ogre.failingText.playerFailing",
+    "original": "Your face is drenched with sweat and you can barely see. The creature is not just wearing you out, but leaving you exhausted.",
+    "translation": "你满脸是汗，视线模糊。这头怪物不仅在消耗你的体力，更是要把你彻底榨干。",
+    "stage": 1,
+    "context": "例句：【Your face is drenched with sweat and you can barely see. The creature is not just wearing you out, but leaving you exhausted.】\n完整句子：Your face is drenched with sweat and you can barely see. The creature is not just wearing you out, but leaving you exhausted.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.ogre.endText.victorious",
+    "original": "The Ogre staggers back, gasping, its stupid eyes blinking in surprise. Summoning the last ounce of strength in your arms your raise your hands, linked in a fist, and bring them down, knocking the Ogre out cold!",
+    "translation": "食人魔踉跄后退，大口喘息，那双愚蠢的眼睛惊讶地眨巴着。你凝聚起双臂最后一丝力量，双手交握成拳高高举起，然后猛力砸下，把食人魔打昏过去！",
+    "stage": 1,
+    "context": "例句：【The Ogre staggers back, gasping, its stupid eyes blinking in surprise. Summoning the last ounce of strength in your arms your raise your hands, linked in a fist, and bring them down, knocking the Ogre out cold!】\n完整句子：The Ogre staggers back, gasping, its stupid eyes blinking in surprise. Summoning the last ounce of strength in your arms your raise your hands, linked in a fist, and bring them down, knocking the Ogre out cold!\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.ogre.endText.defeated",
+    "original": "You stagger back, seeing stars, and the Ogre comes in for one more punch, that crashes into your chest and knocks all the air out of your lungs. You spin twice and hit the mat with a horrible crunch…",
+    "translation": "你眼冒金星地踉跄后退，而食人魔又补上了一记重拳狠狠砸在你的胸口，把你肺里的空气全打了出来。你被打得原地转了两圈，伴随着令人毛骨悚然的碎裂声，重重地摔在垫子上……",
+    "stage": 1,
+    "context": "例句：【You stagger back, seeing stars, and the Ogre comes in for one more punch, that crashes into your chest and knocks all the air out of your lungs. You spin twice and hit the mat with a horrible crunch…】\n完整句子：You stagger back, seeing stars, and the Ogre comes in for one more punch, that crashes into your chest and knocks all the air out of your lungs. You spin twice and hit the mat with a horrible crunch…\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.playerLines.strong.0.0",
+    "original": "The bell rings, and you charge forwards, roaring and bellowing.",
+    "translation": "钟声敲响，你咆哮着向前猛冲。",
+    "stage": 1,
+    "context": "例句：【The bell rings, and you charge forwards, roaring and bellowing.】\n完整句子：The bell rings, and you charge forwards, roaring and bellowing.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.playerLines.weak.0.0",
+    "original": "The second the bell rings, you leap from the corner of the ring and power forward into the Ogre's body.",
+    "translation": "钟声敲响的瞬间，你从擂台角落一跃而出，全力撞向食人魔的身躯。",
+    "stage": 1,
+    "context": "例句：【The second the bell rings, you leap from the corner of the ring and power forward into the Ogre's body.】\n完整句子：The second the bell rings, you leap from the corner of the ring and power forward into the Ogre's body.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.playerLines.dodge.0.0",
+    "original": "You drop your weight and keep your arms open, hoping you have scared the Ogre into fighting cautiously.",
+    "translation": "你压低重心，张开双臂，希望能借此唬住食人魔，让它在战斗中有所顾忌。",
+    "stage": 1,
+    "context": "例句：【You drop your weight and keep your arms open, hoping you have scared the Ogre into fighting cautiously.】\n完整句子：You drop your weight and keep your arms open, hoping you have scared the Ogre into fighting cautiously.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.playerLines.defend.0.0",
+    "original": "You drop down into a ready crouch, knees bent, arms wide, ready to react.",
+    "translation": "你沉身摆出预备蹲姿，双膝微屈，双臂张开，随时准备做出反应。",
+    "stage": 1,
+    "context": "例句：【You drop down into a ready crouch, knees bent, arms wide, ready to react.】\n完整句子：You drop down into a ready crouch, knees bent, arms wide, ready to react.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ charges straight at you! ⟦YouMeetInA:02⟧",
+    "translation": "⟦TheMonster:01⟧径直向你冲来！⟦YouMeetInA:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦YouMeetInA:02⟧ = {You meet in a heavy collision of bodies, and everyone in the crowd is surprised when the Ogre falls back onto the mat, and you emerge still standing.|{You meet in a heavy collision, but the monster knocks the wind out of you and you tumble back onto the mat, breathless.{You wait for the last moment, then throw yourself to one side, out of harm's way.|It strikes you hard, and you are sent flying backwards into the mat.}|∅}}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.monsterLines.strong.0.0.2.then",
+    "original": "You meet in a heavy collision of bodies, and everyone in the crowd is surprised when the Ogre falls back onto the mat, and you emerge still standing.",
+    "translation": "你们的身体猛烈地撞在了一起，令全场观众惊讶的是，食人魔仰面倒在了垫子上，而你却依然屹立不倒。",
+    "stage": 1,
+    "context": "例句：[The monster] charges straight at you! 【You meet in a heavy collision of bodies, and everyone in the crowd is surprised when the Ogre falls back onto the mat, and you emerge still standing.】\n完整句子：[The monster] charges straight at you! {You meet in a heavy collision of bodies, and everyone in the crowd is surprised when the Ogre falls back onto the mat, and you emerge still standing.|You meet in a heavy collision, but the monster knocks the wind out of you and you tumble back onto the mat, breathless.{You wait for the last moment, then throw yourself to one side, out of harm's way.|It strikes you hard, and you are sent flying backwards into the mat.}}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.opening.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦YouMeetInA:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0.then.__template__",
+    "original": "You meet in a heavy collision, but the monster knocks the wind out of you and you tumble back onto the mat, breathless.⟦YouWaitForThe:01⟧",
+    "translation": "你们猛烈地撞在一起，但这怪物把你撞得岔了气，你上气不接下气地跌退回垫子上。⟦YouWaitForThe:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouWaitForThe:01⟧ = {You wait for the last moment, then throw yourself to one side, out of harm's way.|It strikes you hard, and you are sent flying backwards into the mat.}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0.then.1.then",
+    "original": "You wait for the last moment, then throw yourself to one side, out of harm's way.",
+    "translation": "你一直等到最后一刻，才猛地扑向一侧，躲开了致命一击。",
+    "stage": 1,
+    "context": "例句：[The monster] charges straight at you! You meet in a heavy collision, but the monster knocks the wind out of you and you tumble back onto the mat, breathless.【You wait for the last moment, then throw yourself to one side, out of harm's way.】\n完整句子：[The monster] charges straight at you! {You meet in a heavy collision of bodies, and everyone in the crowd is surprised when the Ogre falls back onto the mat, and you emerge still standing.|You meet in a heavy collision, but the monster knocks the wind out of you and you tumble back onto the mat, breathless.{You wait for the last moment, then throw yourself to one side, out of harm's way.|It strikes you hard, and you are sent flying backwards into the mat.}}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0.then.__template__\n所属槽位：⟦YouWaitForThe:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0.then.1.else",
+    "original": "It strikes you hard, and you are sent flying backwards into the mat.",
+    "translation": "它狠狠击中了你，把你打得向后倒飞出去摔在垫子上。",
+    "stage": 1,
+    "context": "例句：[The monster] charges straight at you! You meet in a heavy collision, but the monster knocks the wind out of you and you tumble back onto the mat, breathless.【It strikes you hard, and you are sent flying backwards into the mat.】\n完整句子：[The monster] charges straight at you! {You meet in a heavy collision of bodies, and everyone in the crowd is surprised when the Ogre falls back onto the mat, and you emerge still standing.|You meet in a heavy collision, but the monster knocks the wind out of you and you tumble back onto the mat, breathless.{You wait for the last moment, then throw yourself to one side, out of harm's way.|It strikes you hard, and you are sent flying backwards into the mat.}}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0.then.__template__\n所属槽位：⟦YouWaitForThe:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.monsterLines.weak.0.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ lunges at you. ⟦YouDeflectTheBlow:02⟧⟦YouStepToOne:03⟧",
+    "translation": "，此时 ⟦TheMonster:01⟧ 正向你猛扑过来。⟦YouDeflectTheBlow:02⟧⟦YouStepToOne:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦YouDeflectTheBlow:02⟧ = {You deflect the blow with some effort.|∅}\n⟦YouStepToOne:03⟧ = {You step to one side, then trip it, and throw it to the mat. The crowd cheer with delight!|∅}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.monsterLines.weak.0.0.3.then",
+    "original": "You deflect the blow with some effort.",
+    "translation": "你费了些力气才挡下这一击。",
+    "stage": 1,
+    "context": "例句：, as [the monster] lunges at you. 【You deflect the blow with some effort.】You step to one side, then trip it, and throw it to the mat. The crowd cheer with delight!\n完整句子：, as [the monster] lunges at you. {You deflect the blow with some effort.}{You step to one side, then trip it, and throw it to the mat. The crowd cheer with delight!}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.opening.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦YouDeflectTheBlow:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.monsterLines.weak.0.0.4.then",
+    "original": "You step to one side, then trip it, and throw it to the mat. The crowd cheer with delight!",
+    "translation": "你向一侧闪开，接着绊了它一跤，把它掀翻在垫子上。观众们兴奋地欢呼起来！",
+    "stage": 1,
+    "context": "例句：, as [the monster] lunges at you. You deflect the blow with some effort.【You step to one side, then trip it, and throw it to the mat. The crowd cheer with delight!】\n完整句子：, as [the monster] lunges at you. {You deflect the blow with some effort.}{You step to one side, then trip it, and throw it to the mat. The crowd cheer with delight!}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.opening.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦YouStepToOne:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ hits out with a lazy swing of its colossal fist. Clearly it thinks you are no serious threat to it⟦AndAsYourBlow:02⟧.",
+    "translation": "⟦TheMonster:01⟧漫不经心地挥出那巨大的拳头打向你。显然它并不觉得你会构成什么实质性威胁⟦AndAsYourBlow:02⟧.",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦AndAsYourBlow:02⟧ = {, and as your blow lands you see the surprise slowly move across its face|∅}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.monsterLines.dodge.0.0.2.then",
+    "original": ", and as your blow lands you see the surprise slowly move across its face",
+    "translation": "，而当你的一击结结实实地命中时，你能看到惊讶的神色在它的脸庞上慢慢浮现",
+    "stage": 1,
+    "context": "例句：[The monster] hits out with a lazy swing of its colossal fist. Clearly it thinks you are no serious threat to it【, and as your blow lands you see the surprise slowly move across its face】.\n完整句子：[The monster] hits out with a lazy swing of its colossal fist. Clearly it thinks you are no serious threat to it{, and as your blow lands you see the surprise slowly move across its face}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.opening.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦AndAsYourBlow:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.monsterLines.defend.0.0.__template__",
+    "original": "<br>⟦TheMonster:01⟧ drops back and covers its body⟦YouCircleEachOther:02⟧",
+    "translation": "<br>⟦TheMonster:01⟧向后退去，护住身体⟦YouCircleEachOther:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦YouCircleEachOther:02⟧ = {. You circle each other warily.|, clearly waiting for you to wear yourself out.}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.monsterLines.defend.0.0.3.then",
+    "original": ". You circle each other warily.",
+    "translation": "。你们开始警惕地绕着对方游走。",
+    "stage": 1,
+    "context": "例句：<br>[The monster] drops back and covers its body【. You circle each other warily.】\n完整句子：<br>[The monster] drops back and covers its body{. You circle each other warily.|, clearly waiting for you to wear yourself out.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.opening.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦YouCircleEachOther:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.monsterLines.defend.0.0.3.else",
+    "original": ", clearly waiting for you to wear yourself out.",
+    "translation": "，显然是在等你耗尽体力。",
+    "stage": 1,
+    "context": "例句：<br>[The monster] drops back and covers its body【, clearly waiting for you to wear yourself out.】\n完整句子：<br>[The monster] drops back and covers its body{. You circle each other warily.|, clearly waiting for you to wear yourself out.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.opening.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦YouCircleEachOther:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.formatStrings.0.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ raises its fists in the air and makes a roaring noise, that brings a similar response from the crowd. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦TheMonster:01⟧ raises its fists in the air and makes a roaring noise, that brings a similar response from the crowd. ⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0",
+    "original": "Your suspicion is well-founded; a moment later, the Ogre charges forward with all its body-weight. It knocks you back a short way.",
+    "translation": "高举双拳对空怒吼，引得观众群中爆发出一阵同样的呼喊。",
+    "stage": 1,
+    "context": "例句：【Your suspicion is well-founded; a moment later, the Ogre charges forward with all its body-weight. It knocks you back a short way.】\n完整句子：{Your suspicion is well-founded; a moment later, the Ogre charges forward with all its body-weight. It knocks you back a short way.|The Ogre pounds at you with heavy fists, but you dodge the force of the blow.|You {escape|avoid|dodge} {most of|∅} {a|the Ogre's} {thumping fist|heavy blow|attack}.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1",
+    "original": "The Ogre pounds at you with heavy fists, but you dodge the force of the blow.",
+    "translation": "食人魔挥舞重拳向你猛砸，但你躲过了这势大力沉的一击。",
+    "stage": 1,
+    "context": "例句：【The Ogre pounds at you with heavy fists, but you dodge the force of the blow.】\n完整句子：{Your suspicion is well-founded; a moment later, the Ogre charges forward with all its body-weight. It knocks you back a short way.|The Ogre pounds at you with heavy fists, but you dodge the force of the blow.|You {escape|avoid|dodge} {most of|∅} {a|the Ogre's} {thumping fist|heavy blow|attack}.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.__template__",
+    "original": "You ⟦Escape:01⟧ ⟦MostOf:02⟧ ⟦A:03⟧ ⟦ThumpingFist:04⟧.",
+    "translation": "你⟦Escape:01⟧⟦MostOf:02⟧⟦A:03⟧⟦ThumpingFist:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Escape:01⟧ = {escape|avoid|dodge}\n⟦MostOf:02⟧ = {most of|∅}\n⟦A:03⟧ = {a|the Ogre's}\n⟦ThumpingFist:04⟧ = {thumping fist|heavy blow|attack}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.1.cycle.0",
+    "original": "escape",
+    "translation": "躲过了",
+    "stage": 1,
+    "context": "例句：You 【escape】 most of a thumping fist.\n完整句子：{Your suspicion is well-founded; a moment later, the Ogre charges forward with all its body-weight. It knocks you back a short way.|The Ogre pounds at you with heavy fists, but you dodge the force of the blow.|You {escape|avoid|dodge} {most of|∅} {a|the Ogre's} {thumping fist|heavy blow|attack}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.__template__\n所属槽位：⟦Escape:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.1.cycle.1",
+    "original": "avoid",
+    "translation": "避开了",
+    "stage": 1,
+    "context": "例句：You 【avoid】 most of a thumping fist.\n完整句子：{Your suspicion is well-founded; a moment later, the Ogre charges forward with all its body-weight. It knocks you back a short way.|The Ogre pounds at you with heavy fists, but you dodge the force of the blow.|You {escape|avoid|dodge} {most of|∅} {a|the Ogre's} {thumping fist|heavy blow|attack}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.__template__\n所属槽位：⟦Escape:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.1.cycle.2",
+    "original": "dodge",
+    "translation": "闪躲开了",
+    "stage": 1,
+    "context": "例句：You 【dodge】 most of a thumping fist.\n完整句子：{Your suspicion is well-founded; a moment later, the Ogre charges forward with all its body-weight. It knocks you back a short way.|The Ogre pounds at you with heavy fists, but you dodge the force of the blow.|You {escape|avoid|dodge} {most of|∅} {a|the Ogre's} {thumping fist|heavy blow|attack}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.__template__\n所属槽位：⟦Escape:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.3.cycle.0",
+    "original": "most of",
+    "translation": "大部分",
+    "stage": 1,
+    "context": "例句：You escape 【most of】 a thumping fist.\n完整句子：{Your suspicion is well-founded; a moment later, the Ogre charges forward with all its body-weight. It knocks you back a short way.|The Ogre pounds at you with heavy fists, but you dodge the force of the blow.|You {escape|avoid|dodge} {most of|∅} {a|the Ogre's} {thumping fist|heavy blow|attack}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.__template__\n所属槽位：⟦MostOf:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.5.cycle.0",
+    "original": "a",
+    "translation": "那记",
+    "stage": 1,
+    "context": "例句：You escape most of 【a】 thumping fist.\n完整句子：{Your suspicion is well-founded; a moment later, the Ogre charges forward with all its body-weight. It knocks you back a short way.|The Ogre pounds at you with heavy fists, but you dodge the force of the blow.|You {escape|avoid|dodge} {most of|∅} {a|the Ogre's} {thumping fist|heavy blow|attack}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.__template__\n所属槽位：⟦A:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.5.cycle.1",
+    "original": "the Ogre's",
+    "translation": "食人魔的",
+    "stage": 1,
+    "context": "例句：You escape most of 【the Ogre's】 thumping fist.\n完整句子：{Your suspicion is well-founded; a moment later, the Ogre charges forward with all its body-weight. It knocks you back a short way.|The Ogre pounds at you with heavy fists, but you dodge the force of the blow.|You {escape|avoid|dodge} {most of|∅} {a|the Ogre's} {thumping fist|heavy blow|attack}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.__template__\n所属槽位：⟦A:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.7.cycle.0",
+    "original": "thumping fist",
+    "translation": "沉重拳击",
+    "stage": 1,
+    "context": "例句：You escape most of a 【thumping fist】.\n完整句子：{Your suspicion is well-founded; a moment later, the Ogre charges forward with all its body-weight. It knocks you back a short way.|The Ogre pounds at you with heavy fists, but you dodge the force of the blow.|You {escape|avoid|dodge} {most of|∅} {a|the Ogre's} {thumping fist|heavy blow|attack}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.__template__\n所属槽位：⟦ThumpingFist:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.7.cycle.1",
+    "original": "heavy blow",
+    "translation": "凶猛重击",
+    "stage": 1,
+    "context": "例句：You escape most of a 【heavy blow】.\n完整句子：{Your suspicion is well-founded; a moment later, the Ogre charges forward with all its body-weight. It knocks you back a short way.|The Ogre pounds at you with heavy fists, but you dodge the force of the blow.|You {escape|avoid|dodge} {most of|∅} {a|the Ogre's} {thumping fist|heavy blow|attack}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.__template__\n所属槽位：⟦ThumpingFist:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.7.cycle.2",
+    "original": "attack",
+    "translation": "攻击",
+    "stage": 1,
+    "context": "例句：You escape most of a 【attack】.\n完整句子：{Your suspicion is well-founded; a moment later, the Ogre charges forward with all its body-weight. It knocks you back a short way.|The Ogre pounds at you with heavy fists, but you dodge the force of the blow.|You {escape|avoid|dodge} {most of|∅} {a|the Ogre's} {thumping fist|heavy blow|attack}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.__template__\n所属槽位：⟦ThumpingFist:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0",
+    "original": "The Ogre is performing for the crowd and swaggers across the ring, hoping to knock you casually aside - you dodge the weight of his blow, though the effort of avoiding it still wears you down.",
+    "translation": "食人魔正对着观众卖弄，大摇大摆地穿过擂台，妄想随手把你扒拉到一边。你避开了这一击的重重力道，尽管单单是闪躲就已经大量消耗了你的体力。",
+    "stage": 1,
+    "context": "例句：【The Ogre is performing for the crowd and swaggers across the ring, hoping to knock you casually aside - you dodge the weight of his blow, though the effort of avoiding it still wears you down.】\n完整句子：{The Ogre is performing for the crowd and swaggers across the ring, hoping to knock you casually aside - you dodge the weight of his blow, though the effort of avoiding it still wears you down.|The Ogre {swings hard|punches heavily} but you {dodge|escape} {most of the blow|{mostly|largely} unharmed}.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.__template__",
+    "original": "The Ogre ⟦SwingsHard:01⟧ but you ⟦Dodge:02⟧ ⟦MostOfTheBlow:03⟧.",
+    "translation": "食人魔⟦SwingsHard:01⟧，但你⟦Dodge:02⟧⟦MostOfTheBlow:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦SwingsHard:01⟧ = {swings hard|punches heavily}\n⟦Dodge:02⟧ = {dodge|escape}\n⟦MostOfTheBlow:03⟧ = {most of the blow|{mostly|largely} unharmed}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.1.cycle.0",
+    "original": "swings hard",
+    "translation": "使劲挥击",
+    "stage": 1,
+    "context": "例句：The Ogre 【swings hard】 but you dodge most of the blow.\n完整句子：{The Ogre is performing for the crowd and swaggers across the ring, hoping to knock you casually aside - you dodge the weight of his blow, though the effort of avoiding it still wears you down.|The Ogre {swings hard|punches heavily} but you {dodge|escape} {most of the blow|{mostly|largely} unharmed}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.__template__\n所属槽位：⟦SwingsHard:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.1.cycle.1",
+    "original": "punches heavily",
+    "translation": "打出重拳",
+    "stage": 1,
+    "context": "例句：The Ogre 【punches heavily】 but you dodge most of the blow.\n完整句子：{The Ogre is performing for the crowd and swaggers across the ring, hoping to knock you casually aside - you dodge the weight of his blow, though the effort of avoiding it still wears you down.|The Ogre {swings hard|punches heavily} but you {dodge|escape} {most of the blow|{mostly|largely} unharmed}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.__template__\n所属槽位：⟦SwingsHard:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.3.cycle.0",
+    "original": "dodge",
+    "translation": "躲开了",
+    "stage": 1,
+    "context": "例句：The Ogre swings hard but you 【dodge】 most of the blow.\n完整句子：{The Ogre is performing for the crowd and swaggers across the ring, hoping to knock you casually aside - you dodge the weight of his blow, though the effort of avoiding it still wears you down.|The Ogre {swings hard|punches heavily} but you {dodge|escape} {most of the blow|{mostly|largely} unharmed}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.__template__\n所属槽位：⟦Dodge:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.3.cycle.1",
+    "original": "escape",
+    "translation": "避开了",
+    "stage": 1,
+    "context": "例句：The Ogre swings hard but you 【escape】 most of the blow.\n完整句子：{The Ogre is performing for the crowd and swaggers across the ring, hoping to knock you casually aside - you dodge the weight of his blow, though the effort of avoiding it still wears you down.|The Ogre {swings hard|punches heavily} but you {dodge|escape} {most of the blow|{mostly|largely} unharmed}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.__template__\n所属槽位：⟦Dodge:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.5.cycle.0",
+    "original": "most of the blow",
+    "translation": "绝大部分的攻击",
+    "stage": 1,
+    "context": "例句：The Ogre swings hard but you dodge 【most of the blow】.\n完整句子：{The Ogre is performing for the crowd and swaggers across the ring, hoping to knock you casually aside - you dodge the weight of his blow, though the effort of avoiding it still wears you down.|The Ogre {swings hard|punches heavily} but you {dodge|escape} {most of the blow|{mostly|largely} unharmed}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.__template__\n所属槽位：⟦MostOfTheBlow:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.5.cycle.1.__template__",
+    "original": "⟦Mostly:01⟧ unharmed",
+    "translation": "⟦Mostly:01⟧ unharmed",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Mostly:01⟧ = {mostly|largely}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.5.cycle.1.0.cycle.0",
+    "original": "mostly",
+    "translation": "基本",
+    "stage": 1,
+    "context": "例句：The Ogre swings hard but you dodge 【mostly】 unharmed.\n完整句子：{The Ogre is performing for the crowd and swaggers across the ring, hoping to knock you casually aside - you dodge the weight of his blow, though the effort of avoiding it still wears you down.|The Ogre {swings hard|punches heavily} but you {dodge|escape} {most of the blow|{mostly|largely} unharmed}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.5.cycle.1.__template__\n所属槽位：⟦Mostly:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.5.cycle.1.0.cycle.1",
+    "original": "largely",
+    "translation": "大体上",
+    "stage": 1,
+    "context": "例句：The Ogre swings hard but you dodge 【largely】 unharmed.\n完整句子：{The Ogre is performing for the crowd and swaggers across the ring, hoping to knock you casually aside - you dodge the weight of his blow, though the effort of avoiding it still wears you down.|The Ogre {swings hard|punches heavily} but you {dodge|escape} {most of the blow|{mostly|largely} unharmed}.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.5.cycle.1.__template__\n所属槽位：⟦Mostly:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦TriesAWeakPunch:02⟧, but you ⟦EscapeItsGrip:03⟧.",
+    "translation": "⟦TheMonster:01⟧ ⟦TriesAWeakPunch:02⟧，但你⟦EscapeItsGrip:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦TriesAWeakPunch:02⟧ = {tries a weak punch|attempts a body-crunch|goes to lift you into the air}\n⟦EscapeItsGrip:03⟧ = {escape its grip|dodge to one side}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "tries a weak punch",
+    "translation": "试探性地打出一记软弱的轻拳",
+    "stage": 1,
+    "context": "例句：[The monster] 【tries a weak punch】, but you escape its grip.\n完整句子：[The monster] {tries a weak punch|attempts a body-crunch|goes to lift you into the air}, but you {escape its grip|dodge to one side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦TriesAWeakPunch:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "attempts a body-crunch",
+    "translation": "试图给你一个熊抱绞杀",
+    "stage": 1,
+    "context": "例句：[The monster] 【attempts a body-crunch】, but you escape its grip.\n完整句子：[The monster] {tries a weak punch|attempts a body-crunch|goes to lift you into the air}, but you {escape its grip|dodge to one side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦TriesAWeakPunch:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.2",
+    "original": "goes to lift you into the air",
+    "translation": "打算把你举到半空中",
+    "stage": 1,
+    "context": "例句：[The monster] 【goes to lift you into the air】, but you escape its grip.\n完整句子：[The monster] {tries a weak punch|attempts a body-crunch|goes to lift you into the air}, but you {escape its grip|dodge to one side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦TriesAWeakPunch:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0",
+    "original": "escape its grip",
+    "translation": "挣脱了它的钳制",
+    "stage": 1,
+    "context": "例句：[The monster] tries a weak punch, but you 【escape its grip】.\n完整句子：[The monster] {tries a weak punch|attempts a body-crunch|goes to lift you into the air}, but you {escape its grip|dodge to one side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦EscapeItsGrip:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1",
+    "original": "dodge to one side",
+    "translation": "向一侧闪开",
+    "stage": 1,
+    "context": "例句：[The monster] tries a weak punch, but you 【dodge to one side】.\n完整句子：[The monster] {tries a weak punch|attempts a body-crunch|goes to lift you into the air}, but you {escape its grip|dodge to one side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦EscapeItsGrip:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ watches you stupidly in return.",
+    "translation": "⟦TheMonster:01⟧只是呆滞地回望着你。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ spits and waits.",
+    "translation": "⟦TheMonster:01⟧啐了一口，等待着时机。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.defend.2.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦GrowlsButDoesnT:02⟧.",
+    "translation": "⟦TheMonster:01⟧⟦GrowlsButDoesnT:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦GrowlsButDoesnT:02⟧ = {growls but doesn't attack|waits}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.0",
+    "original": "growls but doesn't attack",
+    "translation": "低吼着却没有发起攻击",
+    "stage": 1,
+    "context": "例句：[The monster] 【growls but doesn't attack】.\n完整句子：[The monster] {growls but doesn't attack|waits}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.defend.2.0.__template__\n所属槽位：⟦GrowlsButDoesnT:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.1",
+    "original": "waits",
+    "translation": "在等待时机",
+    "stage": 1,
+    "context": "例句：[The monster] 【waits】.\n完整句子：[The monster] {growls but doesn't attack|waits}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.defend.2.0.__template__\n所属槽位：⟦GrowlsButDoesnT:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.0.0.0.__template__",
+    "original": "You drop ⟦InADefensiveCrouch:01⟧. ⟦MONSTERTEXT:02⟧",
+    "translation": "你⟦InADefensiveCrouch:01⟧。⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦InADefensiveCrouch:01⟧ = {in a defensive crouch|back, defensively|your weight and watch the Ogre closely}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0",
+    "original": "in a defensive crouch",
+    "translation": "蹲下摆出防御姿态",
+    "stage": 1,
+    "context": "例句：You drop 【in a defensive crouch】. [MONSTER TEXT]\n完整句子：You drop {in a defensive crouch|back, defensively|your weight and watch the Ogre closely}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦InADefensiveCrouch:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1",
+    "original": "back, defensively",
+    "translation": "向后退去采取守势",
+    "stage": 1,
+    "context": "例句：You drop 【back, defensively】. [MONSTER TEXT]\n完整句子：You drop {in a defensive crouch|back, defensively|your weight and watch the Ogre closely}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦InADefensiveCrouch:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.2",
+    "original": "your weight and watch the Ogre closely",
+    "translation": "压低重心，盯住食人魔",
+    "stage": 1,
+    "context": "例句：You drop 【your weight and watch the Ogre closely】. [MONSTER TEXT]\n完整句子：You drop {in a defensive crouch|back, defensively|your weight and watch the Ogre closely}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦InADefensiveCrouch:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.1.0.0.__template__",
+    "original": "You stay ⟦Low:01⟧. ⟦MONSTERTEXT:02⟧",
+    "translation": "你保持⟦Low:01⟧。⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Low:01⟧ = {low|down|back}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0",
+    "original": "low",
+    "translation": "低姿态",
+    "stage": 1,
+    "context": "例句：You stay 【low】. [MONSTER TEXT]\n完整句子：You stay {low|down|back}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1",
+    "original": "down",
+    "translation": "下蹲",
+    "stage": 1,
+    "context": "例句：You stay 【down】. [MONSTER TEXT]\n完整句子：You stay {low|down|back}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.2",
+    "original": "back",
+    "translation": "靠后",
+    "stage": 1,
+    "context": "例句：You stay 【back】. [MONSTER TEXT]\n完整句子：You stay {low|down|back}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.__template__",
+    "original": "You ⟦Move:01⟧ around the ⟦Ring:02⟧, ⟦TryingToKeepDistance:03⟧ ⟦TheMonster:04⟧. ⟦MONSTERTEXT:05⟧",
+    "translation": "你在⟦Ring:02⟧上⟦Move:01⟧，⟦TryingToKeepDistance:03⟧ ⟦TheMonster:04⟧。⟦MONSTERTEXT:05⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Move:01⟧ = {move|circle}\n⟦Ring:02⟧ = {ring|arena}\n⟦TryingToKeepDistance:03⟧ = {trying to keep distance between you and|staying away from|keeping out of reach of}\n⟦TheMonster:04⟧ = [the monster]\n⟦MONSTERTEXT:05⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0",
+    "original": "move",
+    "translation": "移动",
+    "stage": 1,
+    "context": "例句：You 【move】 around the ring, trying to keep distance between you and [the monster]. [MONSTER TEXT]\n完整句子：You {move|circle} around the {ring|arena}, {trying to keep distance between you and|staying away from|keeping out of reach of} [the monster]. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦Move:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1",
+    "original": "circle",
+    "translation": "绕圈游走",
+    "stage": 1,
+    "context": "例句：You 【circle】 around the ring, trying to keep distance between you and [the monster]. [MONSTER TEXT]\n完整句子：You {move|circle} around the {ring|arena}, {trying to keep distance between you and|staying away from|keeping out of reach of} [the monster]. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦Move:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0",
+    "original": "ring",
+    "translation": "擂台",
+    "stage": 1,
+    "context": "例句：You move around the 【ring】, trying to keep distance between you and [the monster]. [MONSTER TEXT]\n完整句子：You {move|circle} around the {ring|arena}, {trying to keep distance between you and|staying away from|keeping out of reach of} [the monster]. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦Ring:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.1",
+    "original": "arena",
+    "translation": "竞技场",
+    "stage": 1,
+    "context": "例句：You move around the 【arena】, trying to keep distance between you and [the monster]. [MONSTER TEXT]\n完整句子：You {move|circle} around the {ring|arena}, {trying to keep distance between you and|staying away from|keeping out of reach of} [the monster]. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦Ring:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.0",
+    "original": "trying to keep distance between you and",
+    "translation": "试图拉开距离以防备",
+    "stage": 1,
+    "context": "例句：You move around the ring, 【trying to keep distance between you and】 [the monster]. [MONSTER TEXT]\n完整句子：You {move|circle} around the {ring|arena}, {trying to keep distance between you and|staying away from|keeping out of reach of} [the monster]. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦TryingToKeepDistance:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.1",
+    "original": "staying away from",
+    "translation": "远远避开",
+    "stage": 1,
+    "context": "例句：You move around the ring, 【staying away from】 [the monster]. [MONSTER TEXT]\n完整句子：You {move|circle} around the {ring|arena}, {trying to keep distance between you and|staying away from|keeping out of reach of} [the monster]. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦TryingToKeepDistance:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.2",
+    "original": "keeping out of reach of",
+    "translation": "逃出攻击范围以躲避",
+    "stage": 1,
+    "context": "例句：You move around the ring, 【keeping out of reach of】 [the monster]. [MONSTER TEXT]\n完整句子：You {move|circle} around the {ring|arena}, {trying to keep distance between you and|staying away from|keeping out of reach of} [the monster]. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦TryingToKeepDistance:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__",
+    "original": "⟦Readying:01⟧ a ⟦Forceful:02⟧ ⟦Blow:03⟧, you ⟦Hurtle:04⟧ ⟦Forwards:05⟧.",
+    "translation": "你⟦Readying:01⟧一记⟦Forceful:02⟧⟦Blow:03⟧，向着⟦Forwards:05⟧⟦Hurtle:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Readying:01⟧ = {Readying|Preparing|Mustering}\n⟦Forceful:02⟧ = {forceful|heavy|lumberjack}\n⟦Blow:03⟧ = {blow|swing}\n⟦Hurtle:04⟧ = {hurtle|charge|lunge}\n⟦Forwards:05⟧ = {forwards|for your opponent|at the Ogre}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.0",
+    "original": "Readying",
+    "translation": "酝酿着",
+    "stage": 1,
+    "context": "例句：【Readying】 a forceful blow, you hurtle forwards.\n完整句子：{Readying|Preparing|Mustering} a {forceful|heavy|lumberjack} {blow|swing}, you {hurtle|charge|lunge} {forwards|for your opponent|at the Ogre}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Readying:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.1",
+    "original": "Preparing",
+    "translation": "准备着",
+    "stage": 1,
+    "context": "例句：【Preparing】 a forceful blow, you hurtle forwards.\n完整句子：{Readying|Preparing|Mustering} a {forceful|heavy|lumberjack} {blow|swing}, you {hurtle|charge|lunge} {forwards|for your opponent|at the Ogre}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Readying:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.2",
+    "original": "Mustering",
+    "translation": "蓄力打出",
+    "stage": 1,
+    "context": "例句：【Mustering】 a forceful blow, you hurtle forwards.\n完整句子：{Readying|Preparing|Mustering} a {forceful|heavy|lumberjack} {blow|swing}, you {hurtle|charge|lunge} {forwards|for your opponent|at the Ogre}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Readying:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.0",
+    "original": "forceful",
+    "translation": "强有力的",
+    "stage": 1,
+    "context": "例句：Readying a 【forceful】 blow, you hurtle forwards.\n完整句子：{Readying|Preparing|Mustering} a {forceful|heavy|lumberjack} {blow|swing}, you {hurtle|charge|lunge} {forwards|for your opponent|at the Ogre}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Forceful:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.1",
+    "original": "heavy",
+    "translation": "沉重的",
+    "stage": 1,
+    "context": "例句：Readying a 【heavy】 blow, you hurtle forwards.\n完整句子：{Readying|Preparing|Mustering} a {forceful|heavy|lumberjack} {blow|swing}, you {hurtle|charge|lunge} {forwards|for your opponent|at the Ogre}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Forceful:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.2",
+    "original": "lumberjack",
+    "translation": "大开大合的",
+    "stage": 1,
+    "context": "例句：Readying a 【lumberjack】 blow, you hurtle forwards.\n完整句子：{Readying|Preparing|Mustering} a {forceful|heavy|lumberjack} {blow|swing}, you {hurtle|charge|lunge} {forwards|for your opponent|at the Ogre}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Forceful:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.0",
+    "original": "blow",
+    "translation": "重击",
+    "stage": 1,
+    "context": "例句：Readying a forceful 【blow】, you hurtle forwards.\n完整句子：{Readying|Preparing|Mustering} a {forceful|heavy|lumberjack} {blow|swing}, you {hurtle|charge|lunge} {forwards|for your opponent|at the Ogre}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Blow:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.1",
+    "original": "swing",
+    "translation": "挥拳",
+    "stage": 1,
+    "context": "例句：Readying a forceful 【swing】, you hurtle forwards.\n完整句子：{Readying|Preparing|Mustering} a {forceful|heavy|lumberjack} {blow|swing}, you {hurtle|charge|lunge} {forwards|for your opponent|at the Ogre}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Blow:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0",
+    "original": "hurtle",
+    "translation": "飞奔而去",
+    "stage": 1,
+    "context": "例句：Readying a forceful blow, you 【hurtle】 forwards.\n完整句子：{Readying|Preparing|Mustering} a {forceful|heavy|lumberjack} {blow|swing}, you {hurtle|charge|lunge} {forwards|for your opponent|at the Ogre}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Hurtle:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.1",
+    "original": "charge",
+    "translation": "猛冲过去",
+    "stage": 1,
+    "context": "例句：Readying a forceful blow, you 【charge】 forwards.\n完整句子：{Readying|Preparing|Mustering} a {forceful|heavy|lumberjack} {blow|swing}, you {hurtle|charge|lunge} {forwards|for your opponent|at the Ogre}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Hurtle:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.2",
+    "original": "lunge",
+    "translation": "直扑而去",
+    "stage": 1,
+    "context": "例句：Readying a forceful blow, you 【lunge】 forwards.\n完整句子：{Readying|Preparing|Mustering} a {forceful|heavy|lumberjack} {blow|swing}, you {hurtle|charge|lunge} {forwards|for your opponent|at the Ogre}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Hurtle:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.0",
+    "original": "forwards",
+    "translation": "前方",
+    "stage": 1,
+    "context": "例句：Readying a forceful blow, you hurtle 【forwards】.\n完整句子：{Readying|Preparing|Mustering} a {forceful|heavy|lumberjack} {blow|swing}, you {hurtle|charge|lunge} {forwards|for your opponent|at the Ogre}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Forwards:05⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.1",
+    "original": "for your opponent",
+    "translation": "你的对手",
+    "stage": 1,
+    "context": "例句：Readying a forceful blow, you hurtle 【for your opponent】.\n完整句子：{Readying|Preparing|Mustering} a {forceful|heavy|lumberjack} {blow|swing}, you {hurtle|charge|lunge} {forwards|for your opponent|at the Ogre}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Forwards:05⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.2",
+    "original": "at the Ogre",
+    "translation": "食人魔",
+    "stage": 1,
+    "context": "例句：Readying a forceful blow, you hurtle 【at the Ogre】.\n完整句子：{Readying|Preparing|Mustering} a {forceful|heavy|lumberjack} {blow|swing}, you {hurtle|charge|lunge} {forwards|for your opponent|at the Ogre}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Forwards:05⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__",
+    "original": "Moving ⟦Swiftly:01⟧, you ⟦Aim:02⟧ ⟦AStraightLunge:03⟧ for his ⟦Heart:04⟧.",
+    "translation": "你动作⟦Swiftly:01⟧，⟦AStraightLunge:03⟧⟦Aim:02⟧他的⟦Heart:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Swiftly:01⟧ = {swiftly|quickly|efficiently}\n⟦Aim:02⟧ = {aim|go|thrust}\n⟦AStraightLunge:03⟧ = {∅|a straight {lunge|punch|thrust}}\n⟦Heart:04⟧ = {heart|eye|chest|ribs|throat}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0",
+    "original": "swiftly",
+    "translation": "敏捷",
+    "stage": 1,
+    "context": "例句：Moving 【swiftly】, you aim a straight lunge for his heart.\n完整句子：Moving {swiftly|quickly|efficiently}, you {aim|go|thrust} {∅|a straight {lunge|punch|thrust}} for his {heart|eye|chest|ribs|throat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Swiftly:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1",
+    "original": "quickly",
+    "translation": "迅速",
+    "stage": 1,
+    "context": "例句：Moving 【quickly】, you aim a straight lunge for his heart.\n完整句子：Moving {swiftly|quickly|efficiently}, you {aim|go|thrust} {∅|a straight {lunge|punch|thrust}} for his {heart|eye|chest|ribs|throat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Swiftly:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.2",
+    "original": "efficiently",
+    "translation": "利落",
+    "stage": 1,
+    "context": "例句：Moving 【efficiently】, you aim a straight lunge for his heart.\n完整句子：Moving {swiftly|quickly|efficiently}, you {aim|go|thrust} {∅|a straight {lunge|punch|thrust}} for his {heart|eye|chest|ribs|throat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Swiftly:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0",
+    "original": "aim",
+    "translation": "瞄准",
+    "stage": 1,
+    "context": "例句：Moving swiftly, you 【aim】 a straight lunge for his heart.\n完整句子：Moving {swiftly|quickly|efficiently}, you {aim|go|thrust} {∅|a straight {lunge|punch|thrust}} for his {heart|eye|chest|ribs|throat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Aim:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.1",
+    "original": "go",
+    "translation": "攻向",
+    "stage": 1,
+    "context": "例句：Moving swiftly, you 【go】 a straight lunge for his heart.\n完整句子：Moving {swiftly|quickly|efficiently}, you {aim|go|thrust} {∅|a straight {lunge|punch|thrust}} for his {heart|eye|chest|ribs|throat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Aim:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.2",
+    "original": "thrust",
+    "translation": "刺向",
+    "stage": 1,
+    "context": "例句：Moving swiftly, you 【thrust】 a straight 【thrust】 for his heart.\n完整句子：Moving {swiftly|quickly|efficiently}, you {aim|go|thrust} {∅|a straight {lunge|punch|thrust}} for his {heart|eye|chest|ribs|throat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Aim:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.__template__",
+    "original": "a straight ⟦Lunge:01⟧",
+    "translation": "打出一记笔直的⟦Lunge:01⟧，",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Lunge:01⟧ = {lunge|punch|thrust}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.1.cycle.0",
+    "original": "lunge",
+    "translation": "冲刺",
+    "stage": 1,
+    "context": "例句：Moving swiftly, you aim a straight 【lunge】 for his heart.\n完整句子：Moving {swiftly|quickly|efficiently}, you {aim|go|thrust} {∅|a straight {lunge|punch|thrust}} for his {heart|eye|chest|ribs|throat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.__template__\n所属槽位：⟦Lunge:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.1.cycle.1",
+    "original": "punch",
+    "translation": "直拳",
+    "stage": 1,
+    "context": "例句：Moving swiftly, you aim a straight 【punch】 for his heart.\n完整句子：Moving {swiftly|quickly|efficiently}, you {aim|go|thrust} {∅|a straight {lunge|punch|thrust}} for his {heart|eye|chest|ribs|throat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.__template__\n所属槽位：⟦Lunge:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.1.cycle.2",
+    "original": "thrust",
+    "translation": "突刺",
+    "stage": 1,
+    "context": "例句：Moving swiftly, you 【thrust】 a straight 【thrust】 for his heart.\n完整句子：Moving {swiftly|quickly|efficiently}, you {aim|go|thrust} {∅|a straight {lunge|punch|thrust}} for his {heart|eye|chest|ribs|throat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.__template__\n所属槽位：⟦Lunge:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.0",
+    "original": "heart",
+    "translation": "心脏",
+    "stage": 1,
+    "context": "例句：Moving swiftly, you aim a straight lunge for his 【heart】.\n完整句子：Moving {swiftly|quickly|efficiently}, you {aim|go|thrust} {∅|a straight {lunge|punch|thrust}} for his {heart|eye|chest|ribs|throat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Heart:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.1",
+    "original": "eye",
+    "translation": "眼睛",
+    "stage": 1,
+    "context": "例句：Moving swiftly, you aim a straight lunge for his 【eye】.\n完整句子：Moving {swiftly|quickly|efficiently}, you {aim|go|thrust} {∅|a straight {lunge|punch|thrust}} for his {heart|eye|chest|ribs|throat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Heart:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.2",
+    "original": "chest",
+    "translation": "胸膛",
+    "stage": 1,
+    "context": "例句：Moving swiftly, you aim a straight lunge for his 【chest】.\n完整句子：Moving {swiftly|quickly|efficiently}, you {aim|go|thrust} {∅|a straight {lunge|punch|thrust}} for his {heart|eye|chest|ribs|throat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Heart:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.3",
+    "original": "ribs",
+    "translation": "肋骨",
+    "stage": 1,
+    "context": "例句：Moving swiftly, you aim a straight lunge for his 【ribs】.\n完整句子：Moving {swiftly|quickly|efficiently}, you {aim|go|thrust} {∅|a straight {lunge|punch|thrust}} for his {heart|eye|chest|ribs|throat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Heart:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.4",
+    "original": "throat",
+    "translation": "咽喉",
+    "stage": 1,
+    "context": "例句：Moving swiftly, you aim a straight lunge for his 【throat】.\n完整句子：Moving {swiftly|quickly|efficiently}, you {aim|go|thrust} {∅|a straight {lunge|punch|thrust}} for his {heart|eye|chest|ribs|throat}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Heart:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "You ⟦Chase:01⟧ ⟦TheOgre:02⟧ with a ⟦PassingBlow:03⟧⟦HopingToMakeIt:04⟧.",
+    "translation": "你⟦Chase:01⟧⟦TheOgre:02⟧，顺手给它一记⟦PassingBlow:03⟧⟦HopingToMakeIt:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Chase:01⟧ = {chase|swing for|punish}\n⟦TheOgre:02⟧ = {the Ogre|monster}\n⟦PassingBlow:03⟧ = {passing blow|light blow}\n⟦HopingToMakeIt:04⟧ = {∅|, hoping to make it waste its energy defending|∅}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0",
+    "original": "chase",
+    "translation": "追击",
+    "stage": 1,
+    "context": "例句：You 【chase】 the Ogre with a passing blow, hoping to make it waste its energy defending.\n完整句子：You {chase|swing for|punish} {the Ogre|monster} with a {passing blow|light blow}{∅|, hoping to make it waste its energy defending|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Chase:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1",
+    "original": "swing for",
+    "translation": "挥击",
+    "stage": 1,
+    "context": "例句：You 【swing for】 the Ogre with a passing blow, hoping to make it waste its energy defending.\n完整句子：You {chase|swing for|punish} {the Ogre|monster} with a {passing blow|light blow}{∅|, hoping to make it waste its energy defending|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Chase:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.2",
+    "original": "punish",
+    "translation": "惩戒",
+    "stage": 1,
+    "context": "例句：You 【punish】 the Ogre with a passing blow, hoping to make it waste its energy defending.\n完整句子：You {chase|swing for|punish} {the Ogre|monster} with a {passing blow|light blow}{∅|, hoping to make it waste its energy defending|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Chase:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0",
+    "original": "the Ogre",
+    "translation": "食人魔",
+    "stage": 1,
+    "context": "例句：You chase 【the Ogre】 with a passing blow, hoping to make it waste its energy defending.\n完整句子：You {chase|swing for|punish} {the Ogre|monster} with a {passing blow|light blow}{∅|, hoping to make it waste its energy defending|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦TheOgre:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1",
+    "original": "monster",
+    "translation": "怪物",
+    "stage": 1,
+    "context": "例句：You chase 【monster】 with a passing blow, hoping to make it waste its energy defending.\n完整句子：You {chase|swing for|punish} {the Ogre|monster} with a {passing blow|light blow}{∅|, hoping to make it waste its energy defending|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦TheOgre:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0",
+    "original": "passing blow",
+    "translation": "擦边球般的攻击",
+    "stage": 1,
+    "context": "例句：You chase the Ogre with a 【passing blow】, hoping to make it waste its energy defending.\n完整句子：You {chase|swing for|punish} {the Ogre|monster} with a {passing blow|light blow}{∅|, hoping to make it waste its energy defending|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦PassingBlow:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1",
+    "original": "light blow",
+    "translation": "轻击",
+    "stage": 1,
+    "context": "例句：You chase the Ogre with a 【light blow】, hoping to make it waste its energy defending.\n完整句子：You {chase|swing for|punish} {the Ogre|monster} with a {passing blow|light blow}{∅|, hoping to make it waste its energy defending|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦PassingBlow:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.6.sequence.1",
+    "original": ", hoping to make it waste its energy defending",
+    "translation": "，指望借此让它白白消耗防守的体力",
+    "stage": 1,
+    "context": "例句：You chase the Ogre with a passing blow【, hoping to make it waste its energy defending】.\n完整句子：You {chase|swing for|punish} {the Ogre|monster} with a {passing blow|light blow}{∅|, hoping to make it waste its energy defending|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦HopingToMakeIt:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ is wide open, arms raised⟦AndCannotDefendHimself:02⟧.",
+    "translation": "⟦TheMonster:01⟧空门大开，双臂高举⟦AndCannotDefendHimself:02⟧.",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦AndCannotDefendHimself:02⟧ = {, and cannot defend himself|∅}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.sequence.0",
+    "original": ", and cannot defend himself",
+    "translation": "，完全无法防守",
+    "stage": 1,
+    "context": "例句：[The monster] is wide open, arms raised【, and cannot defend himself】.\n完整句子：[The monster] is wide open, arms raised{, and cannot defend himself|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦AndCannotDefendHimself:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__",
+    "original": "You meet in a ⟦MightyClash:01⟧, but ⟦YouManageToForce:02⟧.",
+    "translation": "你们在一次⟦MightyClash:01⟧中交锋，但⟦YouManageToForce:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MightyClash:01⟧ = {mighty clash|exchange of blows}\n⟦YouManageToForce:02⟧ = {you manage to force his fists aside|come off the victor}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.0",
+    "original": "mighty clash",
+    "translation": "猛烈的冲撞",
+    "stage": 1,
+    "context": "例句：You meet in a 【mighty clash】, but you manage to force his fists aside.\n完整句子：You meet in a {mighty clash|exchange of blows}, but {you manage to force his fists aside|come off the victor}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦MightyClash:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.1",
+    "original": "exchange of blows",
+    "translation": "激烈的对攻",
+    "stage": 1,
+    "context": "例句：You meet in a 【exchange of blows】, but you manage to force his fists aside.\n完整句子：You meet in a {mighty clash|exchange of blows}, but {you manage to force his fists aside|come off the victor}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦MightyClash:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.0",
+    "original": "you manage to force his fists aside",
+    "translation": "你成功格开了它的双拳",
+    "stage": 1,
+    "context": "例句：You meet in a mighty clash, but 【you manage to force his fists aside】.\n完整句子：You meet in a {mighty clash|exchange of blows}, but {you manage to force his fists aside|come off the victor}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦YouManageToForce:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.1",
+    "original": "come off the victor",
+    "translation": "你最终占了上风",
+    "stage": 1,
+    "context": "例句：You meet in a mighty clash, but 【come off the victor】.\n完整句子：You meet in a {mighty clash|exchange of blows}, but {you manage to force his fists aside|come off the victor}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦YouManageToForce:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ swings for your head.",
+    "translation": "，就在⟦TheMonster:01⟧挥拳砸向你脑袋的时候。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ stomps and batters the ground.",
+    "translation": "，此时⟦TheMonster:01⟧正重重地跺脚，疯狂地捶打着地面。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.weak.2.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ swings hard.",
+    "translation": "，就在⟦TheMonster:01⟧使劲挥出一拳之时。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦TurnsAwayAsThough:02⟧ ",
+    "translation": "⟦TheMonster:01⟧ ⟦TurnsAwayAsThough:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦TurnsAwayAsThough:02⟧ = {turns away, as though not seeing the blow will stop it landing.|tries to dodge.|turns its thick back to absorb the blow.|is winded!|is bruised!|staggers to its knees!}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "turns away, as though not seeing the blow will stop it landing.",
+    "translation": "扭过头去，仿佛只要不看这一击，拳头就不会落到身上。",
+    "stage": 1,
+    "context": "例句：[The monster] 【turns away, as though not seeing the blow will stop it landing.】 \n完整句子：[The monster] {turns away, as though not seeing the blow will stop it landing.|tries to dodge.|turns its thick back to absorb the blow.|is winded!|is bruised!|staggers to its knees!} \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦TurnsAwayAsThough:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "tries to dodge.",
+    "translation": "试图闪躲。",
+    "stage": 1,
+    "context": "例句：[The monster] 【tries to dodge.】 \n完整句子：[The monster] {turns away, as though not seeing the blow will stop it landing.|tries to dodge.|turns its thick back to absorb the blow.|is winded!|is bruised!|staggers to its knees!} \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦TurnsAwayAsThough:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2",
+    "original": "turns its thick back to absorb the blow.",
+    "translation": "转过它厚实的后背来硬抗这一击。",
+    "stage": 1,
+    "context": "例句：[The monster] 【turns its thick back to absorb the blow.】 \n完整句子：[The monster] {turns away, as though not seeing the blow will stop it landing.|tries to dodge.|turns its thick back to absorb the blow.|is winded!|is bruised!|staggers to its knees!} \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦TurnsAwayAsThough:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.3",
+    "original": "is winded!",
+    "translation": "被打得岔了气！",
+    "stage": 1,
+    "context": "例句：[The monster] 【is winded!】 \n完整句子：[The monster] {turns away, as though not seeing the blow will stop it landing.|tries to dodge.|turns its thick back to absorb the blow.|is winded!|is bruised!|staggers to its knees!} \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦TurnsAwayAsThough:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.4",
+    "original": "is bruised!",
+    "translation": "被打得浑身挂彩！",
+    "stage": 1,
+    "context": "例句：[The monster] 【is bruised!】 \n完整句子：[The monster] {turns away, as though not seeing the blow will stop it landing.|tries to dodge.|turns its thick back to absorb the blow.|is winded!|is bruised!|staggers to its knees!} \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦TurnsAwayAsThough:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.5",
+    "original": "staggers to its knees!",
+    "translation": "踉跄着双膝跪倒在地！",
+    "stage": 1,
+    "context": "例句：[The monster] 【staggers to its knees!】 \n完整句子：[The monster] {turns away, as though not seeing the blow will stop it landing.|tries to dodge.|turns its thick back to absorb the blow.|is winded!|is bruised!|staggers to its knees!} \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦TurnsAwayAsThough:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦BlocksYourBlow:02⟧.",
+    "translation": "⟦TheMonster:01⟧ ⟦BlocksYourBlow:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦BlocksYourBlow:02⟧ = {blocks your blow|drops into a defensive crouch{, moving with more speed than you'd expect|∅}|deflects your fists|reacts defensively}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.0",
+    "original": "blocks your blow",
+    "translation": "挡住了你的攻击",
+    "stage": 1,
+    "context": "例句：[The monster] 【blocks your blow】.\n完整句子：[The monster] {blocks your blow|drops into a defensive crouch{, moving with more speed than you'd expect|∅}|deflects your fists|reacts defensively}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦BlocksYourBlow:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.1.__template__",
+    "original": "drops into a defensive crouch⟦MovingWithMoreSpeed:01⟧",
+    "translation": "迅速下蹲摆出防御姿态⟦MovingWithMoreSpeed:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MovingWithMoreSpeed:01⟧ = {, moving with more speed than you'd expect|∅}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.1.1.sequence.0",
+    "original": ", moving with more speed than you'd expect",
+    "translation": "，动作比你预想的还要快",
+    "stage": 1,
+    "context": "例句：[The monster] drops into a defensive crouch【, moving with more speed than you'd expect】.\n完整句子：[The monster] {blocks your blow|drops into a defensive crouch{, moving with more speed than you'd expect|∅}|deflects your fists|reacts defensively}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.1.__template__\n所属槽位：⟦MovingWithMoreSpeed:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.2",
+    "original": "deflects your fists",
+    "translation": "格挡开了你的双拳",
+    "stage": 1,
+    "context": "例句：[The monster] 【deflects your fists】.\n完整句子：[The monster] {blocks your blow|drops into a defensive crouch{, moving with more speed than you'd expect|∅}|deflects your fists|reacts defensively}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦BlocksYourBlow:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.3",
+    "original": "reacts defensively",
+    "translation": "立刻做出防守反应",
+    "stage": 1,
+    "context": "例句：[The monster] 【reacts defensively】.\n完整句子：[The monster] {blocks your blow|drops into a defensive crouch{, moving with more speed than you'd expect|∅}|deflects your fists|reacts defensively}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦BlocksYourBlow:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.formatStrings.0.0.0.__template__",
+    "original": "⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.formatStrings.1.0.0.__template__",
+    "original": "You ⟦Strike:01⟧ again. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "你再次⟦Strike:01⟧。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Strike:01⟧ = {strike|lunge forwards}\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0",
+    "original": "strike",
+    "translation": "发起攻击",
+    "stage": 1,
+    "context": "例句：You 【strike】 again. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {strike|lunge forwards} again. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦Strike:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1",
+    "original": "lunge forwards",
+    "translation": "向前猛扑",
+    "stage": 1,
+    "context": "例句：You 【lunge forwards】 again. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {strike|lunge forwards} again. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦Strike:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__",
+    "original": "You ⟦Charge:01⟧ ⟦Forward:02⟧, trying to ⟦GrabTheOgreS:03⟧.",
+    "translation": "你⟦Charge:01⟧⟦Forward:02⟧，试图⟦GrabTheOgreS:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Charge:01⟧ = {charge|rush|stomp|push}\n⟦Forward:02⟧ = {forward|across the ring|, closing the gap}\n⟦GrabTheOgreS:03⟧ = {grab the Ogre's full weight and hurl it from the ring|punch the Ogre's teeth out|wind the creature|take the creature by surprise}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "charge",
+    "translation": "猛冲",
+    "stage": 1,
+    "context": "例句：You 【charge】 forward, trying to grab the Ogre's full weight and hurl it from the ring.\n完整句子：You {charge|rush|stomp|push} {forward|across the ring|, closing the gap}, trying to {grab the Ogre's full weight and hurl it from the ring|punch the Ogre's teeth out|wind the creature|take the creature by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Charge:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "rush",
+    "translation": "疾奔",
+    "stage": 1,
+    "context": "例句：You 【rush】 forward, trying to grab the Ogre's full weight and hurl it from the ring.\n完整句子：You {charge|rush|stomp|push} {forward|across the ring|, closing the gap}, trying to {grab the Ogre's full weight and hurl it from the ring|punch the Ogre's teeth out|wind the creature|take the creature by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Charge:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.2",
+    "original": "stomp",
+    "translation": "重踏",
+    "stage": 1,
+    "context": "例句：You 【stomp】 forward, trying to grab the Ogre's full weight and hurl it from the ring.\n完整句子：You {charge|rush|stomp|push} {forward|across the ring|, closing the gap}, trying to {grab the Ogre's full weight and hurl it from the ring|punch the Ogre's teeth out|wind the creature|take the creature by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Charge:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.3",
+    "original": "push",
+    "translation": "推进",
+    "stage": 1,
+    "context": "例句：You 【push】 forward, trying to grab the Ogre's full weight and hurl it from the ring.\n完整句子：You {charge|rush|stomp|push} {forward|across the ring|, closing the gap}, trying to {grab the Ogre's full weight and hurl it from the ring|punch the Ogre's teeth out|wind the creature|take the creature by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Charge:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0",
+    "original": "forward",
+    "translation": "向前",
+    "stage": 1,
+    "context": "例句：You charge 【forward】, trying to grab the Ogre's full weight and hurl it from the ring.\n完整句子：You {charge|rush|stomp|push} {forward|across the ring|, closing the gap}, trying to {grab the Ogre's full weight and hurl it from the ring|punch the Ogre's teeth out|wind the creature|take the creature by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Forward:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1",
+    "original": "across the ring",
+    "translation": "穿过擂台",
+    "stage": 1,
+    "context": "例句：You charge 【across the ring】, trying to grab the Ogre's full weight and hurl it from the ring.\n完整句子：You {charge|rush|stomp|push} {forward|across the ring|, closing the gap}, trying to {grab the Ogre's full weight and hurl it from the ring|punch the Ogre's teeth out|wind the creature|take the creature by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Forward:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2",
+    "original": ", closing the gap",
+    "translation": "，以此拉近距离",
+    "stage": 1,
+    "context": "例句：You charge 【, closing the gap】, trying to grab the Ogre's full weight and hurl it from the ring.\n完整句子：You {charge|rush|stomp|push} {forward|across the ring|, closing the gap}, trying to {grab the Ogre's full weight and hurl it from the ring|punch the Ogre's teeth out|wind the creature|take the creature by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Forward:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.0",
+    "original": "grab the Ogre's full weight and hurl it from the ring",
+    "translation": "接住食人魔全身的重量并把它扔出擂台",
+    "stage": 1,
+    "context": "例句：You charge forward, trying to 【grab the Ogre's full weight and hurl it from the ring】.\n完整句子：You {charge|rush|stomp|push} {forward|across the ring|, closing the gap}, trying to {grab the Ogre's full weight and hurl it from the ring|punch the Ogre's teeth out|wind the creature|take the creature by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦GrabTheOgreS:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.1",
+    "original": "punch the Ogre's teeth out",
+    "translation": "把食人魔的牙给打飞",
+    "stage": 1,
+    "context": "例句：You charge forward, trying to 【punch the Ogre's teeth out】.\n完整句子：You {charge|rush|stomp|push} {forward|across the ring|, closing the gap}, trying to {grab the Ogre's full weight and hurl it from the ring|punch the Ogre's teeth out|wind the creature|take the creature by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦GrabTheOgreS:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.2",
+    "original": "wind the creature",
+    "translation": "把这头怪物打岔气",
+    "stage": 1,
+    "context": "例句：You charge forward, trying to 【wind the creature】.\n完整句子：You {charge|rush|stomp|push} {forward|across the ring|, closing the gap}, trying to {grab the Ogre's full weight and hurl it from the ring|punch the Ogre's teeth out|wind the creature|take the creature by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦GrabTheOgreS:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.3",
+    "original": "take the creature by surprise",
+    "translation": "打这怪物一个出其不意",
+    "stage": 1,
+    "context": "例句：You charge forward, trying to 【take the creature by surprise】.\n完整句子：You {charge|rush|stomp|push} {forward|across the ring|, closing the gap}, trying to {grab the Ogre's full weight and hurl it from the ring|punch the Ogre's teeth out|wind the creature|take the creature by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦GrabTheOgreS:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__",
+    "original": "You ⟦Try:01⟧ a ⟦Heavy:02⟧ ⟦Punch:03⟧.",
+    "translation": "你⟦Try:01⟧一记⟦Heavy:02⟧⟦Punch:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Try:01⟧ = {try|throw|swing|attempt}\n⟦Heavy:02⟧ = {heavy|hard|weighty}\n⟦Punch:03⟧ = {punch|blow|hit}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0",
+    "original": "try",
+    "translation": "试图打出",
+    "stage": 1,
+    "context": "例句：You 【try】 a heavy punch.\n完整句子：You {try|throw|swing|attempt} a {heavy|hard|weighty} {punch|blow|hit}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Try:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1",
+    "original": "throw",
+    "translation": "猛然打出",
+    "stage": 1,
+    "context": "例句：You 【throw】 a heavy punch.\n完整句子：You {try|throw|swing|attempt} a {heavy|hard|weighty} {punch|blow|hit}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Try:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.2",
+    "original": "swing",
+    "translation": "挥出",
+    "stage": 1,
+    "context": "例句：You 【swing】 a heavy punch.\n完整句子：You {try|throw|swing|attempt} a {heavy|hard|weighty} {punch|blow|hit}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Try:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.3",
+    "original": "attempt",
+    "translation": "尝试发起",
+    "stage": 1,
+    "context": "例句：You 【attempt】 a heavy punch.\n完整句子：You {try|throw|swing|attempt} a {heavy|hard|weighty} {punch|blow|hit}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Try:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.0",
+    "original": "heavy",
+    "translation": "沉重的",
+    "stage": 1,
+    "context": "例句：You try a 【heavy】 punch.\n完整句子：You {try|throw|swing|attempt} a {heavy|hard|weighty} {punch|blow|hit}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Heavy:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.1",
+    "original": "hard",
+    "translation": "强硬的",
+    "stage": 1,
+    "context": "例句：You try a 【hard】 punch.\n完整句子：You {try|throw|swing|attempt} a {heavy|hard|weighty} {punch|blow|hit}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Heavy:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.2",
+    "original": "weighty",
+    "translation": "势大力沉的",
+    "stage": 1,
+    "context": "例句：You try a 【weighty】 punch.\n完整句子：You {try|throw|swing|attempt} a {heavy|hard|weighty} {punch|blow|hit}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Heavy:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.0",
+    "original": "punch",
+    "translation": "直拳",
+    "stage": 1,
+    "context": "例句：You try a heavy 【punch】.\n完整句子：You {try|throw|swing|attempt} a {heavy|hard|weighty} {punch|blow|hit}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Punch:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.1",
+    "original": "blow",
+    "translation": "重击",
+    "stage": 1,
+    "context": "例句：You try a heavy 【blow】.\n完整句子：You {try|throw|swing|attempt} a {heavy|hard|weighty} {punch|blow|hit}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Punch:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.2",
+    "original": "hit",
+    "translation": "打击",
+    "stage": 1,
+    "context": "例句：You try a heavy 【hit】.\n完整句子：You {try|throw|swing|attempt} a {heavy|hard|weighty} {punch|blow|hit}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Punch:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "You ⟦Attempt:01⟧ a ⟦Defensive:02⟧ ⟦Strike:03⟧, ⟦Hoping:04⟧ to ⟦Catch:05⟧ ⟦TheMonster:06⟧ ⟦OffGuard:07⟧.",
+    "translation": "你⟦Attempt:01⟧一次⟦Defensive:02⟧⟦Strike:03⟧，⟦Hoping:04⟧⟦Catch:05⟧ ⟦TheMonster:06⟧ ⟦OffGuard:07⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Attempt:01⟧ = {attempt|risk|try}\n⟦Defensive:02⟧ = {defensive|minimal|low-force}\n⟦Strike:03⟧ = {strike|attack|punch|throw}\n⟦Hoping:04⟧ = {hoping|trying}\n⟦Catch:05⟧ = {catch|get}\n⟦TheMonster:06⟧ = [the monster]\n⟦OffGuard:07⟧ = {off-guard|by surprise}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0",
+    "original": "attempt",
+    "translation": "试图",
+    "stage": 1,
+    "context": "例句：You 【attempt】 a defensive strike, hoping to catch [the monster] off-guard.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Attempt:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1",
+    "original": "risk",
+    "translation": "冒险发起",
+    "stage": 1,
+    "context": "例句：You 【risk】 a defensive strike, hoping to catch [the monster] off-guard.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Attempt:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2",
+    "original": "try",
+    "translation": "尝试",
+    "stage": 1,
+    "context": "例句：You 【try】 a defensive strike, hoping to catch [the monster] off-guard.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Attempt:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0",
+    "original": "defensive",
+    "translation": "防御性的",
+    "stage": 1,
+    "context": "例句：You attempt a 【defensive】 strike, hoping to catch [the monster] off-guard.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Defensive:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1",
+    "original": "minimal",
+    "translation": "最小幅度的",
+    "stage": 1,
+    "context": "例句：You attempt a 【minimal】 strike, hoping to catch [the monster] off-guard.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Defensive:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.2",
+    "original": "low-force",
+    "translation": "轻微力度的",
+    "stage": 1,
+    "context": "例句：You attempt a 【low-force】 strike, hoping to catch [the monster] off-guard.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Defensive:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.0",
+    "original": "strike",
+    "translation": "击打",
+    "stage": 1,
+    "context": "例句：You attempt a defensive 【strike】, hoping to catch [the monster] off-guard.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Strike:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.1",
+    "original": "attack",
+    "translation": "攻击",
+    "stage": 1,
+    "context": "例句：You attempt a defensive 【attack】, hoping to catch [the monster] off-guard.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Strike:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.2",
+    "original": "punch",
+    "translation": "挥拳",
+    "stage": 1,
+    "context": "例句：You attempt a defensive 【punch】, hoping to catch [the monster] off-guard.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Strike:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.3",
+    "original": "throw",
+    "translation": "摔投",
+    "stage": 1,
+    "context": "例句：You attempt a defensive 【throw】, hoping to catch [the monster] off-guard.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Strike:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.cycle.0",
+    "original": "hoping",
+    "translation": "希望能",
+    "stage": 1,
+    "context": "例句：You attempt a defensive strike, 【hoping】 to catch [the monster] off-guard.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Hoping:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.cycle.1",
+    "original": "trying",
+    "translation": "试着去",
+    "stage": 1,
+    "context": "例句：You attempt a defensive strike, 【trying】 to catch [the monster] off-guard.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Hoping:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.cycle.0",
+    "original": "catch",
+    "translation": "攻",
+    "stage": 1,
+    "context": "例句：You attempt a defensive strike, hoping to 【catch】 [the monster] off-guard.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Catch:05⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.cycle.1",
+    "original": "get",
+    "translation": "打",
+    "stage": 1,
+    "context": "例句：You attempt a defensive strike, hoping to 【get】 [the monster] off-guard.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Catch:05⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.13.cycle.0",
+    "original": "off-guard",
+    "translation": "一个措手不及",
+    "stage": 1,
+    "context": "例句：You attempt a defensive strike, hoping to catch [the monster] 【off-guard】.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦OffGuard:07⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.13.cycle.1",
+    "original": "by surprise",
+    "translation": "一个出其不意",
+    "stage": 1,
+    "context": "例句：You attempt a defensive strike, hoping to catch [the monster] 【by surprise】.\n完整句子：You {attempt|risk|try} a {defensive|minimal|low-force} {strike|attack|punch|throw}, {hoping|trying} to {catch|get} [the monster] {off-guard|by surprise}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦OffGuard:07⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": "But its attack is ⟦StrongAndDevastating:01⟧. You are thrown ⟦ToTheFloor:02⟧. The crowd ⟦GaspsAndCheers:03⟧.",
+    "translation": "但它的攻击⟦StrongAndDevastating:01⟧。你被掀飞⟦ToTheFloor:02⟧。观众们⟦GaspsAndCheers:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦StrongAndDevastating:01⟧ = {strong and devastating|tough}\n⟦ToTheFloor:02⟧ = {to the floor|heavily across the ring, caught only by the ropes|to the mat| to your knees}\n⟦GaspsAndCheers:03⟧ = {gasps and cheers|applaud and whoop|engage in a flurry of betting}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0",
+    "original": "strong and devastating",
+    "translation": "强悍且具有毁灭性",
+    "stage": 1,
+    "context": "例句：But its attack is 【strong and devastating】. You are thrown to the floor. The crowd gasps and cheers.\n完整句子：But its attack is {strong and devastating|tough}. You are thrown {to the floor|heavily across the ring, caught only by the ropes|to the mat| to your knees}. The crowd {gasps and cheers|applaud and whoop|engage in a flurry of betting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦StrongAndDevastating:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1",
+    "original": "tough",
+    "translation": "异常刚猛",
+    "stage": 1,
+    "context": "例句：But its attack is 【tough】. You are thrown to the floor. The crowd gasps and cheers.\n完整句子：But its attack is {strong and devastating|tough}. You are thrown {to the floor|heavily across the ring, caught only by the ropes|to the mat| to your knees}. The crowd {gasps and cheers|applaud and whoop|engage in a flurry of betting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦StrongAndDevastating:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0",
+    "original": "to the floor",
+    "translation": "倒在地上",
+    "stage": 1,
+    "context": "例句：But its attack is strong and devastating. You are thrown 【to the floor】. The crowd gasps and cheers.\n完整句子：But its attack is {strong and devastating|tough}. You are thrown {to the floor|heavily across the ring, caught only by the ropes|to the mat| to your knees}. The crowd {gasps and cheers|applaud and whoop|engage in a flurry of betting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ToTheFloor:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1",
+    "original": "heavily across the ring, caught only by the ropes",
+    "translation": "，重重地飞过擂台，仅靠围绳才勉强拦住",
+    "stage": 1,
+    "context": "例句：But its attack is strong and devastating. You are thrown 【heavily across the ring, caught only by the ropes】. The crowd gasps and cheers.\n完整句子：But its attack is {strong and devastating|tough}. You are thrown {to the floor|heavily across the ring, caught only by the ropes|to the mat| to your knees}. The crowd {gasps and cheers|applaud and whoop|engage in a flurry of betting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ToTheFloor:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.2",
+    "original": "to the mat",
+    "translation": "摔在垫子上",
+    "stage": 1,
+    "context": "例句：But its attack is strong and devastating. You are thrown 【to the mat】. The crowd gasps and cheers.\n完整句子：But its attack is {strong and devastating|tough}. You are thrown {to the floor|heavily across the ring, caught only by the ropes|to the mat| to your knees}. The crowd {gasps and cheers|applaud and whoop|engage in a flurry of betting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ToTheFloor:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.3",
+    "original": " to your knees",
+    "translation": "，双膝跪地",
+    "stage": 1,
+    "context": "例句：But its attack is strong and devastating. You are thrown 【 to your knees】. The crowd gasps and cheers.\n完整句子：But its attack is {strong and devastating|tough}. You are thrown {to the floor|heavily across the ring, caught only by the ropes|to the mat| to your knees}. The crowd {gasps and cheers|applaud and whoop|engage in a flurry of betting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ToTheFloor:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0",
+    "original": "gasps and cheers",
+    "translation": "发出一阵惊呼和欢呼",
+    "stage": 1,
+    "context": "例句：But its attack is strong and devastating. You are thrown to the floor. The crowd 【gasps and cheers】.\n完整句子：But its attack is {strong and devastating|tough}. You are thrown {to the floor|heavily across the ring, caught only by the ropes|to the mat| to your knees}. The crowd {gasps and cheers|applaud and whoop|engage in a flurry of betting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦GaspsAndCheers:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.1",
+    "original": "applaud and whoop",
+    "translation": "鼓掌并高声喝彩",
+    "stage": 1,
+    "context": "例句：But its attack is strong and devastating. You are thrown to the floor. The crowd 【applaud and whoop】.\n完整句子：But its attack is {strong and devastating|tough}. You are thrown {to the floor|heavily across the ring, caught only by the ropes|to the mat| to your knees}. The crowd {gasps and cheers|applaud and whoop|engage in a flurry of betting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦GaspsAndCheers:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.2",
+    "original": "engage in a flurry of betting",
+    "translation": "陷入了一阵疯狂的下注中",
+    "stage": 1,
+    "context": "例句：But its attack is strong and devastating. You are thrown to the floor. The crowd 【engage in a flurry of betting】.\n完整句子：But its attack is {strong and devastating|tough}. You are thrown {to the floor|heavily across the ring, caught only by the ropes|to the mat| to your knees}. The crowd {gasps and cheers|applaud and whoop|engage in a flurry of betting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦GaspsAndCheers:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__",
+    "original": "But the Ogre attacks with ⟦AllHis:01⟧ strength, ⟦PoundingYourHeadOn:02⟧.",
+    "translation": "但食人魔使出了⟦AllHis:01⟧力气发起攻击，⟦PoundingYourHeadOn:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦AllHis:01⟧ = {all his|full}\n⟦PoundingYourHeadOn:02⟧ = {pounding your head on both sides|punching you in the {nose|lungs}}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.0",
+    "original": "all his",
+    "translation": "它全身的",
+    "stage": 1,
+    "context": "例句：But the Ogre attacks with 【all his】 strength, pounding your head on both sides.\n完整句子：But the Ogre attacks with {all his|full} strength, {pounding your head on both sides|punching you in the {nose|lungs}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦AllHis:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.1",
+    "original": "full",
+    "translation": "十足的",
+    "stage": 1,
+    "context": "例句：But the Ogre attacks with 【full】 strength, pounding your head on both sides.\n完整句子：But the Ogre attacks with {all his|full} strength, {pounding your head on both sides|punching you in the {nose|lungs}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦AllHis:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.0",
+    "original": "pounding your head on both sides",
+    "translation": "双拳猛烈捶打你脑袋的两侧",
+    "stage": 1,
+    "context": "例句：But the Ogre attacks with all his strength, 【pounding your head on both sides】.\n完整句子：But the Ogre attacks with {all his|full} strength, {pounding your head on both sides|punching you in the {nose|lungs}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦PoundingYourHeadOn:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1.__template__",
+    "original": "punching you in the ⟦Nose:01⟧",
+    "translation": "一拳重击你的⟦Nose:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Nose:01⟧ = {nose|lungs}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1.1.cycle.0",
+    "original": "nose",
+    "translation": "鼻子",
+    "stage": 1,
+    "context": "例句：But the Ogre attacks with all his strength, punching you in the 【nose】.\n完整句子：But the Ogre attacks with {all his|full} strength, {pounding your head on both sides|punching you in the {nose|lungs}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1.__template__\n所属槽位：⟦Nose:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1.1.cycle.1",
+    "original": "lungs",
+    "translation": "肺部",
+    "stage": 1,
+    "context": "例句：But the Ogre attacks with all his strength, punching you in the 【lungs】.\n完整句子：But the Ogre attacks with {all his|full} strength, {pounding your head on both sides|punching you in the {nose|lungs}}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1.__template__\n所属槽位：⟦Nose:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": "But the Ogre ⟦Knees:01⟧ you in the ⟦Chest:02⟧, ⟦KnockingTheWindOut:03⟧.",
+    "translation": "但食人魔⟦Knees:01⟧你的⟦Chest:02⟧，⟦KnockingTheWindOut:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Knees:01⟧ = {knees|thumps|swings an upper-cut}\n⟦Chest:02⟧ = {chest|groin}\n⟦KnockingTheWindOut:03⟧ = {knocking the wind out of you|sending you reeling}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.0",
+    "original": "knees",
+    "translation": "一记膝撞顶在",
+    "stage": 1,
+    "context": "例句：But the Ogre 【knees】 you in the chest, knocking the wind out of you.\n完整句子：But the Ogre {knees|thumps|swings an upper-cut} you in the {chest|groin}, {knocking the wind out of you|sending you reeling}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Knees:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.1",
+    "original": "thumps",
+    "translation": "一记重拳砸在",
+    "stage": 1,
+    "context": "例句：But the Ogre 【thumps】 you in the chest, knocking the wind out of you.\n完整句子：But the Ogre {knees|thumps|swings an upper-cut} you in the {chest|groin}, {knocking the wind out of you|sending you reeling}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Knees:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.2",
+    "original": "swings an upper-cut",
+    "translation": "一记上勾拳狠狠打在",
+    "stage": 1,
+    "context": "例句：But the Ogre 【swings an upper-cut】 you in the chest, knocking the wind out of you.\n完整句子：But the Ogre {knees|thumps|swings an upper-cut} you in the {chest|groin}, {knocking the wind out of you|sending you reeling}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Knees:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.0",
+    "original": "chest",
+    "translation": "胸膛",
+    "stage": 1,
+    "context": "例句：But the Ogre knees you in the 【chest】, knocking the wind out of you.\n完整句子：But the Ogre {knees|thumps|swings an upper-cut} you in the {chest|groin}, {knocking the wind out of you|sending you reeling}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Chest:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1",
+    "original": "groin",
+    "translation": "裆部",
+    "stage": 1,
+    "context": "例句：But the Ogre knees you in the 【groin】, knocking the wind out of you.\n完整句子：But the Ogre {knees|thumps|swings an upper-cut} you in the {chest|groin}, {knocking the wind out of you|sending you reeling}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Chest:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.0",
+    "original": "knocking the wind out of you",
+    "translation": "打得你喘不过气来",
+    "stage": 1,
+    "context": "例句：But the Ogre knees you in the chest, 【knocking the wind out of you】.\n完整句子：But the Ogre {knees|thumps|swings an upper-cut} you in the {chest|groin}, {knocking the wind out of you|sending you reeling}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦KnockingTheWindOut:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.1",
+    "original": "sending you reeling",
+    "translation": "打得你连连倒退",
+    "stage": 1,
+    "context": "例句：But the Ogre knees you in the chest, 【sending you reeling】.\n完整句子：But the Ogre {knees|thumps|swings an upper-cut} you in the {chest|groin}, {knocking the wind out of you|sending you reeling}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦KnockingTheWindOut:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__",
+    "original": "But the Ogre head-butts you, ⟦Hard:01⟧.",
+    "translation": "但食人魔给了你一记头槌，⟦Hard:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Hard:01⟧ = {hard|making your head spin}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.1.0.1.cycle.0",
+    "original": "hard",
+    "translation": "砸得极重",
+    "stage": 1,
+    "context": "例句：But the Ogre head-butts you, 【hard】.\n完整句子：But the Ogre head-butts you, {hard|making your head spin}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Hard:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.1.0.1.cycle.1",
+    "original": "making your head spin",
+    "translation": "撞得你头晕目眩",
+    "stage": 1,
+    "context": "例句：But the Ogre head-butts you, 【making your head spin】.\n完整句子：But the Ogre head-butts you, {hard|making your head spin}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Hard:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": "But ⟦TheMonster:01⟧ makes a ⟦Light:02⟧ ⟦Attack:03⟧ that knocks you back.",
+    "translation": "但 ⟦TheMonster:01⟧ 打出了一记⟦Light:02⟧的⟦Attack:03⟧，一把将你击退。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦Light:02⟧ = {light|quick|low}\n⟦Attack:03⟧ = {attack|swing|punch}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.0",
+    "original": "light",
+    "translation": "力度较轻",
+    "stage": 1,
+    "context": "例句：But [the monster] makes a 【light】 attack that knocks you back.\n完整句子：But [the monster] makes a {light|quick|low} {attack|swing|punch} that knocks you back.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Light:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.1",
+    "original": "quick",
+    "translation": "迅捷无比",
+    "stage": 1,
+    "context": "例句：But [the monster] makes a 【quick】 attack that knocks you back.\n完整句子：But [the monster] makes a {light|quick|low} {attack|swing|punch} that knocks you back.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Light:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.2",
+    "original": "low",
+    "translation": "攻向下盘",
+    "stage": 1,
+    "context": "例句：But [the monster] makes a 【low】 attack that knocks you back.\n完整句子：But [the monster] makes a {light|quick|low} {attack|swing|punch} that knocks you back.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Light:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.0",
+    "original": "attack",
+    "translation": "攻击",
+    "stage": 1,
+    "context": "例句：But [the monster] makes a light 【attack】 that knocks you back.\n完整句子：But [the monster] makes a {light|quick|low} {attack|swing|punch} that knocks you back.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Attack:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1",
+    "original": "swing",
+    "translation": "挥击",
+    "stage": 1,
+    "context": "例句：But [the monster] makes a light 【swing】 that knocks you back.\n完整句子：But [the monster] makes a {light|quick|low} {attack|swing|punch} that knocks you back.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Attack:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.2",
+    "original": "punch",
+    "translation": "出拳",
+    "stage": 1,
+    "context": "例句：But [the monster] makes a light 【punch】 that knocks you back.\n完整句子：But [the monster] makes a {light|quick|low} {attack|swing|punch} that knocks you back.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Attack:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__",
+    "original": "But ⟦TheMonsterS:01⟧ own ⟦Punch:02⟧ leaves you ⟦Breathless:03⟧.",
+    "translation": "但 ⟦TheMonsterS:01⟧ 那记⟦Punch:02⟧把你打得⟦Breathless:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterS:01⟧ = [the monster's]\n⟦Punch:02⟧ = {punch|attack|swing}\n⟦Breathless:03⟧ = {breathless|bruised|reeling}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.0",
+    "original": "punch",
+    "translation": "重拳",
+    "stage": 1,
+    "context": "例句：But [the monster's] own 【punch】 leaves you breathless.\n完整句子：But [the monster's] own {punch|attack|swing} leaves you {breathless|bruised|reeling}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Punch:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.1",
+    "original": "attack",
+    "translation": "攻击",
+    "stage": 1,
+    "context": "例句：But [the monster's] own 【attack】 leaves you breathless.\n完整句子：But [the monster's] own {punch|attack|swing} leaves you {breathless|bruised|reeling}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Punch:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.2",
+    "original": "swing",
+    "translation": "挥击",
+    "stage": 1,
+    "context": "例句：But [the monster's] own 【swing】 leaves you breathless.\n完整句子：But [the monster's] own {punch|attack|swing} leaves you {breathless|bruised|reeling}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Punch:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.cycle.0",
+    "original": "breathless",
+    "translation": "喘不过气",
+    "stage": 1,
+    "context": "例句：But [the monster's] own punch leaves you 【breathless】.\n完整句子：But [the monster's] own {punch|attack|swing} leaves you {breathless|bruised|reeling}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Breathless:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.cycle.1",
+    "original": "bruised",
+    "translation": "浑身挂彩",
+    "stage": 1,
+    "context": "例句：But [the monster's] own punch leaves you 【bruised】.\n完整句子：But [the monster's] own {punch|attack|swing} leaves you {breathless|bruised|reeling}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Breathless:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.cycle.2",
+    "original": "reeling",
+    "translation": "连连倒退",
+    "stage": 1,
+    "context": "例句：But [the monster's] own punch leaves you 【reeling】.\n完整句子：But [the monster's] own {punch|attack|swing} leaves you {breathless|bruised|reeling}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Breathless:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.formatStrings.0.0.0.__template__",
+    "original": "⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monsterLeads.formatStrings.1.0.0.__template__",
+    "original": "⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Beats:02⟧ its ⟦HugeMuscled:03⟧ ⟦Chest:04⟧ and ⟦Roars:05⟧.",
+    "translation": "⟦TheMonster:01⟧ ⟦Beats:02⟧⟦HugeMuscled:03⟧⟦Chest:04⟧，并发出⟦Roars:05⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Beats:02⟧ = {beats|batters at|thumps}\n⟦HugeMuscled:03⟧ = {huge, muscled|∅}\n⟦Chest:04⟧ = {chest|head}\n⟦Roars:05⟧ = {roars|bellows}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0",
+    "original": "beats",
+    "translation": "捶打着",
+    "stage": 1,
+    "context": "例句：[The monster] 【beats】 its huge, muscled chest and roars.\n完整句子：[The monster] {beats|batters at|thumps} its {huge, muscled|∅} {chest|head} and {roars|bellows}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Beats:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1",
+    "original": "batters at",
+    "translation": "猛击着",
+    "stage": 1,
+    "context": "例句：[The monster] 【batters at】 its huge, muscled chest and roars.\n完整句子：[The monster] {beats|batters at|thumps} its {huge, muscled|∅} {chest|head} and {roars|bellows}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Beats:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2",
+    "original": "thumps",
+    "translation": "重捶着",
+    "stage": 1,
+    "context": "例句：[The monster] 【thumps】 its huge, muscled chest and roars.\n完整句子：[The monster] {beats|batters at|thumps} its {huge, muscled|∅} {chest|head} and {roars|bellows}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Beats:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.sequence.0",
+    "original": "huge, muscled",
+    "translation": "它那巨大而肌肉虬结的",
+    "stage": 1,
+    "context": "例句：[The monster] beats its 【huge, muscled】 chest and roars.\n完整句子：[The monster] {beats|batters at|thumps} its {huge, muscled|∅} {chest|head} and {roars|bellows}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦HugeMuscled:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0",
+    "original": "chest",
+    "translation": "胸膛",
+    "stage": 1,
+    "context": "例句：[The monster] beats its huge, muscled 【chest】 and roars.\n完整句子：[The monster] {beats|batters at|thumps} its {huge, muscled|∅} {chest|head} and {roars|bellows}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Chest:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1",
+    "original": "head",
+    "translation": "脑袋",
+    "stage": 1,
+    "context": "例句：[The monster] beats its huge, muscled 【head】 and roars.\n完整句子：[The monster] {beats|batters at|thumps} its {huge, muscled|∅} {chest|head} and {roars|bellows}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Chest:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.cycle.0",
+    "original": "roars",
+    "translation": "阵阵咆哮",
+    "stage": 1,
+    "context": "例句：[The monster] beats its huge, muscled chest and 【roars】.\n完整句子：[The monster] {beats|batters at|thumps} its {huge, muscled|∅} {chest|head} and {roars|bellows}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Roars:05⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.cycle.1",
+    "original": "bellows",
+    "translation": "震耳欲聋的怒吼",
+    "stage": 1,
+    "context": "例句：[The monster] beats its huge, muscled chest and 【bellows】.\n完整句子：[The monster] {beats|batters at|thumps} its {huge, muscled|∅} {chest|head} and {roars|bellows}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Roars:05⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.__template__",
+    "original": "The crowd ⟦AreSpurringOnThe:01⟧. ⟦SmashHerSkullSkull:02⟧",
+    "translation": "观众们⟦AreSpurringOnThe:01⟧。⟦SmashHerSkullSkull:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦AreSpurringOnThe:01⟧ = {are {spurring on|harrassing|clearly {betting|behind} on} the Ogre|{firmly against|shouting against} you}\n⟦SmashHerSkullSkull:02⟧ = {'Smash {her|his} skull, Skull-splitter!' someone calls.|'Don't get beaten by a newcomer!' one calls out.|'Let's see some human blood!' cries a voice|∅}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.__template__",
+    "original": "are ⟦SpurringOn:01⟧ the Ogre",
+    "translation": "正⟦SpurringOn:01⟧食人魔",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦SpurringOn:01⟧ = {spurring on|harrassing|clearly {betting|behind} on}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.0",
+    "original": "spurring on",
+    "translation": "大声鼓舞",
+    "stage": 1,
+    "context": "例句：The crowd are 【spurring on】 the Ogre. 'Smash her skull, Skull-splitter!' someone calls.\n完整句子：The crowd {are {spurring on|harrassing|clearly {betting|behind} on} the Ogre|{firmly against|shouting against} you}. {'Smash {her|his} skull, Skull-splitter!' someone calls.|'Don't get beaten by a newcomer!' one calls out.|'Let's see some human blood!' cries a voice|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.__template__\n所属槽位：⟦SpurringOn:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.1",
+    "original": "harrassing",
+    "translation": "大声嘲弄",
+    "stage": 1,
+    "context": "例句：The crowd are 【harrassing】 the Ogre. 'Smash her skull, Skull-splitter!' someone calls.\n完整句子：The crowd {are {spurring on|harrassing|clearly {betting|behind} on} the Ogre|{firmly against|shouting against} you}. {'Smash {her|his} skull, Skull-splitter!' someone calls.|'Don't get beaten by a newcomer!' one calls out.|'Let's see some human blood!' cries a voice|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.__template__\n所属槽位：⟦SpurringOn:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.2.__template__",
+    "original": "clearly ⟦Betting:01⟧ on",
+    "translation": "明显⟦Betting:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Betting:01⟧ = {betting|behind}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.2.1.cycle.0",
+    "original": "betting",
+    "translation": "押注于",
+    "stage": 1,
+    "context": "例句：The crowd are clearly 【betting】 on the Ogre. 'Smash her skull, Skull-splitter!' someone calls.\n完整句子：The crowd {are {spurring on|harrassing|clearly {betting|behind} on} the Ogre|{firmly against|shouting against} you}. {'Smash {her|his} skull, Skull-splitter!' someone calls.|'Don't get beaten by a newcomer!' one calls out.|'Let's see some human blood!' cries a voice|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.2.__template__\n所属槽位：⟦Betting:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.2.1.cycle.1",
+    "original": "behind",
+    "translation": "力挺着",
+    "stage": 1,
+    "context": "例句：The crowd are clearly 【behind】 on the Ogre. 'Smash her skull, Skull-splitter!' someone calls.\n完整句子：The crowd {are {spurring on|harrassing|clearly {betting|behind} on} the Ogre|{firmly against|shouting against} you}. {'Smash {her|his} skull, Skull-splitter!' someone calls.|'Don't get beaten by a newcomer!' one calls out.|'Let's see some human blood!' cries a voice|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.2.__template__\n所属槽位：⟦Betting:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.1.__template__",
+    "original": "⟦FirmlyAgainst:01⟧ you",
+    "translation": "⟦FirmlyAgainst:01⟧你",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦FirmlyAgainst:01⟧ = {firmly against|shouting against}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.1.0.cycle.0",
+    "original": "firmly against",
+    "translation": "完全站在了你的对立面",
+    "stage": 1,
+    "context": "例句：The crowd 【firmly against】 you. 'Smash her skull, Skull-splitter!' someone calls.\n完整句子：The crowd {are {spurring on|harrassing|clearly {betting|behind} on} the Ogre|{firmly against|shouting against} you}. {'Smash {her|his} skull, Skull-splitter!' someone calls.|'Don't get beaten by a newcomer!' one calls out.|'Let's see some human blood!' cries a voice|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.1.__template__\n所属槽位：⟦FirmlyAgainst:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.1.0.cycle.1",
+    "original": "shouting against",
+    "translation": "正在大喊着声讨",
+    "stage": 1,
+    "context": "例句：The crowd 【shouting against】 you. 'Smash her skull, Skull-splitter!' someone calls.\n完整句子：The crowd {are {spurring on|harrassing|clearly {betting|behind} on} the Ogre|{firmly against|shouting against} you}. {'Smash {her|his} skull, Skull-splitter!' someone calls.|'Don't get beaten by a newcomer!' one calls out.|'Let's see some human blood!' cries a voice|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.1.__template__\n所属槽位：⟦FirmlyAgainst:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.0.__template__",
+    "original": "'Smash ⟦Her:01⟧ skull, Skull-splitter!' someone calls.",
+    "translation": "“砸碎⟦Her:01⟧的脑袋，‘碎颅者’！”有人大喊。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Her:01⟧ = {her|his}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.0.1.then",
+    "original": "her",
+    "translation": "她",
+    "stage": 1,
+    "context": "例句：The crowd are spurring on the Ogre. 'Smash 【her】 skull, Skull-splitter!' someone calls.\n完整句子：The crowd {are {spurring on|harrassing|clearly {betting|behind} on} the Ogre|{firmly against|shouting against} you}. {'Smash {her|his} skull, Skull-splitter!' someone calls.|'Don't get beaten by a newcomer!' one calls out.|'Let's see some human blood!' cries a voice|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.0.__template__\n所属槽位：⟦Her:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.0.1.else",
+    "original": "his",
+    "translation": "他",
+    "stage": 1,
+    "context": "例句：The crowd are spurring on the Ogre. 'Smash 【his】 skull, Skull-splitter!' someone calls.\n完整句子：The crowd {are {spurring on|harrassing|clearly {betting|behind} on} the Ogre|{firmly against|shouting against} you}. {'Smash {her|his} skull, Skull-splitter!' someone calls.|'Don't get beaten by a newcomer!' one calls out.|'Let's see some human blood!' cries a voice|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.0.__template__\n所属槽位：⟦Her:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.1",
+    "original": "'Don't get beaten by a newcomer!' one calls out.",
+    "translation": "“别被个新来的给打败了！”有人高呼。",
+    "stage": 1,
+    "context": "例句：The crowd are spurring on the Ogre. 【'Don't get beaten by a newcomer!' one calls out.】\n完整句子：The crowd {are {spurring on|harrassing|clearly {betting|behind} on} the Ogre|{firmly against|shouting against} you}. {'Smash {her|his} skull, Skull-splitter!' someone calls.|'Don't get beaten by a newcomer!' one calls out.|'Let's see some human blood!' cries a voice|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦SmashHerSkullSkull:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.2",
+    "original": "'Let's see some human blood!' cries a voice",
+    "translation": "“让我们见点人类的血吧！”一个声音尖叫着。",
+    "stage": 1,
+    "context": "例句：The crowd are spurring on the Ogre. 【'Let's see some human blood!' cries a voice】\n完整句子：The crowd {are {spurring on|harrassing|clearly {betting|behind} on} the Ogre|{firmly against|shouting against} you}. {'Smash {her|his} skull, Skull-splitter!' someone calls.|'Don't get beaten by a newcomer!' one calls out.|'Let's see some human blood!' cries a voice|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦SmashHerSkullSkull:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦StepsBackwards:02⟧ ⟦AcrossTheRing:03⟧⟦PuttingSpaceBetweenYou:04⟧",
+    "translation": "⟦TheMonster:01⟧ ⟦StepsBackwards:02⟧⟦AcrossTheRing:03⟧⟦PuttingSpaceBetweenYou:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦StepsBackwards:02⟧ = {{steps|stomps} backwards|{moves|edges|shifts} away|retreats}\n⟦AcrossTheRing:03⟧ = {across the ring|∅}\n⟦PuttingSpaceBetweenYou:04⟧ = {, putting space between you.|, towards the other corner.|. {Is it afraid?|You have it on the run.}}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0.__template__",
+    "original": "⟦Steps:01⟧ backwards",
+    "translation": "⟦Steps:01⟧向后退去",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Steps:01⟧ = {steps|stomps}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0.0.cycle.0",
+    "original": "steps",
+    "translation": "迈步",
+    "stage": 1,
+    "context": "例句：[The monster] 【steps】 backwards across the ring, putting space between you.\n完整句子：[The monster] {{steps|stomps} backwards|{moves|edges|shifts} away|retreats} {across the ring|∅}{, putting space between you.|, towards the other corner.|. {Is it afraid?|You have it on the run.}}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0.__template__\n所属槽位：⟦Steps:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0.0.cycle.1",
+    "original": "stomps",
+    "translation": "重重地踩着步子",
+    "stage": 1,
+    "context": "例句：[The monster] 【stomps】 backwards across the ring, putting space between you.\n完整句子：[The monster] {{steps|stomps} backwards|{moves|edges|shifts} away|retreats} {across the ring|∅}{, putting space between you.|, towards the other corner.|. {Is it afraid?|You have it on the run.}}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0.__template__\n所属槽位：⟦Steps:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.__template__",
+    "original": "⟦Moves:01⟧ away",
+    "translation": "⟦Moves:01⟧拉开距离",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Moves:01⟧ = {moves|edges|shifts}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.0.cycle.0",
+    "original": "moves",
+    "translation": "移动",
+    "stage": 1,
+    "context": "例句：[The monster] 【moves】 away across the ring, putting space between you.\n完整句子：[The monster] {{steps|stomps} backwards|{moves|edges|shifts} away|retreats} {across the ring|∅}{, putting space between you.|, towards the other corner.|. {Is it afraid?|You have it on the run.}}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.__template__\n所属槽位：⟦Moves:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.0.cycle.1",
+    "original": "edges",
+    "translation": "小心翼翼地挪动",
+    "stage": 1,
+    "context": "例句：[The monster] 【edges】 away across the ring, putting space between you.\n完整句子：[The monster] {{steps|stomps} backwards|{moves|edges|shifts} away|retreats} {across the ring|∅}{, putting space between you.|, towards the other corner.|. {Is it afraid?|You have it on the run.}}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.__template__\n所属槽位：⟦Moves:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.0.cycle.2",
+    "original": "shifts",
+    "translation": "快速闪身",
+    "stage": 1,
+    "context": "例句：[The monster] 【shifts】 away across the ring, putting space between you.\n完整句子：[The monster] {{steps|stomps} backwards|{moves|edges|shifts} away|retreats} {across the ring|∅}{, putting space between you.|, towards the other corner.|. {Is it afraid?|You have it on the run.}}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.__template__\n所属槽位：⟦Moves:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2",
+    "original": "retreats",
+    "translation": "开始撤退",
+    "stage": 1,
+    "context": "例句：[The monster] 【retreats】 across the ring, putting space between you.\n完整句子：[The monster] {{steps|stomps} backwards|{moves|edges|shifts} away|retreats} {across the ring|∅}{, putting space between you.|, towards the other corner.|. {Is it afraid?|You have it on the run.}}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦StepsBackwards:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "across the ring",
+    "translation": "，横跨了擂台",
+    "stage": 1,
+    "context": "例句：[The monster] steps backwards 【across the ring】, putting space between you.\n完整句子：[The monster] {{steps|stomps} backwards|{moves|edges|shifts} away|retreats} {across the ring|∅}{, putting space between you.|, towards the other corner.|. {Is it afraid?|You have it on the run.}}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦AcrossTheRing:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.0",
+    "original": ", putting space between you.",
+    "translation": "，拉开了与你之间的距离。",
+    "stage": 1,
+    "context": "例句：[The monster] steps backwards across the ring【, putting space between you.】\n完整句子：[The monster] {{steps|stomps} backwards|{moves|edges|shifts} away|retreats} {across the ring|∅}{, putting space between you.|, towards the other corner.|. {Is it afraid?|You have it on the run.}}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦PuttingSpaceBetweenYou:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.1",
+    "original": ", towards the other corner.",
+    "translation": "，退向了另一个角落。",
+    "stage": 1,
+    "context": "例句：[The monster] steps backwards across the ring【, towards the other corner.】\n完整句子：[The monster] {{steps|stomps} backwards|{moves|edges|shifts} away|retreats} {across the ring|∅}{, putting space between you.|, towards the other corner.|. {Is it afraid?|You have it on the run.}}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦PuttingSpaceBetweenYou:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.2.__template__",
+    "original": ". ⟦IsItAfraid:01⟧",
+    "translation": "。⟦IsItAfraid:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦IsItAfraid:01⟧ = {Is it afraid?|You have it on the run.}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.2.1.cycle.0",
+    "original": "Is it afraid?",
+    "translation": "它害怕了吗？",
+    "stage": 1,
+    "context": "例句：[The monster] steps backwards across the ring. 【Is it afraid?】\n完整句子：[The monster] {{steps|stomps} backwards|{moves|edges|shifts} away|retreats} {across the ring|∅}{, putting space between you.|, towards the other corner.|. {Is it afraid?|You have it on the run.}}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.2.__template__\n所属槽位：⟦IsItAfraid:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.2.1.cycle.1",
+    "original": "You have it on the run.",
+    "translation": "你已经把它打得落荒而逃了。",
+    "stage": 1,
+    "context": "例句：[The monster] steps backwards across the ring. 【You have it on the run.】\n完整句子：[The monster] {{steps|stomps} backwards|{moves|edges|shifts} away|retreats} {across the ring|∅}{, putting space between you.|, towards the other corner.|. {Is it afraid?|You have it on the run.}}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.2.__template__\n所属槽位：⟦IsItAfraid:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ is ⟦HoldingBack:02⟧. ⟦SomeoneInTheCrowd:03⟧",
+    "translation": "⟦TheMonster:01⟧正⟦HoldingBack:02⟧。⟦SomeoneInTheCrowd:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦HoldingBack:02⟧ = {{holding|hanging} back|hovering slightly|clearly thinking hard}\n⟦SomeoneInTheCrowd:03⟧ = {Someone in the crowd is shouting you advice. 'Take out his knees!'|The crowd are now behind you, spurring you on.|'Smash Skullsplitter's skull!' chant the crowd. 'Let's see if Ogre's have brains!'|∅}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.__template__",
+    "original": "⟦Holding:01⟧ back",
+    "translation": "⟦Holding:01⟧不愿上前",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Holding:01⟧ = {holding|hanging}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.0",
+    "original": "holding",
+    "translation": "克制着",
+    "stage": 1,
+    "context": "例句：[The monster] is 【holding】 back. Someone in the crowd is shouting you advice. 'Take out his knees!'\n完整句子：[The monster] is {{holding|hanging} back|hovering slightly|clearly thinking hard}. {Someone in the crowd is shouting you advice. 'Take out his knees!'|The crowd are now behind you, spurring you on.|'Smash Skullsplitter's skull!' chant the crowd. 'Let's see if Ogre's have brains!'|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.__template__\n所属槽位：⟦Holding:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.1",
+    "original": "hanging",
+    "translation": "畏缩着",
+    "stage": 1,
+    "context": "例句：[The monster] is 【hanging】 back. Someone in the crowd is shouting you advice. 'Take out his knees!'\n完整句子：[The monster] is {{holding|hanging} back|hovering slightly|clearly thinking hard}. {Someone in the crowd is shouting you advice. 'Take out his knees!'|The crowd are now behind you, spurring you on.|'Smash Skullsplitter's skull!' chant the crowd. 'Let's see if Ogre's have brains!'|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.__template__\n所属槽位：⟦Holding:01⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "hovering slightly",
+    "translation": "在原地有些踌躇徘徊",
+    "stage": 1,
+    "context": "例句：[The monster] is 【hovering slightly】. Someone in the crowd is shouting you advice. 'Take out his knees!'\n完整句子：[The monster] is {{holding|hanging} back|hovering slightly|clearly thinking hard}. {Someone in the crowd is shouting you advice. 'Take out his knees!'|The crowd are now behind you, spurring you on.|'Smash Skullsplitter's skull!' chant the crowd. 'Let's see if Ogre's have brains!'|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦HoldingBack:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2",
+    "original": "clearly thinking hard",
+    "translation": "明显在绞尽脑汁地盘算",
+    "stage": 1,
+    "context": "例句：[The monster] is 【clearly thinking hard】. Someone in the crowd is shouting you advice. 'Take out his knees!'\n完整句子：[The monster] is {{holding|hanging} back|hovering slightly|clearly thinking hard}. {Someone in the crowd is shouting you advice. 'Take out his knees!'|The crowd are now behind you, spurring you on.|'Smash Skullsplitter's skull!' chant the crowd. 'Let's see if Ogre's have brains!'|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦HoldingBack:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.sequence.0",
+    "original": "Someone in the crowd is shouting you advice. 'Take out his knees!'",
+    "translation": "人群中有人大喊着给你提建议：“攻击它的膝盖！”",
+    "stage": 1,
+    "context": "例句：[The monster] is holding back. 【Someone in the crowd is shouting you advice. 'Take out his knees!'】\n完整句子：[The monster] is {{holding|hanging} back|hovering slightly|clearly thinking hard}. {Someone in the crowd is shouting you advice. 'Take out his knees!'|The crowd are now behind you, spurring you on.|'Smash Skullsplitter's skull!' chant the crowd. 'Let's see if Ogre's have brains!'|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦SomeoneInTheCrowd:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.sequence.1",
+    "original": "The crowd are now behind you, spurring you on.",
+    "translation": "观众们现在都站在你这边，为你加油打气。",
+    "stage": 1,
+    "context": "例句：[The monster] is holding back. 【The crowd are now behind you, spurring you on.】\n完整句子：[The monster] is {{holding|hanging} back|hovering slightly|clearly thinking hard}. {Someone in the crowd is shouting you advice. 'Take out his knees!'|The crowd are now behind you, spurring you on.|'Smash Skullsplitter's skull!' chant the crowd. 'Let's see if Ogre's have brains!'|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦SomeoneInTheCrowd:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.sequence.2",
+    "original": "'Smash Skullsplitter's skull!' chant the crowd. 'Let's see if Ogre's have brains!'",
+    "translation": "“砸碎碎颅者的脑袋！”人群齐声高呼，“让我们看看食人魔到底有没有脑子！”",
+    "stage": 1,
+    "context": "例句：[The monster] is holding back. 【'Smash Skullsplitter's skull!' chant the crowd. 'Let's see if Ogre's have brains!'】\n完整句子：[The monster] is {{holding|hanging} back|hovering slightly|clearly thinking hard}. {Someone in the crowd is shouting you advice. 'Take out his knees!'|The crowd are now behind you, spurring you on.|'Smash Skullsplitter's skull!' chant the crowd. 'Let's see if Ogre's have brains!'|∅}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦SomeoneInTheCrowd:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.__template__",
+    "original": "⟦TheMonsterIsBriefly:01⟧ by ⟦Scratching:02⟧.",
+    "translation": "⟦TheMonsterIsBriefly:01⟧，因为⟦Scratching:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterIsBriefly:01⟧ = {[The monster] is {briefly|momentarily} distracted|[The monster's] {attention|gaze} is {suddenly|briefly} {arrested|taken|held}}\n⟦Scratching:02⟧ = {scratching|a passing fly|the presence of the sun in the sky|the crowd, as though it had not noticed them before|your feet}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.0.__template__",
+    "original": "⟦TheMonster:01⟧ is ⟦Briefly:02⟧ distracted",
+    "translation": "⟦TheMonster:01⟧ ⟦Briefly:02⟧分了心，",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Briefly:02⟧ = {briefly|momentarily}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.0.2.cycle.0",
+    "original": "briefly",
+    "translation": "短暂地",
+    "stage": 1,
+    "context": "例句：[The monster] is 【briefly】 distracted by scratching.\n完整句子：{[The monster] is {briefly|momentarily} distracted|[The monster's] {attention|gaze} is {suddenly|briefly} {arrested|taken|held}} by {scratching|a passing fly|the presence of the sun in the sky|the crowd, as though it had not noticed them before|your feet}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.0.__template__\n所属槽位：⟦Briefly:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.0.2.cycle.1",
+    "original": "momentarily",
+    "translation": "一时间",
+    "stage": 1,
+    "context": "例句：[The monster] is 【momentarily】 distracted by scratching.\n完整句子：{[The monster] is {briefly|momentarily} distracted|[The monster's] {attention|gaze} is {suddenly|briefly} {arrested|taken|held}} by {scratching|a passing fly|the presence of the sun in the sky|the crowd, as though it had not noticed them before|your feet}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.0.__template__\n所属槽位：⟦Briefly:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.__template__",
+    "original": "⟦TheMonsterS:01⟧ ⟦Attention:02⟧ is ⟦Suddenly:03⟧ ⟦Arrested:04⟧",
+    "translation": "⟦TheMonsterS:01⟧ ⟦Suddenly:03⟧⟦Attention:02⟧被⟦Arrested:04⟧，",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterS:01⟧ = [The monster's]\n⟦Attention:02⟧ = {attention|gaze}\n⟦Suddenly:03⟧ = {suddenly|briefly}\n⟦Arrested:04⟧ = {arrested|taken|held}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.2.cycle.0",
+    "original": "attention",
+    "translation": "突然",
+    "stage": 1,
+    "context": "例句：[The monster's] 【attention】 is suddenly arrested by scratching.\n完整句子：{[The monster] is {briefly|momentarily} distracted|[The monster's] {attention|gaze} is {suddenly|briefly} {arrested|taken|held}} by {scratching|a passing fly|the presence of the sun in the sky|the crowd, as though it had not noticed them before|your feet}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.__template__\n所属槽位：⟦Attention:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.2.cycle.1",
+    "original": "gaze",
+    "translation": "短暂地",
+    "stage": 1,
+    "context": "例句：[The monster's] 【gaze】 is suddenly arrested by scratching.\n完整句子：{[The monster] is {briefly|momentarily} distracted|[The monster's] {attention|gaze} is {suddenly|briefly} {arrested|taken|held}} by {scratching|a passing fly|the presence of the sun in the sky|the crowd, as though it had not noticed them before|your feet}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.__template__\n所属槽位：⟦Attention:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.4.cycle.0",
+    "original": "suddenly",
+    "translation": "注意力",
+    "stage": 1,
+    "context": "例句：[The monster's] attention is 【suddenly】 arrested by scratching.\n完整句子：{[The monster] is {briefly|momentarily} distracted|[The monster's] {attention|gaze} is {suddenly|briefly} {arrested|taken|held}} by {scratching|a passing fly|the presence of the sun in the sky|the crowd, as though it had not noticed them before|your feet}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.__template__\n所属槽位：⟦Suddenly:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.4.cycle.1",
+    "original": "briefly",
+    "translation": "目光",
+    "stage": 1,
+    "context": "例句：[The monster] is 【briefly】 distracted by scratching.\n完整句子：{[The monster] is {briefly|momentarily} distracted|[The monster's] {attention|gaze} is {suddenly|briefly} {arrested|taken|held}} by {scratching|a passing fly|the presence of the sun in the sky|the crowd, as though it had not noticed them before|your feet}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.__template__\n所属槽位：⟦Suddenly:03⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.6.cycle.0",
+    "original": "arrested",
+    "translation": "吸引住了",
+    "stage": 1,
+    "context": "例句：[The monster's] attention is suddenly 【arrested】 by scratching.\n完整句子：{[The monster] is {briefly|momentarily} distracted|[The monster's] {attention|gaze} is {suddenly|briefly} {arrested|taken|held}} by {scratching|a passing fly|the presence of the sun in the sky|the crowd, as though it had not noticed them before|your feet}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.__template__\n所属槽位：⟦Arrested:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.6.cycle.1",
+    "original": "taken",
+    "translation": "夺走了",
+    "stage": 1,
+    "context": "例句：[The monster's] attention is suddenly 【taken】 by scratching.\n完整句子：{[The monster] is {briefly|momentarily} distracted|[The monster's] {attention|gaze} is {suddenly|briefly} {arrested|taken|held}} by {scratching|a passing fly|the presence of the sun in the sky|the crowd, as though it had not noticed them before|your feet}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.__template__\n所属槽位：⟦Arrested:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.6.cycle.2",
+    "original": "held",
+    "translation": "牵制住了",
+    "stage": 1,
+    "context": "例句：[The monster's] attention is suddenly 【held】 by scratching.\n完整句子：{[The monster] is {briefly|momentarily} distracted|[The monster's] {attention|gaze} is {suddenly|briefly} {arrested|taken|held}} by {scratching|a passing fly|the presence of the sun in the sky|the crowd, as though it had not noticed them before|your feet}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.__template__\n所属槽位：⟦Arrested:04⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.0",
+    "original": "scratching",
+    "translation": "它在挠痒痒",
+    "stage": 1,
+    "context": "例句：[The monster] is briefly distracted by 【scratching】.\n完整句子：{[The monster] is {briefly|momentarily} distracted|[The monster's] {attention|gaze} is {suddenly|briefly} {arrested|taken|held}} by {scratching|a passing fly|the presence of the sun in the sky|the crowd, as though it had not noticed them before|your feet}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Scratching:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.1",
+    "original": "a passing fly",
+    "translation": "一只飞过的苍蝇",
+    "stage": 1,
+    "context": "例句：[The monster] is briefly distracted by 【a passing fly】.\n完整句子：{[The monster] is {briefly|momentarily} distracted|[The monster's] {attention|gaze} is {suddenly|briefly} {arrested|taken|held}} by {scratching|a passing fly|the presence of the sun in the sky|the crowd, as though it had not noticed them before|your feet}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Scratching:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.2",
+    "original": "the presence of the sun in the sky",
+    "translation": "天上太阳的存在",
+    "stage": 1,
+    "context": "例句：[The monster] is briefly distracted by 【the presence of the sun in the sky】.\n完整句子：{[The monster] is {briefly|momentarily} distracted|[The monster's] {attention|gaze} is {suddenly|briefly} {arrested|taken|held}} by {scratching|a passing fly|the presence of the sun in the sky|the crowd, as though it had not noticed them before|your feet}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Scratching:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.3",
+    "original": "the crowd, as though it had not noticed them before",
+    "translation": "周围的人群，仿佛它之前压根没注意到他们一样",
+    "stage": 1,
+    "context": "例句：[The monster] is briefly distracted by 【the crowd, as though it had not noticed them before】.\n完整句子：{[The monster] is {briefly|momentarily} distracted|[The monster's] {attention|gaze} is {suddenly|briefly} {arrested|taken|held}} by {scratching|a passing fly|the presence of the sun in the sky|the crowd, as though it had not noticed them before|your feet}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Scratching:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.4",
+    "original": "your feet",
+    "translation": "你的双脚",
+    "stage": 1,
+    "context": "例句：[The monster] is briefly distracted by 【your feet】.\n完整句子：{[The monster] is {briefly|momentarily} distracted|[The monster's] {attention|gaze} is {suddenly|briefly} {arrested|taken|held}} by {scratching|a passing fly|the presence of the sun in the sky|the crowd, as though it had not noticed them before|your feet}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/ogre_extract.csv.json::Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Scratching:02⟧"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.opening.plays.monsterLines.strong.0.0.2.else.__template__",
+    "original": "⟦YouMeetInA:01⟧",
+    "translation": "⟦YouMeetInA:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouMeetInA:01⟧ = {You meet in a heavy collision, but the monster knocks the wind out of you and you tumble back onto the mat, breathless.{You wait for the last moment, then throw yourself to one side, out of harm's way.|It strikes you hard, and you are sent flying backwards into the mat.}|∅}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦YourSuspicionIsWell:01⟧",
+    "translation": "⟦YourSuspicionIsWell:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YourSuspicionIsWell:01⟧ = {Your suspicion is well-founded; a moment later, the Ogre charges forward with all its body-weight. It knocks you back a short way.|The Ogre pounds at you with heavy fists, but you dodge the force of the blow.|You {escape|avoid|dodge} {most of|∅} {a|the Ogre's} {thumping fist|heavy blow|attack}.}"
+  },
+  {
+    "key": "Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheOgreIsPerforming:01⟧",
+    "translation": "⟦TheOgreIsPerforming:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheOgreIsPerforming:01⟧ = {The Ogre is performing for the crowd and swaggers across the ring, hoping to knock you casually aside - you dodge the weight of his blow, though the effort of avoiding it still wears you down.|The Ogre {swings hard|punches heavily} but you {dodge|escape} {most of the blow|{mostly|largely} unharmed}.}"
+  }
+]

@@ -1,0 +1,451 @@
+﻿Sorcery1.ratbear.weakeningText.enemyWeak,"Light plays through the trees and for a moment, the true extent of the Ratbear's injuries is revealed.",光线穿过树林，那一瞬间，熊鼠兽的伤势暴露无遗。
+Sorcery1.ratbear.weakeningText.playerWeak,You find yourself gasping for breath. The foul smell coming off the beast is the stench of the grave.,你感到呼吸困难。这野兽身上散发着坟墓般的恶臭。
+Sorcery1.ratbear.failingText.enemyFailing,The Ratbear screeches in an inhuman howl and you take heart. It has almost fallen!,熊鼠兽发出非人的尖啸，你信心大增。它快要倒下了！
+Sorcery1.ratbear.failingText.playerFailing,The Ratbear's long teeth are dripping wet - it is salivating over the thought of eating you…,熊鼠兽的长牙滴着口水——它正垂涎着想要生吞了你……
+Sorcery1.ratbear.endText.victorious,"Then your sword slips between the creature's ribs and drives deep into its putrid heart. The Ratbear squeals and falls to the ground, face-down in the mud.",你的利剑刺入它的肋骨之间，深深扎进那腐朽的心脏。熊鼠兽发出刺耳的尖叫，面朝下倒在泥泞中。
+Sorcery1.ratbear.endText.defeated,"You stagger, and then long claws are digging into your neck and shoulders. One moment you are fighting, and the next, blood and air bubble out from your throat.<br>The last thing you see is the Ratbear's long tongue, reaching out to taste your flesh…",你踉跄了一下，紧接着长长的利爪嵌入了你的颈部和肩膀。前一刻你还在战斗，下一刻，鲜血和气泡便从你的喉咙涌出。<br>你最后看到的，是熊鼠兽伸出的长舌，正欲品尝你的血肉……
+Sorcery1.ratbear.situationContent.opening.plays.playerLines.strong.0.0,You will not be intimidated by an overgrown rodent. You plant your feet and ready a mighty sword-swing.,你才不会被一只大老鼠吓倒。你站稳脚跟，准备挥出一记重剑。
+Sorcery1.ratbear.situationContent.opening.plays.playerLines.weak.0.0,"You thrust your sword out in front of you, hoping the creature will run itself through.",你向前挺剑直刺，指望这生物会自己撞上来。
+Sorcery1.ratbear.situationContent.opening.plays.playerLines.dodge.0.0,"You wait for the last moment, then sidestep and swipe with your sword.",你等到最后一刻，随即侧步挥剑。
+Sorcery1.ratbear.situationContent.opening.plays.playerLines.defend.0.0,"You drop quickly behind a tree, and raise your sword, ready to defend yourself.",你迅速躲到树后，举剑准备自卫。
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.strong.0.0.0,"At the last moment, the Ratbear leaps, all claws off the ground and ready to plunge into your body! ",就在最后一刻，熊鼠兽纵身跃起，爪子离地，准备刺入你的身体！
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.strong.0.0.1.then.0.then,You chop it out of the air,你将它从空中斩落
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.strong.0.0.1.then.0.else,"It takes you by surprise, and wide open",它让你措手不及，弱点尽显
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.strong.0.0.1.then.1,.,。
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.strong.0.0.1.else.0.then,Your attack becomes a hurried defence,你的攻击变成了仓促的防御
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.strong.0.0.1.else.0.else,You brace yourself as it comes down,当它落下时，你做好了承受冲击的准备
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.strong.0.0.1.else.1,.,。
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.weak.0.0.0,The Ratbear stops a short way away from you and lets its tail lash out like a whip,熊鼠兽在离你不远处停下，尾巴像鞭子一样猛抽过来
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.weak.0.0.1.then,", catching you on the side of the head",，击中了你的头侧
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.weak.0.0.1.else,". You chop it away, drawing thick blood",。你将其砍开，带出浓稠的鲜血
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.weak.0.0.2,.,。
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.dodge.0.0.0,But the Ratbear is not risking a full attack. It stops and lashes out with a clawed paw and hooked nails,但熊鼠兽不愿冒险全力进攻。它停下，用带钩的爪子猛抓
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.dodge.0.0.1.then,", drawing blood",，带出一道血痕
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.dodge.0.0.2.then,", hoping to knock away your blade",，试图击飞你的剑
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.defend.0.0.0,"But the Ratbear has changed its mind. It rears up, and guards itself with the tail instead",但熊鼠兽改变了主意。它直立而起，改用尾巴护住自己
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.defend.0.0.1.then,You wait in the tense silence of the forest,在这林间剑拔弩张的死寂中，你屏息静候
+Sorcery1.ratbear.situationContent.opening.plays.monsterLines.defend.0.0.2,.,。
+Sorcery1.ratbear.situationContent.opening.formatStrings.0.0.0.0.then.1," is startled by your approach, but drops quickly to all fours.",被你的逼近吓了一跳，但还是迅速伏低四肢着地。
+Sorcery1.ratbear.situationContent.opening.formatStrings.0.0.0.0.else.1," advances at speed, running on all fours with is vicious tail poised to spike!",全速逼近，四肢着地奔跑，那恶毒的尾巴蓄势待发，准备突刺！
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0,"Squeaking with rage,",愤怒地吱吱尖叫，
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1,"Moving like lightning,",移动快如闪电，
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2,"Bursting through the leaves,",撞碎层层林叶，
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0,charges,冲锋
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1,rushes,猛冲
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.2,dashes,疾奔
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0,forward,向前
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1,towards you,朝你而来
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.0,", but you keep yourself guarded",，但你保持着防御
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.1,. You watch and parry,。你紧紧注视，格挡下这一击
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.8,.,。
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.cycle.0,launches,发动扑击，
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.cycle.1,"leaps, ",纵身跃起，
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.3, its ,将其
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.4.cycle.0,front,前
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.4.cycle.1,vicious,凶狠的
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.5, claws ,爪
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.cycle.0,aimed at,对准了
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.cycle.1,going for,抓向
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.cycle.2,digging for,试图探入
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.7, your ,你的
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.8.cycle.0,eyes,双眼
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.8.cycle.1,soft shoulders,柔软的肩
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.8.cycle.2,jugular,咽喉
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.9.sequence.0,", but you knock its attack away",，但你格挡开了这次攻击
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.9.sequence.1,", but you dodge aside",，但你闪身躲开
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.9.sequence.2,", but you skid across the leaves and away",，但你在落叶上滑行闪避
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.9.sequence.3,", but you roll aside",，但你翻滚到了一旁
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.10,.,。
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.1, makes a ,挥出一记
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,nasty,阴险的
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,vicious,狠毒的
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.3," swipe with its claws, but you ",横扫，但你
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0,duck,猛地低头
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1,stay low,压低身形
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.sequence.0, and escape injury,，毫发无伤地脱身
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.6,.,。
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.2.cycle.0,whips,如鞭子般抽动
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.2.cycle.1,lashes,猛烈甩动
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.3," out with its tail, but you leap ",它的长尾，但你纵身
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.4.cycle.0,aside,向侧方跳开
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.4.cycle.1,back,向后跃出
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.6.cycle.0,to safety,脱离了险境
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.6.cycle.1,out of harm,避开了杀招
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.7,.,。
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.0,The creature ,这生物
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.1.cycle.0,snaps with,张口咬向你，露出
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.1.cycle.1,gnashes,切磨着
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.2," its long teeth, but ",它的长牙，但
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.3.cycle.0,you knock it back with your sword-hilt,你用剑柄猛击将其撞退
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.3.cycle.1,it only takes splinters from a nearby tree,它只咬碎了附近的树木
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.3.cycle.2,you dodge it,你及时闪避开了
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.4,.,。
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1, stays ,保持着
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,low,低矮的姿态
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,close to the mud,紧贴泥地的架势
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.2,down,俯冲的姿势
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3, and ,，
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,tries,试图
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,rushes,猛冲
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5, to ,来
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.0,ram you,撞向你
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1,knock you down,将你撞翻在地
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7,.,。
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.1, rushes you. ,向你冲来。
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.2.sequence.0,"At the last moment,",就在最后一刻，
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.3, you jump aside.,你闪身跳开。
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.defend.0.0.1, sniffs around you. ,在你周围嗅探。
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.defend.1.0.1, paces the clearing.,在空地上踱步。
+Sorcery1.ratbear.situationContent.playerDefends.plays.monsterLines.defend.2.0.1," hisses at you, but does not attack.",对你发出嘶嘶声，但没有攻击。
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.then,"Warily, you move into a defensive crouch",你警惕地伏下身体，摆出防御姿态
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.0,You ,你
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.1.cycle.0,can almost smell,几乎能闻到
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.1.cycle.1,sense,察觉到
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.2, the creature ,怪物
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.3.cycle.0,growing enraged,正在变得愈发狂暴
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.3.cycle.1,getting angry,正怒不可遏
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.3.cycle.2,coming for your blood,正渴望你的鲜血
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.4,", and ",，
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.5.cycle.0,duck,低头闪避
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.5.cycle.1,drop,就地伏倒
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.5.cycle.2,move,敏捷移步
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.6, quickly ,，迅速
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.7.cycle.0,behind a tree,躲到树后
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.7.cycle.1,into a crouch,蹲下
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.7.cycle.2,into a guarded stance,摆出防御架势
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.0.0.0.1,. ,。
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.1.0.0.0,You ,你
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,remain,继续
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,stay,保持
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0,hidden,着隐蔽
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.1,low,伏低身体
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.2,covered,着掩护状态
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.1.0.0.4,. ,。
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,edge,试探着从
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,circle,绕行向
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,ease,徐徐地从
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0,left,左侧
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.1,right,右侧
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.4, around ,游走于
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.1,the creature,这头生物
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.2,the foul beast,那恶兽
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.6,", keeping your ",周遭，始终将
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.0,guard,防备
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.1,sword,长剑
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.2,blade,利刃
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.3,defences,防御
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.4,readiness,戒备
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.9.cycle.0,up,提至最高
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.9.cycle.1,high,保持在身前
+Sorcery1.ratbear.situationContent.playerDefends.formatStrings.2.0.0.10,. ,。
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.0,"Rushing forward, ",向前疾冲之际，
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.1,"Splashing through the mud, ",踏着飞溅的泥水，
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2,"Screaming, ",在一声嘶吼中，
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.1, you ,你
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.0,charge,全速冲
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.1,race,快步袭
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.2,rush,猛冲
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.0,at,向
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.1,into,向
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.7,.,。
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.0,Standing firm,你稳住双脚，
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.1,Dropping your weight,你压低重心，
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.2,Back against a tree,你背靠树干，
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.1,", you ",你
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.0,swing,挥起
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.1,chop,劈出
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.2,deliver,施展出
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.3, a mighty ,一记强力的
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.0,blow at,重击，砸向
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.1,stroke against,斩击，攻向
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.2,swing at,挥砍，劈向
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.7,.,。
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.0,Sidestepping,你向侧方闪避，
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.1,Feinting left,你向左虚晃一招，
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.2,Quick as a flash,你身形快若闪电，
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.1,", you ",顺势
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.0,slash out,挥剑斜切
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.1,slice,削砍
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.2,slash,挥斩
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.3, at ,向
+Sorcery1.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.5,.,。
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", ",，
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,catching,正撞上
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,meeting,截击住
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.2,engaging,纠缠住
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.4, as it ,，此时它正
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.0,rears up,直立起身
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.1,turns about,转过身来
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.2,"roars, about to attack",嘶吼着准备攻击
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.3,lifts its forearms,抬起前肢
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.6,! ,！
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.0,You plunge your ,你将
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.1.cycle.0,sword,长剑
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.1.cycle.1,blade,利刃
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.2, deep into its thick skin,深深刺入了它厚实的皮肉
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.0,Your ,你的
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.1.cycle.0,sword,长剑
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.1.cycle.1,weapon,武器
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.2, cuts deep,留下了深深的伤口
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.2,You feel the blade sink into the Ratbear's flesh,你感到利刃没入了这只熊鼠兽的血肉之中
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.8,.,。
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", ",，
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,just as,正值
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1,at the same moment as,恰在此时
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,comes for,扑向你
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,charges,向你冲锋
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.2,tries to rush,试图突袭
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.3,rears to attack,起身进攻
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.6, you! ,之际！
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.0,You cut its attack down,你斩断了它的攻势
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.1,You cut it deep,你给它留下一道深长的创口
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.2,You catch it exposed,你抓住了它的破绽
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.3,You sink your blade into it,你将利刃刺入了它的身体
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.4,You make it bleed,你令其血流不止
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.8,.,。
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,", catching ",，让
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2, a ,挨了
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,light blow,沉闷的一击
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1,passing cut,一道掠过的斩击
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4,.,。
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.0,", ",，
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.1.cycle.0,slipping,趁隙递出
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.1.cycle.1,landing,精准落下一记
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.2, a light ,轻快的
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.0,blow,打击
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.1,jab,突刺
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.4, past ,，成功绕开了
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.6, claws.,利爪。
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,", but ",，但
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.2, has ,已经
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0,read,识破了
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1,guessed,预判了
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.4, your ,你的
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0,intention,意图
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.1,move,招式
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.2,attack,攻势
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.6, and ,，
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.0,drops into a crouch,随即蹲伏身形
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.1,raises its claws to protect itself,举爪护住要害
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.2,whips out defensively with its tail,甩动尾巴防御
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.8,.,。
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.0,", but ",，但
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.0,knocks,重重拍击
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.1,bats,一掌挥来
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.2,pushes,用力推搡
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.4, you ,，令你
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.5.cycle.0,aside,倒向一旁
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.5.cycle.1,back into the mud,跌回泥泞
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.5.cycle.2,away,连连后退
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.6, with ,，使招的正是它的
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.7.cycle.0,a paw,那只兽爪
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.7.cycle.1,its tail,那条尾巴
+Sorcery1.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.8,.,。
+Sorcery1.ratbear.situationContent.playerLeads.formatStrings.0.0.0.0.then.0,You ,你
+Sorcery1.ratbear.situationContent.playerLeads.formatStrings.0.0.0.0.then.1.cycle.0,will not go easily,绝不会束手就擒
+Sorcery1.ratbear.situationContent.playerLeads.formatStrings.0.0.0.0.then.1.cycle.1,cannot let this rodent beat you,决不能让这畜生打败你
+Sorcery1.ratbear.situationContent.playerLeads.formatStrings.0.0.0.0.then.2,.,。
+Sorcery1.ratbear.situationContent.playerLeads.formatStrings.0.0.0.0.else.0.then,You test the creature.,你试探着这头生物。
+Sorcery1.ratbear.situationContent.playerLeads.formatStrings.0.0.0.0.else.0.else,You risk an attack.,你冒险发动了进攻。
+Sorcery1.ratbear.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.0,"For a moment, you think the creature will bite off your head!",有那么一瞬间，你以为这生物要咬掉你的脑袋！
+Sorcery1.ratbear.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0,Your own attack is forgotten as you try regain your balance.,你顾不上自己的攻击，拼命试图恢复平衡。
+Sorcery1.ratbear.situationContent.monsterLeads.plays.playerLines.weak.1.0.0.sequence.0,"You almost drop your sword. If you had, it would have meant certain death.",你差点让长剑脱手。如果掉了，那就意味着必死无疑。
+Sorcery1.ratbear.situationContent.monsterLeads.plays.playerLines.weak.2.0.0.sequence.0,"You struggle to regain your balance, but not until you have been badly wounded.",你挣扎着想恢复平衡，但这已经是你身受重伤之后的事了。
+Sorcery1.ratbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery1.ratbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,defend yourself as best you can,尽力自保
+Sorcery1.ratbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,parry swiftly,迅捷地招架
+Sorcery1.ratbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2,dodge behind a tree,躲到树后
+Sorcery1.ratbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.3.0,"roll across the mud, away from ",在泥泞中翻滚，拉开距离，远离那
+Sorcery1.ratbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2,.,。
+Sorcery1.ratbear.situationContent.monsterLeads.plays.playerLines.defend.0.0,NEVER HAPPENS,NEVER HAPPENS
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.0,is ,已陷入
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.1.cycle.0,fighting for its life,困兽之斗
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.1.cycle.1,desperate,亡命之境
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.2.cycle.0, -,——
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.2.cycle.1,:,：
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.3, it,它
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0,charges,发起冲锋
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1,rushes forward,向前疾冲
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5,", and ",，
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0,leaps,纵身一跃
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.1,bounds,凌空扑来
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.2,jumps,猛然跳起
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.3,squeals,尖声怪叫
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7,", ",，
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.0,and you ,而你
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.1.cycle.0,scramble,狼狈地闪躲
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.1.cycle.1,rush,匆忙退后
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.2, to ,以期
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.3.cycle.0,avoid,避开
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.3.cycle.1,escape,躲掉
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.4, the blow,这次攻击
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.0,and you are only ,而多亏了你的
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.1.cycle.0,saved,临危不乱
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.1.cycle.1,spared,反应神速
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.2, by ,才让你
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.3.cycle.0,quick thinking,幸免于难
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.3.cycle.1,a fast reaction,逃过一劫
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.1,.,。
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.0,and it is on you,它已扑到了你身上
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.0,", ",，伴着
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.1.cycle.1,gnashing,啃咬的
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.2, teeth and ,牙齿、
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.3.cycle.0,slashing,劈砍而下的
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.4, claws and ,利爪以及
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.5.cycle.0,lashing,抽打着的
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.5.cycle.1,whipping,鞭笞着的
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.5.cycle.2,slicing,割裂空气的
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.6, tail!,尾巴！
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.then.0.cycle.0,will not go easily,绝不轻易就范
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.then.0.cycle.1,has not given up,并未放弃
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.then.1,: it,：它
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0,whips out,甩动起
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1,lashes out,猛击向
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.2,gouges out,撕扯着
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.3,charges,冲撞来
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5, with its ,，用它那
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.0,vicious tail,阴狠的尾巴
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.1,savage claws,狂乱的利爪
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.2,gnashing teeth,磨动的獠牙
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7,.,。
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0,scurries across the clearing,飞窜过空地
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1,rushes past you,从你身边猛冲而过
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3,", knocking ",，
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.0,you ,将你
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.1.cycle.0,over,掀翻
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.1.cycle.1,down,撞倒
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.1,into you,直挺挺地撞向你
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,A quick lash with its ,紧接着是一记迅猛的挥击，出自它的
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.0,tail,尾巴
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.1,front paws,前爪
+Sorcery1.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2,.,。
+Sorcery1.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.0,Then you ,接着你
+Sorcery1.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.1.cycle.0,slip on the mud,在泥泞中脚下一滑
+Sorcery1.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.1.cycle.1,make a mistake,犯了个致命错误
+Sorcery1.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.1.cycle.2,mis-step,失足一步
+Sorcery1.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2,", ",，
+Sorcery1.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.0,and leave yourself open,露出了破绽
+Sorcery1.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.1,and invite disaster,从而招致了灾祸
+Sorcery1.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.2.0,and ,而
+Sorcery1.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.2.2, is on you,已顺势扑到了你身上
+Sorcery1.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.4,.,。
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0,The ,这头
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0,vicious,凶残的
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1,horrible,可怕的
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2,vile,卑劣的
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.0,creature,生物
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.1,monster,怪物
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.4, has ,已经让你
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.0,wounded,负伤
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.1,injured,受创
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.2,weakened,虚弱不堪
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.6, you,了
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.0.0, and ,，
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.0.1.sequence.0,"worse, it knows it",更糟的是，它察觉到了这一点
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.0.1.sequence.1,cackles with inhuman glee,它发出了非人的狰狞笑声
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.0.1.sequence.2,its nose twitches at the smell of blood,它的鼻子因嗅到血腥味而抽动着
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.8,.,。
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.0,"For a moment, you look off into the trees, considering escape. But the Ratbear can run faster than you.",有那么一瞬间，你望向树林，思索着逃跑。但熊鼠兽的速度远在你之上。
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.0,Blood ,鲜血正
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.1.cycle.0,trickles,流淌
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.1.cycle.1,drips,滴落
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.1.cycle.2,oozes,淌下
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.3.cycle.0,"over the hilt of your sword, making it slippery",，流过剑柄，让那剑柄变得滑腻
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.3.cycle.1,into your boots,，流进靴子里
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.3.cycle.2,from the cuts on your arms,，顺着你手臂上的伤口流出
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.3.cycle.3,onto the dark mud below,，滴落到下方漆黑的泥土中
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.4,.,。
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.0.cycle.0,A few more cuts,再添几道伤口
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.0.cycle.1,More punishment,再受几次重击
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.1, like that will ,恐怕就会
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.2.cycle.0,kill you,要了你的命
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.2.cycle.1,finish you,彻底了结你
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.3,.,。
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.else.0.cycle.0,You shrug off the pain,你试图甩开痛楚
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.else.0.cycle.1,You keep the creature ready in your sights,你死死盯着那生物
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.else.0.cycle.2,The Ratbear chitters at your suffering,熊鼠兽对着受苦的你吱吱怪叫
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.else.1,.,。
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0.0,"For a moment, ",有那么一瞬间，
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0.2, is close enough for you to smell its sewer-breath.,近得让你能闻到那温热、恶臭的鼻息。
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1,"You silently thank your master, who trained you so well in swordplay.",你在心中默默感谢你的恩师，是他曾如此严格地训练你的剑术。
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.0,You ,你
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.1.cycle.0,swing your arm,甩了甩手臂
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.1.cycle.1,adjust your grip,调整了握姿
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.2, and ,并
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.3.cycle.0,refresh your stance,重新调整架势
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.3.cycle.1,shift your weight,移动你的重心
+Sorcery1.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.4,.,。
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.strong.0.0.0,You have opened a deep wound in ,你在
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.strong.0.0.2, side.,的侧腹开了一道深可见骨的伤口。
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.strong.1.0.0,Blood is now coursing freely through ,鲜血正肆意流淌，浸透了
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.strong.1.0.2, fur.,的皮毛。
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.strong.2.0.1, can barely stand.,几乎站立不稳。
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.strong.3.0.1, is wheezing as it breathes.,呼吸时发出喘息般的嘶鸣。
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, fur is thick with blood and scratches,皮毛上满是血迹和抓痕
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.sequence.0,", to which you have added a few of your own",，你也给它添了几道新的
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.weak.0.0.3,.,。
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.weak.1.0.1, has lost a claw and limps as it moves.,断了一只爪子，跛行着移动。
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.weak.2.0.0,The tip of ,那截属于
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.weak.2.0.2, tail is no longer attached.,的尾尖已不再与其相连。
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.weak.3.0.1, whines in pain.,痛苦地呜咽。
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1, looks angry.,看起来很愤怒。
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1, fur bristles with electricity.,的皮毛似乎带电般竖立。
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.0,grunts,发出一声闷哼
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.1,squeaks,尖叫一声
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.3, as it ,，随后它
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0,pushes you away,把你推开
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.1,rushes from you,逃离你身边
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.2,scurries back,向后飞窜
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.5,.,。
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.0,You ,你
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.0,scratch,抓伤了
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.1,graze,划破了
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.2,slash,劈开了
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.2, the creature's ,这生物的
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.3.cycle.0,hide,厚皮
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.3.cycle.1,fur,毛皮
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.4,.,。
+Sorcery1.ratbear.situationContent.damageCaused.plays.monsterLines.defend.2.0.1," is weakening, little by little.",正在一点一点地虚弱下去。
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,squeaks and snuffles,吱吱尖叫，抽着鼻子
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,growls and grunts,低吼连连
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2,hisses and spits,嘶嘶吐着口水
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.3,squeaks and growls,尖叫着咆哮
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3,", ",，身躯
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0,standing,站立
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1,rearing,直立
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5, up ,起来，
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0,onto its hind legs!,以后肢支撑着地面！
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1,showing its full height!,显露出全部身高！
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.2,towering over you!,居高临下地俯视着你！
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,beats,抽打着
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,slices,切裂了
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,cuts,斩击着
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3, the air with its tail.,这里的空气，摇晃着它的尾巴。
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.cycle.0,wraps,卷起
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.cycle.1,works,缠绕着
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.3, its tail ,它的尾巴，
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.4.cycle.0,tightly,紧紧地
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.5, around ,缠绕在
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.6.cycle.0,itself,它自己身上
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.6.cycle.1,its dark body,它那漆黑的身躯上
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.7,.,。
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.2.0.2.cycle.0,bashes,猛撞向
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.2.0.2.cycle.1,thumps,重击了
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.2.0.3, a nearby tree with its tail. ,旁边的一棵树，甩动着它的尾巴。
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.2.0.4.sequence.0,Leaves tumble to the ground.,树叶纷纷飘落。
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1, drops to all fours and lowers its head.,伏低四肢，低下头。
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.1," scurries away from you, low to the mud.",贴着泥地飞窜远离你。
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.1, drops its weight down.,压低重心。
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.then.0.cycle.0,Afraid of you,因为畏惧你，
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.then.0.cycle.1,Clearly intimidated,你显然震慑住了
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.then.1,", ",那
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3.cycle.0,rears,畏缩着
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3.cycle.1,stumbles,踉跄着
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3.cycle.2,edges,侧身
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4," back, ",后退，
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5.cycle.0,claws raised,利爪高举
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5.cycle.1,tail whipped high in defence,尾巴高高甩起以作防御
+Sorcery1.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6,.,。

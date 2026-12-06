@@ -1,0 +1,463 @@
+﻿Sorcery2.poacher.weakeningText.enemyWeak,The Poacher stops and spits blood into the fire.
+Sorcery2.poacher.weakeningText.playerWeak,Your head is spinning. You try to shake away the stars and the leering of the crowd.
+Sorcery2.poacher.failingText.enemyFailing,"<br>The Poacher is staggering, barely able to stand, but still laughing bitterly."
+Sorcery2.poacher.failingText.playerFailing,"He knocks you back into the crowd, but they don't let you fall: they catch you and put you back on your feet, in time to be hit again. Blood is leaking down the side of your cheek now. The fight has turned serious."
+Sorcery2.poacher.endText.victorious,"Then you land a hit on his chin. The Poacher turns once and hits the ground, clean unconscious! The accordion player finishes with a flourish and a bow!"
+Sorcery2.poacher.endText.defeated,"The Poacher's fist lands square in the middle of your face. As you fall you hear him mutter: 'If he dies, I get his cloak…'"
+Sorcery2.poacher.situationContent.opening.plays.playerLines.strong.0.0,"You laugh in reply, and swing a punch for his Adam's apple."
+Sorcery2.poacher.situationContent.opening.plays.playerLines.weak.0.0,"You waste no time, and go for the side of his head."
+Sorcery2.poacher.situationContent.opening.plays.playerLines.dodge.0.0,You dodge sideways and place your boot in his midriff.
+Sorcery2.poacher.situationContent.opening.plays.playerLines.defend.0.0.0.then,You put up your own and circle
+Sorcery2.poacher.situationContent.opening.plays.playerLines.defend.0.0.0.else,You raise your fists to block
+Sorcery2.poacher.situationContent.opening.plays.playerLines.defend.0.0.1,.
+Sorcery2.poacher.situationContent.opening.plays.monsterLines.strong.0.0,", and the man launches a round-house punch at your temple."
+Sorcery2.poacher.situationContent.opening.plays.monsterLines.weak.0.0,", and the Poacher lunges for you."
+Sorcery2.poacher.situationContent.opening.plays.monsterLines.dodge.0.0,", and the man comes in for a light jab."
+Sorcery2.poacher.situationContent.opening.plays.monsterLines.defend.0.0,The Poacher raises his fists once more.
+Sorcery2.poacher.situationContent.opening.formatStrings.0.0.0.0,"'There's a code amongst us thieves,' the Poacher declares, rolling up his sleeves. 'We'll soon teach it to you.' Someone in the crowd begins to play an accordion. "
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.sequence.0,"'You'll find we're a forgiving bunch!' he declares. 'We'll only rob you, we won't eat you.'"
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.sequence.2,'Now stay still so I can punch you!' he cries.
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.2, He 
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.0,comes at
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.1,lumbers towards
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.4, you 
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.0,regardless
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.1,carelessly
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.6,. You 
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.0,block
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.1,deflect
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.2,stop
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.8, his 
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.9.cycle.0,haymaker
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.9.cycle.1,farm-hand's
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.10, blows
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.0,", leaving him panting"
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.1,", leaving him gasping"
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.strong.0.0.12,.
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0,"'Let's see how fine you look with a few less teeth!' he cries, as he comes for you."
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1,"Like a fool, he tries to knock your head off your shoulders"
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.2,"Recklessly, he goes for your throat"
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.3,He comes at you in a fury
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.1,. You 
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,catch and throw
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,turn
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.2,push
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.3,deflect
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.3, his 
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0,punches
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1,effort
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.2,blows
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0,away
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1,aside
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.2,back
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.weak.0.0.7,.
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,He 
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.0,jumps
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.1,feints
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.2,dodges
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.3,shifts
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0,sideways
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1,left
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2,right
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4,", then tries to land a "
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.0,quick
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.1,light
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.2,stinging
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.0,jab
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.1,punch
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8,", but you "
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.cycle.0,block it
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.cycle.1,duck
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.cycle.2,lean away
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.cycle.3,dodge it
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10,. 
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11.sequence.0.0,"'You've a lucky streak,' "
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11.sequence.0.2, growls.
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11.sequence.2,"'Stand still and take your beating,' he grumbles."
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.0.0.0,He 
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.0,circles
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.1,shifts
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.2,weaves
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.0,back towards the crowd
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.1,the other way
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.2,across the floor
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.3,across the mud
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.4,around the firepit
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.0.0.4,.
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.1.0.0,He 
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.0,stays
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.1,crouches
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.2,keeps
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.3,hunches
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.cycle.0,low
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.cycle.1,down
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.cycle.0,himself
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.cycle.1,as well
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.cycle.2,too
+Sorcery2.poacher.situationContent.playerDefends.plays.monsterLines.defend.1.0.6,.
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.0.0.0.0,"You drop back, raising your fists to protect your body. "
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.0.0.0.1.sequence.0.0,'A coward?' taunts 
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.0.0.0.1.sequence.0.2,.
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.0.0.0.1.sequence.1,"The accordion music turns syrupy, and the men all laugh."
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.0.1.0.0,You 
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0,circle away from
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1,pace around
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.0.1.0.4,. 
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.1.0.0.0,You stay 
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,low
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,down
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.2,ready
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.3,poised
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.1.0.0.2,. 
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.1.0.0.3.sequence.0.1," pauses to look and grin at the rest of the group, who whoop in reply."
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.2.0.0.0,You 
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,bide your time
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,wait
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,circle around him
+Sorcery2.poacher.situationContent.playerDefends.formatStrings.2.0.0.2,.  
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.0,You shove him backwards towards the brazier.
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.1,"You grab a nearby bottle from someone's hand, and break it over his head."
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.0,You 
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.1.cycle.0,launch
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.1.cycle.1,swing
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.2, a heavy 
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.3.cycle.0,punch
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.3.cycle.1,blow
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.4, for his 
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.5.cycle.0,throat
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.5.cycle.1,nose
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.5.cycle.2,chest
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.5.cycle.3,jaw
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.6,.
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.0,"You leap forward, grabbing his skull with both hands and head-butting him."
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.1,"You grab him by the scruff of his neck, then knee him in the groin."
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.2,You shove him stumbling backwards into the crowd.
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.3,You swing hard and low.
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.0,Hurrying
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.1,Pushing
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.0,"forward, quickly"
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.1,deeply
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.0.0.3,", you "
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.cycle.0,aim to break his skull
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.cycle.1,go for his eye
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.cycle.2,aim for his midriff
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.0.0.5,.
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,You 
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0,sting
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.1,lurch forward
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.1.0.2, for his 
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.0,shoulder
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.1,arm
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.2,groin
+Sorcery2.poacher.situationContent.playerLeads.plays.playerLines.dodge.1.0.4,.
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,He's clumsy and wide-open. 
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.sequence.0,'You Goblin!' he cries.
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.sequence.1,'Gnome-fancier!' he curses.
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.strong.1.0.0.sequence.0,You take him entirely by surprise.
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.strong.1.0.0.sequence.1,He's clumsy and off-balance.
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.strong.1.0.0.sequence.2,His own swing sends him flying.
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.strong.1.0.0.sequence.3,The crowd around are cheering him; a moment later they are laughing.
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.strong.1.0.0.sequence.4,He falls past you.
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.weak.0.0.1, guard is low.
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.weak.1.0.1, can do nothing to stop you.
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.weak.2.0,The blow lands with a sickening crunch.
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.weak.3.0.1, can't keep pace with you.
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.weak.4.0.1," throws a pig-bone at your head, but you knock it aside and punch him twice in the shoulder."
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,He 
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.0,ducks
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.1,steps
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.2,shifts
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3,dodges
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,quickly
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1,rapidly
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.0,to one side
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.1,left
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.2,back
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.3,away
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6,. 
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7.sequence.0,"'You're too slow for me,' he teases."
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7.sequence.1,"'You fight like a donkey,' he spits."
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,He lifts his 
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0,guard
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.1,fists
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.defend.0.0.2,", to cover himself."
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.defend.1.0,"Quickly, he covers himself."
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.defend.2.0,He ducks and avoids the blow.
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.defend.3.0,He dodges behind his bar.
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.defend.4.0.0.sequence.0,"Grabbing a handful of mud, he tosses it at your eyes, confusing your blow!"
+Sorcery2.poacher.situationContent.playerLeads.plays.monsterLines.defend.4.0.0.sequence.1,He dodges quickly.
+Sorcery2.poacher.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.0,You set your stance
+Sorcery2.poacher.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.1,Enough of this
+Sorcery2.poacher.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.2,You narrow your eyes
+Sorcery2.poacher.situationContent.playerLeads.formatStrings.0.0.0.1,. 
+Sorcery2.poacher.situationContent.playerLeads.formatStrings.0.0.0.2.sequence.0,The accordion players begins to play a lament.
+Sorcery2.poacher.situationContent.playerLeads.formatStrings.1.0.0.0,You 
+Sorcery2.poacher.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.0,maintain the momentum
+Sorcery2.poacher.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.1.0.cycle.0,launch at him again
+Sorcery2.poacher.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.1.0.cycle.1,keep on swinging
+Sorcery2.poacher.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.1.0.cycle.2,go in for another blow
+Sorcery2.poacher.situationContent.playerLeads.formatStrings.1.0.0.2,. 
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.strong.0.0,"Swinging back, you have left yourself open."
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.strong.1.0,With your fists back you are off-balance.
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.strong.2.0,He catches you with your weight off-centre.
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.0,Sweeping
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.1,Thumping
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.2,Pivoting
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.3,Lashing out
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.4,Arcing your fists
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.0,wide
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.1,low
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.2,sideways
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.weak.0.0.3, leaves you 
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.0,open
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.1,unprotected
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.2,undefended
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.3,vulnerable
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.weak.0.0.5,.
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You 
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,lurch forward
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,strike
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.0,try to 
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.0,punch
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.1,uppercut
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.2, him from 
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.0,the left
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.1,the right
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.2,above
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2,", but "
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.0,he is 
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.0,stronger
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.1,more determined
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.0,it is 
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.0,too weak
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.1,easily overpowered
+Sorcery2.poacher.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,", and he "
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0,charges
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1,lurches
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.2,lunges
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2, with 
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0,every ounce of his strength
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1,all the force he can
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.2,everything he's got
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4,", "
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0,knocking you back
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.1,beating you down
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.2,getting past your fists
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.3,striking home
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6,.
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0,With 
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.0,a great cry
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.1,all the force he can muster
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2,", he "
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.0,unleashes
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1,jabs with
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.2,makes
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4, a 
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.cycle.0,powerful swing
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.cycle.1,strong attack
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6,.
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,He 
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.0,thumps
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.1,punches
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2, you hard
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1,on the chin
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.2,in the chest
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4,.
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.weak.1.0,He knocks you down.
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.dodge.0.0,"He lands a slight, stinging jab."
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.dodge.1.0,He chucks a stone at your head.
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.0,He lands a dead-arm blow on your 
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.1.cycle.0,right
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.1.cycle.1,left
+Sorcery2.poacher.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.2, shoulder.
+Sorcery2.poacher.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.0.0,"Then the crowd roars. It should be enough to warn you, but you realise too late - "
+Sorcery2.poacher.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.0.2, has grabbed a burning stick from the fire and is swinging it at you.
+Sorcery2.poacher.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.1.0,Then 
+Sorcery2.poacher.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.1.2, gets the upper hand.
+Sorcery2.poacher.situationContent.monsterLeads.formatStrings.0.0.0.2.sequence.0,The accordionist changes tempo to an upbeat jig.
+Sorcery2.poacher.situationContent.monsterLeads.formatStrings.0.1.0.0,"A moment later, he has you dodging back. "
+Sorcery2.poacher.situationContent.monsterLeads.formatStrings.0.2.0.1, dodges around 
+Sorcery2.poacher.situationContent.monsterLeads.formatStrings.0.2.0.2.cycle.0,the fire-pit
+Sorcery2.poacher.situationContent.monsterLeads.formatStrings.0.2.0.2.cycle.1,one of his fellows
+Sorcery2.poacher.situationContent.monsterLeads.formatStrings.0.2.0.3,", then is on you. "
+Sorcery2.poacher.situationContent.monsterLeads.formatStrings.1.0.0.0,He 
+Sorcery2.poacher.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.0,bests you again
+Sorcery2.poacher.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.1,keeps coming
+Sorcery2.poacher.situationContent.monsterLeads.formatStrings.1.0.0.2,. 
+Sorcery2.poacher.situationContent.monsterLeads.formatStrings.1.1.0.0,He fights tough and hard. 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0.1, grabs you and hurls you into the fireplace. You catch yourself before you land on the pig-spit by landing face-down in the mud. The crowd cheer and jest.
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.0,You 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.cycle.0,fall down
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.cycle.1,stagger
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.cycle.2,stumble
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.2,", "
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.3.cycle.0,hitting
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.3.cycle.1,smashing
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.3.cycle.2,bashing
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.4, your 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.5.cycle.0,jaw
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.5.cycle.1,teeth
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.5.cycle.2,chin
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.6, on 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.7.cycle.0,the mud
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.7.cycle.1,a bystander's elbow
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.7.cycle.2,your own sword
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.8,.
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.1.0.0,You are 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0,badly bruised at
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1,bleeding from
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.1.0.2, the 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0,stomach
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1,leg
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.2,arm
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.3,chest
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.4,shoulder
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.strong.1.0.4,.
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.0.0.0,Blood 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,is leaking
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,springs
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.0.0.2, from 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.0,your eye
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.1,your split lip
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.2,your knuckles
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.0.0.4,. 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.0.0.5.sequence.0,The other poachers whoop and holler.
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.1.0.0,You are 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.0,sent
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.1,knocked
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.0,crashing
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.1,flying
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.2,stumbling
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.0,backwards
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.1,back
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.0,into the crowd
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.weak.1.0.8,.
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You shake your head to clear the 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0,fog
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1,haze
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.dodge.0.0.2,.
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.dodge.1.0,"You hop from foot to foot, to get the blood flowing again."
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.dodge.2.0.0,You 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.dodge.2.0.1.cycle.0,gasp
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.dodge.2.0.1.cycle.1,wheeze
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.dodge.2.0.2, from the 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.dodge.2.0.3.cycle.0,blow
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.dodge.2.0.3.cycle.1,impact
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.dodge.2.0.4,. 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.dodge.2.0.5.sequence.0,The old man has winded you.
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.0.0,'You'll have to 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.0.1.cycle.0,do better
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.0.1.cycle.1,try harder
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.0.2,",'"
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.1.0,'Are you hoping to 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.1.1.cycle.0,tickle me
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.1.1.cycle.1,make me laugh
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.1.2, to death?'
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.2.0,"'Don't worry, you'll get "
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.2.1.cycle.0,the hang of it soon
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.2.1.cycle.1,smarter when you grow up
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.2.2,",'"
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.3.0,'
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.3.1.cycle.0,Keep 'em coming
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.3.1.cycle.1,Don't stop now
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.3.2,", Grandpa,'"
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.4.0,'Put some 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.4.1.cycle.0,weight
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.4.1.cycle.1,spirit
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.4.2," into the next one,'"
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.0,'You 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.1.cycle.0,fight
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.1.cycle.1,box
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.2, like a 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.3.cycle.0,washer-woman
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.3.cycle.1,goat-herd
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.4,",'"
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.1, you 
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.2.cycle.0,growl
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.2.cycle.1,goad
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.2.cycle.2,taunt
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.2.cycle.3,tease
+Sorcery2.poacher.situationContent.damageCaused.plays.playerLines.defend.0.0.3,.
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.0.1, swears and curses as blood drips from his lip.
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1,"The other poachers watch, and start laughing."
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.2.1, is cursing you with vigour.
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.3.1, is limping and staggering.
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, is badly 
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,bruised
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,winded
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2,bleeding
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.weak.0.0.3,.
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.0,staggers
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.1,stumbles
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.2,trips
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.3,is knocked
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.weak.1.0.3, backwards 
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.sequence.0,", sending stacks of pig-bones flying"
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.sequence.1,", knocking over several bottles"
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.sequence.2,", making the other poachers complain"
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.sequence.3,. The other men catch him and push him back into the fight
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.weak.1.0.5,.
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.0,rubs
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.1,squeezes
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.2,clutches
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3, his 
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.0,arm
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.1,leg
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.2,chest
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.3,skull
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.4,midriff
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6.cycle.0,ruefully
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6.cycle.1,in pain
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7,.
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.0,grins
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.1,chuckles
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.2,breathes
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.3,mutters
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.defend.0.0.3, with 
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0,pleasure
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.1,relief
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.2,glee
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.sequence.0,at escaping unharmed
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.sequence.1,", still in one piece"
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.sequence.2,". 'You butt like a goat,' he declares"
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.sequence.3,". 'Like fighting a child,' he says, with a beaming smile to the group"
+Sorcery2.poacher.situationContent.damageCaused.plays.monsterLines.defend.0.0.7,.
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0,The 
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1.cycle.0,muscles
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1.cycle.1,biceps
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2, in 
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.0,arm
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.1,shoulder
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7.cycle.0,tighten
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7.cycle.1,flex
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7.cycle.2,stiffen
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8,.
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.0.0,"'Come here and taste some,' "
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.0.2, growls
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.1.1, beckons you forward
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.2.0,"'Let me show you some Kharéan hospitality,' "
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.2.2, declares
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1,.
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.sequence.0,beckons to you
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.sequence.1,gestures for you to try and hit him
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.sequence.2,makes a rude gesture at you
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.sequence.3,goads you
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.sequence.4,sneers at you
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3,.
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,feints
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,dodges
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,jerks
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.3,twitches
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0,left
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1,right
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.2,back
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5,.
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,steps
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,paces
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2,circles
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.3,edges
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0,back
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1,left
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.2,right
+Sorcery2.poacher.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5,.

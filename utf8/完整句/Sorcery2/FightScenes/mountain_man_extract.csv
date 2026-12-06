@@ -1,0 +1,440 @@
+﻿Sorcery2.mountain_man.weakeningText.enemyWeak,The Mountain Man stops and spits blood into the dirt.,山地人停下脚步，往泥地里啐了一口血水。
+Sorcery2.mountain_man.weakeningText.playerWeak,Your head is spinning. You try to shake away the stars.,你的脑袋天旋地转。你试图甩头赶走眼冒的金星。
+Sorcery2.mountain_man.failingText.enemyFailing,"The Mountain Man staggers backwards across the mud, knocking over a line of people in the crowd.",山地人在泥地里踉跄后退，撞翻了人群中的一排人。
+Sorcery2.mountain_man.failingText.playerFailing,He knocks you into a tent. Blood is clouding your vision. This fight has turned serious.,他一把将你撞进了一顶帐篷。鲜血模糊了你的视线。这场战斗已经到了白热化的地步。
+Sorcery2.mountain_man.endText.victorious,"The final punch makes the Mountain Man's head spin. 'Oh, never mind,' he curses, throwing up his hands. 'Keep your Gold, thief.' With that he stomps away, punching a few other people as he goes.",这最后的一击打得山地人晕头转向。“呃，随便吧，”他咒骂着，摊开双手，“留着你的金币吧，小偷。”说罢他气呼呼地跺步离开，一路上还顺手揍了其他几个人。
+Sorcery2.mountain_man.endText.defeated,"The Mountain Man swings a final punch that knocks you into the mud. Then, for good measure, he stamps on your head and walks away. He probably doesn't realise that he has broken your skull wide open…",山地人挥出最后一拳，把你干翻在泥地里。为了以防万一，他在你脑袋上狠狠踩了一脚才扬长而去。他大概没有意识到，他已经把你的头骨踩得粉碎……
+Sorcery2.mountain_man.situationContent.opening.plays.playerLines.strong.0.0,"You gulp, and swing a punch for his Adam's apple.",你咽了口唾沫，一拳直击他的喉结。
+Sorcery2.mountain_man.situationContent.opening.plays.playerLines.weak.0.0,"You waste no time, and go for his skull.",你毫不迟疑，直击他的面门。
+Sorcery2.mountain_man.situationContent.opening.plays.playerLines.dodge.0.0,You dodge sideways and place your boot into his shin.,你侧身闪躲，顺势一脚踹在他的迎面骨上。
+Sorcery2.mountain_man.situationContent.opening.plays.playerLines.defend.0.0.0.then,You put up your own and circle,你举起双拳与他周旋
+Sorcery2.mountain_man.situationContent.opening.plays.playerLines.defend.0.0.0.else,You raise your fists to block,你架起双拳进行格挡
+Sorcery2.mountain_man.situationContent.opening.plays.playerLines.defend.0.0.1,.,。
+Sorcery2.mountain_man.situationContent.opening.plays.monsterLines.strong.0.0,", then launches a round-house punch at your eye-socket.",，随即一记回旋拳直奔你的眼眶而来。
+Sorcery2.mountain_man.situationContent.opening.plays.monsterLines.weak.0.0,Then he lunges forward.,紧接着，他猛扑过来。
+Sorcery2.mountain_man.situationContent.opening.plays.monsterLines.dodge.0.0,Then he slaps you with an open palm.,接着，他抡起巴掌扇了过来。
+Sorcery2.mountain_man.situationContent.opening.plays.monsterLines.defend.0.0,", defensively.",，摆出防御姿态。
+Sorcery2.mountain_man.situationContent.opening.formatStrings.0.0.0.0,The Mountain Man raises his stone-like fists. ,山地人举起顽石般坚硬的双拳。
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.sequence.0,"'Let's see what that skull of yours is made of,' he declares, as he",“我倒要看看你这颗脑袋到底有多硬，”他撂下这句话，随即
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.sequence.1,He,他
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.0,comes at
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.1,lumbers towards
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.4, you ,你
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.0,regardless
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.1,carelessly
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.6,. You 
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.0,block
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.1,deflect
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.2,stop
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.8, his 
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.9.cycle.0,hammer-strong
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.9.cycle.1,haymaker
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.10, blows
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.0,", leaving him panting"
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.1,", leaving him gasping"
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.12,.
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0,"'When I get your head, I'll take it home and make it into a pot!' he cries, as he comes for you."
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1,"Recklessly, he tries to push your head clean off your shoulders"
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.2,He goes straight for your throat
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.3,He comes at you in a fury
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.1,. You 
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,catch and throw
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,turn
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.2,push
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.3,deflect
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.3, his 
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0,punches
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1,effort
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.2,blows
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0,away
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1,aside
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.2,back
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.7,.
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,He 
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.0,jumps
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.1,feints
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.2,dodges
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.3,shifts
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0,sideways
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1,left
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2,right
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4,", then tries to land a "
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.0,quick
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.1,light
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.2,stinging
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.0,jab
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.1,punch
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8,", but you "
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.cycle.0,block it
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.cycle.1,duck
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.cycle.2,lean away
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.cycle.3,dodge it
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10,. 
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11.sequence.0.0,"'You're a sly one,' "
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11.sequence.0.2, growls.
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11.sequence.2,"'Stop ducking around,' he grumbles."
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.0,He 
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.0,circles
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.1,shifts
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.2,weaves
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.0,through the fighting crowd
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.1,between the people
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.2,across the mud
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.4,.
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.0,He 
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.0,stays
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.1,crouches
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.2,keeps
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.3,hunches
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.cycle.0,low
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.cycle.1,down
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.cycle.0,himself
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.cycle.1,as well
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.cycle.2,too
+Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.6,.
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.0.0.0.0,"You drop back, lifting your fists "
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.0.0.0.1.sequence.1,to protect your body
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.0.0.0.2,. 
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.0.0.0.3.sequence.1,"'Not why I came out today,' he grumbles, 'but I'm happy to teach you a lesson!'"
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.0.1.0.0,You 
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0,circle away from
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1,pace around
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.0.1.0.4,. 
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.1.0.0.0,You stay 
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,low
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,down
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.2,ready
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.3,poised
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.1.0.0.2,. 
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.1.0.0.3.sequence.0,"The crowd around jostle and struggle, fighting amongst themselves."
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.2.0.0.0,You 
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,bide your time
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,wait
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,circle around him
+Sorcery2.mountain_man.situationContent.playerDefends.formatStrings.2.0.0.2,.  
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.0,You shove him backwards into the cloth canopy of a tent.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.1,"You grab a nearby bottle, and break it against his head."
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.0,You 
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.1.cycle.0,launch
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.1.cycle.1,swing
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.2, a heavy 
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.3.cycle.0,punch
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.3.cycle.1,blow
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.4, for his 
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.5.cycle.0,throat
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.5.cycle.1,nose
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.5.cycle.2,chest
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.5.cycle.3,jaw
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2.6,.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.0.0,"Leaping up, you grab him round the neck and pull down. "
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.0.2," struggles violently, trying to shake you off, and you flail, knocking down other members of the crowd on either side.<br>"
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.1,"You grab him by the scruff of his neck, then knee him in the groin."
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.2,You shove him stumbling backwards into a tent canopy.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.3,You swing hard and low.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.0,Hurrying
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.1,Pushing
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.0,"forward, quickly"
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.1,deeply
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.0.0.3,", you "
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.cycle.0,aim to break his skull
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.cycle.1,go for his eye
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.cycle.2,aim for his midriff
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.0.0.5,.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,You 
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0,sting
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.1,lurch forward
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.1.0.2, for his 
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.0,shoulder
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.1,arm
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.2,groin
+Sorcery2.mountain_man.situationContent.playerLeads.plays.playerLines.dodge.1.0.4,.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,He's off-balance and 
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,leaning too far over
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,wide-open
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.2,. 
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.0,'You horrible human!' he cries.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.1,'Dirt scrubber!' he curses.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.strong.1.0.0.sequence.0,You take him entirely by surprise.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.strong.1.0.0.sequence.1,He's clumsy and off-balance.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.strong.1.0.0.sequence.2,His own swing sends him flying.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.strong.1.0.0.sequence.3,The crowd around knocks him this way and that as you swing.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.strong.1.0.0.sequence.4,He tumbles past you.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.cycle.0.1," grabs a nearby crowd member and tries to throw him at you, but you dodge, and punch him twice in the temple."
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.cycle.1.1, guard is low.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.weak.1.0.1, can do nothing to stop you.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.weak.2.0,The blow lands with a sickening crunch.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.weak.3.0.1, can't keep pace with you.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,He 
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.0,ducks
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.1,steps
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.2,shifts
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3,dodges
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,quickly
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1,rapidly
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.0,to one side
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.1,left
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.2,back
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.3,away
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6,. 
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7.sequence.0,"'Like wrestling a fish,' he teases."
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7.sequence.1,"'You fight like a goat,' he spits."
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,He 
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0.0,lifts his 
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0.1.cycle.0,guard
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0.1.cycle.1,fists
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0.2,", to cover himself"
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.1,"hurries backwards across the muddy field, out of your reach"
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.2,dodges away out of reach
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.2,.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.defend.1.0,"Quickly, he covers himself."
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.defend.2.0,He ducks and avoids the blow.
+Sorcery2.mountain_man.situationContent.playerLeads.plays.monsterLines.defend.3.0,He dodges behind his bar.
+Sorcery2.mountain_man.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.0,You set your stance
+Sorcery2.mountain_man.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.1,Enough of this
+Sorcery2.mountain_man.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.2,You narrow your eyes
+Sorcery2.mountain_man.situationContent.playerLeads.formatStrings.0.0.0.1,. 
+Sorcery2.mountain_man.situationContent.playerLeads.formatStrings.0.0.0.2.sequence.0,"'Look out!' someone nearby calls, but it's too late."
+Sorcery2.mountain_man.situationContent.playerLeads.formatStrings.1.0.0.0,You 
+Sorcery2.mountain_man.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.0,maintain the momentum
+Sorcery2.mountain_man.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.1.0.cycle.0,launch at him again
+Sorcery2.mountain_man.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.1.0.cycle.1,keep on swinging
+Sorcery2.mountain_man.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.1.0.cycle.2,go in for another blow
+Sorcery2.mountain_man.situationContent.playerLeads.formatStrings.1.0.0.2,. 
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.strong.0.0,"Swinging back, you have left yourself open."
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.strong.1.0,With your fists back you are off-balance.
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.strong.2.0,He catches you with your weight off-centre.
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.0.0,Your own 
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.0.1.cycle.0,sweep
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.0.1.cycle.1,thump
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.0.1.cycle.2,attack
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.1.0.cycle.0,Arcing
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.1.0.cycle.1,Throwing
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.1.2.cycle.0,your fists
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.1.2.cycle.1,a punch
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.0,wide
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.1,low
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.2,sideways
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.3, has 
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.0,left
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.1,rendered
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.5, you 
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.6.cycle.0,open
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.6.cycle.1,unprotected
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.6.cycle.2,undefended
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.6.cycle.3,vulnerable
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.7,.
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You 
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,lurch forward
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,strike
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.0,try to 
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.0,punch
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.1,uppercut
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.2, him from 
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.0,the left
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.1,the right
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.2,above
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2,", but "
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.0,he is 
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.0,stronger
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.1,more determined
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.0,it is 
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.0,too weak
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.1,easily overpowered
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,", and he "
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0,charges
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1,lurches
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.2,lunges
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2, with 
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0,every ounce of his strength
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1,all the force he can
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.2,everything he's got
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4,", "
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0,knocking you back
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.1,beating you down
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.2,getting past your fists
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.3,striking home
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6,.
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0,With 
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.0,a great cry
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.1,all the force he can muster
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2,", he "
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.0,unleashes
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1,jabs with
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.2,makes
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4, a 
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.cycle.0,powerful swing
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.cycle.1,strong attack
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6,.
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,He 
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.0,thumps
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.1,punches
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2, you hard
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1,on the chin
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.2,in the chest
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4,.
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.weak.1.0,He knocks you down.
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.dodge.0.0,"He lands a slight, stinging jab."
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.dodge.1.0,He chucks a stone at your head.
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.0,He lands a dead-arm blow on your 
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.1.cycle.0,right
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.1.cycle.1,left
+Sorcery2.mountain_man.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.2, shoulder.
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.0.0,"An instant later, the man is thundering down on you"
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.0.1.then,", arm swinging"
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.0.1.else,", readying a heft punch"
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.0.2,.
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.1.0,Then 
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.1.2, gets the upper hand.
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.0.1.0.0,"A moment later, he has you "
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.0.1.0.1.cycle.0,hurrying back through the crowd
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.0.1.0.1.cycle.1,dodging away
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.0.1.0.2,. 
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.1.0.0.0,He 
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.0,bests you again
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.1,keeps coming
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.1.0.0.2,. 
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.1.1.0.0,He fights tough and hard
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.0,", as you might expect"
+Sorcery2.mountain_man.situationContent.monsterLeads.formatStrings.1.1.0.2,. 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0.1," grabs you and hurls you against the man behind you, and you both fall over."
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.0,You 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.cycle.0,fall down
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.cycle.1,stagger
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.cycle.2,stumble
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.2,", "
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.3.cycle.0,hitting
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.3.cycle.1,smashing
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.3.cycle.2,bashing
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.4, your 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.5.cycle.0,jaw
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.5.cycle.1,teeth
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.5.cycle.2,chin
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.6, on 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.7.cycle.0,the mud
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.7.cycle.1,a tent-peg in the ground
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.8,.
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.1.0.0,You are 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0,badly bruised at
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1,bleeding from
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.1.0.2, the 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0,stomach
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1,leg
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.2,arm
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.3,chest
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.4,shoulder
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.strong.1.0.4,.
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.0.0.0,Blood 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,is leaking
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,springs
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.0.0.2, from 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.0,your eye
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.1,your split lip
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.2,your knuckles
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.0.0.4,. 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.0.0.5.sequence.0,'Thump him again!' someone nearby shouts. 'Some Gold might come out!'
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.1.0.0,You are 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.0,sent
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.1,knocked
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.0,crashing
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.1,flying
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.2,stumbling
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.0,backwards
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.1,back
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.1.0.7.sequence.0,over a bench
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.1.0.7.sequence.1,into the crowd
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.weak.1.0.8,.
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You shake your head to clear the 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0,fog
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1,haze
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.2,.
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.dodge.1.0,"You hop from foot to foot, to get the blood flowing again."
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.dodge.2.0.0,You 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.dodge.2.0.1.cycle.0,gasp
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.dodge.2.0.1.cycle.1,wheeze
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.dodge.2.0.2, from the 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.dodge.2.0.3.cycle.0,blow
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.dodge.2.0.3.cycle.1,impact
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.dodge.2.0.4,. 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.playerLines.dodge.2.0.5.sequence.0,This tough man has winded you.
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.0.1, swears and curses as blood drips from his lip.
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.1, is cursing you with vigour.
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.2.1, is limping and staggering.
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, is badly 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,bruised
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,winded
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2,bleeding
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.weak.0.0.3,.
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.0,staggers
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.1,stumbles
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.2,trips
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.3,is knocked
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.weak.1.0.3," backwards, "
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.sequence.0,tripping over his own feet
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.weak.1.0.5,.
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.0,stops a moment
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.1,pauses
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4, to 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.0,rub
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.1,squeeze
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.2,clutch
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6, his 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7.cycle.0,arm
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7.cycle.1,leg
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7.cycle.2,chest
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7.cycle.3,skull
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7.cycle.4,midriff
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.dodge.0.0.9.sequence.0,ruefully
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.dodge.0.0.9.sequence.1,in clear pain
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.dodge.0.0.10,.
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.0,grins
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.1,chuckles
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.2,breathes
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.3,mutters
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.defend.0.0.3, with 
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0,pleasure
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.1,relief
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.2,glee
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.sequence.0,at escaping mostly unharmed
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.sequence.1,", still in one piece"
+Sorcery2.mountain_man.situationContent.damageCaused.plays.monsterLines.defend.0.0.7,.
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0,The 
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1.cycle.0,muscles
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1.cycle.1,biceps
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2, in 
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.0,arm
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.1,shoulder
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7.cycle.0,tighten
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7.cycle.1,flex
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7.cycle.2,stiffen
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8,.
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.0.0,"'You little rough-rat,' "
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.0.2, growls
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.1.1, beckons you forward
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.2.0,"'Let me teach you how I was brought up,' "
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.2.2, declares
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1,.
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.2.0.0.sequence.0.0,The crowd behind 
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.strong.2.0.0.sequence.0.2," surge back for a moment, as though they know something you don't."
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.0,beckons to you
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.1,gestures for you to try and hit him
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.2,goads you
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.3,sneers at you
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3,.
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.0,feints
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.1,dodges
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.2,jerks
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.3,twitches
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.0,left
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.1,right
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.2,back
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5,.
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.sequence.0,"From behind the man, a woman's voice calls. 'Are you coming?'<br>'In a moment,' the man replies. 'I've just got to flick this fly away first.'"
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,steps
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,paces
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2,circles
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.3,edges
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0,back
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1,left
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.2,right
+Sorcery2.mountain_man.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5,.

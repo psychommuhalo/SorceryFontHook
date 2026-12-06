@@ -1,0 +1,284 @@
+﻿Sorcery2.beggar_tutorial.weakeningText.enemyWeak,"<t>Your opponent's stamina is at the top. If this reaches zero, you've won the fight.</t>",<t>对手的体力显示在顶部。一旦归零，你便赢得了这场战斗。</t>
+Sorcery2.beggar_tutorial.weakeningText.playerWeak,"<t>Pay attention to your stamina at the top. When this reaches zero, you are dead…</t>",<t>留意顶部你自己的体力。一旦归零，你便死路一条……</t>
+Sorcery2.beggar_tutorial.failingText.enemyFailing,<t>The beggar is almost defeated…</t>,<t>乞丐已是强弩之末……</t>
+Sorcery2.beggar_tutorial.failingText.playerFailing,<t>Your stamina is getting dangerously low!</t>,<t>你的体力已低得岌岌可危！</t>
+Sorcery2.beggar_tutorial.endText.victorious,"The Beggar pants and groans, and then collapses into the dirt.",乞丐气喘吁吁，呻吟着瘫倒在泥地里。
+Sorcery2.beggar_tutorial.endText.defeated,He knocks you to the ground. You have been defeated!,他将你击倒在地。你败了！
+Sorcery2.beggar_tutorial.situationContent.opening.plays.playerLines.strong.0.0,"So you begin with a heavy punch, giving it everything you have.<br><t>A heavy hit is more likely win the round, but will leave you undefended, and weaker next turn.</t><br>",于是你以一记重拳起手，倾尽全力。<br><t>重击更有可能赢下本回合，但会让你失去防备，并在下回合变得虚弱。</t><br>
+Sorcery2.beggar_tutorial.situationContent.opening.plays.playerLines.weak.0.0,"So you start with a hard swing, saving a little energy for next time.<br><t>A medium hit is likely to win, but offers some defence, and saves some power for next turn.</t><br>",于是你以一记猛烈挥击起手，为下次攻击保留了些许余力。<br><t>中等强度的攻击赢面不小，不仅能提供一定防御，还能为下回合积攒力量。</t><br>
+Sorcery2.beggar_tutorial.situationContent.opening.plays.playerLines.dodge.0.0,"But if you use all your force straight away, you'll have less for next time, so you begin with a quick jab.<br><t>A light hit will only win against a defence, but will restore your power.</t><br>",但如果立刻耗尽全部力气，下次攻击就会陷入颓势，因此你选择以一记灵巧的刺拳起手。<br><t>轻击只能胜过防御状态的对手，但能恢复你的力量。</t><br>
+Sorcery2.beggar_tutorial.situationContent.opening.plays.playerLines.defend.0.0,"But instead, you raise your guard. <br><t>Defending will minimise the damage you receive, and give you more power next round.</t><br>",但你改变了策略，架起防御。<br><t>防御能将你受到的伤害降至最低，并让你在下回合获得更多力量。</t><br>
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.strong.0.0.1, swings at you wildly ,向你狂乱地挥去
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.strong.0.0.2.then,", and you block the blow with minimum impact.",，你随之格挡，将冲击化解至无形。
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0, in return! ,予以还击！
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.strong.0.0.2.else.1.then.0,His blow overpowers yours ,他的猛击彻底压倒了你，
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.strong.0.0.2.else.1.then.1.then,cuts through yours,硬生生斩断你的攻势
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.strong.0.0.2.else.1.then.1.else,easily,不费吹灰之力
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.strong.0.0.2.else.1.then.2,.,。
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.weak.0.0.1, swings with moderate strength. ,蓄力挥出一记中等强度的攻击。
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.weak.0.0.2.then,Your defence spares you most of the impact.,你的防守为你卸去了大半冲击。
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.weak.0.0.2.else.0.then,", but your blow overpowers his.",，但你的重击压倒了他。
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.weak.0.0.2.else.0.else.0.then,", but with enough to overpower you.",，但这股力道已足以将你彻底压垮。
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.dodge.0.0.2.then,"makes a light attack, saving his energy against your defence.",发出一记轻击，在你的防御面前保留了体力。
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.dodge.0.0.2.else.0,"chooses a light attack, expecting yours to be even lower - ",选择了一记轻击，以为你的攻势会更弱——
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.dodge.0.0.2.else.1.then,and he is right,他猜对了
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.dodge.0.0.2.else.1.else,so your attack damages him,结果反被你重创
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.dodge.0.0.2.else.2,.,。
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.defend.0.0.1, lifts his fists in defence ,同样举拳架起防御
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.defend.0.0.2.then,as well. The round is a stalemate.,，与你相互对峙。本回合陷入僵局。
+Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.defend.0.0.2.else,", so you land the minimum amount of damage against him.",，因此你只对他造成了微乎其微的伤害。
+Sorcery2.beggar_tutorial.situationContent.opening.formatStrings.0.0.0.0,The Beggar is not a powerful opponent. You should be able to easily overpower him. ,这乞丐算不上什么强敌。你应该能轻易将他压倒。
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0,attempts,试图发动
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1,tries,企图打出
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.3, a strong attack,一记强攻
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.sequence.0,", but you receive only a small amount of damage",，但这一下几乎不痛不痒
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.sequence.1.0,. Your defence ,。你的防御
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.sequence.1.1.cycle.0,works well,严丝合缝
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.sequence.1.1.cycle.1,protects you,保护了你
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.5,. ,。
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.sequence.0,"He will be weaker now, so his next attack will be lower.",他应该没剩多少体力了，下次攻击不会有这么猛烈了。
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.sequence.1,His next attack will not be as strong.,他的下一次攻击将不再那么强力。
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,attempts,试图发动
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,swings with,挥出
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.3, a medium attack,一记中等强度的攻击
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.0,", but you receive only a small amount of damage",，但你只受到些许微伤
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.1.0,. Your defence ,。你的防御
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.1.1.cycle.0,works well,滴水不漏
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.1.1.cycle.1,keeps you covered,挡住了大部分的冲击
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.5,.,。
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.0,performs,发动
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.1,delivers,打出
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.1, a ,了一记
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.0,weak,绵软无力的
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.1,low,伏低的
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.2,simple,简单的
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.3, attack,攻击
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.0,attacks ,发起了
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.1.cycle.0,weakly,绵软无力
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.1.cycle.1,swiftly but lightly,轻快却轻微
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3,. ,的攻势。
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,You receive a small amount of damage,你受了点轻伤
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,"You defend, losing some stamina",你成功防御，但消耗了些许体力
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.2,You defend,你进行了防守
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5,. ,。
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.sequence.0,"But he will be stronger now, so his next attack may be more powerful",但他借机积蓄了力量，下一次攻击可能会更加凶狠
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7,.,。
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.sequence.0,"<br><t>A weak attack is a good opportunity to overpower your opponent, if you can!</t>",<br><t>若能抓住机会，针对弱攻击进行反制是压制对手的好机会！</t>
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.defend.0.0.1, also defends. ,同样架起防守。
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.sequence.0,"No-one is hurt, but both of you will have more power next turn.",无人受伤，但你们双方在下回合都将拥有充沛的力量。
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.sequence.1,You circle each other nervously.,你们紧张地互相绕圈对峙。
+Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.sequence.2,You pace around each other.,你们谨慎地周旋踱步。
+Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.0.0.0.0,You ,你
+Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,defend yourself,进行防守
+Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,raise your guard,举起武器防御
+Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.2,hold back,按兵不动
+Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.0.0.0.2,.  ,。
+Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.1.0.0.0,You ,你
+Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,defend yourself again,再次防守
+Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,keep yourself defended,保持防御姿态
+Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.1.0.0.2,", ",，
+Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0,building up your power for next turn,为下一轮积蓄力量
+Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.1,saving your strength,为自己保存体力
+Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.1.0.0.4,.  ,。
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.0,You ,你
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.1.sequence.0,"tense your biceps, then ",紧绷双臂，随后
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.0,swing with,挥出
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.1,level,打出
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.2,deliver,使出
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.3, a ,一记
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.0,strong,强劲的
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.1,powerful,威猛的
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.2,forceful,强力的
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0,arm,重拳
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.1,blow,猛击
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.2,attack,强攻
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.7,.,。
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.0,You ,你
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.1.sequence.0,hold your weight back a little and ,稍稍沉下重心保留余力，随后
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.0,swing with,挥出
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.1,throw,打出
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.3, a medium ,一记中等强度的
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.0,hit,攻击
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.1,punch,直拳
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.5,.,。
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.sequence.0,"play it carefully, and",步步为营，
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,punch with,击出
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,play,打出
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.4, a ,一记
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0,weak,软弱的
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1,low,微弱的
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.6, attack.,攻击。
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", ",，
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,whose own attack was also strong,他也同样回应你激进的攻势
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,who was also attacking strongly,他的攻势也同样猛烈
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.2,. ,。
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.0,"He staggers back against the rock-wall, his head clearly spinning. You have injured him badly!",他踉跄后退，重重撞上岩壁，显然已被打得头晕目眩。你重创了他！
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.1,"He staggers and gasps, stumbling over rocks and stones.",他踉跄倒退，大口喘息着，被满地的碎石绊得跌跌撞撞。
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.sequence.0,"<br><t>Situations when you are both fully attacking cause most damage, this time to him.</t>",<br><t>双方同时全力进攻的局面会造成极大伤害，而这次受创的是他。</t>
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.sequence.1,<br><t>Well played!</t>,<br><t>干得漂亮！</t>
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", who ",，而他
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,tries,试图发动
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1,swings with,挥出了
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.2, a ,一记
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0,moderate,中规中矩的
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,medium,中等强度的
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.4, attack,攻击
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,", which has left him a little exposed. He tumbles to his knees, gasping",，这使他暴露出了些许破绽。他脱力地跪倒在地，剧烈喘息着
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,. But he has left himself open,。但他此举可谓是破绽百出
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.2,. You catch his blow and turn it against him,。你精准接下他的攻击，顺势借力反制于他
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.6,.,。
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.sequence.0,<br><t>A stronger losing attack will lead to more damage.</t>,<br><t>在对拼中落败的强力攻击会导致承受更多伤害。</t>
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.sequence.1,<br><t>Well done! You caught him out again!</t>,<br><t>干得好！你又一次抓住了他的破绽！</t>
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,", who tries a ",，而他试图发动一记
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.0,"low, careful",低调且谨慎的
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.1,weak,软弱的
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.2,cautious,小心翼翼的
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2, attack.,攻击。
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.0.0,"<br><t>Overpowering a weak attack is easy, ",<br><t>压倒一次弱攻轻而易举，
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.0.1.then,so you should aim to use as little power as possible!,因此你的目标应该是尽可能少用体力！
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.0.1.else,so you did well to win without using too much power!,因此你用最少的体力赢下这回合，干得漂亮！
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.0.2,</t>
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.1.0,<br><t>
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.1.1.then,You wasted some power there - a weaker hit would have been as better.,你白白浪费了一些力量——本可以打出更轻的攻击。
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.1.1.else,Well played!,干得漂亮！
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.1.2,</t>
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,", who ",，而他
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0,is defending,正处于防守状态
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.1,raises his defence,架起了防御
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.2,.,。
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.0.0,<br><t>
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.0.1.then,Good choice! A stronger attack would have wasted more of your power.,明智之选！更强的攻击只会白白浪费你更多力量。
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.0.1.else,"You could have played a lower attack, and saved more power for the next turn.",你本可以打出更轻的攻击，为下回合保留更多力量。
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.0.2,</t>
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.1.0,<br><t>
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.1.1.then,"You played carefully, and won that round. Well done!",你稳扎稳打，赢下了这回合。干得好！
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.1.1.else,"Remember, playing weaker attacks saves your power for the next round.",记住，打出较弱的攻击能为下回合保留力量。
+Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.1.2,</t>
+Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.0.0.0.1,", ",，
+Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.0.0.0.2.then.0.cycle.0,rushing,猛冲
+Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.0.0.0.2.then.0.cycle.1,going,扑
+Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.0.0.0.2.then.1, for,向
+Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.0.0.0.2.else.0.cycle.0,overpowering,彻底压制了
+Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.0.0.0.2.else.0.cycle.1,beating,狠狠痛击了
+Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.0.0.0.5,. ,。
+Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.1.0.0.1,", ",，
+Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.1.0.0.2.cycle.0,overpowering,势如破竹般地压制了
+Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.1.0.0.2.cycle.1,injuring,毫不留情地击伤了
+Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.1.0.0.2.cycle.2,wounding,重创了
+Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.1.0.0.6.cycle.0,again,，令其再度受挫
+Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.1.0.0.6.cycle.1,once more,，让其又添新伤
+Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.1.0.0.7,. ,。
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,He ,他
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,overpowers,死死压制了
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,bests,彻底瓦解了
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.2, your own strong ,你那刚猛的
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,attack,攻击
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,swing,挥击
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.4.sequence.0,", and knocks you backwards across the dirt",，将你震飞出去，在泥地里狼狈翻滚
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.5,. ,。
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.sequence.0,This situation causes maximum damage.,这种局面将使你承受极大的伤害。
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.sequence.1.0,You ,你疼得
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.sequence.1.1.cycle.0,gasp and cry out,失声惨叫
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.sequence.1.1.cycle.1,stumble and gasp,踉跄倒退，连吸凉气
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.sequence.1.2, in pain!,！
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.sequence.0,<br><t>Avoid strong attacks unless you are confident of winning.</t>,<br><t>除非有必胜的把握，否则应避免强攻。</t>
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.sequence.1,<br><t>Being overpowered when performing a strong attack is the fastest way to a nasty end in combat!</t>,<br><t>全力攻击时一旦被压制，你在战斗中会死得很快！</t>
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.then,This is much higher than your attack,他的攻势远胜于你
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.else.0.cycle.0,But your attack is weaker,你这一手的攻击相较乏力
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.else.0.cycle.1,Your own play is lower,你的攻势处于下风
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.1,", ",，
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.0,so you are hurt,因此你负伤了
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.1,and you are injured,导致你受了伤
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.3,. ,。
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.0,"You suffer more damage because you left yourself so undefended, and he leaves you winded.",由于你空门大开、毫无防备，你承受了更多的伤害，被他打得喘不过气来。
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.1.0,You ,这股冲击力震得你
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.1.1.cycle.0,stumble,踉跄倒退
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.1.1.cycle.1,gasp,倒吸凉气
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.1.2, from the impact.,。
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.sequence.0,"<br><t>If you think you will be overpowered, you should play smaller attacks or defend.</t>",<br><t>如果你预感会被压制，就应该打出较轻的攻击或选择防守。</t>
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.sequence.1,<br><t>Defend if you think you will be overpowered!</t>,<br><t>如果你预感会被压倒，请务必防守！</t>
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.then,This is much higher than your attack,他的攻势远胜于你
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.else,But your attack is lower still,你这轮的攻击相较乏力
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1,", so you are hurt. ",，所以你为此受了创。
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.0,But you will suffer less damage because your attack was defensive.,但好在你出招偏重防御，伤害不大。
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.1,But your defensive play has kept you safe.,但好在你的打法相对保守，所以伤害也没有多大。
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.2,You brush off the impact.,不过，你倒是对这点冲击不以为意。
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.sequence.0,"<br><t>If you think you will be overpowered, you should play smaller attacks or defend.</t>",<br><t>如果你觉得自己会被压制，选择保守的攻击或转为防御。</t>
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.sequence.1,"<br><t>Remember, defending will prevent you from suffering damage.</t>",<br><t>记住，防守能让你尽量免于伤害。</t>
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0,tries to knock you out in one swing!,企图一击将你打晕！
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1,comes at you with all his force!,使出浑身解数向你扑来！
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2,swings for your head!,直取你的首级！
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,tries to wind you.,企图打得你喘不过气。
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,throws a medium punch for your chest.,朝你的胸口挥出一记不轻不重的拳头。
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.2,charges at you!,向你猛冲过来！
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.3,tries to break your nose!,企图打断你的鼻梁！
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0,jabs lightly.,打出一记轻巧的刺拳。
+Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1,attacks lightly.,以轻快的招式攻来。
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0.0,'Prepare to see stars!' ,“准备好眼冒金星吧！”
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0.2, declares. 'You'd better put ‘em up!'<br><t>,叫嚣道，“你最好乖乖举起拳头！”<br><t>
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0.3.then,"To defend yourself, pull your character over to the left.",要进行防守，请将你的角色向左拉。
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0.3.else,"For a strong attack, pull your character to the right. To defend, pull your character left.",想要强力攻击，将你的角色向右拉。要防守，将你的角色向左拉。
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0.4,</t>
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.0,"'This time I'll knock you down,' ",“这次我非把你打趴下不可，”
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.2, declares.<br><t>,恶狠狠地说道。<br><t>
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.3.then,Do you want to take a risk and try to overpower him? Or play it safe and defend?,你是想冒险尝试压制他？还是稳扎稳打选择防守？
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.3.else,Prepare to defend!,准备防守！
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.4,</t>
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.0,',“
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.1.cycle.0,You'd better be ready!,你最好做好准备！
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.1.cycle.1,Watch out!,当心点！
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.1.cycle.2,Let's end this!,做个了断吧！
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.2,' ,”
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.5.cycle.0,declares,喝道
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.5.cycle.1,cries,厉声嘶吼
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.5.cycle.2,shouts,大声咆哮
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.7.cycle.0,angrily,，满面怒容
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.7.cycle.1,forcefully,，气势凌人
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.7.cycle.2,loudly,，声音震耳欲聋
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.8,.,。
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.0,"'Why, you,' ",“好你个小兔崽子，”
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.2," grumbles, preparing a medium swing. ",嘟囔着，正蓄力准备一记中等强度的挥击。
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.then,"'Just stand still, won't you?'<br><t>To overpower the beggar, perform a strong attack by sliding your character to the right.</t>",“乖乖站着别动，听见没？”<br><t>要压制这名乞丐，请向右滑动角色以发动强攻。</t>
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.0,"'This time I've got you, ",“这回我吃定你了，
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.1.then,for sure,绝对的
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.1.else,I should think,毫无悬念
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.2,", ",，
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.3.then,so you'd better defend yourself,所以你最好护住脑袋
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.3.else,if you want to try it,如果你还想负隅顽抗的话
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.4,.'<br><t>,。”<br><t>
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.5.then,"To defend, pull your character left",要防守，向左拉动你的角色
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.5.else,"To attack, pull your character to the right",要攻击，向右拉动你的角色
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.6,.</t>,。</t>
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.0,',”
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.1.cycle.0,I'll leave you with a lump,留你一块淤青作纪念
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.1.cycle.1,Now I'll show you what's what,现在让你见识见识厉害
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.1.cycle.2,Come here and get a bruise,过来挨揍
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.2,",' ",，”
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.4, says.,说道。
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.0.1, is breathless and about to swing with little force. ,气喘吁吁，挥击乏力。
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.0.2.then,"However, you are also weakened, so you should defend and rebuild your power.<br><t>To defend yourself, pull your character left.</t>",然而你的力量也已减弱，此时应当防守并积蓄力量。<br><t>若要防御，请将角色向左拉。</t>
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.0.2.else.0,"'Now, you just stand there while I hit you,' ",“现在你就站在那儿，让我来打。”
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.0.2.else.2, pants.<br><t>Make a medium attack by pulling your character to the right.</t>,气喘吁吁。<br><t>通过将你的角色向右拉动来进行中等强度的攻击。</t>
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.1, is wheezing and breathless.<br><t>,呼吸急促，喘着粗气。<br><t>
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.2.then,You should defend yourself.,你现在应该防守。
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.2.else,"You can overpower him, by dragging your character right until you think you have the stronger attack.",要反击他，就向右拖动角色，直到你感觉积蓄了足够强大的力量来压制他。
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.3,</t>
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.2.0,',“
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.2.1.cycle.0,Stand still,站住别动
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.2.1.cycle.1,Stop moving around,别乱动
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.2.1.cycle.2,Just let me hit you,站着别动就好
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.2.2,",' ",，”
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.2.5.cycle.0,complains,抱怨道
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.2.5.cycle.1,pants,喘息着
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.2.5.cycle.2,moans,哀鸣
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.2.5.cycle.3,grunts,闷哼一声
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.2.6,.,。
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.0.1," puts his guard up. A strong attack would be wasteful now: a light jab will do as much damage, and save your power.<br><t>To select a weak attack, move your character a small distance to the right of the defending stance.</t>",摆出防御架势。此刻若用强力攻击将得不偿失：轻巧的刺拳同样能造成伤害，还能节省体力。<br><t>要选择轻攻击，请将你的角色在防御姿态的基础上向右移动一小段距离。</t>
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.2.cycle.0,raises,举起
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.2.cycle.1,lifts,抬起
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.2.cycle.2,moves up,上移
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.3, his ,他的
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.4.cycle.0,fists,双拳
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.4.cycle.1,guard,防御
+Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.5,.,。

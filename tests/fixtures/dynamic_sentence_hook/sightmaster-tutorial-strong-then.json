@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "registry_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "layouts": [
+    {
+      "backend": "concat-v2",
+      "layout_id": "s1:sightmaster-tutorial:situationContent.monsterLeads.plays.playerLines.strong.0.0.0.then",
+      "runtime_path": "s1-fight-sightmaster-tutorial/situationContent/monsterLeads/plays/playerLines/strong/0/0/0/then",
+      "source_fingerprint": "13aaed1fb45c6d208505adc98c034b4207d08544e8baa69c7421944cab6fb4f2",
+      "captures": [
+        {
+          "slot": 1,
+          "runtime_path": "s1-fight-sightmaster-tutorial/situationContent/monsterLeads/plays/playerLines/strong/0/0/0/then/1"
+        },
+        {
+          "slot": 2,
+          "runtime_path": "s1-fight-sightmaster-tutorial/situationContent/monsterLeads/plays/playerLines/strong/0/0/0/then/3"
+        },
+        {
+          "slot": 3,
+          "runtime_path": "s1-fight-sightmaster-tutorial/situationContent/monsterLeads/plays/playerLines/strong/0/0/0/then/5"
+        }
+      ],
+      "operations": [
+        {
+          "kind": "literal",
+          "text": "你"
+        },
+        {
+          "kind": "slot",
+          "slot": 1
+        },
+        {
+          "kind": "literal",
+          "text": "，双方武器轰然交击"
+        },
+        {
+          "kind": "slot",
+          "slot": 2
+        },
+        {
+          "kind": "literal",
+          "text": "！"
+        },
+        {
+          "kind": "slot",
+          "slot": 3
+        },
+        {
+          "kind": "literal",
+          "text": "。"
+        }
+      ],
+      "dependencies": []
+    }
+  ]
+}

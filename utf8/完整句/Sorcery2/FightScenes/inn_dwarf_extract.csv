@@ -1,0 +1,627 @@
+﻿Sorcery2.inn_dwarf.weakeningText.enemyWeak,The Dwarf staggers back against the table.,矮人踉跄着后退，撞在了桌子上。
+Sorcery2.inn_dwarf.weakeningText.playerWeak,"The last blow sends you back into the crowd, gasping. They push you back up.",刚才那一击把你打得跌进了人群中，你大口大口地喘着粗气。旁人又把你推了上去。
+Sorcery2.inn_dwarf.failingText.enemyFailing,The Dwarf falls over a bench with a sickening crunch.,矮人跌在一条长凳上，发出令人作呕的骨碎闷响。
+Sorcery2.inn_dwarf.failingText.playerFailing,"Suddenly, you are on the floor. The crowd is jeering. You pick yourself to your feet.",突然之间，你已被击倒在地。人群爆发出阵阵嘘声。你挣扎着重新站了起来。
+Sorcery2.inn_dwarf.endText.victorious,The Dwarf hits the floor of the inn and lets out a light moan of surrender.,矮人重重地摔在旅店的地板上，发出一声虚弱的呻吟，似乎已经屈服。
+Sorcery2.inn_dwarf.endText.defeated,"While you are reeling, the Dwarf picks up a bar-stool and cracks it against your skull. The ringing in your ears is deafening - but not for long…",就在你晕头转向之际，矮人抄起一把吧台凳，狠狠砸向你的脑袋。耳中的嗡鸣震耳欲聋——但这折磨并没有持续太久……
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.strong.0.0.0,You ,你跃过长凳
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.strong.0.0.1.random.0,go,扑上前去
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.strong.0.0.1.random.1,launch,发起猛攻
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.strong.0.0.1.random.2,charge,冲杀上前
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.strong.0.0.2, across the bench ,，
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.strong.0.0.3.random.0,straight,径直
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.strong.0.0.3.random.1,right,直接
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.strong.0.0.4, for his ,瞄准了他的
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.strong.0.0.5.random.0,throat,咽喉
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.strong.0.0.5.random.1,skull,头颅
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.strong.0.0.5.random.2,kidneys,后腰
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.strong.0.0.6,.,。
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.weak.0.0.0,You ,你
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.weak.0.0.1.random.0,waste no time,毫不迟疑
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.weak.0.0.1.random.1,don't hang about,没有半点犹豫
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.weak.0.0.1.random.2,don't pause for breath,连气都不喘一口
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.weak.0.0.2,", and ",，直接
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.weak.0.0.3.random.0,swing hard,用力挥拳
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.weak.0.0.3.random.1,throw a heavy punch,打出一记重拳
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.weak.0.0.4,.,。
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.1.random.0,dodge,闪身
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.1.random.1,leap,跃
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.1.random.2,duck,俯身
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.1.random.3,step,迈步
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.3.random.0,sideways,向侧边躲避
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.3.random.1,to one side,向一旁躲闪
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.4, and ,，接着
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.5.random.0,lash,顺势反击，
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.5.random.1,strike,发动攻击，
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.6, out with a ,给了一记重重的
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.7.random.0,kick,飞踢
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.7.random.1,slap,耳光
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.dodge.0.0.8,.,。
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.defend.0.0.0,You ,你
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.defend.0.0.1.random.0,put up,举起
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.defend.0.0.1.random.1,raise,抬高
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.defend.0.0.1.random.2,lift,架起
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.defend.0.0.2, your own ,你的
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.defend.0.0.3.random.0,fists,双拳进行防守
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.defend.0.0.3.random.1,guard,防御架势
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.defend.0.0.5.then.0,and ,，
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.defend.0.0.5.then.1.random.0,circle,开始绕圈寻找破绽
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.defend.0.0.5.then.1.random.1,pace around him,围着他游走
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.defend.0.0.5.else.0,to ,，准备
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.defend.0.0.5.else.1.random.0,block,格挡攻击
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.defend.0.0.5.else.1.random.1,guard yourself,保护自己
+Sorcery2.inn_dwarf.situationContent.opening.plays.playerLines.defend.0.0.6,.,。
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.0,He ,他
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.1.random.0,launches,挥出
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.1.random.1,swings,抡起
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.1.random.2,throws,砸出
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.2, a ,一记
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.3.random.0,round-house,回旋拳
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.3.random.1,haymaker,倾尽全力的重拳
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.3.random.2,fat,沉闷的老拳
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.4, punch at your ,，猛击你的
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.5.random.0,midriff,腹部
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.5.random.1,chest,胸膛
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.strong.0.0.6,.,。
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.weak.0.0.0,He ,他猛地向你
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.weak.0.0.1.random.0,lunges,扑来
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.weak.0.0.1.random.1,reaches,伸手抓来
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.weak.0.0.2, for you ,，动作
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.weak.0.0.3.random.0,clumsily,显得笨拙无比
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.weak.0.0.3.random.1,threateningly,充满威胁
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.weak.0.0.4,.,。
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.0,He ,他
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.1.random.0,tries to land,试图打出
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.1.random.1,attempts to land,试图发动
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.1.random.2,starts off with,率先使出
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.2, a ,一记
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.3.random.0,light,轻盈的
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.3.random.1,left,左
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.3.random.2,right,右
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.5.random.0,jab,刺拳
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.5.random.1,hook,勾拳
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.5.random.2,punch,直拳
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.dodge.0.0.6,.,。
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.0,He ,他
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.1.random.0,raises,举起
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.1.random.1,lifts,抬高
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.1.random.2,puts up,架起
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.2, his ,他的
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.3.random.0,fists defensively,双拳进行防守
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.3.random.1,guard,防御架势
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.3.random.2,defence,防守架势
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.3.random.3,arms to protect himself,双臂以保护自己
+Sorcery2.inn_dwarf.situationContent.opening.plays.monsterLines.defend.0.0.4,.,。
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0,'I'll teach you to treat us like idiots!' he cries.,“老子要教教你，别把我们当白痴！”他咆哮着。
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.1, He ,他
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.0,comes at,不顾一切地扑向
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.1,lumbers towards,步履蹒跚地逼近
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.3, you ,你
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.0,regardless,，毫无章法
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.1,carelessly,，浑身破绽
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.5,. You ,。你
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.random.0,block,格挡住
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.random.1,deflect,格开
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.random.2,stop,截停
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.7, his ,了他那
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.random.0,haymaker,倾尽全力的
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.random.1,farm-hand's,庄稼汉式的
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.9, blows,重击
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.random.0,", leaving him panting",，累得他直喘粗气
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.random.1,", leaving him gasping",，耗得他上气不接下气
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.strong.0.0.11,.,。
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0,"'I'll show you what tough is!' he cries, as he comes for you",“我要让你见识见识什么叫硬汉！”他一边冲向你一边咆哮着
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.1,. You ,。你
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.0,catch and throw,接住并甩开
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.1,turn,扭转
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.2,push,推开
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.3,deflect,格开
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.3, his ,了他的
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.random.0,punches,拳头
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.random.1,effort,攻势
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.random.2,blows,重击
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.0,away,，将其化解
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.1,aside,，将其拨向一旁
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.2,back,，将其顶了回去
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.weak.0.0.7,.,。
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,He ,他
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.random.0,jumps,纵身
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.random.1,feints,虚晃一招
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.random.2,dodges,闪转腾挪
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.random.3,shifts,挪动身形
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.random.0,sideways,向侧边躲避
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.random.1,left,移向左边
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.random.2,right,向右而去
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4,", then tries to land a ",，随后试图打出一记
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.random.0,quick,迅猛的
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.random.1,light,轻盈的
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.random.2,stinging,狠辣的
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.random.0,jab,刺拳
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.random.1,punch,直拳
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8,", but you ",，但你
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.random.0,block it,将其格挡了下来
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.random.1,duck,俯身避开
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.random.2,lean away,后倾躲避
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.random.3,dodge it,闪身躲开
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10,. ,。
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.0,He ,他
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.random.0,circles,绕起圈子
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.random.1,shifts away,退步挪移
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.random.2,weaves,游走身形
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.random.0,the other way,，变换了方向
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.random.1,across the floor,，穿梭在空地上
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.random.2,across the bar,，穿梭在酒馆内
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.random.3,between the tables,，穿梭于桌椅之间
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.0.0.4,.,。
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.0,He ,他
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.random.0,stays,伏下身子
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.random.1,crouches,趴低身躯
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.random.2,keeps,保持重心
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.random.3,hunches,弓起背部
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.random.0,low,，贴得很低
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.random.1,down,，贴近地面
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.random.0,himself,，他自己也是如此
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.random.1,as well,，他同样如此
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.random.2,too,，他也一样
+Sorcery2.inn_dwarf.situationContent.playerDefends.plays.monsterLines.defend.1.0.6,.,。
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.0,You ,你
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.1.random.0,drop,顺势
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.1.random.1,step,迈步
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.1.random.2,move,抽身
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.3.random.0,back,后退
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.3.random.1,away,闪开
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.4,", ",，
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.5.random.0,raising,举起
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.5.random.1,lifting,抬高
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.5.random.2,bringing up,架起
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.6, your ,你的
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.7.random.0,fists,双拳
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.7.random.1,guard,防御
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.8, to ,来
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.9.random.0,protect,护住
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.9.random.1,cover,掩护
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.10, your ,你的
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.11.random.0,body,身体
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.11.random.1,chest,胸膛
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.11.random.2,face,面庞
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.0.0.12,.  ,。
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.1.0.0,You ,你
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.1.0.1.random.0,circle away from,拉开距离，远离了
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.1.0.1.random.1,pace around,绕着踱步，观察着
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.0.1.0.4,. ,。
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.1.0.0.0,You stay ,你保持着
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.1.0.0.1.random.0,low,低矮的姿态
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.1.0.0.1.random.1,down,蹲伏
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.1.0.0.1.random.2,ready,准备就绪的架势
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.1.0.0.1.random.3,poised,蓄势待发的状态
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.1.0.0.2,.  ,。
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.2.0.0.1.random.0,bide your time,等待着时机
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.2.0.0.1.random.1,wait,静候良机
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.2.0.0.1.random.2,circle around him,绕着他打转
+Sorcery2.inn_dwarf.situationContent.playerDefends.formatStrings.2.0.0.2,.  ,。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.strong.0.0,You swing a heavy punch into his head.,你挥出一记重拳，狠狠砸向他的头部。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.strong.1.0,You bring you knee up into his chest.,你猛抬膝盖，重重撞向他的胸口。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.strong.2.0,"You grab him, and lift him into the air, before throwing him down.",你一把抓住他，把他举到半空中，然后猛地将他摔在地上。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.strong.3.0,You launch a heavy punch on his throat.,你一记重拳狠狠砸在他的咽喉上。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.weak.0.0,You punch him heavily in the back.,你狠狠一拳打在他的背上。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.weak.1.0,You rush up close and head-butt him.,你猛冲上前，狠狠地用头撞向他。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.weak.2.0,You knock him backwards into the dust and kick him.,你把他踢倒在尘土中，又补上一脚。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.weak.3.0,"You grab him by the scruff of his neck and with your other hand, punch him deep in the stomach.",你一把揪住他的后颈，另一只手重重地一拳打进他的肚子。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.random.0,Hurrying,你急促地
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.random.1,Pushing,你奋力
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.random.0,"forward, quickly",快步上前
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.random.1,deeply,深入敌阵
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.3,", you ",，
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.random.0,aim to break his skull,企图击碎他的头骨
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.random.1,go for his eye,直取他的眼睛
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.random.2,aim for his midriff,瞄准了他的腰腹
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.0.0.5,.,。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,You ,你
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.random.0,sting,迅猛出击，刺向
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.random.1,lurch forward,猛扑上前，直取
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.2, for his ,他的
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.0,shoulder,肩膀
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.1,arm,手臂
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.2,groin,裆部
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.playerLines.dodge.1.0.4,.,。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,He's ,他
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.random.0,clumsy and wide-open,显得笨拙无比，空门大开
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.random.1,off-balance and tottering,失去平衡，摇摇欲坠
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.strong.0.0.2,. ,。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.0,'Filthy tallie!' he cries.,“肮脏的高个子！”他大喊着。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.1,'Svinn-slave!' he curses.,“斯温的走狗！”他咒骂道。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,You ,你
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.0,take him entirely by surprise,让他完全猝不及防
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.1,have him by surprise,打了他个措手不及
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.2,take him by storm,让他措手不及
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.strong.1.0.2,.,。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.random.0,has his guard down,放下了防备，空门大开
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.random.1,can do nothing,毫无还手之力
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.random.2,can't keep up,跟不上你的速度
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.random.3,"tries to throw a punch, but you knock it aside",企图挥出一拳，却被你一把拨开
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.weak.0.0.3,.,。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,He ,他
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.random.0,ducks,俯身躲避
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.random.1,steps,迈开脚步
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.random.2,shifts,挪动身形
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.random.3,dodges,闪转腾挪
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.random.0,quickly,，动作极快地
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.random.1,rapidly,，速度极快地
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.random.0,to one side,退到了一侧
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.random.1,left,移向左边
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.random.2,back,向后而去
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.random.3,away,拉开距离
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6,. ,。
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.0,"Quickly,",动作极快，
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.1,"Move swiftly,",身手敏捷，
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.2,"Ducking,",俯身一闪，
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.random.0,lifts,举起
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.random.1,raises,抬起
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.random.2,puts up,架起
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.5, his ,他的
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.random.0,guard,守势
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.random.1,fists,双拳
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.random.2,arms,双臂
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.7,", to ",以
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.8.random.0,cover,掩护
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.8.random.1,protect,护住
+Sorcery2.inn_dwarf.situationContent.playerLeads.plays.monsterLines.defend.0.0.9, himself.,自己。
+Sorcery2.inn_dwarf.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.0,"Circling the bench, you reach him",绕过长凳，你终于贴近了他
+Sorcery2.inn_dwarf.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.1,You leap across the table for him,你跃过桌子朝他扑去
+Sorcery2.inn_dwarf.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.2.0,The crowd cheer ,人群爆发出阵阵欢呼
+Sorcery2.inn_dwarf.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.2.1.sequence.0,as you close in,，看着你步步紧逼
+Sorcery2.inn_dwarf.situationContent.playerLeads.formatStrings.0.0.0.1,. ,。
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.random.0,Swinging back,在挥臂后拉时
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.random.1,Throwing your own,全力打出一招时
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.random.2,Mid-punch yourself,在你出拳到一半时
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.random.3,With your fists back,双拳收回之际
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.1,", you ",，你
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.random.0,leave yourself open,暴露出了破绽
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.random.1,are undefended,处于无防备状态
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.random.2,can't cover your body,无法护住身体
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.random.3,are off-balance,失去了平衡
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.random.4,are off-centre,重心有些偏移
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.strong.0.0.3,.,。
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.random.0,Sweeping,你那横扫而出
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.random.1,Thumping,你那沉重捶击
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.random.2,Pivoting,你那转身旋击
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.random.3,Lashing out,你那猛攻
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.random.4,Arcing your fists,你那划出弧线
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.random.0,wide,且幅度过大
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.random.1,low,且重心过低
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.random.2,sideways,且偏向侧面
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.3, leaves you ,的动作，使你
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.random.0,open,破绽百出
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.random.1,unprotected,失去了保护
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.random.2,undefended,毫无防备
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.random.3,vulnerable,变得不堪一击
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.weak.0.0.5,.,。
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.0,lurch forward,向前猛扑
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.1,strike,发起猛击
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.0,try to ,试图
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.1.cycle.0,punch,出拳击打
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.1.cycle.1,uppercut,以一记上勾拳痛击
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.2, him from ,他
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.3.random.0,the left,，从他的左侧进攻
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.3.random.1,the right,，从他的右侧进攻
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.3.random.2,above,，从他的上方进攻
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2,", but ",，但
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1, is ,表现得
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.2.random.0,stronger,更加强壮
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.2.random.1,more determined,更加果决
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.0,it is ,这一击
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.random.0,too weak,显得软绵无力
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.random.1,easily overpowered,轻易便被压制住了
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.,。
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,", and he ",，他
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.random.0,charges,猛冲向你
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.random.1,lurches,猛扑而至
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.random.2,lunges,猛扑过来
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2, with ,，
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.random.0,every ounce of his strength,用尽他每一丝力气
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.random.1,all the force he can,使出他所有的力量
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.random.2,everything he's got,倾尽他的一切
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0, into your belly,狠狠撞向你的腹部
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5,", ",，
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.random.0,knocking you back,将你击退
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.random.1,beating you down,将你打倒
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.random.2,getting past your guard,突破了你的防线
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.random.3,striking home,直中要害
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7,.,。
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0,With ,他
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.random.0,a great cry,大吼一声
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.random.1,all the force he can muster,拼尽全力
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2,", he ",，
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.random.0,unleashes,释放出
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.random.1,jabs with,猛然打出
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.random.2,makes,发起
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4, a ,一记
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.random.0,powerful blow,威力惊人的重击
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.random.1,strong attack,强劲的猛攻
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6,.,。
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.random.0,Punching hard and heavy,挥出一记沉重有力的老拳
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.random.1,Throwing a deep punch,挥出一记重拳
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1,", ",，
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.0,swings at you,向你抡了过来
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.1,goes for you,直奔你而来
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.2,tries to knock you down,试图将你击倒在地
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5,.,。
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,He ,他
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.random.0,lands,命中
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.random.1,scores,打出
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2, a ,了
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.random.0,slight,一记轻巧
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.random.1,fast,一记快速
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4,", ",而
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.random.0,stinging,毒辣的
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.random.1,painful,令人痛苦的
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.random.2,dead-arm,令你发麻的
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.random.0,jab,刺拳
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.random.1,punch,重拳
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.random.2,strike,猛击
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.0,on your ,，正中你的
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.1.random.0,right shoulder,右肩
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.1.random.1,left,左侧
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.1.random.2,chin,下巴
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.1.random.3,side,侧腹
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.10,.,。
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,He ,他扬手向你的
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.random.0,chucks,头部
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.random.1,throws,脸颊
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.random.2,lobs,双眼
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.random.0,handful of dust,泼去
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.random.1,a few scattered stones,掷去
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.random.2,a small rock,抛去
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4, at your ,了
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.random.0,head,一把扬尘
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.random.1,face,些许碎石
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.random.2,eyes,一块小石子
+Sorcery2.inn_dwarf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6,.,。
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.0.random.0,Then,紧接着，
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.0.random.1,A moment later,片刻之后，
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.0.random.2,Seconds later,几秒钟后，
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.2.random.0,the brute,这个野蛮人
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.4.random.0,gets,逐渐
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.4.random.1,has,已经
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.6.sequence.0,is swinging drunkenly for you,像个醉汉般向你挥拳
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.6.sequence.1.0,the ,占据了
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.6.sequence.1.1.random.0,upper hand,上风
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.6.sequence.1.1.random.1,better blow,优势
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.6.sequence.2.0,you ,逼得你
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.6.sequence.2.1.random.0,dodging back,连连后退
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.6.sequence.2.1.random.1,on the retreat,节节败退
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.0.0.7,. ,。
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.2.random.0,dodges,闪身
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.2.random.1,jumps,纵身一跃
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.2.random.2,moves,挪动着
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.4.random.0,across a bench,跨过长凳
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.4.random.1,around the table,绕着桌子
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.4.random.2,forward,逼近向前
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.4.random.3,at you,径直冲向你
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.5,", ",，
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.6.random.0,then,接着
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.6.random.1,and then,随后
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.7, is ,便
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.8.random.0,on you,贴上了你
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.8.random.1,in your face,冲到了你脸上
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.0.1.0.9,. ,。
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.1.0.0.0,He ,他
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.1.0.0.1.random.0,bests you again,再次压制了你
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.1.0.0.1.random.1,keeps coming,继续穷追猛打
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.1.0.0.1.random.2,fights tough and hard,打得异常凶悍
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.1.0.0.1.random.3,lands another,又命中了一拳
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.1.0.0.1.random.4,swings again,再次挥拳
+Sorcery2.inn_dwarf.situationContent.monsterLeads.formatStrings.1.0.0.2,. ,。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You ,你
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.0,fall down,摔倒在地
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.1,stagger,踉跄退步
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.2,stumble,脚步一绊
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.2,", ",，
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.3.random.0,hitting,磕到了
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.3.random.1,smashing,磕碎了
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.3.random.2,bashing,磕破了
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.4, your ,你的
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.5.random.0,jaw,下颌
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.5.random.1,teeth,牙齿
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.5.random.2,chin,下巴
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.6, on ,，重重摔在
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.7.random.0,the table,桌面上
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.7.random.1,the bench,长凳上
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.7.random.2,the stone floor,石质地板上
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.0.0.8,.,。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.0,You are ,一道
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.0,badly bruised at,严重的淤青浮现在
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.1,bleeding from,止不住的血流涌出于
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.2, the ,你的
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.0,stomach,腹部
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.1,leg,双腿
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.2,arm,手臂
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.3,chest,胸膛
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.4,shoulder,肩膀
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.strong.1.0.4,.,。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.0,Blood ,鲜血
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.1.random.0,is leaking,汩汩渗出，浸湿
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.1.random.1,springs,飞溅而出，染红
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.2, from ,了
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.0,your eye,你的眼角
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.1,your split lip,你裂开的嘴唇
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.2,your knuckles,你的指关节
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.4,. ,。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.0.0.5.sequence.0,The other Dwarves cheer and curse.,其他矮人们大声欢呼、骂骂咧咧。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.0,You are ,你被
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.1.random.0,sent,打得
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.1.random.1,knocked,震得
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.3.random.0,crashing,重重摔向
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.3.random.1,flying,倒飞向
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.3.random.2,stumbling,踉跄退向
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.5.random.0,backwards,后方
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.5.random.1,back,后面
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.weak.1.0.6,.,。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You shake ,你用力摇晃着
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.random.0,your head,脑袋
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.random.1,yourself,身体
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.0.0.2, to clear the ,以摆脱眼前的
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.0,fog,迷雾
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.1,haze,恍惚感
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.0.0.4,.,。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.0,You ,你因为刚才的
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.random.0,gasp,重击
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.random.1,wheeze,撞击
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.random.2,pant,剧烈消耗
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.2, from the ,而
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.random.0,blow,大口倒抽着凉气
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.random.1,impact,发出粗重的喘息
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.random.2,effort,气喘吁吁
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.dodge.1.0.4,.,。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.0.0,'You'll have to ,“你最好
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.0.1.random.0,do better,表现得更好点
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.0.1.random.1,try harder,再加把劲
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.0.2,",'",，”
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.1.0,'Are you hoping to ,“你
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.1.1.random.0,tickle me,是在给我挠痒痒
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.1.1.random.1,make me laugh,是想笑死我
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.1.2, to death?',吗？”
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.2.0,"'Don't worry, you'll get ",“别急，你
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.2.1.cycle.0,the hang of it soon,再练练就会了
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.2.1.cycle.1,smarter when you grow up,长大点就学乖了
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.2.2,",'",，”
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.0,',”
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.1.random.0,Keep 'em coming,继续啊
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.1.random.1,Don't stop now,别停啊
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.2,", ",，
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.3.random.0,Grandpa,老头子
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.3.random.1,your brute,蠢货
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.3.random.2,savage,你这野人
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.3.random.3,gorilla-man,黑猩猩
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.4,",'",，”
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.4.0,'Put some ,“下一拳
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.4.1.random.0,weight,加把劲
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.4.1.random.1,spirit,长点心
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.4.2," into the next one,'",，”
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.1, you ,你
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.2.random.0,growl,吼道
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.2.random.1,goad,挑衅道
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.2.random.2,taunt,嘲弄道
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.2.random.3,tease,戏谑道
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.playerLines.defend.0.0.3,.,。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.0.1, swears and curses as blood drips from his lip.,咬牙切齿地咒骂着，鲜血滴滴答答地从他的唇角滑落。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.0,The other Dwarves ,其他矮人们
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.1.random.0,watch,观望着
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.1.random.1,stare,死死盯着你们
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.2,", ",，
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.3.random.0,stunned for a moment into silence,震惊得一时鸦雀无声
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.3.random.1,breath baited,个个屏息敛声
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.3.random.2,afraid their friend will be killed,生怕他们的朋友被打死
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.4,.,。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.1, is ,正
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.2.random.0,cursing you,咒骂着你
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.2.random.1,swearing at you,对你骂骂咧咧
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.2.random.2,turning the air blue,满口污言秽语
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.3.random.0, with vigour,，骂得唾沫横飞
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.4,.,。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.3.1, is ,已是
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.3.2.random.0,limping and staggering,一瘸一拐，步履蹒跚。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.3.2.random.1,stumbling,跌跌撞撞。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.3.2.random.2,propping himself up on the walls.,靠在墙上，撑着身体。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, is ,的
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.random.0,badly,伤势极重，已经
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.random.0,bruised,浑身淤青
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.random.1,winded,气息奄奄
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.random.2,bleeding,血流不止
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.weak.0.0.5,.,。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.0,rubs,揉着
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.1,squeezes,捏紧
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.2,clutches,捂住
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3, his ,他的
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.random.0,arm,手臂
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.random.1,leg,大腿
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.random.2,chest,胸膛
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.random.3,skull,脑袋
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.random.4,midriff,腹部
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6.random.0,ruefully,，神情懊恼
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6.random.1,in pain,，带着巨大的痛苦
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7,.,。
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.0,grins,咧嘴一笑
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.1,chuckles,低声发笑
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.2,breathes,长舒一口气
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.3,mutters,咕哝着什么
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.3, with ,，
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.random.0,pleasure,随后得意了起来
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.random.1,relief,带着几分如释重负
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.random.2,glee,随后幸灾乐祸了起来
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.0,at escaping unharmed,，庆幸着自己的身法
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.1,", still in one piece",，庆幸着自己依旧安然无恙
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.0,. 'You ,。“你
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.1.random.0,punch,打拳
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.1.random.1,hit,打人
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.1.random.2,fight,打架
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.2, like a ,像个
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.3.random.0,Svinn child,斯温的小孩
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.3.random.1,rodent,耗子
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.3.random.2,old man,老头
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.4,",' he declares",，”他大声叫嚣道
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.0,. 'Like fighting ,。“简直就像在跟
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.1.random.0,a child,小孩
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.1.random.1,an idiot,白痴
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.1.random.2,a goat,山羊
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.2,",' he says",打架，”他嘲讽道
+Sorcery2.inn_dwarf.situationContent.damageCaused.plays.monsterLines.defend.0.0.7,.,。
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.0,The ,那些
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.1.random.0,muscles,隆起的肌肉
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.1.random.1,biceps,壮硕的二头肌
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.2, in ,在
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.5.random.0,arm,手臂
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.5.random.1,shoulder,肩膀
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.7.random.0,tighten,上
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.7.random.1,flex,上猛地隆起
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.7.random.2,stiffen,上紧绷
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.8,.,。
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.1.2.random.0,crunches,捏紧了
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.1.2.random.1,squeezes,攥紧了
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.1.3, his fist.,他的拳头。
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.0.0,"'I'll crush you, tallie!' ",“我要捏碎你，高个子！”
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.0.2, growls.,咆哮着。
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.1.0,"'I'd have all your sort chopped down to size,' ",“我会把你们这种人都砍成几截，”
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.1.2, grumbles.,嘟囔道。
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.0,beckons to you,向你招手挑衅
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.1.0,gestures for you to try and hit him ,向你勾了勾手指
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.1.1.then,again,，让你来打他
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.2,makes a rude gesture at you,对你比了个下流的手势
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.3,goads you,不停地激怒你，试图逼你出手
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.4,taunts you,朝你冷嘲热讽
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.5,looks down at you,蔑视地看着你
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3,.,。
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.random.0,grabs,一把揪住
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.random.1,reaches for,伸手够向
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.random.2,lifts,举起
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.1.0.3, a ,一个
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.1.0.4.random.0,beer-mug,啤酒杯
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.1.0.4.random.1,tray,托盘
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.1.0.4.random.2,plate,盘子
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.1.0.5, and ,，
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.1.0.6.random.0,throws,砸向
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.1.0.6.random.1,hurls,扔向
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.1.0.6.random.2,lobs,抛向
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.1.0.7, it at ,了
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.1.0.8.random.0,you,你
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.1.0.8.random.1,your face,你的面门
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.weak.1.0.9,.,。
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.0,feints,虚晃一招，
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.1,dodges,一个闪身
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.2,jerks,抽身撤向
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.3,twitches,身形一歪，晃向
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.0,left,左侧
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.1,right,右侧
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.random.2,back,后方
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5,.,，
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.0,steps,迈开步子
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.1,paces,踱着步伐
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.2,circles,绕着圈子
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.random.3,edges,小心翼翼地
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.random.0,back,退向后方
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.random.1,left,退向左侧
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.random.2,right,退向右侧
+Sorcery2.inn_dwarf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5,.,。

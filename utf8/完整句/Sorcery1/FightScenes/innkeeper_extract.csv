@@ -1,0 +1,443 @@
+﻿Sorcery1.innkeeper.weakeningText.enemyWeak,The Innkeeper stops and spits blood onto the dusty ground.,店主停下动作，朝尘土飞扬的地上啐了一口带血的唾沫。
+Sorcery1.innkeeper.weakeningText.playerWeak,The last blow makes your head spin. You try to shake away the stars.,刚才那一击让你头晕目眩，你试着甩了甩头，想驱散眼前乱窜的金星。
+Sorcery1.innkeeper.failingText.enemyFailing,"The Innkeeper is staggering, barely able to stand.",店主步履踉跄，几乎站立不稳。
+Sorcery1.innkeeper.failingText.playerFailing,"You stagger, crashing backwards into a table. The occupants scatter and you hit the ground, bruised and dazed. This is no longer simply embarrassing - suddenly, you are fighting for you life.",你踉跄着向后撞上桌子，客人们四散奔逃。你重重摔倒在地，鼻青脸肿，头晕目眩。这已经不再仅仅是丢人现眼的事了——突然之间，你必须为保命而战。
+Sorcery1.innkeeper.endText.victorious,"Then you land a hit on his chin. The Innkeeper spins about once and falls down on the ground, clean unconscious!",随即你一拳击中他的下巴。店主原地转了一圈，扑通一声倒在地上，当场晕了过去！
+Sorcery1.innkeeper.endText.defeated,"The last thing you see is the Innkeeper's fist smashing open your eye. The last thing you hear is his murmured voice: 'Well, there. I didn't mean to kill the oaf…'",你眼前最后的景象，是店主的拳头砸裂了你的眼眶。耳边最后的声音，是他低声的咕哝：“哎呀，这下糟了……我没想弄死这蠢货的……”
+Sorcery1.innkeeper.situationContent.opening.plays.playerLines.strong.0.0,You swing a punch for his Adam's apple.,你挥拳直击他的喉结。
+Sorcery1.innkeeper.situationContent.opening.plays.playerLines.weak.0.0,"You waste no time, and swing hard.",你刻不容缓，猛力挥出一拳。
+Sorcery1.innkeeper.situationContent.opening.plays.playerLines.dodge.0.0,You dodge sideways and kick him in the midriff.,你侧身一闪，抬腿踢向他的腹部。
+Sorcery1.innkeeper.situationContent.opening.plays.playerLines.defend.0.0.0.then,You put up your own and circle,你架起双拳开始绕圈
+Sorcery1.innkeeper.situationContent.opening.plays.playerLines.defend.0.0.0.else,You raise your fists to block,你举起双拳进行格挡
+Sorcery1.innkeeper.situationContent.opening.plays.playerLines.defend.0.0.1,.,。
+Sorcery1.innkeeper.situationContent.opening.plays.monsterLines.strong.0.0,", as he launches a round-house punch at your head.",，他挥出一记回旋拳直奔你的脑袋。
+Sorcery1.innkeeper.situationContent.opening.plays.monsterLines.weak.0.0,", as he lunges for you.",，他猛地向你扑来。
+Sorcery1.innkeeper.situationContent.opening.plays.monsterLines.dodge.0.0,", as he tries to land a light jab.",，他试图打出一记轻刺拳。
+Sorcery1.innkeeper.situationContent.opening.plays.monsterLines.defend.0.0,He raises his fists.,他举起了双拳。
+Sorcery1.innkeeper.situationContent.opening.formatStrings.0.0.0.0,"'Time you learnt you some manners,' the innkeeper declares. ",“该教教你怎么做人了，”店主喝道。
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0,'I'll make you wish your mother was here!' he cries.,“我会打得你哭爹喊娘！”他大叫道。
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2,'I'll knock you flat!' he cries.,“我要把你打趴下！”他大叫道。
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.1, He ,他
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0,comes at,猛然袭向
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1,lumbers towards,步履沉重地逼向
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.3, you ,你
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0,regardless,，全然不顾后果
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1,carelessly,，显得疏忽大意
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.5,. You ,。你
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0,block,格挡住
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1,deflect,拨开了
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.2,stop,截下了
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.7, his ,他那
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.0,haymaker,抡圆了的
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.1,farm-hand's,庄稼汉式的
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.9, blows,重击
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.cycle.0,", leaving him panting",，累得他气喘吁吁
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.cycle.1,", leaving him gasping",，累得他上气不接下气
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.11,.,。
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0,"'Make an idiot of me in my own bar!' he cries, as he comes for you.",“竟敢在我的店里让我出丑！”他怒吼着冲了过来。
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1,"Like a fool, he tries to knock your head off your shoulders",他像个蠢货一样，想把你的脑袋从肩膀上打下来
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.2,"Recklessly, he goes for your throat",他不计后果地直取你的喉咙
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.3,He comes at you in a fury,他怒气冲冲地扑向你
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.1,. You ,。你
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,catch and throw,接住并甩开
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,turn,拨转
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.2,push,推挤
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.3,deflect,偏斜
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.3, his ,他的
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0,punches,猛击
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1,effort,攻势
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.2,blows,重击
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0,away,向外
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1,aside,到一旁
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.2,back,回去
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.7,.,。
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,He ,他
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.0,jumps,跃起
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.1,feints,虚晃
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.2,dodges,闪身
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.3,shifts,移动
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0,sideways,向侧面
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1,left,向左
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2,right,向右
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4,", then tries to land a ",，接着想要打出一记
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.0,quick,迅捷的
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.1,light,轻盈的
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.2,stinging,凌厉的
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.0,jab,刺击
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.1,punch,直拳
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8,", but you ",，但你
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.cycle.0,block it,格挡了下来
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.cycle.1,duck,低头闪避
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.cycle.2,lean away,侧身避让
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9.cycle.3,dodge it,闪身躲开
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10,. ,。
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11.sequence.0,"'Lucky oaf,' the innkeeper growls.",“走运的蠢蛋，”店主咆哮道。
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11.sequence.2,"'Stay still, won't you?' he grumbles.",“别乱动行不行？”他嘟囔道。
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.0.0.0,He ,他
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.0,circles,开始绕圈
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.1,shifts,挪移身子
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.2,weaves,迂回穿梭
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.0,the other way,向反方向
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.1,across the floor,，穿过地板
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.2,across the bar,，越过吧台
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.3,between the tables,在桌椅之间
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.0.0.4,.,。
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.1.0.0,He ,他
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.0,stays,保持着
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.1,crouches,蹲伏在
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.2,keeps,维持
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.3,hunches,佝偻于
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.cycle.0,low,低位
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.cycle.1,down,低重心
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.cycle.0,himself,以求自保
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.cycle.1,as well,，和你一样
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.1.0.5.cycle.2,too,，像你一样
+Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.1.0.6,.,。
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.0.0.0.0,"You drop back, raising your fists to protect your body.  ",你向后退去，举起双拳护住身体。
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.0.1.0.0,You ,你
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0,circle away from,绕开
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1,pace around,踱步围着
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.0.1.0.4,. ,。
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.1.0.0.0,You stay ,你
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,low,伏低身体
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,down,压低身子
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.2,ready,蓄势待发
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.3,poised,严阵以待
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.1.0.0.2,.  ,。
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,bide your time,静待时机
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,wait,静候时机
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,circle around him,绕着他移动
+Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.2.0.0.2,.  ,。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.strong.0.0.0,"Picking up a bottle, you smash it across ",抄起手边的一个酒瓶，狠狠砸在
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.strong.0.0.2, face.,的脸上。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.strong.1.0,"Grabbing a chair, you break it over his head.",抄起一把椅子，狠狠砸向他的脑袋。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.strong.2.0,You launch a heavy punch for his throat.,你一拳重重轰向他的咽喉。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.weak.0.0,"You leap forward, grabbing with both hands and head-butting him.",你一个箭步上前，死死揪住他，狠狠一头撞了过去。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.weak.1.0,You aim a savage blow at his jaw.,你瞄准他的下颚，狠狠轰出一拳。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.weak.2.0,"You grab him by the scruff of his neck, then knee him in the groin.",你一把揪住他的后颈，抬膝狠狠撞向他的裆部。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.0,Hurrying,你急忙
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.1,Pushing,你奋力
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.0,"forward, quickly",向前，动作迅速
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.1,deeply,，力道极深
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.0.0.3,", you ",，
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.cycle.0,aim to break his skull,意图击碎他的头颅
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.cycle.1,go for his eye,直取他的眼珠
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.cycle.2,aim for his midriff,瞄准他的腹部
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.0.0.5,.,。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,You ,你
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0,sting,猛刺向
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.1,lurch forward,猛扑向
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.1.0.2, for his ,他的
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.0,shoulder,肩膀
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.1,arm,手臂
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.2,groin,裆部
+Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.1.0.4,.,。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,He's clumsy and wide-open. ,他动作笨拙，处处都是破绽。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.sequence.0,'You dog!' he cries.,“疯狗！”他喊道。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.sequence.1,'Goblin-lover!' he curses.,“地精的走狗！”他咒骂道。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.strong.1.0,You take him entirely by surprise.,你让他猝不及防。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.strong.2.0,The old man doesn't seem it coming.,那老头完全没料到这一招。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.weak.0.0,The old man's guard is down.,那老头破绽尽显。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.weak.1.0,The old man can do nothing.,那老头束手无策。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.weak.2.0,The blow lands with a sickening crunch.,拳头落下，伴随着一声令人作呕的碎裂声。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.weak.3.0.1, can't keep pace with you.,根本跟不上你的速度。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.weak.4.0.1," throws a flagon at your head, but you knock it aside and punch him twice in the shoulder.",朝你的脑袋扔来一个酒壶，但你将其拨开，对着他的肩膀就是两拳。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,He ,他
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.0,ducks,低头伏下
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.1,steps,挪动步伐
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.2,shifts,变换身位
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3,dodges,闪身避让
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,quickly,，动作轻快地
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1,rapidly,，动作飞快地
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.0,to one side,躲向一侧
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.1,left,躲向左边
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.2,back,撤向后方
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.3,away,拉开距离
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6,. ,。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7.sequence.0,"'You swing like a blacksmith,' he growls.",“你这横抡打得像个铁匠，”他低吼道。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7.sequence.1,"'You'd do better if you didn't tell me your every move with your eyes,' he spits.",“别用眼神告诉我你要打哪，”他啐道。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,He lifts his ,他举起
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0,guard,防具
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.1,fists,双拳
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.defend.0.0.2,", to cover himself.",，以护住自己。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.defend.1.0,"Quickly, he covers himself.",他迅速回防，护住周身要害。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.defend.2.0,He ducks and avoids the blow.,他低头避开了这一击。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.defend.3.0,He dodges behind his bar.,他躲到了吧台后面。
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.defend.4.0.0.sequence.0,"Grabbing a tray, he covers his face. Your fist punches straight through, smashing the tray to splinters!",他抄起一个托盘挡在面前。你的拳头却势不可挡地贯穿而过，将托盘打得粉碎！
+Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.defend.4.0.0.sequence.1,He dodges quickly.,他迅速闪避。
+Sorcery1.innkeeper.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.0,Enough of this,够了
+Sorcery1.innkeeper.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.1,You set your stance,你摆好架势
+Sorcery1.innkeeper.situationContent.playerLeads.formatStrings.0.0.0.1,. ,。
+Sorcery1.innkeeper.situationContent.playerLeads.formatStrings.1.0.0.0,You ,你
+Sorcery1.innkeeper.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.0,have split his lip once and you aim to do it again,已经打裂了他的嘴唇，还打算再来一次
+Sorcery1.innkeeper.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.1.0.cycle.0,go in for another blow,再次发动攻击
+Sorcery1.innkeeper.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.1.0.cycle.1,launch at him again,再次向他扑去
+Sorcery1.innkeeper.situationContent.playerLeads.formatStrings.1.0.0.1.sequence.1.0.cycle.2,keep on swinging,攻势不减
+Sorcery1.innkeeper.situationContent.playerLeads.formatStrings.1.0.0.2,. ,。
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.strong.0.0,"Swinging back, you leave yourself open.",大幅后摆蓄力的瞬间，你的破绽已然显露。
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.strong.1.0,With your fists back you are off-balance.,双拳收回之际，你重心不稳。
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.strong.2.0,He catches you with your weight off-centre.,他抓住了你重心偏移的瞬间。
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.0,Sweeping,横扫
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.1,Thumping,重击
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.2,Pivoting,转身
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.3,Lashing out,猛攻
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.4,Arcing your fists,抡拳
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.0,wide,幅度过大
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.1,low,压得太低
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.2,sideways,偏向一侧
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.3, leaves you ,，让你
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.0,open,破绽百出
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.1,unprotected,失去保护
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.2,undefended,毫无防备
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.3,vulnerable,暴露出弱点
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.5,.,。
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,lurch forward,猛冲向前
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,strike,发动攻击
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.0,try to ,试图
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.0,punch,直拳猛击
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.1,uppercut,勾拳重击
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.2, him from ,他，你的攻势自
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.0,the left,左侧
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.1,the right,右侧
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.2,above,上方
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2,", but ",而来，但
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.0,he is ,他
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.0,stronger,力量更胜一筹
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.1,more determined,意志更坚定
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.0,it is ,这一招
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.0,too weak,显得绵软无力
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.1,easily overpowered,轻易就被化解
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.,。
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,", and he ",，他
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0,charges,猛冲向前
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1,lurches,向前冲撞
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.2,lunges,突刺向前
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2, with ,，
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0,every ounce of his strength,使出吃奶的力气
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1,all the force he can,尽其所能
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.2,everything he's got,倾尽所有力量
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4,", ",，
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0,knocking you back,将你击退
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.1,beating you down,将你打倒
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.2,getting past your fists,突破了你双拳的防御
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.3,striking home,命中目标
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6,.,。
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0,With ,伴随着
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.0,a great cry,一声大吼
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.1,all the force he can muster,他聚起全身力气
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2,", he ",，
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.0,unleashes,释放出
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1,jabs with,打出
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.2,makes,使出
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4, a ,一记
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.cycle.0,powerful swing,强力重拳
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.cycle.1,strong attack,猛烈攻击
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6,.,。
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.cycle.0,Grabbing,一把抓起
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.cycle.1,Laying his hands on,伸手抄起
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.cycle.2,Snatching up,夺过
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,a chair,一张椅子
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,a flagon,一个酒壶
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.2,a stone by the door,门口的一块石头
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3,", ",，
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.0,throws it at your head!,把它砸向你的脑袋！
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.1,breaks it over your skull!,将其在你头顶砸得粉碎！
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.2,pushes it at your heart!,把它推向你的心口！
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.3,lobs it at you!,将其向你抛来！
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.dodge.0.0,"He lands a slight, stinging jab.",他刺中一剑，轻微但钻心。
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.dodge.1.0,He chucks a bottle at your head.,他朝你的脑袋扔来一个瓶子。
+Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.dodge.2.0,He lands a dead-arm blow on your right shoulder.,他一拳打在你的右肩，令你手臂麻木。
+Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.0.0.0.0,Then the brute gets the upper hand. ,紧接着，这莽夫占了上风。
+Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.0.1.0.0,"A moment later, he has you dodging back. ",片刻之后，他逼得你连连后退。
+Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.0.2.0.1, dodges around a ,闪身绕过一张
+Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.0.2.0.2.cycle.0,table,桌子
+Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.0.2.0.2.cycle.1,chair,椅子
+Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.0.2.0.3,", then is on you. ",，顺势扑到了你身前。
+Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.1.0.0.0,He ,他
+Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.0,bests you again,再次压制住你
+Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.1,keeps coming,攻势不减
+Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.1.0.0.2,. ,。
+Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.1.1.0.0,He fights tough and hard. ,他打得凶狠顽强。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0,"The Innkeeper grabs you and hurls you through a window. You pick yourself up, dust yourself down, and rush back inside where the other villagers are cheering.",店主一把将你抓住，径直扔出了窗外。你从地上爬起来，拍了拍身上的尘土，转身冲回屋内，却看见其他村民正在欢呼喝彩。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.0,You ,你
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.cycle.0,fall down,摔倒在地
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.cycle.1,stagger,踉跄摇晃
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.cycle.2,stumble,跌跌撞撞
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.2,", ",，
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.3.cycle.0,hitting,直撞得
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.3.cycle.1,smashing,磕碎了
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.3.cycle.2,bashing,重重撞得
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.4, your ,得你
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.5.cycle.0,jaw,下颚
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.5.cycle.1,teeth,牙齿
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.5.cycle.2,chin,下巴
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.6, on ,在
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.7.cycle.0,the hard floor,那冰冷的硬地面上
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.7.cycle.1,the bar-top behind,身后的吧台边沿
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.7.cycle.2,a tabletop,厚实的桌面上
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.8,.,。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.1.0.0,You are ,一道
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0,badly bruised at,严重的淤青
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1,bleeding from,不止的血流
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.1.0.2, the ,浮现在
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0,stomach,你的腹部
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1,leg,你的腿上
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.2,arm,你的手臂
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.3,chest,你的胸膛
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.4,shoulder,你的肩膀
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.1.0.4,.,。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.0.0.0,Blood ,鲜血
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,is leaking,正汩汩渗出
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,springs,正猛然迸溅
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.0.0.2, from ,自
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.0,your eye,你模糊的眼角处
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.1,your split lip,你破裂的嘴唇间
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.2,your knuckles,你血肉模糊的指节缝隙
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.0.0.4,. ,。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.0.0.5.sequence.0,The villagers whoop and holler.,村民们欢呼雀跃，高声叫好。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.0,You are ,你被
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.0,sent,这一击打得
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.1,knocked,劲力击退后
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.0,crashing,轰然
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.1,flying,整个人飞起
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.2,stumbling,跌跌撞撞
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.0,backwards,向后退去，
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.1,back,倒退，
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.0,into,撞向
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.1,over,翻过
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.9.cycle.0,the fireplace,壁炉
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.9.cycle.1,a chair,一张椅子
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.9.cycle.2,the bar-top,吧台
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.10,. ,。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You shake your head to clear the ,你晃了晃脑袋，试图驱散
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0,fog,眼前那层迷雾
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1,haze,眼前的模糊
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.0.0.2,.,。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.1.0,"You hop from foot to foot, to get the blood flowing again.",你双脚来回跳动，好让血液循环畅通。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.2.0.0,You ,你
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.2.0.1.cycle.0,gasp,大口地喘息
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.2.0.1.cycle.1,wheeze,拉风箱般地咳喘
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.2.0.2, from the ,，皆因受了那一记
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.2.0.3.cycle.0,blow,重击
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.2.0.3.cycle.1,impact,剧烈冲击
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.2.0.4,. ,。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.2.0.5.sequence.0,The old man has winded you.,那老头的一身蛮力打得你岔了气，半天透不过气来。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.0.0,'You'll have to ,“你就
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.0.1.cycle.0,do better,这点能耐
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.0.1.cycle.1,try harder,这点本事
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.0.2,",'",吗，”
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.1.0,'Are you hoping to ,“你是想
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.1.1.cycle.0,tickle me,给我挠痒痒
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.1.1.cycle.1,make me laugh,笑死我
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.1.2, to death?',吗？”
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.2.0,"'Don't worry, you'll get ",“别急，你
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.2.1.cycle.0,the hang of it soon,很快就会学会的
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.2.1.cycle.1,smarter when you grow up,长大点就学乖了
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.2.2,",'",，”
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.3.0,',“
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.3.1.cycle.0,Keep 'em coming,继续啊
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.3.1.cycle.1,Don't stop now,别停啊
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.3.2,", Grandpa,'",，老头子，”
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.4.0,'Put some ,“下一拳
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.4.1.cycle.0,weight,加把劲
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.4.1.cycle.1,spirit,长点心
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.4.2," into the next one,'",，”
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.0,'You ,“你
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.1.cycle.0,fight,打架
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.1.cycle.1,box,出拳
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.2, like a ,像个
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.3.cycle.0,washer-woman,洗衣妇
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.3.cycle.1,goat-herd,放羊娃
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.4,",'",，”
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.1, you ,你
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.2.cycle.0,growl,咆哮道
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.2.cycle.1,goad,激将道
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.2.cycle.2,taunt,嘲弄道
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.2.cycle.3,tease,戏谑道
+Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.3,.,。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.0.1, swears and curses as blood drips from his lip.,咬牙切齿地咒骂着，鲜血滴滴答答地从他的唇角滑落。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1,"The other villagers watch, stunned for a moment into silence.",其他村民盯着这一幕，惊得一时鸦雀无声。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.2.1, is cursing you with vigour.,精力充沛地对着你咒骂不休
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.3.1, is limping and staggering.,一瘸一拐，踉跄而行。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, is badly ,伤势极重，已
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,bruised,伤痕累累
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,winded,气息奄奄
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2,bleeding,血流如注
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.0.0.3,.,。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.0,staggers,踉跄而退
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.1,stumbles,身形失稳
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.2,trips,脚下不稳
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.3,is knocked,被重重击退
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.1.0.3, backwards into ,，向后撞在了
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.cycle.0,a table,那张桌子
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.cycle.1,his bar,他的吧台上
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.cycle.2,a chair,一把椅子上
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.sequence.0,", sending bottles flying",，撞得酒瓶四处乱飞
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.sequence.1,", knocking over a stack of plates",，掀翻了一叠碗碟
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.sequence.2,", spilling beer everywhere",，洒得满地都是酒
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.sequence.3,. The other villagers catch him and push him back into the fight,。周围的村民们一把接住了他，又将他推回了战局之中
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.1.0.7,.,。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.0,rubs,轻揉着
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.1,squeezes,紧紧攥着
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.2,clutches,死死捂住
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3, his ,他
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.0,arm,的手臂
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.1,leg,的腿
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.2,chest,的胸口
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.3,skull,的脑袋
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.4,midriff,的腹部
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6.cycle.0,ruefully,，显得懊丧不已
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6.cycle.1,in pain,，疼得龇牙咧嘴
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7,.,。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.0,grins,咧嘴一笑
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.1,chuckles,低声轻笑
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.2,breathes,深吸一口气
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.3,mutters,低声咕哝
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.3, with ,，带着
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0,pleasure,愉悦
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.1,relief,宽慰
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.2,glee,欣喜
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.sequence.0,at escaping unharmed,，庆幸自己逃过一劫
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.sequence.1,", still in one piece",，庆幸自己还活着
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.sequence.2,". 'You punch like a llama,' he declares.",。“你打人像个羊驼，”他说道。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.sequence.3,". 'Like fighting a toddler,' he says.",。“打你就像打小孩，”他说。
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.sequence.4,". 'Too much beer in you,' he remarks",。“你肚子里的啤酒太多了，”他这么评论
+Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.7,.,。
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0,The ,那
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1.cycle.0,muscles,块块肌肉
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1.cycle.1,biceps,臂膀肌肉
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2, in ,在
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.0,arm,的手臂上
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.1,shoulder,的肩膀上
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7.cycle.0,tighten,猛地绷紧
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7.cycle.1,flex,隆起
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7.cycle.2,stiffen,由于蓄力而僵实
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8,.,。
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.0,"'You young dog,' the innkeeper growls",“你这不知死活的东西，”店主咆哮道
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.1,"'I should tear out your eyes,' the innkeeper grumbles",“我该挖出你的眼珠子，”店主嘟囔道
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.2,"'Come into my place and make trouble,' the innkeeper mutters",“竟敢来我的地盘撒野，”店主低声咒骂
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1,.,。
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.sequence.0,beckons to you,向你招手
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.sequence.1,gestures for you to try and hit him,向你勾了勾手指，让你来打他
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.sequence.2,makes a rude gesture at you,对你做下流手势
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.sequence.3,goads you,正百般激怒你，试图逼你出手
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.sequence.4,sneers at you,对着你发出恶毒的咒骂
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3,.,。
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,feints,虚晃一招，倾向
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,dodges,敏捷地闪向
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,jerks,抽身撤向
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.3,twitches,身形一歪，晃向
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0,left,左侧
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1,right,右侧
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.2,back,后方
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,steps,挪动步伐
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,paces,踱步远离
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2,circles,绕着圈子
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.3,edges,侧身挪移
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0,back,向后
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1,left,向左
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.2,right,往右
+Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5,.,。

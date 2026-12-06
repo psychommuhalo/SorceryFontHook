@@ -1,0 +1,745 @@
+﻿Sorcery1.sightmaster.weakeningText.enemyWeak,"The Sightmaster shakes his head. 'Not bad,' he grunts, clearly weakening.",观士摇了摇头，“还不错，”他咕哝道，声音愈发变得虚弱。
+Sorcery1.sightmaster.weakeningText.playerWeak,The Sightmaster has injured you badly.,观士对你造成了一记重创。
+Sorcery1.sightmaster.failingText.enemyFailing,His breath begins to heave. He is struggling to stay upright.,他的呼吸开始变得急促，身体摇晃着，几乎站立不稳。
+Sorcery1.sightmaster.failingText.playerFailing,You are almost without strength.,你几乎快使不出力气了。
+Sorcery1.sightmaster.endText.victorious,It is enough to finish him. The Sightmaster throws down his staff. 'You have me!' he declares with a grin. ,这一击已经足以了结他。观士丢下手中的木杖，对你咧嘴一笑，“你赢了！”
+Sorcery1.sightmaster.endText.defeated,"A moment later you are down, and the Sightmaster has the butt of his staff at your throat. 'Disappointing,' he declares.",片刻之后你倒在了地上，观士用杖柄抵住你的喉咙。“令人失望，”他评价道。
+Sorcery1.sightmaster.situationContent.opening.plays.playerLines.strong.0.0.0,"You feel the weight of your sword, then bring it up to deliver a mighty stroke",你感受到剑身的沉重，随即挥臂上举，
+Sorcery1.sightmaster.situationContent.opening.plays.playerLines.strong.0.0.1.random.0,", like a woodsman cleaving a tree",犹如樵夫劈开树干一般
+Sorcery1.sightmaster.situationContent.opening.plays.playerLines.strong.0.0.1.random.1,", like a bell-ringer sounding a gong",犹如敲响铜锣的敲钟人那般蓄力
+Sorcery1.sightmaster.situationContent.opening.plays.playerLines.strong.0.0.2,.,斩出一记重击。
+Sorcery1.sightmaster.situationContent.opening.plays.playerLines.weak.0.0,You rush him quickly; conserving your energy while still delivering great power behind your blade.,你迅速逼近对手，在保留体力的同时将足够的力量灌注进剑锋之中。
+Sorcery1.sightmaster.situationContent.opening.plays.playerLines.dodge.0.0,"You begin with a light jab, saving your energy, needling him and trying to test him out.",你以轻巧的突刺起手，刻意保留体力，试探性地前攻出击，以图摸清他的底细。
+Sorcery1.sightmaster.situationContent.opening.plays.playerLines.defend.0.0,You drop into a defensive crouch immediately. The Sightmaster is not to be trifled with!,你立刻压低身形，进入防御姿态。观士绝非是一个可以掉以轻心的对手！
+Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.strong.0.0.1," comes in with his strongest, most forceful attack. ",带着压倒性的力道攻了上来
+Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.then,The blow lands hard against your defending blade.,，狠狠砸在你用来格挡的剑上
+Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.else,Your blade is knocked aside!,，你的剑被猛地弹开！
+Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.strong.0.0.4.then,Blade meets wood in a flash of sparks and splinters!,刀刃与石棒瞬间相撞，火花与木屑四散飞溅！
+Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.strong.0.0.5.then,"You smile, as your own blow triumphs and sinks deep.",你露出一丝笑意——你的反击占了上风，手中的刀刃深深刺入了他。
+Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.weak.0.0.1," comes in with a tough blow, balancing his strength and his impact. ",带着一记重击而来，劲力内敛，同时又势大力沉。
+Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.weak.0.0.2.then,He slips the foot of his staff neatly under your blade.,他巧妙地将杖尾挑入你的剑锋之下。
+Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.weak.0.0.3.then,"But he has misjudged your strength, and you knock him back.",但他低估了你的力量，被你一击震退。
+Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.dodge.0.0.1," turns his staff about quickly, ",手中的长杖急速旋转，
+Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.dodge.0.0.2.then,needling at you.,如雨点般向你刺去。
+Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.dodge.0.0.3.then,but he cannot stop your blade.,却根本无法阻挡你的利刃。
+Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.defend.0.0.0,The Sergeant covers himself,士长摆出防御姿态
+Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.defend.0.0.1.then, as well,，同样护住了周身
+Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.defend.0.0.2,.,。
+Sorcery1.sightmaster.situationContent.opening.formatStrings.0.0.0.0,The Sightmaster ,观士
+Sorcery1.sightmaster.situationContent.opening.formatStrings.0.0.0.1.random.0,bows to,向你鞠躬致意
+Sorcery1.sightmaster.situationContent.opening.formatStrings.0.0.0.1.random.1,smiles at,对你露出了微笑
+Sorcery1.sightmaster.situationContent.opening.formatStrings.0.0.0.2," you, ",，
+Sorcery1.sightmaster.situationContent.opening.formatStrings.0.0.0.3.random.0,raises his staff in salute,将长杖高举行礼
+Sorcery1.sightmaster.situationContent.opening.formatStrings.0.0.0.3.random.1,taps the ground with his long staff,以长杖轻点地面
+Sorcery1.sightmaster.situationContent.opening.formatStrings.0.0.0.4,", and ",，随后
+Sorcery1.sightmaster.situationContent.opening.formatStrings.0.0.0.5.random.0,takes his position,摆开了架势
+Sorcery1.sightmaster.situationContent.opening.formatStrings.0.0.0.5.random.1,readies his stance,拉开了战姿
+Sorcery1.sightmaster.situationContent.opening.formatStrings.0.0.0.6,. ,。
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.0.0.0,", as he ",。只见他
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.0,powers,疾冲上前
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.1,launches,飞扑而来
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.2,rushes,疾冲而至
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.0.0.2, forward ,，攻势迅猛
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.0,with a cry,，口中还伴随着一声战吼
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.1,boldly,，看样子来势汹汹
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.0.0.4,. It only ,。当然，这只会让他
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.0,tires him out,白白耗费大部分的体力
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.1,exhausts him,在这一轮变得精疲力尽
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.0.0.6,.,。
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.1.0.0,", as he ",。只见他
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.1.0.1.cycle.0,attempts,奋力
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.1.0.1.cycle.1,pushes forward with,全力
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.1.0.1.cycle.2,cuts the air with,挥空
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.1.0.2, a ,
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.0,strong,向前推出一击
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.1,forceful,向你发动猛袭
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.1.0.4, stroke. ,，却徒劳无功。
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.1.0.5.sequence.0,"'Well done,' he grumbles, panting from wasted effort.",“很好，”他喘着粗气嘟囔道，难掩其中的挫败。
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.0,", as he tries a ",。
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.0,deep,他手中的长杖重重
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.1,heavy,他紧握的长杖极速
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.2,roundhouse,只见他甩握手杖，抡圆了
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.0,bash,向你击来
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.1,wallop,向你砸来
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.2,thump,向你斩来
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.3,swing,朝你挥扫而来
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.4,", but you ",，
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.0,duck,但你一个闪身躲了过去
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.1,dive to one side,但你抓准机会闪到了侧边
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.2,catch it on the hilt of your sword,你迎接冲击，用剑柄将它架住
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.6,. ,。
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.sequence.0,"'Fast work,' he grunts.",“身手不错，”他闷哼一声。
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,His ,他
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.0,light blow,点扫长杖，
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.1,attack,的长杖
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.2,swing,的挥击
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0,sails,轻盈地掠过
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1,whizzes,呼啸着划过
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2,flashes,堪堪擦过
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.0,over your head,你的头顶
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.1,past you on your left side,你的左侧
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6,.,。
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.defend.0.0.0,", and he ",。他
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.0,hangs back,缓退一步
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.1,waits,按兵不动
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.2,holds up,收势后撤
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.defend.0.0.2, and watches you in return.,，警惕地注视着你。
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.defend.1.0.0,", and he ",，
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.0,circles,他则开始侧步迂回
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.1,steps a little,他小退几步，
+Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.defend.1.0.2, away.,与你拉开了距离。
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.0.0.0.0,You ,你
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,drop yourself,顺势
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,duck down,矮身
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.0.0.0.2, into a crouch. ,蹲伏在地。
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.0.1.0.0,You ,你
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0,whip up,迅速拉起
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1,raise,稳稳架起
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.0.1.0.2, your defences. ,防御。
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.0.2.0.0,You ready yourself to block. ,你做好了格挡的准备。
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.1.0.0.0,You ,你
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,hold firm,站稳脚跟
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,stay steady,保持身形平稳
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.1.0.0.2, and keep up your defence.,，维持着防御姿态。
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.1.1.0.0.cycle.0,'Afraid to try me?' he goads,“不敢跟我比划比划吗？”他出言挑衅
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.1.1.0.0.cycle.1,You keep up your defence,你继续维持着严密的防守
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.1.1.0.1,. ,。
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,circle,绕着他迂回
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,pace,在他身侧踱步
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,move,绕着他游走
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.2, around him,
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.0,", ",，
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.0,at arm's length,始终保持着一臂之距
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.1,a sword's-length away,始终保持在剑锋可及的距离之外
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.2,at a distance,始终保持着一定的距离
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.3,slowly,动作缓慢而谨慎
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.1, carefully,，动作小心而谨慎
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.2, watchfully,，动作谨慎而专注
+Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.4,. ,。
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.strong.0.0.0,you rush forward with a ,你
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,"deep, heavy",急冲向前挥出一记势大力沉的斩击
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,masterful,以精湛的技巧向前冲刺挥砍
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.strong.0.0.2, slash.,——
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.strong.1.0.0,you ,你挥剑
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.0,sweep,拦腰扫过
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.1,cleave,劈过
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.strong.1.0.2, your sword across his body,他的身躯
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.strong.1.0.3.sequence.0,", with powerful force",，这一击卯足了力气
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.strong.1.0.4,.,。
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.0.0.0,you ,你迅猛地
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0,swing,挥舞
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1,twist and lower,翻腕，压低
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.0.0.2, your sword fast,长剑
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0,", in towards his chest",，直取他的前胸
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.0.0.4,.,，
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.1.0.0,you ,你
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.0,slash,毫不留情地一剑
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.1,cleave your blade,猛然挥剑
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.0,violently,砍向
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.1,mercilessly,斩向
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.1.0.4, across his ,他的
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.1.0.5.cycle.0,chest,胸膛
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.1.0.5.cycle.1,back,后背
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.1.0.5.cycle.2,knees,膝盖
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.1.0.6,.,。
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,you ,你
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,sting him,发起突刺
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,spike forwards,向前疾刺
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.2,sweep low,低身横扫
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, with your ,，手中的
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,blade,利刃
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,sword,长剑
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.4,", ",
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0,low and fast,向其下盘迅猛攻去
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1,mean and vicious,刁钻而狠辣
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.7.sequence.0,", saving your energy",，同时为下一轮借机蓄力
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.8,. ,。
+Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.9.sequence.0,"'I'll wear you out,' you declare.",“我要耗尽你的力气，”你大喝道。
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", catching him ",，正好抓住他
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.sequence.0,"with his arms raised, like he was an infant learning fighting for the first time",双臂高举、如初学乍练的孩童般的空当
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.sequence.1,mid-swing,招式挥至半途的瞬间
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.0.0.2,.,。
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,", ",，
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.0,easily,轻易地
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.2,swiftly,干脆利落地
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.3,magnificently,漂亮地
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.0,overpowering,压制住了
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.1,outclassing,破开了
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.2,pushing aside,拨开了
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.3,overcoming,化解了
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.4, his own ,他
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0,strong,的强力
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.1,heavy,那强劲的
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.random.0,attack,进攻
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.random.1,blow,一击
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.random.2,sword-swing,出击
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.8,.,。
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", ",，
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,overwhelming,彻底压倒了
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1,cutting through,强行斩破了
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.2,knocking aside,猛力格开了
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.weak.0.0.2, his own ,他那
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,strong,强力的
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,staff-swing,挥杖
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,swing,挥击
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.2,smash,猛击
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.weak.0.0.6,.,。
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,But ,但
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.0,his own move,他的招式
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.1,his own strike,他的应对
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.2,his reply,他的回击
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.0,he ,他
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.1.cycle.0,meets it,反击
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.1.cycle.1,parries,格挡
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.1.cycle.2,responds,招架
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.2, with a ,的
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.3.cycle.0,stroke,动作
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.3.cycle.1,move,招式
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.4, that,
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2, is ,
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,fast and careful,迅捷而谨慎
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1,defensive,防御严密
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.sequence.0,", and he is able to parry the very worst of the strike",，成功挡下了这一击中最致命的部分
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.sequence.1,", and he turns away some of the force of your blow",，化解了你这一击的部分力道
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.0,His ,他把
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.1.cycle.0,own weapon,武器
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.1.cycle.1,staff,长杖
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.2, is ,
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.3.cycle.0,raised,举在身前
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.3.cycle.1,lifted,架起在身前
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.3.cycle.2,positioned across his body,横在身前
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.5.cycle.0,in defence,，摆出了防御的架势
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.5.cycle.1,to protect himself,护住了自己的身体
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.6,.,。
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.0,But the ,但
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.1.cycle.0,impact,这一击
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.1.cycle.1,blow,这一下
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.3.cycle.0,clangs against,当啷一声磕在
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.3.cycle.1,jumps back off,猛地弹在了
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.4, his ,他
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.5.cycle.0,defending staff,用来招架的长杖上
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.5.cycle.1,lifted staff,架起的长杖上
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.5.cycle.2,weapon,防御的武器上
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.5.cycle.3,raised weapon,架起的武器上
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.6, and you only ,，你只
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.7.cycle.0,lay,造成了
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.7.cycle.1,place,划出了
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.7.cycle.2,land,留下了
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.7.cycle.3,manage,勉强造成了
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.8, a ,一道
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.9.cycle.0,minor,轻微的
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.9.cycle.1,small,微小的
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.9.cycle.2,light,轻微的
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.9.cycle.3,little,浅显的
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.11.cycle.0,wound,伤口
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.11.cycle.1,bruise,淤痕
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.12,.,。
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.1, He ,他
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.random.0,grins,咧嘴一笑
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.random.1,grimaces with effort,吃力地咬着牙
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.random.2,smiles,露出了一丝微笑
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.random.3,shows his teeth,龇了龇牙
+Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.3,. ,。
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.0,Time to attack. ,进攻的时刻到了。
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.1,"Acting quickly, ",是时候果断出击了。
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.2,"Leaping into action, ",轮到你展开攻势了。
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.3,"Feinting left,",向左虚晃一招，
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.0.cycle.0,Cleverly,你巧妙地
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.0.cycle.1,Smartly,你机智地
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.0.cycle.2,Quickly,你迅速
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.0.cycle.3,"With great skill,",凭借高超的技艺，你一眼就
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.1, you ,
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.2.cycle.0,read his intent,识破了他的意图
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.2.cycle.1,guess his move,猜到了他的招式
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.2.cycle.2,read his footwork,看穿了他的步法
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.3, and ,，
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.4.sequence.0,"attack lightly, saving your energy while still wounding him",随即以一记轻巧的攻击作为回应，在保存体力的同时中伤对方。
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.4.sequence.1,"needle him. 'Well played,' he remarks, grudgingly",随即回以一记精准的刺击。“好身手，”他勉强地评价道
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.4.sequence.2.0,"launch a light, stinging attack. ",随即发出一记轻快的刺击。
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.4.sequence.2.1.sequence.0,The crowd murmur in delight - this is a good spectacle,人群发出一阵兴奋的低语——这确实算得上是一场精彩的表演
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.5,. ,。
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.else.0.cycle.0,Relentlessly,你步步紧逼
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.else.0.cycle.1,With clear-minded determination,你出手干脆果决
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.else.0.cycle.2,Doggedly,你持续施压
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.else.0.cycle.3,Furiously,你狂怒地发起猛攻
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.else.1,", you ",，
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.else.2.cycle.0,cut and thrust,连削带刺
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.else.2.cycle.1,maintain the pace,保持着攻势节奏
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.else.2.cycle.2,flash your sword again,再次剑光一闪
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.else.3,", keeping him ",，
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.else.4.cycle.0,pinned,将他死死压制在原地
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.else.4.cycle.1,off-balance,打得他左支右绌，难以站稳
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.else.5,.  ,。
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.1, is ,
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.0,ready to ,已准备好
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.1.sequence.0,leap behind the cover of a nearby hut,跃入附近小屋的掩体
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.1.sequence.1,leap aside,跃身闪躲
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.1,on his guard,在原地严阵以待
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.2,ready to parry,摆开架势准备格挡
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.3, as you ,。你
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.4.cycle.0,come at,向前奔去
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.4.cycle.1,charge,冲锋向前
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.5, him ,
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.0,again,再一次发动进攻
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.1,once more,再一次主动进攻
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.0,", and so he ",试图发动突袭，结果被他预先看破随后
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.1.cycle.0,avoids,轻松
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.1.cycle.1,dodges,敏捷
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.2, your charge,避开
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.7,.,。
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.0,"You send him plunging backwards across the dirt, and into a low hut, which collapses under his weight. The local washerwomen begin to laugh with a noise like jackals.",你一击将他打得踉跄后退，摔过泥地，撞进一座低矮的小屋。屋子在他的重压下轰然坍塌，一旁洗衣的妇人们发出了豺狼般刺耳的哄笑声。
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.1.0,"For a moment, the Sightmaster is distracted by something, off in the distance beyond the wall. An easy error to turn to your advantage: ",有那么一瞬间，观士的注意力被墙外远处的某样东西所吸引。也许你能把这个低级失误加以利用。
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.2.0,The fight has been going on too long for your liking. ,这场战斗拖得实在太久，让你不由得开始心生焦躁。
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.0,Your next ,你紧随而至的
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.1.cycle.0,strike,一击
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.1.cycle.1,stroke,一套操作
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.1.cycle.2,swing,一剑
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.0,is a ,堪称
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.1.cycle.0,masterclass in,精妙
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.1.cycle.1,example of,绝妙
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.3.cycle.0,fine,剑术
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.3.cycle.1,perfect,攻击
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.4, swordplay,的典范
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.1,puts him in his place,让他认清了自己的处境
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.2,weakens him further,进一步削弱了他
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.3,puts a seal on the match,锁定了战斗的胜局
+Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.4,. ,。
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,You ,你
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,attempt,试图
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,swing,奋力
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.2, a ,
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,strong,发动一次
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,heavy,使出
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,deep and powerful,展开
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.0,blow,强攻
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.1,attack,重击
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,", only to be ",，
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.0,outclassed,却因技逊一筹而被轻松化解
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.1,overpowered,却被对方更为强大的力量压制回来
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.2,painfully knocked aside,却被狠狠地格挡在一旁
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.8,.,。
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,Your ,你
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,own stroke,的进攻
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1,attempt to fight back,的反击尝试
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, is ,被
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.0,overpowered,完全压制了下来
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.1,knocked aside,格挡在了一旁
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.2,pushed away,推挡开来
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.weak.0.0.4,.,。
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.0,With,你将
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.1,Keeping,你把
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1, your ,
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.0,blade,利刃
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.1,sword,长剑
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.2,weapon,武器
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.0,close,收近身侧
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.1,low,低垂
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.2,loose,松握
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.3,ready,保持蓄势待发的状态
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5,", you are ",，
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6.cycle.0,ready,随时准备着
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6.cycle.1,able,时刻提防着
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7, to ,
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.0,parry,招架攻击
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.1,counter,进行反击
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.2,react,作出反制
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9,.,。
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0,You ,你
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0,parry,竭尽所能地
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1,counter,拼尽全力地
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0,as best you can,招架格挡
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1,your best,反击应对
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4,.,。
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.defend.0.0,THIS NEVER HAPPENS?,THIS NEVER HAPPENS?
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.0,", ",，
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.1.sequence.0,pleased that,心中暗喜，因为
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.1.sequence.1,while,与此同时，
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.1.sequence.2,and,而
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.5.cycle.0,own hit,的打击
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.5.cycle.1,swing,的挥砍
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.5.cycle.2,stroke,的斩击
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.6, is ,用力
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.7.cycle.0,wastefully strong,过猛而徒劳
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.7.cycle.1,hard and wasteful,大而无当
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.8,.,。
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.0,", ",，
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.1.cycle.0,as,就当
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.1.cycle.1,when,当
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.5.random.0,swing,的挥砍
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.5.random.1,blow,的打击
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.5.random.2,strike,的一击
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.7.cycle.0,lands,落下，
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.7.cycle.1,hits home,命中要害，
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.7.cycle.2,strikes you,打在你身上，
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.0.cycle.0,with,伴随着
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.0.cycle.1,carrying,挟裹着
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.0.cycle.2,delivering,传递着
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.2.random.0,devastating,毁灭性的
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.2.random.1,punishing,惩罚般的
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.4.random.0,weight,重量
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.4.random.1,force,力量
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.4.random.2,impact,冲击
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.5,. ,之时。
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.6.sequence.0,"You double over, almost vomiting.",你痛得弯下了腰，险些呕吐。
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.1,.,。
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,His own ,他这
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.0,blow,一击
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.1,strike,一招
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2, is ,如此
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.random.0,of medium force,深浅适中
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.random.1,measured,分寸精准
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4,", but ",，但
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.0,enough,足以
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.1,more than enough,绰绰有余
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6, to ,，足以
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0,knock,打得
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1,send,让
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8, you ,你
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.0,reeling,满地踉跄
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.1,backwards,向后退去
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.2,stumbling,跌跌撞撞
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10,.,。
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,", as he ",，他
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.0,catches you with,以
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.1,lands,打出了
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.2,manages,成功使出了
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.0,a passing,一记掠过的
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.1,a cheeky gash,一道刁钻的
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.0,slice,划击
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1,cut,斩击
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6, across your cheek.,，扫过你的脸颊。
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,", as he ",，他
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.0,touches,点中
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.1,reaches,探及
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.2,taps,轻拍
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2, your ,你的
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.0,heart,心口
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.1,kidney,腰侧
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.2,neck,脖颈
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4, with ,，
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.sequence.0,the tip of,只用杖尖，用
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.sequence.1,the butt of,只用杖尾，用
+Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6, his staff.,他那把长杖。
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.0,laughs,大笑起来
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.1,shifts his feet,变换步伐
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.2,swings quickly,快速挥砍
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.3,make a fast attack,发起快攻
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3,.,。
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.0.cycle.0,"In the next moment,",下一刻，
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.0.cycle.1,Then,紧接着，
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.0.1, is ,向你
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.0.2.random.0,charging,发起冲锋
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.0.2.random.1,rushing in,猛冲而来
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.0.3, for you.,。
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.1.1, is a blur of ,化作了一道
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.1.2.random.0,movement,移动的残影
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.1.2.random.1,action,闪动的残影
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.1.3,.,。
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.2.1, leaps to your ,跃向你的
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.2.2.random.0,right,右侧
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.2.2.random.1,left,左侧
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.2.3, and attacks!,发起攻击！
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.0.0,"Spinning his staff, ",
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.0.2," lands not one blow but three - at your head, your stomach, and your knees. ",旋转着长杖，接连三击袭来——一击直取你的头颅，一击攻向你的腹部，还有一击扫向你的膝盖。
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.0.3.then,You defend as best you can.,你只得竭尽全力防御自己。
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.0.3.else,"You are wide open, and each touch brings blood to your skin.",你的弱点完全暴露，每一次触击都在你肌肤上带出血痕。
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.1.0,"The onlooking guards cheer as the Sightmaster races forward, using all his speed and height, and the length of his vicious staff, to come around you from the side and sweep your feet out from under you. ",围观的守卫们齐声喝彩，只见观士冲上前来，借着速度、高度的优势，以及那凶狠长杖的攻击距离，绕到侧面将你扫倒在地。
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.1.1.then,"You can't guard against such an attack, but you at least manage to land well.",你无法防住这样的攻击，不过至少落地姿势还算稳当。
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.1.1.else,"You land in a painful heap, your own sword-arm tangled beneath your body.",你重重摔倒在地，在痛楚中蜷成一团，持剑的手臂还被压在身下。
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.1.2," The Sergeant laughs - then drops back into his stance, anticipating revenge!",士长大笑了起来——随后立刻恢复架势，准备迎接复仇！
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.0,He ,他又
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.1.cycle.0,scores,打出
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.1.cycle.1,lands,留下
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.1.cycle.2,puts in,施加
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.2, another ,了一记
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.3.cycle.0,fine,精妙的
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.3.cycle.1,heavy,沉重的
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.5.cycle.0,hit,打击
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.5.cycle.1,strike,攻击
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.6,. ,。
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.2.cycle.0,"light, stinging jab",那轻微刺痛的一戳
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.2.cycle.1,"tap on the behind with his staff is like a spanking, and",像是教训孩童般轻拍你的后臀，
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.2.cycle.2.0,"attack is fast, and ",攻势迅捷，且
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.2.cycle.2.1.cycle.0,he,他
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.3, makes a ,彻底
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.4.cycle.0,mockery,让
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.4.cycle.1,fool,使
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.5, of your own ,你那
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.6.cycle.0,attempts at swordplay,蹩脚的剑招
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.6.cycle.1,lunges,突刺
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.6.cycle.2.0.then,timid,畏首畏尾的
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.6.cycle.2.1.then,over-bearing,虚张声势的
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.6.cycle.2.2, attack,进攻
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.7,.,沦为了笑柄。
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.1.0.0,He ,他
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.1.0.1.cycle.0,keeps up the pressure on you,持续向你施压
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.1.0.1.cycle.1,will not let you land a blow,不让你有一丝还手之力
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.1.0.1.cycle.2,does not make things easy,绝不让你轻松好过
+Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.1.0.2,. ,。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.0,The impact of his,他那
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.1,The,那
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.2,His,他的
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.2.cycle.0,hit,撞击
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.2.cycle.1,staff,长杖的冲击
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.3, is ,的却
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.4.cycle.0,hard,势大力沉
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.4.cycle.1,heavy,沉重无比
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.4.cycle.2,forceful,力道刚猛
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.5, and ,，
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.6.cycle.0,sends,打得
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.6.cycle.1,knocks,撞得
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.6.cycle.2,flings,掀得
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.7, you ,你
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.8.cycle.0,tumbling,翻滚着
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.8.cycle.1,staggering,踉跄着
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.9, across the ,摔过
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.10.cycle.0,dirt,泥地
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.10.cycle.1,dust,尘土
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.11,. ,。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.12.sequence.0,"From the sidelines, the people of the Settlement watch with gathering despair.",聚落的居民们在场边看着这一幕，心中的绝望愈发浓烈。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.12.sequence.1,"You fall, and roll, then you are up and darting through the onlooking throng to catch him unawares. But he is a Sightmaster - you cannot escape his vision.",你倒地，翻滚，随后弹身而起，穿过围观的人群意图杀他个措手不及。但他是一位观士——你无法逃脱他的视线。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.0,The ,这股
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,impact,冲击
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,force of it,力道
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.0,catches,击中了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.1,bruises,挫伤了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.4, you in the ,你的
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.5.random.0,ribs,肋骨
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.5.random.1,stomach,腹部
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.5.random.2,side,侧腹
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.5.random.3,back,后背
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.5.random.4,kidneys,后腰
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.6,. ,。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.7.sequence.0.0,<br>A mutter goes through the crowd: 'The King is truly weak to send such a champion.' ,<br>人群中传出一阵低语：“国王真是昏庸，竟派这样的勇士来。”
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.7.sequence.0.1.then,You are too hurt to argue back.,你伤得太重，根本无力反驳。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.7.sequence.0.1.else,"Their words spur you on: to stand once more, and narrow your eyes at the Sightmaster.",他们的话语刺激了你：你再次站起，双眼微眯，死死盯着观士。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.0,',“
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.0,Were this fight real,如果这是一场真正的战斗
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.1,Next time,下一次你现在这样
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.2,",' he ",，”他
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.3.random.0,remarks,评价道
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.3.random.1,promises,发誓道
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.3.random.2,declares,喝道
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.4,", '",，“
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.0,I would have taken,我就会取下
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.1,That will be,那一棍要的就会是
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.2,I'll have,我就会要了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.6, your ,你的
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.0,arm,手臂
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.1,leg,腿
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.2,wrist,胳膊
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.3,ear,耳朵
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.4,heart,性命
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.8,.',。”
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.0,You ,你向后
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.1.cycle.0,fall,摔去
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.1.cycle.1,stumble,踉跄退去
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.2, back ,，
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.3.random.0,into the dust,倒在尘土中
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.3.random.1,across the arena,退过竞技场
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.4,", ",，
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.5.cycle.0,but pick yourself up,但你随即爬起
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.5.cycle.1,then gather your wits,随即稳住心神
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.7.cycle.0,once more,重整旗鼓
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.7.cycle.1,for another round,，准备再战一轮
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.7.cycle.2,to go again,，准备继续战斗
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.8,.,。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.dodge.0.0,For a moment you are dazed.,片刻间，你有点头晕目眩
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.dodge.1.0,Sweat trickles before your eyes.,汗水流下，模糊了你的双眼。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.defend.0.0.0,You ,你
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.0,escape,堪堪躲过了攻击，
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.1,are,
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.0,mostly,大体上
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.1,largely,基本上
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.defend.0.0.5.cycle.0,uninjured,没有受伤
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.defend.0.0.5.cycle.1,unhurt,未受什么伤害
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.defend.0.0.5.cycle.2,unharmed,安然无恙
+Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.defend.0.0.6,.,。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.0.0.0,You ,你
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.0,catch,击中
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.1,wound,重创
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.0.0.2, him deep in the side. His tunic ,了他的侧腹，伤口极深。他的外袍
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.0.0.3.cycle.0,reddens,被鲜血染红
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.0.0.3.cycle.1,is soaking through,被鲜血浸透
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.0.0.4,.,。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.1.0.0,Your ,你的
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.1.0.1.cycle.0,blow,重击
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.1.0.1.cycle.1,swing,挥砍
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.1.0.2, makes him ,让他
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.1.0.3.cycle.0,stagger and gasp,乱了步伐，喘起粗气
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.1.0.3.cycle.1,gape and panic,目瞪口呆，惊慌失措
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.1.0.4,. ,。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.1.0.5.sequence.0,"'Well played,' he hisses.",“不错，”他嘶声说道。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.0.0.0.sequence.1,He coughs.,他咳嗽起来，
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, You have ,你
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.random.0,winded,打得他一时喘不过气
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.random.1,hurt,中伤了他
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.0.0.3, him. ,。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.sequence.0,"'You are strong,' he acknowledges.",“很厉害，”他认可道。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.1.0.0,You ,你
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.0,send,打得
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.1,knock,撞得
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.1.0.2, him staggering,他踉跄后退
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.sequence.0,", and into the water-trough by the guards-house. He gets up carefully, regarding the other trough with an expression that he was grateful not to fall in that direction",，撞进了守卫室旁的水槽里。他小心翼翼地爬起来，看着另一个水槽，一脸庆幸没倒向那边
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.1.0.4,.,。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.2.0.0,You cut a deep ,你在他脸颊上划出了一道深深的
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.2.0.1.random.0,gash,伤口
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.2.0.1.random.1,slash,裂痕
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.2.0.2, across his cheek.,。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0,You ,你
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.random.0,bruise,打伤了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.random.1,lightly injure,轻伤了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2, him. ,他。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.sequence.0,"'I've had worse off you,' he remarks.",“你之前给我造成的伤比这重多了。”他评价道。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.0,"You nick him a light wound. He puts two fingers to it, and lifts blood to his mouth. 'I would gladly spill a lake of this,' he says, 'if it would make me believe you are ready for your journey.'",你在他身上划出一道轻伤。他伸出两根手指按住伤口，将蘸血的指尖送到唇边。“只要你能让我确信你已为旅途做好了准备，”他说，“我甘愿流干这种血，我甘愿倾尽我的血汇成湖泊。”
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.1.0,You ,你
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.1.1.cycle.0,have scored,划出
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.1.1.cycle.1,cut,划下
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.1.1.cycle.2,tear,撕出
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.1.2, a ,一道
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.1.3.cycle.0,tear in,裂痕
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.1.3.cycle.1,slash down,切口
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.1.4, his ,，顺着他的
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.1.5.cycle.0,tunic,外袍
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.1.5.cycle.1,shirt,衬衣
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.1.6,.,。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.2.0.0,You ,你
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.2.0.1.cycle.0,knock,击得
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.2.0.1.cycle.1,send,打得
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.2.0.2, him a few paces back ,他向后退了几步，
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.2.0.3.cycle.0,in the dirt,踩在泥地上
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.2.0.3.cycle.1,across the dust,踏过尘土
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.2.0.4,.,。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.0.0.0,He is ,他
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0,left breathless,气息紊乱
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1,bruised,满身淤青
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.2,battered,伤痕累累
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.3,shaken,心有余悸
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.0.0.2, but ,，但
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.cycle.0,not seriously hurt,伤势不重
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.cycle.1,mostly unhurt,基本没受伤
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.cycle.2,largely unscathed,并无大碍
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.0.0.4,.,。
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.0,',“
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.0.0,I saw ,我看穿了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.0.1.cycle.0,that coming,那一招
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.0.1.cycle.1,your thoughts,你的心思
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.1.0,You ,你
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.1.1.cycle.0,show,展示给
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.1.1.cycle.1,tell,告诉
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.1.2, me your ,了我你的
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.1.3.cycle.0,thoughts,心思
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.1.3.cycle.1,plans,计划，全写
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.1.5.cycle.0,on your face,在你脸上了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.1.5.cycle.1,in your eyes,在你眼里了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.2.0,You are too ,你实在太
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.2.1.cycle.0,easy to read,容易看穿了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.2.1.cycle.1,clear,直白了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.2,",' he ",，”他
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.3.cycle.0,laughs,大笑道
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.3.cycle.1,advises,指点道
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.3.cycle.2,scolds,斥责道
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.3.cycle.3,remarks,评论道
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.4,", as he ",，同时
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.5.cycle.0,pushes aside,推开了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.5.cycle.1,deflects,偏斜了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.5.cycle.2,turns,拨转了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.5.cycle.3,blocks,挡下了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.5.cycle.4,stops,截住了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.7.cycle.0,your sword-stroke,你的剑锋
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.7.cycle.1,your blade,你的利刃
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.8,", ",，
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.9.cycle.0,suffering,代价仅仅是
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.9.cycle.1,and receiving,只留了
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.10, only a ,一道
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.11.cycle.0,minor,轻微的
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.11.cycle.1,small,小小的
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.13.cycle.0,wound,伤口
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.13.cycle.1,blow,打击
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.13.cycle.2,hurt,伤痛
+Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.14,.,。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1,"Things are getting serious. Where he was testing you before, now he is working hard.",局势变得严肃起来。之前他是在试探你，现在开始动真格的了。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1, You see his ,你注意到他的
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,arm,手臂
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,biceps,臂膀肌肉
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0,grow,骤然
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5, tense; he is ,绷紧了起来；
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0,readying,看来他正蓄力待发
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1,preparing,看来他正凝神聚力
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.sequence.0,for a strong attack,，准备向你发出猛击
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.sequence.1,to strike hard,，准备着下一轮的猛袭
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.sequence.2,for an almighty blow,，筹备着下一次的强击
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.sequence.3,to bear down on you,，准备向你施压
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.sequence.4,himself,，以应对你的下一次攻击
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.9,.,。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.0,"His eyes narrow, in preparation for a great effort",他双眼微眯，正蓄势待发
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.1,His feet are braced on the dirt,他的双脚稳稳地扣住了泥地
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.2,He looks ready to spring!,他看起来随时准备飞冲而出！
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.3.1, looks tense,周身都透出着紧张的态势
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1,.,。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.0,"'Perhaps I should kill you now and save you the pain of your journey,' ",“也许我现在就该杀了你，免得你承受路上的更多痛苦。”
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.2, growls grimly.,低沉地咆哮道。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.sequence.0,You see his grip change on the heel of his staff as he readies himself to strike again.,你看见他握住杖尾的手变换了姿势。他正准备再次向你发动进攻。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.sequence.1,His grip changes on his staff.,他握杖的手法变了。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.sequence.2,The Sightmaster tightens his grip on his staff.,观士握紧了手中的长杖。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.0,A ,一抹
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.1.cycle.0,"thin, grim",淡而冷峻
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.1.cycle.1,weary,疲惫的
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.1.cycle.2,pained,痛苦的
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.1.cycle.3,direful,凶厉的
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.3.cycle.0,expression,神情
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.3.cycle.1,smile,微笑
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.3.cycle.2,look,神色
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.5.cycle.0,crosses,掠过
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.5.cycle.1,passes across,浮现于
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.6, his ,他
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.7.cycle.0,face,的脸庞
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.7.cycle.1,weathered features,饱经风霜的面庞
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.7.cycle.2,mouth,的嘴角
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.7.cycle.3,brow,的眉宇
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.8,.,。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.2.0.0.sequence.0,You notice,你注意到
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.2.0.0.sequence.1,You spot that,你发现
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.2.0.1, his ,他
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.2.0.2.cycle.0,knuckles are whitening,的指节因用力而发白
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.2.0.2.cycle.1,grip has tightened,握杖的力度又紧了几分
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.2.0.2.cycle.2,hold on his staff is now stronger,握杖的力道加重了
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.2.0.2.cycle.3,he is readying himself,已再次摆好架势，蓄势待发
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.2.0.3,.,。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0,He ,他
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.0.0.random.0,turns,转动
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.0.0.random.1,alters,改变
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.0.0.random.2,shifts,变换
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.0.0.random.3,changes,调整
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.0.1, his grip to hold his staff more loosely,手势，松了松握杖的力道
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.1,loosens his staff grip,放松了握杖的力道
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.2,changes grip,变换了长杖的握法
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.sequence.0,"; he seems to be preparing a simple jab. A chance to overpower him, perhaps?",；像是在预备一记直戳。也许这是压制他的好机会？
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.sequence.1,.,。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.sequence.1.1," spins the staff in his hand once, then back again, sweeping through the air with a swish and clatter.",手中的长杖旋了一圈，又倏地转回，带出一阵呼啸的破空声。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.1, He ,他
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.0,feints,虚晃一招，
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.1,dodges,一个闪身
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.2,shifts his weight,重心微移，
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.3,moves,移动位置，
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.4,circles,开始绕行，
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.0,left,向左而去
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.1,right,向右而去
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.2,sideways,来到侧边
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.3,back,向后而去
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.4,away,向后退去
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.5,to your left,来到你的左侧
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.6,onto his back foot,，向后撤步。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.5,.,。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.cycle.0,His eyes follow your shoulders,他的目光紧盯着你的肩膀
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.cycle.1,He watches your footwork closely,他密切注视着你的步法
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1.sequence.0, - he is probably about to defend himself. You realise a strong hit would be wasteful now.,——他很可能正准备防守。你意识到此刻发动强攻不过是白费力气。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1.sequence.1,". You hear observers in the gathered crowd murmuring expectation - but do they expect a violent blow from him, or from you?",。你听到聚集的人群中传来充满期待的低语——但他们期待的是谁？是他突而的猛攻，还是你的？
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1.sequence.2,.,。
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.cycle.0,His guard is coming up,他摆出守势
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.cycle.1,The base of his staff is moving protectively,他横过杖尾护住身子
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.cycle.2,He is readying a defence,他正准备防御
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1.sequence.0,",  conserving his energy so that his next strike can be stronger",，以此积蓄力量，酝酿更强的一击
+Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2,.,。

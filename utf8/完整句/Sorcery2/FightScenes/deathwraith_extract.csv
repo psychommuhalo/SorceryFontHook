@@ -1,0 +1,569 @@
+﻿Sorcery2.deathwraith.weakeningText.enemyWeak,"The Deathwraith shimmers for a moment, its skull-mask seeming to slip.",殆死缚灵的虚影泛起一阵涟漪，它那骷髅般的面具似乎快要滑落。
+Sorcery2.deathwraith.weakeningText.playerWeak,You stumble and fall. The Wraith grins its bony teeth. It can smell the approach of death.,你脚下一绊，摔倒在地。缚灵咧开白骨森森的牙齿，露出一抹狞笑。它已经嗅到了死亡逼近的气息。
+Sorcery2.deathwraith.failingText.enemyFailing,The Deathwraith is growing paler and more grey. You are injuring it!,殆死缚灵的身影正变得愈发苍白黯淡。你的攻击奏效了！
+Sorcery2.deathwraith.failingText.playerFailing,"The Deathwraith seems to grow stronger with every injury you suffer. You are bleeding badly, but the creature does not seem to tire!",你每添一道新伤，殆死缚灵似乎就变得越发强大。你已是鲜血淋漓，但这怪物却丝毫不见疲态！
+Sorcery2.deathwraith.endText.victorious,"With a final strike, the creature wails and moans, and seems to vanish in on itself. The air is suddenly a little warmer.",随着这最后一击，这只怪物发出凄厉的哀嚎与呻吟，身躯似乎向内坍缩直至消散。周围的空气骤然回暖了些许。
+Sorcery2.deathwraith.endText.defeated,"The Deathwraith jeers and laughs as it plunges its sword deep into your heart, then turns the hooked blade up to enter your skull from below.<br>But still you do not die - not until it reaches you with a skeletal hand, and gently pinches closed your throat…",殆死缚灵发出阵阵嘲弄的尖笑，将利剑深深刺入你的心脏，随后它向上转动那带钩的剑刃，从下颌直刺入你的颅骨。<br>但你依然没有死去——直到它伸出一只骷髅般的手，轻轻扼住了你的咽喉……
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.strong.0.0.0,You ,你
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.strong.0.0.1.then,raise your own sword,高举起手中的长剑
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.strong.0.0.1.else,whip back your chain,猛然向后抽回锁链
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.strong.0.0.2,. ,。
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.strong.0.0.3.then,", and the metal passes deep into its body as it moves",，趁势将冰冷的金属深深刺入它的体内
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.strong.0.0.3.else.0,But that leaves you unprotected,但这会让你空门大开
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.strong.0.0.3.else.1.then," but for your shield, which can do little against such a blow",，除了那面对这等猛击毫无用处的盾牌外，你已毫无防备
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.strong.0.0.4,.,。
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.0,", as you ",，与此同时你正狠厉地
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.1.then,swing,挥下
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.1.else,lash,猛挥
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.2, hard with your ,手中的
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.3.then,sword,长剑
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.3.else,chain,锁链
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.4,. ,。
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.5.then.0.then.0,You place the ,你将
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.5.then.0.then.1.then,blade deep,剑刃深深刺入
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.5.then.0.then.1.else,chain inside,锁链死死勒入
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.5.then.0.else,", pulling fog from its thin form",，从它单薄的身躯上扯下一缕雾气
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.6.then.0,But you are open ,，但你空门大开
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.6.then.1.then,"but for your shield, ",，除了盾牌无所掩护，
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.6.then.2,and the cruel blade touches your skin,任由那残酷的剑锋划破了你的皮肤
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.7,.,。
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.dodge.0.0.0,You dodge back to the other side of the ,你闪身退向
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.dodge.0.0.1.then,tomb,墓室的另一侧
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.dodge.0.0.1.else,yard,庭院的另一侧
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.dodge.0.0.2.then.0,", ",，
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.dodge.0.0.2.then.1.then,lashing out with the chain,猛然甩出锁链反击
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.dodge.0.0.2.then.1.else,your silver sword disappearing into the creature as you cut it,银剑划破空气，深深斩入这怪物的体内
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.dodge.0.0.2.then.2,.,。
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.dodge.0.0.2.else,", but the creature cuts you as you move.",，但这怪物却趁你移动时将你砍伤。
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.defend.0.0.0,You ,你
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.defend.0.0.1.then,bring your shield up quickly to cover your body,迅速举盾护住周身
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.defend.0.0.1.else,"gather your wits, and drop into a defensive crouch",重振精神，伏低身躯摆出防御姿态
+Sorcery2.deathwraith.situationContent.opening.plays.playerLines.defend.0.0.2,.,。
+Sorcery2.deathwraith.situationContent.opening.plays.monsterLines.strong.0.0.1," howls with icy rage as it approaches, knife outstretched.",满怀冰冷的狂怒咆哮着逼近，直直地伸出了那把致命的利刃。
+Sorcery2.deathwraith.situationContent.opening.plays.monsterLines.weak.0.0.1," wails, slashing its blade this way and that.",发出凄厉的哀嚎，疯狂地挥舞着利刃。
+Sorcery2.deathwraith.situationContent.opening.plays.monsterLines.dodge.0.0,"Its blade lash out, while its skeletal fingers go for your throat.",它的剑锋呼啸袭来，同时那枯骨手指直逼你的咽喉。
+Sorcery2.deathwraith.situationContent.opening.plays.monsterLines.defend.0.0.0,Then it sees your ,随后它看见了你的
+Sorcery2.deathwraith.situationContent.opening.plays.monsterLines.defend.0.0.1.then,chain,锁链
+Sorcery2.deathwraith.situationContent.opening.plays.monsterLines.defend.0.0.1.else,sword,长剑
+Sorcery2.deathwraith.situationContent.opening.plays.monsterLines.defend.0.0.2," and moves back, suddenly wary.",，猛地向后退去，突然变得警惕起来。
+Sorcery2.deathwraith.situationContent.opening.formatStrings.0.0.0.1," drifts forward, one hand reaching for your neck, the other holding its blade aloft. ",向前飘移，一只手伸向你的脖颈，另一只手高高举起利刃。
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.0,", as ",，此时
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.0,creeps,悄然逼近
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.1,drifts,幽幽飘来
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.2,slides,悄无声息地滑行
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.0,forward,向前
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.1.0,across the cold ,穿过冰冷的
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.1.1.then,stone,石板
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.1.1.else,ground,地面
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.6,", ",，
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.0,knife,尖刀
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.1,hooked blade,带钩的利刃
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.9.cycle.0,reaching for,刺向
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.9.cycle.1,pointed at,指向
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.9.cycle.2,aiming for,瞄准
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.10, your ,你的
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.0,throat,咽喉
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.1,eyes,双眼
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.2,heart,心脏
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.12,. ,。
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,wails and sings,在凄厉的挽歌声中哀嚎
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,grins skull-like teeth,咧开骷髅般的牙齿狞笑
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.2,moans and groans,发出痛苦的呻吟
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.3,howls and sighs,叹息着嘶吼
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.3, as it slashes its blade backwards and forwards. ,，疯狂地前后挥砍着利刃。
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.then,Your shield takes the worst,你的盾牌承受了最致命的冲击
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.else.0,You ,你
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.else.1.cycle.0,parry,格挡了这一击
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.else.1.cycle.1,counter,反弹了这一击
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.else.1.cycle.2,defend,防住了这一击
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.else.3.sequence.0,in a flash of sparks and metal,，金铁交鸣间火花四溅
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.else.3.sequence.1,quickly,，动作快如闪电
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.else.3.sequence.2.0,the blade cutting notches in the soft silver of your ,，但那利刃却在你
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.else.3.sequence.2.1.then,sword,长剑偏软的银质上砍出了缺口
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.else.3.sequence.2.1.else,chain,锁链偏软的银质上砍出了缺口
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.5,.,。
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,", as ",，随着
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0,reaches out,探身而出
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1,leans towards you,向你倾身逼近
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.0,comes for your ,直取你的
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.1.cycle.0,neck,脖颈
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.1.cycle.1,eyes,双眼
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4, with its ,，挥舞着那对
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.0,skeletal,骷髅
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.1,bony,白骨森森的
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.0,hand,手
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.1,grip,利爪
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.2,fingers,枯指
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8,.,。
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0,sidles back,侧身退后
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1,drifts away,飘然远去
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.sequence.0.0.then,into the dark alcoves behind,，遁入后方黑暗的壁龛中
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.sequence.0.0.else,between the gloomy graves,，隐没于幽暗的坟墓间
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.sequence.1,keeping its blade across its thin form,，将利剑横在它那单薄的身躯前以作防备
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.sequence.2,its dead eyes boring into your face,，用那死寂的目光死死盯住你的脸
+Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.defend.0.0.5,.,。
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.0.0.then,You stretch the chain between your two hands,你用双手将锁链扯得笔直
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.0.0.else,You raise your shield-arm to guard your face,你举起持盾的手臂护住面门
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.0,You ,你
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.1.cycle.0.0,fall back across the ,压低身形，退过
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.1.cycle.0.1.then,dirt of the tomb,墓室的泥地
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.1.cycle.0.1.else,grim yard,阴森的庭院
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.1.cycle.0.2,", staying low",，试着
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.1.cycle.1.0.cycle.0,drop,伏低身躯
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.1.cycle.1.0.cycle.1,shift,调整脚步
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.1.cycle.1.1, into a ,，摆出
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.1.cycle.1.2.cycle.0,defensive stance,防御架势
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.1.cycle.1.2.cycle.1,crouch,蹲伏姿态
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.2.then.1.cycle.0,behind your shield,躲在盾牌后方
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.2.then.1.cycle.1,beneath your cover,缩在掩体之下
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.1,.  ,。
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.1.0.0,You drop ,你向后
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0.0,back ,退去
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0.1.then.0.cycle.0,", and raise your shield",，举起了盾牌
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0.1.then.0.cycle.1,and bring up your shield,，同时架起盾牌
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1.0,away from the ,躲避这
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1.1.cycle.0,wraith,缚灵
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1.1.cycle.1,creature,怪物
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.1.0.2,. ,的攻击。
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.0,You ,你
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,steady,稳稳地
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,keep,保持着
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.2,hold,紧紧握住，
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.2, your ,将你的
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.3.then.0.cycle.0,shield,盾牌
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.3.then.0.cycle.1,invisible shield,无形的护盾
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.3.else.0.then.0.cycle.0,guard,防御
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.3.else.0.then.0.cycle.1,blade,利刃
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.3.else.0.then.0.cycle.2,sword,长剑
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.3.else.0.else.0.cycle.0,chain,锁链
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.3.else.0.else.0.cycle.1,length of chain,那条锁链
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.0,high,高高举起
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.1,up,抬高
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.2,raised,架起
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.3,at the ready,严阵以待
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.4,across your body,横在身前
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.6,.  ,。
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.2.0.0.0,You watch ,你注视着
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,the wraith,这缚灵
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,the creature,这怪物
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0,fearfully,，满心恐惧
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.1,closely,，分秒不离
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.2,carefully,，小心翼翼
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.3,intently,，目不转睛
+Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.2.0.0.4,. ,。
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.0.0.0,You ,你
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,charge,发起冲锋
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,power,强势突进
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0,forward,，直奔前方
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1,at the wraith,，直奔那缚灵
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.2.0,at ,，直奔
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.0.0.4,.,。
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.1.0.0,You ,你
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.1.0.1.then.0,swing ,向前
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.1.0.1.then.1.cycle.0,hard,沉重地挥舞
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.1.0.1.then.1.cycle.1,heavily,狠狠地挥舞
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.1.0.1.else.0.cycle.0,whip,猛力抽打出
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.1.0.1.else.0.cycle.1,lash,狂暴甩出
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.1.0.1.else.1, the chain,锁链
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.1.0.2,.,。
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.0,You ,你
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.1.then.0.cycle.0,swipe,挥砍
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.1.then.0.cycle.1,harry,袭扰
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.1.then.0.cycle.2,cut at,斩向
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.1.else.0.cycle.0,lash,狂暴甩出
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.1.else.0.cycle.1,slash,狂乱劈砍
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.1.else.0.cycle.2,swipe at,侧身扫向
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.4, with ,，挥动着
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.0,your,手中的
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1,the,那
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.7.then.0.cycle.0,blade,柄利刃
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.7.then.0.cycle.1,sword,柄长剑
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.7.else.0.sequence.0,length of,一截
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.7.else.1, chain,铁链
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.8,.,。
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,make,做出了
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,perform,施展出
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, a ,一记
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,quick,敏捷的
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.2,sudden,突如其来的
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.then.0.cycle.0,cut,斩击
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.then.0.cycle.1,jab,刺击
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.then.0.cycle.2,stab,猛刺
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.else.0.cycle.0,lash,抽打
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.else.0.cycle.1,hit,痛击
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.else.0.cycle.2,strike,猛击
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.else.0.cycle.3,flick of the chain,轻灵的锁链挥击
+Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.6,.,。
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", ",，
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,knocking,磕开
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,swiping,拨开
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.0.0.2, its knife ,它的匕首
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0,away,使其脱手飞出
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1,aside,令其偏向一侧
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.0.0.4,.,。
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.1.0,His howl of rage turns to a cry of pain as your blow sinks in.,随着你的攻击深深刺入它的体内，它狂怒的咆哮化作了痛苦的惨叫。
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.2.0.0,", and your ",，你的
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.2.0.1.then,blade,剑锋
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.2.0.1.else,chain,锁链
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.2.0.2, lands ,命中目标
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.2.0.3.sequence.0,and disappears into the fog of his body,，没入它那雾气般的身躯中
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.2.0.4,.,。
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.3.0.0,He ,当
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.3.0.1.cycle.0,wails and grimaces out,你的攻击落下
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.3.0.1.cycle.1,groans,你击中目标
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.3.0.2, as ,时，它
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.3.0.3.cycle.0,your blow connects,发出一声哀嚎，面露狰狞
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.3.0.3.cycle.1,you strike,痛苦地呻吟出声
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.3.0.4,.,。
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", and ",，而
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0,knife,的尖刀
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,cruel blade,残忍的利刃
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,is easily turned,被轻易格挡开来
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,cannot stop you,根本无法阻挡你的攻势
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.0.0.6,.,。
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.1.0.0,You ,你
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.0,catch,精准地截击了
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.1,cut,狠命地劈中了
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.1.0.5.cycle.0,beneath,，剑尖没入于
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.1.0.5.cycle.1,below,，锋刃深嵌在
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.1.0.6, its own raised blade.,它那高举的利刃之下。
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.2.0.0.cycle.0,The Deathwraith,殆死缚灵
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.2.0.0.cycle.1,the creature,这只怪物
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.2.0.2.cycle.0,howls with rage,发出狂怒的咆哮
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.2.0.2.cycle.1,screams,发出凄厉的惨叫
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.2.0.3, as you ,，因为你
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.2.0.4.cycle.0,overpower him!,在力量上压制了它！
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.2.0.4.cycle.1,move faster than him.,比它的动作更快。
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,You ,你
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.0,cut across,劈向
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.1,move above,绕过
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2, his ,它那
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,cruel,残忍的
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.2,curved,弯曲的
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.0,blade,利刃
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.1,dagger,匕首
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6.sequence.0.0,", and the wraith moves between the ",，随后这缚灵穿梭在
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6.sequence.0.1.then,pillars into darkness,石柱间隐入黑暗
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6.sequence.0.1.else,headstones,墓碑之间
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7,.,。
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.0,drifts,飘忽地
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.1,slips,悄然滑行
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.2,floats,浮动着
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.cycle.0,back,后撤
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.cycle.1,away from you,离你而去
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.defend.0.0.5, across the ,横越这片
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.then,tomb,墓穴
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.else,yard,庭院
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.sequence.0,", withdrawing but injured",，虽在后撤却已经负伤
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.sequence.1,", long chains rattling as it moves",，长长的铁链随着动作哗啦作响
+Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.defend.0.0.8,.,。
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0.0,The chill of the ,阴冷的
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0.1.then,tomb,墓室
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0.1.else,graveyard,墓地
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0.2, is all around you as you,寒气将你层层包裹，与此同时你
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1,You,你
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.0,seize,抓住了
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.1,secure,把握住了
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.3, the ,这
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.4.cycle.0,moment,瞬间的破绽
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.4.cycle.1,chance,绝佳机会
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.4.cycle.2,opening,空当
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.5, to ,发起
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.6.cycle.0,strike,突袭
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.6.cycle.1,attack,猛攻
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.7,. ,。
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.0,You ,你
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.1.cycle.0,ready,架起
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.1.cycle.1,prepare,准备好
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.1.cycle.2,move,挥动起
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.1.cycle.3,lift,高举起
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.2, your ,你的
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.3.then,sword,长剑
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.3.else,chain,锁链
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.4, to ,展开
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.5.cycle.0,strike,反击
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.5.cycle.1,attack,攻势
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.6,", ",，
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.7.sequence.0,finding the Wraith's thin form,精准命中了缚灵那单薄的灵体
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.7.sequence.1,connecting with the creature,狠狠击中了这只怪物
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.8,. ,。
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.0.0.0,You keep up your desperate attack. ,你维持着这不顾一切的亡命攻势。
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.1.0.0,You ,你
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.1.0.1.cycle.0,must,绝不能
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.1.0.1.cycle.1,will,绝不会
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.1.0.2, not give in. ,屈服。
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.2.0.0,The ,那
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.2.0.1.then,tomb,墓室
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.2.0.1.else,graveyard,墓地
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.2.0.3.cycle.0,echoes,回荡着
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.2.0.3.cycle.1,resounds,响彻了
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.2.0.5.cycle.0,with your efforts,你奋力搏杀的动静
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.2.0.5.cycle.1,with the sound of your combat,你们死斗的声响
+Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.2.0.6,. ,。
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,You are ,你
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,wide open,空门大开
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,vulnerable,破绽百出
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.2,trying to attack,一心想要进攻
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.3,off-balance,失去了平衡
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.2,", ",，向后拉开
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.then,sword,长剑
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.else,chain,锁链
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.4," drawn back, and ",，
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.then.0.cycle.0,you cannot raise your shield in time,你已经来不及举盾
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.then.0.cycle.1,your shield is down,你的盾牌垂在一旁
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.else.0,you are ,你
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.else.1.cycle.0,wide open,毫无防备
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.else.1.cycle.1,exposed,完全暴露在敌人的攻势下
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,.,。
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,Your ,你
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,own,自己的
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.0,attack,攻击
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.1,swing,挥砍
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.2,blow,猛击
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.weak.0.0.4, is ,被
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.0,thrown aside,轻易荡开
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.1,overpowered,强行压制
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.2,pushed away,粗暴推开
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.3,laughed at by the Wraith,缚灵嘲弄般地化解
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.weak.0.0.6,.,。
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,try,尝试着发起
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,go for,果断发动
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2,stab,疾刺出
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2, a ,一记
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0,fast,迅捷的
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1,quick,快速的
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.2,light,轻盈的
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.0,attack,攻击
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.1,jab,轻刺
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.2,cut,斩击
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6,", ",，
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.sequence.0,keeping yourself as much covered as you can,同时尽可能严密地护住周身要害
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.sequence.1,covering yourself,并摆出防守姿态
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.sequence.2,moving your feet nimbly,步法灵活地移动
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.sequence.3,darting into his exposed left side,如离弦之箭般闪入它毫无防备的左侧
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8,.,。
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0,You stab ,你
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0,quickly,飞快地
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1,rapidly,迅猛地
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.2,quickly,急速
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.2,", then ",刺出一击，随后
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0,snatch,一把收回
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1,whip,猛然抽回
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.2,draw,拉回
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.3,pull,撤回
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4, your ,你那
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.0,sword,长剑
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.1,blade,利刃
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.2,guard,防御架势
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.6, back ,，
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.0.0,close,收近身侧
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.0.1.sequence.0, to cover your body,以护住身躯
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.1,to your body,防守周身
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.8,.,。
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0,wails,发出哀嚎
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1,howls,咆哮着
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2,breathes icily,发出冰冷的喘息
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0,and screams,，凄厉地惨叫
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.3.0,and ,，同时
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.3.1.cycle.0,its skull splits into a grin,它那骷髅脸咧开一抹狞笑
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.3.1.cycle.1,beams,满面凶光
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5, as it ,，正当它
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0,lowers,缓缓压下
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.1,drops,骤然落下
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.2,pushes,强行刺入
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.3,stabs,猛然捅进
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.cycle.0,the,那
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.cycle.1,its,它那柄
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.10.cycle.0,blade,利刃
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.10.cycle.1,cruel sword,残忍的利刃
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.10.cycle.2,hooked dagger,带钩的匕首
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.12.cycle.0,down,自上而下地
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.13, into your ,刺向你的
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.14.cycle.0,neck,脖颈
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.14.cycle.1,side,侧腹
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.14.cycle.2,arms,双臂
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.14.cycle.3,shoulder,肩膀
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.15,.,。
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,stabs,狂暴地
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,lashes,发疯似地
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3, out ,向前
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0,violently,猛刺
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1,wildly,疯狂挥砍
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5,.,。
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.1.0.2.cycle.0,slashes,乱砍向你
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.1.0.2.cycle.1,cuts,劈砍向你
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3, at you ,，
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.cycle.0,wildly,异常狂野
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.cycle.1,madly,几近癫狂
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.cycle.2,crazily,极度疯狂
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.cycle.3,cruelly,残酷刁钻
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.1.0.5,.,。
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0,stabs,猛刺
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1,jabs,戳击
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3, quickly. ,向前，动作极快。
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1, own ,的这一记
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.0,attack,攻击
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.1,swing,挥砍
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.2,blow,击打
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3, is ,虽然显得
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.0,feeble,软弱无力
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.1,weak,虚弱
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5,", but ",，但却极其
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.0,cuts you sharply,锋利地割伤了你
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1,waspish,像黄蜂般狠毒刁钻
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.2,cruel,残忍致命
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.3,biting,刺骨生疼
+Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7,.,。
+Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.0.0.0.0,Then ,紧接着
+Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.0.0.0.2, is at your throat. ,直逼你的咽喉。
+Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.0.1.0.1, grins with pleasure as it comes for you. ,带着愉悦的狞笑向你扑来。
+Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.0,keeps on,不断地
+Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1,continues,继续
+Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.1.0.0.4.cycle.0,hurting you,对你造成伤害
+Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.1.0.0.4.cycle.1,to cut and kill,大开杀戒
+Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.1.0.0.4.cycle.2,injuring you,重创着你
+Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.1.0.0.5,. ,。
+Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.2.0.0.2.cycle.0,doesn't stop,没有停下攻势
+Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.2.0.0.2.cycle.1,keeps coming,持续逼近
+Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.2.0.0.3,. ,。
+Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.2.0.0.4.sequence.0,Perhaps it does not know how.,也许它根本不知道停手为何物。
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You ,你
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0,stagger,连连踉跄
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1,stumble,跌跌撞撞
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2,fall,摔倒在地
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.3,trip,脚下一绊
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.0,backwards,，向后退去
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.1,to one side,，倒向一侧
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.2,almost on your back,，几乎仰面倒下
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.4,", ",，双手死死
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.0,clutching at,抓着
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.1,pressing at,按住
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.2,fingers over,捂住
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.6, the ,那道
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.0,bleeding,流血不止的
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.1,deep,深可见骨的
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.2,painful,剧痛难忍的
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.3,nasty,触目惊心的
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.9.cycle.0,wound,伤口
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.9.cycle.1,gash,创口
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.10,. ,。
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.11.sequence.0.0,Your blood colours ,你的鲜血染红了
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.11.sequence.0.1.then,the grey stone floor,灰色的石板地
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.11.sequence.0.1.else,the dirt floor,满是泥污的地面
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.11.sequence.0.2,.,。
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.0,The ,那
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,pain,剧痛
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,blow,重击
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.0,sends you,将你打得
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.1,drives,逼得你
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.2,throws,掀得你
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.4, you ,连连
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.0,staggering,踉跄
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.1,reeling,翻滚
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.2,stumbling,跌退
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.7.then.0.cycle.0,across the tomb,穿过墓室
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.7.then.0.cycle.1,into an alcove,撞入壁龛
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.7.else.0,across the ,退过
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.7.else.1.cycle.0,yard,庭院
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.7.else.1.cycle.1,headstones,墓碑之间
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.8,.,。
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.1.0.0,You ,你向后
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.0,fall,仰倒
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.1,tumble,跌退
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.1.0.2, back against ,，重重撞在
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.1.0.3.then,the tomb wall,墓室的墙壁
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.1.0.3.else,a headstone,一块墓碑
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.1.0.4,.,上。
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.2.0.0,You can feel blood ,你能感觉到鲜血正
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.2.0.1.cycle.0,trickling down your side,顺着侧肋流下
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.2.0.1.cycle.1,oozing inside your tunic from a deep wound,从一道深深的伤口渗出，浸透了你的外袍
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.2.0.2,.,。
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.3.0.0,You are beginning to ,你开始
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.3.0.1.cycle.0,sweat,冒冷汗
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.3.0.1.cycle.1,panic,感到恐慌
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.3.0.2,.,。
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.0,sword,的长剑
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.1,swipe,的横扫
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.2,sword-point,的剑尖
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.3,hooked blade,带钩的利刃
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.0,nicks,轻轻划破了
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.1,scratches,划伤了
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.2,gashes,深深割开了
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.dodge.0.0.5, you in the ,你的
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.0,side,侧腹
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.1,shoulder,肩膀
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.2,leg,大腿
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.3,elbow,肘部
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.dodge.0.0.7,.,。
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.defend.0.0,You turn most of the blow; then adjust your grip and try to settle your nerves.,你卸去了这一击大半的力道，随后调整了握持武器的姿势，试图平复自己紧绷的神经。
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.defend.1.0.0.then,Stone dust trickles from the roof of the crypt.,石粉从地穴的穹顶上簌簌洒落。
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.defend.1.0.0.else,Something dark flutters across your face.,某种黑影从你的脸旁掠过。
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.defend.2.0,You breathe out heavily.,你长出了一口气。
+Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.defend.3.0,Sweat trickles from your brow.,汗水顺着你的额头滑落。
+Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0.0,drifts and wavers ,飘忽不定，形体泛起涟漪
+Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0.1.sequence.0,in the freezing air,，在冰冷的空气中摇曳
+Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1.0.cycle.0,shudders,猛然一阵痉挛
+Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1.0.cycle.1,shivers,不自主地战栗着
+Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.2,wails and moans,发出凄厉的哀嚎与呻吟
+Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.strong.0.0.3,.,。
+Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,does not bleed,并没有流血
+Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,has no injuries,身上不见任何伤口
+Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.weak.0.0.3,", but seems ",，但它的身影似乎
+Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.0,to flicker,在微微闪烁
+Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.1,thinner now,变得更加单薄了
+Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.weak.0.0.5,.,。
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,curves,划出一道弧线，把
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,turns,翻转起
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2,arcs,如满月般抡起
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.3,twists,扭动着
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3, its ,那柄
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0,blade,利刃
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1,cruel blade,残忍的利刃
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.2,hooked sword,带钩的长剑
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.3,weapon,武器
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0,high,高高地
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.cycle.0,into the air,指向半空
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.cycle.1,above its head,掠至头顶上方
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.10.sequence.0,and grins its death-mask grin,，同时它那死神面具般的脸上咧开一抹狞笑
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.10.sequence.2.0,its ,，它那
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.10.sequence.2.1.cycle.0,skull,骷髅般的头颅
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.10.sequence.2.1.cycle.1,face,面庞
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.10.sequence.2.3.cycle.0,splits,猛然裂开
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.10.sequence.2.3.cycle.1,cracks,猛然崩裂
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.10.sequence.2.4, in an unholy ,，化作一个邪恶至极的
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.10.sequence.2.5.cycle.0,smile,微笑
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.10.sequence.2.5.cycle.1,grin,狞笑
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.11,.,。
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,reaches out,向前探去
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,leans forward,向前逼近
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3, with ,那
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0,long,长长而
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1,crooked,扭曲而
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.2,hooked,如弯钩般、
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.0,skeletal,骷髅般的
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.2,bony,白骨森森的
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.8.cycle.0,fingers,手指
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.8.cycle.1,hands,双爪
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.9,. ,。
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.10.sequence.0,"'I will come for your blood,' it hisses. 'I will suck you dry.'",“我会放干你的血，”它嘶声低语，“我要把你吸成干尸。”
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.10.sequence.1,"'Your heart will be mine,' the wraith hisses. 'It will stop.'",“你的心脏会归我所有，”缚灵发出嘶嘶声，“它会永远停止跳动。”
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.10.sequence.2,"'I can taste your life,' the creature wails. 'I am hungry.'",“我尝到了你鲜活的生命，”怪物凄厉地哀嚎，“我好饿。”
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.cycle.0,The apparition,这道幽影
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.cycle.1,The Deathwraith,殆死缚灵
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.cycle.2,The cruel ghost,这只残忍的恶灵
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,lifts,升起
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,rises,拔高
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2,hovers,悬浮
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0.0,a ,了
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0.1.cycle.0,little,些许
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0.1.cycle.1,short way,一小段距离
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.0,into the air,，升入空中
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.1,off the ground,，离开地面
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.7,. ,。
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.sequence.0.0,'This place will be your ,“这地方会成为你的
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.sequence.0.1.then,tomb,坟墓
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.sequence.0.1.else,graveyard,埋骨地
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.sequence.0.2,",' the creature hisses.",，”怪物嘶声低语。
+Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.sequence.2,"'Prepare yourself with your Gods,' the wraith murmurs.",“向你的神明祈祷吧，”缚灵喃喃道。

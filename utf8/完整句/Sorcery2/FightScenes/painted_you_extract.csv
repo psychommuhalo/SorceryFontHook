@@ -1,0 +1,386 @@
+﻿Sorcery2.painted_you.weakeningText.enemyWeak,The painting staggers and drifts sideways.
+Sorcery2.painted_you.weakeningText.playerWeak,You feel your breath coming quickly.
+Sorcery2.painted_you.failingText.enemyFailing,"The painting begins to buckle and twist, its outlines blurring and uneven."
+Sorcery2.painted_you.failingText.playerFailing,"You are almost without strength, worn down by your double."
+Sorcery2.painted_you.endText.victorious,"Your blade cuts through the fabric of the picture and suddenly, its fibres unravel and part.<br>The painting moves forward, tearing itself in two! The pieces collapse to the floor, the magic broken."
+Sorcery2.painted_you.endText.defeated,"A moment later, the creature's sword has sliced forward and entered your neck. You stagger and fall."
+Sorcery2.painted_you.situationContent.opening.plays.playerLines.strong.0.0,"You raise your sword, and strike hard."
+Sorcery2.painted_you.situationContent.opening.plays.playerLines.weak.0.0,"You rush it quickly, stabbing forwards."
+Sorcery2.painted_you.situationContent.opening.plays.playerLines.dodge.0.0,"You jab with your sword, staying back and clear."
+Sorcery2.painted_you.situationContent.opening.plays.playerLines.defend.0.0,You fall back into a crouch.
+Sorcery2.painted_you.situationContent.opening.plays.monsterLines.strong.0.0.0,It swings its own sword at you. 
+Sorcery2.painted_you.situationContent.opening.plays.monsterLines.strong.0.0.1.then.0,"The blow, when it comes, is deep enough"
+Sorcery2.painted_you.situationContent.opening.plays.monsterLines.strong.0.0.1.then.1.then, despite your defence
+Sorcery2.painted_you.situationContent.opening.plays.monsterLines.strong.0.0.1.then.2,.
+Sorcery2.painted_you.situationContent.opening.plays.monsterLines.strong.0.0.2.then,"You knock it back, cutting the creature's fabric."
+Sorcery2.painted_you.situationContent.opening.plays.monsterLines.weak.0.0.0,It cuts at you. 
+Sorcery2.painted_you.situationContent.opening.plays.monsterLines.weak.0.0.1.then.0, The blade catches your side
+Sorcery2.painted_you.situationContent.opening.plays.monsterLines.weak.0.0.1.then.1.then,", despite your defence"
+Sorcery2.painted_you.situationContent.opening.plays.monsterLines.weak.0.0.1.then.2,.
+Sorcery2.painted_you.situationContent.opening.plays.monsterLines.weak.0.0.2.then,"You overpower it, slashing into the picture."
+Sorcery2.painted_you.situationContent.opening.plays.monsterLines.dodge.0.0.1," turns its blade quickly, "
+Sorcery2.painted_you.situationContent.opening.plays.monsterLines.dodge.0.0.2.then,cutting at you.
+Sorcery2.painted_you.situationContent.opening.plays.monsterLines.dodge.0.0.3.then,but you easily overpower it.
+Sorcery2.painted_you.situationContent.opening.plays.monsterLines.defend.0.0.0.then,It copies you.
+Sorcery2.painted_you.situationContent.opening.plays.monsterLines.defend.0.0.0.else,The painting falls back into a crouch.
+Sorcery2.painted_you.situationContent.opening.formatStrings.0.0.0.1," advances towards you, a fixed expression on its face. "
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.0,The painting 
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.0,swings
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.1,slashes
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.2,cuts
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.3,lashes
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.2, with all its 
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.0,force
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.1,strength
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.4,.
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.weak.0.0.0,The painting 
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.0,slashes
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.1,slices
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.weak.0.0.2, its blade back and forth.
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,The painting 
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.0,darts
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.1,lunges
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2, forward 
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0,with its sword
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4,.
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.0.0.0,The painting drops into a defensive 
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.0,crouch
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.1,stance
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.0.0.2, in return.
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.0,The painting 
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.0,circles
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.1,moves
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.2, around you 
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.cycle.0,in return
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.cycle.1,at arms'-length
+Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.4,.
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.0.0.0,You 
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,drop
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,lower yourself
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.0,into a crouch
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.1,defensively
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.0.0.4,. 
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.0,You 
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0,lift
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1,raise
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.2, your 
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.3.cycle.0,guard
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.3.cycle.1,weapon
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.3.cycle.2,defences
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.4,. 
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.0,You 
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,circle
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,pace
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.2,move
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.2, around him
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0.0,", "
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0.1.cycle.0,at arm's length
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0.1.cycle.1,a sword's-length away
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0.1.cycle.2,at a distance
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0.1.cycle.3,slowly
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.1, carefully
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.2, watchfully
+Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.4,. 
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.0,you 
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,lunge
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,rush
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.2,charge
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0,forward
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1,at it
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.0, with
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.1,", swinging"
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.5, a 
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0.0,deep
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0.1.sequence.0,", heavy"
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.1,masterful
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.2,strong
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.0,slash
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.1,slice
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.9,.
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.0,you 
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.0,sweep
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.1,cleave
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.2, your sword into 
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.0,its fabric
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.1,the canvas
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.4.sequence.0,", tearing and cutting"
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.4.sequence.1,", sending flecks of paint raining to the floor"
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.5,.
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.0.0.0,you 
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0,swing
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1,twist and lower
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.0.0.2, your sword fast
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0,", in towards its chest"
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.0.0.4,.
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.0,you 
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.0,slash
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.1,cleave your blade
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.0,violently
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.1,mercilessly
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.4, across 
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.5.then,her
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.5.else,his
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.7.cycle.0,chest
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.7.cycle.1,back
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.7.cycle.2,knees
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.8,.
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,you 
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,sting the picture
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,spike forwards
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.2,sweep low
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, with your 
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,blade
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,sword
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.4,", "
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0,low and fast
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1,mean and vicious
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.7.sequence.0,", saving your energy"
+Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.8,. 
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", and "
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,catch it
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,connect with it
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.2,land a blow on it
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.0,with its arms raised to swing
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.1,mid-swing
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.2,open and exposed
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.4,.
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,", "
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.0,easily
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.2,swiftly
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.3,magnificently
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.0,overpowering
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.1,outclassing
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.2,pushing aside
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.3,overcoming
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.4, its 
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0,own
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.cycle.0,strong
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.cycle.1,heavy
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.9.random.0,attack
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.9.random.1,blow
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.9.random.2,sword-swing
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.10,.
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", "
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,overwhelming
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1,cutting through
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.2,knocking aside
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.2, its own 
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,strong
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,slash
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,swing
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.2,smash
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.6,.
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,But 
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.0,its own move
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.1,its own strike
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.2,its reply
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.0,it 
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.1.cycle.0,meets the blow
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.1.cycle.1,parries
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.1.cycle.2,responds
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.2, with a 
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.3.cycle.0,stroke
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.3.cycle.1,move
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.4, that
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2, is 
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,fast and careful
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1,defensive
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.sequence.0,", and is able to parry the very worst of the strike"
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.sequence.1,", and it darts away from the force of your blow"
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.sequence.2,", and it escapes the worst"
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5,.
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,It stays low and defensive 
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.sequence.0,", protecting its threads as best it can"
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.0.0.2,.
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.1.0.0,It keeps itself in a crouch
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.1.0.1.sequence.0,", fabric curled up defensively around its middle"
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.1.0.2,.
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.2.0.0,It blocks efficiently
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.2.0.1.sequence.0,", turning your blow with surprising force for a painting"
+Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.2.0.2,.
+Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.0,You 
+Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.0.0,leap forward to strike
+Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.0.1.sequence.0,", wielding your sword like a brush"
+Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.1.0,turn the tables
+Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.1.1.sequence.0, on the painting
+Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.2,will not let it land a blow
+Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.3,do not make things easy for it
+Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.2,. 
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,You 
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,attempt
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,swing
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.2, a 
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,strong
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,heavy
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,deep and powerful
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.0,blow
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.1,attack
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,", only to be "
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.sequence.0,sorely
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.9.random.0,outclassed
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.9.random.1,overpowered
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.9.random.2,painfully knocked aside
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.10,.
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,Your 
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,own stroke
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1,attempt to fight back
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, is 
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.sequence.0,badly
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.0,overpowered
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.1,knocked aside
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.2,pushed away
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.6,.
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.0,With
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.1,Keeping
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1, your 
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.0,blade
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.1,sword
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.2,weapon
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.0,close
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.1,low
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.2,loose
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.3,ready
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5,", you are "
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6.cycle.0,ready
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6.cycle.1,able
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7, to 
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.0,parry
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.1,counter
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.2,react
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9,.
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0,You 
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0,parry
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1,counter
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0,as best you can
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1,your best
+Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4,.
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,It 
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0,rushes
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1,reaches
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.2,lunges
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0,forward
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1,towards you
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.2,in
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4, with a 
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0,"deep, heavy"
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.1,masterful
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6, slash.
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.cycle.0,Swinging
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.cycle.1.0,Twisting 
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.cycle.1.1.sequence.0,and lowering
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1, its 
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,weapon
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,sword
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0,fast
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1,quickly
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5,", it "
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.0,goes for
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.1,cuts towards
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.2,makes a strike for
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7, your 
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8.cycle.0,chest
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8.cycle.1,side
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9,.
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,", as it "
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.0,catches you with
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.1,lands
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.2,manages
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.0,a passing
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.1,a cheeky gash
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.0,slice
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1,cut
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6, across your cheek.
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,", as it "
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.0,touches
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.1,reaches
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.2,taps
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2, your 
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.0,heart
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.1,kidney
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.2,neck
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4, with 
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.sequence.0,the tip of
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.sequence.1,the flat of
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7.then,his
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7.else,her
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.9.sequence.0,painted
+Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.10, sword.
+Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.0,Suddenly you are on the retreat.
+Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1,"The picture roars, and is on you like a nightmare."
+Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.2,"Suddenly, the hut is a mess of cloth and metal."
+Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.3,Paint flecks fly everywhere as the creature rushes forwards.
+Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.1.0.0.0,It 
+Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.0,keeps up the pressure on you
+Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.1,will not let you land a blow
+Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.2,does not make things easy
+Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.1.0.0.2,. 
+Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0,"<br>You fall into the fabric of the hut, almost bringing it down on top of you."
+Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.0,"<br>You stagger backwards into a pile of paint, tipping blues and greens all over the hut floor."
+Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.0,"You step quickly aside, around the easel, hoping to regain your breath."
+Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.0,You 
+Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.0,escape
+Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.1,are
+Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.0,mostly
+Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.1,largely
+Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.5.cycle.0,uninjured
+Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.5.cycle.1,unhurt
+Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.5.cycle.2,unharmed
+Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.6,.
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.0,<br>Frayed threads are falling from the painting's sides.
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.weak.0.0.0.sequence.0,"<br>Thin, painted legs drag the creature across the floor."
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.sequence.0,<br>The painting's fixed mouth cracks open and a hollow laugh emerges.
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.0,The 
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.1.cycle.0,painting
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.1.cycle.1,canvas
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.3.cycle.0,frays and tears
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.3.cycle.1,rips and unwinds
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.3.cycle.2,unravels further
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.0.cycle.0,Threads
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.0.cycle.1,Flecks of paint
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.1, are 
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.2.cycle.0,falling
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.2.cycle.1,tumbling
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.2.cycle.2,dropping
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.3, from the 
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.4.cycle.0,canvas
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.4.cycle.1,picture
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.4.cycle.2,painting
+Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.2,.
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.cycle.0,The painting
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.cycle.1,Your opponent
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1, is 
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,raising its arm
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,swing back
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0,to strike
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1,for a blow
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.2,to attack
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5,.
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.0,Now the
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1,The
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1, painting is 
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,dropping
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,lowering itself
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0,into a crouch
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1,defensively
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5,.
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0,The painting is 
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1.cycle.0,lifting
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1.cycle.1,raising
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2, its 
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3.cycle.0,guard
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3.cycle.1,weapon
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3.cycle.2,defences
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4,.
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.0,The painting 
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.1.cycle.0,circles
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.1.cycle.1,paces
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.1.cycle.2,moves
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.2, around you
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.0.0,", "
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.0.1.cycle.0,at arm's length
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.0.1.cycle.1,a sword's-length away
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.0.1.cycle.2,at a distance
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.0.1.cycle.3,slowly
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.1, carefully
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.2, watchfully
+Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.4,. 

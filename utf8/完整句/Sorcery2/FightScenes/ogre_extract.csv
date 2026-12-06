@@ -1,0 +1,340 @@
+﻿Sorcery2.ogre.weakeningText.enemyWeak,"The Ogre stumbles, suddenly, crashing into the ropes at the side of the ring. A gasp goes up from the crowd!"
+Sorcery2.ogre.weakeningText.playerWeak,"The Ogre beats its chest and pauses to lift its arms to the crowd, who roar in approval."
+Sorcery2.ogre.failingText.enemyFailing,"The Ogre howls with rage as it stumbles and hits the mat. For a moment, you even think it might stay down - but then slowly, like a crumbling cliff, it picks itself to its feet once more…"
+Sorcery2.ogre.failingText.playerFailing,"Your face is drenched with sweat and you can barely see. The creature is not just wearing you out, but leaving you exhausted."
+Sorcery2.ogre.endText.victorious,"The Ogre staggers back, gasping, its stupid eyes blinking in surprise. Summoning the last ounce of strength in your arms your raise your hands, linked in a fist, and bring them down, knocking the Ogre out cold!"
+Sorcery2.ogre.endText.defeated,"You stagger back, seeing stars, and the Ogre comes in for one more punch, that crashes into your chest and knocks all the air out of your lungs. You spin twice and hit the mat with a horrible crunch…"
+Sorcery2.ogre.situationContent.opening.plays.playerLines.strong.0.0,"The bell rings, and you charge forwards, roaring and bellowing."
+Sorcery2.ogre.situationContent.opening.plays.playerLines.weak.0.0,"The second the bell rings, you leap from the corner of the ring and power forward into the Ogre's body."
+Sorcery2.ogre.situationContent.opening.plays.playerLines.dodge.0.0,"You drop your weight and keep your arms open, hoping you have scared the Ogre into fighting cautiously."
+Sorcery2.ogre.situationContent.opening.plays.playerLines.defend.0.0,"You drop down into a ready crouch, knees bent, arms wide, ready to react."
+Sorcery2.ogre.situationContent.opening.plays.monsterLines.strong.0.0.1, charges straight at you! 
+Sorcery2.ogre.situationContent.opening.plays.monsterLines.strong.0.0.2.then,"You meet in a heavy collision of bodies, and everyone in the crowd is surprised when the Ogre falls back onto the mat, and you emerge still standing."
+Sorcery2.ogre.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0.then.0,"You meet in a heavy collision, but the monster knocks the wind out of you and you tumble back onto the mat, breathless."
+Sorcery2.ogre.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0.then.1.then,"You wait for the last moment, then throw yourself to one side, out of harm's way."
+Sorcery2.ogre.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0.then.1.else,"It strikes you hard, and you are sent flying backwards into the mat."
+Sorcery2.ogre.situationContent.opening.plays.monsterLines.weak.0.0.0,", as "
+Sorcery2.ogre.situationContent.opening.plays.monsterLines.weak.0.0.2, lunges at you. 
+Sorcery2.ogre.situationContent.opening.plays.monsterLines.weak.0.0.3.then,You deflect the blow with some effort.
+Sorcery2.ogre.situationContent.opening.plays.monsterLines.weak.0.0.4.then,"You step to one side, then trip it, and throw it to the mat. The crowd cheer with delight!"
+Sorcery2.ogre.situationContent.opening.plays.monsterLines.dodge.0.0.1, hits out with a lazy swing of its colossal fist. Clearly it thinks you are no serious threat to it
+Sorcery2.ogre.situationContent.opening.plays.monsterLines.dodge.0.0.2.then,", and as your blow lands you see the surprise slowly move across its face"
+Sorcery2.ogre.situationContent.opening.plays.monsterLines.dodge.0.0.3,.
+Sorcery2.ogre.situationContent.opening.plays.monsterLines.defend.0.0.2, drops back and covers its body
+Sorcery2.ogre.situationContent.opening.plays.monsterLines.defend.0.0.3.then,. You circle each other warily.
+Sorcery2.ogre.situationContent.opening.plays.monsterLines.defend.0.0.3.else,", clearly waiting for you to wear yourself out."
+Sorcery2.ogre.situationContent.opening.formatStrings.0.0.0.1," raises its fists in the air and makes a roaring noise, that brings a similar response from the crowd. "
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0,"Your suspicion is well-founded; a moment later, the Ogre charges forward with all its body-weight. It knocks you back a short way."
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1,"The Ogre pounds at you with heavy fists, but you dodge the force of the blow."
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.0,You 
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.1.cycle.0,escape
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.1.cycle.1,avoid
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.1.cycle.2,dodge
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.3.cycle.0,most of
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.5.cycle.0,a
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.5.cycle.1,the Ogre's
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.7.cycle.0,thumping fist
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.7.cycle.1,heavy blow
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.7.cycle.2,attack
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.8,.
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0,"The Ogre is performing for the crowd and swaggers across the ring, hoping to knock you casually aside - you dodge the weight of his blow, though the effort of avoiding it still wears you down."
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.0,The Ogre 
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.1.cycle.0,swings hard
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.1.cycle.1,punches heavily
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.2, but you 
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.3.cycle.0,dodge
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.3.cycle.1,escape
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.5.cycle.0,most of the blow
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.5.cycle.1.0.cycle.0,mostly
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.5.cycle.1.0.cycle.1,largely
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.5.cycle.1.1, unharmed
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.6,.
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,tries a weak punch
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,attempts a body-crunch
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.2,goes to lift you into the air
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3,", but you "
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,escape its grip
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,dodge to one side
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5,.
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.defend.0.0.1, watches you stupidly in return.
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.defend.1.0.1, spits and waits.
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.0,growls but doesn't attack
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.1,waits
+Sorcery2.ogre.situationContent.playerDefends.plays.monsterLines.defend.2.0.3,.
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.0.0.0.0,You drop 
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,in a defensive crouch
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,"back, defensively"
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.2,your weight and watch the Ogre closely
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.0.0.0.2,. 
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.1.0.0.0,You stay 
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,low
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,down
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.2,back
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.1.0.0.2,. 
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.0,You 
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,move
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,circle
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.2, around the 
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0,ring
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.1,arena
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.4,", "
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.0,trying to keep distance between you and
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.1,staying away from
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.2,keeping out of reach of
+Sorcery2.ogre.situationContent.playerDefends.formatStrings.2.0.0.8,. 
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.0,Readying
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.1,Preparing
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.2,Mustering
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.1, a 
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.0,forceful
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.1,heavy
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.2,lumberjack
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.0,blow
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.1,swing
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.5,", you "
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0,hurtle
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.1,charge
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.2,lunge
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.0,forwards
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.1,for your opponent
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.2,at the Ogre
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.strong.0.0.9,.
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.0,Moving 
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0,swiftly
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1,quickly
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.2,efficiently
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.2,", you "
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0,aim
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.1,go
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.2,thrust
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.0,a straight 
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.1.cycle.0,lunge
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.1.cycle.1,punch
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.1.cycle.2,thrust
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.6, for his 
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.0,heart
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.1,eye
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.2,chest
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.3,ribs
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.4,throat
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.weak.0.0.8,.
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,You 
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,chase
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,swing for
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.2,punish
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,the Ogre
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,monster
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.4, with a 
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0,passing blow
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1,light blow
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.6.sequence.1,", hoping to make it waste its energy defending"
+Sorcery2.ogre.situationContent.playerLeads.plays.playerLines.dodge.0.0.7,.
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.0.0.1," is wide open, arms raised"
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.sequence.0,", and cannot defend himself"
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.0.0.3,.
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,You meet in a 
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.0,mighty clash
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.1,exchange of blows
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.2,", but "
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.0,you manage to force his fists aside
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.1,come off the victor
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.strong.1.0.4,.
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", as "
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.weak.0.0.2, swings for your head.
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.weak.1.0.0,", as "
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.weak.1.0.2, stomps and batters the ground.
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.weak.2.0.0,", as "
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.weak.2.0.2, swings hard.
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0,"turns away, as though not seeing the blow will stop it landing."
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1,tries to dodge.
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2,turns its thick back to absorb the blow.
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.3,is winded!
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.4,is bruised!
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.5,staggers to its knees!
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.0,blocks your blow
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.1.0,drops into a defensive crouch
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.1.1.sequence.0,", moving with more speed than you'd expect"
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.2,deflects your fists
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.3,reacts defensively
+Sorcery2.ogre.situationContent.playerLeads.plays.monsterLines.defend.0.0.3,.
+Sorcery2.ogre.situationContent.playerLeads.formatStrings.1.0.0.0,You 
+Sorcery2.ogre.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0,strike
+Sorcery2.ogre.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1,lunge forwards
+Sorcery2.ogre.situationContent.playerLeads.formatStrings.1.0.0.2, again. 
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,You 
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,charge
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,rush
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.2,stomp
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.3,push
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,forward
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,across the ring
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,", closing the gap"
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.4,", trying to "
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.0,grab the Ogre's full weight and hurl it from the ring
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.1,punch the Ogre's teeth out
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.2,wind the creature
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.3,take the creature by surprise
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,.
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,You 
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,try
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1,throw
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.2,swing
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.3,attempt
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, a 
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.0,heavy
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.1,hard
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.2,weighty
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.0,punch
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.1,blow
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.2,hit
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.weak.0.0.6,.
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You 
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,attempt
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,risk
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2,try
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2, a 
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0,defensive
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1,minimal
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.2,low-force
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.0,strike
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.1,attack
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.2,punch
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.3,throw
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6,", "
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.cycle.0,hoping
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.cycle.1,trying
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8, to 
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.cycle.0,catch
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.cycle.1,get
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.13.cycle.0,off-guard
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.13.cycle.1,by surprise
+Sorcery2.ogre.situationContent.monsterLeads.plays.playerLines.dodge.0.0.14,.
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,But its attack is 
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0,strong and devastating
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1,tough
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2,. You are thrown 
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0,to the floor
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1,"heavily across the ring, caught only by the ropes"
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.2,to the mat
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.3, to your knees
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4,. The crowd 
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0,gasps and cheers
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.1,applaud and whoop
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.2,engage in a flurry of betting
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6,.
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0,But the Ogre attacks with 
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.0,all his
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.1,full
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2," strength, "
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.0,pounding your head on both sides
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1.0,punching you in the 
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1.1.cycle.0,nose
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1.1.cycle.1,lungs
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4,.
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,But the Ogre 
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.0,knees
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.1,thumps
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.2,swings an upper-cut
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2, you in the 
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.0,chest
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1,groin
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4,", "
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.0,knocking the wind out of you
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.1,sending you reeling
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6,.
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.1.0.0,"But the Ogre head-butts you, "
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.1.0.1.cycle.0,hard
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.1.0.1.cycle.1,making your head spin
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.weak.1.0.2,.
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,But 
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2, makes a 
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.0,light
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.1,quick
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.2,low
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.0,attack
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1,swing
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.2,punch
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6, that knocks you back.
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,But 
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2, own 
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.0,punch
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.1,attack
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.2,swing
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4, leaves you 
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.cycle.0,breathless
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.cycle.1,bruised
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.cycle.2,reeling
+Sorcery2.ogre.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6,.
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,beats
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,batters at
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2,thumps
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3, its 
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.sequence.0,"huge, muscled"
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0,chest
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1,head
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7, and 
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.cycle.0,roars
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.cycle.1,bellows
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.0.0.9,.
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0,The crowd 
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.0,are 
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.0,spurring on
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.1,harrassing
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.2.0,clearly 
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.2.1.cycle.0,betting
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.2.1.cycle.1,behind
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.2.2, on
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.2, the Ogre
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.1.0.cycle.0,firmly against
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.1.0.cycle.1,shouting against
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.1.1, you
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2,. 
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.0.0,'Smash 
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.0.1.then,her
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.0.1.else,his
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.0.2," skull, Skull-splitter!' someone calls."
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.1,'Don't get beaten by a newcomer!' one calls out.
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.2,'Let's see some human blood!' cries a voice
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0.0.cycle.0,steps
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0.0.cycle.1,stomps
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0.1, backwards
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.0.cycle.0,moves
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.0.cycle.1,edges
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.0.cycle.2,shifts
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.1, away
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,retreats
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0,across the ring
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.0,", putting space between you."
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.1,", towards the other corner."
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.2.0,. 
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.2.1.cycle.0,Is it afraid?
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.2.1.cycle.1,You have it on the run.
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1, is 
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.0,holding
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.1,hanging
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.1, back
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,hovering slightly
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,clearly thinking hard
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3,. 
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.sequence.0,Someone in the crowd is shouting you advice. 'Take out his knees!'
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.sequence.1,"The crowd are now behind you, spurring you on."
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.sequence.2,'Smash Skullsplitter's skull!' chant the crowd. 'Let's see if Ogre's have brains!'
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.0.1, is 
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.0.2.cycle.0,briefly
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.0.2.cycle.1,momentarily
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.0.3, distracted
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.2.cycle.0,attention
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.2.cycle.1,gaze
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.3, is 
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.4.cycle.0,suddenly
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.4.cycle.1,briefly
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.6.cycle.0,arrested
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.6.cycle.1,taken
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1.6.cycle.2,held
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.1, by 
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.0,scratching
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.1,a passing fly
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.2,the presence of the sun in the sky
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.3,"the crowd, as though it had not noticed them before"
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.4,your feet
+Sorcery2.ogre.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.3,.
