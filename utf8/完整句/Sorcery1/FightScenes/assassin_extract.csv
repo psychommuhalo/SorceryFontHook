@@ -1,0 +1,708 @@
+﻿Sorcery1.assassin.weakeningText.enemyWeak,Blood drips from the Assassin's tunic. He curses under his breath.,鲜血从刺客的束腰外衣上滴落。他咬着牙低声咒骂。
+Sorcery1.assassin.weakeningText.playerWeak,You are weakening. This fight is becoming serious.,你感到体力不支。这场战斗正变得愈发凶险。
+Sorcery1.assassin.failingText.enemyFailing,"The Assassin's breath is coming in short gasps. He closes his eyes for a moment, to steady himself.",刺客的呼吸变得急促了起来。他闭目片刻，试图让自己镇定下来。
+Sorcery1.assassin.failingText.playerFailing,You are almost without strength.,你已几乎力竭。
+Sorcery1.assassin.endText.victorious,"He is off-balance and moving slowly, and the blade goes deep. He turns and tumbles, releasing his sword as he topples. 'I am not so proud as to not admit when I am beaten,' he groans. 'You may finish me if you so choose. But if you do - do me an honour, and use my own blade.'",他步履踉跄，动作迟缓，刀刃深深没入他的身体，随后他身形一歪栽倒在地，弯剑也从手中滑落。“我还没自大到不肯认输的地步，”他呻吟着，“如果你想，可以了结我。但要是如此——请让我死得体面些，用我自己的剑。”
+Sorcery1.assassin.endText.defeated,"<br>But then, there is an unexpected backward arc of his sword - and you have fallen. The Assassin whispers a short mantra over your body and for a moment you think he may be sparing you. Then the sword plunges and your life is over.",<br>突然间，他的剑锋出人意料地向后划出一道弧线——你猝不及防，颓然倒地。刺客俯身，在你身旁低声念了一句简短的祷词，有那么一瞬间你以为他会饶你一命，但紧接着长剑贯穿而下，你的生命就此终结。
+Sorcery1.assassin.situationContent.opening.plays.playerLines.strong.0.0,"You measure the weight of your sword, then bring it up to deliver a cleaving blow.",你感受着手中长剑的重量，随即高举利刃，挥出一记重劈。
+Sorcery1.assassin.situationContent.opening.plays.playerLines.weak.0.0,"You rush forward quickly, hoping to catch him before he is ready.",你猛冲向前，试图攻其不备。
+Sorcery1.assassin.situationContent.opening.plays.playerLines.dodge.0.0.0,"You begin with a quick stab, expecting ",你起手便是一记快速刺击，料想
+Sorcery1.assassin.situationContent.opening.plays.playerLines.dodge.0.0.2, to be cautious at first.,起初会谨慎应对。
+Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.0,You drop into a defensive crouch ,你
+Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.1.then,behind your shield,压低重心，架起盾牌严密防守
+Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.1.else,immediately,立刻蹲下身形，摆出防御姿态
+Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.2,. ,。这个
+Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.4, is perhaps the most fearsome opponent you have so far encountered.,恐怕是你迄今为止遇到的最可怕的对手。
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.strong.0.0.1, responds with a swing of dance-like grace and deceptive force. The air itself sings as the blade comes home. ,回以一击舞蹈般优雅的旋斩，却带着看似轻盈，实则沉重的力道。刀刃撕裂空气，发出破空的尖啸，那致命的一剑已至身前。
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.strong.0.0.2.then,You ready yourself for the impact as you catch the blow on the very hilt of your sword.,你做好了承受冲击的准备，用剑柄勉强格挡住了这一击。
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0.then,"But he has underestimated you, and your own blow swipes his aside.",但他还是低估了你，你挥手一击，将他的剑锋猛地荡开。
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.strong.0.0.2.else.1.then,Your own blade is knocked clean aside.,你的剑被猛地震开。
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.strong.0.0.2.else.3.then,Blades meet in a flash of sparks!,双剑相交，迸出一串火花！
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.weak.0.0.1," comes in with a blow of efficient, deadly skill. ",极其老练狠辣地攻来一剑。
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.weak.0.0.2.then,You thank your Spirit for your quick thinking.,你感谢守护灵保佑，让你反应神速。
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.weak.0.0.2.else.0.then,There is nothing you can do to stop the blow from landing.,你无力阻止这一击落下。
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.weak.0.0.2.else.1.then,But he is unprepared for your strength.,但他没有料到你爆发出的力量。
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.dodge.0.0.1," turns his curved sword about, ",转动弯刀，
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.dodge.0.0.2.then,"catching you a passing, slicing blow.",借着错身之势在你身上划开一道口子。
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.dodge.0.0.3.then,but he cannot stop your blade.,但已无法阻挡你的剑势。
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.dodge.0.0.4.then,but his attack lands on your defence.,但他的攻击打在了你的防御上。
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.defend.0.0.1, covers himself,随即收紧架势
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.defend.0.0.2.then, as well,与你一同摆出了防守的姿态
+Sorcery1.assassin.situationContent.opening.plays.monsterLines.defend.0.0.3,.,。
+Sorcery1.assassin.situationContent.opening.formatStrings.0.0.0.0,The Assassin ,刺客
+Sorcery1.assassin.situationContent.opening.formatStrings.0.0.0.1.random.0,bows to,向你鞠躬
+Sorcery1.assassin.situationContent.opening.formatStrings.0.0.0.1.random.1,nods at,向你点头致意
+Sorcery1.assassin.situationContent.opening.formatStrings.0.0.0.2," you, ",，
+Sorcery1.assassin.situationContent.opening.formatStrings.0.0.0.3.random.0,raises his curved sword in salute,举起弯剑行了一礼
+Sorcery1.assassin.situationContent.opening.formatStrings.0.0.0.3.random.1,taps two fingers against his chest,双指轻叩胸口
+Sorcery1.assassin.situationContent.opening.formatStrings.0.0.0.4,", and ",，随即
+Sorcery1.assassin.situationContent.opening.formatStrings.0.0.0.5.random.0,then takes his position,摆开架势
+Sorcery1.assassin.situationContent.opening.formatStrings.0.0.0.5.random.1,readies his stance,准备迎战
+Sorcery1.assassin.situationContent.opening.formatStrings.0.0.0.6,. ,。
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.0.0.0,", as he ",，他
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.0,powers,猛然发力
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.1,launches,骤然突进
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.2,rushes,猛冲向前
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.0.0.2," forward, but it only ",，结果
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.0,tires him out,只是徒耗体力
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.1,exhausts him,反而让自己力竭
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.0.0.4,. ,。
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.then,The shield takes the blow.,盾牌承受了这一击。
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.else,You are mostly unharmed.,你基本没有受伤。
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.0,", as he ",，他
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.1.cycle.0,attempts,试探着
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.1.cycle.1,pushes forward with,顶身向前，
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.1.cycle.2,cuts the air with,出刀逼近，
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.2, a ,挥出一记
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.0,strong,沉重
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.1,forceful,有力
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.2,singing,带着破空鸣响
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.5.cycle.0,stroke,的斩击
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.5.cycle.1,swing,的挥砍
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.then.0,", but it ",，但
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.then.1.cycle.0,rebounds,却被你弹开了
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.then.1.cycle.1,is deflected,却被你格挡开来
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.then.2,.,。
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.else.0,. You ,。你
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.else.1.cycle.0,parry,竭力格挡
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.else.1.cycle.1,defend,竭力防御
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.else.2, as best you can.,，稳住了身形。
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.0,", as he ",，他
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.0,tries,试图
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.1,attempts,尝试
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.2,issues,施展
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2, a ,一记
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.0,deep,深
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.1,heavy,重
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.2,roundhouse,回旋
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.0,slice,刺
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.1,cut,击
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.2,incision,斩
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.3,swipe,砍
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.6,", but you ",，但你
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.0,roll out of the way,就地一滚
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.1,duck,低头闪避
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.2,dive to one side,向一侧飞扑
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.3,catch it on the hilt of your sword,用剑柄格挡
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.4,slip behind a tree,滑步躲到树后
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.else.0,", mostly ",，周身几乎
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.else.1.cycle.0,unhurt,毫发无损
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.else.1.cycle.1,unharmed,安然无恙
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.weak.0.0.9,. ,。
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,His ,他那
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.0,light blow,轻巧的一击
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.1,attack,攻击
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.2,swing,挥砍
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0,sails,掠过
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1,whizzes,呼啸着擦过
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2,flashes,闪过
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.0,over your head,你的头顶
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.1,past you on your left side,你的左侧
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.sequence.0,", moving with the deadly speed of a attacking serpent",，快如毒蛇出洞。
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7,. ,。
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.then.0,The ,这一
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.then.1.cycle.0,impact,击
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.then.1.cycle.1,blow,招
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.then.3.cycle.0,catches,击中
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.then.3.cycle.1,deflects off,滑开
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.then.3.cycle.2,slides off,滑离
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.then.4, your shield.,了你的盾牌。
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.else.0,You are mostly ,你基本
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.else.1.cycle.0,unharmed,无恙
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.else.1.cycle.1,unhurt,未受伤害
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.else.2,.,。
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.defend.0.0.0,", and he ",，他
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.0,hangs back,退后
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.1,waits,静观其变
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.2,holds up,停手
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.defend.0.0.2, and watches you ,，
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.0,without emotion,面无表情地注视着你
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.cycle.1,in return,回望着你
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.defend.0.0.4,.,。
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.defend.1.0.0,", and he ",，他
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.0,circles,绕着圈子
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.1.0.cycle.0,steps,踱步
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.1.0.cycle.1,paces,走动
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.1.1, a little,，稍稍
+Sorcery1.assassin.situationContent.playerDefends.plays.monsterLines.defend.1.0.2, away.,拉开了距离。
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.0.0.0,You ,你
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,drop yourself,伏低身体
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,duck down,迅速下蹲
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.0.0.2, into a ,，摆出
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.0,crouch,蹲防
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.1,low stance,低位
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.0.0.4.then.0.cycle.0, behind your shield,姿态藏于盾后
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.0.0.4.then.0.cycle.1,", raising your shield",，举起盾牌
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.0.0.5,. ,。
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.1.0.0,You ,你
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0,whip up,猛地举起
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1,raise,抬起
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.1.0.2, your ,那
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.1.0.3.then,shield,盾牌
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.1.0.3.else,defences,防御
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.1.0.4,. ,。
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.2.0.0,You ready yourself to ,你做好准备
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.2.0.1.cycle.0,block,进行格挡
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.2.0.1.cycle.1,protect yourself,保护自己
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.0.2.0.2,. ,。
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.1.0.0.0,You ,你
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,hold firm,站稳脚跟
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,stay steady,保持身形平稳
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.1.0.0.2, and keep ,，
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.1.0.0.3.then,your shield high,高举盾牌
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.1.0.0.3.else,up your defence,维持防御
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.1.0.0.4,.,。
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你绕着他
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,circle,游走
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,pace,踱步
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,move,移动
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.2.0.0.2, around him,，
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.0,", ",
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.0,at arm's length,动作缓慢
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.1,a sword's-length away,小心翼翼
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.2,at a distance,警惕地
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.1.cycle.3,slowly,保持一定距离
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.1, carefully,保持一臂之距
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.2, watchfully,保持一定距离
+Sorcery1.assassin.situationContent.playerDefends.formatStrings.2.0.0.4,. ,。
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.strong.0.0.0,you ,你
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.0.cycle.0,rush,猛冲
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.0.cycle.1,dive,飞扑
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.0.cycle.2,charge,冲锋
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.1, forward with,向前，
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.0.cycle.0,swing,挥砍
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.0.cycle.1,sweep,横扫
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.0.cycle.2,levy,施展
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.strong.0.0.2, a ,出一记
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0,"deep, heavy",势大力沉
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1,masterful,精妙绝伦
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.strong.0.0.5.cycle.0,slash,的斩击
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.strong.0.0.5.cycle.1,swipe,的猛击
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.strong.0.0.5.cycle.2,blow,的重击
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.strong.0.0.6,.,。
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.0.0.0,you ,你
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0,swing,挥舞
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1,twist and lower,扭身压低
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.2,bring about,调转
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.0.0.2, your sword ,长剑，
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0,fast,迅猛
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.1,quickly,迅捷
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.0.0,", ",地
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.0.1.cycle.0,in towards,刺向
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.0.1.cycle.1,aiming for,直取
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.0.2, his ,他的
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.0.3.cycle.0,chest,胸膛
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.0.3.cycle.1,heart,心脏
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.0.3.cycle.2,side,侧腹
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.0.0.5,.,。
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.1.0.0,you ,你
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.0,slash,狂暴地
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.1,cleave your blade,无情地
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.0,violently,挥剑横扫
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.1,mercilessly,猛力劈砍
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.1.0.4, across his ,，斩向他的
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.1.0.5.cycle.0,chest,胸膛
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.1.0.5.cycle.1,back,后背
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.1.0.5.cycle.2,knees,双膝
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.weak.1.0.6,.,。
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,you ,你
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,sting,发起突刺
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,spike forwards,向前疾刺
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.2,sweep low,低身横扫
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, with your ,，用手里的那把
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,blade,利刃
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,sword,长剑
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.dodge.0.0.4,", ",，
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0,low and fast,压低重心，迅疾如风
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1,mean and vicious,招式阴狠毒辣
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.dodge.0.0.7.sequence.0,", saving your energy",，同时借机蓄力
+Sorcery1.assassin.situationContent.playerLeads.plays.playerLines.dodge.0.0.8,.,。
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", ",，
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,catching,击中
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,striking,猛击
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.2,cutting,砍伤
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.2, him ,了他，
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0,as he is off-balance,趁他重心不稳
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1,as he moves to one side,趁他身形侧移之时
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.0,", ",，
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.1.cycle.0,landing,用
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.1.cycle.1,placing,将
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.2, your ,你的
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.3.cycle.0,blow,一击
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.3.cycle.1,blade,利刃
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.5.cycle.0,underneath his,送入他的防御死角
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2.5.cycle.1,into his path,截在他的必经之路上
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.0.0.4,.,。
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,", ",，
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.0,easily,轻易地
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.2,swiftly,迅速地
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.3,magnificently,华丽地
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.0,overpowering,压制
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.1,outclassing,压制
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.2,pushing aside,荡开
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.3,overcoming,化解
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.1.0.4, his own ,了他那
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0,strong,强力的
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.1,heavy,沉重的
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.random.0,attack,一击
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.random.1,blow,攻势
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.random.2,sword-swing,挥斩
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.strong.1.0.8,.,。
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", ",，
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,outclassing,技压一筹
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1,cutting through,强行斩破
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.2,knocking aside,猛力格开
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.weak.0.0.2, his own ,他那
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,strong,强力
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.2,slicing,锐利
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,sword-swing,的一记挥斩
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,swing,的一记攻势
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6,.,。
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,But ,但
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.0.0,"the blow you land is only minor, because ",这一击仅造成了轻伤，因为
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.0.2, has adjusted his stance swiftly,迅速调整了架势
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.0,his own move,凭借自身的步伐
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.1,his own strike,凭借反击
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.2,his reply,凭借回击
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.0,he ,他
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.1.cycle.0,meets it,迎击
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.1.cycle.1,parries,格挡
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.1.cycle.2,responds,回应
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.2, with a ,的
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.3.cycle.0,stroke,招式
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.3.cycle.1,move,动作
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.0.cycle.3.4, that,是
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.1, is ,如此
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.2.cycle.0,fast and careful,迅捷而谨慎
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.2.cycle.1,defensive,严密
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.3.sequence.0,", and he is able to parry",，成功格挡了大部分力道
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1.3.sequence.1,", and he turns away most of the blow",，卸去了大部分力道
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2,.,。
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,But the ,但
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0,impact,这一击
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.1,blow,攻势
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0,clangs against,重重撞上
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1,jumps back off,被弹开，震离
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.defend.0.0.4, his ,了他
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0,turned sword,回转的剑身
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.1,the hilt of his blade,剑柄
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.2,weapon,武器
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.3,raised weapon,举起的武器
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.defend.0.0.6,. He ,。他
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.0,grins,咧嘴一笑
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.1,grimaces with effort,吃力地咬着牙
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.2,smiles,露出一丝微笑
+Sorcery1.assassin.situationContent.playerLeads.plays.monsterLines.defend.0.0.8,. ,。
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.0,Time to attack. ,进攻的时刻到了。
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.1,"Acting quickly, ",是时候果断出击了。
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.2,"Leaping into action, ",轮到你展开攻势了。
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.3,"Feinting left,",向左虚晃一招，
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.0.sequence.0,The trees watch as the battle unfolds.,树木林立，静默地注视着战况的发展。
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.then.0.cycle.0,Cleverly,你心思机敏
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.then.0.cycle.1,Smartly,你应对得当
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.then.0.cycle.2,Quickly,你反应神速
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.then.0.cycle.3,"With great skill,",你技艺超群
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.then.1, you ,，
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.then.2.cycle.0,read his intent,识破了他的意图
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.then.2.cycle.1,guess his move,猜到了他的招式
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.then.2.cycle.2,read his footwork,看穿了他的步法
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.then.3, and ,，随即
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.then.4.sequence.0,attack efficiently,凌厉地进攻
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.then.4.sequence.1,sting him,一剑刺中
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.then.4.sequence.2,launch a perfectly balanced attack,打出一记完美无瑕的攻击
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.then.4.sequence.3,attack efficiently,凌厉地出招
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.else.0.cycle.0,Relentlessly,，毫不留情，
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.else.0.cycle.1,With determination,，决意已定，
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.else.0.cycle.2,Doggedly,，死咬不放，
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.else.0.cycle.3,Furiously,，狂暴无比，
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.else.1,", you ",你
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.else.2.cycle.0,cut and thrust,挥剑劈刺
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.else.2.cycle.1,maintain the pace,维持着攻势
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.else.2.cycle.2,flash your sword again,再次剑光一闪
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.else.3,", keeping him ",，压制得他
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.else.4.cycle.0,pinned,动弹不得
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.2.else.4.cycle.1,off-balance,身形不稳
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.0.0.3,.  ,。
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.1, is ,正
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.0,ready to ,准备
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.1.sequence.0,leap back into the treeline,跃回树林边缘
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.1.sequence.1,leap aside,跳向一旁
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.1,on his guard,严阵以待
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.2,ready to parry,准备格挡
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.3, as you ,，见你
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.4.cycle.0,come at,再次
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.4.cycle.1,charge,又一次
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.5, him ,试图
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.0,again,逼近
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.1,once more,发起冲锋
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.0,", and so he ",，便顺势
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.1.cycle.0,avoids,避开
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.1.cycle.1,dodges,闪过
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.2, your charge,了你的攻势
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.then.7,.,。
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.0,You send him hurrying backwards.,你逼得他仓皇后退。
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.1.0,"For a moment, as ",趁
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.1.2," changes grip, you spy an opening to turn to your advantage.",换手的瞬间，你窥见破绽，一举抢占先机。
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.2,The fight has been going on too long for your liking.,这场战斗拖得太久，让你心生焦躁。
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.0,Your next ,你接下来的这一
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.1.cycle.0,strike,击
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.1.cycle.1,stroke,招
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.1.cycle.2,swing,剑
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.0,is a ,堪称
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.1.cycle.0,merciless,冷酷的
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.1.cycle.1,example of,教科书般的
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.3.cycle.0,fine,精妙
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.3.cycle.1,perfect,完美
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.5.cycle.0,swordplay,剑术演绎
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.5.cycle.1,fighting,战技演绎
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.1,pushes him back,，将他再次逼退
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.2,weakens him further,，进一步削弱了他的力量
+Sorcery1.assassin.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.4,.,。
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,You ,你试图
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,attempt,发起
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,swing,挥出
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.strong.0.0.2, a ,一记
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,strong,强力的
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,heavy,沉重的
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,deep and powerful,势大力沉的
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.0,blow,打击
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.1,attack,攻击
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,", only to be ",，结果却
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.0,outclassed,因技逊一筹而被化解
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.1,overpowered,被彻底压制
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.2,painfully knocked aside,被狠狠地格挡在一旁
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.strong.0.0.8,.,。
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,Your ,你
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,own stroke,这一招
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1,attempt to fight back,试图反击的攻势
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, is ,直接被
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.0,overpowered,蛮力压制
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.1,knocked aside,格挡开来
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.2,pushed away,推开到一边
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.weak.0.0.4,.,。
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.0,With,你将
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.1,Keeping,你把
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1, your ,那
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.0,blade,利刃
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.1,sword,长剑
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.2,weapon,武器
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.0,close,护在身侧
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.1,low,压低剑锋
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.2,loose,保持灵动
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.3,ready,横在胸前
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5,", you are ",，
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6.cycle.0,ready,做足
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6.cycle.1,able,做好
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7, to ,了
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.0,parry,格挡
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.1,counter,反击
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.2,react,应对
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9,.,的准备。
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0,You ,你
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0,parry,勉力
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1,counter,竭力
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0,as best you can,格挡
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1,your best,反击
+Sorcery1.assassin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4,.,。
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.cycle.0,His own,他的
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0,swing,挥砍
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1,sword,剑锋
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3, is ,所向，
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0,devastatingly,落点极狠
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1,punishingly,仿佛降罚
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.2,cruelly,残酷刁钻
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0,placed,，角度刁钻
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.1,deep,，深可见骨
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.2,sharp,，锋利无比
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.3,cruel,，残忍无情
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.0.0,", and ",，而
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.0.1.cycle.0,your,你的
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.0.1.cycle.1,the,那面
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.0.2, shield ,盾牌
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.0.3.cycle.0,only saves,只能
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.0.3.cycle.1,can only protect,仅能
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.0.4, you from ,勉强
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.0.5.cycle.0,so much,挡下这一击
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.0.5.cycle.1,the very worst of the blow,护住要害
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.1.0,. You ,。你
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.1.1.cycle.0,move,迅速移动
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.1.1.cycle.1,react,反应神速
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.1.2, quickly to ,，试图用盾牌
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.1.3.cycle.0,deflect,偏斜
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.1.3.cycle.1,turn,卸开
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.1.4, the ,这股
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.1.5.cycle.0,blow,冲击
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.1.5.cycle.1,impact,力道
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.1.6, as best you can with your shield,，尽力护你周全
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.then.0.cycle.2,. You whip up your shield as fast as you can,。你火速举盾迎击
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8,.,。
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,His own ,他这
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.0,blow,一击
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.1,strike,一招
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2, is ,看似
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.random.0,of medium depth,未尽全力
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.random.1,measured,分寸精准
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4,", but ",，但
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.0,enough,已经足够
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.1,more than enough,绰绰有余
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6, to ,，足以
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0.0.cycle.0,knock,打得
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0.0.cycle.1,send,逼得
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0.1, you ,你
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0.2.cycle.0,reeling,踉跄
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0.2.cycle.1,backwards,后退
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0.2.cycle.2,stumbling,跌跌撞撞
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1.0.cycle.0,draw,浑身
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1.0.cycle.1,taste,满口
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1.1, your blood,血腥
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8,.,。
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,", as he ",，他
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.0,catches you with,在你脸颊上
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.1,lands,留下
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.2,manages,割开
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.0,a passing,一道
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.1,a cutting gash,深长的
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.2,a light,轻微的
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.0,slice,血痕
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1,cut,伤口
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6, across your cheek. ,。
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.then.0.sequence.0,"He is toying with you, like a mouse with his play.",他在戏弄你，如同猫戏老鼠。
+Sorcery1.assassin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7.then.0.sequence.1,"He is whittling you down, like a carpenter carving wood.",他在一点点削弱你，就像木匠在精雕细琢。
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.0,laughs,大笑
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.1,shifts his feet,变换步伐
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.2,swings quickly,快速挥砍
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2.cycle.3,make a fast attack,发起快攻
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3,.,。
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.0.0.0.0.else.0.cycle.0,"In the next moment,",下一刻，
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.0.0.0.0.else.0.cycle.1,Then,紧接着，
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.cycle.0,he is on you in a flash.,他瞬间欺身而上。
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.cycle.1,he is diving forward for your throat!,他飞扑向前，直取你咽喉！
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.cycle.2,he is a shadow of dark movement.,他化作一道漆黑的残影。
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.cycle.3.0,he leaps to your ,他跃向你的
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.cycle.3.1.cycle.0,left,左侧
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.cycle.3.1.cycle.1,right,右侧
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.cycle.3.2, and attacks!,发起突袭！
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.then,"Your blows meet, and rebound.",兵刃相交，震荡弹开。
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.0.0,"Spinning his sword about, ",他剑花翻飞，
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.0.2, lands three slicing blows. ,连砍三刀。
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.0.3.then,You defend as best you can.,你拼死防御。
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.0.3.else,"You are wide open, and each cut draws blood.",你的弱点完全暴露，刀刀见血。
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.1.1," rushes forward, with great agility and ruthless speed, and comes at you from the side. ",身法灵动，速度冷酷，猛冲向前从侧面袭来。
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.1.2.then.0,"You are too slow to guard, but you ",你回防不及，只能
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.1.2.then.1.cycle.0,scramble,狼狈
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.1.2.then.1.cycle.1,hurry,仓促
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.1.2.then.2, backwards.,后退。
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.1.2.else,You land in an agonised heap.,你痛苦地蜷缩在地。
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.1.5," laughs - then drops back into his stance, poised to strike again.",大笑——随即沉下架势，蓄势待发。
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.0,He ,他
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.1.cycle.0,scores,再次得手，斩出
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.1.cycle.1,places,施展了
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.1.cycle.2,lands,命中
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.1.cycle.3,puts in,打出
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.2, another ,另一记
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.3.cycle.0,fine,精准
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.3.cycle.1,slicing,撕裂般
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.3.cycle.2,cruel,残忍
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.5.cycle.0,cut,的伤口
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.5.cycle.1,hit,的打击
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.5.cycle.2,strike,的斩击
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.then.0.sequence.2.6,. ,。
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.2.cycle.0.0,quick jab is ,那快速突刺
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.2.cycle.0.1.cycle.0,vicious,凶狠
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.2.cycle.0.1.cycle.1,cruel,残忍
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.2.cycle.1,turning sword is quick,回剑迅疾
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.2.cycle.2.0,attack is ,的攻势
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.2.cycle.2.1.cycle.0,stinging,凌厉
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.2.cycle.2.1.cycle.1,fast,如风
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.3,", ",，
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.4.cycle.0,and,与此同时
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.4.cycle.1,as,就当这时，
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.5, he ,他
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.6.cycle.0,steps aside from,侧步避开
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.6.cycle.1,dodges,闪躲
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.6.cycle.2,avoids,躲开
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.7, your ,了你
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.8.cycle.0,own,自己
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.0.0.0.else.0.else.9, swing.,的挥砍
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.1.0.0,He ,他
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.0,keeps up the pressure,持续施压
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.1,turns his blade about and pushes forward,转动刀锋向前逼近
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.2,will not let you land a blow,不让你击中分毫
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.3,does not make things easy,让你陷入苦战
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.4.0.cycle.0,slices,挥剑切割
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.4.0.cycle.1,swings,挥剑向前
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.4.0.cycle.2,cuts,砍杀向前
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.1.0.1.sequence.4.1, at you,，攻势直指你而来
+Sorcery1.assassin.situationContent.monsterLeads.formatStrings.1.1.0.2,. ,。
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.0.0,The ,他这一击
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.0.1.cycle.0,impact,冲击
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.0.1.cycle.1,cut,劈砍
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.0.1.cycle.2,slice,切削
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.0.2, of his,般的
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.1,The,那
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.0.cycle.2,His,他这
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.1, blow is ,攻势
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.2.cycle.0,deep,势大力沉
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.2.cycle.1,cruel,猛烈无比
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.2.cycle.2,incisive,锐不可当
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.3, and ,，打得你
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.4.random.0,sends,踉跄后退
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.4.random.1,knocks,脚步虚浮
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.4.random.2,flings,跌跌撞撞
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.5, you ,，
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.6.random.0,reeling,险些栽倒
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.6.random.1,staggering,身形不稳
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.6.random.2,stumbling,身形一甩
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.7, across the ,，
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.8.cycle.0,earth,眼冒金星
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.8.cycle.1,ground,头晕目眩
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.9,. ,。
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.10.sequence.0,He twists the blade about before pulling it free.,他恶意地绞动剑锋，随后猛然拔出。
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.strong.0.0.10.sequence.1,"He waits, metal in your flesh, for a few seconds before ripping it free, wounding you again as he does so.",他停顿了数秒，任由利刃留在你的血肉之中，随后猛然拔出，使你的伤口割裂得更深。
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.0,"'Sindla forgive you,' he declares as he swings.",“愿辛德拉宽恕你，”他挥剑宣言道。
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.1, The ,他
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.2.cycle.0,impact,猛力
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.2.cycle.1,force,奋力
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.3, of ,地
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.4.cycle.0,his swing,挥出一剑
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.4.cycle.1,his blow,一劈
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.4.cycle.2,it,一砍
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.6.cycle.0,catches,，击中
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.6.cycle.1,bruises,，砸
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.7, you in the ,了你的
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.8.random.0,ribs,肋骨
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.8.random.1,stomach,腹部
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.8.random.2,side,侧腹
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.8.random.3,back,后背
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.8.random.4,kidneys,后腰
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.9,. ,上。
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.10.sequence.0,As he pulls the blade clear he lifts you from the floor and kicks you in the stomach.,他一边把你从地上揪起来，一边把剑拔出，而后朝你的小腹狠踹一脚。
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.10.sequence.1,"You stagger quickly away, leaving a trail of blood across the dirt.",你踉跄急退，在地上留下一路血迹。
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.weak.0.0.10.sequence.2,"You cannot help but scream, but the noise is lost amongst the trees.",你控制不住地放声尖叫，声音却在林木之间徒然消散。
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.0,"You are dazed, and stumble",你头晕目眩，步履蹒跚
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.1,Sweat trickles before your eyes,汗水滑落，迷住了双眼
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.2,Your heart is pounding fit to burst,你的心脏狂跳得几乎炸裂
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.3,The smell of death hangs about the clearing,死亡的气息笼罩着空地
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.dodge.0.0.1,.,。
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0.1, laughs appreciatively.,发出赞许的笑声。
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1,"He nods to you, wisely.",他向你点头，一副了然的样子。
+Sorcery1.assassin.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2,"He raises one hand, to draw a finger in a line across his throat.",他举起一只手，在喉咙处比出一个割喉的手势。
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.0.0.0,You ,你
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.0,catch,击中
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.0.0.1.cycle.1,wound,击伤
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.0.0.2, him ,了他，
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.0.0.3.cycle.0,deep,利刃深深没入
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.0.0.3.cycle.1,heavily,重创
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.0.0.4, in the ,了他的
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.0.0.5.cycle.0,side,侧腹
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.0.0.5.cycle.1,skin,皮肉
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.0.0.6,. ,。
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.0.0.7.sequence.0,Red blood soaks his black tunic.,鲜血浸透了他的黑衣。
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.0.0.7.sequence.1,He grits his teeth but will not cry out.,他咬紧牙关，一声不吭。
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.1.0.0,Your ,你的
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.1.0.1.cycle.0,blow,重击
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.1.0.1.cycle.1,swing,挥砍
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.1.0.2, makes him ,让他
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.1.0.3.cycle.0,stagger and gasp,乱了步伐，喘起粗气
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.1.0.3.cycle.1,gape and panic,目瞪口呆，惊慌失措
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.strong.1.0.4,.,。
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.0.0.0,You ,吃了你
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.0.0.1.cycle.0,knock,一击，
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.0.0.1.cycle.1,send,一撞，
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.0.0.3.cycle.0,the Assassin,那刺客
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.0.0.3.cycle.1,him,他
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.0.0.3.cycle.2,your opponent,你的对手
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.0.0.5.cycle.0,staggering,踉跄地
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.0.0.5.cycle.1,stumbling,跌撞地
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.0.0.6, into a tree. ,一头栽在树上。
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.0.0.7.sequence.0,He seems more surprised than hurt.,与其说受伤，他似乎更感到惊讶。
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.0.0.7.sequence.1,He nods to you as he regains his balance.,他稳住身形，随即向你点了点头。
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.1.0.0,He ,他
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.0,spits,狠狠啐了一口
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.1,dribbles,嘴角淌下一道
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.1.0.2, blood.,鲜血。
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.2.0.0,He ,他
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.2.0.1.cycle.0,pauses,停下攻击
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.2.0.1.cycle.1,stops,停了手
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.2.0.2,", to ",，
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.2.0.3.sequence.0,"tear a strip of fabric from his tunic to tie up his wrists, revealing parchment-brown skin",从衣服上撕下布条缠住手腕，露出了如羊皮纸般褐色的皮肤
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.2.0.3.sequence.1,pull his black gloves tight,扯紧了他的黑手套
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.2.0.3.sequence.2,to breathe in deeply,深吸了一口气
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.2.0.3.sequence.3,"look at you with cold, cruel eyes",用冷酷无情的双眼注视着你
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.weak.2.0.4,.,。
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0,You ,你
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.0.0.cycle.0,bruise,打伤
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.0.0.cycle.1,lightly injure,轻伤
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.0.1, him,了他
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.1.0.cycle.0,catch,划中
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.1.0.cycle.1,nick,擦着
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.1.1, him a ,了他，留下了一道
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.1.2.cycle.0,light,轻微的
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.1.3, wound,伤口
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2,. ,。
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.sequence.0.0.then,"But with every scratch, he moves closer to death.",但这每一道微小的创伤，都让他离死亡更近一步。
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.sequence.0.0.else,"It is a win, but not enough.",这算是得手了一次，但还远远不够。
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0,You ,你
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.0,knock,打得
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.1,send,让
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2, him ,他
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.0,reeling,身形摇晃，
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4, a few paces back ,连退几步，
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.5.cycle.0,in the dirt,脚下尘土飞扬
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.5.cycle.1,across the clearing,退过了空地
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.5.cycle.2,through the trees,撞进了树丛
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6,.,。
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.defend.0.0.0,He is ,他
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0,left breathless,气息紊乱
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1,bruised,满身淤青
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.2,battered,伤痕累累
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.3,shaken,心有余悸
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2, but ,，但
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.cycle.0,otherwise unharmed,除此以外并无大碍
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.cycle.1,not seriously hurt,伤势不重
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.cycle.2,ready to come back stronger,眼看就要发起更猛烈的反扑
+Sorcery1.assassin.situationContent.damageCaused.plays.monsterLines.defend.0.0.4,.,。
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0,"Closing his eyes,",闭上双眼，
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1,"Breathing deeply,",深吸一口气，
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0,murmurs,喃喃低语
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1,whispers,低声念诵
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.2,mouths,默念
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5, a ,了一句
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0,quick prayer,简短的祷词
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1,mantra,咒语
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.sequence.0,as he sets his stance,，随即摆开架势
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.sequence.1,as he readies his blade,，随即准备挥剑
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.9,.,。
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0,"'My duty is to sever your head from your neck,'",“我的职责就是让你身首分离，”
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1,"'You will die out here,'",“这里就是你的葬身之地，”
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.2,"'I can guarantee you a simple death,'",“我可以向你保证，你会死得痛快，”
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.3,"'Your blood will paint the earth,",“你的血将染红这片土地，”
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.4,"'Yield now and I will kill you faster,'",“现在投降，我还能让你死个痛快，”
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.5,"'Yield,'",“投降吧，”
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.random.0.0.cycle.0,tells,告知
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.random.0.0.cycle.1,informs,宣告
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.random.0.1, you,于你
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.random.1,says,道
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.random.2,declares,宣判道
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.sequence.0,", in a voice as cold as polished marble",，声音如同抛光的大理石般冰冷
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.sequence.1,", his tone like ice",，语气冰冷彻骨
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.sequence.2,. His eyes are merciless,。他的眼神毫无怜悯
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6,. ,。
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7.sequence.0,'You will not hold me from it.',“你挡不住我的。”
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.0,spins,旋转
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.1,turns,转动
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.1, his sword about,他的剑
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1.0.cycle.0,swivels,旋动
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1.0.cycle.1,rotates,变换
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1.1, his grip,剑柄的握姿
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.0.cycle.0,flicks,轻弹
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.0.cycle.1,swings,挥舞
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.1, the ,那
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.2.cycle.0,blade,刀锋
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.2.cycle.1,sword,利刃
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.3, through the air,，划过空气
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.3,raises the sword above his head,，将剑举过头顶
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.sequence.0,", to shift the sword across his body",，将剑横在身前。
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.sequence.1,. The weapon sings as it moves,。武器挥动时发出啸叫
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.sequence.2,", crouching as he moves",，随着他的动作伏低身形
+Sorcery1.assassin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4,.,。

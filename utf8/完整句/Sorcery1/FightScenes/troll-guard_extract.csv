@@ -1,0 +1,460 @@
+﻿Sorcery1.troll-guard.weakeningText.enemyWeak,"The Troll is stumbling, his wiry old muscles leaking green blood.",那巨魔步履蹒跚，坚韧而苍老的肌肉渗出绿色的血液。
+Sorcery1.troll-guard.weakeningText.playerWeak,You find yourself weak and staggering.,你感到虚弱无力，脚步踉跄。
+Sorcery1.troll-guard.failingText.enemyFailing,The Troll Guard stamps at the ground and curses in an unknown tongue.,巨魔守卫猛跺地面，用一种未知的语言咒骂着。
+Sorcery1.troll-guard.failingText.playerFailing,You are short of breath and bleeding badly. He has almost finished you!,你呼吸急促，血流如注。他差点就要了你的命！
+Sorcery1.troll-guard.endText.victorious,"You swing, spinning around on the spot, and the last cut slices through the Troll's neck!",你原地旋转挥出一剑，最后一击切断了巨魔的脖子！
+Sorcery1.troll-guard.endText.defeated,The Troll cuts deep with a savage force. The last thing you hear is his workman-like grunt of satisfaction as you tumble to the floor…,巨魔这凶狠的一击砍得很深。当你倒在地板上时，听到的最后声响，是他那干练而满足的一声闷哼。
+Sorcery1.troll-guard.situationContent.opening.plays.playerLines.strong.0.0.0,You raise your own sword ready to meet him with a brutal attack ,你举起长剑，准备以猛烈的攻势迎击他
+Sorcery1.troll-guard.situationContent.opening.plays.playerLines.strong.0.0.1.then,", and you knock him to the floor.",，随即将他击倒在地。
+Sorcery1.troll-guard.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.then,", but there is real strength behind his old arms!",，但他那苍老的手臂里依然蕴藏着惊人的力量！
+Sorcery1.troll-guard.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.else.0.then,. The clash is mighty!,。双方的碰撞猛烈无比！
+Sorcery1.troll-guard.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.else.0.else,", and crash against his defences.",，狠狠撞在他的防御上。
+Sorcery1.troll-guard.situationContent.opening.plays.playerLines.weak.0.0,"You swing hard with your sword, aiming to cut through him in a single stroke.",你用力挥舞长剑，意图一击将他斩为两段。
+Sorcery1.troll-guard.situationContent.opening.plays.playerLines.dodge.0.0,"You dodge away quickly, positioning yourself on the other side of the clearing.",你迅速闪身躲避，让自己处于空地的另一侧。
+Sorcery1.troll-guard.situationContent.opening.plays.playerLines.defend.0.0.0,You ,你
+Sorcery1.troll-guard.situationContent.opening.plays.playerLines.defend.0.0.1.then,bring your shield up quickly to cover your body,迅速举起盾牌护住身体
+Sorcery1.troll-guard.situationContent.opening.plays.playerLines.defend.0.0.1.else,"gather your wits, and drop into a defensive crouch",定下神来，蹲下身摆出防御姿态
+Sorcery1.troll-guard.situationContent.opening.plays.playerLines.defend.0.0.2,.,。
+Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.strong.0.0.0,Finding you has sent him into a rage! ,发现了你让那怪物勃然大怒！
+Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.strong.0.0.2, starts to scream wildly as he hurtles forward,开始疯狂尖叫，向你猛冲过来
+Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.strong.0.0.3.then,", tripping as he runs",，跑动中差点摔倒
+Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.strong.0.0.4,!,！
+Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.weak.0.0.1," screams, sending himself into a fit. He comes at you, slashing wildly",尖叫着，陷入了癫狂。他朝你扑来，疯狂乱砍
+Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.weak.0.0.2.then,", almost hurling his own sword away",，差点把自己的剑都甩飞了
+Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.weak.0.0.3,!,！
+Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.dodge.0.0,"But though he growls viciously, he swipes cautiously, testing you.",虽然他凶狠地咆哮着，但挥击却很谨慎，试探着你的虚实。
+Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.defend.0.0.0,"Then, an arm's-length away, ",随后，在一臂之距外，
+Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.defend.0.0.2, drops down into a crouch behind his thick little shield.,伏低身子，躲在他那厚实的小盾牌后面。
+Sorcery1.troll-guard.situationContent.opening.formatStrings.0.0.0.1, stamps forward! ,跺着脚向前逼近！
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.1, tries to ,试图
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0,batter you down,把你击倒
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1,cut you in two,把你一分为二
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.0,", but you turn his blow aside",，但你格开了这一击
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.1,. You parry smartly,。你巧妙地招架住了
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.4,.,。
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.0,", as ",，
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.2, comes at you ,猛然袭向你，
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.0,wildly,状若疯魔
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.1,forcefully,挟着万钧之势
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.2,screaming and shouting,尖叫嘶吼
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.4,. You ,。你
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.5.cycle.0,rebuff him,挫败了它的攻势
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.5.cycle.1,knock him back,将其震退
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.6,.,。
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.0,", as ",，
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.2, swings with great force. You parry in a flash of sparks!,大力挥砍。你举剑格挡，霎时间火星四溅！
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.weak.1.0.0,", as ",，
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.weak.1.0.2, tries to run you through. You turn his blow aside.,试图刺穿你。你将那一击格挡开。
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,", as ",，
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2, makes a light attack. You knock it away.,发起试探性攻击。你将其击退。
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.dodge.1.0.0,", and knock ",，并
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.dodge.1.0.1.cycle.0,away,击退了
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.dodge.1.0.1.cycle.1,aside,格挡开了
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.dodge.1.0.4, light attack.,那记轻攻。
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0,circles,环绕着
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1,paces,步步逼近
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.2,moves,游走在
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0,around,你的身周
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1,about,你的左右
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.5," you, ",，
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.cycle.0,his shield high,架起手中的盾牌
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.cycle.1.0,stamping ,不断重重跺脚
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.cycle.1.1.sequence.0,and clawing,并疯狂地抓挠
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.cycle.1.2, at the ground,着脚下的地面
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.7,.,。
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0,cowers,瑟缩
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1,ducks,躲
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.2,hovers,徘徊
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.1.0.3, behind his ,在他的
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.0,shield,盾牌
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.1,blade,利刃
+Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.1.0.5,.,之后。
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.0.0.0,You ,你
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,drop,伏低身形
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,shift,变换姿态
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.0.0.2, into a ,进入
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.0,defensive stance,防御架势
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.1,crouch,蹲伏状态
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.0.0.4.then.1.cycle.0,behind your shield,，躲在盾牌后面
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.0.0.4.then.1.cycle.1,beneath your invisible cover,，躲在隐形的护盾之下
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.0.0.5,.  ,。
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.1.0.0,You drop back,你向后退去
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.1.0.1.then.0.cycle.0,", and raise your shield",，盾牌高举
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.1.0.1.then.0.cycle.1,and bring up your shield,，架起盾牌
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.1.0.2,. ,。
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.0,You ,你
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,keep,始终维持着
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,hold,紧紧握持着
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.2, your ,手中的
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.3.then.0.cycle.0,shield,盾牌
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.3.then.0.cycle.1,invisible shield,无形的屏障
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.3.else.0.cycle.0,guard,防备
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.3.else.0.cycle.1,blade,利刃
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.3.else.0.cycle.2,sword,长剑
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.0,high,，并将其高高举起
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.1,up,，并将其牢牢支起
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.2,raised,，并将其稳稳托举
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.3,at the ready,，并处于戒备状态
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.6,.  ,。
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.2.0.0.0,You watch him ,你
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,fiercely,凶狠地
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,closely,死死地
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,carefully,仔细地
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.3,intently,专注地
+Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.2.0.0.2,. ,盯着他。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.0.0.0,", and ",，随即凭借
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,swing,精妙的剑术与浑身解数
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,strike,可怕的威力
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.0.0.2, with ,，
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0,expert precision and all of your strength,猛然挥砍
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1,terrible might,猛然出击
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.0.0.4,.,。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.0,", and ",，随即
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.0,rear,引身
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.1,draw,撤步
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.2, back and bring your ,蓄力，抡起手中的
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.0,sword,剑
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.1,blade,刀
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.5.cycle.0,down on,劈向
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.5.cycle.1,swinging across,横扫过
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.6, his ,他的
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.7.cycle.0,head,头颅
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.7.cycle.1,chest,胸膛
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.8,.,。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.0,"Turning your sword you punch with the hilt, and as he reels",你倒转长剑用剑柄猛击，趁他踉跄之际
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.0.0.1, you lash out with your blade.,你挥剑猛攻。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.1.0.0,You thrust,你
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.0,", making swift progress across the dirt towards him",踏着尘土飞速逼近
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.1,forwards,向前
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.1.0.2,.,狠狠突刺。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.2.0.0,You ,你用利刃
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.2.0.1.cycle.0,swipe,横扫
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.2.0.1.cycle.1,harry,袭扰
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.2.0.1.cycle.2,worry,纠缠
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.2.0.2, him with your blade.,了他。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.sequence.0,"Reaching down, you toss a handful of dirt into his eyes, and",你俯身抓起一把沙土扬进他眼里，随后
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.sequence.1,You,你
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.1, cut him as he ,趁他
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.0,staggers,踉跄
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.1,tries to turn,试图转身
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.2,stumbles over his feet,脚步错乱
+Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.3,.,之际，一剑砍在他身上。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,His own ,他的
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,swing,挥砍
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,blow,攻击
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.strong.0.0.2, is knocked away.,被震开了。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.strong.1.0,His scream of rage turns to a cry of pain as your blow lands.,随着你的攻击命中，他的怒吼变成了痛呼。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.strong.2.0,Your blade lands with a sickening crunch.,你的利刃砍在身上，发出令人毛骨悚然的碎裂声。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.strong.3.0,He grunts out as your blow connects.,你的攻击得手，他发出一声闷哼。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.weak.0.0,His own half-hearted blow is knocked away.,他那毫无斗志的一击被格挡开来。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.weak.1.0,You catch him beneath his own raised blade.,你趁他举剑露出空当，一击刺入他的下盘。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.weak.2.0,You knock him off-balance and he staggers back up the hillside.,你把他击打得失去平衡，踉跄着退向山坡上方。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,He ,他
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.0,"thinks better of his own attack, and defends instead.",打消了进攻的念头，转为守势。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1,defends in a panic.,惊慌失措地防御自保。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.dodge.1.0,"He tries to cut you, but you have all the momentum of the fight.",他试图砍你，但此刻战斗的主动权完全在你手中。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.dodge.2.0,You cut across his stumpy blade.,你一剑斩在他那粗短的兵刃上。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,He raises his shield quickly to defend himself,他急忙举起盾牌护身
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.then.0.sequence.0, and almost knocks himself over,，却差点把自己弄倒
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.2,.,。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.defend.1.0.0,He grunts as he brings up his sword,他哼了一声，举起长剑
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.defend.1.0.1.then.0.sequence.0,", clearly terrified he will stab himself in the throat",，显然是怕自己捅穿了自己的喉咙
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.defend.1.0.2,.,。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.defend.2.0.0.cycle.0,You knock chips from his shield.,你从他的盾牌上砍下几块碎屑。
+Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.defend.2.0.0.cycle.1,He dodges behind his shield.,他躲到了盾牌后面。
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0,He stops to brush his hair away from his eyes and ,他停下来把遮眼的头发拨开，
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.0.0.1, you seize the moment to strike. ,你抓住时机发动攻击。
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.0,You ,你
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.1.cycle.0,spy,窥见
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.1.cycle.1,seize,抓住
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.3.cycle.0,an opening,一个空档
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.3.cycle.1.0,a moment when ,一个瞬间
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.3.cycle.1.1.then,he staggers under the influence of your spell,，那一刻他受你法术影响而踉跄
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.3.cycle.1.1.else,his guard his down,，此时他正疏于防守
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.3.cycle.2.0,a vulnerability in his ,他
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.3.cycle.2.1.cycle.0,left,左侧
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.3.cycle.2.1.cycle.1,right,右侧
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.3.cycle.2.2, side,的一处破绽
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.4, and ,，随即
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.5.cycle.0,go on the attack,发动猛攻
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.5.cycle.1,charge forward,冲上前去
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.6,. ,。
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.1.0.0.0,You keep up the pressure. ,你攻势不减。
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.1.1.0.0,You batter at his blade. ,你不断重击他的剑锋。
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.1.2.0.0,You are easily the better swordsman. ,你的剑术显然更胜一筹。
+Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.1.3.0.0,The fight must be yours. ,胜利非你莫属。
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,", as you ",，就在你
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,try,试图
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,attempt,企图
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.2,move,蓄势
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.2, to ,，准备
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,cut him down,将其斩落
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,chop him in two,将其劈成两半
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,simply overpower him,单凭蛮力压制对手
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.3,overwhelm him,将其彻底击垮
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.0,with a strong swipe,，抡起一记横扫千军的重击
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.2,with brute force,，全凭一股蛮劲
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.4,with sheer strength,，爆发出全身劲力
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,.,之际。
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,", as you ",，你
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,slice,划出
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1,swing,抡起
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, your ,你的
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.0,blade,利刃
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.1,sword,长剑
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.0,around in a wide arc,画出一道巨大的弧线
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.1,across your body,横扫过身前
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.2,low,压低了攻击走位
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.6,", leaving yourself ",，这也使你
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.cycle.0,open,破绽百出
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.cycle.1,exposed,门户洞开
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.cycle.2,vulnerable,暴露出弱点
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.8,.,。
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You try a ,你尝试发起一记
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,fast,迅猛的
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,quick,敏捷的
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2,light,轻盈的
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0,attack,攻击
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1,jab,刺击
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.2,cut,斩击
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,", ",，同时
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.0,keeping yourself as much covered as you can,尽可能护住周身
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.1,covering yourself,做好防御
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.2,moving your feet nimbly,步法灵活地移动
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.3,darting into his exposed left side,突入他暴露的左侧空当
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6,.,。
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0,You stab ,你
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0,quickly,疾速地
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1,rapidly,迅猛地
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.2,quickly,飞快地
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.2,", then ",刺出一剑，随即
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0,snatch,猛地抽回
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1,whip,撤回
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.2,draw,顺势敛回
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.3,pull,扯回
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4, your ,你的
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.0,sword,长剑
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.1,blade,利刃
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.2,guard,架势
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.6, back ,，
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.0.0,close,贴近身侧
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.0.1.sequence.0, to cover your body,以求护住周身
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.1,to your body,收归至身前
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.8,.,。
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0,roars like a lion,发出狮子般的咆哮
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1,screams gutturally,尖啸着
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3, in reply and ,作为回应，
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0,swings,挥击
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1,goes,直取
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5, for your ,你的
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0,neck,脖颈
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.1,legs,双腿
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.2,sword-arm,持剑的手臂
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7,! ,！
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2.cycle.0,rushes you crazily,发疯般冲向你
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2.cycle.1,tumbles forward in a wild rush,跌跌撞撞地疯狂扑来
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3,.,。
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.2.0.2.cycle.0,hurls himself,纵身
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.2.0.2.cycle.1,leaps,跳
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.2.0.3, into the air and down onto you.,入空中，朝你泰山压顶般扑来。
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,stabs,猛地挺身一刺
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,lashes,悍然发力横扫
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3, out ,，
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0,violently,攻势狠辣
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1,wildly,招式狂乱
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5,.,。
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.1.0.1, fights ,打得
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.1.0.2.cycle.0,wildly,异常狂野
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.1.0.2.cycle.1,madly,几近癫狂
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3,", like a ",，宛如一头
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.cycle.0,caged beast,困斗的猛兽
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.cycle.1,injured animal,负伤的野兽
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.1.0.5,.,。
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.2.0.2.cycle.0,holds,攥着
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.2.0.2.cycle.1,wields,挥舞着
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.2.0.3, his weapon like a ,他的武器，架势活像
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.2.0.4.cycle.0,meat-cleaver,在使一把斩骨刀
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.2.0.4.cycle.1,butcher's boy,个屠夫学徒
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.2.0.6.sequence.0,and attempts to take you to pieces,，企图把你大卸八块
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.2.0.7,.,。
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0,stabs,挺身一刺
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1,jabs,猝然猛戳
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3, quickly. ,，其势迅如疾雷。
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1, own ,的这记
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.0,attack,攻击
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.1,swing,挥砍
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.2,blow,招式
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3, is ,虽
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.0,feeble,显无力
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.1,weak,无甚力道
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5,", but ",，却
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.0,stinging,刺痛难忍
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1,waspish,像黄蜂般狠毒刁钻
+Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7,.,。
+Sorcery1.troll-guard.situationContent.monsterLeads.formatStrings.0.0.0.0,Then he catches you off-guard,随即他令你猝不及防
+Sorcery1.troll-guard.situationContent.monsterLeads.formatStrings.0.0.0.1.then.0,", ",，
+Sorcery1.troll-guard.situationContent.monsterLeads.formatStrings.0.0.0.1.then.1.cycle.0,swinging wildly,疯狂地胡乱挥舞
+Sorcery1.troll-guard.situationContent.monsterLeads.formatStrings.0.0.0.1.then.1.cycle.1,with a lucky strike,打出了幸运的一击
+Sorcery1.troll-guard.situationContent.monsterLeads.formatStrings.0.0.0.2,. ,。
+Sorcery1.troll-guard.situationContent.monsterLeads.formatStrings.0.1.0.1," is fighting for his life, but fighting hard. ",虽是垂死挣扎，却拼尽了全力。
+Sorcery1.troll-guard.situationContent.monsterLeads.formatStrings.1.0.0.1, keeps on hammering you. ,持续不断地猛攻。
+Sorcery1.troll-guard.situationContent.monsterLeads.formatStrings.1.1.0.1, doesn't let up. ,毫不松懈。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You ,你
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0,stagger,踉跄着
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1,stumble,跌撞着
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2,fall,颓然
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.3,trip,脚下一绊
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.0,backwards,向后退去
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.1,to one side,歪向一侧
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.2,almost on your back,几乎仰面翻倒
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.4,", ",，
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.0,clutching at,死死按住
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.1,pressing at,紧紧捂住
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.2,fingers over,手指颤抖地覆在
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.6, the ,那
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.0,bleeding,鲜血淋漓的
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.1,deep,深可见骨的
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.2,painful,剧痛难忍的
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.3,nasty,触目惊心的
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.9.cycle.0,wound,伤口上
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.9.cycle.1,gash,裂口上
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.10,.,。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.0.0.0,The impact is enough to send you ,这一击足以令你
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,reeling,晕头转向
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,stumbling,步履踉跄
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.0.0.2,.,。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.1.0.0,You fall back against the ,你向后倒在
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.0,hut wall,小屋的墙壁
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.1,floor,地板
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.1.0.2,.,上。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.2.0.0,You can feel blood ,你能感觉到鲜血
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.2.0.1.cycle.0,trickling down your legs and into your shoes,顺着双腿流进鞋里
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.2.0.1.cycle.1,oozing down inside your tunic,在你的外袍里渗流
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.2.0.2,.,。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.3.0.0,You are beginning to ,你开始
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.3.0.1.cycle.0,sweat,冷汗直流
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.3.0.1.cycle.1,panic,惊慌失措
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.3.0.2,.,。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.0,sword,手中的长剑
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.1,swipe,的挥砍
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.2,sword-point,的剑尖
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.3,lucky blow,侥幸的一记重击
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.0,nicks,轻微划破了
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.1,scratches,擦伤了
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.2,gashes,深深割开了
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.5, you in the ,你的
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.0,side,侧腹
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.1,shoulder,肩膀
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.2,leg,腿
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.3,elbow,手肘
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.7,.,。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.defend.0.0,You adjust your grip and square your shoulders.,你调整握剑的姿势，挺起胸膛。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.defend.1.0,You watch his eyes carefully for his next move.,你仔细观察他的眼神，预判他的下一步动作。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.defend.2.0,You breathe out heavily.,你沉重地呼出一口气。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.defend.3.0,Sweat trickles from your brow.,汗水从你的额头滴落。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,staggers and falls,踉跄倒地
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,trips,绊了一跤
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.2,stumbles,跌跌撞撞
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.3.then.0.sequence.0,", almost stabbing himself with his own sword",，险些用自己的剑捅伤自己
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.4,.,。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.0,mutters,发出一声咕哝
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.1,growls,低吼着
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.2,hisses,疼得倒吸冷气
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.3, at ,，面对
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.cycle.0,the,这记
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.cycle.1,your,你那一记
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.6.cycle.0,deep,深可见骨的
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.6.cycle.1,cutting,入肉三分的
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.6.cycle.2,savage,狠辣残暴的
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.8.cycle.0,blow,重击
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.8.cycle.1,impact,冲击
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.9,.,。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.0,Blood ,鲜血
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.1.cycle.0,leaks,流淌
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.1.cycle.1,seeps,渗透
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.3.cycle.0,down,而下，顺着
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.3.cycle.1,across,，染红了
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.7.cycle.0,legs,的双腿
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.7.cycle.1,hair,的乱发
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.7.cycle.2,filthy armour,脏兮兮的盔甲
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.8,.,。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.0,You knock him ,你将他
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.0,back,击退
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.1,away,打飞
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.2,into the wall of his hut,撞到小屋的墙上
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.2,.,。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0,You catch ,你一招得手，在
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2, a ,身上留下了
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.0,slight,一道浅浅的
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.1,tiny,一抹细微的
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.2,minor,一处轻微的
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.0,nick,划痕
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.1,cut,刀口
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.2,gash,创口
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6,. ,。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7.sequence.0,Blood trickles across the surface of his armour.,鲜血顺着他的盔甲表面流淌。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.0,deflects,架开
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.1,turns,拨开
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.2,parries,格挡
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.3," the blow, mostly ",了这一击，多半是
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0,by luck,靠运气
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.1,on instinct,出于本能
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.2,by sheer fortune,全凭侥幸
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.5.then.0.sequence.0,". He is so pleased he drops his sword, and hurriedly has to pick it up again",。他得意忘形得把剑都掉到了地上，只好手忙脚乱地捡起来
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.6,.,。
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.2.cycle.0,catches,接下了
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.2.cycle.1,turns,卸开了
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.2.cycle.2,collects,承受住了
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.3, the ,这
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.4.cycle.0,blow,一击
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.4.cycle.1,impact,冲击
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.4.cycle.2,force of the strike,雷霆之势
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.6.cycle.0,on,，抵在
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.6.cycle.1,against,，撞在
+Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.7, his shield.,他的盾牌上。
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,begins,随即
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,starts,开始
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.random.0,yelling,放声狂吼
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.random.1,screaming,尖叫嘶吼
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.random.2,wailing,悲鸣哀号
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5, and ,，
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0,shouting,声嘶力竭地咆哮起来
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1,cursing at you,对着你发出恶毒的咒骂
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.2,gnashing his teeth,把那口烂牙咬得咯咯作响
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.3,panting for breath,剧烈地喘动着粗气
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.4,swearing in a guttural tongue,吐出一连串不堪入耳的秽语
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7,.,。
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1, shifts ,调整了
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,his grip,指间的力道
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,his clutch,持剑的姿势
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,his hold,握持的姿势
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3, on his ,，以此握稳他那柄
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.sequence.1,mean,简陋的
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.sequence.3,vicious,凶恶的
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5, sword,长剑
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.then.0,", almost ",，
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.then.1.cycle.0,losing his grip on it,险些没拿住
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.then.1.cycle.1,fumbling it,险些脱手
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.then.1.cycle.2,concentrating hard,由于用力过猛而略显吃力
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7,.,。
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,stamps,跺脚
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,steps,跨步
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,shifts,移动
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.3,moves,挪身
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0,back,向后撤去
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1,away,远远避开
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.2,from you,拉开与你的距离
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.3,out of reach,直至脱离你的攻击范围
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.1,quickly,，动作轻快迅疾
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.2,fast,，速度飞快
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.4,in swift strides,，步伐敏捷
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7.then.0.sequence.0,", then falls over. He scrambles quickly back to his feet",，随后摔倒了。他又手脚并用地爬了起来
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.8,.,。
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1, shield ,的盾牌
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,comes up,举了起来
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,twitches,抽动了一下
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3.then.0.sequence.0,", and he hits himself in the chin with it",，结果撞到了他自己的下巴
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4,.,。
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0,moves,挪动
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1,lifts,举起
+Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3, his shield. ,他的盾牌。

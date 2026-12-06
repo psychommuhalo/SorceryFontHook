@@ -1,0 +1,17 @@
+schema_version = 1
+
+[font_build]
+profile_root = "config/font-profiles"
+release_profiles = [
+  "Baskerville",
+  "Baskerville-Bold",
+  "Baskerville-BoldItalic",
+  "Baskerville-Italic",
+  "Helvetica",
+  "Helvetica-Bold",
+  "Helvetica-Oblique",
+  "Journal",
+  "ShangriLaNF",
+]
+character_sources = [".generated/localization/characters.txt"]
+output_dir = ".generated/fonts"

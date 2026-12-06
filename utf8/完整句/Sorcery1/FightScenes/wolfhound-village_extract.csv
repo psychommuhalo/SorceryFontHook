@@ -1,0 +1,327 @@
+﻿Sorcery1.wolfhound-village.weakeningText.enemyWeak,"As the Wolfhound grows weaker, its snarl gets madder.",猎狼犬愈是虚弱，咆哮便愈显狂暴。
+Sorcery1.wolfhound-village.weakeningText.playerWeak,You feel yourself weakening.,你感到自己正逐渐虚弱。
+Sorcery1.wolfhound-village.failingText.enemyFailing,"The Wolfhound is crawling now, its fur thick with dried blood.",猎狼犬此刻只能匍匐在地，皮毛因干涸的血迹而板结。
+Sorcery1.wolfhound-village.failingText.playerFailing,You feel yourself on the edge of death.,你感到自己正处于死亡边缘。
+Sorcery1.wolfhound-village.endText.victorious,"As the Wolfhound weakly opens its jaws to bite, you plunge your blade through its skull. It collapses to the floor, now destined to be nothing but a rug for all time.",当猎狼犬虚弱地张嘴欲咬时，你将利刃刺入它的齿缝之间，直抵头骨。猎狼犬发出一声嚎叫，那是一种被鲜血呛住的浊响——随后它便断了气。
+Sorcery1.wolfhound-village.endText.defeated,The Wolfhound's jaws close around your throat and tear it free.,猎狼犬一口咬住你的喉咙，将它生生撕烂。
+Sorcery1.wolfhound-village.situationContent.opening.plays.playerLines.strong.0.0,You charge headlong.,你埋头向前冲锋。
+Sorcery1.wolfhound-village.situationContent.opening.plays.playerLines.weak.0.0,You curve your sword for its neck.,你挥剑划出一道弧线砍向它的脖子。
+Sorcery1.wolfhound-village.situationContent.opening.plays.playerLines.dodge.0.0,"You make a cautious stab, testing its strength.",你谨慎地刺出一剑，试探它的虚实。
+Sorcery1.wolfhound-village.situationContent.opening.plays.playerLines.defend.0.0,"You raise your sword to defend yourself, fearing the monster will jump!",你举剑防御，生怕这怪物扑上来！
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.strong.0.0.1, bounds forward.,向前跃出。
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.strong.0.0.2.then,", only to run itself onto your blade. It writhes and howls.",，却一头撞在了你的剑锋之上。它痛苦地翻滚嚎叫。
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.strong.0.0.3.then.0,You scurry backwards as fast as you can,你尽可能快地急退
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.strong.0.0.3.then.1.then,", escaping the worst of its bite",，避开了它那最致命的一咬
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.strong.0.0.3.then.1.else,", but you cannot move quickly enough. It takes a piece from your shoulder",，但你动作还是不够快。它从你手臂上撕下了一块肉
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.strong.0.0.3.then.2,.,。
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.weak.0.0.1, snarls at you.,对你咆哮。
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.weak.0.0.2.then,", but your manage to land your blow into its fur.",，但你成功击中了它的皮毛。
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.weak.0.0.3.then.0,You scurry backwards as fast as you can,你尽可能快地急退
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.weak.0.0.3.then.1.then,", escaping the worst of its bite",，避开了它那最致命的一咬
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.weak.0.0.3.then.1.else,", but you cannot move quickly enough. It gouges your side with its claws",，但你动作还是不够快。它的利爪在你的侧腹挖出深痕
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.weak.0.0.3.then.2,.,。
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.dodge.0.0.1, lashes out with rapier-like claws.,以迅雷不及掩耳之势挥出利爪。
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.defend.0.0.0.then.0,But ,但
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.defend.0.0.0.then.2," paces around you, sniffing the air",在你周围踱步，嗅着空气
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.defend.0.0.1.then.1, paces away,踱步离开
+Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.defend.0.0.2,.,。
+Sorcery1.wolfhound-village.situationContent.opening.formatStrings.0.0.0.0,"For an animated rug, ",像是成精的地毯，
+Sorcery1.wolfhound-village.situationContent.opening.formatStrings.0.0.0.2," is terrifying. It paces towards you, jaws dripping. ",令人心生恐惧。它向你逼近，血盆大口中淌着唾液。
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.random.0,The slavering beast,这头流涎的野兽
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.random.2,The Wolfhound,猎狼犬
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.0,charges,猛冲向
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.1,runs,奔向
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.2,goes,直取
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.3, for your ,你的
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.0,throat,咽喉
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.1,neck,脖颈
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.2,blood,要害
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.5,.,。
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.0,lashes out,猛击过来
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.1,slashes at you,挥爪抓向你
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.2,slices the air between you,利爪挥过，撕裂了空气
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.0, with its curved claws.,，挥舞着弯曲的利爪。
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.1,", trying to rip off your hide!",，试图撕下你的皮肉！
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.2,with its dagger-like claws.,，那匕首般的利爪寒光闪烁。
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.0,snaps ,试图撕咬
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.1.random.0,at you,向你
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.1.random.1,its teeth,，咬得牙齿作响
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.0.random.0,snarls,发出咆哮
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.0.random.1,swipes at you,挥爪扫向你
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.0,circles,绕着
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.0.cycle.0,circles,围着
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.0.cycle.1,paces,踱步于
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.2.cycle.0,around,你转圈
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.2.cycle.1,about,你打转
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.3," you, ",，
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0,snapping at the air,对着空气撕咬
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1,snarling,咆哮连连
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.5,.,。
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0,holds back,按兵不动
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1,waits,等待时机
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.0,", pawing at the earth",，利爪刨动着泥土
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.1,dribbles spittle through its fangs,，唾液顺着獠牙滴落
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.2.0,lifts its head to howl. ,，昂首长啸。
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.2.1.sequence.0,"If it is calling others, you may be done for",如果它是在呼唤同伴，那你恐怕就要完了
+Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.4,.,。
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.0,"You wait, eyes fixed on the beast",你静观其变，目光紧锁着野兽
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.1,"You hunch low, your sword ready",你压低身形，长剑蓄势待发
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.0," You react on instinct, dodging around a table for cover",你本能地做出反应，闪身躲到一张桌子后寻找掩护
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.1, You fling your sword up and knock the beast back,你猛地扬剑，将那野兽击退
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.2,", but you duck. Fur and spittle flies past your head",，但你猛地一蹲。野兽的皮毛与唾液从你头顶飞掠而过
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.2,.,。
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.0,You stay ,你保持
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.1.random.0,low,伏低身体
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.1.random.1,crouched,蹲伏着
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.1.random.2,poised,平稳架势
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.2,", and ",，
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.random.0,ready,蓄势待发
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.random.1,alert,保持警惕
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.random.2,on the defensive,采取守势
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.random.3,back behind the chairs,退到椅子后
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.random.4,ready to run,准备逃跑
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.4,.,。
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.0,You are ,你
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.1.random.0,panting with exhaustion,累得气喘吁吁
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.1.random.1,weakening,逐渐虚弱
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.2, but still ,，但依然
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.3.random.0,hang back,犹豫不前
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.3.random.1,hold your crouch,保持蹲伏
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.4.cycle.0,", afraid of the creature's snarling jaws and dripping fangs",，畏惧那生物咆哮的血口和滴血的獠牙
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.4.cycle.1,", expecting an attack",，预判着攻击
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.5,.,。
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.random.0,At the last moment,就在最后一刻
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.random.1,In the nick of time,千钧一发之际
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.random.2,Without a heartbeat to spare,刻不容缓
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.random.3,Quick as a flash,快如闪电般
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.1,", you ",，你
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.random.0,dive aside.,扑向一旁。
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.random.1,bring your sword around to defend yourself.,挥剑回防。
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.random.2,leap out of the way.,跳开躲避。
+Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.random.3,scramble aside.,连滚带爬地躲开。
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.0,You put all ,你将
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,your strength,你全部的力量
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,your power,你的劲力
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.2, into a ,灌注进手中
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.0,sweep,利刃
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.1,swing,长剑
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.4, of your ,的
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.5.random.0,blade,横扫
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.5.random.1,sword,挥砍
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.6.sequence.0,", hoping to finish the creature in a stroke",，希冀着能一击了结这头生物
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.7,. ,。
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.0,The ,这
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.1.random.0,blow,一击
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.1.random.1,strike,攻势
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.1.random.2,blade,剑锋
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.3.cycle.0,connects,命中了
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.3.cycle.1,sinks deep,深深没入
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.3.cycle.2,cuts down into the flesh,砍入血肉之中
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.4,.,。
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.0,You ,你
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.1.random.0,bring,挥动
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.1.random.1,turn,回转
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.1.random.2,twist,扭转
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.2, your ,手中的
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.0,sword,长剑
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.1,blade,利刃
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.2,grip,剑柄
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.0,about,，改换势头
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.1,around,过来
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.6, for a ,，发出一记
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.7.random.0,wild,狂野的
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.7.random.1,vicious,恶毒的
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.7.random.2,manic,疯狂的
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.0,blow,重击
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.1,attack,攻势
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.10,. ,。
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.0,The ,这
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.1.random.0,blow,一击
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.1.random.1,strike,次攻击
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.1.random.2,blade,剑锋
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.3.random.0,catches him,击中
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.3.random.1,lands,命中
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.3.random.2,cuts,切入
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.4, deep.,极深。
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.random.0,risk,冒险
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.random.1,try,尝试
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, a ,打出一记
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.0,lunge,突刺
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.1,jab,刺击
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.2,swipe,横扫
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.3,cut,劈砍
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.4,.,。
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.0,"Not wanting to leave yourself open, you try a gentle stinging strike.",为了不露出破绽，你试探地刺了一下。
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1,You lash out quickly.,你迅速发起猛攻。
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.cycle.0,charges towards you,冲向你
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.cycle.1,rushes forward,猛冲上前
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.3, with ,，
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.0,its jaws open,张开血盆大口
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.1,a snarl,咆哮声大作
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.2,a roar,咆哮着
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.0,", ready to tear out your heart",，妄图掏出你的心脏
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.1,the taste of your blood driving it crazy,，你散发的血味令它陷入疯狂
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.6,.,。
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.sequence.0,rears back,仰起上身
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.sequence.1,"stands upright for a moment, towering over you",瞬间直立而起，如铁塔般巍然耸立
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.sequence.2,rears up,直立而起
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.3, and ,，随即
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.sequence.0,swipes you like a bear,像熊一样挥击
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.sequence.1,bashes at you with its paws,挥动爪子猛击你
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.sequence.2,swings its claws for your eyes,挥舞利爪抓向你的双眼
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.5,.,。
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0,hangs,踌躇不前
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1,holds,按兵不动
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3," back, ",，
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.0,swiping with its hooked claws,挥舞利爪示威
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.1,lashing out with its paws,挥动爪子猛击
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5,. ,。
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6.sequence.0,Its fur seems to bristle with electricity.,它的毛发根根竖立，其间电光流窜。
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.sequence.0,drops back,后撤
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.sequence.1,paces in a cautious circle of the hut,在小屋里谨慎地绕圈踱步
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.sequence.2,drops low and your blade misses,伏低身体，你的剑刃挥了个空
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.0.0.3,.,。
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.1.0.0,", but ",，但
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.0,turns tail,夹着尾巴逃了
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.1,races away,飞奔而去
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.2,escapes the blow,躲过了这一击
+Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.1.0.4,.,。
+Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.1," crouches low, then springs for your throat. You hurry backwards, stumble, then roll away as the creature lands - deep, onto the blade of your sword. The wolf howls with rage and fury.",伏低身形，随即向你的喉咙扑来。你踉跄后退，重心不稳，但在它落地前滚向一旁，顺势将长剑上撩，你手中的利刃深深刺入了那野兽体内。狼人重重落在剑刃上，发出狂怒的嚎叫。
+Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.1,"You draw back your blade for a strong blow, as the creature rushes forward, spittle flying. You wait a moment - another - and then swing, bringing all your strength to bear on the creature's hide.",你收剑蓄势准备重击，那生物正猛冲上前，唾液飞溅。你屏息凝神——再屏息一瞬。随即，你挥剑，将全身力量倾泻在那生物的皮毛之上。
+Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.0,You ,你
+Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.1.random.0,ready,整顿好
+Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.1.random.1,steel,坚定
+Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.1.random.2,muster,鼓起
+Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.3.random.0,yourself,你自己
+Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.3.random.1,your courage,你的勇气
+Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.3.random.2,all your strength,你全部的力量
+Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.5.cycle.0, and set your stance,，摆好架势
+Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.5.cycle.1, and raise your blade,，举起长剑
+Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.6,. ,。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.0,"Twisting your grip on the sword, you raise high, ready to stab into the creature's thick neck.",你调整握剑的手势，高举长剑，意图刺穿那生物粗壮的脖颈。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.1.0,"You are pushed back against the fireplace, and swing wildly, hoping a wild stroke will cleave ",你被逼退到壁炉旁，胡乱挥剑，指望这一记乱劈能将
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.1.2, in two.,劈成两半。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.2,You ready a wild swing.,你准备狂乱挥砍。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.3,"You charge forward, screaming in pain.",你向前冲锋，痛苦地嘶吼着。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0.0,"Setting your stance, you make ready to stab and skewer ",你拉开架势，准备一剑刺穿
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0.2, in its gaping throat.,张开的喉咙。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.1,"You race back a few paces, then turn and swing.",你向后疾退几步，随即转身挥剑。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.2,"You scramble up onto a table, hoping the higher vantage-point will give you the advantage.",你爬上一张桌子，指望居高临下能给你带来优势。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.3,You swing a heavy stroke.,你挥出一记重击。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.sequence.0,You flick out your blade at the wolf.,你手腕一抖，剑尖疾点那头恶狼。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.sequence.1,"Dropping low, you try to frighten the creature off.",伏低身形，你试图吓退这生物。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.sequence.2,You test a wary jab.,你小心翼翼地刺出一剑试探。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,But ,但
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2, is ,的
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.0,too fast for you,动作太快，你根本来不及反应
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.1,"strong and unafraid, and charges you with the force of a felled tree",强壮且无畏，带着如巨树倾倒般的力道向你冲来
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.2,fast and strong,既快又强
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.0,", and you are knocked ",，你被撞得
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.1.random.0,flying,横飞出去
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.1.random.1,backwards into a tree,向后倒在了一棵树上
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.0,. It sinks teeth into your ,。它将利齿深深嵌入你的
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.random.0,forearm,前臂
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.random.1,leg,腿部
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.random.2,side,侧腹
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5,.,。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,But ,但
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2, is ,已
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.0,a whirl of claws and swiping paws,化作了一团利爪与挥击的旋风
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1,ferocious and angry,凶猛且狂怒
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.2,mad with blood-lust,因嗜血的欲望而疯狂
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4,", and ",，
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.0,knocks your blow,挡开了你的攻击，
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.1,bashes you,猛撞向你，
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.2,swipes you,横扫向你，
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0,easily,轻易地
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1,carelessly,漫不经心地
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8, aside ,倒向一旁
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.0,as it comes for your blood,与此同时，它直取你的鲜血而来
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.1,as it scrapes long claws into your face,与此同时，它那修长的利爪刮过你的面门
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.2,as it tries to rip you apart,与此同时，它试图将你撕成碎片
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10,.,。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.0.1," springs, knocking you back with its weight.",纵身一扑，借着沉重的身躯将你撞退。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.2.cycle.0,snaps,试图撕咬
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.2.cycle.1,lashes out,猛抓向
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.3, at you and ,你，同时
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.4.cycle.0,snarls,咆哮连连
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.4.cycle.1,growls,低吼出声
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.5,.,。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.0,swipes,重重拍击
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.1,slashes,挥爪划伤
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3, you with ,了你，所用的正是
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.0,a paw,它的脚掌
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.1,its claws,它的利爪
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5,", ",，
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.0,drawing blood,带出一串血珠
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.0,cutting flesh from your ,削去了你
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.1.random.0,arm,手臂上的皮肉
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.1.random.1,leg,腿上的皮肉
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.1.random.2,side,侧腹上的皮肉
+Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7,.,。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.0.1, eyes are black and dark.,的双眼漆黑而深邃。
+Sorcery1.wolfhound-village.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.1.1, licks your blood off the dirt floor and grins,舔舐着泥地上的血迹，咧嘴露出狞笑
+Sorcery1.wolfhound-village.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.2.1, makes a deep growling noise,发出一声低沉的咆哮
+Sorcery1.wolfhound-village.situationContent.monsterLeads.formatStrings.1.0.0.5,.,。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0,Blood streams from your arm and into the dirt.,鲜血顺着你的手臂流淌而下，渗入泥土之中。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1,"You scream in pain. The empty village echoes with the sound, but somehow you think no help will come.",你痛呼出声。空荡荡的村庄回荡着这声音，但没人会来救你。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.0,<br>You bring your hand up to staunch your wound. The smell of blood is in the Wolfhound's nostrils. It licks its lips with glee.,<br>你抬手按住伤口止血。血腥味钻入了那猎狼犬的鼻孔。它贪婪地舔舐着嘴唇。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1,"You howl with pain. The Wolfhound, across the floor from you now, howls too.",你因剧痛而哀嚎。那只猎狼犬此刻就在空地的另一端，也仰头长啸起来。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.0,You shake your head to clear the pain.,你甩了甩头，试图驱散痛楚。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1,"You check your wounds, but you have only been scratched.",你检查伤势，发现自己只是受了点皮肉伤。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0,You are shaken but unharmed.,你惊魂未定，但毫发无伤。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1,But you cannot hide forever.,但你无法永远躲藏。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,limps back,跛行后退
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,stumbles,脚步踉跄
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.0.0.3,", ",，
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0,bleeding heavily,血流如注
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1,dripping blood onto the soil,鲜血滴落在泥土之上
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.0.0.5,.,。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.0,howls,发出长啸
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.1,moans,发出哀鸣
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.1.0.3,.,。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, twists and barks at you.,扭过身躯，冲着你狂吠。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.weak.1.0.1, is limping heavily.,跛得厉害。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.weak.2.0,The wolf's fur has been shredded at the shoulder.,猎狼犬肩部的皮毛已被撕裂。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.0.1, shrugs off the scratch you have given him,对你造成的皮肉伤不屑一顾
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.1.1, fur is wet with blood,的毛皮已被鲜血浸湿
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1,.,。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.0,twists its head to lick at its wound like a cat,扭过头去像猫一样舔舐伤口
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.1,growls at you,冲着你低吼
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3,.,。
+Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.2.0.1, whines at his injuries.,因伤痛而发出呜咽声。
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1," is tensing, ",浑身紧绷，
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,preparing,正准备
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,making ready,正蓄势
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3, to ,想要
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0,pounce,猛扑上来
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1,spring,纵身蹿出
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.2,leap,飞身跃起
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5,.,。
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2.cycle.0,hind legs tense,后腿紧绷
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2.cycle.1,front leg's stiffen,前肢绷直
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3,.,。
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,drops to a crouch,伏低身形
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,crouches,蹲伏下来
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,is tense and low,压低重心，蓄势待发
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3,.,。
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,turns about on the spot,在原地打转
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,"weaves and winds, snapping its jaws",身形游走不定，牙齿咬得咔咔作响
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.0,slinks away t the far side of the room,溜到了房间的另一头
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.1,drops back a short way,向后撤了一小段距离
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.2,"snaps and snarl, but it is moving back",虽在撕咬咆哮，却在缓缓后退
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.3,.,。
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,howls,发出长啸
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,moans,发出呻吟
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3, and ,，
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0,whimpers,呜咽不止
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1,howls,嚎叫连连
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5,.,。
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1, scrapes ,刨着
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0,at the ground,地面
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1,at the dirt,泥土
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3.sequence.0,", as if digging its own grave",，仿佛在自掘坟墓
+Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4,.,。

@@ -1,0 +1,582 @@
+﻿Sorcery2.harpy2.weakeningText.enemyWeak,The Harpy dribbles dark blood as it flies.,鹰身女妖在振翅间不断滴落着黑血。
+Sorcery2.harpy2.weakeningText.playerWeak,"You are gasping for breath, suffering from deep and wide wounds.",你气喘吁吁，身上布满又深又宽的伤口。
+Sorcery2.harpy2.failingText.enemyFailing,"The second Harpy is making a noise like a whole horde of dying Goblins. 'You have him!' cries the beggar. 'He's going, he's going!'",第二只鹰身女妖发出的凄厉叫声，像是一整群濒死的地精在哀嚎。“逮住他了！”乞丐大叫着。“他快不行了，他快不行了！”
+Sorcery2.harpy2.failingText.playerFailing,You feel your vision swim and dance. The beggar is covering his head and muttering endless prayers…,你感到视线模糊，天旋地转。乞丐双手抱头，嘴里不停地念叨着没完没了的祈祷词……
+Sorcery2.harpy2.endText.victorious,"With a final turn through the air, the Harpy barrels over, then tumbles, striking the side of the church.<br>As it hits the ground, a wall collapses, and the creature is buried beneath a slide of masonry. The beggar cheers and begins to dance!",鹰身女妖在半空中做完最后一次翻转，随即一头栽下，翻滚着重重撞在了教堂的侧墙上。<br>随着它坠落触地，一面墙体轰然倒塌，怪物被倾泻而下的砖石瓦砾掩埋。乞丐欢呼雀跃，开始手舞足蹈起来！
+Sorcery2.harpy2.endText.defeated,"A talon lands deep into your eye, and curls upwards into your skull. The last thing you feel is your feet, lifting from the ground…",一只利爪深深刺入你的眼睛，向上勾进你的头骨。你最后的感觉是双脚腾空，离开了地面……
+Sorcery2.harpy2.situationContent.opening.plays.playerLines.strong.0.0,You chop into the air with your sword.,你挥舞长剑，向半空中猛劈而去。
+Sorcery2.harpy2.situationContent.opening.plays.playerLines.weak.0.0,You jab upwards.,你向上猛地突刺。
+Sorcery2.harpy2.situationContent.opening.plays.playerLines.dodge.0.0.0,You keep your ,你高举
+Sorcery2.harpy2.situationContent.opening.plays.playerLines.dodge.0.0.1.then,shield,盾牌
+Sorcery2.harpy2.situationContent.opening.plays.playerLines.dodge.0.0.1.else,guard,防御架势
+Sorcery2.harpy2.situationContent.opening.plays.playerLines.dodge.0.0.2," up, and swing quickly.",，迅速挥出武器。
+Sorcery2.harpy2.situationContent.opening.plays.playerLines.defend.0.0.0,You drop ,你猛地伏下身子，躲在
+Sorcery2.harpy2.situationContent.opening.plays.playerLines.defend.0.0.1.then, behind your shield,盾牌后方
+Sorcery2.harpy2.situationContent.opening.plays.playerLines.defend.0.0.1.else,behind a ruined pillar,一根倒塌的石柱后方
+Sorcery2.harpy2.situationContent.opening.plays.playerLines.defend.0.0.2,.,。
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.strong.0.0.0.then,Your blade lands between the grasping talons,你的利刃精准斩入了那抓挠而来的利爪之间
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.strong.0.0.0.else.0.then,The Harpy collides into your defence with full force,鹰身女妖携着全部力量狠狠撞上了你的防御
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.strong.0.0.0.else.0.else.0,"But the Harpy is coming at you with terrific force, and its claws ",但鹰身女妖挟着极其恐怖的冲击力扑向你，它的利爪
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.strong.0.0.0.else.0.else.1.then,slash at your arm,划破了你的手臂
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.strong.0.0.0.else.0.else.1.else,tear chunks from your side,从你身侧撕下了一块肉
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.strong.0.0.1,.,。
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.weak.0.0.0.then,Your blade sinks into the creature's leg,你的利刃深深刺入了这怪物的大腿
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.weak.0.0.0.else.0.then,The Harpy rips you with savage teeth.,鹰身女妖用它那凶残的獠牙疯狂撕咬着你。
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.weak.0.0.0.else.0.else,"The Harpy overwhelms you, talons raking your face",鹰身女妖压制了你，利爪划过你的脸庞
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.weak.0.0.1,.,。
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.dodge.0.0.0,"The Harpy drops low, then raises up once more, ",鹰身女妖低飞掠过，随后再次拔高身形，
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.dodge.0.0.1.then,almost out of reach,几乎飞出了你的攻击范围
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.dodge.0.0.1.else.0.then,trying to wear you low,企图借此耗尽你的体力
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.dodge.0.0.1.else.0.else,catching you as it lifts,在腾空而起时顺势抓伤了你
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.dodge.0.0.2,.,。
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.defend.0.0.0,The Harpy turns and veers upwards,鹰身女妖在半空中盘旋转向，振翅高飞
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.defend.0.0.1.else,", out of reach of your blade",，远远逃出了你利刃的攻击范围
+Sorcery2.harpy2.situationContent.opening.plays.monsterLines.defend.0.0.2,.,。
+Sorcery2.harpy2.situationContent.opening.formatStrings.0.0.0.0,"The second Harpy swoops low, screaming out for blood. ",第二只鹰身女妖低空俯冲，发出嗜血的凄厉尖啸。
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0,"wheels about, then dives at great speed",在半空盘旋，随后以极快的速度俯冲而下
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1,streaks to earth,如流星般坠向地面
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.2,drops from the sky towards you,从天空中直扑向你
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.strong.0.0.3,", but you ",，但你
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.0.0,turn the ,成功化解了这一
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.0.1.cycle.0,blow away,重击
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.0.1.cycle.1,attack,攻势
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.1.0,stay ,保持着
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.1.1.cycle.0,covered,严密防护
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.1.1.cycle.1,on your guard,高度戒备
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.2,are ready for it,早已严阵以待
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.strong.0.0.5,.,。
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.0,screams,尖啸着
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.1,dives,俯冲着
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.random.0,through the air,划破长空
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.random.1,downwards,疾降而下
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.random.2,towards you,直奔你而来
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.5,", but you ",，但你
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.0.0.random.0,repel it,将其击退
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.0.0.random.1,knock it aside,将它击飞到一旁
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.0.1, with your ,，多亏了你的
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.0.2.random.0,blade,利刃
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.0.2.random.1,sword,长剑
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.1.0,dodge quickly ,迅捷闪避——你迅速躲进了
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.1.1.cycle.0.0,into the cover of the building ,建筑掩体中
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.1.1.cycle.0.1.sequence.0,behind,，藏身于后方
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.1.1.cycle.1.0,around a ,一座
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.1.1.cycle.1.1.random.0,rock,石制的
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.1.1.cycle.1.1.random.1.0.cycle.0,fallen,倒塌的
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.1.1.cycle.1.1.random.1.0.cycle.1,broken,破损的
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.1.1.cycle.1.1.random.1.2.cycle.0,arch,拱门后
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.1.1.cycle.1.1.random.1.2.cycle.1,pillar,石柱后
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.random.1.1.cycle.1.1.random.1.2.cycle.2,wall,墙壁后
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.weak.0.0.7,.,。
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1, tries to ,试图对你
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.random.0,slice,发起切割
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.random.1,swipe,猛烈挥击
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.random.2,cut at,疯狂劈砍
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3, you with its ,，挥舞着它那
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,talons,利爪
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,wings,双翼
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.2,razor-edges wings,如剃刀般锋利的翅膀
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5,", but you ",，但你
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.0,duck out of the way just in time,在千钧一发之际俯身躲开了
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1.0.cycle.0,step,迈步
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1.0.cycle.1,move,挪动
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1.0.cycle.2,dodge,闪躲
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1.2.cycle.0,quickly,，动作极快地
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1.2.cycle.2,smartly,，动作灵巧地
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1.2.cycle.3,swiftly,，身手矫健地
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1.4.cycle.0,aside,向一旁闪开
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1.4.cycle.1,to one side,退到了一侧
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7,.,。
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.0.0,wheels ,盘旋
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.0.1.sequence.0,and turns,飞舞
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.0.2, above,在你上方
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.0.cycle.0,screams through,尖啸穿梭
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.0.cycle.1,turns in,转向回旋
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.1, the air around,在你周围的半空中
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.2,flaps around,在你身边扑腾着翅膀
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.3,circles,在你周围绕圈飞翔
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.3," you, ",，不断
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0,threatening,散发着威胁
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1,calling out,大声呼唤
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.2,screeching,发出刺耳尖叫
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.5, but not ,，但并没有
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.cycle.0,trying to attack,一心想要进攻
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.cycle.1,swooping,俯冲下来
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.cycle.2,attacking,真正攻过来
+Sorcery2.harpy2.situationContent.playerDefends.plays.monsterLines.defend.0.0.7,.,。
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.0.0.0.0,You ,你
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.0.0.0.1.random.0,drop into a crouch,猛地蹲下身子
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.0.0.0.1.random.1,fall back,向后退去
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.0.0.0.2.then, behind your shield,，躲在盾牌后方
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.0.0.0.3,.  ,。
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.1.0.0.0,You stay ,你保持
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.1.0.0.1.random.0.0,close to the ,紧贴着
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.1.0.0.1.random.0.1.cycle.0,dirt,泥地
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.1.0.0.1.random.0.1.cycle.1,rubble,瓦砾
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.1.0.0.1.random.1,low,着俯身的姿态
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.1.0.0.1.random.2,crouched,蹲伏的架势
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.1.0.0.2.then,", shield high",，将盾牌高高举起
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.1.0.0.3,.  ,。
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,maintain,维持着
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,keep up,保持着
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.2.0.0.2, your ,你的
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.2.0.0.3.then,shield,举盾姿势
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.2.0.0.3.else,guard,防御架势
+Sorcery2.harpy2.situationContent.playerDefends.formatStrings.2.0.0.4,.  ,。
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.0.0.0,You ,你
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,slice,挥砍向前
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,cleave,重劈向前
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.2,slash,劈砍向前
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1,the air,方的半空
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.0.0.4, with your ,，凭借着你的
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.0.0.5.cycle.0,sword,长剑
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.0.0.5.cycle.1,blade,利刃
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.0.0.6,.,。
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.0,"You hold your ground as the Harpy swoops, driving your sword-blade up into its belly from underneath.",鹰身女妖俯冲而下时，你稳住身形，自下而上将剑刃狠狠捅入它的腹部。
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.1.0,You ,你
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.1.1.cycle.0,wheel,抡起
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.1.1.cycle.1,bring,举起
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.1.1.cycle.2,swing,挥动
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.1.3.cycle.0,your,你的
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.1.3.cycle.1,the,那把
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.1.5.cycle.0,blade,利刃
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.1.5.cycle.1,sword,长剑
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.1.7.cycle.0,around with all your strength,，用尽全身力气横扫而出
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.1.7.cycle.1,in heavily,，发起极其沉重的攻势
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.1.7.cycle.2,to bear with all your might,，全力以赴
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.strong.1.0.0.sequence.1.8,.,。
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.0.random.0,Swinging,你从低矮的蹲伏
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.0.random.1,Leaping,你从防御姿态
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.1, up from a ,中猛然
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.2.random.0,low crouch,挥击
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.2.random.1,defensive position,跃起
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.3,", you ",，
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.4.random.0,aim,瞄准
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.4.random.1,charge,冲
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.4.random.2,strike,痛击
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.5, for ,向
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.6.random.0,the beast's,那野兽
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.8.random.0.0.sequence.0,cold,冰冷的
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.8.random.0.1, heart,心脏
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.8.random.1,skull,头颅
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.8.random.2,thick neck,粗壮的脖颈
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.8.random.3,leathery wings,皮膜般的双翼
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.weak.0.0.9,!,！
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.random.0,cut,砍出
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.random.1,slash with,劈出
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, a ,一记
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.0,side,侧向的
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.1,sideways,横向的
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.2,mid-level,半人高的
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.random.0,blow,重击
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.random.1,swing,挥砍
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.random.2,stroke,斩击
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.0.0.6,.,。
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,With the ,你凭借手中
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.random.0,edge,锋刃
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.random.1,flat,剑脊
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.random.2,weight,那股重势
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.2, of your ,，舞动着那柄
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.0,blade,利刃
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.1,sword,长剑
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.4,", you ",，你
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.5.random.0,aim,瞄准
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.5.random.1,try,试图
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.5.random.2,swing,用力挥击
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.7.sequence.0,", hoping",，希望能
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.8, to knock ,将
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.11.random.0.0,onto the ground ,砸向地面
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.11.random.0.1.sequence.0,to finish it!,以了结它！
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.11.random.1,out of the sky!,击落长空！
+Sorcery2.harpy2.situationContent.playerLeads.plays.playerLines.dodge.1.0.11.random.2,backwards into the stone!,向后击飞，撞死在石头上！
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.sequence.0,putting a hole in the creature's wing.,在那怪物的翅膀上捅出了一个血窟窿。
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.sequence.1.0,", ",，
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.sequence.1.1.random.0,overpowering,以压倒性力量击溃了
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.sequence.1.1.random.1.0,cutting ,以一击
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.sequence.1.1.random.1.1.cycle.0,straight,径直
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.sequence.1.1.random.1.1.cycle.2,clean,干净利落地
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.sequence.1.1.random.1.2, through,斩断了
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.sequence.1.1.random.2,slashing across,横扫过
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.sequence.1.5.random.0,beating wings and tearing claws,不断扑腾的翅膀和撕扯的利爪
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.sequence.1.5.random.1,"own vicious, ragged attack",它那凶残而凌乱的攻势
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.sequence.1.5.random.2,screaming movement across the sky,划破长空的凄厉身姿
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.sequence.1.5.random.3,swooping attack,俯冲而下的攻击
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.sequence.1.6,.,。
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.0.0,", cutting ",，将
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.0.2," out of the air, sending it tumbling backwards into the ruins.",从半空中劈落，让它向后翻滚着砸进废墟之中。
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.0,", catching ",，正中
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.3.random.0,wide open,空门大开的破绽
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.3.random.1.0,with wings ,那
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.3.random.1.1.cycle.0,wide,完全展开的双翼
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.3.random.1.1.cycle.1,outstretched,极力伸展的双翼
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.3.random.2,unprotected,毫无防备的身躯
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.3.random.3.0,as it ,当它从你上方
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.3.random.3.1.cycle.0,swoops,俯冲
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.3.random.3.1.cycle.1,swings,飞荡
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.3.random.3.2, across you,掠过时的死角
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.3.random.4.0,as it tries to ,当它试图从
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.3.random.4.1.cycle.0,crush,半空中
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.3.random.4.1.cycle.1,overpower,上方
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.3.random.4.2, you from ,将你
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.3.random.4.3.cycle.0,the air,碾碎时的弱点
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.3.random.4.3.cycle.1,above,压制时的弱点
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.weak.0.0.0.sequence.1.4,.,。
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0,comes down,冲杀
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1,swoops,俯冲
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3," for you, then tries to ",向你，随后试图
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.0,turn and retreat,转身撤退
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.1,wheel back,盘旋飞走
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5,", but is too ",，但为时
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6.cycle.0,late,已晚
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6.cycle.1,slow,太慢
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7,. Your ,。你的
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.8.cycle.0,sword,长剑
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.8.cycle.1,blade,利刃
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.10.cycle.0,sinks into,深深刺入了
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.10.cycle.1,cuts a ragged gash in,残忍地划开了
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.11, its bony ,它那白骨森森的
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.12.cycle.0,hide,皮毛
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.12.cycle.1,belly,腹部
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.0.0.13,.,。
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.1.0.2.random.0,screams,尖叫着
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.1.0.2.random.1,wails,哀嚎着
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.1.0.2.random.2,rages,吼叫着
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.1.0.2.random.3,furies,陷入癫狂
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3, as your ,，就在你那一记
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.1.0.4.random.0,blow,猛击
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.1.0.4.random.1,blade,利刃
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.1.0.6.random.0,connects,结实命中
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.1.0.6.random.1,sinks deep,深深刺入肉里
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.1.0.7,.,时。
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.2.0.0,Your ,你的
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.2.0.1.random.0,blade,利刃
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.2.0.1.random.1,sword,长剑
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.2.0.3.random.0,slices,切断
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.2.0.3.random.1,cuts,劈砍
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.2.0.3.random.2,slashes,挥斩
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.2.0.5.random.0,through,穿透了
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.2.0.5.random.1,into,深入了
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.2.0.7.random.0,its hide,它的厚皮
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.2.0.7.random.1,a wing,一只翅膀
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.2.0.7.random.2,one of the Harpy's eyes,鹰身女妖的一只眼睛
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.dodge.2.0.8,.,。
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,But ,但
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.defend.0.0.2, is ,还
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.random.0,well out of reach,身处你的攻击范围之外
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.random.1,far off the ground,离地面极高
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.random.2,well away from your blade,远远避开了你的利刃
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.random.3.0,too ,距离太
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.random.3.1.cycle.0,high up,高
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.random.3.1.cycle.1,far,远
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.random.3.2, to reach,，根本够不着
+Sorcery2.harpy2.situationContent.playerLeads.plays.monsterLines.defend.0.0.4,.,。
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.0.0.0,You ,你
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.0,"pause, watching",停下动作，紧紧盯着
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.1,wait,静候着
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.0.0.2, for ,
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.0.0.3.cycle.0.1, wings to open,宽大的双翼完全展开
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.0.0.3.cycle.1.1, to move in close,逼近身前
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.0.0.3.cycle.2.1, to pass across you,从你上方掠过
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.0.0.5.sequence.0, - ,——
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.0.0.5.sequence.1,and,，随后
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.0.0.6, then you ,你
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.0.0.7.random.0,strike,发起猛击
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.0.0.7.random.1.0.cycle.0,launch,猛扑
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.0.0.7.random.1.0.cycle.1,charge,冲杀
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.0.0.7.random.1.1, forwards,向前
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.0.0.8,. ,。
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.2.0.0.cycle.0,"Suddenly,",突然间，
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.2.0.0.cycle.1,Then,紧接着，
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.2.0.1, you ,你
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.2.0.2.cycle.0,reach out,探出武器
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.2.0.2.cycle.1,throw your weight forwards,将全身重量压上前方
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.2.0.2.cycle.2,dive to attack,猛扑过去发起攻击
+Sorcery2.harpy2.situationContent.playerLeads.formatStrings.0.2.0.3,. ,。
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,Your own ,你那
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.random.0,strong,势大力沉的
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.random.1,mighty,威力惊人的
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.random.2,wild,狂野的
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.random.0,blow,猛击
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.random.1,swing,挥砍
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.4, is ,被
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.random.0,knocked,猛地震开
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.random.1,battered,硬生生拍
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.0,aside,向一遍
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.random.1,away,到远处
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.8, by ,，挡在身前的是
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.9.random.0,those great wings,那巨大的双翼
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.9.random.1.1, strong arms,强壮的双臂
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.9.random.2,thick talons,粗壮的利爪
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.strong.0.0.10,.,。
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,You try a ,你试着
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.random.0,cut,劈出一剑
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.random.1,slice,使出一记劈斩
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.random.2,swing,用力挥出一剑
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, across ,，袭向
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.random.1,the beast's,那野兽的
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.random.0,body,身躯
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.random.1,wings,双翼
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.random.2,chest,胸膛
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.6,", but it ",，但它
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.cycle.0,catches,稳稳接住了
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.cycle.1,deflects,顺势架开了
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.8, the ,这一
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.9.random.0,blow,重击
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.9.random.1,attack,攻势
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.9.random.2,swing,挥击
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.9.random.3,stroke,斩击
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.9.random.4,move,招数
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.10, with its ,，全凭那
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.11.random.0,talons,利爪
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.11.random.1,bony arms,枯骨般的双臂
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.11.random.2,a beat of its wings,双翼的振击
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.weak.0.0.12,.,。
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You try a ,你试着打出一记
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.0,quick,迅猛的
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.1,lucky,碰运气的
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2,blind,盲目的
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.random.0,stab,刺击
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.random.1,jab,轻刺
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.random.2,cut,劈砍
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.random.3,thrust,突刺
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,", but ",，但
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.random.0,the Harpy,鹰身女妖
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.random.1,the creature,这怪物
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.random.0,swings to one side in the air,在半空中向侧边一荡
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.random.1,rises suddenly,拔高身形
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.random.2,dodges,闪身躲避
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.cycle.0,and you miss,，让你的攻击彻底落空
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.cycle.1,", escaping your blow",，避开了你的锋芒
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.dodge.0.0.10,.,。
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.0.0.0.random.0,Raising,你举起
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.0.0.0.random.1,Bringing up,你架起
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.0.0.1, your ,你的
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.then,shield,盾牌
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.else.0.random.0,sword,长剑
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.else.0.random.1,blade,利刃
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.else.0.random.2,weapon,武器
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.sequence.0,quickly,，动作轻快迅疾
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.0.0.5, you ,，
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.0.0.6.random.0,defend yourself,保护自己
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.0.0.6.random.1,cover your body,护住身体
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.0.0.6.random.2,ready yourself,严阵以待
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.0.0.6.random.3,prepare to block,准备格挡
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.0.0.7,.,。
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.0,You ,你
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.1.random.0,side-step,侧身滑步
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.1.random.1,move,绕着他游走
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.random.0,quickly,，动作极快
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.random.1,smartly,，动作灵巧
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.random.2,suddenly,，动作突然
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.4.then.0,", shield ",，将盾牌
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.4.then.1.cycle.0,lifted,高高举起
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.4.then.1.cycle.1,up,架在身前
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.5,", ",，
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.6.random.0,trying,企图
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.6.random.1,hoping,期盼
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.7, to put ,将
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.8.random.0,a ruined wall,残垣断壁
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.8.random.1,a space,一段安全距离
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.8.random.2,the stonework,石头建筑
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.8.random.3,open dirt,一片空旷的荒地
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.10.random.0,between you and,隔开你与
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.10.random.1,in the way of,阻挡住
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.12.random.0,your enemy,你的敌人
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.12.random.1,the Harpy,鹰身女妖
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.12.random.2,the monster's wings,怪物的双翼
+Sorcery2.harpy2.situationContent.monsterLeads.plays.playerLines.defend.1.0.13,.,。
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.0.1, talons rake down your back as the creature overcomes ,的利爪狠狠撕开你的后背，这怪物彻底击溃了
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.0.2.then,your defence,你的防线
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.0.3,.,。
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.2.random.0,batters,疯狂拍打着
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.2.random.1,punches,猛烈捶击着
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.2.random.2,pummels,连续重击着
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.3, you with its ,你，用其
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.4.random.0,wings,双翼
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.4.random.1,flapping wings,不断扑腾的翅膀
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.5,", and its ",，随即它的
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.6.random.0,claws,爪子
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.6.random.1,teeth,牙齿
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.6.random.2,talons,利爪
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.6.random.3,jaws,血盆大口
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.6.random.4,nails,爪尖
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.8.random.0,grasp,狠狠抓向
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.8.random.1,are,已经抵住了
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.8.random.2,scratch,疯狂抓挠
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.8.random.3,scrape,摩擦着
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.9, at your ,你的
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.10.random.0,eyes,双眼
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.10.random.1,side,侧腹
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.10.random.2,shoulder,肩膀
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.10.random.3,leg,大腿
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.10.random.4,back,后背
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.11.sequence.0,", catching a long bloody gash in your leg",，在你的腿上扯出了一道长长的血口子
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.sequence.1.12,.,。
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.random.0,knocks,将你一击
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.random.1,sends,将你打得
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.random.2,flings,把你甩得
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3, you ,
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.0,backwards,向后倒去，
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.1,reeling,跌跌撞撞地退去，
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5, against ,狠狠撞向
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.random.0,the walls,墙壁
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.random.1,a fallen arch,一座倒塌的拱门
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.random.2,a boulder,一块巨石
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.random.3,the dirt,泥地
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7,. ,。
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8.cycle.0.0,You ,你
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8.cycle.0.1.random.0,fall,栽倒在地
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8.cycle.0.1.random.1,stumble,跌跌撞撞
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8.cycle.0.1.random.2,taste the earth,吃了一嘴的沙土
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8.cycle.0.2,.,。
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.random.0.0.cycle.0,catches you,给了你
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.random.0.0.cycle.1,scrapes,留下了
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.random.0.1, a ,一记
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.random.0.2.cycle.0,passing,擦肩而过的
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.random.0.2.cycle.1,grazing,擦伤般的
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.random.0.3, blow,攻击
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.random.1,scrapes you,，给你留下了一道刮伤
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.random.2,rakes you,，给你留下了一道撕裂伤
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.random.3,cuts,，给你留下了一道切割伤
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.0,with its ,，全凭那
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.1.random.0,front,前
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.1.random.1,rear,后
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.3.random.0,claws,爪
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.3.random.1,talons,利爪
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.3.random.2,nails,爪尖
+Sorcery2.harpy2.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.0.0.0.0,Then ,紧接着，
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1,the creature,那怪物
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.2,the horror,那恐怖的怪物
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.0.0.0.2, is ,开始
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.0.0.0.3.random.0,after your blood,贪婪地渴求着你的鲜血
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.0.0.0.3.random.1,screaming in low,发出低沉凄厉的尖啸
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.0.0.0.3.random.2,"coming for you, talons outstretched",向你冲来，利爪张开
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.0.0.0.4,! ,！
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.0.0.0.5.sequence.0,'Look out above!' cries the blind beggar.,“当心上面！”盲眼乞丐大喊道。
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.1.0.0.2.random.0,hounds you,对你穷追不舍
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.1.0.0.2.random.1,stays close,紧紧逼着你
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.1.0.0.2.random.2,stays close you,紧贴着你
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.1.0.0.2.random.3,doesn't leave you,对你寸步不离
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.1.0.0.2.random.4,stays low,保持着低空飞行
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.1.0.0.3,. ,。
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.0,"'Defend yourself!' cries the Beggar, but you have ignored his warning.",“快防御！”乞丐大喊道，但你无视了他的警告。
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.2.0.0.0,You ,你对着
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.2.0.0.1.sequence.0,attempt to coax yourself into an attack,试图逼着自己发起反击
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.2.0.0.1.sequence.1.0.random.0,bellow in rage,狂怒地咆哮
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.2.0.0.1.sequence.1.0.random.1,howl in frustration,挫败地嚎叫
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.2.0.0.1.sequence.1.0.random.2,cry out,大声痛呼
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.2.0.0.2, at ,，正对
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.2.0.0.4,", but it ",，但这
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.2.0.0.5.random.0,does no good,无济于事
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.2.0.0.5.random.1,is not afraid of you,根本吓不到它
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.2.0.0.5.random.2,only attacks again,只会招来它新一轮的攻击
+Sorcery2.harpy2.situationContent.monsterLeads.formatStrings.2.0.0.6,. ,。
+Sorcery2.harpy2.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0,<br>The Beggar hears you cry out and covers his ears with his hands.,<br>乞丐听到了你的大喊，用双手死死捂住耳朵。
+Sorcery2.harpy2.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1,<br>The Beggar hears your scream and begins to shake.,<br>乞丐听到了你的惨叫，吓得浑身发抖。
+Sorcery2.harpy2.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.0,"<br>'I smell blood,' calls the Beggar. 'Is it his?'",<br>“我闻到了血腥味，”乞丐大喊。“是它的血吗？”
+Sorcery2.harpy2.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.0,"<br>The Beggar looks up for a moment, from trying to dig a hole in the dust with his fingernails.",<br>乞丐正试图用指甲在尘土里刨个坑出来，他停下动作，抬头看了一眼。
+Sorcery2.harpy2.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0,"<br>'Don't let him get you,' cries the Beggar, unhelpfully.",<br>“别让他抓到你，”乞丐大喊着，但这毫无帮助。
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.cycle.0,Thick black blood,浓稠的黑血
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.cycle.1,Foul blood,腥臭的鲜血
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,fountains,如泉涌般喷出
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,courses,不断流淌
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0,down,，顺着你的利刃滴落
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1,along the length of,，顺着你的利刃一路流下
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.strong.0.0.5, your blade.,。
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,darts,猛窜
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,leaps,腾空跃起
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2,rises sharply,拔高身形
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.3,collapses,轰然瘫倒
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.0,backwards,，向后倒去，
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.1,up and,，向上升起，
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.weak.0.0.5, into the ,撞进了
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.weak.0.0.6.cycle.0,stone above,上方的石壁中
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.weak.0.0.6.cycle.1,steeple,尖塔中
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.weak.0.0.7.sequence.0,", knocking out a fall of rock dust",，震落了一阵石砾粉尘
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.weak.0.0.7.sequence.1,. Masonry tumbles to earth,。砖石瓦砾纷纷滚落到地面
+Sorcery2.harpy2.situationContent.damageCaused.plays.monsterLines.weak.0.0.8,.,。
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.cycle.1,The creature,这怪物
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,screams,尖叫着
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,bellows,怒吼着
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2,croons,低吟着
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3, as it ,
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0,crosses,穿梭于
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1,lances across,疾速掠过
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.2,cuts,切开
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5, the ,高空
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0,sky,高空
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1,air above,上方的半空
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7,.,。
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2.cycle.0,is moving,正在移动
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2.cycle.1,flies,飞翔着
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2.cycle.2,turns,转身回旋
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2.cycle.3,wheels,盘旋着
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.1.0.4.sequence.0,at terrific speed,，带着极其恐怖的速度
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.1.0.4.sequence.1,with unstoppable momentum,，带着势不可挡的动能
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.1.0.4.sequence.2,"high, ready to drop to earth like a stone",，带着高高在上的威势，准备像石头一样砸向地面
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.1.0.4.sequence.3.0.cycle.0,quickly,，带着迅捷的动作
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.1.0.4.sequence.3.0.cycle.1,fast,，带着极快的速度
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.strong.1.0.5,.,。
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,wheels,盘旋着
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,flaps,扑腾着翅膀
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,lifts once more,再次拔高身形
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.3,beats its way,奋力拍打着
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0,up,向上飞去
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.1,upwards,朝上方飞去
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.2,away,飞远
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5,", ",，
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.cycle.0,and,随后
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.cycle.1,but then,但紧接着
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.8.cycle.0.0.cycle.0,turns,转过身来
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.8.cycle.0.0.cycle.1,comes,调转方向
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.8.cycle.0.1, about,
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.8.cycle.1.0,looks down with ,用
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.8.cycle.1.1.cycle.0,beady,小而锐利的
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.8.cycle.1.1.cycle.1,evil,邪恶的
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.8.cycle.1.2, eyes,眼睛俯视着你
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.9,", ready to ",，准备
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.10.cycle.0,strike,发动攻击
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.10.cycle.1,drop down on you,扑杀向你
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.11,. ,。
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.weak.0.0.12.sequence.0,<br>'Look out!' cries the beggar. 'He's going for your head!',<br>“当心！”乞丐大喊道。“他冲着你的头去了！”
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.cycle.0,The creature,这怪物
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.cycle.2,The evil Harpy,这邪恶的鹰身女妖
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,hovers,悬停着
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,hangs in the air,滞留在半空中
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,stays low to the ground,贴地低飞着
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.cycle.0,", just a little out of reach",，刚好超出你的攻击范围
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.cycle.1,", a short way back",，稍微退后了一段距离
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.cycle.2,", a little distance from you",，与你拉开了一点距离
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.cycle.3,", further than your sword-length",，待在长剑够不着的地方
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4,", ",，那双
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5.cycle.0,talons,利爪
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5.cycle.1,claws,爪子
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7.cycle.0,stretched,伸展开来
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7.cycle.1,grasping,猛力抓握
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7.cycle.2,flexing,来回屈伸
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7.cycle.3,scraping the dirt,刮擦着泥地
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7.cycle.4,reaching for your eyes,向着你的双眼探来
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.8,.,。
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,darts away,猛然飞窜
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,moves swiftly,敏捷地挪动
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2,retreats fast,迅速撤退
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3,", ",，
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0.0,up into the ancient ,向上躲进了古老的
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0.1.cycle.0,rafters,横梁中
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0.1.cycle.1,stonework,石头建筑中
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1.0,to ,飞去
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1.1.cycle.0,perch,栖息在
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1.1.cycle.1,settle,停留在
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1.2, on the steeple,尖塔之上
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.2.0,becoming ,在
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.2.1.cycle.0,invisible,刺眼的阳光
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.2.1.cycle.1,hard to see,广阔的天空
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.2.2, against the ,映衬下变得
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.2.3.cycle.0,sun,隐形了
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.2.3.cycle.1,sky,难以看清
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.3.0.cycle.0,far,退到了极远的
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.3.0.cycle.1,well,退到了极远的
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.3.1, out of reach,攻击范围之外
+Sorcery2.harpy2.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5,.,。

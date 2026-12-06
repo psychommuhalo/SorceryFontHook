@@ -1,0 +1,586 @@
+﻿Sorcery1.elvin.weakeningText.enemyWeak,"The Elvin gasps, then giggles manically. You see blood trickling from under his mail shirt.",埃文灵痛苦地急喘一声，随即狂躁地咯咯怪笑起来。你看到鲜血顺着他的锁子甲缓缓淌下。
+Sorcery1.elvin.weakeningText.playerWeak,The Elvin laughs as he sees you stagger and stumble.,看到你踉跄跌撞，埃文灵放声大笑。
+Sorcery1.elvin.failingText.enemyFailing,"'If you kill me, I will haunt your nightmares,' curses the Elvin, who can barely lift his swords.",“如果你杀了我，我就会化作梦魇缠着你，”埃文灵诅咒道，他此刻连剑都快举不起来了。
+Sorcery1.elvin.failingText.playerFailing,"'You must be regretting the day you crossed me!' the Elvin brags as your breath comes short, in ragged fiery bursts.",“你现在一定后悔当初招惹了我！”埃文灵嚣张地叫嚣道。你呼吸急促，每一次喘息都破碎而灼热。
+Sorcery1.elvin.endText.victorious,The Elvin gasps his last as you run him through.,你一剑贯穿了埃文灵的身体，他咽下了最后一口气。
+Sorcery1.elvin.endText.defeated,"You stagger and fall, and the Elvin slices through your throat with a giggle of glee.",你踉跄倒地，埃文灵咯咯笑着，割断了你的喉咙。
+Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.0,"You waste no time, and ",你毫不迟疑，
+Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.1.then,bear down on him,猛地向他冲去
+Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.1.else,rush straight for his throat,直取他的咽喉
+Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.2,. ,。
+Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.3.then,But he is too fast! You feel the metal of his blade sink into your flesh!,可他的动作更快！你感到冰冷的利刃刺入了你的血肉！
+Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.3.else.0.then,He floats quickly up and out of reach.,他迅速漂浮上升，脱离了你的攻击范围。
+Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.3.else.0.else.0,You ,你
+Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.3.else.0.else.1.then,catch him in the side as he turns.,趁他转身时击中了他的侧腹。
+Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.3.else.0.else.1.else,sink your blade in deep.,将利刃深深刺入他的身体。
+Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.0,You ,你朝他胸膛
+Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.1.then,swoop,猛扑
+Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.1.else,lunge,突刺
+Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.2, for his chest ,而去
+Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.3.then,", but the floating creature is too fast for you and he lands the first blow",，但这漂浮的生物动作太快，反而抢先击中了你
+Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.3.else.0,and ,，随后
+Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.3.else.1.then,clash against his defence,重重地撞在他的防御架势上
+Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.3.else.1.else.0,your blade ,你的利刃
+Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.3.else.1.else.1.then,catch him in the side as he turns,趁他转身时划过他的侧腹
+Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.3.else.1.else.1.else,slides in deep.,深深刺入他的体内。
+Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.4,.,。
+Sorcery1.elvin.situationContent.opening.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery1.elvin.situationContent.opening.plays.playerLines.dodge.0.0.1.then,lumber sideways,笨重地侧身挪步
+Sorcery1.elvin.situationContent.opening.plays.playerLines.dodge.0.0.1.else,side-step,侧步闪躲
+Sorcery1.elvin.situationContent.opening.plays.playerLines.dodge.0.0.2, and ,，
+Sorcery1.elvin.situationContent.opening.plays.playerLines.dodge.0.0.3.then.0,and ,并
+Sorcery1.elvin.situationContent.opening.plays.playerLines.dodge.0.0.3.then.1.then,let your shield,架起盾牌
+Sorcery1.elvin.situationContent.opening.plays.playerLines.dodge.0.0.3.then.1.else,turn your sword to,转动长剑
+Sorcery1.elvin.situationContent.opening.plays.playerLines.dodge.0.0.3.then.2, deflect his blow,格挡开了他的攻击
+Sorcery1.elvin.situationContent.opening.plays.playerLines.dodge.0.0.3.else,cut him easily in the side,顺势砍中他的侧身
+Sorcery1.elvin.situationContent.opening.plays.playerLines.dodge.0.0.4,.,。
+Sorcery1.elvin.situationContent.opening.plays.playerLines.defend.0.0.0,You drop into a defensive crouch,你迅速下蹲防御
+Sorcery1.elvin.situationContent.opening.plays.playerLines.defend.0.0.1.then, behind your shield,，缩在盾牌后
+Sorcery1.elvin.situationContent.opening.plays.playerLines.defend.0.0.2.then,", only just in time!",，千钧一发！
+Sorcery1.elvin.situationContent.opening.plays.playerLines.defend.0.0.3.then,. The two of you watch each other patiently.,。你们耐心地对峙着。
+Sorcery1.elvin.situationContent.opening.plays.playerLines.defend.0.0.4.then,.,。
+Sorcery1.elvin.situationContent.opening.plays.monsterLines.strong.0.0.0,"Swinging its two swords in overlapping arcs, he glides forward ",他挥舞双剑划出交叠的弧光，向前滑掠
+Sorcery1.elvin.situationContent.opening.plays.monsterLines.strong.0.0.1.then,and up into the air ,并腾空而起
+Sorcery1.elvin.situationContent.opening.plays.monsterLines.strong.0.0.2,- he is aiming to slice your head clean from its shoulders!,——他是想把你的脑袋从肩膀上干脆地削下来！
+Sorcery1.elvin.situationContent.opening.plays.monsterLines.weak.0.0,"Swinging one sword across and the other up, he glides forward - he is trying to cut you into quarters!",他一剑横扫，一剑上撩，向前滑翔而来——试图将你大卸八块！
+Sorcery1.elvin.situationContent.opening.plays.monsterLines.dodge.0.0,"Gliding forward, he keeps one sword across himself while the other whips out.",他向前滑翔，一柄剑护在胸前，另一柄剑猛然挥出。
+Sorcery1.elvin.situationContent.opening.plays.monsterLines.defend.0.0,"He drops back, using both his skewer-like swords to cover himself.",他向后撤去，架起那对穿刺长钉般的细剑护住全身。
+Sorcery1.elvin.situationContent.opening.formatStrings.0.0.0.0,"'Now I will teach you why the Elvin have such a fearsome reputation,' the creature declares",“这就让你见识一下，埃文灵一族为何威名赫赫，”这生物扬言道
+Sorcery1.elvin.situationContent.opening.formatStrings.0.0.0.1.then,", though you can hear a shake in his voice as he says it",，尽管你能听出他的话语中带着一丝颤抖
+Sorcery1.elvin.situationContent.opening.formatStrings.0.0.0.2,. ,。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0,glides,向你滑翔而来
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1,rushes,冲向你
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.2,charges,猛冲向你
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.3, towards you ,
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.sequence.0,regardless,，不顾一切
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.5,. ,。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.then.0.sequence.0,"He believes his blow will land and when it doesn't, you see his confusion and fear.",他本以为这一击必中，当攻击落空时，你看到了他眼神里的困惑与恐惧。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.then.0.sequence.1,"As the blow bounces off your shield, you see the Elvin realise what he is facing.",当这一击被你的盾牌弹开时，你看出埃文灵终于意识到了他在面对什么样的对手。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.then.0.sequence.2,The shield deflects the blow safely.,盾牌稳稳挡下了这一击。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.0,You ,你
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.0.0.cycle.0,toss,挑开
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.0.0.cycle.1,throw,甩开
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.0.1, his cutting double-swipe ,了他的连环重斩
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.0.2.then,easily,，轻松得如同随手而为
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.0.3," aside, leaving him ",，逼得他
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.0.4.cycle.0,panting,气喘吁吁
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.0.4.cycle.1,breathless,上气不接下气
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.0.then.0.cycle.0,hurry,仓皇逃离
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.0.then.0.cycle.1,rush,匆忙逃离
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.0.else.0.cycle.0,dodge,躲闪着避开
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.0.else.0.cycle.1,scramble,连滚带爬地避开
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.0.else.0.cycle.2,roll,翻滚着避开
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.1, out of the ,他那
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.2.cycle.0,way,利刃挥舞
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.2.cycle.1,path,双刀切割
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.3, of his ,出的
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.4.cycle.0,swinging blade,路径
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.4.cycle.1,slicing blades,轨迹
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.6.cycle.0,in the nick of time,——在千钧一发之际
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.6.cycle.1,at the last moment,——在最后一刻
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.6.cycle.3,at the crucial second,——在那关键的瞬间
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.2,.,。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0.0,"With impish arrogance, ",带着顽童般的傲慢，
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0.2, tries to slice your head from your shoulder,试图削掉你的脑袋
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.0,"Flickering as he moves, ",身形闪烁不定，
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.2, goes for your throat,直取你的咽喉
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.1,. ,。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.then.0.cycle.0,Your shield catches the blow and the Elvin curses.,你用盾牌硬接下这一击，那埃文灵咒骂出声。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.then.0.cycle.1,You deflect the blow with your shield.,你举盾格挡了攻势。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0.0,You ,你
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0.1.cycle.0,flick,轻挑
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0.1.cycle.1,turn,拨转
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0.1.cycle.2,push,推回
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0.1.cycle.3,deflect,架开
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0.2, his ,他的
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0.3.cycle.0,blade,剑锋
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0.3.cycle.1,effort,攻势
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0.5.cycle.0,away,，使其荡开
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0.5.cycle.1,aside,，使其偏离
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0.5.cycle.2,back,，将其逼退
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.1.0,You ,你
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.1.1.cycle.0,dive,扑
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.1.1.cycle.1,leap,跃
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.1.1.cycle.2,jump,跳
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.1.3.cycle.0,behind the nearby rocks,入附近的岩石后
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.1.3.cycle.1,through the shallows,过浅滩
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.1.3.cycle.2,out of the way,向一旁
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.1.5.cycle.0,to evade him,避其锋芒
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.1.5.cycle.1,and the blow goes wide,，这一击因而落空
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.1.5.cycle.2,and the blade sails over your head,，利刃从你头顶掠过
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.1,.,。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0.cycle.0,Shimmering,他闪烁身形
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0.cycle.1,Skimming,他贴地飞掠
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0.cycle.2,Gliding,他滑翔着
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,in close,逼近你
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,up to you,冲到你面前
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.2,within reach,进入你的攻击范围
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,for an instant,，刹那间
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,for a moment,，片刻后
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.2,quickly,，动作无比迅疾，随后
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5,", ",，
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.cycle.0,nicks,划伤
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.cycle.1,catches,击中
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.cycle.2,gashes,割伤
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9, you ,了你
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.0.0,with a ,，剑锋
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.0.1.cycle.0,lightning-fast,快如闪
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.0.1.cycle.1,shining,闪烁寒
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.0.2, blade,光
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11,. ,。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.12.then.0,But ,但
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.12.then.1.cycle.0,it cannot penetrate your shield,这无法穿透你的盾牌
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.12.then.1.cycle.1,your shield keeps you safe,你的盾牌护你周全
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.12.then.2,.,。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.12.else.0.sequence.0,"'I can kill you by finger-widths if you so choose,' he taunts.",“如果你想找死，我可以一寸寸地凌迟你，”他嘲弄道。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.0.0.1, glides back,向后滑去
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.sequence.0,", hovering above the water",，悬浮在水面上
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.sequence.1, across the mud,，掠过泥沼
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.sequence.2,near to his fellows,，靠近他的同伴
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.0.0.3,. ,。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.sequence.0,"'Too afraid to face me?' he goads, despite his own defensive play.",“怕得不敢面对我吗？”尽管自己也在防守，他仍如此激将道。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0,raises,举
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1,lifts,抬
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.1.0.3, his ,起
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.0,twin,他的两把
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.1.0.6.cycle.0,weapons,武器
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.1.0.6.cycle.1,swords,刺剑
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.1.0.7, and ,，
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.1.0.8.cycle.0,waits,严阵以待
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.1.0.8.cycle.1,watches you,注视着你
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.1.0.8.cycle.2,keeps his eyes fixed on you,死死盯着你
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.1.0.9.cycle.1,", defensive",，摆出防御姿态
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.1.0.10,.,。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.2.0.1, hangs back. ,畏缩不前。
+Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.sequence.0,'Now your true cowardice is revealed!' he exclaims.,“你的懦弱本性这就暴露了！”他高声叫嚣。
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.0.0.0,You ,你
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.0,bring,举
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.1,raise,抬
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.0.0.1.then.1, up your shield,起盾牌
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.0.0.1.else.0,drop back ,向后撤退
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.0.0.1.else.1.sequence.0,to the rocks,至岩石旁
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.0.0.1.else.2,", raising your sword to protect your ",，举剑尽力护住
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.0.0.1.else.3.then,enormous frame as best it can,你那庞大的身躯
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.0.0.1.else.3.else,body,身体
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.0.0.2,.  ,。
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.1.0.0,You ,你
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.1.0.1.then,ready your shield once more,再次架好盾牌，与那生物
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.1.0.1.else.0.cycle.0,circle,迂回绕圈
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.1.0.1.else.0.cycle.1,splash through the shallows,涉水穿过浅滩
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.1.0.1.else.1,", away from ",，与
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.1.0.1.else.2.then,tiny,那渺小的
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.1.0.2,. ,拉开距离。
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.1.0.0.0,You ,你
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,stay,保持着
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,remain,维持着
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.1.0.0.3.then.0.cycle.0,hunkered,蜷缩
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.1.0.0.3.then.0.cycle.1,hunched,躬身
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.1.0.0.3.else.0.cycle.0,low,伏低
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.1.0.0.3.else.0.cycle.1,down,压低身子
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.1.0.0.3.else.0.cycle.2,crouched,蹲伏
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.1.0.0.4.then, behind your shield,在盾牌后面
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.1.0.0.5,.  ,的姿势。
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,bide your time,伺机而动
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,wait,静候时机
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2.0.then,pace,在他周围踱步
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2.0.else,circle,绕着他周旋
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2.1, around him,
+Sorcery1.elvin.situationContent.playerDefends.formatStrings.2.0.0.2,.  ,。
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.0.0.then,Stomping,你踏着沉重的步伐
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.0.0.else,Splashing,你涉水
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.0.1," forward through the shallows, you ready",穿过浅滩，蓄起
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.0.0.1, a ,一记
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.0,heavy,沉重
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.1,mighty,强力
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.0.0.3, swing,的挥击
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.0.0.4.sequence.0,", good to cleave him in two!",，足以将他一分为二！
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.0.0.4.sequence.1, for his chest.,，直奔他的胸膛。
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.1.0.0,You ,你
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.0,spin around,回旋转身
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.1,rush forward,猛冲向前
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.1.0.2,", ",，
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.0,bringing,挥动
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.1,flinging,甩出
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.1.0.4, your sword ,长剑
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.1.0.5.cycle.0,backwards across his skull,反手扫向他的头骨
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.1.0.5.cycle.1,upwards to catch him in mid-air,向上撩击，试图在半空中截击他
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.1.0.6,.,。
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.2.0.0.cycle.0.0.then,Thundering,你踏地如雷，猛冲向前
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.2.0.0.cycle.0.0.else,Leaping,你飞身向前
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.2.0.0.cycle.0.1, forward,
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.2.0.0.cycle.1,With a cry,你发出一声怒吼，
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.2.0.1,", you strike with a ",，挥出
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.2.0.2.cycle.0,heavy,沉重
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.2.0.2.cycle.1,strong,强劲
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.2.0.2.cycle.2,mighty,强力
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.2.0.4.cycle.0,downward,的一记下劈
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.2.0.4.cycle.1,sideways,的一记横扫
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.2.0.5, blow.,。
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.0,You ,你
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.1.then.0.sequence.0,"roar a deep, giant's roar, and",发出一声巨人般的低沉咆哮，随即
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.0,aim,进行瞄准
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.1,power,进行蓄力
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.4, a ,，
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.0,savage,野蛮
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.1,cutting,凌厉
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.2,heavy,沉重
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.6, blow at his ,的一击
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.7.random.0,heart,直冲他的心脏
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.7.random.1,chest,直冲他的胸膛
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.8,.,。
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.1.0.0,You ,你向前
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.1.0.1.random.0,leap,跃出
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.1.0.1.random.1,jump,跳起
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.1.0.2," forward, ",，
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.0,cutting,挥剑
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.1,swiping,横刃
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.1.0.4, down ,
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.1.0.5.random.0,through the air,凌空劈下
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.1.0.5.random.1,on him,向他斩落
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.1.0.6,.,。
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.random.0,Hurrying,你急冲
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.random.1,Striking,你猛击
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.random.0,"forward, quickly",向前，迅捷无比
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.random.1,deeply,向前，奋力刺击
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.0.0.3,", you ",，
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.random.0,aim to let his blood,意图要让他血溅当场
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.random.1,go for his heart,直取他的心脏
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.random.2,aim for his midriff,瞄准他的腹部
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.0.0.5,.,。
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,You ,你
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.random.0,sting,刺向
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.random.1,lurch forward,猛扑向
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.1.0.2, for his ,他的
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.0,shoulder,肩膀
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.1,arm,手臂
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.2,groin,裆部
+Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.1.0.4,.,。
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,You catch him wide-open ,趁他
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.sequence.0,and off-balance,立足未稳、露出破绽
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.sequence.1,again,再次露出破绽
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.0.0.2,", and your blade ",，你的利刃
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0,plunges deep,深深刺入他的身体
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1,sinks into his flesh,没入他的血肉
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.0.0.4,. ,。
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.0,He gasps and his almond eyes narrow to slits of pain.,他倒吸一口凉气，杏仁状的眼睛因痛苦而眯成一条缝。
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.1,He cannot take more of this.,他快要撑不住了。
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,His twin swords are ,趁他双剑
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.0,"apart for a blow - so you come in between them and knock him backwards into the water. He shakes himself quickly - clearly Elvin, like cats, do not like to get wet.",分开准备攻击——你从中路切入，将他撞得踉跄倒退落入水中。他迅速甩去水珠——显然埃文灵像猫一样不喜欢沾水。
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.1,"not covering his body. You leap back, and blood follows your blade.",未能护住全身。你抽剑后跃，鲜血随着你的剑锋飞溅。
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,You ,你
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,catch him as,趁
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1,wait until,等到
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.2, he ,他
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0,glides in,滑翔
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,swoops,俯冲
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,close,逼近
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,near,靠近
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6,. He is ,之际果断截击。他被
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.0,knocked,击退
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.1,sent,震飞
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.8, backwards,，
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.9.cycle.0, into the water,落入水中
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.9.cycle.1,", reeling",踉跄后退
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.10,. ,。
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.11.sequence.0,"'A lucky strike!' he whines, but you have scared him.",“走了狗屎运！”他抱怨道，但已经难掩惧色。
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,", but he ",，但他
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.0,has enough balance,身法稳健
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.1,is cautious enough,十分警觉
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2, to ,，
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,turn,转身
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1,catch,接招
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.2,glide up,向上滑翔
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.3,lean back,后仰
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4, and ,并
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.0,deflect,卸去
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.1,rebuff,化解
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.2,knock aside,击开
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6, most of the ,了
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7.cycle.0,force of the,
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.9.cycle.0,blow,这一击
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.9.cycle.1,impact,这冲击
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.9.cycle.2,strike,攻击
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.10,.,的大部分威力。
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,", but he ",，但他
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0,glides,滑翔着
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.1,floats,漂浮着
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.2,shimmers,闪烁着
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0,back,后退
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1,away,退开
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.0.0.4,", ",，
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.sequence.0,"until he is above the middle of the river. You stagger and stumble below your depth before you realise, and the monster laughs.<br>But still, you have drawn a little of his blood.",直到悬停于河心上方。你在意识到中计之前，便踉跄跌撞踏入没顶的深水区，怪物大笑起来。<br>但即便如此，你还是让他流了一点血。
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.sequence.1.0.cycle.0,out of your reach,脱离了你的攻击范围
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.sequence.1.0.cycle.1,where you cannot reach him,到了你够不着的地方
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.sequence.1.1,.,。
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.0.cycle.0,Quickly,他动作迅捷
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.0.cycle.1,Efficiently,他干脆利落
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.0.cycle.2,Moving swiftly,他动作飞快
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.1,", he ",地
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.cycle.0,whips,挥动
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.cycle.1,turns,转动
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.cycle.2,snaps,架起
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.4.cycle.0,those two blades of his,那两把剑
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.4.cycle.1,his twin swords,他的双剑
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.cycle.0,in front of his face,护在脸前
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.cycle.1,up to cover his body,，向上护住身体
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.7, and ,，
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.8.cycle.0,stops your blow,挡下了你的攻击
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.8.cycle.1,your blow is blocked,格挡了你这一击
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.8.cycle.2,you can only catch him the smallest graze,你只在他身上留下一道最轻微的擦伤
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.9,. ,。
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.10.sequence.0,"'I see you are still sleeping,' he teases.",“我看你还没睡醒吧，”他出言嘲讽。
+Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.10.sequence.1,'You make this too easy!' he declares.,“这就想赢我，未免太天真了！”他断言道。
+Sorcery1.elvin.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0,Time to use your might.,是时候展示你的力量了。
+Sorcery1.elvin.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.1,Now you will show him your strength,现在你会让他见识见识你的厉害。
+Sorcery1.elvin.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.0,Enough of this,闹剧该结束了
+Sorcery1.elvin.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.1,You feel a blood-lust upon you,你感到嗜血的欲望涌上心头
+Sorcery1.elvin.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.2,You sense an opening,你捕捉到一丝破绽
+Sorcery1.elvin.situationContent.playerLeads.formatStrings.0.0.0.3,. ,。
+Sorcery1.elvin.situationContent.playerLeads.formatStrings.1.0.0.0,You ,你
+Sorcery1.elvin.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0,show no mercy,毫不留情
+Sorcery1.elvin.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1,attack again,再次进攻
+Sorcery1.elvin.situationContent.playerLeads.formatStrings.1.0.0.2,. ,。
+Sorcery1.elvin.situationContent.playerLeads.formatStrings.1.1.0.0.cycle.0,"You will not die tonight, not here",你绝不会死在今晚，死在这里
+Sorcery1.elvin.situationContent.playerLeads.formatStrings.1.1.0.0.cycle.1,You strike home again,你再次命中目标
+Sorcery1.elvin.situationContent.playerLeads.formatStrings.1.1.0.1,. ,。
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.0,Readying,你蓄力挥出
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.1,Swinging,你挥出
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.1, a ,一记
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.0,heavy,沉重
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.1,massive,威力巨大
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.4.then,slow,却迟缓
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.cycle.0,stroke,的斩击
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.cycle.1,blow,的打击
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.7,", you leave yourself ",，却让自己
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.8.cycle.0,open,门户洞开
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.8.cycle.1,exposed,毫无防备
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.8.cycle.2,in danger,身陷险境
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.9,.,。
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.1.0.0,With your sword up and back you ,你将长剑高举身后，
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.0,are off-balance,失去了平衡
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.1,cannot cover yourself in time,已来不及回防
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.1.0.2,.,。
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.0,Sweeping,你横扫时
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.1,Cutting,你劈砍时
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.2,Slashing,你挥斩时
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.3,Pivoting,你转身时
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.4,Thrusting,你突刺时
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.5,Lashing out,你猛攻时
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.6,Arcing,你弧斩时
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.0,wide,幅度过大
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.1,low,压得过低
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.2,sideways,偏向一侧
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.3, leaves you ,，让你
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.0,open,空门大开
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.1,unprotected,失去掩护
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.2,undefended,毫无防备
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.3,vulnerable,破绽尽露
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.5,.,。
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,lurch forward,猛冲向前
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,strike,试图攻击
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.0,try to ,试图
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.0,slice,使出一记劈斩
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.1,cut,使出一记横削
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.2, him from ,
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.0,the left,，从他的左侧进攻
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.1,the right,，从他的右侧进攻
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.2,above,，从他的上方进攻
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2,", but ",，但
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.0,he is ,他的
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.0,stronger,力量更胜一筹
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.1,more determined,意志更为坚定
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.0,it is ,这一击
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.0,too weak,过于无力
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.1,easily overpowered,被轻易压制
+Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.,。
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,", and he ",，他
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0,glides,向前滑翔
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1,shimmers,闪掠向前
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.2,darts,飞窜而来
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2," forwards, ",，
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0,twin blades slicing together,双剑交错相剪
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1,swords flashing,剑光闪烁
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.0,", ",，
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.1.cycle.0,knocking you back,将你击退
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.1.cycle.1,beating you down,将你打倒
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.1.cycle.2,getting past your sword,绕过你的剑
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.1.cycle.3,striking home,直中要害
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5,.,。
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,", and he ",，而他
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.0,glides,向前滑翔
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.1,shimmers,闪掠向前
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.2,darts,飞窜而来
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2," forwards, ",，
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.0,one blade slashing through the air,一剑破空斩下
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1,cutting sharply,攻势凌厉
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4,.,。
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,He ,他
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.sequence.0,darts through the air and ,凌空突进，
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2,"lands a slight, stinging jab.",刺出轻灵而钻心的一剑。
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,He ,他
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.sequence.0,"giggles, as he",咯咯笑着，
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2, places a quick sword-point on your skin.,用剑尖在你皮肤上飞快地点了一下。
+Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.dodge.2.0,"He nicks you, drawing blood.",他划伤了你，带出一抹血痕。
+Sorcery1.elvin.situationContent.monsterLeads.formatStrings.0.0.0.0,Then ,转瞬之间，
+Sorcery1.elvin.situationContent.monsterLeads.formatStrings.0.0.0.2, gets the upper hand. ,占据了上风。
+Sorcery1.elvin.situationContent.monsterLeads.formatStrings.0.1.0.0,"A moment later, ",片刻之后，
+Sorcery1.elvin.situationContent.monsterLeads.formatStrings.0.1.0.2, has you ,已将你
+Sorcery1.elvin.situationContent.monsterLeads.formatStrings.0.1.0.3.cycle.0,pinned,死死压制
+Sorcery1.elvin.situationContent.monsterLeads.formatStrings.0.1.0.3.cycle.1,on the back foot,逼得连连后退
+Sorcery1.elvin.situationContent.monsterLeads.formatStrings.0.1.0.4,. ,。
+Sorcery1.elvin.situationContent.monsterLeads.formatStrings.1.0.0.0,He ,他
+Sorcery1.elvin.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.0,bests you again,再次压制了你
+Sorcery1.elvin.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.1,keeps coming,攻势不减
+Sorcery1.elvin.situationContent.monsterLeads.formatStrings.1.0.0.2,. ,。
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You ,你
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.0,stagger,踉跄退步
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.1,tumble,狼狈翻滚
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.0.0.2.random.1,", almost falling over a boulder",，险些被一块巨石绊倒
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.0.0.2.random.3,", slipping in the mud",，脚在泥泞中打滑
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.0.0.3,. ,。
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.0.0.4.sequence.0,The Elvin cackles. 'Good of you to entertain us tonight!' he cries.,埃文灵咯咯怪笑。“难为你今晚给我们解闷了！”他大叫道。
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.1.0.0,You are ,一道
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.0,badly bruised at,严重的淤青浮现在
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.1,bleeding from,止不住的血流涌出于
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.1.0.2, the ,你的
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.0,stomach,腹部
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.1,leg,腿部
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.2,arm,手臂
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.3,chest,胸口
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.4,shoulder,肩膀
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.1.0.4,.,。
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.weak.0.0,"You check for blood, but see none.",你检查伤处，却并未见血。
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.weak.1.0,A broken bone? Perhaps not this time.,骨折了吗？这次也许没那么糟。
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.weak.2.0,"You tumble to your feet, and get painfully up.",你踉跄起身，忍着剧痛站直了身体。
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,The wound ,伤口
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0,stings,刺痛
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1,smarts,火辣辣地痛
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.0.0.2, but ,，但
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.0,doesn't bleed,没有流血
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.1,closes fast,迅速愈合
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.0.0.4,.,。
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.1.0.0,A ,只是
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.0,scratch,擦伤
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.1,graze,蹭破皮
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.1.0.2,", only.",而已。
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.defend.0.0,You are safe.,你安然无恙。
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.defend.1.0,The blow does little harm.,这一击并无大碍。
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.defend.2.0.0,You ,你
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.defend.2.0.1.cycle.0,grunt,发出一声闷哼
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.defend.2.0.1.cycle.1,grimace,痛苦地龇牙咧嘴
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.defend.2.0.3.random.0,from the strain,——是用力过猛了
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.defend.2.0.3.random.1,with the effort,——你已经竭尽全力了
+Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.defend.2.0.4,.,。
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,shrieks,发出尖啸
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,screams,发出惨叫
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.2,giggles madly,疯狂地咯咯怪笑
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.strong.0.0.3, as blood ,，鲜血
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0.0,leaks onto ,浸透了
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0.1.cycle.0,his shirt,他的衬衣
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0.1.cycle.1,his tunic leg,他的裤腿
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1,drips onto the surface of the river below him,滴落在下方的河面上
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.strong.0.0.5,.,。
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, is badly ,
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,bruised,已是伤痕累累
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,winded,已是气息奄奄
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2,bleeding,血流不止
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.0.0.3,.,。
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.0,He ,他
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.0,stumbles back onto the grass,跌跌撞撞地退回草地上
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.1,trips over,被绊倒在地
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.2,is pushed back by the blow,被那一击震退
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.2, and ,，
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.0,crawls away,手脚并用地爬开
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.1,pants for a moment,喘息片刻
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.2,spits out a tooth,吐出一颗断牙
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.3,curses you,骂了你一句
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.4, before ,，随即
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.cycle.0,getting up,挣扎爬起
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.cycle.1,standing again,再次站起
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.cycle.2,rising,起身再战
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.6,.,。
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.0.cycle.0,You hear a,只听
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.0.cycle.1,His bones,他的骨头发出
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.0.cycle.2,There is a,空气中传来
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.2.cycle.0,crack,一声脆响，
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.2.cycle.1,whimper,一阵哀鸣，
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.3, as your ,你的
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.4.cycle.0,blade,利刃
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.4.cycle.1,stroke,一击
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.6.cycle.0,hits,正中
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.6.cycle.1,impacts,狠狠砸向
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.6.cycle.2,breaks across,生生砸断了
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.7, his ,他的
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.8.cycle.0,arm,手臂
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.8.cycle.1,back,后背
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.8.cycle.2,leg,腿
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.9,.,。
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.0,yelps,痛呼一声
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.1,grimaces,痛得龇牙
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.2,grunts,闷哼一声
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.3,gasps,倒吸一口凉气
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.random.0,rubs,揉着
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.random.1,squeezes,按着
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.random.2,clutches,紧捂着
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3, his ,他的
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.random.0,arm,手臂
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.random.1,leg,腿部
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.random.2,chest,胸口
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.random.3,skull,脑袋
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.random.4,midriff,腹部
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6.random.0,ruefully,，带着无限的懊恼
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6.random.1,in pain,，带着巨大的痛苦
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.7,.,。
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.then.0.random.0,grimaces,痛苦地龇牙
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.then.0.random.1,grunts in frustration,闷哼一声
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.then.0.random.2,frowns,皱起眉头
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.then.1,. ,。
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.then.2.random.0,You are mocking his pride,你在践踏他的自尊
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.then.2.random.1,", his pride wounded",显然是自尊受创了
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.else.0.random.0,grins,咧嘴一笑
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.else.0.random.1,chuckles,轻声嗤笑
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.else.0.random.2,breathes,长舒一口气
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.else.0.random.3,mutters,咕哝着
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.else.1, with ,，带着
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.else.2.cycle.0,pleasure,一丝愉悦
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.else.2.cycle.1,relief,一丝解脱
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.else.2.cycle.2,glee,一丝窃喜
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.else.4.sequence.0,at escaping mostly unharmed,，庆幸自己几乎毫发无损
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.else.4.sequence.1,", still in one piece",，庆幸自己还没缺胳膊少腿
+Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.3,.,。
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0.0,narrows his thin eyes ,眯起细长的双眼
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0.1.then,up at you,打量着你，
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0.2, for a strong blow,准备发动重击
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,readies himself,做好了准备
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2.0,glides ,滑翔
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2.1.then,higher,至高处
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2.1.else,close to the ground,到贴近地面的位置
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.3,moves low to the earth,伏低身形移动
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.4,tenses his arm for a strong blow,紧绷手臂蓄力重击
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3,.,。
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,"two swords part a little, opening like an alligator's jaws",的双剑微微分开，好似鳄鱼张开的巨颚
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,readies his two swords,双剑架起，严阵以待
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,adjusts his grip,调整握姿
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3,.,。
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,shifts,移动
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,dodges,闪身
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,steps,跨步
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0,left,到了左侧
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1,right,到了右侧
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.2,back,到了后方
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.3,up,到了高处
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,glides,滑翔
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,drifts,飘浮
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3, a little way ,了一段距离，
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0,up into,升入半空
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1,through,穿过空气
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5, the air.,。
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1, glances ,
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0,behind him,回头向身后瞥了一眼
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1,over his shoulder,越过肩膀向后瞥了一眼
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4.sequence.0,to see how close he is to the water,，想确认离水面有多近
+Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.5,.,。

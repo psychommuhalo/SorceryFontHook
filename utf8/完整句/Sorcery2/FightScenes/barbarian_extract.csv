@@ -1,0 +1,385 @@
+﻿Sorcery2.barbarian.weakeningText.enemyWeak,"<br>Anvar staggers, suddenly, crashing into the ropes at the side of the ring. A gasp goes up from the crowd!",<br>安瓦尔突然踉跄退后，猛地撞在擂台边缘的围绳上。人群中顿时爆发出一阵惊呼！
+Sorcery2.barbarian.weakeningText.playerWeak,"<br>Anvar beats his chest and pauses to lift his arms to the crowd, who roar in approval.",<br>安瓦尔用力捶打着胸膛，停下动作向人群高举双臂，引来一阵震耳欲聋的喝彩。
+Sorcery2.barbarian.failingText.enemyFailing,"Anvar grunts with frustration as he turns about twice, and hits the mat. For a moment, you even think he might stay down - but, shaking his stupid head, he picks himself to his feet once more…",安瓦尔气急败坏地闷哼一声，接连转了两圈，轰然倒在垫子上。有那么一瞬间，你甚至以为他起不来了——但他摇了摇那颗愚蠢的脑袋，又一次硬生生地爬了起来……
+Sorcery2.barbarian.failingText.playerFailing,"Your face is drenched with sweat and you can barely see. Anvar is not just wearing you out, but leaving you exhausted!",你的脸庞被汗水浸透，视线一片模糊。安瓦尔不仅在消耗你的体力，更是要把你彻底榨干！
+Sorcery2.barbarian.endText.victorious,"Anvar staggers back, gasping, his face a mess of blood and bruises. Summoning the last ounce of strength in your arms, you ready a final knock-out punch, that sends him back across the mat - and out of the ring!",安瓦尔大口喘息着踉跄后退，满脸鲜血淋漓、青肿不堪。你榨干双臂最后一丝力气，蓄起终结的一击，将他直接轰飞过垫子，砸出擂台之外！
+Sorcery2.barbarian.endText.defeated,"You stagger back, seeing stars, and Anvar swings once more. You spin twice and hit the mat with a horrible crunch…",你踉跄后退，眼冒金星，而安瓦尔再次挥拳砸来。你被打得转了两圈，伴随着令人毛骨悚然的骨裂声，狠狠砸在垫子上……
+Sorcery2.barbarian.situationContent.opening.plays.playerLines.strong.0.0,"The bell rings, and you charge forwards, bellowing 'For Analand!'",钟声敲响，你怒吼着“为了安纳兰！”，猛冲上前！
+Sorcery2.barbarian.situationContent.opening.plays.playerLines.weak.0.0,"The second the bell rings, you leap from the corner of the ring and power forward against Anvar's body.",钟声一响，你便从擂台角落飞身跃出，气势如虹地撞向安瓦尔。
+Sorcery2.barbarian.situationContent.opening.plays.playerLines.dodge.0.0,"You drop your weight and keep your arms open, hoping you have scared Anvar into fighting cautiously.",你压低重心，双臂张开，希望这番架势能威慑安瓦尔，逼他转入守势。
+Sorcery2.barbarian.situationContent.opening.plays.playerLines.defend.0.0,"You drop down into a ready crouch, knees bent, arms wide, ready to react.",你屈膝下蹲，摆出戒备的姿态，双臂大张，蓄势待发。
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.strong.0.0.0,Anvar charges straight ,安瓦尔径直向你
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.strong.0.0.1.then,back,反
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.strong.0.0.2, at you! ,扑来！
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.strong.0.0.3.then,"You meet in a heavy collision of bodies, and everyone in the crowd is surprised when Anvar falls back onto the mat, and you emerge still standing.",你们的身体沉重地撞在一起，令全场观众大跌眼镜的是，安瓦尔跌退回垫子上，而你依然屹立不倒。
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.strong.0.0.3.else.0.then,"You meet in a heavy collision, but the Barbarian knocks the wind out of you and you tumble back onto the mat, breathless.",你们狠狠相撞，但这野蛮人撞散了你的气息，你上气不接下气地跌回垫子上。
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.strong.0.0.3.else.0.else.0.then,"You wait for the last moment, then throw yourself to one side, out of harm's way.",你按兵不动，直到最后一刻才侧身飞扑，躲开了这致命一击。
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.strong.0.0.3.else.0.else.0.else,"He strikes you hard, and you are sent flying backwards into the mat.",他一记重击狠狠砸中你，将你整个人轰飞，仰面砸在垫子上。
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.weak.0.0.0,", as ",，因为
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.weak.0.0.2, lunges at you. ,正向你猛扑过来。
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.weak.0.0.3.then,You deflect the blow with some effort.,你费了些力气才挡下这一击。
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.weak.0.0.4.then,"You step to one side, then trip him to the mat. The crowd cheer, enjoying the spectacle!",你侧身闪躲，随后将他绊倒在垫子上。观众们齐声欢呼，极其享受这场视觉盛宴！
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.dodge.0.0.1, hits out with a lazy swing of its colossal fist. Clearly he thinks you're a light-weight,漫不经心地挥出一记巨拳。很显然，他觉得你是个不堪一击的弱者
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.dodge.0.0.2.then,", and as your blow lands you see the shock register on his features",，而当你的攻击命中时，你看到他脸上闪过一抹震惊的神色
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.defend.0.0.2, drops back and covers his chest defensively,向后退去，架起双臂护住胸前，转为防守态势
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.defend.0.0.3.then,. You circle each other warily.,。你们警惕地绕着对方踱步。
+Sorcery2.barbarian.situationContent.opening.plays.monsterLines.defend.0.0.3.else,", clearly waiting for you to wear yourself out.",，显然是想等你耗尽体力。
+Sorcery2.barbarian.situationContent.opening.formatStrings.0.0.0.1, raises his fists into the air and roars. The crowd roars in return. ,双拳高举向天，爆发出怒吼。人群也报以雷鸣般的欢呼。
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.0,"Your suspicion is well-founded; a moment later, ",你的怀疑十分准确；片刻之后，
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.2," stomps forward with all his weight, knocking you back across the ring.",将全身重量压上向前猛冲，把你撞飞过擂台。
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1,"Anvar pummels you with heavy fists, but you block one, dodge the next, and escape mostly unharmed.",安瓦尔抡起重拳对你一阵猛捶，但你格挡开一拳，躲过下一击，几乎毫发无损地脱身。
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.0,You ,你
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.1.cycle.0,escape,侥幸逃过了
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.1.cycle.1,avoid,成功避开了
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.1.cycle.2,dodge,灵敏躲避了
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.3.cycle.0,most of,大半的
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.5.cycle.0,a,那记
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.5.cycle.1,the Barbarian's,这野蛮人的
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.7.cycle.0,thumping fist,沉重铁拳
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.7.cycle.1,heavy blow,凶猛重击
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.7.cycle.2,attack,狂暴攻势
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.8,.,。
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0,"Anvar is performing for the crowd, making a circuit of the ring, as he comes to knock you down - you dodge the blow when he passes, and he frowns stupidly in annoyance.",安瓦尔为了取悦观众，绕着擂台转了一圈，随即冲来要把你击倒——你趁他擦肩而过时闪开了这一击，他恼羞成怒，愚蠢地皱起眉头。
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.2.cycle.0,thumps hard,抡出重拳
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.2.cycle.1,punches heavily,猛烈轰击
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.3, but you ,，但你
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.4.cycle.0,dodge,机敏地闪躲
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.4.cycle.1,escape,成功地脱身
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.6.cycle.0,most of the blow,，化解了大半攻势
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.6.cycle.1.0.cycle.0,mostly,，几乎
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.6.cycle.1.0.cycle.1,largely,，大体上
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.6.cycle.1.1, unharmed,安然无恙
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.7,.,。
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,tries a weak punch,试探性地挥出一记软绵绵的拳头
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,attempts a body-crunch,试图使出一记碎骨擒抱
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.2,goes to lift you into the air,想要将你一把举到半空
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3,", but you ",，但你
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,duck out of the way,伏身躲过
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,dodge to one side,闪到一旁
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.2,escape his grip,挣脱了他的抓取
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.defend.0.0.1, peer at you in return,也紧盯着你
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.sequence.0, through his floppy fringe,，目光穿过他那乱糟糟的刘海
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.defend.0.0.3,.,。
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0,"makes a grunting noise which is perhaps supposed to be a threat, but stays back",发出闷哼，也许是想以此作为威胁，但却缩在后面没有上前
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1,grumbles like an empty belly,发出一阵像空肚子咕咕叫般的嘟哝
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.defend.1.0.3,.,。
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.0,murmurs but doesn't attack,低声嘟哝着，却并未发动攻击
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.1,waits,正伺机而动
+Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.defend.2.0.3,.,。
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.0.0.0.0,You drop ,你压低重心
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,into a defensive crouch,，摆出防御的下蹲姿态
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,"back, defensively",向后退去，转入防守
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.2,your weight and watch Anvar closely,，死死盯着安瓦尔的一举一动
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.0.0.0.2,. ,。
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.1.0.0.0,You ,你
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,stay,保持着
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,keep,维持着
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0,low,低矮的姿势
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.1,down,下蹲的防守
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.2,back,后退的距离
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.1.0.0.4,. ,。
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你绕着
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,move,擂台
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,circle,竞技场
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.2.0.0.2, around the ,不断
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0,ring,移动
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.1,arena,绕圈
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.2.0.0.4,", ",，
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.0,trying to keep distance between you and,试图拉开距离以防备
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.1,staying away from,远远地避开
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.2,keeping out of reach of,游走于攻击范围之外以躲避
+Sorcery2.barbarian.situationContent.playerDefends.formatStrings.2.0.0.8,. ,。
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.0,Readying,你蓄力
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.1,Preparing,你酝酿
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.2,Mustering,你积蓄
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.1, a ,一记
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.0,forceful,强力的
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.1,heavy,沉重的
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.2,lumberjack,开山裂石般的
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.0,blow,打击
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.1,swing,挥击
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.5,", you ",，
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0,hurtle,猛冲
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.1,charge,冲锋
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.2,lunge,冲刺
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.0,forwards,向前
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.1,for your opponent,向对手而去
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.2.0,at ,向
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.9,.,。
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.0,Moving ,你动作
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0,swiftly,迅捷
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1,quickly,飞快
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.2,efficiently,利落
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.2,", you ",，
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0,aim,瞄准
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.1,go,杀向
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.2,thrust,猛击
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.0,a straight ,，顺势发出一记笔直的
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.1.cycle.0,lunge,前扑
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.1.cycle.1,punch,冲拳
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.1.cycle.2,thrust,直刺
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.6, for his ,，直取他的
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.0,midriff,腹部
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.1,temple,太阳穴
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.2,chest,胸口
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.3,throat,咽喉
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.8,.,。
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,chase,追击
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,swing for,狠狠挥向
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.2,punish,痛击
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,the Barbarian,这野蛮人
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,Anvar,安瓦尔
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.dodge.0.0.4, with a ,，给他来了一记
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0,passing blow,擦身而过的利刃斩击
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1,low cut,下段斩击
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.2,light blow,轻巧的打击
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.dodge.0.0.6.sequence.1,", hoping to make him waste his energy in blocking you",，希望能借此让他白费力气来格挡你的攻击
+Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.dodge.0.0.7,.,。
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.cycle.0,"is wide open, arms raised",双臂高举，空门大开
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.cycle.1,has left himself open,露出了破绽
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.cycle.2,is running back for a body-blow,正后退着蓄力准备打出一记重拳
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.0,", and cannot defend himself",，已无力回防
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.0.0.4,.,。
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,You ,你们在一次
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.0,meet,猛烈碰撞
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.1,collide,拳脚互换
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.2, in a ,中
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.0,mighty clash,正面相遇
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.1,exchange of blows,狠狠相撞
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.4,", but ",，但
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0.0,you ,你
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0.1.cycle.0,manage to force,设法架开了
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0.1.cycle.1,push,一把推开了
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0.2, his ,他的
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0.3.cycle.0,fists,双拳
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0.3.cycle.1,weight,沉重身躯
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0.4, aside,到一旁
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.1,come off the victor,你成了最终的赢家
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.6,.,。
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", as ",，此时
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0,swings,挥拳砸来
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,levels a punch,平抡出一拳
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.0.0.4, for your head.,，砸向你的脑袋。
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.1.0.0,", as ",，此时
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.0,stomps and batters the ground,重踏并猛捶着地面
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.1,tries to ram you with his nipples,试图用他那坚硬的乳头撞击你
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.1.0.4,.,。
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.2.0.0,", as ",，此时
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.2.0.3.cycle.0,swings,挥舞着双臂
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.2.0.3.cycle.1,punches,砸下重拳
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.2.0.5.sequence.0,like a threshing machine,，姿态宛如疯狂的打谷机
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.2.0.5.sequence.1,hard,，力道极其凶狠
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.2.0.6,.,。
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0,"turns away, as though confused as to exactly where you are. Perhaps he cannot see past his fringe after all.",转过身去，似乎对你的确切位置感到很迷茫。也许他那长刘海真的挡住了视线。
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1,tries to dodge.,试图闪躲。
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2,turns his thick back to absorb the blow.,转过厚实的后背硬扛下这一击。
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.3,is winded!,被打得喘不过气来！
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.4,is bruised!,被打得青一块紫一块！
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.5,staggers to its knees!,踉跄着跪倒在地！
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.0,blocks your blow,挡住了你的攻击
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.1.0,drops into a defensive crouch,迅速压低重心转入防守下蹲
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.1.1.sequence.0,", moving with more speed than you'd expect",，其动作之快远超你的预料
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.2,deflects your fists,拨开了你的拳头
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.3,reacts defensively,做出防御姿态
+Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.defend.0.0.3,.,。
+Sorcery2.barbarian.situationContent.playerLeads.formatStrings.1.0.0.0,You ,你再次
+Sorcery2.barbarian.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0,strike,出击
+Sorcery2.barbarian.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1,lunge forwards,向前猛扑
+Sorcery2.barbarian.situationContent.playerLeads.formatStrings.1.0.0.2, again. ,。
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,You ,你
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,charge,冲锋着
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,rush,飞奔着
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.2,stomp,重踏着
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.3,push,推进着
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,forward,向前
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,across the ring,穿过擂台
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,", closing the gap",，拉近距离
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.4,", trying to ",，试图
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.0.0,grab ,擒住
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.0.2," full weight, and hurl him from the ring",庞大的身躯，将他直接丢出擂台
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.1,punch Anvar's teeth out,把安瓦尔的牙齿打飞
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.2,wind the Barbarian,打散这野蛮人的气息
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.3,take the Barbarian by surprise,杀这野蛮人一个措手不及
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,.,。
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,You ,你
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,try,试着打出
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1,throw,挥出
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.2,swing,抡出
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.3,attempt,企图使出
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, a ,一记
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.0,weighty,势大力沉的
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.1,heavy,无比沉重的
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.2,hard,刚猛的
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.0,punch,重拳
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.1,blow,打击
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.2,hit,狠击
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.6,.,。
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,attempt,试图
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,risk,冒险使出
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2,try,尝试
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2, a ,一记
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0,defensive,防御性的
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1,minimal,试探性的
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.2,low-force,力量极轻的
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.0,strike,打击
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.1,attack,攻势
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.2,punch,出拳
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.cycle.3,throw,摔投
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6,", ",，
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.cycle.0,hoping,希望能
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.cycle.1,trying,设法
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8, to ,
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.cycle.0,catch,乘
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.cycle.1,get,趁
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.13.cycle.0,off-guard,不备时出击
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.13.cycle.1,by surprise,毫无防备时突袭
+Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.14,.,。
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,But Anvar's ,但安瓦尔的
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0,own thump,反手痛击
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1,response,回击
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.2,swing,挥拳
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2, is ,显得
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0,a heavy one,异常沉重
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1,strong and devastating,凶狠而具有毁灭性
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.2,tough,极其强悍
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4,. You are thrown ,。你被狠狠砸
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0,to the floor,倒在地板上
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.1,heavily into the ropes,在围绳上
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.2,to the mat,在垫子上
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.3, to your knees,得跪倒在地
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6,. The crowd ,。观众们
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.cycle.0,gasps and cheers,倒吸一口凉气后大声欢呼
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.cycle.1,applaud and whoop,疯狂鼓掌喝彩
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7.cycle.2,engage in a flurry of betting,开始新一轮的疯狂下注
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8,.,。
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0,But Anvar attacks with ,但安瓦尔用尽了
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.0,all his,他所有的
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.1,full,全部
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2," strength, ",力气发动攻击，
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.0,pounding your head on both sides,双拳猛烈夹击你的头部
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1.0,punching you in the ,一记重拳狠狠砸中你的
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1.1.cycle.0,nose,鼻子
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1.1.cycle.1,belly,腹部
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1.1.cycle.2,lungs,肺部
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4,.,。
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,But ,但
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.0,grabs you,一把揪住你
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1,closes fast,迅速逼近
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.2,rushes over,猛冲过来
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.3,moves across the ring,大步穿过擂台
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4, and ,，随后一记
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.0,knees,膝撞
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.1,thumps,重击
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.2,swings an upper-cut,上勾拳
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6, you in the ,狠狠打在你的
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0,midriff,腹部
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1,groin,裆部
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8,", ",，
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.0,knocking the wind from your chest,让你瞬间岔气
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.1,sending you reeling,将你打得踉跄倒退
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10,.,。
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.1.0.0,But ,但
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.1.0.2," head-butts you, ",一记头槌砸中你，
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3.cycle.0,hard,极其凶狠
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3.cycle.1,making your head spin,让你一阵头晕目眩
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.sequence.0,". His long, floppy hair momentarily blinds you as well",。他那松松垮垮的长发也瞬间遮蔽了你的视线
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.1.0.5,.,。
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,But ,但
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2, makes a ,使出一记
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.0,light,轻巧的
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.1,quick,迅如闪电的
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.2,low,伏低的
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.0,attack,攻击
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1,swing,挥击
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.2,punch,出拳
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6, that knocks you back.,，将你直接击退。
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,But ,但
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2, own ,的
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.0,punch,重拳
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.1,attack,攻势
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.2,swing,挥击
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4, leaves you ,同样让你
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.cycle.0,breathless,喘不过气
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.cycle.1,bruised,浑身淤青
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.cycle.2,reeling,满地踉跄
+Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6,.,。
+Sorcery2.barbarian.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0,<br>The Fightmaster emits a loud groan. 'Our Challenger took that one hard!' he declares.,<br>搏击主持人发出一声响亮的惊叹。“我们的挑战者结结实实地吃下了这一击！”他大喊道。
+Sorcery2.barbarian.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.0,<br>The Fightmaster applauds. 'Let's hear it for our Challenger!' he cries.,<br>搏击主持人鼓起掌来。“让我们为挑战者欢呼吧！”他高呼。
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,beats,用力捶打
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,batters at,连续猛击
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2,thumps,狂捶
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3, his ,自己
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.sequence.0.0.cycle.0,huge,巨大的
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.sequence.0.0.cycle.1,stacked,结实的
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.sequence.1.0,"broad, ",宽阔且
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.sequence.1.1.cycle.0,rippling,青筋暴起的
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.sequence.1.1.cycle.1,muscled,肌肉贲张的
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0,chest,胸膛
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1,head,脑袋
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7, and ,，并发出
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.cycle.0,roars,怒吼
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.cycle.1,bellows,咆哮
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.9,.,。
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0,The crowd ,观众们
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.0,are ,正
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.0,spurring on,高声助威支持
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.1,harassing,大肆起哄挑衅
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.2.0,clearly ,显然
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.2.1.cycle.0,betting,下注支持
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.2.1.cycle.1,behind,全力力挺
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.2.2, on,着
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.3.cycle.0,Anvar,安瓦尔
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.3.cycle.1,the Barbarian,这野蛮人
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.1.0.cycle.0,firmly against,一边倒地抵制
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.1.0.cycle.1,shouting against,大声喝倒彩来反对
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.1.1, you,你
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2,. ,。
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.0.0,'Take ,“干掉
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.0.1.then,her,她
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.0.1.else,him,他
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.0.2, down!' someone calls.,！”有人喊道。
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.1.0,'Smash ,“把
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.1.1.then,her,她
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.1.1.else,his,他
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.1.2, face in!' one calls out.,的脸砸烂！”一个人高呼。
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.2,'Let's see some broken bones!' cries a voice.,“让我们看看骨头断裂的样子！”一个声音狂热地叫喊。
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0.0.cycle.0,steps,大步
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0.0.cycle.1,edges,小心翼翼地
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0.1, backwards,向后退去
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.0.cycle.0,moves,移动着
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.0.cycle.1,edges,缓缓
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.0.cycle.2,shifts,挪动着
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.1, away,拉开距离
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,retreats,开始撤退
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0,across the ring,横穿擂台
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.0,", putting space between you.",，与你拉开了空间。
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.1,", towards the other corner.",，退向了另一个角落。
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.2.0,. ,。
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.2.1.cycle.0,Is he afraid?,难道他在害怕？
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.2.1.cycle.1,You have him on the back foot.,你已经逼得他节节败退。
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1, is ,正
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.0,holding,按兵
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.1,hanging,停滞
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.1, back,不动
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,hovering slightly,小幅地游走徘徊
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.0,clearly thinking ,明显在
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.1.sequence.0,for all he is worth,绞尽脑汁地
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3,. ,思考对策。
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.sequence.0,Someone in the crowd is shouting advice. 'Body-blow time!',人群中有人在大声支招：“该打身子了！”
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.sequence.1,"The crowd are now behind you, spurring you on!",观众们现在全倒向你这边，为你加油打气！
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.sequence.2,'Head-butt! Head-butt!' chant the crowd.,“头槌！头槌！”人群齐声高呼。
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.0,Anvar,安瓦尔
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.cycle.1,The Barbarian,这野蛮人
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.0,pauses,顿了顿
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.1,takes a moment,花了一点时间
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.cycle.2,stops for a moment,停顿了片刻
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.3, to ,，以便
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.0,wave to his fans in the crowd,向人群中的粉丝挥手致意
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.1,to pull back his hair,向后撩起他的头发
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.2,to adjust his loincloth,整理一下自己的遮羞布
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.4.cycle.3,to show his biceps to the audience,向观众展示他的二头肌
+Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.5,.,。

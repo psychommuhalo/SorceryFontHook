@@ -1,0 +1,1570 @@
+[
+  {
+    "key": "\"Vik for First Noble!\"",
+    "original": "\"Vik for First Noble!\"",
+    "translation": "“维克统领卡雷！”",
+    "stage": 3,
+    "context": "例句：\"Vik for First Noble!\"\n完整句子：\"Vik for First Noble!\"\n上文：\n下文："
+  },
+  {
+    "key": "\"Vik for First Noble!\"_resultText",
+    "original": "The inhabitants of Kharé are greeting each other with a slogan: 'Vik for First Noble!'",
+    "translation": "卡雷的居民们正用一句口号互相问候：“维克统领卡雷！”",
+    "stage": 3,
+    "context": "例句：The inhabitants of Kharé are greeting each other with a slogan: 'Vik for First Noble!'\n完整句子：The inhabitants of Kharé are greeting each other with a slogan: 'Vik for First Noble!'\n上文：\n下文："
+  },
+  {
+    "key": "A Giant's Tooth",
+    "original": "A Giant's Tooth",
+    "translation": "一颗巨人牙齿",
+    "stage": 3,
+    "context": "例句：A Giant's Tooth\n完整句子：A Giant's Tooth\n上文：\n下文："
+  },
+  {
+    "key": "A Giant's Tooth_plural",
+    "original": "Giants' Teeth",
+    "translation": "颗巨人牙齿",
+    "stage": 3,
+    "context": "例句：Giants' Teeth\n完整句子：Giants' Teeth\n上文：\n下文："
+  },
+  {
+    "key": "A Goblin's Tooth",
+    "original": "A Goblin's Tooth",
+    "translation": "一颗地精牙齿",
+    "stage": 3,
+    "context": "例句：A Goblin's Tooth\n完整句子：A Goblin's Tooth\n上文：\n下文："
+  },
+  {
+    "key": "A Goblin's Tooth_plural",
+    "original": "Goblins' Teeth",
+    "translation": "颗地精牙齿",
+    "stage": 3,
+    "context": "例句：Goblins' Teeth\n完整句子：Goblins' Teeth\n上文：\n下文："
+  },
+  {
+    "key": "A Priest May Know...",
+    "original": "A Priest May Know...",
+    "translation": "一位祭司可能有线索……",
+    "stage": 1,
+    "context": "例句：A Priest May Know...\n完整句子：A Priest May Know...\n上文：\n下文："
+  },
+  {
+    "key": "A Priest May Know..._resultText",
+    "original": "The Priest in Lower Kharé might be able to help you find the spell-lines to the Gate.",
+    "translation": "卡雷下城区的祭司也许能帮你找到通往大门的咒文",
+    "stage": 1,
+    "context": "例句：The Priest in Lower Kharé might be able to help you find the spell-lines to the Gate.\n完整句子：The Priest in Lower Kharé might be able to help you find the spell-lines to the Gate.\n上文：\n下文："
+  },
+  {
+    "key": "A Snattacat's Tooth",
+    "original": "A Snattacat's Tooth",
+    "translation": "一颗斯纳塔猫兽的牙齿",
+    "stage": 5,
+    "context": "例句：A Snattacat's Tooth\n完整句子：A Snattacat's Tooth\n上文：\n下文："
+  },
+  {
+    "key": "A Snattacat's Tooth_plural",
+    "original": "Snattacats' Teeth",
+    "translation": "颗斯纳塔猫兽的牙齿",
+    "stage": 5,
+    "context": "例句：Snattacats' Teeth\n完整句子：Snattacats' Teeth\n上文：\n下文："
+  },
+  {
+    "key": "A pebble",
+    "original": "A pebble",
+    "translation": "一颗鹅卵石",
+    "stage": 5,
+    "context": "例句：A pebble\n完整句子：A pebble\n上文：\n下文："
+  },
+  {
+    "key": "A pebble_plural",
+    "original": "pebbles",
+    "translation": "颗鹅卵石",
+    "stage": 5,
+    "context": "例句：pebbles\n完整句子：pebbles\n上文：\n下文："
+  },
+  {
+    "key": "An Ape's Tooth",
+    "original": "An Ape's Tooth",
+    "translation": "一颗猿猴牙齿",
+    "stage": 5,
+    "context": "例句：An Ape's Tooth\n完整句子：An Ape's Tooth\n上文：\n下文："
+  },
+  {
+    "key": "An Ape's Tooth_plural",
+    "original": "Apes' Teeth",
+    "translation": "颗猿猴牙齿",
+    "stage": 5,
+    "context": "例句：Apes' Teeth\n完整句子：Apes' Teeth\n上文：\n下文："
+  },
+  {
+    "key": "An apple",
+    "original": "An apple",
+    "translation": "一个苹果",
+    "stage": 5,
+    "context": "例句：An apple\n完整句子：An apple\n上文：\n下文："
+  },
+  {
+    "key": "An apple_plural",
+    "original": "apples",
+    "translation": "个苹果",
+    "stage": 5,
+    "context": "例句：apples\n完整句子：apples\n上文：\n下文："
+  },
+  {
+    "key": "Armband (+1)",
+    "original": "Armband (+1)",
+    "translation": "臂环 (+1)",
+    "stage": 5,
+    "context": "例句：Armband (+1)\n完整句子：Armband (+1)\n上文：\n下文："
+  },
+  {
+    "key": "Armoured Wolves...",
+    "original": "Armoured Wolves...",
+    "translation": "穿着装甲的恶狼…",
+    "stage": 1,
+    "context": "例句：Armoured Wolves...\n完整句子：Armoured Wolves...\n上文：\n下文："
+  },
+  {
+    "key": "Armoured Wolves..._resultText",
+    "original": "Werewolves, trapped in their lupine form by magical plate armour, are stalking the city at night...",
+    "translation": "狼人们被魔法板甲困在狼形态中，在深夜的城市里潜行……",
+    "stage": 1,
+    "context": "例句：Werewolves, trapped in their lupine form by magical plate armour, are stalking the city at night...\n完整句子：Werewolves, trapped in their lupine form by magical plate armour, are stalking the city at night...\n上文：\n下文："
+  },
+  {
+    "key": "Badge of the Seventh Noble",
+    "original": "Badge of the Seventh Noble",
+    "translation": "第七贵族的徽章",
+    "stage": 1,
+    "context": "例句：Badge of the Seventh Noble\n完整句子：Badge of the Seventh Noble\n上文：\n下文："
+  },
+  {
+    "key": "Bamboo Flute",
+    "original": "Bamboo Flute",
+    "translation": "竹笛",
+    "stage": 5,
+    "context": "例句：Bamboo Flute\n完整句子：Bamboo Flute\n上文：\n下文："
+  },
+  {
+    "key": "Beeswax",
+    "original": "Beeswax",
+    "translation": "蜂蜡",
+    "stage": 5,
+    "context": "例句：Beeswax\n完整句子：Beeswax\n上文：\n下文："
+  },
+  {
+    "key": "Beeswax_plural",
+    "original": "quantities of beeswax",
+    "translation": "块蜂蜡",
+    "stage": 5,
+    "context": "例句：quantities of beeswax\n完整句子：quantities of beeswax\n上文：\n下文："
+  },
+  {
+    "key": "Black Facemask",
+    "original": "Black Facemask",
+    "translation": "黑色面具",
+    "stage": 5,
+    "context": "例句：Black Facemask\n完整句子：Black Facemask\n上文：\n下文："
+  },
+  {
+    "key": "Blimberry juice",
+    "original": "Blimberry juice",
+    "translation": "布林莓汁",
+    "stage": 5,
+    "context": "例句：Blimberry juice\n完整句子：Blimberry juice\n上文：\n下文："
+  },
+  {
+    "key": "Blimberry juice_plural",
+    "original": "doses of Blimberry juice",
+    "translation": "瓶布林莓汁",
+    "stage": 5,
+    "context": "例句：doses of Blimberry juice\n完整句子：doses of Blimberry juice\n上文：\n下文："
+  },
+  {
+    "key": "Bomba fruit",
+    "original": "Bomba fruit",
+    "translation": "邦巴果",
+    "stage": 5,
+    "context": "例句：Bomba fruit\n完整句子：Bomba fruit\n上文：\n下文："
+  },
+  {
+    "key": "Borrinskin Boots",
+    "original": "Borrinskin Boots",
+    "translation": "博林兽皮靴",
+    "stage": 5,
+    "context": "例句：Borrinskin Boots\n完整句子：Borrinskin Boots\n上文：\n下文："
+  },
+  {
+    "key": "Bow and Silver Arrows",
+    "original": "Bow and Silver Arrows",
+    "translation": "弓与银箭",
+    "stage": 1,
+    "context": "例句：Bow and Silver Arrows\n完整句子：Bow and Silver Arrows\n上文：\n下文："
+  },
+  {
+    "key": "Bracelet of Bone",
+    "original": "Bracelet of Bone",
+    "translation": "骨环",
+    "stage": 5,
+    "context": "例句：Bracelet of Bone\n完整句子：Bracelet of Bone\n上文：\n下文："
+  },
+  {
+    "key": "Broadsword (+1)",
+    "original": "Broadsword (+1)",
+    "translation": "阔剑 (+1)",
+    "stage": 5,
+    "context": "例句：Broadsword (+1)\n完整句子：Broadsword (+1)\n上文：\n下文："
+  },
+  {
+    "key": "Burnt Wooden Mask",
+    "original": "Burnt Wooden Mask",
+    "translation": "烧焦的木质面具",
+    "stage": 1,
+    "context": "例句：Burnt Wooden Mask\n完整句子：Burnt Wooden Mask\n上文：\n下文："
+  },
+  {
+    "key": "Carved Axe-head",
+    "original": "Carved Axe-head",
+    "translation": "雕花斧头",
+    "stage": 5,
+    "context": "例句：Carved Axe-head\n完整句子：Carved Axe-head\n上文：\n下文："
+  },
+  {
+    "key": "Carved Axe-head_resultText",
+    "original": "‘This axe was crafted in the Year of the Ox for Glandragor the Protector. Its powers may be realised only by its owner.’",
+    "translation": "“此斧铸于牛之年，献予守护者格兰德拉戈尔。其威能唯有其主方能唤醒。”",
+    "stage": 5,
+    "context": "例句：‘This axe was crafted in the Year of the Ox for Glandragor the Protector. Its powers may be realised only by its owner.’\n完整句子：‘This axe was crafted in the Year of the Ox for Glandragor the Protector. Its powers may be realised only by its owner.’\n上文：\n下文："
+  },
+  {
+    "key": "Chainmail Gauntlet (?)",
+    "original": "Chainmail Gauntlet (?)",
+    "translation": "链甲护手 (?)",
+    "stage": 3,
+    "context": "例句：Chainmail Gauntlet (?)\n完整句子：Chainmail Gauntlet (?)\n上文：\n下文："
+  },
+  {
+    "key": "Cloth Skullcap",
+    "original": "Cloth Skullcap",
+    "translation": "布制圆顶帽",
+    "stage": 5,
+    "context": "例句：Cloth Skullcap\n完整句子：Cloth Skullcap\n上文：\n下文："
+  },
+  {
+    "key": "Compass",
+    "original": "Compass",
+    "translation": "指南针",
+    "stage": 3,
+    "context": "例句：Compass\n完整句子：Compass\n上文：\n下文："
+  },
+  {
+    "key": "Copper Key",
+    "original": "Copper Key",
+    "translation": "铜钥匙",
+    "stage": 5,
+    "context": "例句：Copper Key\n完整句子：Copper Key\n上文：\n下文："
+  },
+  {
+    "key": "Courga's Left Eye...",
+    "original": "Courga's Left Eye...",
+    "translation": "库尔嘉的左眼……",
+    "stage": 3,
+    "context": "例句：Courga's Left Eye...\n完整句子：Courga's Left Eye...\n上文：\n下文："
+  },
+  {
+    "key": "Courga's Left Eye..._resultText",
+    "original": "The ritual of Courga begins with the left eye...",
+    "translation": "库尔嘉的仪式从左眼开始……",
+    "stage": 3,
+    "context": "例句：The ritual of Courga begins with the left eye...\n完整句子：The ritual of Courga begins with the left eye...\n上文：\n下文："
+  },
+  {
+    "key": "Courga's Three Eyes",
+    "original": "Courga's Three Eyes",
+    "translation": "库尔嘉的三只眼",
+    "stage": 3,
+    "context": "例句：Courga's Three Eyes\n完整句子：Courga's Three Eyes\n上文：\n下文："
+  },
+  {
+    "key": "Courga's Three Eyes_resultText",
+    "original": "The ritual of Courga involves his three eyes: the left eye, right eye, and the third eye in his forehead.",
+    "translation": "库尔嘉的仪式涉及他的三只眼睛：左眼、右眼和额头上的第三只眼",
+    "stage": 1,
+    "context": "例句：The ritual of Courga involves his three eyes: the left eye, right eye, and the third eye in his forehead.\n完整句子：The ritual of Courga involves his three eyes: the left eye, right eye, and the third eye in his forehead.\n上文：\n下文："
+  },
+  {
+    "key": "Earring",
+    "original": "Earring",
+    "translation": "耳环",
+    "stage": 5,
+    "context": "例句：Earring\n完整句子：Earring\n上文：\n下文："
+  },
+  {
+    "key": "Emerald",
+    "original": "Emerald",
+    "translation": "绿宝石",
+    "stage": 5,
+    "context": "例句：Emerald\n完整句子：Emerald\n上文：\n下文："
+  },
+  {
+    "key": "Emerald_plural",
+    "original": "Emeralds",
+    "translation": "块绿宝石",
+    "stage": 5,
+    "context": "例句：Emeralds\n完整句子：Emeralds\n上文：\n下文："
+  },
+  {
+    "key": "Essence of Bark",
+    "original": "Essence of Bark",
+    "translation": "树皮精华",
+    "stage": 1,
+    "context": "例句：Essence of Bark\n完整句子：Essence of Bark\n上文：\n下文："
+  },
+  {
+    "key": "Essence of Bark_plural",
+    "original": "Bottles of Bark Essence",
+    "translation": "瓶装树皮精华",
+    "stage": 1,
+    "context": "例句：Bottles of Bark Essence\n完整句子：Bottles of Bark Essence\n上文：\n下文："
+  },
+  {
+    "key": "Fifth Noble Shinva",
+    "original": "Fifth Noble Shinva",
+    "translation": "第五贵族施瓦",
+    "stage": 3,
+    "context": "例句：Fifth Noble Shinva\n完整句子：Fifth Noble Shinva\n上文：\n下文："
+  },
+  {
+    "key": "Fifth Noble Shinva is Dead",
+    "original": "Fifth Noble Shinva is Dead",
+    "translation": "第五贵族施瓦已经逝去",
+    "stage": 1,
+    "context": "例句：Fifth Noble Shinva is Dead\n完整句子：Fifth Noble Shinva is Dead\n上文：\n下文："
+  },
+  {
+    "key": "Fifth Noble Shinva is Dead_resultText",
+    "original": "Lord Shinva is the Fifth Noble of Kharé, but he is dead and buried in the Necropolis of Kharé, where his ghost still haunts.",
+    "translation": "领主施瓦是卡雷的第五贵族，他已长眠于卡雷的安息之地，而他的鬼魂至今依旧在其间作祟",
+    "stage": 1,
+    "context": "例句：Lord Shinva is the Fifth Noble of Kharé, but he is dead and buried in the Necropolis of Kharé, where his ghost still haunts.\n完整句子：Lord Shinva is the Fifth Noble of Kharé, but he is dead and buried in the Necropolis of Kharé, where his ghost still haunts.\n上文：\n下文："
+  },
+  {
+    "key": "Fifth Noble Shinva_resultText",
+    "original": "Lord Shinva is the Fifth Noble of Kharé.",
+    "translation": "领主施瓦是卡雷的第五贵族",
+    "stage": 3,
+    "context": "例句：Lord Shinva is the Fifth Noble of Kharé.\n完整句子：Lord Shinva is the Fifth Noble of Kharé.\n上文：\n下文："
+  },
+  {
+    "key": "Fire of Danger",
+    "original": "Fire of Danger",
+    "translation": "灾厄之火",
+    "stage": 1,
+    "context": "例句：Fire of Danger\n完整句子：Fire of Danger\n上文：\n下文："
+  },
+  {
+    "key": "Fire of Danger_resultText",
+    "original": "It is a small box that contains a fire that will consume pure Danger when lit.",
+    "translation": "一个封着一团火焰的小盒子，点燃后将会吞噬纯粹的灾厄",
+    "stage": 1,
+    "context": "例句：It is a small box that contains a fire that will consume pure Danger when lit.\n完整句子：It is a small box that contains a fire that will consume pure Danger when lit.\n上文：\n下文："
+  },
+  {
+    "key": "First Noble Sansas",
+    "original": "First Noble Sansas",
+    "translation": "首席贵族桑萨斯",
+    "stage": 3,
+    "context": "例句：First Noble Sansas\n完整句子：First Noble Sansas\n上文：\n下文："
+  },
+  {
+    "key": "First Noble Sansas Knows",
+    "original": "First Noble Sansas Knows",
+    "translation": "首席贵族桑萨斯知晓",
+    "stage": 2,
+    "context": "例句：First Noble Sansas Knows\n完整句子：First Noble Sansas Knows\n上文：\n下文："
+  },
+  {
+    "key": "First Noble Sansas Knows_resultText",
+    "original": "Lord Sansas is the First Noble of Kharé, and only he knows the full spell to open the North Gate of the Cityport.",
+    "translation": "领主桑萨斯是卡雷的首席贵族，唯有他知晓开启城港北门的完整咒语",
+    "stage": 1,
+    "context": "例句：Lord Sansas is the First Noble of Kharé, and only he knows the full spell to open the North Gate of the Cityport.\n完整句子：Lord Sansas is the First Noble of Kharé, and only he knows the full spell to open the North Gate of the Cityport.\n上文：\n下文："
+  },
+  {
+    "key": "First Noble Sansas_resultText",
+    "original": "Lord Sansas is the First Noble of Kharé.",
+    "translation": "领主桑萨斯是卡雷的首席贵族",
+    "stage": 3,
+    "context": "例句：Lord Sansas is the First Noble of Kharé.\n完整句子：Lord Sansas is the First Noble of Kharé.\n上文：\n下文："
+  },
+  {
+    "key": "Fistful of Gems",
+    "original": "Fistful of Gems",
+    "translation": "一捧宝石",
+    "stage": 1,
+    "context": "例句：Fistful of Gems\n完整句子：Fistful of Gems\n上文：\n下文："
+  },
+  {
+    "key": "Four Nobles Know the Spell",
+    "original": "Four Nobles Know the Spell",
+    "translation": "有四位贵族知晓咒语",
+    "stage": 3,
+    "context": "例句：Four Nobles Know the Spell\n完整句子：Four Nobles Know the Spell\n上文：\n下文："
+  },
+  {
+    "key": "Four Nobles Know the Spell_resultText",
+    "original": "Four of the Nobles of Kharé were each given one line of the spell to the North Gate of Kharé. You will need to find these Nobles, if you can, and learn their secrets.",
+    "translation": "卡雷的四位贵族各自被授予了北门咒语中的一行。若有可能，你必须找到这些贵族，并探知他们的秘密",
+    "stage": 3,
+    "context": "例句：Four of the Nobles of Kharé were each given one line of the spell to the North Gate of Kharé. You will need to find these Nobles, if you can, and learn their secrets.\n完整句子：Four of the Nobles of Kharé were each given one line of the spell to the North Gate of Kharé. You will need to find these Nobles, if you can, and learn their secrets.\n上文：\n下文："
+  },
+  {
+    "key": "Fourth Noble Lorag",
+    "original": "Fourth Noble Lorag",
+    "translation": "第四贵族洛拉格",
+    "stage": 3,
+    "context": "例句：Fourth Noble Lorag\n完整句子：Fourth Noble Lorag\n上文：\n下文："
+  },
+  {
+    "key": "Fourth Noble Lorag is a Scholar",
+    "original": "Fourth Noble Lorag is a Scholar",
+    "translation": "第四贵族洛拉格是个学者",
+    "stage": 3,
+    "context": "例句：Fourth Noble Lorag is a Scholar\n完整句子：Fourth Noble Lorag is a Scholar\n上文：\n下文："
+  },
+  {
+    "key": "Fourth Noble Lorag is a Scholar_resultText",
+    "original": "Lord Lorag is the Fourth Noble of Kharé, and also a scholar.",
+    "translation": "领主洛拉格是卡雷的第四贵族，也是个学者",
+    "stage": 3,
+    "context": "例句：Lord Lorag is the Fourth Noble of Kharé, and also a scholar.\n完整句子：Lord Lorag is the Fourth Noble of Kharé, and also a scholar.\n上文：\n下文："
+  },
+  {
+    "key": "Fourth Noble Lorag_resultText",
+    "original": "Lord Lorag is the Fourth Noble of Kharé.",
+    "translation": "领主洛拉格是卡雷的第四贵族",
+    "stage": 3,
+    "context": "例句：Lord Lorag is the Fourth Noble of Kharé.\n完整句子：Lord Lorag is the Fourth Noble of Kharé.\n上文：\n下文："
+  },
+  {
+    "key": "Gambling Chip",
+    "original": "Gambling Chip",
+    "translation": "赌筹",
+    "stage": 1,
+    "context": "例句：Gambling Chip\n完整句子：Gambling Chip\n上文：\n下文："
+  },
+  {
+    "key": "Gambling Chip_plural",
+    "original": "Gambling Chips",
+    "translation": "赌筹",
+    "stage": 1,
+    "context": "例句：Gambling Chips\n完整句子：Gambling Chips\n上文：\n下文："
+  },
+  {
+    "key": "Giant Net",
+    "original": "Giant Net",
+    "translation": "巨网",
+    "stage": 5,
+    "context": "例句：Giant Net\n完整句子：Giant Net\n上文：\n下文："
+  },
+  {
+    "key": "Giant Stool",
+    "original": "Giant Stool",
+    "translation": "巨型凳子",
+    "stage": 5,
+    "context": "例句：Giant Stool\n完整句子：Giant Stool\n上文：\n下文："
+  },
+  {
+    "key": "Giant's Tongue",
+    "original": "Giant's Tongue",
+    "translation": "巨人舌头",
+    "stage": 5,
+    "context": "例句：Giant's Tongue\n完整句子：Giant's Tongue\n上文：\n下文："
+  },
+  {
+    "key": "Glandragor and Vik",
+    "original": "Glandragor and Vik",
+    "translation": "格兰德拉戈尔和维克",
+    "stage": 5,
+    "context": "例句：Glandragor and Vik\n完整句子：Glandragor and Vik\n上文：\n下文："
+  },
+  {
+    "key": "Glandragor and Vik_resultText",
+    "original": "Glandragor and Vik were comrades together, once.",
+    "translation": "格兰德拉戈尔和维克曾是战友",
+    "stage": 1,
+    "context": "例句：Glandragor and Vik were comrades together, once.\n完整句子：Glandragor and Vik were comrades together, once.\n上文：\n下文："
+  },
+  {
+    "key": "Glandragor's note",
+    "original": "Glandragor's note",
+    "translation": "格兰德拉戈尔的便条",
+    "stage": 5,
+    "context": "例句：Glandragor's note\n完整句子：Glandragor's note\n上文：\n下文："
+  },
+  {
+    "key": "Gold Goblet",
+    "original": "Gold Goblet",
+    "translation": "金杯",
+    "stage": 1,
+    "context": "例句：Gold Goblet\n完整句子：Gold Goblet\n上文：\n下文："
+  },
+  {
+    "key": "Gold Piece",
+    "original": "Gold Piece",
+    "translation": "枚金币",
+    "stage": 5,
+    "context": "例句：Gold Piece\n完整句子：Gold Piece\n上文：\n下文："
+  },
+  {
+    "key": "Gold Piece_plural",
+    "original": "Gold Pieces",
+    "translation": "枚金币",
+    "stage": 5,
+    "context": "例句：Gold Pieces\n完整句子：Gold Pieces\n上文：\n下文："
+  },
+  {
+    "key": "Gold-backed Mirror",
+    "original": "Gold-backed Mirror",
+    "translation": "金背镜",
+    "stage": 3,
+    "context": "例句：Gold-backed Mirror\n完整句子：Gold-backed Mirror\n上文：\n下文："
+  },
+  {
+    "key": "Green-haired Wig",
+    "original": "Green-haired Wig",
+    "translation": "绿色假发",
+    "stage": 3,
+    "context": "例句：Green-haired Wig\n完整句子：Green-haired Wig\n上文：\n下文："
+  },
+  {
+    "key": "Half of Theetah's spell-line",
+    "original": "Half of Theetah's spell-line",
+    "translation": "西塔的咒文的一半",
+    "stage": 3,
+    "context": "例句：Half of Theetah's spell-line\n完整句子：Half of Theetah's spell-line\n上文：\n下文："
+  },
+  {
+    "key": "Half of Theetah's spell-line_resultText",
+    "original": "<i>By Courga's grace and</i> someone's <i>pride...</i>",
+    "translation": "<i>以库尔嘉之恩与 </i>某人<i>之傲……</i>",
+    "stage": 3,
+    "context": "例句：<i>By Courga's grace and</i> someone's <i>pride...</i>\n完整句子：<i>By Courga's grace and</i> someone's <i>pride...</i>\n上文：\n下文："
+  },
+  {
+    "key": "Half of a spell-line",
+    "original": "Half of a spell-line",
+    "translation": "一条咒文的一半",
+    "stage": 3,
+    "context": "例句：Half of a spell-line\n完整句子：Half of a spell-line\n上文：\n下文："
+  },
+  {
+    "key": "Half of a spell-line_resultText",
+    "original": "<i>...by Fourga's pride...</i>",
+    "translation": "<i>……弗尔嘉之傲…… </i>",
+    "stage": 3,
+    "context": "例句：<i>...by Fourga's pride...</i>\n完整句子：<i>...by Fourga's pride...</i>\n上文：\n下文："
+  },
+  {
+    "key": "Handful of berries",
+    "original": "Handful of berries",
+    "translation": "一把浆果",
+    "stage": 3,
+    "context": "例句：Handful of berries\n完整句子：Handful of berries\n上文：\n下文："
+  },
+  {
+    "key": "Handful of berries_resultText",
+    "original": "You eat the berries and immediately feel extremely ill. You quickly make yourself vomit.",
+    "translation": "你吃下浆果，剧烈的恶心感瞬息而来，你迅速让自己吐了出来。",
+    "stage": 3,
+    "context": "例句：You eat the berries and immediately feel extremely ill. You quickly make yourself vomit.\n完整句子：You eat the berries and immediately feel extremely ill. You quickly make yourself vomit.\n上文：\n下文："
+  },
+  {
+    "key": "Honeycomb",
+    "original": "Honeycomb",
+    "translation": "蜂巢蜜",
+    "stage": 5,
+    "context": "例句：Honeycomb\n完整句子：Honeycomb\n上文：\n下文："
+  },
+  {
+    "key": "Jewel",
+    "original": "Jewel",
+    "translation": "宝石",
+    "stage": 5,
+    "context": "例句：Jewel\n完整句子：Jewel\n上文：\n下文："
+  },
+  {
+    "key": "Jewel-Studded Medallion",
+    "original": "Jewel-Studded Medallion",
+    "translation": "宝石垂饰",
+    "stage": 5,
+    "context": "例句：Jewel-Studded Medallion\n完整句子：Jewel-Studded Medallion\n上文：\n下文："
+  },
+  {
+    "key": "Kharé gate key",
+    "original": "Kharé gate key",
+    "translation": "卡雷城门钥匙",
+    "stage": 5,
+    "context": "例句：Kharé gate key\n完整句子：Kharé gate key\n上文：\n下文："
+  },
+  {
+    "key": "Kharé gate key_resultText",
+    "original": "It is the key to the Gate of Kharé that you were given by the Svinn Chief.",
+    "translation": "这是斯温族长给你的那把钥匙，能打开卡雷城门",
+    "stage": 5,
+    "context": "例句：It is the key to the Gate of Kharé that you were given by the Svinn Chief.\n完整句子：It is the key to the Gate of Kharé that you were given by the Svinn Chief.\n上文：\n下文："
+  },
+  {
+    "key": "Leather Gauntlet (?)",
+    "original": "Leather Gauntlet (?)",
+    "translation": "皮革护手 (?)",
+    "stage": 3,
+    "context": "例句：Leather Gauntlet (?)\n完整句子：Leather Gauntlet (?)\n上文：\n下文："
+  },
+  {
+    "key": "Legendary Sword (+4)",
+    "original": "Legendary Sword (+4)",
+    "translation": "传奇长剑 (+4)",
+    "stage": 1,
+    "context": "例句：Legendary Sword (+4)\n完整句子：Legendary Sword (+4)\n上文：\n下文："
+  },
+  {
+    "key": "Locket",
+    "original": "Locket",
+    "translation": "挂坠盒",
+    "stage": 3,
+    "context": "例句：Locket\n完整句子：Locket\n上文：\n下文："
+  },
+  {
+    "key": "Long Sword (+2)",
+    "original": "Long Sword (+2)",
+    "translation": "长剑 (+2)",
+    "stage": 3,
+    "context": "例句：Long Sword (+2)\n完整句子：Long Sword (+2)\n上文：\n下文："
+  },
+  {
+    "key": "Lorag's line",
+    "original": "Lorag's line",
+    "translation": "洛拉格的咒文",
+    "stage": 1,
+    "context": "例句：Lorag's line\n完整句子：Lorag's line\n上文：\n下文："
+  },
+  {
+    "key": "Lorag's line_resultText",
+    "original": "<i>Now the chains and locks will part...</i>",
+    "translation": "<i>此刻锁链自解，门锁皆消…… </i>",
+    "stage": 1,
+    "context": "例句：<i>Now the chains and locks will part...</i>\n完整句子：<i>Now the chains and locks will part...</i>\n上文：\n下文："
+  },
+  {
+    "key": "Lorag's spell-line",
+    "original": "Lorag's spell-line",
+    "translation": "洛拉格的咒文",
+    "stage": 5,
+    "context": "例句：Lorag's spell-line\n完整句子：Lorag's spell-line\n上文：\n下文："
+  },
+  {
+    "key": "Lorag's spell-line_resultText",
+    "original": "<i>Tumblers two sealed deep inside...</i>",
+    "translation": "<i>双封簧舌深藏玄奥…</i>",
+    "stage": 1,
+    "context": "例句：<i>Tumblers two sealed deep inside...</i>\n完整句子：<i>Tumblers two sealed deep inside...</i>\n上文：\n下文："
+  },
+  {
+    "key": "Lord Lorag",
+    "original": "Lord Lorag",
+    "translation": "领主洛拉格",
+    "stage": 3,
+    "context": "例句：Lord Lorag\n完整句子：Lord Lorag\n上文：\n下文："
+  },
+  {
+    "key": "Lord Lorag is a Scholar",
+    "original": "Lord Lorag is a Scholar",
+    "translation": "领主洛拉格是位学者",
+    "stage": 3,
+    "context": "例句：Lord Lorag is a Scholar\n完整句子：Lord Lorag is a Scholar\n上文：\n下文："
+  },
+  {
+    "key": "Lord Lorag is a Scholar_resultText",
+    "original": "Lord Lorag is a scholar.",
+    "translation": "领主洛拉格是位学者",
+    "stage": 3,
+    "context": "例句：Lord Lorag is a scholar.\n完整句子：Lord Lorag is a scholar.\n上文：\n下文："
+  },
+  {
+    "key": "Lord Lorag_resultText",
+    "original": "Lord Lorag is one of the Nobles of Kharé.",
+    "translation": "领主洛拉格是卡雷的贵族之一",
+    "stage": 3,
+    "context": "例句：Lord Lorag is one of the Nobles of Kharé.\n完整句子：Lord Lorag is one of the Nobles of Kharé.\n上文：\n下文："
+  },
+  {
+    "key": "Lord Moulas",
+    "original": "Lord Moulas",
+    "translation": "领主穆拉斯",
+    "stage": 1,
+    "context": "例句：Lord Moulas\n完整句子：Lord Moulas\n上文：\n下文："
+  },
+  {
+    "key": "Lord Moulas_resultText",
+    "original": "Lord Moulas is one of the Nobles of Kharé.",
+    "translation": "领主穆拉斯是卡雷的贵族之一",
+    "stage": 1,
+    "context": "例句：Lord Moulas is one of the Nobles of Kharé.\n完整句子：Lord Moulas is one of the Nobles of Kharé.\n上文：\n下文："
+  },
+  {
+    "key": "Lord Shinva",
+    "original": "Lord Shinva",
+    "translation": "领主施瓦",
+    "stage": 1,
+    "context": "例句：Lord Shinva\n完整句子：Lord Shinva\n上文：\n下文："
+  },
+  {
+    "key": "Lord Shinva is Dead and Buried",
+    "original": "Lord Shinva is Dead and Buried",
+    "translation": "领主施瓦早已身死埋骨",
+    "stage": 1,
+    "context": "例句：Lord Shinva is Dead and Buried\n完整句子：Lord Shinva is Dead and Buried\n上文：\n下文："
+  },
+  {
+    "key": "Lord Shinva is Dead and Buried_resultText",
+    "original": "Lord Shinva is dead. However, there are rumours that his spirit still haunts his crypt in the Kharé Necropolis.",
+    "translation": "领主施瓦已经死了。然而，传闻中他的灵魂仍于卡雷安息之地的墓室之中徘徊",
+    "stage": 1,
+    "context": "例句：Lord Shinva is dead. However, there are rumours that his spirit still haunts his crypt in the Kharé Necropolis.\n完整句子：Lord Shinva is dead. However, there are rumours that his spirit still haunts his crypt in the Kharé Necropolis.\n上文：\n下文："
+  },
+  {
+    "key": "Lord Shinva_resultText",
+    "original": "Lord Shinva is one of the Nobles of Kharé.",
+    "translation": "领主施瓦是卡雷的贵族之一",
+    "stage": 1,
+    "context": "例句：Lord Shinva is one of the Nobles of Kharé.\n完整句子：Lord Shinva is one of the Nobles of Kharé.\n上文：\n下文："
+  },
+  {
+    "key": "Lord Theetah",
+    "original": "Lord Theetah",
+    "translation": "领主西塔",
+    "stage": 1,
+    "context": "例句：Lord Theetah\n完整句子：Lord Theetah\n上文：\n下文："
+  },
+  {
+    "key": "Lord Theetah is in the Ruins",
+    "original": "Lord Theetah is in the Ruins",
+    "translation": "领主西塔就在废墟中",
+    "stage": 1,
+    "context": "例句：Lord Theetah is in the Ruins\n完整句子：Lord Theetah is in the Ruins\n上文：\n下文："
+  },
+  {
+    "key": "Lord Theetah is in the Ruins_resultText",
+    "original": "Lord Theetah can be found blind and begging in the ruins of the Fallen Quarter of the City.",
+    "translation": "在城市陷落区的废墟里，可以找到失明乞讨的西塔领主",
+    "stage": 1,
+    "context": "例句：Lord Theetah can be found blind and begging in the ruins of the Fallen Quarter of the City.\n完整句子：Lord Theetah can be found blind and begging in the ruins of the Fallen Quarter of the City.\n上文：\n下文："
+  },
+  {
+    "key": "Lord Theetah the Beggar",
+    "original": "Lord Theetah the Beggar",
+    "translation": "领主西塔是位乞丐",
+    "stage": 1,
+    "context": "例句：Lord Theetah the Beggar\n完整句子：Lord Theetah the Beggar\n上文：\n下文："
+  },
+  {
+    "key": "Lord Theetah the Beggar_resultText",
+    "original": "Lord Theetah is now a blind beggar.",
+    "translation": "领主西塔如今成了盲眼乞丐",
+    "stage": 1,
+    "context": "例句：Lord Theetah is now a blind beggar.\n完整句子：Lord Theetah is now a blind beggar.\n上文：\n下文："
+  },
+  {
+    "key": "Lord Theetah_resultText",
+    "original": "Lord Theetah is one of the Nobles of Kharé.",
+    "translation": "西塔领主是卡雷的贵族之一",
+    "stage": 1,
+    "context": "例句：Lord Theetah is one of the Nobles of Kharé.\n完整句子：Lord Theetah is one of the Nobles of Kharé.\n上文：\n下文："
+  },
+  {
+    "key": "Moulas is a Living Corpse",
+    "original": "Moulas is a Living Corpse",
+    "translation": "穆拉斯是一具活尸",
+    "stage": 1,
+    "context": "例句：Moulas is a Living Corpse\n完整句子：Moulas is a Living Corpse\n上文：\n下文："
+  },
+  {
+    "key": "Moulas is a Living Corpse_resultText",
+    "original": "Lord Moulas has been cursed and is now a living corpse who torments the citizens of Kharé.",
+    "translation": "领主穆拉斯已被诅咒，如今成了一具行尸走肉，折磨着卡雷的市民",
+    "stage": 1,
+    "context": "例句：Lord Moulas has been cursed and is now a living corpse who torments the citizens of Kharé.\n完整句子：Lord Moulas has been cursed and is now a living corpse who torments the citizens of Kharé.\n上文：\n下文："
+  },
+  {
+    "key": "Moulas' line",
+    "original": "Moulas' line",
+    "translation": "穆拉斯的咒文",
+    "stage": 3,
+    "context": "例句：Moulas' line\n完整句子：Moulas' line\n上文：\n下文："
+  },
+  {
+    "key": "Moulas' line_resultText",
+    "original": "<i>I bid you portals open wide...</i>",
+    "translation": "<i>我令此门，应声开道…… </i>",
+    "stage": 3,
+    "context": "例句：<i>I bid you portals open wide...</i>\n完整句子：<i>I bid you portals open wide...</i>\n上文：\n下文："
+  },
+  {
+    "key": "Nose Plugs",
+    "original": "Nose Plugs",
+    "translation": "鼻塞",
+    "stage": 3,
+    "context": "例句：Nose Plugs\n完整句子：Nose Plugs\n上文：\n下文："
+  },
+  {
+    "key": "One meal",
+    "original": "One meal",
+    "translation": "一份口粮",
+    "stage": 3,
+    "context": "例句：One meal\n完整句子：One meal\n上文：\n下文："
+  },
+  {
+    "key": "One meal_plural",
+    "original": "meals",
+    "translation": "份口粮",
+    "stage": 3,
+    "context": "例句：meals\n完整句子：meals\n上文：\n下文："
+  },
+  {
+    "key": "One meal_resultText",
+    "original": "You eat one of your rations.",
+    "translation": "你吃了一份口粮",
+    "stage": 5,
+    "context": "例句：You eat one of your rations.\n完整句子：You eat one of your rations.\n上文：\n下文："
+  },
+  {
+    "key": "Orb of Crystal",
+    "original": "Orb of Crystal",
+    "translation": "水晶球",
+    "stage": 3,
+    "context": "例句：Orb of Crystal\n完整句子：Orb of Crystal\n上文：\n下文："
+  },
+  {
+    "key": "Paper Fragment",
+    "original": "Paper Fragment",
+    "translation": "碎纸片",
+    "stage": 1,
+    "context": "例句：Paper Fragment\n完整句子：Paper Fragment\n上文：\n下文："
+  },
+  {
+    "key": "Paper Fragment_resultText",
+    "original": "The fragment has been torn through, and cannot be read.",
+    "translation": "这片残纸已被撕裂，字迹残缺，无法辨读",
+    "stage": 1,
+    "context": "例句：The fragment has been torn through, and cannot be read.\n完整句子：The fragment has been torn through, and cannot be read.\n上文：\n下文："
+  },
+  {
+    "key": "Poison",
+    "original": "Poison",
+    "translation": "毒药",
+    "stage": 1,
+    "context": "例句：Poison\n完整句子：Poison\n上文：\n下文："
+  },
+  {
+    "key": "Portal Traps are Circular",
+    "original": "Portal Traps are Circular",
+    "translation": "传送陷阱是圆形的",
+    "stage": 1,
+    "context": "例句：Portal Traps are Circular\n完整句子：Portal Traps are Circular\n上文：\n下文："
+  },
+  {
+    "key": "Portal Traps are Circular_resultText",
+    "original": "Portal Traps are hard to spot, as they can be disguised as anything. However, they are always perfectly circular in shape.",
+    "translation": "传送陷阱很难被发现，因为它们可以伪装成任何东西。不过，它们的形状总是完美的圆形",
+    "stage": 1,
+    "context": "例句：Portal Traps are hard to spot, as they can be disguised as anything. However, they are always perfectly circular in shape.\n完整句子：Portal Traps are hard to spot, as they can be disguised as anything. However, they are always perfectly circular in shape.\n上文：\n下文："
+  },
+  {
+    "key": "Portal Traps...",
+    "original": "Portal Traps...",
+    "translation": "传送陷阱……",
+    "stage": 1,
+    "context": "例句：Portal Traps...\n完整句子：Portal Traps...\n上文：\n下文："
+  },
+  {
+    "key": "Portal Traps..._resultText",
+    "original": "Kharé is protected by a series of Portal Traps.",
+    "translation": "卡雷受到一系列传送陷阱的保护",
+    "stage": 1,
+    "context": "例句：Kharé is protected by a series of Portal Traps.\n完整句子：Kharé is protected by a series of Portal Traps.\n上文：\n下文："
+  },
+  {
+    "key": "Potion of Mystery",
+    "original": "Potion of Mystery",
+    "translation": "神秘药水",
+    "stage": 1,
+    "context": "例句：Potion of Mystery\n完整句子：Potion of Mystery\n上文：\n下文："
+  },
+  {
+    "key": "Potion of Mystery_plural",
+    "original": "Potions of Mystery",
+    "translation": "数瓶神秘药水",
+    "stage": 1,
+    "context": "例句：Potions of Mystery\n完整句子：Potions of Mystery\n上文：\n下文："
+  },
+  {
+    "key": "Potion of Mystery_resultText",
+    "original": "You drink the potion and suddenly feel more skilful. But a moment later, your hair is falling out in clumps!",
+    "translation": "你喝下药水，突然感觉技艺更加娴熟。但片刻之后，你的头发一撮撮地掉了下来！",
+    "stage": 1,
+    "context": "例句：You drink the potion and suddenly feel more skilful. But a moment later, your hair is falling out in clumps!\n完整句子：You drink the potion and suddenly feel more skilful. But a moment later, your hair is falling out in clumps!\n上文：\n下文："
+  },
+  {
+    "key": "Pouch of Sand",
+    "original": "Pouch of Sand",
+    "translation": "一袋沙",
+    "stage": 5,
+    "context": "例句：Pouch of Sand\n完整句子：Pouch of Sand\n上文：\n下文："
+  },
+  {
+    "key": "Pouch of Sand_plural",
+    "original": "quantities of sand",
+    "translation": "袋沙",
+    "stage": 5,
+    "context": "例句：quantities of sand\n完整句子：quantities of sand\n上文：\n下文："
+  },
+  {
+    "key": "Red Flower",
+    "original": "Red Flower",
+    "translation": "红色花朵",
+    "stage": 5,
+    "context": "例句：Red Flower\n完整句子：Red Flower\n上文：\n下文："
+  },
+  {
+    "key": "Ring of Green Metal",
+    "original": "Ring of Green Metal",
+    "translation": "绿金戒指",
+    "stage": 5,
+    "context": "例句：Ring of Green Metal\n完整句子：Ring of Green Metal\n上文：\n下文："
+  },
+  {
+    "key": "Rope Ladder",
+    "original": "Rope Ladder",
+    "translation": "绳梯",
+    "stage": 1,
+    "context": "例句：Rope Ladder\n完整句子：Rope Ladder\n上文：\n下文："
+  },
+  {
+    "key": "Rusty Key",
+    "original": "Rusty Key",
+    "translation": "生锈的钥匙",
+    "stage": 5,
+    "context": "例句：Rusty Key\n完整句子：Rusty Key\n上文：\n下文："
+  },
+  {
+    "key": "Sansas is the Goblin King",
+    "original": "Sansas is the Goblin King",
+    "translation": "桑萨斯成为了地精王",
+    "stage": 1,
+    "context": "例句：Sansas is the Goblin King\n完整句子：Sansas is the Goblin King\n上文：\n下文："
+  },
+  {
+    "key": "Sansas is the Goblin King_resultText",
+    "original": "Sansas was the First Noble of Kharé, but is now the King of the Goblins in the sewers below the city.",
+    "translation": "桑萨斯曾是卡雷的首席贵族，如今却成了盘踞城下水道的地精王",
+    "stage": 1,
+    "context": "例句：Sansas was the First Noble of Kharé, but is now the King of the Goblins in the sewers below the city.\n完整句子：Sansas was the First Noble of Kharé, but is now the King of the Goblins in the sewers below the city.\n上文：\n下文："
+  },
+  {
+    "key": "Scratched Poem",
+    "original": "Scratched Poem",
+    "translation": "刻下的诗",
+    "stage": 1,
+    "context": "例句：Scratched Poem\n完整句子：Scratched Poem\n上文：\n下文："
+  },
+  {
+    "key": "Scratched Poem_resultText",
+    "original": "A poem from the sewers:\n\"...Courga's grace...\nOne lock...\n...deep inside\nI bid you...\"",
+    "translation": "一首来自下水道的诗：\n“……库尔嘉之恩……\n一锁……\n……深藏玄奥\n我令此……”",
+    "stage": 1,
+    "context": "例句：A poem from the sewers:\n\"...Courga's grace...\nOne lock...\n...deep inside\nI bid you...\"\n完整句子：A poem from the sewers:\n\"...Courga's grace...\nOne lock...\n...deep inside\nI bid you...\"\n上文：\n下文："
+  },
+  {
+    "key": "Scroll",
+    "original": "Scroll",
+    "translation": "卷轴",
+    "stage": 1,
+    "context": "例句：Scroll\n完整句子：Scroll\n上文：\n下文："
+  },
+  {
+    "key": "Scroll_resultText",
+    "original": "The scroll is written in a language you cannot read.",
+    "translation": "卷轴上写着一种你无法辨认的文字",
+    "stage": 1,
+    "context": "例句：The scroll is written in a language you cannot read.\n完整句子：The scroll is written in a language you cannot read.\n上文：\n下文："
+  },
+  {
+    "key": "Second Noble Moulas",
+    "original": "Second Noble Moulas",
+    "translation": "第二贵族穆拉斯",
+    "stage": 1,
+    "context": "例句：Second Noble Moulas\n完整句子：Second Noble Moulas\n上文：\n下文："
+  },
+  {
+    "key": "Second Noble Moulas is a Corpse",
+    "original": "Second Noble Moulas is a Corpse",
+    "translation": "第二贵族穆拉斯是一具活尸",
+    "stage": 1,
+    "context": "例句：Second Noble Moulas is a Corpse\n完整句子：Second Noble Moulas is a Corpse\n上文：\n下文："
+  },
+  {
+    "key": "Second Noble Moulas is a Corpse_resultText",
+    "original": "Lord Moulas, the Second Noble of Kharé, has been cursed and is now a Living Corpse who torments the citizens of Kharé.",
+    "translation": "领主穆拉斯，卡雷的第二贵族，现已被诅咒，如今成了一具行尸走肉，折磨着卡雷的市民",
+    "stage": 1,
+    "context": "例句：Lord Moulas, the Second Noble of Kharé, has been cursed and is now a Living Corpse who torments the citizens of Kharé.\n完整句子：Lord Moulas, the Second Noble of Kharé, has been cursed and is now a Living Corpse who torments the citizens of Kharé.\n上文：\n下文："
+  },
+  {
+    "key": "Second Noble Moulas_resultText",
+    "original": "Lord Moulas is the Second Noble of Kharé.",
+    "translation": "领主穆拉斯是卡雷的第二贵族",
+    "stage": 1,
+    "context": "例句：Lord Moulas is the Second Noble of Kharé.\n完整句子：Lord Moulas is the Second Noble of Kharé.\n上文：\n下文："
+  },
+  {
+    "key": "Serpent Ring",
+    "original": "Serpent Ring",
+    "translation": "蛇形戒指",
+    "stage": 3,
+    "context": "例句：Serpent Ring\n完整句子：Serpent Ring\n上文：\n下文："
+  },
+  {
+    "key": "Seventh Noble Theetah",
+    "original": "Seventh Noble Theetah",
+    "translation": "第七贵族西塔",
+    "stage": 1,
+    "context": "例句：Seventh Noble Theetah\n完整句子：Seventh Noble Theetah\n上文：\n下文："
+  },
+  {
+    "key": "Seventh Noble Theetah is a Beggar",
+    "original": "Seventh Noble Theetah is a Beggar",
+    "translation": "第七贵族西塔成了乞丐",
+    "stage": 1,
+    "context": "例句：Seventh Noble Theetah is a Beggar\n完整句子：Seventh Noble Theetah is a Beggar\n上文：\n下文："
+  },
+  {
+    "key": "Seventh Noble Theetah is a Beggar_resultText",
+    "original": "Lord Theetah was once the Seventh Noble of Kharé, but is now a blind beggar.",
+    "translation": "领主西塔曾是卡累的第七贵族，如今却已沦为一个盲目的乞丐",
+    "stage": 1,
+    "context": "例句：Lord Theetah was once the Seventh Noble of Kharé, but is now a blind beggar.\n完整句子：Lord Theetah was once the Seventh Noble of Kharé, but is now a blind beggar.\n上文：\n下文："
+  },
+  {
+    "key": "Seventh Noble Theetah_resultText",
+    "original": "Lord Theetah is the Seventh Noble of Kharé.",
+    "translation": "领主西塔是卡雷的第七贵族",
+    "stage": 1,
+    "context": "例句：Lord Theetah is the Seventh Noble of Kharé.\n完整句子：Lord Theetah is the Seventh Noble of Kharé.\n上文：\n下文："
+  },
+  {
+    "key": "Shinva's line",
+    "original": "Shinva's line",
+    "translation": "施瓦的咒文",
+    "stage": 3,
+    "context": "例句：Shinva's line\n完整句子：Shinva's line\n上文：\n下文："
+  },
+  {
+    "key": "Shinva's line_resultText",
+    "original": "<i>One lock made of Golem's Hide...</i>",
+    "translation": "<i>一锁铸就魔像为鞘……</i>",
+    "stage": 3,
+    "context": "例句：<i>One lock made of Golem's Hide...</i>\n完整句子：<i>One lock made of Golem's Hide...</i>\n上文：\n下文："
+  },
+  {
+    "key": "Silver Chain",
+    "original": "Silver Chain",
+    "translation": "银链",
+    "stage": 3,
+    "context": "例句：Silver Chain\n完整句子：Silver Chain\n上文：\n下文："
+  },
+  {
+    "key": "Silver Chain_plural",
+    "original": "Silver Chains",
+    "translation": "条银链",
+    "stage": 3,
+    "context": "例句：Silver Chains\n完整句子：Silver Chains\n上文：\n下文："
+  },
+  {
+    "key": "Silver Key",
+    "original": "Silver Key",
+    "translation": "银钥匙",
+    "stage": 5,
+    "context": "例句：Silver Key\n完整句子：Silver Key\n上文：\n下文："
+  },
+  {
+    "key": "Silver Sword (-3)",
+    "original": "Silver Sword (-3)",
+    "translation": "银剑 (-3)",
+    "stage": 3,
+    "context": "例句：Silver Sword (-3)\n完整句子：Silver Sword (-3)\n上文：\n下文："
+  },
+  {
+    "key": "Sketch of the Fifth Noble",
+    "original": "Sketch of the Fifth Noble",
+    "translation": "第五贵族的速写",
+    "stage": 1,
+    "context": "例句：Sketch of the Fifth Noble\n完整句子：Sketch of the Fifth Noble\n上文：\n下文："
+  },
+  {
+    "key": "Sketch of the First Noble",
+    "original": "Sketch of the First Noble",
+    "translation": "首席贵族的速写",
+    "stage": 1,
+    "context": "例句：Sketch of the First Noble\n完整句子：Sketch of the First Noble\n上文：\n下文："
+  },
+  {
+    "key": "Sketch of the Fourth Noble",
+    "original": "Sketch of the Fourth Noble",
+    "translation": "第四贵族的速写",
+    "stage": 1,
+    "context": "例句：Sketch of the Fourth Noble\n完整句子：Sketch of the Fourth Noble\n上文：\n下文："
+  },
+  {
+    "key": "Sketch of the Seventh Noble",
+    "original": "Sketch of the Seventh Noble",
+    "translation": "第七贵族的速写",
+    "stage": 1,
+    "context": "例句：Sketch of the Seventh Noble\n完整句子：Sketch of the Seventh Noble\n上文：\n下文："
+  },
+  {
+    "key": "Snake-bite Antidote",
+    "original": "Snake-bite Antidote",
+    "translation": "蛇咬解毒剂",
+    "stage": 1,
+    "context": "例句：Snake-bite Antidote\n完整句子：Snake-bite Antidote\n上文：\n下文："
+  },
+  {
+    "key": "Spell book page",
+    "original": "Spell book page",
+    "translation": "法术书页",
+    "stage": 5,
+    "context": "例句：Spell book page\n完整句子：Spell book page\n上文：\n下文："
+  },
+  {
+    "key": "Spell book page_resultText",
+    "original": "The page is torn through and only half the spell is visible: CA",
+    "translation": "书页被撕破了，只能看到法术的一半：CA",
+    "stage": 3,
+    "context": "例句：The page is torn through and only half the spell is visible: CA\n完整句子：The page is torn through and only half the spell is visible: CA\n上文：\n下文："
+  },
+  {
+    "key": "Studded Collar",
+    "original": "Studded Collar",
+    "translation": "宝石项圈",
+    "stage": 5,
+    "context": "例句：Studded Collar\n完整句子：Studded Collar\n上文：\n下文："
+  },
+  {
+    "key": "Sun Jewel",
+    "original": "Sun Jewel",
+    "translation": "日曜石",
+    "stage": 3,
+    "context": "例句：Sun Jewel\n完整句子：Sun Jewel\n上文：\n下文："
+  },
+  {
+    "key": "Sun Jewel_plural",
+    "original": "Sun Jewels",
+    "translation": "颗日曜石",
+    "stage": 5,
+    "context": "例句：Sun Jewels\n完整句子：Sun Jewels\n上文：\n下文："
+  },
+  {
+    "key": "Sword",
+    "original": "Sword",
+    "translation": "剑",
+    "stage": 5,
+    "context": "例句：Sword\n完整句子：Sword\n上文：\n下文："
+  },
+  {
+    "key": "The Answer to the Question...",
+    "original": "The Answer to the Question...",
+    "translation": "问题的答案……",
+    "stage": 3,
+    "context": "例句：The Answer to the Question...\n完整句子：The Answer to the Question...\n上文：\n下文："
+  },
+  {
+    "key": "The Answer to the Question..._resultText",
+    "original": "In a vision you saw the answer to the question that has never been asked: 'Sirisi'.",
+    "translation": "在幻象中，你看到了那个从未被提出的问题的答案：“西里西”",
+    "stage": 1,
+    "context": "例句：In a vision you saw the answer to the question that has never been asked: 'Sirisi'.\n完整句子：In a vision you saw the answer to the question that has never been asked: 'Sirisi'.\n上文：\n下文："
+  },
+  {
+    "key": "The Beggar is in the Ruins",
+    "original": "The Beggar is in the Ruins",
+    "translation": "那个乞丐就在废墟中",
+    "stage": 1,
+    "context": "例句：The Beggar is in the Ruins\n完整句子：The Beggar is in the Ruins\n上文：\n下文："
+  },
+  {
+    "key": "The Beggar is in the Ruins_resultText",
+    "original": "The blind beggar can be found in the ruins of the Fallen Quarter.",
+    "translation": "在陷落区的废墟里能找到那个盲眼乞丐",
+    "stage": 1,
+    "context": "例句：The blind beggar can be found in the ruins of the Fallen Quarter.\n完整句子：The blind beggar can be found in the ruins of the Fallen Quarter.\n上文：\n下文："
+  },
+  {
+    "key": "The Blind Beggar",
+    "original": "The Blind Beggar",
+    "translation": "盲眼乞丐",
+    "stage": 1,
+    "context": "例句：The Blind Beggar\n完整句子：The Blind Beggar\n上文：\n下文："
+  },
+  {
+    "key": "The Blind Beggar_resultText",
+    "original": "One of the Nobles is now blind and begging.",
+    "translation": "一位贵族如今双目失明，沦落街头行乞",
+    "stage": 1,
+    "context": "例句：One of the Nobles is now blind and begging.\n完整句子：One of the Nobles is now blind and begging.\n上文：\n下文："
+  },
+  {
+    "key": "The First Noble Knows All",
+    "original": "The First Noble Knows All",
+    "translation": "首席贵族知晓全部",
+    "stage": 1,
+    "context": "例句：The First Noble Knows All\n完整句子：The First Noble Knows All\n上文：\n下文："
+  },
+  {
+    "key": "The First Noble Knows All_resultText",
+    "original": "The North Gate spell is only known in full to the First Noble of the City.",
+    "translation": "唯有本城的首席贵族知晓完整的北门咒语",
+    "stage": 1,
+    "context": "例句：The North Gate spell is only known in full to the First Noble of the City.\n完整句子：The North Gate spell is only known in full to the First Noble of the City.\n上文：\n下文："
+  },
+  {
+    "key": "The Goblin Army...",
+    "original": "The Goblin Army...",
+    "translation": "地精军队……",
+    "stage": 1,
+    "context": "例句：The Goblin Army...\n完整句子：The Goblin Army...\n上文：\n下文："
+  },
+  {
+    "key": "The Goblin Army..._resultText",
+    "original": "In tunnels under Kharé, an army of Goblins are massing for attack.",
+    "translation": "在卡雷的地下隧道中，一支地精大军正在集结，准备发起攻击",
+    "stage": 1,
+    "context": "例句：In tunnels under Kharé, an army of Goblins are massing for attack.\n完整句子：In tunnels under Kharé, an army of Goblins are massing for attack.\n上文：\n下文："
+  },
+  {
+    "key": "The God Courga's Left Eye...",
+    "original": "The God Courga's Left Eye...",
+    "translation": "神祇库尔嘉的左眼……",
+    "stage": 1,
+    "context": "例句：The God Courga's Left Eye...\n完整句子：The God Courga's Left Eye...\n上文：\n下文："
+  },
+  {
+    "key": "The God Courga's Left Eye..._resultText",
+    "original": "The God Courga may be able to help you with your quest. His ritual begins with the left eye...",
+    "translation": "神祇库尔嘉或许能助你完成使命。他的仪式从左眼开始……",
+    "stage": 1,
+    "context": "例句：The God Courga may be able to help you with your quest. His ritual begins with the left eye...\n完整句子：The God Courga may be able to help you with your quest. His ritual begins with the left eye...\n上文：\n下文："
+  },
+  {
+    "key": "The God Courga's Three Eyes",
+    "original": "The God Courga's Three Eyes",
+    "translation": "神祇库尔嘉的三只眼睛",
+    "stage": 1,
+    "context": "例句：The God Courga's Three Eyes\n完整句子：The God Courga's Three Eyes\n上文：\n下文："
+  },
+  {
+    "key": "The God Courga's Three Eyes_resultText",
+    "original": "The God Courga may be able to help your search. His ritual involves his three eyes: the left eye, right eye, and the third eye in his forehead.",
+    "translation": "神祇库尔嘉或许能帮到你寻找咒文。他的仪式与他的三只眼睛有关：左眼、右眼以及额头上的第三只眼",
+    "stage": 1,
+    "context": "例句：The God Courga may be able to help your search. His ritual involves his three eyes: the left eye, right eye, and the third eye in his forehead.\n完整句子：The God Courga may be able to help your search. His ritual involves his three eyes: the left eye, right eye, and the third eye in his forehead.\n上文：\n下文："
+  },
+  {
+    "key": "The God Courga...",
+    "original": "The God Courga...",
+    "translation": "神祇库尔嘉……",
+    "stage": 3,
+    "context": "例句：The God Courga...\n完整句子：The God Courga...\n上文：\n下文："
+  },
+  {
+    "key": "The God Courga..._resultText",
+    "original": "The God Courga may be able to help with your quest for the spell-lines to the North Gate.",
+    "translation": "库尔嘉或许能助你寻得通往北门的咒文",
+    "stage": 1,
+    "context": "例句：The God Courga may be able to help with your quest for the spell-lines to the North Gate.\n完整句子：The God Courga may be able to help with your quest for the spell-lines to the North Gate.\n上文：\n下文："
+  },
+  {
+    "key": "The North Gate Spell",
+    "original": "The North Gate Spell",
+    "translation": "北门的咒语",
+    "stage": 3,
+    "context": "例句：The North Gate Spell\n完整句子：The North Gate Spell\n上文：\n下文："
+  },
+  {
+    "key": "The North Gate Spell_resultText",
+    "original": "The North Gate requires a spell made of four lines to be opened. Without the lines, you will not be able to leave the Cityport!",
+    "translation": "北门需要一道由四句咒文组成的咒语方能开启。若缺少这些咒文，你将无法离开这座港城！",
+    "stage": 3,
+    "context": "例句：The North Gate requires a spell made of four lines to be opened. Without the lines, you will not be able to leave the Cityport!\n完整句子：The North Gate requires a spell made of four lines to be opened. Without the lines, you will not be able to leave the Cityport!\n上文：\n下文："
+  },
+  {
+    "key": "The Order of the Lines",
+    "original": "The Order of the Lines",
+    "translation": "咒文的顺序",
+    "stage": 1,
+    "context": "例句：The Order of the Lines\n完整句子：The Order of the Lines\n上文：\n下文："
+  },
+  {
+    "key": "The Order of the Lines_resultText",
+    "original": "The lines must be recited in the correct order to open the Gate. The lines were given out from the highest Noble to the lowest.",
+    "translation": "这些咒文必须按照正确的顺序背诵才能打开大门。你可以从排名最高的贵族到排名最低的贵族按顺序获得这些咒文",
+    "stage": 1,
+    "context": "例句：The lines must be recited in the correct order to open the Gate. The lines were given out from the highest Noble to the lowest.\n完整句子：The lines must be recited in the correct order to open the Gate. The lines were given out from the highest Noble to the lowest.\n上文：\n下文："
+  },
+  {
+    "key": "The Priest of Slangg...",
+    "original": "The Priest of Slangg...",
+    "translation": "斯朗格的祭司……",
+    "stage": 1,
+    "context": "例句：The Priest of Slangg...\n完整句子：The Priest of Slangg...\n上文：\n下文："
+  },
+  {
+    "key": "The Priest of Slangg..._resultText",
+    "original": "The Priest at the Shrine of Slangg might be able to help you find the spell-lines to the Gate.",
+    "translation": "斯朗格神殿的祭司也许能帮你找到打开大门的咒文",
+    "stage": 1,
+    "context": "例句：The Priest at the Shrine of Slangg might be able to help you find the spell-lines to the Gate.\n完整句子：The Priest at the Shrine of Slangg might be able to help you find the spell-lines to the Gate.\n上文：\n下文："
+  },
+  {
+    "key": "The Ritual of Courga",
+    "original": "The Ritual of Courga",
+    "translation": "库尔嘉的仪式",
+    "stage": 1,
+    "context": "例句：The Ritual of Courga\n完整句子：The Ritual of Courga\n上文：\n下文："
+  },
+  {
+    "key": "The Ritual of Courga_resultText",
+    "original": "The ritual of Courga begins with the left eye, moves to the right eye, then touches his forehead.",
+    "translation": "库尔嘉的仪式从左眼开始，然后右眼，之后触摸他的额头",
+    "stage": 1,
+    "context": "例句：The ritual of Courga begins with the left eye, moves to the right eye, then touches his forehead.\n完整句子：The ritual of Courga begins with the left eye, moves to the right eye, then touches his forehead.\n上文：\n下文："
+  },
+  {
+    "key": "The Ritual of the God Courga",
+    "original": "The Ritual of the God Courga",
+    "translation": "神祇库尔嘉的仪式",
+    "stage": 1,
+    "context": "例句：The Ritual of the God Courga\n完整句子：The Ritual of the God Courga\n上文：\n下文："
+  },
+  {
+    "key": "The Ritual of the God Courga_resultText",
+    "original": "The God Courga maybe able to help you. His ritual begins with the left eye, moves to the right eye, then touches his forehead.",
+    "translation": "神祇库尔嘉或许能帮你。他的仪式从左眼开始，然后右眼，之后触摸他的额头",
+    "stage": 1,
+    "context": "例句：The God Courga maybe able to help you. His ritual begins with the left eye, moves to the right eye, then touches his forehead.\n完整句子：The God Courga maybe able to help you. His ritual begins with the left eye, moves to the right eye, then touches his forehead.\n上文：\n下文："
+  },
+  {
+    "key": "The Scholar",
+    "original": "The Scholar",
+    "translation": "学者",
+    "stage": 3,
+    "context": "例句：The Scholar\n完整句子：The Scholar\n上文：\n下文："
+  },
+  {
+    "key": "The Scholar's House...",
+    "original": "The Scholar's House...",
+    "translation": "学者的房子……",
+    "stage": 1,
+    "context": "例句：The Scholar's House...\n完整句子：The Scholar's House...\n上文：\n下文："
+  },
+  {
+    "key": "The Scholar's House..._resultText",
+    "original": "The scholar lives in the Red Quarter of the city, in a large house close to Fireview Square.",
+    "translation": "这位学者住在城市的红区，靠近火景广场的一座大房子里",
+    "stage": 1,
+    "context": "例句：The scholar lives in the Red Quarter of the city, in a large house close to Fireview Square.\n完整句子：The scholar lives in the Red Quarter of the city, in a large house close to Fireview Square.\n上文：\n下文："
+  },
+  {
+    "key": "The Scholar_resultText",
+    "original": "One of the Nobles of the Cityport is a scholar.",
+    "translation": "城港的一位贵族是个学者",
+    "stage": 1,
+    "context": "例句：One of the Nobles of the Cityport is a scholar.\n完整句子：One of the Nobles of the Cityport is a scholar.\n上文：\n下文："
+  },
+  {
+    "key": "The Shrine of Slangg...",
+    "original": "The Shrine of Slangg...",
+    "translation": "斯朗格的神殿……",
+    "stage": 1,
+    "context": "例句：The Shrine of Slangg...\n完整句子：The Shrine of Slangg...\n上文：\n下文："
+  },
+  {
+    "key": "The Shrine of Slangg..._resultText",
+    "original": "The priest at the Shrine of Slangg might be able to help you find the spell-lines to the Gate. The Shrine is located between the well and the docks in Lower Kharé.",
+    "translation": "斯朗格神殿的祭司也许能帮你找到通往大门的咒文。神殿位于卡雷下城区的井和码头之间",
+    "stage": 1,
+    "context": "例句：The priest at the Shrine of Slangg might be able to help you find the spell-lines to the Gate. The Shrine is located between the well and the docks in Lower Kharé.\n完整句子：The priest at the Shrine of Slangg might be able to help you find the spell-lines to the Gate. The Shrine is located between the well and the docks in Lower Kharé.\n上文：\n下文："
+  },
+  {
+    "key": "The Sleepless Ram...",
+    "original": "The Sleepless Ram...",
+    "translation": "无眠之羊……",
+    "stage": 1,
+    "context": "例句：The Sleepless Ram...\n完整句子：The Sleepless Ram...\n上文：\n下文："
+  },
+  {
+    "key": "The Sleepless Ram..._resultText",
+    "original": "You were given a clue about the Baklands: \"For sleeping of the sleepless ram;\n\"Seek out the one they call The Sham.\"",
+    "translation": "你得到了关于巴克兰荒野的线索：“为了无眠公羊的安眠；\n去寻找那只被称为‘骗子’的公羊。”",
+    "stage": 1,
+    "context": "例句：You were given a clue about the Baklands: \"For sleeping of the sleepless ram;\n\"Seek out the one they call The Sham.\"\n完整句子：You were given a clue about the Baklands: \"For sleeping of the sleepless ram;\n\"Seek out the one they call The Sham.\"\n上文：\n下文："
+  },
+  {
+    "key": "The Statue of Mattak...",
+    "original": "The Statue of Mattak...",
+    "translation": "马塔克的雕像……",
+    "stage": 1,
+    "context": "例句：The Statue of Mattak...\n完整句子：The Statue of Mattak...\n上文：\n下文："
+  },
+  {
+    "key": "The Statue of Mattak..._resultText",
+    "original": "The Bronze Statue outside the Halls of Vlada has an access panel on its left leg.",
+    "translation": "维拉达大厅外的青铜雕像左腿上有一个检修面板",
+    "stage": 1,
+    "context": "例句：The Bronze Statue outside the Halls of Vlada has an access panel on its left leg.\n完整句子：The Bronze Statue outside the Halls of Vlada has an access panel on its left leg.\n上文：\n下文："
+  },
+  {
+    "key": "The Use of Silver Weapons",
+    "original": "The Use of Silver Weapons",
+    "translation": "银制武器的妙用",
+    "stage": 1,
+    "context": "例句：The Use of Silver Weapons\n完整句子：The Use of Silver Weapons\n上文：\n下文："
+  },
+  {
+    "key": "The Use of Silver Weapons_resultText",
+    "original": "Only silver weapons can harm the undead...",
+    "translation": "只有银制武器才能伤害亡灵……",
+    "stage": 1,
+    "context": "例句：Only silver weapons can harm the undead...\n完整句子：Only silver weapons can harm the undead...\n上文：\n下文："
+  },
+  {
+    "key": "The Watchword for the Wall",
+    "original": "The Watchword for the Wall",
+    "translation": "城墙口令",
+    "stage": 5,
+    "context": "例句：The Watchword for the Wall\n完整句子：The Watchword for the Wall\n上文：\n下文："
+  },
+  {
+    "key": "The Watchword for the Wall_resultText",
+    "original": "The watchword for the Wall of Kharé is <i>Cantopani</i>.",
+    "translation": "卡雷城墙的口令是<i>坎托帕尼 </i>",
+    "stage": 5,
+    "context": "例句：The watchword for the Wall of Kharé is <i>Cantopani</i>.\n完整句子：The watchword for the Wall of Kharé is <i>Cantopani</i>.\n上文：\n下文："
+  },
+  {
+    "key": "Theetah's spell-line",
+    "original": "Theetah's spell-line",
+    "translation": "西塔的咒文",
+    "stage": 3,
+    "context": "例句：Theetah's spell-line\n完整句子：Theetah's spell-line\n上文：\n下文："
+  },
+  {
+    "key": "Theetah's spell-line_resultText",
+    "original": "<i>By Courga's grace and Fourga's pride...</i>",
+    "translation": "<i>以库尔嘉之恩与弗尔嘉之傲……  </i>",
+    "stage": 3,
+    "context": "例句：<i>By Courga's grace and Fourga's pride...</i>\n完整句子：<i>By Courga's grace and Fourga's pride...</i>\n上文：\n下文："
+  },
+  {
+    "key": "Tinderbox",
+    "original": "Tinderbox",
+    "translation": "打火匣",
+    "stage": 3,
+    "context": "例句：Tinderbox\n完整句子：Tinderbox\n上文：\n下文："
+  },
+  {
+    "key": "Tinderbox_resultText",
+    "original": "The tinderbox will be of little use without something to burn.",
+    "translation": "没有能点燃的东西，火绒盒派不上用场",
+    "stage": 5,
+    "context": "例句：The tinderbox will be of little use without something to burn.\n完整句子：The tinderbox will be of little use without something to burn.\n上文：\n下文："
+  },
+  {
+    "key": "Torn Note",
+    "original": "Torn Note",
+    "translation": "撕碎的字条",
+    "stage": 1,
+    "context": "例句：Torn Note\n完整句子：Torn Note\n上文：\n下文："
+  },
+  {
+    "key": "Torn Note_resultText",
+    "original": "If you should find this, then Sansas has killed me after all... So I, Moulas of Kharé, commit my spell-line for the North Gate to paper:\nI bid you...",
+    "translation": "若你见到这张字条，那便说明桑萨斯终究还是杀了我……因此，我，卡雷的穆拉斯，在此将自己所掌握的那道北门咒文留书于此：\n我令此……",
+    "stage": 1,
+    "context": "例句：If you should find this, then Sansas has killed me after all... So I, Moulas of Kharé, commit my spell-line for the North Gate to paper:\nI bid you...\n完整句子：If you should find this, then Sansas has killed me after all... So I, Moulas of Kharé, commit my spell-line for the North Gate to paper:\nI bid you...\n上文：\n下文："
+  },
+  {
+    "key": "Two Halves of a Note",
+    "original": "Two Halves of a Note",
+    "translation": "两半字条",
+    "stage": 1,
+    "context": "例句：Two Halves of a Note\n完整句子：Two Halves of a Note\n上文：\n下文："
+  },
+  {
+    "key": "Two Halves of a Note_resultText",
+    "original": "If you should find this, then Sansas has killed me after all... So I, Moulas of Kharé, commit my spell-line for the North Gate to paper:\nI bid you portals open wide.",
+    "translation": "若你见到这张字条，那便说明桑萨斯终究还是杀了我……因此，我，卡雷的穆拉斯，在此将自己所掌握的那道北门咒文留书于此：\n我令此门，应声开道",
+    "stage": 1,
+    "context": "例句：If you should find this, then Sansas has killed me after all... So I, Moulas of Kharé, commit my spell-line for the North Gate to paper:\nI bid you portals open wide.\n完整句子：If you should find this, then Sansas has killed me after all... So I, Moulas of Kharé, commit my spell-line for the North Gate to paper:\nI bid you portals open wide.\n上文：\n下文："
+  },
+  {
+    "key": "Vial of Glue",
+    "original": "Vial of Glue",
+    "translation": "胶水",
+    "stage": 5,
+    "context": "例句：Vial of Glue\n完整句子：Vial of Glue\n上文：\n下文："
+  },
+  {
+    "key": "Vial of Glue_plural",
+    "original": "vials of glue",
+    "translation": "瓶胶水",
+    "stage": 5,
+    "context": "例句：vials of glue\n完整句子：vials of glue\n上文：\n下文："
+  },
+  {
+    "key": "Vik",
+    "original": "Vik",
+    "translation": "维克",
+    "stage": 3,
+    "context": "例句：Vik\n完整句子：Vik\n上文：\n下文："
+  },
+  {
+    "key": "Vik's Teeth...",
+    "original": "Vik's Teeth...",
+    "translation": "维克的爪牙……",
+    "stage": 1,
+    "context": "例句：Vik's Teeth...\n完整句子：Vik's Teeth...\n上文：\n下文："
+  },
+  {
+    "key": "Vik's Teeth..._resultText",
+    "original": "Werewolves, trapped in their lupine form by plate armour, stalk the city at night, controlled — and owned — by a man named Vik.",
+    "translation": "狼人们被魔法板甲困在狼形态中，在深夜的城市里潜行，并受一个名叫维克的人控制——且为其所有",
+    "stage": 3,
+    "context": "例句：Werewolves, trapped in their lupine form by plate armour, stalk the city at night, controlled — and owned — by a man named Vik.\n完整句子：Werewolves, trapped in their lupine form by plate armour, stalk the city at night, controlled — and owned — by a man named Vik.\n上文：\n下文："
+  },
+  {
+    "key": "Vik_resultText",
+    "original": "A man named Vik runs several businesses in the Cityport.",
+    "translation": "一个名叫维克的男人在城市港经营着几家企业",
+    "stage": 1,
+    "context": "例句：A man named Vik runs several businesses in the Cityport.\n完整句子：A man named Vik runs several businesses in the Cityport.\n上文：\n下文："
+  },
+  {
+    "key": "Walking Cane",
+    "original": "Walking Cane",
+    "translation": "手杖",
+    "stage": 3,
+    "context": "例句：Walking Cane\n完整句子：Walking Cane\n上文：\n下文："
+  }
+]

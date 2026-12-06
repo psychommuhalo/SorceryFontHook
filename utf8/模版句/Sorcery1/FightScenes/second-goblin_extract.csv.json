@@ -1,0 +1,912 @@
+[
+  {
+    "key": "Sorcery1.second-goblin.weakeningText.enemyWeak",
+    "original": "The creature is staggering from its wounds.",
+    "translation": "这怪物因伤势过重而步履蹒跚。",
+    "stage": 1,
+    "context": "例句：【The creature is staggering from its wounds.】\n完整句子：The creature is staggering from its wounds.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.weakeningText.playerWeak",
+    "original": "Blood is clouding your vision.",
+    "translation": "鲜血模糊了你的视线。",
+    "stage": 1,
+    "context": "例句：【Blood is clouding your vision.】\n完整句子：Blood is clouding your vision.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.failingText.enemyFailing",
+    "original": "The Goblin is almost dead, and struggles to lifts his shovel.",
+    "translation": "地精已濒临死亡，挣扎着想要举起铲子。",
+    "stage": 1,
+    "context": "例句：【The Goblin is almost dead, and struggles to lifts his shovel.】\n完整句子：The Goblin is almost dead, and struggles to lifts his shovel.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.failingText.playerFailing",
+    "original": "You are fighting for your life.",
+    "translation": "你正在为生存而战。",
+    "stage": 1,
+    "context": "例句：【You are fighting for your life.】\n完整句子：You are fighting for your life.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.endText.victorious",
+    "original": "The blow connects, and the creature falls down to the dirt, dead.",
+    "translation": "这一击命中了它，怪物倒在尘土中，死了。",
+    "stage": 1,
+    "context": "例句：【The blow connects, and the creature falls down to the dirt, dead.】\n完整句子：The blow connects, and the creature falls down to the dirt, dead.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.endText.defeated",
+    "original": "The last thing you see is the shovel-pan descending towards your eyes…",
+    "translation": "你能看到的最后景象，是那巨大的铲面朝着你的眼睛拍下……",
+    "stage": 1,
+    "context": "例句：【The last thing you see is the shovel-pan descending towards your eyes…】\n完整句子：The last thing you see is the shovel-pan descending towards your eyes…\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.opening.plays.playerLines.strong.0.0",
+    "original": "You strike for its head.",
+    "translation": "你朝着它的脑袋猛击。",
+    "stage": 1,
+    "context": "例句：【You strike for its head.】\n完整句子：You strike for its head.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.opening.plays.playerLines.weak.0.0",
+    "original": "You skewer forwards.",
+    "translation": "你向前直刺。",
+    "stage": 1,
+    "context": "例句：【You skewer forwards.】\n完整句子：You skewer forwards.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.opening.plays.playerLines.dodge.0.0",
+    "original": "Warily, you step sideways.",
+    "translation": "你警惕地侧步移动。",
+    "stage": 1,
+    "context": "例句：【Warily, you step sideways.】\n完整句子：Warily, you step sideways.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.opening.plays.playerLines.defend.0.0",
+    "original": "You put up your guard, expecting the worst.",
+    "translation": "你架起防御，做好了最坏的打算。",
+    "stage": 1,
+    "context": "例句：【You put up your guard, expecting the worst.】\n完整句子：You put up your guard, expecting the worst.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.opening.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ comes at you howling.",
+    "translation": "⟦TheMonster:01⟧嚎叫着向你扑来。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.opening.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ tries to wind you with a swipe.",
+    "translation": "⟦TheMonster:01⟧挥舞武器横扫，试图打得你岔气。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.opening.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ plunges the shovel forward, but stays back himself.",
+    "translation": "⟦TheMonster:01⟧将铲子猛插向前，自己却缩在后面。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.opening.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ raises his shovel, and hides under the blade.",
+    "translation": "⟦TheMonster:01⟧举起铲子，整个人缩在铲面下藏着。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.opening.formatStrings.0.0.0.__template__",
+    "original": "The second Goblin growls and gnashes its teeth, then throws away its pick and snatches up a shovel. This one, you realise, is vicious, and an idiot to boot. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "第二只地精咆哮着磨牙，扔掉手中的镐，抢过一把铲子。你意识到，这只地精不仅恶毒，而且是个十足的蠢货。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ comes at you with full pelt, but misses you.",
+    "translation": "⟦TheMonster:01⟧全速向你冲来，但却扑了个空。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ lunges at you like a crazy thing. You defend yourself quickly.",
+    "translation": "⟦TheMonster:01⟧发疯般地向你扑来。你迅速进行防御。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ tries a gentle swipe of his shovel, but catches the side of a barrel and almost falls.",
+    "translation": "⟦TheMonster:01⟧试图轻轻挥铲，却磕到了木桶边缘，差点摔倒。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ circles and paces, just out of reach.",
+    "translation": "⟦TheMonster:01⟧绕圈踱步，刚好在你攻击范围之外。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ does not dare to close. It is a stand-off, for now.",
+    "translation": "⟦TheMonster:01⟧不敢近身。局面暂时陷入僵持。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.0.0.0.__template__",
+    "original": "Panting, you drop in a crouch. ⟦MONSTERTEXT:01⟧",
+    "translation": "你喘着粗气，蹲下身子。⟦MONSTERTEXT:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MONSTERTEXT:01⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.0.1.0.__template__",
+    "original": "Needing to regain your strength, you duck around the side of piece of rusting machinery. ⟦MONSTERTEXT:01⟧",
+    "translation": "为了恢复体力，你闪身躲到一台生锈的机器旁。⟦MONSTERTEXT:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MONSTERTEXT:01⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.0.0.__template__",
+    "original": "You stay low. ⟦MONSTERTEXT:01⟧",
+    "translation": "你伏下身体。⟦MONSTERTEXT:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MONSTERTEXT:01⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.__template__",
+    "original": "You keep your ⟦EyesFixedOnThe:01⟧, and your ⟦GuardHigh:02⟧. ⟦MONSTERTEXT:03⟧",
+    "translation": "你⟦EyesFixedOnThe:01⟧，并⟦GuardHigh:02⟧。⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦EyesFixedOnThe:01⟧ = {eyes fixed on the small creature|stance|position|senses up}\n⟦GuardHigh:02⟧ = {guard high|blade up|defensive position}\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.1.cycle.0",
+    "original": "eyes fixed on the small creature",
+    "translation": "死死盯着那小怪物",
+    "stage": 1,
+    "context": "例句：You stay low. [MONSTER TEXT]You keep your 【eyes fixed on the small creature】, and your guard high. [MONSTER TEXT]\n完整句子：You stay low. [MONSTER TEXT]You keep your {eyes fixed on the small creature|stance|position|senses up}, and your {guard high|blade up|defensive position}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.__template__\n所属槽位：⟦EyesFixedOnThe:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.1.cycle.1",
+    "original": "stance",
+    "translation": "保持着架势",
+    "stage": 1,
+    "context": "例句：You stay low. [MONSTER TEXT]You keep your 【stance】, and your guard high. [MONSTER TEXT]\n完整句子：You stay low. [MONSTER TEXT]You keep your {eyes fixed on the small creature|stance|position|senses up}, and your {guard high|blade up|defensive position}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.__template__\n所属槽位：⟦EyesFixedOnThe:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.1.cycle.2",
+    "original": "position",
+    "translation": "坚守你的位置",
+    "stage": 1,
+    "context": "例句：You stay low. [MONSTER TEXT]You keep your 【position】, and your guard high. [MONSTER TEXT]\n完整句子：You stay low. [MONSTER TEXT]You keep your {eyes fixed on the small creature|stance|position|senses up}, and your {guard high|blade up|defensive position}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.__template__\n所属槽位：⟦EyesFixedOnThe:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.1.cycle.3",
+    "original": "senses up",
+    "translation": "保持警觉",
+    "stage": 1,
+    "context": "例句：You stay low. [MONSTER TEXT]You keep your 【senses up】, and your guard high. [MONSTER TEXT]\n完整句子：You stay low. [MONSTER TEXT]You keep your {eyes fixed on the small creature|stance|position|senses up}, and your {guard high|blade up|defensive position}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.__template__\n所属槽位：⟦EyesFixedOnThe:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.3.cycle.0",
+    "original": "guard high",
+    "translation": "高举防御",
+    "stage": 1,
+    "context": "例句：You stay low. [MONSTER TEXT]You keep your eyes fixed on the small creature, and your 【guard high】. [MONSTER TEXT]\n完整句子：You stay low. [MONSTER TEXT]You keep your {eyes fixed on the small creature|stance|position|senses up}, and your {guard high|blade up|defensive position}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.__template__\n所属槽位：⟦GuardHigh:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.3.cycle.1",
+    "original": "blade up",
+    "translation": "竖起利刃",
+    "stage": 1,
+    "context": "例句：You stay low. [MONSTER TEXT]You keep your eyes fixed on the small creature, and your 【blade up】. [MONSTER TEXT]\n完整句子：You stay low. [MONSTER TEXT]You keep your {eyes fixed on the small creature|stance|position|senses up}, and your {guard high|blade up|defensive position}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.__template__\n所属槽位：⟦GuardHigh:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.3.cycle.2",
+    "original": "defensive position",
+    "translation": "维持防御姿态",
+    "stage": 1,
+    "context": "例句：You stay low. [MONSTER TEXT]You keep your eyes fixed on the small creature, and your 【defensive position】. [MONSTER TEXT]\n完整句子：You stay low. [MONSTER TEXT]You keep your {eyes fixed on the small creature|stance|position|senses up}, and your {guard high|blade up|defensive position}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.__template__\n所属槽位：⟦GuardHigh:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0",
+    "original": "Leaping over a cart, you drive your blade straight for his throat!",
+    "translation": "你跃过一辆推车，利刃直刺他的咽喉！",
+    "stage": 1,
+    "context": "例句：【Leaping over a cart, you drive your blade straight for his throat!】\n完整句子：Leaping over a cart, you drive your blade straight for his throat!\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__",
+    "original": "Dodging sideways, you aim to catch ⟦TheMonster:01⟧ in the ribs.",
+    "translation": "你侧身闪避，瞄准⟦TheMonster:01⟧的肋骨发起攻击。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0",
+    "original": "You strike low and fast.",
+    "translation": "你发动了一记低身快攻。",
+    "stage": 1,
+    "context": "例句：【You strike low and fast.】\n完整句子：You strike low and fast.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0",
+    "original": "You strike with deadly simplicity.",
+    "translation": "你发出了致命而干脆的一击。",
+    "stage": 1,
+    "context": "例句：【You strike with deadly simplicity.】\n完整句子：You strike with deadly simplicity.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ comes back at you howling. In a clash of blades you leave him bleeding.",
+    "translation": "⟦TheMonster:01⟧嚎叫着向你扑来，刀刃相撞，他流出鲜血。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ attempts to ⟦BrainYouWithHis:02⟧, but can't ⟦Handle:03⟧ the ⟦Weight:04⟧⟦AndStaggers:05⟧.",
+    "translation": "⟦TheMonster:01⟧想要⟦BrainYouWithHis:02⟧，但却⟦Handle:03⟧这⟦Weight:04⟧⟦AndStaggers:05⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦BrainYouWithHis:02⟧ = {brain you with his weapon|knock off your skull}\n⟦Handle:03⟧ = {handle|manage}\n⟦Weight:04⟧ = {weight|size of the shovel}\n⟦AndStaggers:05⟧ = { and staggers|, and nearly falls|, and nearly wraps it around himself}"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "brain you with his weapon",
+    "translation": "用武器砸烂你的脑壳",
+    "stage": 1,
+    "context": "例句：[The monster] attempts to 【brain you with his weapon】, but can't handle the weight and staggers.\n完整句子：[The monster] attempts to {brain you with his weapon|knock off your skull}, but can't {handle|manage} the {weight|size of the shovel}{ and staggers|, and nearly falls|, and nearly wraps it around himself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦BrainYouWithHis:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "knock off your skull",
+    "translation": "掀飞你的头盖骨",
+    "stage": 1,
+    "context": "例句：[The monster] attempts to 【knock off your skull】, but can't handle the weight and staggers.\n完整句子：[The monster] attempts to {brain you with his weapon|knock off your skull}, but can't {handle|manage} the {weight|size of the shovel}{ and staggers|, and nearly falls|, and nearly wraps it around himself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦BrainYouWithHis:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "handle",
+    "translation": "拿捏不住",
+    "stage": 1,
+    "context": "例句：[The monster] attempts to brain you with his weapon, but can't 【handle】 the weight and staggers.\n完整句子：[The monster] attempts to {brain you with his weapon|knock off your skull}, but can't {handle|manage} the {weight|size of the shovel}{ and staggers|, and nearly falls|, and nearly wraps it around himself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Handle:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.cycle.1",
+    "original": "manage",
+    "translation": "驾驭不了",
+    "stage": 1,
+    "context": "例句：[The monster] attempts to brain you with his weapon, but can't 【manage】 the weight and staggers.\n完整句子：[The monster] attempts to {brain you with his weapon|knock off your skull}, but can't {handle|manage} the {weight|size of the shovel}{ and staggers|, and nearly falls|, and nearly wraps it around himself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Handle:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.cycle.0",
+    "original": "weight",
+    "translation": "重量",
+    "stage": 1,
+    "context": "例句：[The monster] attempts to brain you with his weapon, but can't handle the 【weight】 and staggers.\n完整句子：[The monster] attempts to {brain you with his weapon|knock off your skull}, but can't {handle|manage} the {weight|size of the shovel}{ and staggers|, and nearly falls|, and nearly wraps it around himself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Weight:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.cycle.1",
+    "original": "size of the shovel",
+    "translation": "这铲子的大小",
+    "stage": 1,
+    "context": "例句：[The monster] attempts to brain you with his weapon, but can't handle the 【size of the shovel】 and staggers.\n完整句子：[The monster] attempts to {brain you with his weapon|knock off your skull}, but can't {handle|manage} the {weight|size of the shovel}{ and staggers|, and nearly falls|, and nearly wraps it around himself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Weight:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.0",
+    "original": " and staggers",
+    "translation": "，踉踉跄跄",
+    "stage": 1,
+    "context": "例句：[The monster] attempts to brain you with his weapon, but can't handle the weight【 and staggers】.\n完整句子：[The monster] attempts to {brain you with his weapon|knock off your skull}, but can't {handle|manage} the {weight|size of the shovel}{ and staggers|, and nearly falls|, and nearly wraps it around himself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦AndStaggers:05⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.1",
+    "original": ", and nearly falls",
+    "translation": "，差点摔倒",
+    "stage": 1,
+    "context": "例句：[The monster] attempts to brain you with his weapon, but can't handle the weight【, and nearly falls】.\n完整句子：[The monster] attempts to {brain you with his weapon|knock off your skull}, but can't {handle|manage} the {weight|size of the shovel}{ and staggers|, and nearly falls|, and nearly wraps it around himself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦AndStaggers:05⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.2",
+    "original": ", and nearly wraps it around himself",
+    "translation": "，差点把自己绊进去",
+    "stage": 1,
+    "context": "例句：[The monster] attempts to brain you with his weapon, but can't handle the weight【, and nearly wraps it around himself】.\n完整句子：[The monster] attempts to {brain you with his weapon|knock off your skull}, but can't {handle|manage} the {weight|size of the shovel}{ and staggers|, and nearly falls|, and nearly wraps it around himself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦AndStaggers:05⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0",
+    "original": "His own attack is weak.",
+    "translation": "他的攻击软弱无力。",
+    "stage": 1,
+    "context": "例句：【His own attack is weak.】\n完整句子：His own attack is weak.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Hides:02⟧ behind ⟦HisWeapon:03⟧ and ⟦Gibbers:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Hides:02⟧在⟦HisWeapon:03⟧，⟦Gibbers:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Hides:02⟧ = {hides|cowers|skulks|crouches}\n⟦HisWeapon:03⟧ = {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut}\n⟦Gibbers:04⟧ = {gibbers|whimpers|spits|hisses|mutters to itself}"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.0",
+    "original": "hides",
+    "translation": "躲藏",
+    "stage": 1,
+    "context": "例句：[The monster] 【hides】 behind his weapon and gibbers.\n完整句子：[The monster] {hides|cowers|skulks|crouches} behind {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut} and {gibbers|whimpers|spits|hisses|mutters to itself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Hides:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.1",
+    "original": "cowers",
+    "translation": "畏缩",
+    "stage": 1,
+    "context": "例句：[The monster] 【cowers】 behind his weapon and gibbers.\n完整句子：[The monster] {hides|cowers|skulks|crouches} behind {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut} and {gibbers|whimpers|spits|hisses|mutters to itself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Hides:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.2",
+    "original": "skulks",
+    "translation": "鬼祟地躲",
+    "stage": 1,
+    "context": "例句：[The monster] 【skulks】 behind his weapon and gibbers.\n完整句子：[The monster] {hides|cowers|skulks|crouches} behind {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut} and {gibbers|whimpers|spits|hisses|mutters to itself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Hides:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.3",
+    "original": "crouches",
+    "translation": "蹲伏",
+    "stage": 1,
+    "context": "例句：[The monster] 【crouches】 behind his weapon and gibbers.\n完整句子：[The monster] {hides|cowers|skulks|crouches} behind {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut} and {gibbers|whimpers|spits|hisses|mutters to itself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Hides:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.cycle.0",
+    "original": "his weapon",
+    "translation": "他的武器里",
+    "stage": 1,
+    "context": "例句：[The monster] hides behind 【his weapon】 and gibbers.\n完整句子：[The monster] {hides|cowers|skulks|crouches} behind {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut} and {gibbers|whimpers|spits|hisses|mutters to itself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦HisWeapon:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.cycle.1",
+    "original": "a pile of machine parts",
+    "translation": "一对机械零件里",
+    "stage": 1,
+    "context": "例句：[The monster] hides behind 【a pile of machine parts】 and gibbers.\n完整句子：[The monster] {hides|cowers|skulks|crouches} behind {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut} and {gibbers|whimpers|spits|hisses|mutters to itself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦HisWeapon:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.cycle.2",
+    "original": "a heap of rocks",
+    "translation": "乱石堆里",
+    "stage": 1,
+    "context": "例句：[The monster] hides behind 【a heap of rocks】 and gibbers.\n完整句子：[The monster] {hides|cowers|skulks|crouches} behind {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut} and {gibbers|whimpers|spits|hisses|mutters to itself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦HisWeapon:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.cycle.3",
+    "original": "a tree by the edge of the clearing",
+    "translation": "林边的树里",
+    "stage": 1,
+    "context": "例句：[The monster] hides behind 【a tree by the edge of the clearing】 and gibbers.\n完整句子：[The monster] {hides|cowers|skulks|crouches} behind {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut} and {gibbers|whimpers|spits|hisses|mutters to itself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦HisWeapon:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.cycle.4",
+    "original": "a pile of barrels",
+    "translation": "一堆木桶里",
+    "stage": 1,
+    "context": "例句：[The monster] hides behind 【a pile of barrels】 and gibbers.\n完整句子：[The monster] {hides|cowers|skulks|crouches} behind {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut} and {gibbers|whimpers|spits|hisses|mutters to itself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦HisWeapon:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.cycle.5",
+    "original": "the edge of a hut",
+    "translation": "小屋的边缘",
+    "stage": 1,
+    "context": "例句：[The monster] hides behind 【the edge of a hut】 and gibbers.\n完整句子：[The monster] {hides|cowers|skulks|crouches} behind {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut} and {gibbers|whimpers|spits|hisses|mutters to itself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦HisWeapon:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.cycle.0",
+    "original": "gibbers",
+    "translation": "胡言乱语着",
+    "stage": 1,
+    "context": "例句：[The monster] hides behind his weapon and 【gibbers】.\n完整句子：[The monster] {hides|cowers|skulks|crouches} behind {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut} and {gibbers|whimpers|spits|hisses|mutters to itself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Gibbers:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.cycle.1",
+    "original": "whimpers",
+    "translation": "呜咽着",
+    "stage": 1,
+    "context": "例句：[The monster] hides behind his weapon and 【whimpers】.\n完整句子：[The monster] {hides|cowers|skulks|crouches} behind {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut} and {gibbers|whimpers|spits|hisses|mutters to itself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Gibbers:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.cycle.2",
+    "original": "spits",
+    "translation": "吐着口水",
+    "stage": 1,
+    "context": "例句：[The monster] hides behind his weapon and 【spits】.\n完整句子：[The monster] {hides|cowers|skulks|crouches} behind {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut} and {gibbers|whimpers|spits|hisses|mutters to itself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Gibbers:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.cycle.3",
+    "original": "hisses",
+    "translation": "发出嘶嘶声",
+    "stage": 1,
+    "context": "例句：[The monster] hides behind his weapon and 【hisses】.\n完整句子：[The monster] {hides|cowers|skulks|crouches} behind {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut} and {gibbers|whimpers|spits|hisses|mutters to itself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Gibbers:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.cycle.4",
+    "original": "mutters to itself",
+    "translation": "喃喃自语",
+    "stage": 1,
+    "context": "例句：[The monster] hides behind his weapon and 【mutters to itself】.\n完整句子：[The monster] {hides|cowers|skulks|crouches} behind {his weapon|a pile of machine parts|a heap of rocks|a tree by the edge of the clearing|a pile of barrels|the edge of a hut} and {gibbers|whimpers|spits|hisses|mutters to itself}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Gibbers:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.formatStrings.0.0.0.__template__",
+    "original": "This creature should be dispatched quickly. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "这怪物得尽快解决。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.formatStrings.1.0.0.__template__",
+    "original": "You push forwards, showing no mercy. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "你向前压进，毫不留情。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__",
+    "original": "your own ⟦Stroke:01⟧ left you open.",
+    "translation": "你的⟦Stroke:01⟧让你露出了破绽。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Stroke:01⟧ = {stroke|swing}"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "stroke",
+    "translation": "斩击",
+    "stage": 1,
+    "context": "例句：your own 【stroke】 left you open.\n完整句子：your own {stroke|swing} left you open.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Stroke:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "swing",
+    "translation": "挥砍",
+    "stage": 1,
+    "context": "例句：your own 【swing】 left you open.\n完整句子：your own {stroke|swing} left you open.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Stroke:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__",
+    "original": "your own ⟦Blow:01⟧ left you partly open.",
+    "translation": "你的⟦Blow:01⟧让你露出了破绽。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Blow:01⟧ = {blow|stroke}"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0",
+    "original": "blow",
+    "translation": "重击",
+    "stage": 1,
+    "context": "例句：your own 【blow】 left you partly open.\n完整句子：your own {blow|stroke} left you partly open.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Blow:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1",
+    "original": "stroke",
+    "translation": "斩击",
+    "stage": 1,
+    "context": "例句：your own 【stroke】 left you partly open.\n完整句子：your own {blow|stroke} left you partly open.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Blow:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0",
+    "original": "your own attack was defensive, but you reel back.",
+    "translation": "你的攻击里带着一丝防卫，但你退缩了。",
+    "stage": 1,
+    "context": "例句：【your own attack was defensive, but you reel back.】\n完整句子：your own attack was defensive, but you reel back.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__",
+    "original": "you ⟦Deflect:01⟧ the ⟦ForceOfThe:02⟧ blow.",
+    "translation": "你⟦Deflect:01⟧了这⟦ForceOfThe:02⟧力道。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Deflect:01⟧ = {deflect|parry}\n⟦ForceOfThe:02⟧ = {force of the|∅}"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.defend.0.0.1.cycle.0",
+    "original": "deflect",
+    "translation": "偏斜",
+    "stage": 1,
+    "context": "例句：you 【deflect】 the force of the blow.\n完整句子：you {deflect|parry} the {force of the|∅} blow.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Deflect:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.defend.0.0.1.cycle.1",
+    "original": "parry",
+    "translation": "格挡",
+    "stage": 1,
+    "context": "例句：you 【parry】 the force of the blow.\n完整句子：you {deflect|parry} the {force of the|∅} blow.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Deflect:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.defend.0.0.3.cycle.0",
+    "original": "force of the",
+    "translation": "一击的",
+    "stage": 1,
+    "context": "例句：you deflect the 【force of the】 blow.\n完整句子：you {deflect|parry} the {force of the|∅} blow.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦ForceOfThe:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": "the foul creature ⟦Charges:01⟧ at you with his shovel ⟦Raised:02⟧.",
+    "translation": "这肮脏的生物⟦Charges:01⟧向你——⟦Raised:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Charges:01⟧ = {charges|rushes}\n⟦Raised:02⟧ = {raised|brandished}"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0",
+    "original": "charges",
+    "translation": "猛冲",
+    "stage": 1,
+    "context": "例句：the foul creature 【charges】 at you with his shovel raised.\n完整句子：the foul creature {charges|rushes} at you with his shovel {raised|brandished}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Charges:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1",
+    "original": "rushes",
+    "translation": "猛冲",
+    "stage": 1,
+    "context": "例句：the foul creature 【rushes】 at you with his shovel raised.\n完整句子：the foul creature {charges|rushes} at you with his shovel {raised|brandished}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Charges:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0",
+    "original": "raised",
+    "translation": "高举着他的铲子",
+    "stage": 1,
+    "context": "例句：the foul creature charges at you with his shovel 【raised】.\n完整句子：the foul creature {charges|rushes} at you with his shovel {raised|brandished}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Raised:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1",
+    "original": "brandished",
+    "translation": "挥舞着他的铲子",
+    "stage": 1,
+    "context": "例句：the foul creature charges at you with his shovel 【brandished】.\n完整句子：the foul creature {charges|rushes} at you with his shovel {raised|brandished}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Raised:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦ComesAtYou:02⟧ with ⟦TheFlatOfHis:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦ComesAtYou:02⟧，向着你⟦TheFlatOfHis:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦ComesAtYou:02⟧ = {comes at you|launches himself at you}\n⟦TheFlatOfHis:03⟧ = {the flat of his spade|a swing of his spade}"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "comes at you",
+    "translation": "向你袭来",
+    "stage": 1,
+    "context": "例句：[the monster] 【comes at you】 with the flat of his spade.\n完整句子：[the monster] {comes at you|launches himself at you} with {the flat of his spade|a swing of his spade}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦ComesAtYou:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "launches himself at you",
+    "translation": "猛扑向你",
+    "stage": 1,
+    "context": "例句：[the monster] 【launches himself at you】 with the flat of his spade.\n完整句子：[the monster] {comes at you|launches himself at you} with {the flat of his spade|a swing of his spade}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦ComesAtYou:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "the flat of his spade",
+    "translation": "用铲背拍击",
+    "stage": 1,
+    "context": "例句：[the monster] comes at you with 【the flat of his spade】.\n完整句子：[the monster] {comes at you|launches himself at you} with {the flat of his spade|a swing of his spade}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦TheFlatOfHis:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1",
+    "original": "a swing of his spade",
+    "translation": "一记挥铲",
+    "stage": 1,
+    "context": "例句：[the monster] comes at you with 【a swing of his spade】.\n完整句子：[the monster] {comes at you|launches himself at you} with {the flat of his spade|a swing of his spade}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦TheFlatOfHis:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Tries:02⟧ a ⟦LowSweep:03⟧ with his ⟦Shovel:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Tries:02⟧用一记⟦LowSweep:03⟧把你打倒，手中拿着那⟦Shovel:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦Tries:02⟧ = {tries|goes for}\n⟦LowSweep:03⟧ = {low sweep|dirty jab|spike}\n⟦Shovel:04⟧ = {shovel|tool}"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "tries",
+    "translation": "试图",
+    "stage": 2,
+    "context": "例句：[the monster] 【tries】 a low sweep with his shovel.\n完整句子：[the monster] {tries|goes for} a {low sweep|dirty jab|spike} with his {shovel|tool}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Tries:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "goes for",
+    "translation": "想要",
+    "stage": 2,
+    "context": "例句：[the monster] 【goes for】 a low sweep with his shovel.\n完整句子：[the monster] {tries|goes for} a {low sweep|dirty jab|spike} with his {shovel|tool}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Tries:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0",
+    "original": "low sweep",
+    "translation": "下盘横扫",
+    "stage": 1,
+    "context": "例句：[the monster] tries a 【low sweep】 with his shovel.\n完整句子：[the monster] {tries|goes for} a {low sweep|dirty jab|spike} with his {shovel|tool}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦LowSweep:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.1",
+    "original": "dirty jab",
+    "translation": "阴险的刺击",
+    "stage": 1,
+    "context": "例句：[the monster] tries a 【dirty jab】 with his shovel.\n完整句子：[the monster] {tries|goes for} a {low sweep|dirty jab|spike} with his {shovel|tool}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦LowSweep:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.2",
+    "original": "spike",
+    "translation": "疾刺",
+    "stage": 1,
+    "context": "例句：[the monster] tries a 【spike】 with his shovel.\n完整句子：[the monster] {tries|goes for} a {low sweep|dirty jab|spike} with his {shovel|tool}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦LowSweep:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6.cycle.0",
+    "original": "shovel",
+    "translation": "把铲子",
+    "stage": 1,
+    "context": "例句：[the monster] tries a low sweep with his 【shovel】.\n完整句子：[the monster] {tries|goes for} a {low sweep|dirty jab|spike} with his {shovel|tool}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Shovel:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6.cycle.1",
+    "original": "tool",
+    "translation": "个工具",
+    "stage": 1,
+    "context": "例句：[the monster] tries a low sweep with his 【tool】.\n完整句子：[the monster] {tries|goes for} a {low sweep|dirty jab|spike} with his {shovel|tool}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Shovel:04⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.0.0.0.__template__",
+    "original": "Growling like a very small bear, ⟦MONSTERTEXT:01⟧. The blow connects. ⟦PLAYERTEXT:02⟧",
+    "translation": "像头极小的熊一样咆哮着，⟦MONSTERTEXT:01⟧。这一击打中了。⟦PLAYERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MONSTERTEXT:01⟧ = [MONSTER TEXT]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.0.0.__template__",
+    "original": "⟦WithoutPausingForBreath:01⟧, ⟦MONSTERTEXT:02⟧ You stagger back: ⟦PLAYERTEXT:03⟧",
+    "translation": "⟦WithoutPausingForBreath:01⟧，⟦MONSTERTEXT:02⟧你踉跄后退：⟦PLAYERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦WithoutPausingForBreath:01⟧ = {Without pausing for breath|Pressing forwards|Scampering after you|Giggling with glee}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]\n⟦PLAYERTEXT:03⟧ = [PLAYER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.0.0.0.cycle.0",
+    "original": "Without pausing for breath",
+    "translation": "毫不停歇",
+    "stage": 1,
+    "context": "例句：【Without pausing for breath】, [MONSTER TEXT] You stagger back: [PLAYER TEXT]Dodging to the other side of a pile of rocks, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Without pausing for breath|Pressing forwards|Scampering after you|Giggling with glee}, [MONSTER TEXT] You stagger back: [PLAYER TEXT]{Dodging|Scuttling|Racing} {to|around} the other side of a {pile of rocks|pile of machinery|broken old grinder|empty soup-cauldron}, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦WithoutPausingForBreath:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.0.0.0.cycle.1",
+    "original": "Pressing forwards",
+    "translation": "步步紧逼",
+    "stage": 1,
+    "context": "例句：【Pressing forwards】, [MONSTER TEXT] You stagger back: [PLAYER TEXT]Dodging to the other side of a pile of rocks, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Without pausing for breath|Pressing forwards|Scampering after you|Giggling with glee}, [MONSTER TEXT] You stagger back: [PLAYER TEXT]{Dodging|Scuttling|Racing} {to|around} the other side of a {pile of rocks|pile of machinery|broken old grinder|empty soup-cauldron}, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦WithoutPausingForBreath:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.0.0.0.cycle.2",
+    "original": "Scampering after you",
+    "translation": "连滚带爬地追着你",
+    "stage": 1,
+    "context": "例句：【Scampering after you】, [MONSTER TEXT] You stagger back: [PLAYER TEXT]Dodging to the other side of a pile of rocks, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Without pausing for breath|Pressing forwards|Scampering after you|Giggling with glee}, [MONSTER TEXT] You stagger back: [PLAYER TEXT]{Dodging|Scuttling|Racing} {to|around} the other side of a {pile of rocks|pile of machinery|broken old grinder|empty soup-cauldron}, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦WithoutPausingForBreath:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.0.0.0.cycle.3",
+    "original": "Giggling with glee",
+    "translation": "幸灾乐祸地咯咯笑",
+    "stage": 1,
+    "context": "例句：【Giggling with glee】, [MONSTER TEXT] You stagger back: [PLAYER TEXT]Dodging to the other side of a pile of rocks, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Without pausing for breath|Pressing forwards|Scampering after you|Giggling with glee}, [MONSTER TEXT] You stagger back: [PLAYER TEXT]{Dodging|Scuttling|Racing} {to|around} the other side of a {pile of rocks|pile of machinery|broken old grinder|empty soup-cauldron}, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦WithoutPausingForBreath:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.__template__",
+    "original": "⟦Dodging:01⟧ ⟦To:02⟧ the other side of a ⟦PileOfRocks:03⟧, ⟦TheMonster:04⟧ is on you again. ⟦MONSTERTEXT:05⟧ ⟦PLAYERTEXT:06⟧",
+    "translation": "⟦Dodging:01⟧⟦To:02⟧另一侧的⟦PileOfRocks:03⟧，⟦TheMonster:04⟧又缠上你了。⟦MONSTERTEXT:05⟧⟦PLAYERTEXT:06⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Dodging:01⟧ = {Dodging|Scuttling|Racing}\n⟦To:02⟧ = {to|around}\n⟦PileOfRocks:03⟧ = {pile of rocks|pile of machinery|broken old grinder|empty soup-cauldron}\n⟦TheMonster:04⟧ = [the monster]\n⟦MONSTERTEXT:05⟧ = [MONSTER TEXT]\n⟦PLAYERTEXT:06⟧ = [PLAYER TEXT]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.0.cycle.0",
+    "original": "Dodging",
+    "translation": "躲闪",
+    "stage": 1,
+    "context": "例句：Without pausing for breath, [MONSTER TEXT] You stagger back: [PLAYER TEXT]【Dodging】 to the other side of a pile of rocks, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Without pausing for breath|Pressing forwards|Scampering after you|Giggling with glee}, [MONSTER TEXT] You stagger back: [PLAYER TEXT]{Dodging|Scuttling|Racing} {to|around} the other side of a {pile of rocks|pile of machinery|broken old grinder|empty soup-cauldron}, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.__template__\n所属槽位：⟦Dodging:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.0.cycle.1",
+    "original": "Scuttling",
+    "translation": "仓皇跑过",
+    "stage": 1,
+    "context": "例句：Without pausing for breath, [MONSTER TEXT] You stagger back: [PLAYER TEXT]【Scuttling】 to the other side of a pile of rocks, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Without pausing for breath|Pressing forwards|Scampering after you|Giggling with glee}, [MONSTER TEXT] You stagger back: [PLAYER TEXT]{Dodging|Scuttling|Racing} {to|around} the other side of a {pile of rocks|pile of machinery|broken old grinder|empty soup-cauldron}, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.__template__\n所属槽位：⟦Dodging:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.0.cycle.2",
+    "original": "Racing",
+    "translation": "疾奔",
+    "stage": 1,
+    "context": "例句：Without pausing for breath, [MONSTER TEXT] You stagger back: [PLAYER TEXT]【Racing】 to the other side of a pile of rocks, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Without pausing for breath|Pressing forwards|Scampering after you|Giggling with glee}, [MONSTER TEXT] You stagger back: [PLAYER TEXT]{Dodging|Scuttling|Racing} {to|around} the other side of a {pile of rocks|pile of machinery|broken old grinder|empty soup-cauldron}, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.__template__\n所属槽位：⟦Dodging:01⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.2.cycle.0",
+    "original": "to",
+    "translation": "向",
+    "stage": 1,
+    "context": "例句：Without pausing for breath, [MONSTER TEXT] You stagger back: [PLAYER TEXT]Dodging 【to】 the other side of a pile of rocks, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Without pausing for breath|Pressing forwards|Scampering after you|Giggling with glee}, [MONSTER TEXT] You stagger back: [PLAYER TEXT]{Dodging|Scuttling|Racing} {to|around} the other side of a {pile of rocks|pile of machinery|broken old grinder|empty soup-cauldron}, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.__template__\n所属槽位：⟦To:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.2.cycle.1",
+    "original": "around",
+    "translation": "绕过",
+    "stage": 1,
+    "context": "例句：Without pausing for breath, [MONSTER TEXT] You stagger back: [PLAYER TEXT]Dodging 【around】 the other side of a pile of rocks, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Without pausing for breath|Pressing forwards|Scampering after you|Giggling with glee}, [MONSTER TEXT] You stagger back: [PLAYER TEXT]{Dodging|Scuttling|Racing} {to|around} the other side of a {pile of rocks|pile of machinery|broken old grinder|empty soup-cauldron}, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.__template__\n所属槽位：⟦To:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.4.cycle.0",
+    "original": "pile of rocks",
+    "translation": "一堆乱石",
+    "stage": 1,
+    "context": "例句：Without pausing for breath, [MONSTER TEXT] You stagger back: [PLAYER TEXT]Dodging to the other side of a 【pile of rocks】, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Without pausing for breath|Pressing forwards|Scampering after you|Giggling with glee}, [MONSTER TEXT] You stagger back: [PLAYER TEXT]{Dodging|Scuttling|Racing} {to|around} the other side of a {pile of rocks|pile of machinery|broken old grinder|empty soup-cauldron}, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.__template__\n所属槽位：⟦PileOfRocks:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.4.cycle.1",
+    "original": "pile of machinery",
+    "translation": "一堆机器",
+    "stage": 1,
+    "context": "例句：Without pausing for breath, [MONSTER TEXT] You stagger back: [PLAYER TEXT]Dodging to the other side of a 【pile of machinery】, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Without pausing for breath|Pressing forwards|Scampering after you|Giggling with glee}, [MONSTER TEXT] You stagger back: [PLAYER TEXT]{Dodging|Scuttling|Racing} {to|around} the other side of a {pile of rocks|pile of machinery|broken old grinder|empty soup-cauldron}, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.__template__\n所属槽位：⟦PileOfRocks:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.4.cycle.2",
+    "original": "broken old grinder",
+    "translation": "破旧的研磨机",
+    "stage": 1,
+    "context": "例句：Without pausing for breath, [MONSTER TEXT] You stagger back: [PLAYER TEXT]Dodging to the other side of a 【broken old grinder】, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Without pausing for breath|Pressing forwards|Scampering after you|Giggling with glee}, [MONSTER TEXT] You stagger back: [PLAYER TEXT]{Dodging|Scuttling|Racing} {to|around} the other side of a {pile of rocks|pile of machinery|broken old grinder|empty soup-cauldron}, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.__template__\n所属槽位：⟦PileOfRocks:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.4.cycle.3",
+    "original": "empty soup-cauldron",
+    "translation": "空空的汤锅",
+    "stage": 1,
+    "context": "例句：Without pausing for breath, [MONSTER TEXT] You stagger back: [PLAYER TEXT]Dodging to the other side of a 【empty soup-cauldron】, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Without pausing for breath|Pressing forwards|Scampering after you|Giggling with glee}, [MONSTER TEXT] You stagger back: [PLAYER TEXT]{Dodging|Scuttling|Racing} {to|around} the other side of a {pile of rocks|pile of machinery|broken old grinder|empty soup-cauldron}, [the monster] is on you again. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.__template__\n所属槽位：⟦PileOfRocks:03⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.playerLines.strong.0.0",
+    "original": "The shovel connects with the side of your head and your vision blurs. ",
+    "translation": "铲子击中了你的头侧，让你视线模糊。",
+    "stage": 1,
+    "context": "例句：【The shovel connects with the side of your head and your vision blurs. 】\n完整句子：The shovel connects with the side of your head and your vision blurs. \n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0",
+    "original": "The shovel hits you in the chest and you are winded.",
+    "translation": "铲子击中你的胸口，让你岔了气。",
+    "stage": 1,
+    "context": "例句：【The shovel hits you in the chest and you are winded.】\n完整句子：The shovel hits you in the chest and you are winded.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.playerLines.dodge.0.0",
+    "original": "The shovel knocks your legs, making you limp.",
+    "translation": "铲子打中你的双腿，让你跛了脚。",
+    "stage": 1,
+    "context": "例句：【The shovel knocks your legs, making you limp.】\n完整句子：The shovel knocks your legs, making you limp.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.__template__",
+    "original": "You keep your eyes fixed on ⟦TheMonster:01⟧.",
+    "translation": "你死死盯着那⟦TheMonster:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__",
+    "original": "Blood gushes from ⟦TheMonster:01⟧'s arm. It tries to staunch the flow with his other arm, and almost drops his shovel.",
+    "translation": "鲜血从⟦TheMonster:01⟧的手臂喷涌而出。它试图用另一只手止血，差点扔掉了铲子。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.monsterLines.strong.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ is reeling and staggering as though drunk.",
+    "translation": "⟦TheMonster:01⟧摇摇晃晃，步履蹒跚，像是个醉鬼。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__",
+    "original": "The blow cuts ⟦TheMonster:01⟧ almost in half.",
+    "translation": "这一击几乎将⟦TheMonster:01⟧腰斩。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ falls over at the force of your blow.",
+    "translation": "⟦TheMonster:01⟧被你这一击的力道打翻在地。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.monsterLines.defend.0.0",
+    "original": "Your stroke clangs off the shovel-blade, leaving a dent.",
+    "translation": "你的攻击铛的一声砸在铲面上，留下一个凹痕。",
+    "stage": 1,
+    "context": "例句：【Your stroke clangs off the shovel-blade, leaving a dent.】\n完整句子：Your stroke clangs off the shovel-blade, leaving a dent.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.monsterLines.defend.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ escapes your blow.",
+    "translation": "⟦TheMonster:01⟧逃过了你的攻击。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.monsterLines.defend.2.0.__template__",
+    "original": "⟦TheMonster:01⟧ hurries out of the way before your blow can land.",
+    "translation": "⟦TheMonster:01⟧在你击中前匆忙避开。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__",
+    "original": "With both claws gripped, ⟦TheMonster:01⟧ pulls back the shovel, ready to slam it forward.",
+    "translation": "双爪紧握，那⟦TheMonster:01⟧收回铲子，",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.strong.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ hefts up his shovel for another mighty blow.",
+    "translation": "⟦TheMonster:01⟧准备猛力前推。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ rattles his shovel menacingly.",
+    "translation": "⟦TheMonster:01⟧威胁着摇晃铲子，发出咔哒声。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.weak.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ feints forward, and almost falls over.",
+    "translation": "⟦TheMonster:01⟧向前虚晃一招，结果差点摔倒。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ starts to move his shovel towards you, tentatively.",
+    "translation": "⟦TheMonster:01⟧开始试探地把铲子移向你。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ can barely lift his shovel right now, but it's on the attack.",
+    "translation": "⟦TheMonster:01⟧此刻几乎举不起铲子，但依然在进攻。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ducks and puts his shovel over his head.",
+    "translation": "⟦TheMonster:01⟧蹲下身，把铲子顶在头上当盾牌。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__",
+    "original": "⟦TheMonsterS:01⟧ eyes have grown wide and round. ⟦HeLooksQuiteTerrified:02⟧",
+    "translation": "⟦TheMonsterS:01⟧瞪圆了眼睛。⟦HeLooksQuiteTerrified:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterS:01⟧ = [The monster's]\n⟦HeLooksQuiteTerrified:02⟧ = {He looks quite terrified, suddenly.|∅}"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.sequence.0",
+    "original": "He looks quite terrified, suddenly.",
+    "translation": "突然，他看起来像是吓坏了。",
+    "stage": 1,
+    "context": "例句：[The monster's] eyes have grown wide and round. 【He looks quite terrified, suddenly.】\n完整句子：[The monster's] eyes have grown wide and round. {He looks quite terrified, suddenly.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦HeLooksQuiteTerrified:02⟧"
+  }
+]

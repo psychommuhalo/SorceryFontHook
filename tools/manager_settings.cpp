@@ -1,0 +1,497 @@
+#define WIN32_LEAN_AND_MEAN
+#include "sfh/manager_settings.h"
+#include "sfh/launcher_policy.h"
+#include "../src/install_state_reader_internal.h"
+
+#include <charconv>
+#include <cmath>
+#include <cstdio>
+#include <deque>
+#include <filesystem>
+
+namespace sfh::launcher {
+namespace {
+namespace fs = std::filesystem;
+using state_reader::UniqueHandle;
+constexpr wchar_t main_ini[] = L"mods\\SorceryFontHook.ini";
+constexpr wchar_t legacy_ini[] = L"startup-language.ini";
+constexpr DWORD main_limit = 65536;
+constexpr DWORD legacy_limit = 8192;
+constexpr std::string_view bom = "\xEF\xBB\xBF";
+
+bool fail(std::wstring& error, std::wstring message) {
+    error = std::move(message);
+    return false;
+}
+
+bool decode_legacy(std::string& text, UINT page) {
+    const auto size = static_cast<int>(text.size());
+    const int count = MultiByteToWideChar(page, MB_ERR_INVALID_CHARS, text.data(), size, nullptr, 0);
+    if (!count) return false;
+    std::wstring wide(count, L'\0');
+    if (!MultiByteToWideChar(page, MB_ERR_INVALID_CHARS, text.data(), size, wide.data(), count)) return false;
+    const int bytes = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, wide.data(), count, nullptr, 0, nullptr, nullptr);
+    if (!bytes) return false;
+    std::string output(bytes, '\0');
+    if (!WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, wide.data(), count, output.data(), bytes, nullptr, nullptr))
+        return false;
+    text = std::move(output);
+    return true;
+}
+
+bool recover_ini_encoding(std::string& text, UINT page) {
+    std::string result;
+    if (text.starts_with(bom)) result = bom;
+    for (size_t start = result.size(); start < text.size();) {
+        const auto newline = text.find('\n', start);
+        const auto end = newline == text.npos ? text.size() : newline + 1;
+        std::string line = text.substr(start, end - start);
+        if (!IsValidUtf8(line) && !decode_legacy(line, page)) return false;
+        result += line;
+        start = end;
+    }
+    text = std::move(result);
+    return true;
+}
+
+struct IniFile {
+    UniqueHandle handle;
+    std::deque<UniqueHandle> directories;
+    std::string text;
+    bool recoded{};
+};
+
+bool missing(DWORD code) {
+    return code == ERROR_FILE_NOT_FOUND || code == ERROR_PATH_NOT_FOUND;
+}
+
+bool read_ini(const fs::path& path, DWORD limit, IniFile& ini, std::wstring& error, bool for_save = false) {
+    fs::path parent = path.root_path();
+    for (const auto& component : path.parent_path().relative_path()) {
+        parent /= component;
+        const auto handle = CreateFileW(parent.c_str(), FILE_READ_ATTRIBUTES,
+            FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING,
+            FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_BACKUP_SEMANTICS, nullptr);
+        if (handle == INVALID_HANDLE_VALUE) return missing(GetLastError()) || fail(error, L"无法打开配置目录：" + parent.wstring());
+        auto& directory = ini.directories.emplace_back(handle);
+        BY_HANDLE_FILE_INFORMATION info{};
+        if (!GetFileInformationByHandle(directory.get(), &info) || !IsSafePathComponent(info.dwFileAttributes, true))
+            return fail(error, L"配置目录必须是普通目录：" + parent.wstring());
+    }
+    ini.handle.reset(CreateFileW(path.c_str(), for_save ? GENERIC_READ | DELETE : GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+                                 FILE_FLAG_OPEN_REPARSE_POINT, nullptr));
+    if (!ini.handle) return missing(GetLastError()) || fail(error, L"无法打开配置文件：" + path.wstring());
+    BY_HANDLE_FILE_INFORMATION info{};
+    if (!GetFileInformationByHandle(ini.handle.get(), &info) || !IsSafePathComponent(info.dwFileAttributes, false) ||
+        info.nFileSizeHigh || info.nFileSizeLow > limit)
+        return fail(error, L"配置文件类型或大小无效：" + path.wstring());
+    ini.text.resize(info.nFileSizeLow);
+    DWORD read{};
+    if (!ReadFile(ini.handle.get(), ini.text.data(), info.nFileSizeLow, &read, nullptr) || read != info.nFileSizeLow)
+        return fail(error, L"读取配置文件失败：" + path.wstring());
+    if (ini.text.find('\0') == ini.text.npos && !ini.text.starts_with("\xFF\xFE") && !ini.text.starts_with("\xFE\xFF")) {
+        if (IsValidUtf8(ini.text)) return true;
+        if (recover_ini_encoding(ini.text, 936) ||
+            (GetACP() != 936 && GetACP() != CP_UTF8 && recover_ini_encoding(ini.text, GetACP()))) {
+            ini.recoded = true;
+            return true;
+        }
+    }
+    return fail(error, L"无法识别配置文件编码：" + path.wstring());
+}
+
+std::string_view trim(std::string_view line) {
+    const auto first = line.find_first_not_of(" \t\r");
+    return first == line.npos ? line.substr(line.size()) : line.substr(first, line.find_last_not_of(" \t\r") - first + 1);
+}
+
+struct Section { size_t start, body, end; };
+
+size_t next_line(std::string_view text, size_t start) {
+    const auto newline = text.find('\n', start);
+    return newline == text.npos ? text.size() : newline + 1;
+}
+
+Section section(std::string_view text, std::string_view header) {
+    Section found{text.npos, text.size(), text.size()};
+    for (size_t start = text.starts_with(bom) ? bom.size() : 0; start < text.size();) {
+        const auto end = next_line(text, start);
+        const auto line = trim(text.substr(start, text.find('\n', start) - start));
+        if (line.starts_with('[') && line.ends_with(']')) {
+            if (found.start != text.npos) { found.end = start; break; }
+            if (line == header) found = {start, end, text.size()};
+        }
+        start = end;
+    }
+    return found;
+}
+
+struct Entry { size_t start, end, value_start, value_end; };
+
+std::vector<Entry> entries(std::string_view text, Section block, std::string_view key) {
+    std::vector<Entry> found;
+    for (size_t start = block.body; start < block.end;) {
+        const auto end = next_line(text, start);
+        const auto line = text.substr(start, text.find('\n', start) - start);
+        const auto equals = line.find('=');
+        if (equals != line.npos && trim(line.substr(0, equals)) == key) {
+            auto rhs = line.substr(equals + 1);
+            if (rhs.ends_with('\r')) rhs.remove_suffix(1);
+            const auto value = trim(rhs);
+            const auto offset = static_cast<size_t>(value.data() - text.data());
+            found.push_back({start, end, offset, offset + value.size()});
+        }
+        start = end;
+    }
+    return found;
+}
+
+std::string_view get(std::string_view text, Section block, std::string_view key) {
+    const auto found = entries(text, block, key);
+    if (found.empty()) return {};
+    return text.substr(found.front().value_start, found.front().value_end - found.front().value_start);
+}
+
+std::string_view newline(std::string_view text) {
+    const auto first = text.find('\n');
+    return first != text.npos && first && text[first - 1] == '\r' ? "\r\n" : "\n";
+}
+
+void insert_lines(std::string& text, size_t at, std::string lines) {
+    const auto eol = newline(text);
+    if (at && text[at - 1] != '\n' && std::string_view(text).substr(0, at) != bom) lines.insert(0, eol);
+    if (!lines.ends_with('\n')) lines += eol;
+    text.insert(at, lines);
+}
+
+void set(std::string& text, std::string_view header, std::string_view key, std::string_view value) {
+    const auto block = section(text, header);
+    const auto found = entries(text, block, key);
+    if (found.empty()) {
+        std::string line;
+        if (block.start == text.npos) { line = header; line += newline(text); }
+        line += key;
+        line += '=';
+        line += value;
+        insert_lines(text, block.end, std::move(line));
+        return;
+    }
+    for (size_t count = found.size(); count > 1; --count) {
+        const auto& duplicate = found[count - 1];
+        text.erase(duplicate.start, duplicate.end - duplicate.start);
+    }
+    const auto& first = found.front();
+    text.replace(first.value_start, first.value_end - first.value_start, value);
+}
+
+struct Sources {
+    IniFile player, packaged, legacy, packaged_legacy;
+    const IniFile* general{};
+    const IniFile* language{};
+};
+
+bool load_sources(const fs::path& root, Sources& source, bool saving, std::wstring& error) {
+    if (!root.is_absolute() || root.lexically_normal() != root || root.native().find(L'\0') != root.native().npos)
+        return fail(error, L"请选择游戏的完整目录。");
+    const auto hook = root / L"SorceryFontHook";
+    if (!read_ini(hook / main_ini, main_limit, source.player, error, saving)) return false;
+    if (saving && !source.player.handle) return fail(error, L"请先安装汉化，生成玩家主 INI 后再保存设置。");
+    const auto defaults = hook / L"defaults";
+    source.general = &source.player;
+    if (!source.player.handle) {
+        if (!read_ini(defaults / main_ini, main_limit, source.packaged, error)) return false;
+        source.general = &source.packaged;
+    }
+    if (HasLanguageSection(source.player.text)) source.language = &source.player;
+    else {
+        if (!read_ini(hook / legacy_ini, legacy_limit, source.legacy, error)) return false;
+        if (source.legacy.handle) source.language = &source.legacy;
+        else {
+            if (source.player.handle && !read_ini(defaults / main_ini, main_limit, source.packaged, error)) return false;
+            if (HasLanguageSection(source.packaged.text)) source.language = &source.packaged;
+            else {
+                if (!read_ini(defaults / legacy_ini, legacy_limit, source.packaged_legacy, error)) return false;
+                source.language = &source.packaged_legacy;
+            }
+        }
+    }
+    return true;
+}
+
+bool valid_scale(float value, float upper) {
+    return std::isfinite(value) && value >= 0.5f && value <= upper;
+}
+
+float parse_scale(std::string_view text, float upper) {
+    if (text.empty()) return 1.0f;
+    float value{};
+    const auto parsed = std::from_chars(text.data(), text.data() + text.size(), value);
+    return parsed.ec == std::errc{} && parsed.ptr == text.data() + text.size() && valid_scale(value, upper) ? value : 1.0f;
+}
+
+std::string format_scale(float value) {
+    char buffer[32];
+    const auto result = std::to_chars(buffer, buffer + sizeof(buffer), value);
+    return {buffer, result.ptr};
+}
+
+void set_scale(std::string& text, std::string_view key, float value) {
+    const auto old = get(text, section(text, "[general]"), key);
+    float parsed{};
+    if (!old.empty()) {
+        const auto result = std::from_chars(old.data(), old.data() + old.size(), parsed);
+        if (result.ec == std::errc{} && result.ptr == old.data() + old.size() && parsed == value) {
+            const std::string spelling(old);
+            set(text, "[general]", key, spelling);
+            return;
+        }
+    }
+    set(text, "[general]", key, format_scale(value));
+}
+
+bool equals_ascii_ci(std::string_view a, std::string_view b) noexcept {
+    if (a.size() != b.size()) return false;
+    for (size_t i = 0; i < a.size(); ++i) {
+        const unsigned char ca = static_cast<unsigned char>(a[i]);
+        const unsigned char cb = static_cast<unsigned char>(b[i]);
+        const unsigned char la = (ca >= 'A' && ca <= 'Z') ? static_cast<unsigned char>(ca + 32) : ca;
+        const unsigned char lb = (cb >= 'A' && cb <= 'Z') ? static_cast<unsigned char>(cb + 32) : cb;
+        if (la != lb) return false;
+    }
+    return true;
+}
+
+std::optional<bool> parse_bool_opt(std::string_view value) noexcept {
+    if (equals_ascii_ci(value, "on") || equals_ascii_ci(value, "true") || value == "1") return true;
+    if (equals_ascii_ci(value, "off") || equals_ascii_ci(value, "false") || value == "0") return false;
+    return std::nullopt;
+}
+
+void set_bool_preserving(std::string& text, std::string_view header, std::string_view key, bool value) {
+    const auto old = get(text, section(text, header), key);
+    if (const auto parsed = parse_bool_opt(old); parsed && *parsed == value) {
+        const std::string spelling(old);
+        set(text, header, key, spelling);
+        return;
+    }
+    set(text, header, key, value ? "on" : "off");
+}
+
+void populate_settings_from_texts(std::string_view general_text, std::string_view language_text,
+                                  ManagerSettings& result) {
+    const auto general = section(general_text, "[general]");
+    result.font_scale = parse_scale(get(general_text, general, "font_scale"), 2.0f);
+    result.map_label_scale = parse_scale(get(general_text, general, "map_label_scale"), 3.0f);
+    if (get(general_text, general, "font_rendering") == "bitmap") result.font_rendering = L"bitmap";
+    else result.font_rendering = L"auto";
+
+    const auto lang_sec = section(language_text, "[language]");
+    if (get(language_text, lang_sec, "profile") == "original") result.language = L"original";
+    else result.language = L"zh-CN";
+
+    if (const auto v = parse_bool_opt(get(language_text, lang_sec, "show_selector"))) {
+        result.show_selector = *v;
+    }
+    if (const auto v = parse_bool_opt(get(general_text, general, "combat_zh_punctuation_cleanup"))) {
+        result.punctuation_cleanup = *v;
+    } else if (const auto punct_sec = section(general_text, "[punctuation]"); punct_sec.start != general_text.npos) {
+        if (const auto pv = parse_bool_opt(get(general_text, punct_sec, "enabled"))) {
+            result.punctuation_cleanup = *pv;
+        }
+    }
+    if (const auto v = parse_bool_opt(get(general_text, general, "dynamic_sentence_layout"))) {
+        result.dynamic_sentence_layout = *v;
+    }
+}
+
+bool replace_ini(const fs::path& path, IniFile& original, const std::string& text, std::wstring& error) {
+    UniqueHandle file;
+    fs::path temp;
+    for (unsigned attempt = 0; attempt < 64; ++attempt) {
+        temp = path.wstring() + L"." + std::to_wstring(GetCurrentProcessId()) + L"." + std::to_wstring(attempt) + L".tmp";
+        file.reset(CreateFileW(temp.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr));
+        if (file || GetLastError() != ERROR_FILE_EXISTS) break;
+    }
+    if (!file) return fail(error, L"无法创建设置临时文件：" + temp.wstring());
+    DWORD written{};
+    const bool flushed = WriteFile(file.get(), text.data(), static_cast<DWORD>(text.size()), &written, nullptr) &&
+        written == text.size() && FlushFileBuffers(file.get());
+    file.reset();
+    original.handle.reset();
+    if (flushed && ReplaceFileW(path.c_str(), temp.c_str(), nullptr, 0, nullptr, nullptr)) return true;
+    const auto code = GetLastError();
+    DeleteFileW(temp.c_str());
+    return fail(error, L"保存设置失败（Windows 错误 " + std::to_wstring(code) + L"）：" + path.wstring());
+}
+}
+
+bool load_manager_settings(const std::wstring& game_root, ManagerSettings& settings, std::wstring& error) {
+    error.clear();
+    Sources source;
+    if (!load_sources(game_root, source, false, error)) return false;
+    ManagerSettings result;
+    populate_settings_from_texts(source.general->text, source.language->text, result);
+    settings = std::move(result);
+    return true;
+}
+
+bool save_manager_settings(const std::wstring& game_root, const ManagerSettings& settings, std::wstring& error) {
+    error.clear();
+    if (!valid_scale(settings.font_scale, 2.0f) || !valid_scale(settings.map_label_scale, 3.0f) ||
+        (settings.font_rendering != L"auto" && settings.font_rendering != L"bitmap") ||
+        (settings.language != L"zh-CN" && settings.language != L"original"))
+        return fail(error, L"请检查字号倍率、渲染方式和语言的取值。");
+    Sources source;
+    if (!load_sources(game_root, source, true, error)) return false;
+    auto text = source.player.text;
+    if (source.language != &source.player) {
+        const auto& old = source.language->text;
+        const auto block = section(old, "[language]");
+        if (block.start != old.npos) insert_lines(text, text.size(), old.substr(block.start, block.end - block.start));
+    }
+    if (section(text, "[general]").start == text.npos) return fail(error, L"玩家主 INI 缺少 [general] 节，请先修复安装。");
+    set_scale(text, "font_scale", settings.font_scale);
+    set_scale(text, "map_label_scale", settings.map_label_scale);
+    set(text, "[general]", "font_rendering", settings.font_rendering == L"auto" ? "auto" : "bitmap");
+    set(text, "[language]", "profile", settings.language == L"zh-CN" ? "zh-CN" : "original");
+    if (settings.show_selector.has_value()) {
+        set_bool_preserving(text, "[language]", "show_selector", *settings.show_selector);
+    }
+    if (settings.punctuation_cleanup.has_value()) {
+        set_bool_preserving(text, "[general]", "combat_zh_punctuation_cleanup", *settings.punctuation_cleanup);
+        if (section(text, "[punctuation]").start != text.npos) {
+            set_bool_preserving(text, "[punctuation]", "enabled", *settings.punctuation_cleanup);
+        }
+    }
+    if (settings.dynamic_sentence_layout.has_value()) {
+        set_bool_preserving(text, "[general]", "dynamic_sentence_layout", *settings.dynamic_sentence_layout);
+    }
+    for (const auto key : {"show_selector", "selector_default"}) {
+        if (entries(text, section(text, "[language]"), key).empty())
+            set(text, "[language]", key, std::string_view(key) == "show_selector" ? "off" : "zh-CN");
+    }
+    if (text.size() > main_limit) return fail(error, L"保存后的主 INI 超过 64 KiB。");
+    const auto language = ParseStartupLanguageConfig(text, true);
+    if (!language.ok) return fail(error, language.error);
+    if (!source.player.recoded && source.player.text == text) return true;
+    return replace_ini(fs::path(game_root) / L"SorceryFontHook" / main_ini, source.player, text, error);
+}
+
+bool load_default_manager_settings(const std::wstring& game_root, ManagerSettings& settings, std::wstring& error) {
+    error.clear();
+    const fs::path root(game_root);
+    ManagerSettings result;
+    result.font_scale = 1.15f;
+    result.map_label_scale = 1.5f;
+    result.font_rendering = L"auto";
+    result.language = L"zh-CN";
+    result.show_selector = false;
+    result.punctuation_cleanup = true;
+    result.dynamic_sentence_layout = true;
+
+    if (root.is_absolute() && root.lexically_normal() == root) {
+        IniFile packaged;
+        std::wstring read_err;
+        if (read_ini(root / L"SorceryFontHook" / L"defaults" / main_ini, main_limit, packaged, read_err) &&
+            packaged.handle) {
+            populate_settings_from_texts(packaged.text, packaged.text, result);
+            if (!result.show_selector.has_value()) result.show_selector = false;
+            if (!result.punctuation_cleanup.has_value()) result.punctuation_cleanup = true;
+            if (!result.dynamic_sentence_layout.has_value()) result.dynamic_sentence_layout = true;
+        }
+    }
+    settings = std::move(result);
+    return true;
+}
+
+std::string format_manager_settings_snippet(const ManagerSettings& settings) {
+    char fs_buf[24]{};
+    char ms_buf[24]{};
+    std::snprintf(fs_buf, sizeof(fs_buf), "%.2f", settings.font_scale);
+    std::snprintf(ms_buf, sizeof(ms_buf), "%.2f", settings.map_label_scale);
+    const char* mode = (settings.font_rendering == L"bitmap") ? "bitmap" : "auto";
+    const char* lang = (settings.language == L"original") ? "original" : "zh-CN";
+    const char* sel = settings.show_selector.value_or(false) ? "on" : "off";
+    const char* punct = settings.punctuation_cleanup.value_or(true) ? "on" : "off";
+    const char* dyn = settings.dynamic_sentence_layout.value_or(true) ? "on" : "off";
+
+    std::string out;
+    out.reserve(240);
+    out += "[general]\r\n";
+    out += "font_rendering="; out += mode; out += "\r\n";
+    out += "font_scale="; out += fs_buf; out += "\r\n";
+    out += "map_label_scale="; out += ms_buf; out += "\r\n";
+    out += "combat_zh_punctuation_cleanup="; out += punct; out += "\r\n";
+    out += "dynamic_sentence_layout="; out += dyn; out += "\r\n";
+    out += "[language]\r\n";
+    out += "profile="; out += lang; out += "\r\n";
+    out += "show_selector="; out += sel;
+    return out;
+}
+
+bool parse_manager_settings_snippet(std::string_view snippet_utf8, ManagerSettings& settings, std::wstring& error) {
+    error.clear();
+    if (!IsValidUtf8(snippet_utf8)) return fail(error, L"配置文本不是有效的 UTF-8 编码。");
+    if (snippet_utf8.starts_with(bom)) snippet_utf8.remove_prefix(bom.size());
+
+    ManagerSettings parsed = settings;
+    std::string current_section;
+    for (size_t pos = 0; pos < snippet_utf8.size();) {
+        const size_t eol = snippet_utf8.find('\n', pos);
+        const size_t next = (eol == snippet_utf8.npos) ? snippet_utf8.size() : eol + 1;
+        std::string_view raw = snippet_utf8.substr(pos, (eol == snippet_utf8.npos ? snippet_utf8.size() : eol) - pos);
+        pos = next;
+
+        const std::string_view line = trim(raw);
+        if (line.empty() || line.starts_with(';') || line.starts_with('#') || line.starts_with("//")) continue;
+        if (line.starts_with('[') && line.ends_with(']')) {
+            current_section = std::string(line);
+            continue;
+        }
+        const size_t eq = line.find('=');
+        if (eq == line.npos) return fail(error, L"配置行缺少等号。");
+        const std::string_view key = trim(line.substr(0, eq));
+        const std::string_view val = trim(line.substr(eq + 1));
+
+        if (equals_ascii_ci(key, "font_scale")) {
+            float v{};
+            const auto r = std::from_chars(val.data(), val.data() + val.size(), v);
+            if (r.ec != std::errc{} || r.ptr != val.data() + val.size() || !valid_scale(v, 2.0f)) {
+                return fail(error, L"font_scale 取值应在 0.50 到 2.00 之间。");
+            }
+            parsed.font_scale = v;
+        } else if (equals_ascii_ci(key, "map_label_scale")) {
+            float v{};
+            const auto r = std::from_chars(val.data(), val.data() + val.size(), v);
+            if (r.ec != std::errc{} || r.ptr != val.data() + val.size() || !valid_scale(v, 3.0f)) {
+                return fail(error, L"map_label_scale 取值应在 0.50 到 3.00 之间。");
+            }
+            parsed.map_label_scale = v;
+        } else if (equals_ascii_ci(key, "font_rendering")) {
+            if (equals_ascii_ci(val, "auto") || equals_ascii_ci(val, "sdf")) parsed.font_rendering = L"auto";
+            else if (equals_ascii_ci(val, "bitmap")) parsed.font_rendering = L"bitmap";
+            else return fail(error, L"font_rendering 仅支持 auto 或 bitmap。");
+        } else if (equals_ascii_ci(key, "profile")) {
+            if (equals_ascii_ci(val, "zh-CN") || equals_ascii_ci(val, "zh")) parsed.language = L"zh-CN";
+            else if (equals_ascii_ci(val, "original") || equals_ascii_ci(val, "en")) parsed.language = L"original";
+            else return fail(error, L"profile 仅支持 zh-CN 或 original。");
+        } else if (equals_ascii_ci(key, "show_selector")) {
+            const auto b = parse_bool_opt(val);
+            if (!b) return fail(error, L"show_selector 仅支持 on 或 off。");
+            parsed.show_selector = *b;
+        } else if (equals_ascii_ci(key, "combat_zh_punctuation_cleanup") ||
+                   (equals_ascii_ci(current_section, "[punctuation]") && equals_ascii_ci(key, "enabled"))) {
+            const auto b = parse_bool_opt(val);
+            if (!b) return fail(error, L"标点修正开关仅支持 on 或 off。");
+            parsed.punctuation_cleanup = *b;
+        } else if (equals_ascii_ci(key, "dynamic_sentence_layout")) {
+            const auto b = parse_bool_opt(val);
+            if (!b) return fail(error, L"dynamic_sentence_layout 仅支持 on 或 off。");
+            parsed.dynamic_sentence_layout = *b;
+        }
+    }
+    settings = std::move(parsed);
+    return true;
+}
+
+}

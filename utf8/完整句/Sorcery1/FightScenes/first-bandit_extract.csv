@@ -1,0 +1,316 @@
+﻿Sorcery1.first-bandit.weakeningText.enemyWeak,The Bandit stops and coughs blood onto the earth.,强盗停下脚步，咳出一口鲜血溅落在地。
+Sorcery1.first-bandit.weakeningText.playerWeak,You are suffering badly.,你伤势严重，痛苦不堪。
+Sorcery1.first-bandit.failingText.enemyFailing,The Bandit is barely able to stand.,强盗身形踉跄，难以站立。
+Sorcery1.first-bandit.failingText.playerFailing,You are terribly weakened.,你的气息已虚弱至极。
+Sorcery1.first-bandit.endText.victorious,The Bandit gasps his last as you run him through.,你一剑贯穿了强盗的胸膛，看着他咽下了最后一口气。
+Sorcery1.first-bandit.endText.defeated,"You stagger and fall, and the Bandit cuts your throat with brutal efficiency.",你踉跄倒地，强盗手起刀落，精准而残忍地割断了你的喉咙。
+Sorcery1.first-bandit.situationContent.opening.plays.playerLines.strong.0.0.0,You go straight for his throat. ,你直取他的咽喉。
+Sorcery1.first-bandit.situationContent.opening.plays.playerLines.strong.0.0.1.then,", but his own stroke is the stronger.",，但他这一击力道更胜一筹。
+Sorcery1.first-bandit.situationContent.opening.plays.playerLines.strong.0.0.2.then,Your blades clash!,兵刃相交，铮铮作响！
+Sorcery1.first-bandit.situationContent.opening.plays.playerLines.strong.0.0.3.then,", knocking him back hard. The smile on his face splits into a cry!",，将他狠狠击退。他脸上的狞笑瞬间扭曲成一声惨叫！
+Sorcery1.first-bandit.situationContent.opening.plays.playerLines.weak.0.0.0,You launch a strong attack. ,你猛然发起攻势。
+Sorcery1.first-bandit.situationContent.opening.plays.playerLines.weak.0.0.1.then,", but his own stroke is the stronger.",，但他这一击力道更胜一筹。
+Sorcery1.first-bandit.situationContent.opening.plays.playerLines.weak.0.0.2.then,Your blades clash!,兵刃相交，铮铮作响！
+Sorcery1.first-bandit.situationContent.opening.plays.playerLines.weak.0.0.3.then,", knocking him back hard. The smile on his face drops away in a moment.",，将他狠狠击退。他脸上的笑容瞬间凝固消失。
+Sorcery1.first-bandit.situationContent.opening.plays.playerLines.dodge.0.0.0,You try to cut him in the side. ,你挥剑砍向他的侧腹。
+Sorcery1.first-bandit.situationContent.opening.plays.playerLines.dodge.0.0.1.then,", but his own stroke is the stronger.",，但他这一击力道更胜一筹。
+Sorcery1.first-bandit.situationContent.opening.plays.playerLines.dodge.0.0.2.then,Your blades ping off one another!,双剑相击，火星四溅！
+Sorcery1.first-bandit.situationContent.opening.plays.playerLines.dodge.0.0.3.then,", wounding him lightly. The smile on his face turns to a grimace.",，受了轻伤。他痛得面容扭曲，原本的笑容僵在了脸上。
+Sorcery1.first-bandit.situationContent.opening.plays.playerLines.defend.0.0,You make good a defence.,你稳稳架起防御。
+Sorcery1.first-bandit.situationContent.opening.plays.monsterLines.strong.0.0,", as he swings recklessly for your skull.",，此时，他正发疯般挥剑砍向你的头颅。
+Sorcery1.first-bandit.situationContent.opening.plays.monsterLines.weak.0.0,", and launches forward with his sword.",，随即挥剑猛扑向前。
+Sorcery1.first-bandit.situationContent.opening.plays.monsterLines.dodge.0.0,", and dodges left, cutting with his sword.",，向左闪身，同时挥剑横斩。
+Sorcery1.first-bandit.situationContent.opening.plays.monsterLines.defend.0.0,", as he lifts his sword to protect himself.",，就在他举剑护身之时。
+Sorcery1.first-bandit.situationContent.opening.formatStrings.0.0.0.0,"'You should have made things easier for yourself,' ",“你本来可以死得痛快点，”
+Sorcery1.first-bandit.situationContent.opening.formatStrings.0.0.0.2, goads. ,挑衅道。
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.strong.0.0,"He comes at you regardless. You toss his heavy blow aside, leaving him panting.",他不顾一切地冲来。你随手拨开那沉重的一击，震得他踉跄喘息。
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0,"He charges forward, throwing himself against your defence.",他猛冲向前，整个人撞在你的防御架势上。
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.cycle.0,"Like a fool, he tries to cut your head from your shoulder",他像个蠢货一样，试图砍下你的脑袋
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.cycle.1,"Recklessly, he goes for your throat",他鲁莽地直取你的咽喉
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.1,. You ,。你
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,flick,轻弹
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,turn,拨转
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.2,push,推挡
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.3,deflect,偏斜
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.3, his ,，将他的
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0,blade,利刃
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1,effort,攻势
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0,away,拨到一旁
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1,aside,震开
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.2,back,顶了回去
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.7,.,。
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.dodge.0.0,"He finds a hole in your defence to slip his sword through, but only for a moment.",他发现了你防御中的一处漏洞，刚想趁机出剑，但这破绽转瞬即逝。
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.dodge.1.0,He slips a light jab past you.,他趁你不备，轻刺一剑。
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.defend.0.0,He circles the other way.,他向反方向绕行。
+Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.defend.1.0,He stays low himself.,他压低了身形。
+Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.0.0.0.0,"You drop back, raising your sword to protect your body.  ",你后撤几步，举剑护住身体。
+Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.0.1.0.0,You circle away from ,你绕行避开
+Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.0.1.0.2,. ,。
+Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.1.0.0.0,You stay ,你
+Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,low,压低重心
+Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,down,伏低身体
+Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.1.0.0.2,.  ,。
+Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你
+Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,bide your time,伺机而动
+Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,wait,静候时机
+Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,circle around him,绕着他移动
+Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.2.0.0.2,.  ,。
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.strong.0.0,You go for his throat with all your strength.,你使出全力刺向他的咽喉。
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0,"You spin around, bringing your sword backhanded across his skull.",你猛然回身，反手一剑扫过他的头骨。
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.weak.0.0,You aim a savage blow at his heart.,你凶狠地一击直刺他的心脏。
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.weak.1.0,"You leap forward, cutting down through the air.",你飞身向前，利刃破空劈下。
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.0,Hurrying,你疾步
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.1,Striking,你猛攻
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.0,"forward, quickly",向前，动作迅速
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.1,deeply,深刺
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.3,", you ",，
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.cycle.0,aim to let his blood,意图让他血溅当场
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.cycle.1,go for his heart,直取他的心脏
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.cycle.2,aim for his midriff,瞄准他的腹部
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.5,.,。
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,You ,你
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0,sting,疾刺向
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.1,lurch forward,猛扑向
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.2, for his ,他的
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.0,shoulder,肩头
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.1,arm,手臂
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.2,groin,裆部
+Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.4,.,。
+Sorcery1.first-bandit.situationContent.playerLeads.plays.monsterLines.strong.0.0,His own clumsy attack is easily overpowered.,他那笨拙的攻击轻易就被压制了。
+Sorcery1.first-bandit.situationContent.playerLeads.plays.monsterLines.strong.1.0,He is wide open; and you knock him down.,他浑身破绽；你顺势将他击倒。
+Sorcery1.first-bandit.situationContent.playerLeads.plays.monsterLines.weak.0.0,His own attack is easily turned.,他的攻击被轻易化解。
+Sorcery1.first-bandit.situationContent.playerLeads.plays.monsterLines.dodge.0.0,His own stance is defensive and he turns most of the force of the blow.,他采取防御架势，卸掉了这一击的大部分力道。
+Sorcery1.first-bandit.situationContent.playerLeads.plays.monsterLines.defend.0.0,He raises his sword at the last moment to deflect the blow.,他在千钧一发之际举剑格挡，卸开了这一击。
+Sorcery1.first-bandit.situationContent.playerLeads.plays.monsterLines.defend.1.0,"Quickly, he covers himself.",他迅速回防，护住周身要害。
+Sorcery1.first-bandit.situationContent.playerLeads.plays.monsterLines.defend.2.0,"He manages to parry, just in time.",他勉强格挡，堪堪挡下这一击。
+Sorcery1.first-bandit.situationContent.playerLeads.formatStrings.0.0.0.0,Enough of this. ,到此为止。
+Sorcery1.first-bandit.situationContent.playerLeads.formatStrings.1.0.0.0,You ,你
+Sorcery1.first-bandit.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0,cut the imbecile no slack,对这蠢货毫不手软
+Sorcery1.first-bandit.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1,show no mercy,出手绝不留情
+Sorcery1.first-bandit.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.2,keep up the pressure,乘胜追击，步步紧逼
+Sorcery1.first-bandit.situationContent.playerLeads.formatStrings.1.0.0.2,. ,。
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0,"Readying a heavy stroke, you leave yourself open.",你蓄力准备一记重击，却露出了破绽。
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.strong.1.0,With your sword up and back you are off-balance.,你高举长剑向后蓄力，一时重心不稳。
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.0,Sweeping,你横扫
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.1,Cutting,你劈砍
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.2,Slashing,你挥斩
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.3,Pivoting,你转身
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.4,Thrusting,你突刺
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.5,Lashing out,你猛攻
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.6,Arcing,你划出的弧线
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.0,wide,幅度过大
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.1,low,压得太低
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.2,sideways,偏向一侧
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.3, leaves you ,，致使你
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.0,open,破绽百出
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.1,unprotected,失去保护
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.2,undefended,防御空虚
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.3,vulnerable,暴露弱点
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.5,.,。
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,lurch forward,猛冲向前
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,strike,出招
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.0,try to ,试图
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.0,slice,削
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.1,cut,砍
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.2, him from ,向他
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.0,the left,，攻其左路
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.1,the right,，攻其右路
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.2,above,，从他上方进攻
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2,", but ",，但
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.0,he is ,他
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.0,stronger,力道更沉
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.1,more determined,意志更坚定
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.0,it is ,这一击
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.0,too weak,软弱无力
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.1,easily overpowered,轻易就被化解
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.,。
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,", and he ",，他
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0,charges,猛冲向前
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1,lurches,向前冲撞
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.2,lunges,挺剑突刺
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2, with ,，
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0,every ounce of his strength,孤注一掷
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1,all the force he can,尽其所能
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.2,everything he's got,倾尽所有
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4,", ",，
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0,knocking you back,将你击退
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.1,beating you down,将你打倒
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.2,getting past your sword,突破你的剑法
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.3,striking home,直中要害
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6,.,。
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0,With ,随着
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.0,a great cry,一声大吼
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.1,all the force he can muster,他聚起全身力气
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2,", he ",，他
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.0,unleashes,猛然挥出
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1,jabs with,刺出
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.2,makes,打出
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4, a ,一记
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.cycle.0,powerful sword-stroke,威力巨大的剑斩
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.cycle.1,strong attack,强力攻击
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6,.,。
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.sequence.0,"Waving his hands as though drunk, he",他脚步虚浮，似醉非醉地挥舞着双手，
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.sequence.1,He,他
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,cuts clumsily,笨拙地劈砍
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,stabs underneath,冲着下路突刺
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.2,sweeps low,低身横扫
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0,past,，绕过
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1,avoiding,，避开
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.2,missing,，躲过
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.3,out of reach of,，刚好避开
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5, your ,你的
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.0,sword,剑锋
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.1,blade,利刃
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.2,stroke,招式
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.3,defences,防御圈
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7,.,。
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.0.0,"He lands a slight, stinging jab.",他刺中一剑，轻微但钻心。
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0,He places a quick sword-point on your skin.,他的剑尖在你皮肤上快速点了一下。
+Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.2.0,"He nicks you, drawing blood.",他划伤了你，带出一抹血痕。
+Sorcery1.first-bandit.situationContent.monsterLeads.formatStrings.0.0.0.0,Then the brute gets the upper hand. ,紧接着，这莽夫占了上风。
+Sorcery1.first-bandit.situationContent.monsterLeads.formatStrings.0.1.0.0,"A moment later, he has you pinned. ",片刻间，你已被他彻底压制。
+Sorcery1.first-bandit.situationContent.monsterLeads.formatStrings.0.2.0.1," dodges round the boulder, then is on you. ",绕过巨石，随即扑到了你面前。
+Sorcery1.first-bandit.situationContent.monsterLeads.formatStrings.1.0.0.0,He ,他
+Sorcery1.first-bandit.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.0,bests you again,再次压制了你
+Sorcery1.first-bandit.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.1,keeps coming,攻势连绵不绝
+Sorcery1.first-bandit.situationContent.monsterLeads.formatStrings.1.0.0.2,. ,。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You ,你
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0,stagger,踉跄
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1,tumble,狼狈翻滚
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.2, backwards,后退
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.1,", almost rolling downhill",，差点滚下山坡
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.2,falling over a boulder,，被巨石绊倒在地
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.4,and slip over some mud,，脚踩泥泞滑了一跤
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.4,.,。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.0,You are ,一道
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0,badly bruised at,严重的淤青
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1,bleeding from,不止的血流
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.2, the ,浮现在
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0,stomach,你的腹部
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1,leg,你的腿上
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.2,arm,你的手臂
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.3,chest,你的胸膛
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.4,shoulder,你的肩膀
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.4,.,。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.weak.0.0,"You check for blood, but see none.",你检查伤处，却并未见血。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.weak.1.0,A broken bone? Perhaps not this time.,骨头断了吗？看来这次侥幸逃过一劫。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.weak.2.0,"You tumble to your feet, and get painfully up.",你翻身而起，忍着剧痛站直了身体。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0,The wound stings but doesn't bleed.,伤口刺痛，但未流血。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.dodge.1.0,"A scratch, only.",只是擦伤而已。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.0.0,You are safe.,你安然无恙。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.1.0,The blow does little harm.,这一击并无大碍。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0.0,You ,你因
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0.1.cycle.0,grunt,用力过猛
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0.1.cycle.1,grimace,费力抵抗
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0.3.cycle.0,from the strain,而发出一声闷哼
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0.3.cycle.1,with the effort,痛苦地龇牙咧嘴
+Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0.4,.,。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,shrieks,发出尖啸
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,screams,发出惨叫
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.3, as ,，
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0,blood leaks onto,鲜血浸透了
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1,a bone protrudes from,一根断骨刺穿了
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.6.cycle.0,his shirt,衬衣
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.6.cycle.1,his tunic leg,裤腿
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.7,.,。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.0,staggers,踉跄
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.1,tumbles,翻滚着
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.cycle.0,backwards over the boulder,向后绊倒在巨石上
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.cycle.1.0,to the ,倒在
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.cycle.1.1.cycle.0,dirt,泥尘中
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.cycle.1.1.cycle.1,ground,地上
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.5,", ",，
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.6.cycle.0,barely able,已无力
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.6.cycle.1,and struggles,挣扎着试图
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.7, to get back up.,爬起来。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, is badly ,已经
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,bruised,浑身淤青
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,winded,气息奄奄
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2,bleeding,血流不止
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.3,.,。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.0,He ,他
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.0,stumbles back onto the grass,跌跌撞撞退到草地上
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.1,trips over,绊了一跤
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.2,is pushed back by the blow,被这一击震退
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.2, and ,，
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.0,crawls away,手脚并用地爬开
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.1,pants for a moment,喘息片刻
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.2,spits out a tooth,吐出一颗断牙
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.3,curses you,咒骂着你
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.4, before ,，随即
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.cycle.0,getting up,挣扎爬起
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.cycle.1,standing again,再次站立
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.cycle.2,rising,起身再战
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.6,.,。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.0.cycle.0,You hear a,只听
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.0.cycle.1,His bones,他的骨头发出
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.0.cycle.2,There is a,空气中传来
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.2.cycle.0,crack,一声脆响，
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.2.cycle.1,whimper,一阵哀鸣，
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.3, as your ,你的
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.4.cycle.0,blade,利刃
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.4.cycle.1,stroke,重击
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.6.cycle.0,hits,正击中
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.6.cycle.1,impacts,狠狠砸向
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.6.cycle.2,breaks across,生生砸断了
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.7, his ,他的
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.8.cycle.0,arm,手臂
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.8.cycle.1,back,后背
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.8.cycle.2,leg,腿骨
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.9,.,。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.0,yelps,痛呼一声
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.1,grimaces,痛得龇牙
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.2,grunts,闷哼一声
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.3,gasps,倒吸一口凉气
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.0,rubs,揉着
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.1,squeezes,按压着
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.2,clutches,紧捂着
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3, his ,他的
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.cycle.0,arm,手臂
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.cycle.1,leg,腿部
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.cycle.2,chest,胸口
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.cycle.3,skull,头骨
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.cycle.4,midriff,腹部
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6.cycle.0,ruefully,，显得懊丧不已
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6.cycle.1,in pain,，疼得龇牙咧嘴
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.7,.,。
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.0,grins,咧嘴一笑
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.1,chuckles,低声轻笑
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.2,breathes,大口喘息
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.3,mutters,低声咕哝
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.3, with ,，神情中透着
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0,pleasure,几分愉悦
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.1,relief,如释重负
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.2,glee,幸灾乐祸
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.sequence.0,at escaping unharmed,，庆幸自己毫发无伤
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.sequence.1,", still in one piece",，庆幸还没缺胳膊少腿
+Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.7,.,。
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,narrows his eyes in readiness,眯起双眼蓄势待发
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,wipes sweat from his brow,擦去额头的汗水
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2,tenses his arm,紧绷手臂肌肉
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3,.,。
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,grip,握剑的手
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,fingers,的手指
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0,tightens on his sword,猛然收紧
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.1,clutch his sword more tightly,更加用力地攥紧了剑柄
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5,.,。
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,feints left,向左虚晃
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,dodges right,向右闪避
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,steps back,后撤一步
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.3,adjusts his stance,调整站位
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,raises,举起
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,lifts,抬起
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2,shifts,移动
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3, his ,他那
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0,sword,长剑
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1,blade,利刃
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.0,", ready",，蓄势待发，
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.7, to ,试图
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.cycle.0,protect,保护
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.cycle.1,defend,防御
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.10.cycle.0,himself,自己
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.10.cycle.1,his body,自己的躯体
+Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.11,.,。

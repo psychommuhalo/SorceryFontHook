@@ -1,0 +1,1913 @@
+[
+  {
+    "key": "Sorcery1.roach-pig.weakeningText.enemyWeak",
+    "original": "The Pig yelps and squeals.",
+    "translation": "甲壳猪发出惨叫与尖嚎。",
+    "stage": 1,
+    "context": "例句：【The Pig yelps and squeals.】\n完整句子：The Pig yelps and squeals.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.weakeningText.playerWeak",
+    "original": "You are seriously wounded.",
+    "translation": "你身受重伤。",
+    "stage": 1,
+    "context": "例句：【You are seriously wounded.】\n完整句子：You are seriously wounded.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.failingText.enemyFailing",
+    "original": "The Pig whines pathetically.",
+    "translation": "甲壳猪可怜地呜咽着。",
+    "stage": 1,
+    "context": "例句：【The Pig whines pathetically.】\n完整句子：The Pig whines pathetically.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.failingText.playerFailing",
+    "original": "You are on your last legs.",
+    "translation": "你已奄奄一息。",
+    "stage": 1,
+    "context": "例句：【You are on your last legs.】\n完整句子：You are on your last legs.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.endText.victorious",
+    "original": "The creature squeals so loud you think your ears will burst - and then it falls back, hitting the earth with its hard shell and raising dust. It is, quite suddenly, quite dead. The trees fall silent once more.",
+    "translation": "这生物发出的尖叫震耳欲聋，你甚至觉得耳膜要裂开了——紧接着它向后倒去，坚硬的甲壳重重砸在地上，激起一片尘土。它死得很突然，也很彻底。树林重归寂静。",
+    "stage": 1,
+    "context": "例句：【The creature squeals so loud you think your ears will burst - and then it falls back, hitting the earth with its hard shell and raising dust. It is, quite suddenly, quite dead. The trees fall silent once more.】\n完整句子：The creature squeals so loud you think your ears will burst - and then it falls back, hitting the earth with its hard shell and raising dust. It is, quite suddenly, quite dead. The trees fall silent once more.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.endText.defeated",
+    "original": "You feel the life drain out of you as your blood leeches across the packed earth…",
+    "translation": "鲜血浸透坚实的泥土，你感到生命正从体内流逝……",
+    "stage": 1,
+    "context": "例句：【You feel the life drain out of you as your blood leeches across the packed earth…】\n完整句子：You feel the life drain out of you as your blood leeches across the packed earth…\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.playerLines.strong.0.0.__template__",
+    "original": "But you do no such thing. You swing your ⟦Sharpened:01⟧ sword like an axe.",
+    "translation": "但你没有死。你将⟦Sharpened:01⟧长剑如斧头般挥下。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Sharpened:01⟧ = {sharpened|∅}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.playerLines.strong.0.0.1.then",
+    "original": "sharpened",
+    "translation": "锋利的",
+    "stage": 1,
+    "context": "例句：But you do no such thing. You swing your 【sharpened】 sword like an axe.\n完整句子：But you do no such thing. You swing your {sharpened} sword like an axe.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.opening.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Sharpened:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.playerLines.weak.0.0.__template__",
+    "original": "But that would be foolish. You stab ⟦YourSharpenedSword:01⟧ for its throat.",
+    "translation": "但那样做太蠢了。你⟦YourSharpenedSword:01⟧直刺它的咽喉。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YourSharpenedSword:01⟧ = {your sharpened sword|∅}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.playerLines.weak.0.0.1.then",
+    "original": "your sharpened sword",
+    "translation": "挺起利剑",
+    "stage": 1,
+    "context": "例句：But that would be foolish. You stab 【your sharpened sword】 for its throat.\n完整句子：But that would be foolish. You stab {your sharpened sword} for its throat.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.opening.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦YourSharpenedSword:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.playerLines.dodge.0.0.__template__",
+    "original": "You try to push it away with the ⟦Keen:01⟧ edge of your blade.",
+    "translation": "你试图用⟦Keen:01⟧剑刃将其逼退。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Keen:01⟧ = {keen|∅}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.playerLines.dodge.0.0.1.then",
+    "original": "keen",
+    "translation": "锋利的",
+    "stage": 1,
+    "context": "例句：You try to push it away with the 【keen】 edge of your blade.\n完整句子：You try to push it away with the {keen} edge of your blade.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.opening.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Keen:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.playerLines.defend.0.0",
+    "original": "You crawl back from under its weight, readying your blade.",
+    "translation": "你从它的重压下爬了出来，重新架好长剑。",
+    "stage": 1,
+    "context": "例句：【You crawl back from under its weight, readying your blade.】\n完整句子：You crawl back from under its weight, readying your blade.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.strong.0.0.__template__",
+    "original": "The pig charges forward, tusks levelled for your heart! ⟦AndRunsDirectlyOnto:01⟧⟦YouPanicButToo:02⟧",
+    "translation": "甲壳猪猛冲向前，獠牙直指你的心脏！⟦AndRunsDirectlyOnto:01⟧⟦YouPanicButToo:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦AndRunsDirectlyOnto:01⟧ = {, and runs directly onto your sword!|∅}\n⟦YouPanicButToo:02⟧ = {{You panic, but too late!|You brace yourself.}|∅}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.strong.0.0.1.then",
+    "original": ", and runs directly onto your sword!",
+    "translation": "，径直撞到了你的剑上！",
+    "stage": 1,
+    "context": "例句：The pig charges forward, tusks levelled for your heart! 【, and runs directly onto your sword!】You panic, but too late!\n完整句子：The pig charges forward, tusks levelled for your heart! {, and runs directly onto your sword!}{{You panic, but too late!|You brace yourself.}}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦AndRunsDirectlyOnto:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.then",
+    "original": "You panic, but too late!",
+    "translation": "你惊慌失措，但这太迟了！",
+    "stage": 1,
+    "context": "例句：The pig charges forward, tusks levelled for your heart! , and runs directly onto your sword!【You panic, but too late!】\n完整句子：The pig charges forward, tusks levelled for your heart! {, and runs directly onto your sword!}{{You panic, but too late!|You brace yourself.}}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦YouPanicButToo:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.else",
+    "original": "You brace yourself.",
+    "translation": "你做好准备承受冲击。",
+    "stage": 1,
+    "context": "例句：The pig charges forward, tusks levelled for your heart! , and runs directly onto your sword!【You brace yourself.】\n完整句子：The pig charges forward, tusks levelled for your heart! {, and runs directly onto your sword!}{{You panic, but too late!|You brace yourself.}}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦YouPanicButToo:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.weak.0.0",
+    "original": "The pig lashes out with its front trotters.",
+    "translation": "甲壳猪用前蹄猛踢。",
+    "stage": 1,
+    "context": "例句：【The pig lashes out with its front trotters.】\n完整句子：The pig lashes out with its front trotters.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.dodge.0.0",
+    "original": "The pig hunkers down, using the hard shell to batter you.",
+    "translation": "甲壳猪伏低身形，用坚硬的甲壳猛撞向你。",
+    "stage": 1,
+    "context": "例句：【The pig hunkers down, using the hard shell to batter you.】\n完整句子：The pig hunkers down, using the hard shell to batter you.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.defend.0.0.__template__",
+    "original": "The pig drops into a defensive crouch under its hardy shell. ⟦ItIsAStand:01⟧.",
+    "translation": "甲壳猪蹲伏身子，缩在坚固的甲壳下防御。⟦ItIsAStand:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ItIsAStand:01⟧ = {It is a stand-off|Your blade bounces off its back}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.defend.0.0.1.then",
+    "original": "It is a stand-off",
+    "translation": "局面陷入僵持",
+    "stage": 1,
+    "context": "例句：The pig drops into a defensive crouch under its hardy shell. 【It is a stand-off】.\n完整句子：The pig drops into a defensive crouch under its hardy shell. {It is a stand-off|Your blade bounces off its back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ItIsAStand:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.defend.0.0.1.else",
+    "original": "Your blade bounces off its back",
+    "translation": "你的剑刃被它的后背弹开",
+    "stage": 1,
+    "context": "例句：The pig drops into a defensive crouch under its hardy shell. 【Your blade bounces off its back】.\n完整句子：The pig drops into a defensive crouch under its hardy shell. {It is a stand-off|Your blade bounces off its back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ItIsAStand:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.__template__",
+    "original": "The pig ⟦Gnashes:01⟧ its teeth, ⟦AsThoughHopingYou:02⟧. ⟦PLAYERTEXT:03⟧ ⟦MONSTERTEXT:04⟧",
+    "translation": "甲壳猪⟦Gnashes:01⟧，⟦AsThoughHopingYou:02⟧。⟦PLAYERTEXT:03⟧⟦MONSTERTEXT:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Gnashes:01⟧ = {gnashes|grinds}\n⟦AsThoughHopingYou:02⟧ = {as though hoping you will simply leave it to its meal|as though hoping to scare you into lying still while it feasts}\n⟦PLAYERTEXT:03⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:04⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.1.random.0",
+    "original": "gnashes",
+    "translation": "咬牙切齿",
+    "stage": 1,
+    "context": "例句：The pig 【gnashes】 its teeth, as though hoping you will simply leave it to its meal. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：The pig {gnashes|grinds} its teeth, {as though hoping you will simply leave it to its meal|as though hoping to scare you into lying still while it feasts}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.__template__\n所属槽位：⟦Gnashes:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.1.random.1",
+    "original": "grinds",
+    "translation": "磨着牙",
+    "stage": 1,
+    "context": "例句：The pig 【grinds】 its teeth, as though hoping you will simply leave it to its meal. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：The pig {gnashes|grinds} its teeth, {as though hoping you will simply leave it to its meal|as though hoping to scare you into lying still while it feasts}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.__template__\n所属槽位：⟦Gnashes:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.3.random.0",
+    "original": "as though hoping you will simply leave it to its meal",
+    "translation": "仿佛希望你乖乖认命，任其享用",
+    "stage": 1,
+    "context": "例句：The pig gnashes its teeth, 【as though hoping you will simply leave it to its meal】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：The pig {gnashes|grinds} its teeth, {as though hoping you will simply leave it to its meal|as though hoping to scare you into lying still while it feasts}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.__template__\n所属槽位：⟦AsThoughHopingYou:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.3.random.1",
+    "original": "as though hoping to scare you into lying still while it feasts",
+    "translation": "仿佛想吓得你躺下不动任由它享用",
+    "stage": 1,
+    "context": "例句：The pig gnashes its teeth, 【as though hoping to scare you into lying still while it feasts】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：The pig {gnashes|grinds} its teeth, {as though hoping you will simply leave it to its meal|as though hoping to scare you into lying still while it feasts}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.__template__\n所属槽位：⟦AsThoughHopingYou:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ charges you growling and huffing.",
+    "translation": "⟦TheMonster:01⟧咆哮着喘着粗气向你冲来。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.strong.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ tries to dig its tusks into your side.",
+    "translation": "⟦TheMonster:01⟧试图将獠牙刺入你的侧腹。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.strong.2.0.__template__",
+    "original": "⟦TheMonster:01⟧ buffets against your sword.",
+    "translation": "⟦TheMonster:01⟧猛烈撞击你的剑。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ flails at you with its hooves.",
+    "translation": "⟦TheMonster:01⟧用蹄子胡乱蹬向你。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.weak.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ knocks you backwards into a tree.",
+    "translation": "⟦TheMonster:01⟧将你向后撞飞，撞到一棵树上。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.weak.2.0.__template__",
+    "original": "⟦TheMonster:01⟧ kicks and jabs at you with its shell.",
+    "translation": "⟦TheMonster:01⟧一边猛踢，一边用甲壳顶撞你。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ swings its head, slashing its tusks.",
+    "translation": "⟦TheMonster:01⟧猛甩脑袋，用獠牙横扫。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.dodge.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ stays low, stabbing with its tusks.",
+    "translation": "⟦TheMonster:01⟧保持低身位，用獠牙突刺。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦HunkersDownToo:02⟧.",
+    "translation": "⟦TheMonster:01⟧⟦HunkersDownToo:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦HunkersDownToo:02⟧ = {hunkers down too|has dropped low|retreats into its shell}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0",
+    "original": "hunkers down too",
+    "translation": "也蹲伏下来",
+    "stage": 1,
+    "context": "例句：[The monster] 【hunkers down too】.\n完整句子：[The monster] {hunkers down too|has dropped low|retreats into its shell}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦HunkersDownToo:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1",
+    "original": "has dropped low",
+    "translation": "压低了重心",
+    "stage": 1,
+    "context": "例句：[The monster] 【has dropped low】.\n完整句子：[The monster] {hunkers down too|has dropped low|retreats into its shell}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦HunkersDownToo:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.2",
+    "original": "retreats into its shell",
+    "translation": "缩回甲壳中",
+    "stage": 1,
+    "context": "例句：[The monster] 【retreats into its shell】.\n完整句子：[The monster] {hunkers down too|has dropped low|retreats into its shell}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦HunkersDownToo:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.0.0.0.__template__",
+    "original": "You drop your guard down low. ⟦MONSTERTEXT:01⟧",
+    "translation": "你放低防御架势。⟦MONSTERTEXT:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MONSTERTEXT:01⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.1.0.0.__template__",
+    "original": "You keep your sword raised⟦ExpectingToBeRushed:01⟧. ⟦MONSTERTEXT:02⟧",
+    "translation": "你高举长剑⟦ExpectingToBeRushed:01⟧。⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ExpectingToBeRushed:01⟧ = {,expecting to be rushed|∅}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.1.0.0.1.sequence.0",
+    "original": ",expecting to be rushed",
+    "translation": "，预判着即将到来的冲撞",
+    "stage": 1,
+    "context": "例句：You keep your sword raised【,expecting to be rushed】. [MONSTER TEXT]\n完整句子：You keep your sword raised{,expecting to be rushed|∅}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦ExpectingToBeRushed:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.2.0.0.__template__",
+    "original": "Your heart is ⟦Hammering:01⟧. ⟦YouStayTense:02⟧  ⟦MONSTERTEXT:03⟧",
+    "translation": "你的心脏⟦Hammering:01⟧。⟦YouStayTense:02⟧  ⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Hammering:01⟧ = {hammering|pounding}\n⟦YouStayTense:02⟧ = {You stay tense.|∅}\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0",
+    "original": "hammering",
+    "translation": "剧烈跳动",
+    "stage": 1,
+    "context": "例句：Your heart is 【hammering】. You stay tense.  [MONSTER TEXT]\n完整句子：Your heart is {hammering|pounding}. {You stay tense.|∅}  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦Hammering:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1",
+    "original": "pounding",
+    "translation": "砰砰直跳",
+    "stage": 1,
+    "context": "例句：Your heart is 【pounding】. You stay tense.  [MONSTER TEXT]\n完整句子：Your heart is {hammering|pounding}. {You stay tense.|∅}  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦Hammering:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0",
+    "original": "You stay tense.",
+    "translation": "你保持紧绷状态。",
+    "stage": 1,
+    "context": "例句：Your heart is hammering. 【You stay tense.】  [MONSTER TEXT]\n完整句子：Your heart is {hammering|pounding}. {You stay tense.|∅}  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦YouStayTense:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__",
+    "original": ", ⟦Charging:01⟧ forward, ⟦Vicious:02⟧ sword ⟦Biting:03⟧⟦ForBlood:04⟧",
+    "translation": "，⟦Charging:01⟧，手中⟦Vicious:02⟧长剑⟦Biting:03⟧⟦ForBlood:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Charging:01⟧ = {charging|powering}\n⟦Vicious:02⟧ = {vicious|∅}\n⟦Biting:03⟧ = {biting|swinging|flashing}\n⟦ForBlood:04⟧ = { for blood!|.|into the creature's hide!}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "charging",
+    "translation": "向前疾冲",
+    "stage": 1,
+    "context": "例句：, 【charging】 forward, vicious sword biting for blood!\n完整句子：, {charging|powering} forward, {vicious} sword {biting|swinging|flashing}{ for blood!|.|into the creature's hide!}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Charging:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "powering",
+    "translation": "发力突进",
+    "stage": 1,
+    "context": "例句：, 【powering】 forward, vicious sword biting for blood!\n完整句子：, {charging|powering} forward, {vicious} sword {biting|swinging|flashing}{ for blood!|.|into the creature's hide!}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Charging:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.3.then",
+    "original": "vicious",
+    "translation": "凶狠的",
+    "stage": 1,
+    "context": "例句：, charging forward, 【vicious】 sword biting for blood!\n完整句子：, {charging|powering} forward, {vicious} sword {biting|swinging|flashing}{ for blood!|.|into the creature's hide!}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Vicious:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.5.cycle.0",
+    "original": "biting",
+    "translation": "咬噬而出",
+    "stage": 1,
+    "context": "例句：, charging forward, vicious sword 【biting】 for blood!\n完整句子：, {charging|powering} forward, {vicious} sword {biting|swinging|flashing}{ for blood!|.|into the creature's hide!}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Biting:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.5.cycle.1",
+    "original": "swinging",
+    "translation": "挥舞开来",
+    "stage": 1,
+    "context": "例句：, charging forward, vicious sword 【swinging】 for blood!\n完整句子：, {charging|powering} forward, {vicious} sword {biting|swinging|flashing}{ for blood!|.|into the creature's hide!}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Biting:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.5.cycle.2",
+    "original": "flashing",
+    "translation": "寒光闪烁",
+    "stage": 1,
+    "context": "例句：, charging forward, vicious sword 【flashing】 for blood!\n完整句子：, {charging|powering} forward, {vicious} sword {biting|swinging|flashing}{ for blood!|.|into the creature's hide!}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Biting:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0",
+    "original": " for blood!",
+    "translation": "，意在见血！",
+    "stage": 1,
+    "context": "例句：, charging forward, vicious sword biting【 for blood!】\n完整句子：, {charging|powering} forward, {vicious} sword {biting|swinging|flashing}{ for blood!|.|into the creature's hide!}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦ForBlood:04⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 1,
+    "context": "例句：, charging forward, vicious sword biting【.】\n完整句子：, {charging|powering} forward, {vicious} sword {biting|swinging|flashing}{ for blood!|.|into the creature's hide!}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦ForBlood:04⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.2",
+    "original": "into the creature's hide!",
+    "translation": "，刺入了那怪物的厚皮！",
+    "stage": 1,
+    "context": "例句：, charging forward, vicious sword biting【into the creature's hide!】\n完整句子：, {charging|powering} forward, {vicious} sword {biting|swinging|flashing}{ for blood!|.|into the creature's hide!}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦ForBlood:04⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__",
+    "original": "⟦BackedUpAgainstA:01⟧, you ⟦CanBarelySwingYour:02⟧ ⟦MusterAllYourStrength:03⟧.",
+    "translation": "⟦BackedUpAgainstA:01⟧，⟦CanBarelySwingYour:02⟧⟦MusterAllYourStrength:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦BackedUpAgainstA:01⟧ = {Backed up against a tree|Caught on the ground|Almost falling|∅}\n⟦CanBarelySwingYour:02⟧ = {can barely swing your sword, but you|∅|scream out as you|∅}\n⟦MusterAllYourStrength:03⟧ = {{muster all|swing with all|use all} your strength|attack}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.0.cycle.0",
+    "original": "Backed up against a tree",
+    "translation": "你背靠着大树",
+    "stage": 1,
+    "context": "例句：【Backed up against a tree】, you can barely swing your sword, but you muster all your strength.\n完整句子：{Backed up against a tree|Caught on the ground|Almost falling|∅}, you {can barely swing your sword, but you|∅|scream out as you|∅} {{muster all|swing with all|use all} your strength|attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦BackedUpAgainstA:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.0.cycle.1",
+    "original": "Caught on the ground",
+    "translation": "你倒在地上",
+    "stage": 1,
+    "context": "例句：【Caught on the ground】, you can barely swing your sword, but you muster all your strength.\n完整句子：{Backed up against a tree|Caught on the ground|Almost falling|∅}, you {can barely swing your sword, but you|∅|scream out as you|∅} {{muster all|swing with all|use all} your strength|attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦BackedUpAgainstA:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.0.cycle.2",
+    "original": "Almost falling",
+    "translation": "你重心不稳，几乎跌倒",
+    "stage": 1,
+    "context": "例句：【Almost falling】, you can barely swing your sword, but you muster all your strength.\n完整句子：{Backed up against a tree|Caught on the ground|Almost falling|∅}, you {can barely swing your sword, but you|∅|scream out as you|∅} {{muster all|swing with all|use all} your strength|attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦BackedUpAgainstA:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.2.sequence.0",
+    "original": "can barely swing your sword, but you",
+    "translation": "几乎难以挥剑，但仍",
+    "stage": 1,
+    "context": "例句：Backed up against a tree, you 【can barely swing your sword, but you】 muster all your strength.\n完整句子：{Backed up against a tree|Caught on the ground|Almost falling|∅}, you {can barely swing your sword, but you|∅|scream out as you|∅} {{muster all|swing with all|use all} your strength|attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦CanBarelySwingYour:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.2.sequence.2",
+    "original": "scream out as you",
+    "translation": "但你大吼一声，",
+    "stage": 1,
+    "context": "例句：Backed up against a tree, you 【scream out as you】 muster all your strength.\n完整句子：{Backed up against a tree|Caught on the ground|Almost falling|∅}, you {can barely swing your sword, but you|∅|scream out as you|∅} {{muster all|swing with all|use all} your strength|attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦CanBarelySwingYour:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.__template__",
+    "original": "⟦MusterAll:01⟧ your strength",
+    "translation": "⟦MusterAll:01⟧力量",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MusterAll:01⟧ = {muster all|swing with all|use all}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.0.cycle.0",
+    "original": "muster all",
+    "translation": "鼓起全部",
+    "stage": 1,
+    "context": "例句：Backed up against a tree, you can barely swing your sword, but you 【muster all】 your strength.\n完整句子：{Backed up against a tree|Caught on the ground|Almost falling|∅}, you {can barely swing your sword, but you|∅|scream out as you|∅} {{muster all|swing with all|use all} your strength|attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.__template__\n所属槽位：⟦MusterAll:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.0.cycle.1",
+    "original": "swing with all",
+    "translation": "挥出全部",
+    "stage": 1,
+    "context": "例句：Backed up against a tree, you can barely swing your sword, but you 【swing with all】 your strength.\n完整句子：{Backed up against a tree|Caught on the ground|Almost falling|∅}, you {can barely swing your sword, but you|∅|scream out as you|∅} {{muster all|swing with all|use all} your strength|attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.__template__\n所属槽位：⟦MusterAll:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.0.cycle.2",
+    "original": "use all",
+    "translation": "用尽全部",
+    "stage": 1,
+    "context": "例句：Backed up against a tree, you can barely swing your sword, but you 【use all】 your strength.\n完整句子：{Backed up against a tree|Caught on the ground|Almost falling|∅}, you {can barely swing your sword, but you|∅|scream out as you|∅} {{muster all|swing with all|use all} your strength|attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.__template__\n所属槽位：⟦MusterAll:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.1",
+    "original": "attack",
+    "translation": "发动了攻击",
+    "stage": 1,
+    "context": "例句：Backed up against a tree, you can barely swing your sword, but you 【attack】.\n完整句子：{Backed up against a tree|Caught on the ground|Almost falling|∅}, you {can barely swing your sword, but you|∅|scream out as you|∅} {{muster all|swing with all|use all} your strength|attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦MusterAllYourStrength:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__",
+    "original": ", cutting ⟦TheMonster:01⟧ down.",
+    "translation": "，⟦TheMonster:01⟧劈砍而下。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__",
+    "original": ", slicing ⟦Keenly:01⟧ into ⟦TheMonsterS:02⟧ hide.",
+    "translation": "，⟦Keenly:01⟧切入⟦TheMonsterS:02⟧皮层。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Keenly:01⟧ = {keenly|∅}\n⟦TheMonsterS:02⟧ = [the monster's]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.weak.1.0.1.then",
+    "original": "keenly",
+    "translation": "锋利地",
+    "stage": 1,
+    "context": "例句：, slicing 【keenly】 into [the monster's] hide.\n完整句子：, slicing {keenly} into [the monster's] hide.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Keenly:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": ", ⟦SlicingAcross:01⟧ ⟦TheCreatureS:02⟧ ⟦Face:03⟧.",
+    "translation": "，⟦SlicingAcross:01⟧⟦TheCreatureS:02⟧⟦Face:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦SlicingAcross:01⟧ = {slicing across|jabbing for|sideswiping}\n⟦TheCreatureS:02⟧ = {the creature's|[the monster's]}\n⟦Face:03⟧ = {face|legs|tusks}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0",
+    "original": "slicing across",
+    "translation": "横切过",
+    "stage": 1,
+    "context": "例句：, 【slicing across】 the creature's face.\n完整句子：, {slicing across|jabbing for|sideswiping} {the creature's|[the monster's]} {face|legs|tusks}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦SlicingAcross:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1",
+    "original": "jabbing for",
+    "translation": "突刺向",
+    "stage": 1,
+    "context": "例句：, 【jabbing for】 the creature's face.\n完整句子：, {slicing across|jabbing for|sideswiping} {the creature's|[the monster's]} {face|legs|tusks}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦SlicingAcross:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.2",
+    "original": "sideswiping",
+    "translation": "侧扫向",
+    "stage": 1,
+    "context": "例句：, 【sideswiping】 the creature's face.\n完整句子：, {slicing across|jabbing for|sideswiping} {the creature's|[the monster's]} {face|legs|tusks}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦SlicingAcross:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0",
+    "original": "the creature's",
+    "translation": "那生物的",
+    "stage": 1,
+    "context": "例句：, slicing across 【the creature's】 face.\n完整句子：, {slicing across|jabbing for|sideswiping} {the creature's|[the monster's]} {face|legs|tusks}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦TheCreatureS:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0",
+    "original": "face",
+    "translation": "面门",
+    "stage": 1,
+    "context": "例句：, slicing across the creature's 【face】.\n完整句子：, {slicing across|jabbing for|sideswiping} {the creature's|[the monster's]} {face|legs|tusks}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Face:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1",
+    "original": "legs",
+    "translation": "四足",
+    "stage": 1,
+    "context": "例句：, slicing across the creature's 【legs】.\n完整句子：, {slicing across|jabbing for|sideswiping} {the creature's|[the monster's]} {face|legs|tusks}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Face:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.2",
+    "original": "tusks",
+    "translation": "獠牙",
+    "stage": 1,
+    "context": "例句：, slicing across the creature's 【tusks】.\n完整句子：, {slicing across|jabbing for|sideswiping} {the creature's|[the monster's]} {face|legs|tusks}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Face:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ ⟦ChargesFor:02⟧ you, ⟦HeadLowAndTusks:03⟧. The ⟦Creature:04⟧ ⟦Drives:05⟧ itself ⟦Deep:06⟧ onto your ⟦Blade:07⟧!",
+    "translation": "，正当⟦TheMonster:01⟧⟦ChargesFor:02⟧你，⟦HeadLowAndTusks:03⟧之际。这头⟦Creature:04⟧⟦Drives:05⟧将自己⟦Deep:06⟧撞进了你的⟦Blade:07⟧！",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦ChargesFor:02⟧ = {charges for|plunges toward|powers at}\n⟦HeadLowAndTusks:03⟧ = {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}\n⟦Creature:04⟧ = {creature|pig|monster|demonic thing}\n⟦Drives:05⟧ = {drives|runs|forces|drives}\n⟦Deep:06⟧ = {deep|∅|hard}\n⟦Blade:07⟧ = {blade|sword}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0",
+    "original": "charges for",
+    "translation": "冲向",
+    "stage": 1,
+    "context": "例句：, as [the monster] 【charges for】 you, head low and tusks bared. The creature drives itself deep onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ChargesFor:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1",
+    "original": "plunges toward",
+    "translation": "扑向",
+    "stage": 1,
+    "context": "例句：, as [the monster] 【plunges toward】 you, head low and tusks bared. The creature drives itself deep onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ChargesFor:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2",
+    "original": "powers at",
+    "translation": "猛冲向",
+    "stage": 1,
+    "context": "例句：, as [the monster] 【powers at】 you, head low and tusks bared. The creature drives itself deep onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ChargesFor:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.0",
+    "original": "head low and tusks bared",
+    "translation": "头颅低垂，獠牙毕露",
+    "stage": 1,
+    "context": "例句：, as [the monster] charges for you, 【head low and tusks bared】. The creature drives itself deep onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦HeadLowAndTusks:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.1",
+    "original": "head down and teeth champing",
+    "translation": "低着头，牙齿磨得作响",
+    "stage": 1,
+    "context": "例句：, as [the monster] charges for you, 【head down and teeth champing】. The creature drives itself deep onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦HeadLowAndTusks:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.2",
+    "original": "teeth bared and tusks ready",
+    "translation": "呲牙咧嘴，蓄势待发",
+    "stage": 1,
+    "context": "例句：, as [the monster] charges for you, 【teeth bared and tusks ready】. The creature drives itself deep onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦HeadLowAndTusks:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.3",
+    "original": "tusks lowered",
+    "translation": "獠牙低垂",
+    "stage": 1,
+    "context": "例句：, as [the monster] charges for you, 【tusks lowered】. The creature drives itself deep onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦HeadLowAndTusks:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0",
+    "original": "creature",
+    "translation": "生物",
+    "stage": 1,
+    "context": "例句：, as [the monster] charges for you, head low and tusks bared. The 【creature】 drives itself deep onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Creature:04⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1",
+    "original": "pig",
+    "translation": "臭猪",
+    "stage": 2,
+    "context": "例句：, as [the monster] charges for you, head low and tusks bared. The 【pig】 drives itself deep onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Creature:04⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.2",
+    "original": "monster",
+    "translation": "怪物",
+    "stage": 1,
+    "context": "例句：, as [the monster] charges for you, head low and tusks bared. The 【monster】 drives itself deep onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Creature:04⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.3",
+    "original": "demonic thing",
+    "translation": "恶魔",
+    "stage": 1,
+    "context": "例句：, as [the monster] charges for you, head low and tusks bared. The 【demonic thing】 drives itself deep onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Creature:04⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.cycle.0",
+    "original": "drives",
+    "translation": "猛地",
+    "stage": 1,
+    "context": "例句：, as [the monster] charges for you, head low and tusks bared. The creature 【drives】 itself deep onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Drives:05⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.cycle.1",
+    "original": "runs",
+    "translation": "直直",
+    "stage": 1,
+    "context": "例句：, as [the monster] charges for you, head low and tusks bared. The creature 【runs】 itself deep onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Drives:05⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.cycle.2",
+    "original": "forces",
+    "translation": "强行",
+    "stage": 1,
+    "context": "例句：, as [the monster] charges for you, head low and tusks bared. The creature 【forces】 itself deep onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Drives:05⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.9.cycle.3",
+    "original": "drives",
+    "translation": "猛地",
+    "stage": 1,
+    "context": "例句：, as [the monster] charges for you, head low and tusks bared. The creature 【drives】 itself deep onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Drives:05⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.11.cycle.0",
+    "original": "deep",
+    "translation": "深深地",
+    "stage": 1,
+    "context": "例句：, as [the monster] charges for you, head low and tusks bared. The creature drives itself 【deep】 onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Deep:06⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.11.cycle.2",
+    "original": "hard",
+    "translation": "重重地",
+    "stage": 1,
+    "context": "例句：, as [the monster] charges for you, head low and tusks bared. The creature drives itself 【hard】 onto your blade!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Deep:06⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.13.cycle.0",
+    "original": "blade",
+    "translation": "利刃里",
+    "stage": 1,
+    "context": "例句：, as [the monster] charges for you, head low and tusks bared. The creature drives itself deep onto your 【blade】!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Blade:07⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.13.cycle.1",
+    "original": "sword",
+    "translation": "长剑里",
+    "stage": 1,
+    "context": "例句：, as [the monster] charges for you, head low and tusks bared. The creature drives itself deep onto your 【sword】!\n完整句子：, as [the monster] {charges for|plunges toward|powers at} you, {head low and tusks bared|head down and teeth champing|teeth bared and tusks ready|tusks lowered}. The {creature|pig|monster|demonic thing} {drives|runs|forces|drives} itself {deep|∅|hard} onto your {blade|sword}!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Blade:07⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ ⟦SwingsItsHead:02⟧, ⟦OnlyToCatchThe:03⟧.",
+    "translation": "，此时⟦TheMonster:01⟧⟦SwingsItsHead:02⟧，⟦OnlyToCatchThe:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦SwingsItsHead:02⟧ = {swings its head|kicks its hooves|bursts forward}\n⟦OnlyToCatchThe:03⟧ = {only to catch the blade more deeply|into the path of your blade|exposing the soft flesh of its neck|meeting your blade with a sickening sound}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0",
+    "original": "swings its head",
+    "translation": "正甩动头颅",
+    "stage": 1,
+    "context": "例句：, as [the monster] 【swings its head】, only to catch the blade more deeply.\n完整句子：, as [the monster] {swings its head|kicks its hooves|bursts forward}, {only to catch the blade more deeply|into the path of your blade|exposing the soft flesh of its neck|meeting your blade with a sickening sound}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦SwingsItsHead:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1",
+    "original": "kicks its hooves",
+    "translation": "正踢出蹄子",
+    "stage": 1,
+    "context": "例句：, as [the monster] 【kicks its hooves】, only to catch the blade more deeply.\n完整句子：, as [the monster] {swings its head|kicks its hooves|bursts forward}, {only to catch the blade more deeply|into the path of your blade|exposing the soft flesh of its neck|meeting your blade with a sickening sound}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦SwingsItsHead:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.2",
+    "original": "bursts forward",
+    "translation": "正猛然前冲",
+    "stage": 1,
+    "context": "例句：, as [the monster] 【bursts forward】, only to catch the blade more deeply.\n完整句子：, as [the monster] {swings its head|kicks its hooves|bursts forward}, {only to catch the blade more deeply|into the path of your blade|exposing the soft flesh of its neck|meeting your blade with a sickening sound}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦SwingsItsHead:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0",
+    "original": "only to catch the blade more deeply",
+    "translation": "结果反而让剑刺得更深",
+    "stage": 1,
+    "context": "例句：, as [the monster] swings its head, 【only to catch the blade more deeply】.\n完整句子：, as [the monster] {swings its head|kicks its hooves|bursts forward}, {only to catch the blade more deeply|into the path of your blade|exposing the soft flesh of its neck|meeting your blade with a sickening sound}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦OnlyToCatchThe:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1",
+    "original": "into the path of your blade",
+    "translation": "正好撞在你的剑锋路径上",
+    "stage": 1,
+    "context": "例句：, as [the monster] swings its head, 【into the path of your blade】.\n完整句子：, as [the monster] {swings its head|kicks its hooves|bursts forward}, {only to catch the blade more deeply|into the path of your blade|exposing the soft flesh of its neck|meeting your blade with a sickening sound}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦OnlyToCatchThe:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.2",
+    "original": "exposing the soft flesh of its neck",
+    "translation": "反而暴露出了颈部的软肉",
+    "stage": 1,
+    "context": "例句：, as [the monster] swings its head, 【exposing the soft flesh of its neck】.\n完整句子：, as [the monster] {swings its head|kicks its hooves|bursts forward}, {only to catch the blade more deeply|into the path of your blade|exposing the soft flesh of its neck|meeting your blade with a sickening sound}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦OnlyToCatchThe:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.3",
+    "original": "meeting your blade with a sickening sound",
+    "translation": "迎面撞上你的剑锋，发出一声令人作呕的闷响",
+    "stage": 1,
+    "context": "例句：, as [the monster] swings its head, 【meeting your blade with a sickening sound】.\n完整句子：, as [the monster] {swings its head|kicks its hooves|bursts forward}, {only to catch the blade more deeply|into the path of your blade|exposing the soft flesh of its neck|meeting your blade with a sickening sound}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦OnlyToCatchThe:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__",
+    "original": "Your ⟦Blow:01⟧ ⟦Lands:02⟧ between its ⟦Eyes:03⟧.",
+    "translation": "你的⟦Blow:01⟧⟦Lands:02⟧了它的⟦Eyes:03⟧之间。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Blow:01⟧ = {blow|sword|strike|swing}\n⟦Lands:02⟧ = {lands|his home|finishes}\n⟦Eyes:03⟧ = {eyes|legs|shell and shoulder|hoof and knuckle}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.0",
+    "original": "blow",
+    "translation": "重击",
+    "stage": 1,
+    "context": "例句：Your 【blow】 lands between its eyes.\n完整句子：Your {blow|sword|strike|swing} {lands|his home|finishes} between its {eyes|legs|shell and shoulder|hoof and knuckle}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Blow:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.1",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：Your 【sword】 lands between its eyes.\n完整句子：Your {blow|sword|strike|swing} {lands|his home|finishes} between its {eyes|legs|shell and shoulder|hoof and knuckle}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Blow:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.2",
+    "original": "strike",
+    "translation": "突袭",
+    "stage": 1,
+    "context": "例句：Your 【strike】 lands between its eyes.\n完整句子：Your {blow|sword|strike|swing} {lands|his home|finishes} between its {eyes|legs|shell and shoulder|hoof and knuckle}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Blow:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.3",
+    "original": "swing",
+    "translation": "挥砍",
+    "stage": 1,
+    "context": "例句：Your 【swing】 lands between its eyes.\n完整句子：Your {blow|sword|strike|swing} {lands|his home|finishes} between its {eyes|legs|shell and shoulder|hoof and knuckle}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Blow:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.0",
+    "original": "lands",
+    "translation": "准确命中",
+    "stage": 1,
+    "context": "例句：Your blow 【lands】 between its eyes.\n完整句子：Your {blow|sword|strike|swing} {lands|his home|finishes} between its {eyes|legs|shell and shoulder|hoof and knuckle}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Lands:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.1",
+    "original": "his home",
+    "translation": "击中",
+    "stage": 2,
+    "context": "例句：Your blow 【his home】 between its eyes.\n完整句子：Your {blow|sword|strike|swing} {lands|his home|finishes} between its {eyes|legs|shell and shoulder|hoof and knuckle}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Lands:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.2",
+    "original": "finishes",
+    "translation": "深深没入",
+    "stage": 1,
+    "context": "例句：Your blow 【finishes】 between its eyes.\n完整句子：Your {blow|sword|strike|swing} {lands|his home|finishes} between its {eyes|legs|shell and shoulder|hoof and knuckle}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Lands:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.5.cycle.0",
+    "original": "eyes",
+    "translation": "双眼",
+    "stage": 1,
+    "context": "例句：Your blow lands between its 【eyes】.\n完整句子：Your {blow|sword|strike|swing} {lands|his home|finishes} between its {eyes|legs|shell and shoulder|hoof and knuckle}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Eyes:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.5.cycle.1",
+    "original": "legs",
+    "translation": "大腿",
+    "stage": 1,
+    "context": "例句：Your blow lands between its 【legs】.\n完整句子：Your {blow|sword|strike|swing} {lands|his home|finishes} between its {eyes|legs|shell and shoulder|hoof and knuckle}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Eyes:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.5.cycle.2",
+    "original": "shell and shoulder",
+    "translation": "甲壳与肩膀",
+    "stage": 1,
+    "context": "例句：Your blow lands between its 【shell and shoulder】.\n完整句子：Your {blow|sword|strike|swing} {lands|his home|finishes} between its {eyes|legs|shell and shoulder|hoof and knuckle}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Eyes:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.5.cycle.3",
+    "original": "hoof and knuckle",
+    "translation": "蹄子与关节",
+    "stage": 1,
+    "context": "例句：Your blow lands between its 【hoof and knuckle】.\n完整句子：Your {blow|sword|strike|swing} {lands|his home|finishes} between its {eyes|legs|shell and shoulder|hoof and knuckle}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Eyes:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ tries to ⟦ButtYouAway:02⟧.",
+    "translation": "，正当⟦TheMonster:01⟧试图⟦ButtYouAway:02⟧之时。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦ButtYouAway:02⟧ = {butt you away|knock you back|knock you down}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0",
+    "original": "butt you away",
+    "translation": "把你顶开",
+    "stage": 1,
+    "context": "例句：, as [the monster] tries to 【butt you away】.\n完整句子：, as [the monster] tries to {butt you away|knock you back|knock you down}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦ButtYouAway:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1",
+    "original": "knock you back",
+    "translation": "把你击退",
+    "stage": 1,
+    "context": "例句：, as [the monster] tries to 【knock you back】.\n完整句子：, as [the monster] tries to {butt you away|knock you back|knock you down}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦ButtYouAway:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.2",
+    "original": "knock you down",
+    "translation": "把你撞倒",
+    "stage": 1,
+    "context": "例句：, as [the monster] tries to 【knock you down】.\n完整句子：, as [the monster] tries to {butt you away|knock you back|knock you down}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦ButtYouAway:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.1.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ turns to knock you aside.",
+    "translation": "，正当⟦TheMonster:01⟧转身试图将你撞开之时。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__",
+    "original": "But ⟦MostOf:01⟧ ⟦TheBlow:02⟧ ⟦BouncesOff:03⟧ its ⟦Chitinous:04⟧ ⟦Shell:05⟧.",
+    "translation": "但是，⟦MostOf:01⟧⟦TheBlow:02⟧⟦BouncesOff:03⟧，被它那⟦Chitinous:04⟧⟦Shell:05⟧挡在外面。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MostOf:01⟧ = {most of|∅|some of}\n⟦TheBlow:02⟧ = {the blow|the force|the impact|your effort|your attack}\n⟦BouncesOff:03⟧ = {bounces off|is deflected by|is lost on|is shielded by}\n⟦Chitinous:04⟧ = {chitinous|hard|heavy|thick}\n⟦Shell:05⟧ = {shell|back|casing}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0",
+    "original": "most of",
+    "translation": "绝大部分",
+    "stage": 1,
+    "context": "例句：But 【most of】 the blow bounces off its chitinous shell.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦MostOf:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.2",
+    "original": "some of",
+    "translation": "大部分",
+    "stage": 1,
+    "context": "例句：But 【some of】 the blow bounces off its chitinous shell.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦MostOf:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0",
+    "original": "the blow",
+    "translation": "力道",
+    "stage": 1,
+    "context": "例句：But most of 【the blow】 bounces off its chitinous shell.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦TheBlow:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1",
+    "original": "the force",
+    "translation": "劲力",
+    "stage": 1,
+    "context": "例句：But most of 【the force】 bounces off its chitinous shell.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦TheBlow:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.2",
+    "original": "the impact",
+    "translation": "攻势",
+    "stage": 1,
+    "context": "例句：But most of 【the impact】 bounces off its chitinous shell.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦TheBlow:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.3",
+    "original": "your effort",
+    "translation": "攻击",
+    "stage": 1,
+    "context": "例句：But most of 【your effort】 bounces off its chitinous shell.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦TheBlow:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.4",
+    "original": "your attack",
+    "translation": "都被弹开了",
+    "stage": 1,
+    "context": "例句：But most of 【your attack】 bounces off its chitinous shell.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦TheBlow:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0",
+    "original": "bounces off",
+    "translation": "都被偏折了",
+    "stage": 1,
+    "context": "例句：But most of the blow 【bounces off】 its chitinous shell.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦BouncesOff:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.1",
+    "original": "is deflected by",
+    "translation": "都被偏斜了",
+    "stage": 1,
+    "context": "例句：But most of the blow 【is deflected by】 its chitinous shell.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦BouncesOff:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.2",
+    "original": "is lost on",
+    "translation": "都未奏效",
+    "stage": 1,
+    "context": "例句：But most of the blow 【is lost on】 its chitinous shell.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦BouncesOff:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.3",
+    "original": "is shielded by",
+    "translation": "都被挡住了",
+    "stage": 1,
+    "context": "例句：But most of the blow 【is shielded by】 its chitinous shell.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦BouncesOff:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.0",
+    "original": "chitinous",
+    "translation": "几丁质的",
+    "stage": 1,
+    "context": "例句：But most of the blow bounces off its 【chitinous】 shell.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Chitinous:04⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.1",
+    "original": "hard",
+    "translation": "坚硬的",
+    "stage": 1,
+    "context": "例句：But most of the blow bounces off its 【hard】 shell.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Chitinous:04⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.2",
+    "original": "heavy",
+    "translation": "沉重的",
+    "stage": 1,
+    "context": "例句：But most of the blow bounces off its 【heavy】 shell.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Chitinous:04⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.3",
+    "original": "thick",
+    "translation": "厚实的",
+    "stage": 1,
+    "context": "例句：But most of the blow bounces off its 【thick】 shell.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Chitinous:04⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.9.cycle.0",
+    "original": "shell",
+    "translation": "甲壳",
+    "stage": 1,
+    "context": "例句：But most of the blow bounces off its chitinous 【shell】.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Shell:05⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.9.cycle.1",
+    "original": "back",
+    "translation": "背脊",
+    "stage": 1,
+    "context": "例句：But most of the blow bounces off its chitinous 【back】.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Shell:05⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.9.cycle.2",
+    "original": "casing",
+    "translation": "硬甲",
+    "stage": 1,
+    "context": "例句：But most of the blow bounces off its chitinous 【casing】.\n完整句子：But {most of|∅|some of} {the blow|the force|the impact|your effort|your attack} {bounces off|is deflected by|is lost on|is shielded by} its {chitinous|hard|heavy|thick} {shell|back|casing}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Shell:05⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.0.0.0.__template__",
+    "original": "Readying your ⟦RazorLike:01⟧ sword, you attack. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "你架起那⟦RazorLike:01⟧长剑，发动了攻击。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦RazorLike:01⟧ = {razor-like|∅}\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.0.0.0.1.then",
+    "original": "razor-like",
+    "translation": "如剃刀般锋利的",
+    "stage": 1,
+    "context": "例句：Readying your 【razor-like】 sword, you attack. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：Readying your {razor-like} sword, you attack. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦RazorLike:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.0.0.__template__",
+    "original": "You ⟦BatterTheMonsterBack:01⟧. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "你⟦BatterTheMonsterBack:01⟧。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦BatterTheMonsterBack:01⟧ = {batter [the monster] back|drive towards [the monster] once more}\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0.__template__",
+    "original": "batter ⟦TheMonster:01⟧ back",
+    "translation": "将⟦TheMonster:01⟧击退",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.__template__",
+    "original": "drive towards ⟦TheMonster:01⟧ once more",
+    "translation": "再次向⟦TheMonster:01⟧逼近",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.1.0.__template__",
+    "original": "You ⟦Best:01⟧ ⟦TheMonster:02⟧ again. ⟦PLAYERTEXT:03⟧ ⟦MONSTERTEXT:04⟧",
+    "translation": "你再次⟦Best:01⟧⟦TheMonster:02⟧。⟦PLAYERTEXT:03⟧⟦MONSTERTEXT:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Best:01⟧ = {best|overpower}\n⟦TheMonster:02⟧ = [the monster]\n⟦PLAYERTEXT:03⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:04⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.1.0.1.cycle.0",
+    "original": "best",
+    "translation": "占了上风",
+    "stage": 1,
+    "context": "例句：You batter [the monster] back. [PLAYER TEXT] [MONSTER TEXT]You 【best】 [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter [the monster] back|drive towards [the monster] once more}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.1.0.__template__\n所属槽位：⟦Best:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.1.0.1.cycle.1",
+    "original": "overpower",
+    "translation": "压制住了",
+    "stage": 1,
+    "context": "例句：You batter [the monster] back. [PLAYER TEXT] [MONSTER TEXT]You 【overpower】 [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter [the monster] back|drive towards [the monster] once more}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.1.0.__template__\n所属槽位：⟦Best:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.__template__",
+    "original": "⟦YouMakeAnother:01⟧ ⟦Excellent:02⟧ ⟦Stroke:03⟧. ⟦PLAYERTEXT:04⟧ ⟦MONSTERTEXT:05⟧",
+    "translation": "⟦YouMakeAnother:01⟧⟦Excellent:02⟧⟦Stroke:03⟧。⟦PLAYERTEXT:04⟧⟦MONSTERTEXT:05⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouMakeAnother:01⟧ = {You {make|deliver|perform} another|Another}\n⟦Excellent:02⟧ = {excellent|superb|good}\n⟦Stroke:03⟧ = {stroke|hit|blow}\n⟦PLAYERTEXT:04⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:05⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.__template__",
+    "original": "You ⟦Make:01⟧ another",
+    "translation": "你⟦Make:01⟧另一记",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Make:01⟧ = {make|deliver|perform}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.1.cycle.0",
+    "original": "make",
+    "translation": "使出",
+    "stage": 1,
+    "context": "例句：You batter [the monster] back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You 【make】 another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter [the monster] back|drive towards [the monster] once more}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.__template__\n所属槽位：⟦Make:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.1.cycle.1",
+    "original": "deliver",
+    "translation": "打出",
+    "stage": 1,
+    "context": "例句：You batter [the monster] back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You 【deliver】 another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter [the monster] back|drive towards [the monster] once more}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.__template__\n所属槽位：⟦Make:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.1.cycle.2",
+    "original": "perform",
+    "translation": "施展",
+    "stage": 1,
+    "context": "例句：You batter [the monster] back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You 【perform】 another excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter [the monster] back|drive towards [the monster] once more}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.__template__\n所属槽位：⟦Make:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.1",
+    "original": "Another",
+    "translation": "又是一记",
+    "stage": 1,
+    "context": "例句：You batter [the monster] back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]【Another】 excellent stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter [the monster] back|drive towards [the monster] once more}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.__template__\n所属槽位：⟦YouMakeAnother:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.2.cycle.0",
+    "original": "excellent",
+    "translation": "精彩的",
+    "stage": 1,
+    "context": "例句：You batter [the monster] back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another 【excellent】 stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter [the monster] back|drive towards [the monster] once more}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.__template__\n所属槽位：⟦Excellent:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.2.cycle.1",
+    "original": "superb",
+    "translation": "绝妙的",
+    "stage": 1,
+    "context": "例句：You batter [the monster] back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another 【superb】 stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter [the monster] back|drive towards [the monster] once more}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.__template__\n所属槽位：⟦Excellent:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.2.cycle.2",
+    "original": "good",
+    "translation": "漂亮的",
+    "stage": 1,
+    "context": "例句：You batter [the monster] back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another 【good】 stroke. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter [the monster] back|drive towards [the monster] once more}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.__template__\n所属槽位：⟦Excellent:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.4.cycle.0",
+    "original": "stroke",
+    "translation": "斩击",
+    "stage": 1,
+    "context": "例句：You batter [the monster] back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent 【stroke】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter [the monster] back|drive towards [the monster] once more}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.__template__\n所属槽位：⟦Stroke:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.4.cycle.1",
+    "original": "hit",
+    "translation": "打击",
+    "stage": 1,
+    "context": "例句：You batter [the monster] back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent 【hit】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter [the monster] back|drive towards [the monster] once more}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.__template__\n所属槽位：⟦Stroke:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.4.cycle.2",
+    "original": "blow",
+    "translation": "重击",
+    "stage": 1,
+    "context": "例句：You batter [the monster] back. [PLAYER TEXT] [MONSTER TEXT]You best [the monster] again. [PLAYER TEXT] [MONSTER TEXT]You make another excellent 【blow】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {batter [the monster] back|drive towards [the monster] once more}. [PLAYER TEXT] [MONSTER TEXT]You {best|overpower} [the monster] again. [PLAYER TEXT] [MONSTER TEXT]{You {make|deliver|perform} another|Another} {excellent|superb|good} {stroke|hit|blow}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.__template__\n所属槽位：⟦Stroke:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.playerLines.strong.0.0",
+    "original": "You draw back for a mighty swing.",
+    "translation": "你向后蓄力准备猛击。",
+    "stage": 1,
+    "context": "例句：【You draw back for a mighty swing.】\n完整句子：You draw back for a mighty swing.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.playerLines.strong.1.0",
+    "original": "You are off-balance, sword raised.",
+    "translation": "你重心不稳，长剑高举。",
+    "stage": 1,
+    "context": "例句：【You are off-balance, sword raised.】\n完整句子：You are off-balance, sword raised.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.playerLines.weak.0.0",
+    "original": "You swipe with your sword.",
+    "translation": "你挥剑横扫。",
+    "stage": 1,
+    "context": "例句：【You swipe with your sword.】\n完整句子：You swipe with your sword.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.playerLines.weak.1.0",
+    "original": "You try to slice at its legs.",
+    "translation": "你试图挥剑砍它的腿。",
+    "stage": 1,
+    "context": "例句：【You try to slice at its legs.】\n完整句子：You try to slice at its legs.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.playerLines.dodge.0.0",
+    "original": "You try to jab forward.",
+    "translation": "你试图向前突刺。",
+    "stage": 1,
+    "context": "例句：【You try to jab forward.】\n完整句子：You try to jab forward.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.playerLines.dodge.1.0",
+    "original": "You attempt a cut.",
+    "translation": "你尝试发起一次斩击。",
+    "stage": 1,
+    "context": "例句：【You attempt a cut.】\n完整句子：You attempt a cut.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.playerLines.defend.0.0",
+    "original": "NEVER HAPPENS?",
+    "translation": "NEVER HAPPENS?",
+    "stage": 2,
+    "context": "例句：【NEVER HAPPENS?】\n完整句子：NEVER HAPPENS?\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.0.0",
+    "original": ", but its thick tusks enter your skin and bury themselves deep.",
+    "translation": "但它那粗壮的獠牙刺穿了你的皮肤，深深扎入肉里。",
+    "stage": 1,
+    "context": "例句：【, but its thick tusks enter your skin and bury themselves deep.】\n完整句子：, but its thick tusks enter your skin and bury themselves deep.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__",
+    "original": "⟦ButYouFallAnd:01⟧ hooves batter at your ⟦Skull:02⟧.",
+    "translation": "⟦ButYouFallAnd:01⟧蹄子重踏着你的⟦Skull:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ButYouFallAnd:01⟧ = {But you fall, and its|Its}\n⟦Skull:02⟧ = {skull|side}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.0",
+    "original": "But you fall, and its",
+    "translation": "但这让你摔倒了，它的",
+    "stage": 1,
+    "context": "例句：【But you fall, and its】 hooves batter at your skull.\n完整句子：{But you fall, and its|Its} hooves batter at your {skull|side}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦ButYouFallAnd:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.1",
+    "original": "Its",
+    "translation": "它的",
+    "stage": 1,
+    "context": "例句：【Its】 hooves batter at your skull.\n完整句子：{But you fall, and its|Its} hooves batter at your {skull|side}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦ButYouFallAnd:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2.cycle.0",
+    "original": "skull",
+    "translation": "头骨",
+    "stage": 1,
+    "context": "例句：But you fall, and its hooves batter at your 【skull】.\n完整句子：{But you fall, and its|Its} hooves batter at your {skull|side}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Skull:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2.cycle.1",
+    "original": "side",
+    "translation": "侧腹",
+    "stage": 1,
+    "context": "例句：But you fall, and its hooves batter at your 【side】.\n完整句子：{But you fall, and its|Its} hooves batter at your {skull|side}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Skull:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.weak.0.0",
+    "original": ", but you stumble, and the creature's hooves are at your ribs.",
+    "translation": "，但你踉跄跌倒，这生物的蹄子已踩上了你的肋骨。",
+    "stage": 1,
+    "context": "例句：【, but you stumble, and the creature's hooves are at your ribs.】\n完整句子：, but you stumble, and the creature's hooves are at your ribs.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.weak.1.0",
+    "original": ", but it knocks you over in a single charge.",
+    "translation": "，但它仅用一次冲锋就把你撞翻在地。",
+    "stage": 1,
+    "context": "例句：【, but it knocks you over in a single charge.】\n完整句子：, but it knocks you over in a single charge.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.dodge.0.0",
+    "original": ", but it butts you aside with its tusks.",
+    "translation": "，但它用獠牙把你顶到一边。",
+    "stage": 1,
+    "context": "例句：【, but it butts you aside with its tusks.】\n完整句子：, but it butts you aside with its tusks.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.dodge.1.0",
+    "original": ", but it turns, catching you with the edge of its shell.",
+    "translation": "，但它猛然转身，用甲壳的边缘刮到了你。",
+    "stage": 1,
+    "context": "例句：【, but it turns, catching you with the edge of its shell.】\n完整句子：, but it turns, catching you with the edge of its shell.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.formatStrings.0.0.0.__template__",
+    "original": "Then ⟦TheMonster:01⟧ charges! ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "随即⟦TheMonster:01⟧发起了冲锋！⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.formatStrings.1.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ swings it head violently. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦TheMonster:01⟧猛烈地甩动着脑袋。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.formatStrings.1.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ keeps on at you. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦TheMonster:01⟧紧咬着你不放。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__",
+    "original": "You have been ⟦Gored:01⟧.",
+    "translation": "你被⟦Gored:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Gored:01⟧ = {gored|trampled|knocked down}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "gored",
+    "translation": "獠牙刺穿了",
+    "stage": 1,
+    "context": "例句：You have been 【gored】.\n完整句子：You have been {gored|trampled|knocked down}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Gored:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "trampled",
+    "translation": "狠狠践踏了",
+    "stage": 1,
+    "context": "例句：You have been 【trampled】.\n完整句子：You have been {gored|trampled|knocked down}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Gored:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2",
+    "original": "knocked down",
+    "translation": "撞倒在地",
+    "stage": 1,
+    "context": "例句：You have been 【knocked down】.\n完整句子：You have been {gored|trampled|knocked down}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Gored:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__",
+    "original": "Blood ⟦Streams:01⟧ from your ⟦Shoulder:02⟧.",
+    "translation": "鲜血⟦Streams:01⟧自你的⟦Shoulder:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Streams:01⟧ = {streams|gushes}\n⟦Shoulder:02⟧ = {shoulder|leg|side}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0",
+    "original": "streams",
+    "translation": "流淌",
+    "stage": 1,
+    "context": "例句：Blood 【streams】 from your shoulder.\n完整句子：Blood {streams|gushes} from your {shoulder|leg|side}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Streams:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1",
+    "original": "gushes",
+    "translation": "喷涌",
+    "stage": 1,
+    "context": "例句：Blood 【gushes】 from your shoulder.\n完整句子：Blood {streams|gushes} from your {shoulder|leg|side}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Streams:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0",
+    "original": "shoulder",
+    "translation": "肩膀",
+    "stage": 1,
+    "context": "例句：Blood streams from your 【shoulder】.\n完整句子：Blood {streams|gushes} from your {shoulder|leg|side}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Shoulder:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1",
+    "original": "leg",
+    "translation": "双腿",
+    "stage": 1,
+    "context": "例句：Blood streams from your 【leg】.\n完整句子：Blood {streams|gushes} from your {shoulder|leg|side}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Shoulder:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.2",
+    "original": "side",
+    "translation": "侧腹",
+    "stage": 1,
+    "context": "例句：Blood streams from your 【side】.\n完整句子：Blood {streams|gushes} from your {shoulder|leg|side}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Shoulder:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__",
+    "original": "You fall⟦CatchingARockOn:01⟧.",
+    "translation": "你倒了下去⟦CatchingARockOn:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦CatchingARockOn:01⟧ = {, catching a rock on the back of your head|badly|, slipping on your own blood}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0",
+    "original": ", catching a rock on the back of your head",
+    "translation": "，后脑勺磕在一块石头上",
+    "stage": 1,
+    "context": "例句：You fall【, catching a rock on the back of your head】.\n完整句子：You fall{, catching a rock on the back of your head|badly|, slipping on your own blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦CatchingARockOn:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1",
+    "original": "badly",
+    "translation": "，摔得很重",
+    "stage": 1,
+    "context": "例句：You fall【badly】.\n完整句子：You fall{, catching a rock on the back of your head|badly|, slipping on your own blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦CatchingARockOn:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.2",
+    "original": ", slipping on your own blood",
+    "translation": "，滑倒在自己的血泊中",
+    "stage": 1,
+    "context": "例句：You fall【, slipping on your own blood】.\n完整句子：You fall{, catching a rock on the back of your head|badly|, slipping on your own blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦CatchingARockOn:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__",
+    "original": "You ⟦Flinch:01⟧ with pain.",
+    "translation": "你痛得⟦Flinch:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Flinch:01⟧ = {flinch|wince|gasp}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0",
+    "original": "flinch",
+    "translation": "畏缩了一下",
+    "stage": 1,
+    "context": "例句：You 【flinch】 with pain.\n完整句子：You {flinch|wince|gasp} with pain.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Flinch:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1",
+    "original": "wince",
+    "translation": "抽搐了一下",
+    "stage": 1,
+    "context": "例句：You 【wince】 with pain.\n完整句子：You {flinch|wince|gasp} with pain.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Flinch:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.2",
+    "original": "gasp",
+    "translation": "倒吸一口凉气",
+    "stage": 1,
+    "context": "例句：You 【gasp】 with pain.\n完整句子：You {flinch|wince|gasp} with pain.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Flinch:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.defend.0.0",
+    "original": "You turn the blow with your sword.",
+    "translation": "你挥剑卸开了这一击。",
+    "stage": 1,
+    "context": "例句：【You turn the blow with your sword.】\n完整句子：You turn the blow with your sword.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.defend.1.0",
+    "original": "You cover yourself well.",
+    "translation": "你护好了周身要害。",
+    "stage": 1,
+    "context": "例句：【You cover yourself well.】\n完整句子：You cover yourself well.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.defend.2.0",
+    "original": "You are mostly unharmed.",
+    "translation": "你基本没有受伤。",
+    "stage": 1,
+    "context": "例句：【You are mostly unharmed.】\n完整句子：You are mostly unharmed.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.defend.3.0",
+    "original": "You keep your sword tight.",
+    "translation": "你紧握长剑。",
+    "stage": 1,
+    "context": "例句：【You keep your sword tight.】\n完整句子：You keep your sword tight.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.defend.4.0",
+    "original": "You keep your body covered.",
+    "translation": "你护住身体，不露破绽。",
+    "stage": 1,
+    "context": "例句：【You keep your body covered.】\n完整句子：You keep your body covered.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonsterS:01⟧ ⟦Hide:02⟧ ⟦ExplodesWith:03⟧ ⟦Thick:04⟧ blood.",
+    "translation": "⟦TheMonsterS:01⟧⟦Hide:02⟧⟦ExplodesWith:03⟧⟦Thick:04⟧鲜血。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterS:01⟧ = [The monster's]\n⟦Hide:02⟧ = {hide|shoulder|leg|skull|shell|fur}\n⟦ExplodesWith:03⟧ = {explodes with|erupts with|leaks}\n⟦Thick:04⟧ = {thick|∅|gooey}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0",
+    "original": "hide",
+    "translation": "的兽皮",
+    "stage": 1,
+    "context": "例句：[The monster's] 【hide】 explodes with thick blood.\n完整句子：[The monster's] {hide|shoulder|leg|skull|shell|fur} {explodes with|erupts with|leaks} {thick|∅|gooey} blood.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Hide:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1",
+    "original": "shoulder",
+    "translation": "的肩膀",
+    "stage": 1,
+    "context": "例句：[The monster's] 【shoulder】 explodes with thick blood.\n完整句子：[The monster's] {hide|shoulder|leg|skull|shell|fur} {explodes with|erupts with|leaks} {thick|∅|gooey} blood.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Hide:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.2",
+    "original": "leg",
+    "translation": "的腿",
+    "stage": 1,
+    "context": "例句：[The monster's] 【leg】 explodes with thick blood.\n完整句子：[The monster's] {hide|shoulder|leg|skull|shell|fur} {explodes with|erupts with|leaks} {thick|∅|gooey} blood.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Hide:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.3",
+    "original": "skull",
+    "translation": "的头骨",
+    "stage": 1,
+    "context": "例句：[The monster's] 【skull】 explodes with thick blood.\n完整句子：[The monster's] {hide|shoulder|leg|skull|shell|fur} {explodes with|erupts with|leaks} {thick|∅|gooey} blood.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Hide:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.4",
+    "original": "shell",
+    "translation": "的甲壳",
+    "stage": 1,
+    "context": "例句：[The monster's] 【shell】 explodes with thick blood.\n完整句子：[The monster's] {hide|shoulder|leg|skull|shell|fur} {explodes with|erupts with|leaks} {thick|∅|gooey} blood.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Hide:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.5",
+    "original": "fur",
+    "translation": "的毛皮",
+    "stage": 1,
+    "context": "例句：[The monster's] 【fur】 explodes with thick blood.\n完整句子：[The monster's] {hide|shoulder|leg|skull|shell|fur} {explodes with|erupts with|leaks} {thick|∅|gooey} blood.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Hide:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0",
+    "original": "explodes with",
+    "translation": "爆裂开来，喷出",
+    "stage": 1,
+    "context": "例句：[The monster's] hide 【explodes with】 thick blood.\n完整句子：[The monster's] {hide|shoulder|leg|skull|shell|fur} {explodes with|erupts with|leaks} {thick|∅|gooey} blood.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ExplodesWith:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1",
+    "original": "erupts with",
+    "translation": "喷出",
+    "stage": 1,
+    "context": "例句：[The monster's] hide 【erupts with】 thick blood.\n完整句子：[The monster's] {hide|shoulder|leg|skull|shell|fur} {explodes with|erupts with|leaks} {thick|∅|gooey} blood.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ExplodesWith:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.2",
+    "original": "leaks",
+    "translation": "渗漏出",
+    "stage": 1,
+    "context": "例句：[The monster's] hide 【leaks】 thick blood.\n完整句子：[The monster's] {hide|shoulder|leg|skull|shell|fur} {explodes with|erupts with|leaks} {thick|∅|gooey} blood.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ExplodesWith:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.6.cycle.0",
+    "original": "thick",
+    "translation": "浓稠的",
+    "stage": 1,
+    "context": "例句：[The monster's] hide explodes with 【thick】 blood.\n完整句子：[The monster's] {hide|shoulder|leg|skull|shell|fur} {explodes with|erupts with|leaks} {thick|∅|gooey} blood.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Thick:04⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.6.cycle.2",
+    "original": "gooey",
+    "translation": "黏糊的",
+    "stage": 1,
+    "context": "例句：[The monster's] hide explodes with 【gooey】 blood.\n完整句子：[The monster's] {hide|shoulder|leg|skull|shell|fur} {explodes with|erupts with|leaks} {thick|∅|gooey} blood.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Thick:04⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Staggers:02⟧ as you ⟦Wound:03⟧ it.",
+    "translation": "⟦TheMonster:01⟧⟦Staggers:02⟧，因为你⟦Wound:03⟧它。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Staggers:02⟧ = {staggers|stumbles}\n⟦Wound:03⟧ = {wound|cut into|butcher}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "staggers",
+    "translation": "步履踉跄",
+    "stage": 1,
+    "context": "例句：[The monster] 【staggers】 as you wound it.\n完整句子：[The monster] {staggers|stumbles} as you {wound|cut into|butcher} it.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Staggers:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "stumbles",
+    "translation": "跌跌撞撞",
+    "stage": 1,
+    "context": "例句：[The monster] 【stumbles】 as you wound it.\n完整句子：[The monster] {staggers|stumbles} as you {wound|cut into|butcher} it.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Staggers:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "wound",
+    "translation": "击伤了",
+    "stage": 1,
+    "context": "例句：[The monster] staggers as you 【wound】 it.\n完整句子：[The monster] {staggers|stumbles} as you {wound|cut into|butcher} it.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Wound:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.1",
+    "original": "cut into",
+    "translation": "砍中了",
+    "stage": 1,
+    "context": "例句：[The monster] staggers as you 【cut into】 it.\n完整句子：[The monster] {staggers|stumbles} as you {wound|cut into|butcher} it.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Wound:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.2",
+    "original": "butcher",
+    "translation": "残忍地切割着",
+    "stage": 1,
+    "context": "例句：[The monster] staggers as you 【butcher】 it.\n完整句子：[The monster] {staggers|stumbles} as you {wound|cut into|butcher} it.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Wound:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ wheezes and huffs.",
+    "translation": "⟦TheMonster:01⟧呼哧带喘，呼吸粗重。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦Blood:01⟧ ⟦Drips:02⟧ ⟦OntoTheGrass:03⟧.",
+    "translation": "⟦Blood:01⟧⟦Drips:02⟧⟦OntoTheGrass:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Blood:01⟧ = {Blood|Sweat}\n⟦Drips:02⟧ = {drips|trickles|oozes}\n⟦OntoTheGrass:03⟧ = {onto the grass|between the tree roots|through [the monster's] fur|over the creature's back|from the creature's shell}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.0",
+    "original": "Blood",
+    "translation": "鲜血",
+    "stage": 1,
+    "context": "例句：【Blood】 drips onto the grass.\n完整句子：{Blood|Sweat} {drips|trickles|oozes} {onto the grass|between the tree roots|through [the monster's] fur|over the creature's back|from the creature's shell}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Blood:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.1",
+    "original": "Sweat",
+    "translation": "汗水",
+    "stage": 1,
+    "context": "例句：【Sweat】 drips onto the grass.\n完整句子：{Blood|Sweat} {drips|trickles|oozes} {onto the grass|between the tree roots|through [the monster's] fur|over the creature's back|from the creature's shell}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Blood:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "drips",
+    "translation": "滴落",
+    "stage": 1,
+    "context": "例句：Blood 【drips】 onto the grass.\n完整句子：{Blood|Sweat} {drips|trickles|oozes} {onto the grass|between the tree roots|through [the monster's] fur|over the creature's back|from the creature's shell}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Drips:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "trickles",
+    "translation": "流淌",
+    "stage": 1,
+    "context": "例句：Blood 【trickles】 onto the grass.\n完整句子：{Blood|Sweat} {drips|trickles|oozes} {onto the grass|between the tree roots|through [the monster's] fur|over the creature's back|from the creature's shell}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Drips:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.2",
+    "original": "oozes",
+    "translation": "渗出",
+    "stage": 1,
+    "context": "例句：Blood 【oozes】 onto the grass.\n完整句子：{Blood|Sweat} {drips|trickles|oozes} {onto the grass|between the tree roots|through [the monster's] fur|over the creature's back|from the creature's shell}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Drips:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.0",
+    "original": "onto the grass",
+    "translation": "，洒在草地上",
+    "stage": 1,
+    "context": "例句：Blood drips 【onto the grass】.\n完整句子：{Blood|Sweat} {drips|trickles|oozes} {onto the grass|between the tree roots|through [the monster's] fur|over the creature's back|from the creature's shell}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦OntoTheGrass:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.1",
+    "original": "between the tree roots",
+    "translation": "，渗入树根之间",
+    "stage": 1,
+    "context": "例句：Blood drips 【between the tree roots】.\n完整句子：{Blood|Sweat} {drips|trickles|oozes} {onto the grass|between the tree roots|through [the monster's] fur|over the creature's back|from the creature's shell}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦OntoTheGrass:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.2.__template__",
+    "original": "through ⟦TheMonsterS:01⟧ fur",
+    "translation": "浸透了⟦TheMonsterS:01⟧的毛皮",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterS:01⟧ = [the monster's]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.3",
+    "original": "over the creature's back",
+    "translation": "流过那生物的脊背",
+    "stage": 1,
+    "context": "例句：Blood drips 【over the creature's back】.\n完整句子：{Blood|Sweat} {drips|trickles|oozes} {onto the grass|between the tree roots|through [the monster's] fur|over the creature's back|from the creature's shell}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦OntoTheGrass:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.4",
+    "original": "from the creature's shell",
+    "translation": "源自那生物的甲壳",
+    "stage": 1,
+    "context": "例句：Blood drips 【from the creature's shell】.\n完整句子：{Blood|Sweat} {drips|trickles|oozes} {onto the grass|between the tree roots|through [the monster's] fur|over the creature's back|from the creature's shell}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦OntoTheGrass:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__",
+    "original": "The ⟦ThickEarth:01⟧ soaks up ⟦Blood:02⟧.",
+    "translation": "那⟦ThickEarth:01⟧吸饱了⟦Blood:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ThickEarth:01⟧ = {thick earth|dirt|mud}\n⟦Blood:02⟧ = {blood|sweat|thick blood}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.0",
+    "original": "thick earth",
+    "translation": "厚实的土地",
+    "stage": 1,
+    "context": "例句：The 【thick earth】 soaks up blood.\n完整句子：The {thick earth|dirt|mud} soaks up {blood|sweat|thick blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦ThickEarth:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.1",
+    "original": "dirt",
+    "translation": "尘土",
+    "stage": 1,
+    "context": "例句：The 【dirt】 soaks up blood.\n完整句子：The {thick earth|dirt|mud} soaks up {blood|sweat|thick blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦ThickEarth:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.2",
+    "original": "mud",
+    "translation": "泥浆",
+    "stage": 1,
+    "context": "例句：The 【mud】 soaks up blood.\n完整句子：The {thick earth|dirt|mud} soaks up {blood|sweat|thick blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦ThickEarth:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.0",
+    "original": "blood",
+    "translation": "鲜血",
+    "stage": 1,
+    "context": "例句：The thick earth soaks up 【blood】.\n完整句子：The {thick earth|dirt|mud} soaks up {blood|sweat|thick blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Blood:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.1",
+    "original": "sweat",
+    "translation": "汗水",
+    "stage": 1,
+    "context": "例句：The thick earth soaks up 【sweat】.\n完整句子：The {thick earth|dirt|mud} soaks up {blood|sweat|thick blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Blood:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.2",
+    "original": "thick blood",
+    "translation": "浓稠的血浆",
+    "stage": 1,
+    "context": "例句：The thick earth soaks up 【thick blood】.\n完整句子：The {thick earth|dirt|mud} soaks up {blood|sweat|thick blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Blood:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Grunts:02⟧ ⟦ButItIsBuilt:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Grunts:02⟧⟦ButItIsBuilt:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Grunts:02⟧ = {grunts|snorts|huffs}\n⟦ButItIsBuilt:03⟧ = {{- but it is built to survive the impact of collapsing trees: it feels nothing from your blow|but shows no injury}|and mutters|, but seems unharmed|, unbothered}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.0",
+    "original": "grunts",
+    "translation": "闷哼一声",
+    "stage": 1,
+    "context": "例句：[The monster] 【grunts】 - but it is built to survive the impact of collapsing trees: it feels nothing from your blow.\n完整句子：[The monster] {grunts|snorts|huffs} {- but it is built to survive the impact of collapsing trees: it feels nothing from your blow|but shows no injury|and mutters|, but seems unharmed|, unbothered}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Grunts:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.1",
+    "original": "snorts",
+    "translation": "喷着鼻息",
+    "stage": 1,
+    "context": "例句：[The monster] 【snorts】 - but it is built to survive the impact of collapsing trees: it feels nothing from your blow.\n完整句子：[The monster] {grunts|snorts|huffs} {- but it is built to survive the impact of collapsing trees: it feels nothing from your blow|but shows no injury|and mutters|, but seems unharmed|, unbothered}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Grunts:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.2",
+    "original": "huffs",
+    "translation": "怒气冲冲",
+    "stage": 1,
+    "context": "例句：[The monster] 【huffs】 - but it is built to survive the impact of collapsing trees: it feels nothing from your blow.\n完整句子：[The monster] {grunts|snorts|huffs} {- but it is built to survive the impact of collapsing trees: it feels nothing from your blow|but shows no injury|and mutters|, but seems unharmed|, unbothered}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Grunts:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0.0.sequence.0",
+    "original": "- but it is built to survive the impact of collapsing trees: it feels nothing from your blow",
+    "translation": "——但它身体的构造连大树倒塌的冲击都能承受，因此对你的打击毫无感觉",
+    "stage": 1,
+    "context": "例句：[The monster] grunts 【- but it is built to survive the impact of collapsing trees: it feels nothing from your blow】.\n完整句子：[The monster] {grunts|snorts|huffs} {- but it is built to survive the impact of collapsing trees: it feels nothing from your blow|but shows no injury|and mutters|, but seems unharmed|, unbothered}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ButItIsBuilt:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0.0.sequence.1",
+    "original": "but shows no injury",
+    "translation": "但看不出受了伤",
+    "stage": 1,
+    "context": "例句：[The monster] grunts 【but shows no injury】.\n完整句子：[The monster] {grunts|snorts|huffs} {- but it is built to survive the impact of collapsing trees: it feels nothing from your blow|but shows no injury|and mutters|, but seems unharmed|, unbothered}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ButItIsBuilt:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.1",
+    "original": "and mutters",
+    "translation": "，低声咕哝着",
+    "stage": 1,
+    "context": "例句：[The monster] grunts 【and mutters】.\n完整句子：[The monster] {grunts|snorts|huffs} {- but it is built to survive the impact of collapsing trees: it feels nothing from your blow|but shows no injury|and mutters|, but seems unharmed|, unbothered}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ButItIsBuilt:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.2",
+    "original": ", but seems unharmed",
+    "translation": "，但似乎毫发无伤",
+    "stage": 1,
+    "context": "例句：[The monster] grunts 【, but seems unharmed】.\n完整句子：[The monster] {grunts|snorts|huffs} {- but it is built to survive the impact of collapsing trees: it feels nothing from your blow|but shows no injury|and mutters|, but seems unharmed|, unbothered}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ButItIsBuilt:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.3",
+    "original": ", unbothered",
+    "translation": "，毫不介意",
+    "stage": 1,
+    "context": "例句：[The monster] grunts 【, unbothered】.\n完整句子：[The monster] {grunts|snorts|huffs} {- but it is built to survive the impact of collapsing trees: it feels nothing from your blow|but shows no injury|and mutters|, but seems unharmed|, unbothered}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ButItIsBuilt:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ begins to paw the ground restlessly.",
+    "translation": "⟦TheMonster:01⟧开始焦躁不安地刨地。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ braces its back legs.",
+    "translation": "⟦TheMonster:01⟧绷紧后腿蓄力。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.weak.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ adopts a thick, heavy stance.",
+    "translation": "⟦TheMonster:01⟧摆出沉重敦实的架势。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ drops its head low.",
+    "translation": "⟦TheMonster:01⟧低垂下头颅。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ lowers its jaw ⟦AsIfToRoot:02⟧.",
+    "translation": "⟦TheMonster:01⟧压低嘴颚⟦AsIfToRoot:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦AsIfToRoot:02⟧ = {as if to root in the dust|∅}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.0",
+    "original": "as if to root in the dust",
+    "translation": "，仿佛要在尘土中拱掘",
+    "stage": 1,
+    "context": "例句：[The monster] lowers its jaw 【as if to root in the dust】.\n完整句子：[The monster] lowers its jaw {as if to root in the dust|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦AsIfToRoot:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦Then:01⟧ ⟦TheMonsterS:02⟧ ⟦Shell:03⟧ ⟦Distends:04⟧ ⟦Unnervingly:05⟧. ⟦ItIsAboutTo:06⟧",
+    "translation": "⟦Then:01⟧⟦TheMonsterS:02⟧⟦Shell:03⟧⟦Distends:04⟧⟦Unnervingly:05⟧。⟦ItIsAboutTo:06⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Then:01⟧ = {Then,|∅|As you watch,}\n⟦TheMonsterS:02⟧ = [the monster's]\n⟦Shell:03⟧ = {shell|hard shell-covering|casing}\n⟦Distends:04⟧ = {distends|flexes}\n⟦Unnervingly:05⟧ = {∅|unnervingly|∅|strangely|∅}\n⟦ItIsAboutTo:06⟧ = {It is about to do something: but what?|∅}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.cycle.0",
+    "original": "Then,",
+    "translation": "随后，",
+    "stage": 1,
+    "context": "例句：【Then,】 [the monster's] shell distends unnervingly. It is about to do something: but what?\n完整句子：{Then,|∅|As you watch,} [the monster's] {shell|hard shell-covering|casing} {distends|flexes} {∅|unnervingly|∅|strangely|∅}. {It is about to do something: but what?|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Then:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.cycle.2",
+    "original": "As you watch,",
+    "translation": "正当你注视之时，",
+    "stage": 1,
+    "context": "例句：【As you watch,】 [the monster's] shell distends unnervingly. It is about to do something: but what?\n完整句子：{Then,|∅|As you watch,} [the monster's] {shell|hard shell-covering|casing} {distends|flexes} {∅|unnervingly|∅|strangely|∅}. {It is about to do something: but what?|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Then:01⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0",
+    "original": "shell",
+    "translation": "的甲壳",
+    "stage": 1,
+    "context": "例句：Then, [the monster's] 【shell】 distends unnervingly. It is about to do something: but what?\n完整句子：{Then,|∅|As you watch,} [the monster's] {shell|hard shell-covering|casing} {distends|flexes} {∅|unnervingly|∅|strangely|∅}. {It is about to do something: but what?|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Shell:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1",
+    "original": "hard shell-covering",
+    "translation": "的坚硬护甲",
+    "stage": 1,
+    "context": "例句：Then, [the monster's] 【hard shell-covering】 distends unnervingly. It is about to do something: but what?\n完整句子：{Then,|∅|As you watch,} [the monster's] {shell|hard shell-covering|casing} {distends|flexes} {∅|unnervingly|∅|strangely|∅}. {It is about to do something: but what?|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Shell:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.2",
+    "original": "casing",
+    "translation": "的外壳",
+    "stage": 1,
+    "context": "例句：Then, [the monster's] 【casing】 distends unnervingly. It is about to do something: but what?\n完整句子：{Then,|∅|As you watch,} [the monster's] {shell|hard shell-covering|casing} {distends|flexes} {∅|unnervingly|∅|strangely|∅}. {It is about to do something: but what?|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Shell:03⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.0",
+    "original": "distends",
+    "translation": "开始膨胀",
+    "stage": 1,
+    "context": "例句：Then, [the monster's] shell 【distends】 unnervingly. It is about to do something: but what?\n完整句子：{Then,|∅|As you watch,} [the monster's] {shell|hard shell-covering|casing} {distends|flexes} {∅|unnervingly|∅|strangely|∅}. {It is about to do something: but what?|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Distends:04⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.1",
+    "original": "flexes",
+    "translation": "开始蠕动",
+    "stage": 1,
+    "context": "例句：Then, [the monster's] shell 【flexes】 unnervingly. It is about to do something: but what?\n完整句子：{Then,|∅|As you watch,} [the monster's] {shell|hard shell-covering|casing} {distends|flexes} {∅|unnervingly|∅|strangely|∅}. {It is about to do something: but what?|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Distends:04⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.cycle.1",
+    "original": "unnervingly",
+    "translation": "，令人不安",
+    "stage": 1,
+    "context": "例句：Then, [the monster's] shell distends 【unnervingly】. It is about to do something: but what?\n完整句子：{Then,|∅|As you watch,} [the monster's] {shell|hard shell-covering|casing} {distends|flexes} {∅|unnervingly|∅|strangely|∅}. {It is about to do something: but what?|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Unnervingly:05⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.cycle.3",
+    "original": "strangely",
+    "translation": "，显得十分怪异",
+    "stage": 1,
+    "context": "例句：Then, [the monster's] shell distends 【strangely】. It is about to do something: but what?\n完整句子：{Then,|∅|As you watch,} [the monster's] {shell|hard shell-covering|casing} {distends|flexes} {∅|unnervingly|∅|strangely|∅}. {It is about to do something: but what?|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Unnervingly:05⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.10.sequence.0",
+    "original": "It is about to do something: but what?",
+    "translation": "它正要干点什么：但究竟想干什么？",
+    "stage": 1,
+    "context": "例句：Then, [the monster's] shell distends unnervingly. 【It is about to do something: but what?】\n完整句子：{Then,|∅|As you watch,} [the monster's] {shell|hard shell-covering|casing} {distends|flexes} {∅|unnervingly|∅|strangely|∅}. {It is about to do something: but what?|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ItIsAboutTo:06⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__",
+    "original": "⟦TheMonsterS:01⟧ ⟦ShellIsDrawnUp:02⟧.",
+    "translation": "⟦TheMonsterS:01⟧⟦ShellIsDrawnUp:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterS:01⟧ = [The monster's]\n⟦ShellIsDrawnUp:02⟧ = {shell is drawn up|head is low, by its shell}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0",
+    "original": "shell is drawn up",
+    "translation": "的甲壳高高耸起",
+    "stage": 1,
+    "context": "例句：[The monster's] 【shell is drawn up】.\n完整句子：[The monster's] {shell is drawn up|head is low, by its shell}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦ShellIsDrawnUp:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1",
+    "original": "head is low, by its shell",
+    "translation": "脑袋低垂，紧贴甲壳",
+    "stage": 1,
+    "context": "例句：[The monster's] 【head is low, by its shell】.\n完整句子：[The monster's] {shell is drawn up|head is low, by its shell}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/roach-pig_extract.csv.json::Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦ShellIsDrawnUp:02⟧"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.strong.0.0.2.then.__template__",
+    "original": "⟦YouPanicButToo:01⟧",
+    "translation": "⟦YouPanicButToo:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouPanicButToo:01⟧ = {You panic, but too late!|You brace yourself.}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0.__template__",
+    "original": "⟦ButItIsBuilt:01⟧",
+    "translation": "⟦ButItIsBuilt:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ButItIsBuilt:01⟧ = {- but it is built to survive the impact of collapsing trees: it feels nothing from your blow|but shows no injury}"
+  }
+]

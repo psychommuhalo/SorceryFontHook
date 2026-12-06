@@ -1,0 +1,434 @@
+﻿Sorcery1.hill-giant.weakeningText.enemyWeak,The Hill Giant stumbles suddenly. He is weakening!,山丘巨人突然踉跄了一下。他快不行了！
+Sorcery1.hill-giant.weakeningText.playerWeak,"Much more of this, and he will be using your bones to pick his teeth!",再这样下去，他就要用你的骨头来剔牙了！
+Sorcery1.hill-giant.failingText.enemyFailing,The Giant's eyes are bloodshot and he is moving much slower now. ,巨人的双眼布满血丝，动作也迟缓了许多。
+Sorcery1.hill-giant.failingText.playerFailing,A great weariness has entered your muscles. A haze covers your eyes.,一股深深的疲惫感席卷全身。你的肌肉酸软无力，视线开始模糊。
+Sorcery1.hill-giant.endText.victorious,"Then your sword slips between the Giant's ribs and he falls, gasping his last in a noise like a gushing waterfall…",你的剑顺势刺入巨人的肋骨之间，他倒下了，临死前的喘息声如瀑布奔涌一般……
+Sorcery1.hill-giant.endText.defeated,"Then the gigantic club catches you square on the side of the head. That cracking sound is your skull, splitting apart like a fruit…",紧接着，那根巨大的棍棒正中你的侧脑。那清脆的碎裂声，是你的脑袋像熟透的瓜果一样裂开了……
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.strong.0.0.0.then,Powerfully,你强而有力地
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.strong.0.0.0.else,Boldly,你无畏地
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.strong.0.0.1,", you swing your ",挥动
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.strong.0.0.2.then,biting,锋利的
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.strong.0.0.3, sword for his neck. ,剑斩向他的颈项。
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.weak.0.0.0.then,Stomping forward,你踏步上前
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.weak.0.0.0.else.0.cycle.0,Bravely,你英勇无畏
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.weak.0.0.0.else.0.cycle.1,Jumping up,你纵身跃起
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.weak.0.0.1,", you try a deep lunge for his ",，你试图一记深刺直取他的
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.weak.0.0.2.cycle.0,heart,心口
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.weak.0.0.2.cycle.1,throat,咽喉
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.weak.0.0.3,.,。
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.1.cycle.0,swing,挥剑
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.1.cycle.1,try,试图
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.2, to catch him a ,顺势一记
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.3.cycle.0,passing,掠
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.3.cycle.1,sidelong,侧
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.4, blow,斩
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.5.then.0,", knowing your ",，深知你手中的
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.5.then.1.cycle.0,blade,利刃
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.5.then.1.cycle.1,sharpened edge,锋刃
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.5.then.2, will ,将
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.5.then.3.cycle.0,cut,入肉
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.5.then.3.cycle.1,wound,伤它
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.5.then.5.cycle.0,deep,极深
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.5.then.5.cycle.1,painfully,极重
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.5.then.5.cycle.2,severely,极痛
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.6,.,。
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.defend.0.0.0,You raise your ,你举起
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.defend.0.0.1.then,shield,盾牌
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.defend.0.0.1.else,sword,长剑
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.defend.0.0.2, to cover your ,护住你那
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.defend.0.0.3.then,enormous,巨大的
+Sorcery1.hill-giant.situationContent.opening.plays.playerLines.defend.0.0.4, body.,身躯。
+Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.strong.0.0.0,", as ",，
+Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.strong.0.0.2, throws ,将
+Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.strong.0.0.4, club with full force towards your skull!,手里的棍棒全力砸向你的脑袋！
+Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.weak.0.0.0,", as ",，
+Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.weak.0.0.2, lunges ,向你
+Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.weak.0.0.3.then,clumsily,笨拙地
+Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.weak.0.0.4, at you.,猛扑而来。
+Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.dodge.0.0.0,", as ",，
+Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.dodge.0.0.2, tries to push you back with ,试图用
+Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.dodge.0.0.4, great hand.,的巨手将你逼退。
+Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.defend.0.0.1, raises his club defensively,举起棍棒防御
+Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.defend.0.0.2.then,. You circle one another,。你们绕圈对峙。
+Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.defend.0.0.2.else,", in time to stop your blow",，及时挡下了你的攻击。
+Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.defend.0.0.3,.,。
+Sorcery1.hill-giant.situationContent.opening.formatStrings.0.0.0.0,"With a roar that shakes the rock, ",随着一声撼天动地的咆哮，
+Sorcery1.hill-giant.situationContent.opening.formatStrings.0.0.0.2," swings its club and comes for you, determined to crack open your bones! ",挥舞棍棒向你杀来，誓要敲碎你的骨头！
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.0,Just in time: ,千钧一发之际，
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.0,raises,高举起
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.1,hefts,抡起
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.4, its club ,木棒
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.0,above its head,过头顶
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.1,high,到高处
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.6, and ,，
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.0,attempts to crush you,那是企图一击把你砸碎
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.1,tries to squash you,那是企图一击把你压扁
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.2,brings it down with all his power,那是倾注全身蛮力猛砸而下
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.8, in a single ,的一
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.9.cycle.0,blow,击
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.9.cycle.1,stroke,招
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.10,! You ,！你
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.0.0,are just in time to ,及时
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.0.1.then,move away,闪向
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.0.1.else,roll,滚向
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.0.2, to one side,一旁
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.1,escape by a hair's-breadth,刻不容缓地避开了
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.2,are only just quick enough to avoid it,勉强来得及躲过
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.12,.,。
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.weak.0.0.0,", as ",，
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.0,swipes,猛挥
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.1,swings,挥舞
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.weak.0.0.4, its terrible club. You ,着它那可怕的棍棒。你
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.0.0.then,step back,退后
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.0.0.else,throw yourself to the ground,扑倒在地
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.1,duck and roll,弯腰翻滚
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.2.0.then,lean into,背靠
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.2.0.else,press yourself against,紧贴
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.2.1, the rock for cover,岩石寻求掩护
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.weak.0.0.6,.,。
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,", as ",，
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0,jabs,猛戳过来
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1,lunges,猛扑过来
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.0,with its club,，挺着那把棍棒
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6,. You ,。你
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.0,step smartly aside,灵巧地侧步避开
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.1,turn the blow with your sword,挥剑卸开这一击
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.2,parry neatly,利落地格挡
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.3,push it aside,把他推到一边
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8,.,。
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.defend.0.0.1, watches you stupidly in return.,反过来呆头呆脑地看着你。
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.defend.1.0.1, spits and waits.,啐了一口，等待着时机。
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.0,growls but doesn't attack,咆哮着，却不进攻
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.1,waits,等待着
+Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.defend.2.0.3,.,。
+Sorcery1.hill-giant.situationContent.playerDefends.formatStrings.0.0.0.0,"You drop down, protecting yourself ",你蹲下身子保护自己
+Sorcery1.hill-giant.situationContent.playerDefends.formatStrings.0.0.0.1.sequence.0.0.then,as best you can,，只能听天由命了
+Sorcery1.hill-giant.situationContent.playerDefends.formatStrings.0.0.0.2,. ,。
+Sorcery1.hill-giant.situationContent.playerDefends.formatStrings.0.1.0.0,"Expecting a storm, you raise your guard. ",预料到会有狂风骤雨般的攻击，你架起防御。
+Sorcery1.hill-giant.situationContent.playerDefends.formatStrings.1.0.0.0,You stay low. ,你伏下身体。
+Sorcery1.hill-giant.situationContent.playerDefends.formatStrings.2.0.0.0,You keep up your defences. ,你维持着防御。
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.0,Readying,你蓄势
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.1,Preparing,你酝酿
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.2,Mustering,你积蓄
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.1, a ,着一记
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.2.then,massive,威力巨大的
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.0,blow,重击
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.1,swing,挥砍
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.5, that could ,，这力道足以
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0,part,震碎
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.1,cleave,劈裂
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.0,stone,顽石
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.1,a tree-trunk,巨木
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.2,bone from bone,得错骨断筋
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.9,", you ",，你
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.10.then.0.cycle.0,stomp,重踏地面
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.10.then.0.cycle.1,pound,猛踏地面
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.10.else.0.cycle.0,hurtle,疾驰而出
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.10.else.0.cycle.1,charge,飞身冲锋
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.10.else.0.cycle.2,lunge,纵身突刺
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.12.cycle.0,forwards,直奔前方
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.12.cycle.1,for your opponent,杀向对手
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.13,.,。
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.0.then.0.cycle.0,Stamping forward,你大步向前
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.0.then.0.cycle.1,Thundering across the floor,你踩得地板如雷鸣般作响
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.0.then.0.cycle.2,Striding in,你大步切入
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.0.else.0,Moving ,，移动
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.0.else.1.cycle.0,swiftly,迅捷
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.0.else.1.cycle.1,quickly,飞快
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.0.else.1.cycle.2,efficiently,毫不拖泥带水
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.1,", you ",，
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.0,aim,瞄准
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.1,thrust,刺出
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.1.0,a ,一记
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.1.1.cycle.0,straight,笔直的
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.1.1.cycle.1,piercing,穿刺般的
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.1.1.cycle.2,steady,沉稳的
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.1.1.cycle.3,bold,大胆的
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.1.3.cycle.0,lunge,突刺
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.1.3.cycle.1,stab,刺击
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.6.random.0,for,直取
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.6.random.1,to skewer,意图刺穿
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.6.random.2,towards,刺向
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.7, his ,他的
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.8.cycle.0,heart,心脏
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.8.cycle.1,eye,眼睛
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.8.cycle.2,ankle,脚踝
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.0.0.then.0, with your ,，用你那
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.0.0.then.1.cycle.0,lethal,致命的
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.0.0.then.1.cycle.1,deadly,夺命的
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.0.0.then.1.cycle.2,sharpened,锋利的
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.0.0.then.3.cycle.0,blade,刀刃
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.0.0.then.3.cycle.1,sword,长剑
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.10,.,。
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,", ",，
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,teasing,戏耍着
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,chasing,追击着
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.2,punishing,惩戒着
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,the giant,那个巨人
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,the brute,那个畜生
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.2,him,它
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.0.0.4, with a ,，回敬以
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0,passing blow,一记虚晃的掠击
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1,worrying cut,一道令人胆寒的创口
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.0.0.6.cycle.0,", wearing him down",，以此消耗着他的耐力
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.0.0.7,.,。
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,Grabbing a ,你抓起
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0.0.then,fistful of rocks,一把石子
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0.0.else,handful of dust,一把尘土
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0.1,", you ",，将其
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0.2.cycle.0,throw,扔进
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0.2.cycle.1,toss,撒进
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0.3, it into the monster's eyes,怪物的眼睛
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.1,"nearby rock, you lob it at the Giant's skull",身旁的岩石，将其砸向巨人的脑袋
+Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.1.0.2,.,。
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.0.0.1, is ,已
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.cycle.0,wide open,弱点尽显
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.cycle.1,exposed,暴露无遗
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.0.0.3,", club ",，棍棒
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.0,raised,高举
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.1,lifted,举起
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.0.0.5,", and cannot ",，已无法
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.0.0.6.cycle.0,defend,防御
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.0.0.6.cycle.1,protect,自保
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.0.0.7, itself.,。
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,You ,你与对手
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.0,meet,正面硬撼
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.1,come together,剧烈碰撞
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.1.0.2," in a mighty clash, but ",，在这声势惊人的交锋中，你
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.0,force,强行架开
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.1,push,旋即拨开
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.1.0.4, his blow ,了他的攻势
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0,aside,，将其挡至一侧
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.1,away,，令其偏离落空
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.1.0.6,.,。
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", as ",，
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.weak.0.0.2, swings for your head.,挥棒砸向你的脑袋。
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.weak.1.0.0,", as ",，
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.0,stomps,重踏
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.1,roars,咆哮
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.weak.1.0.4, and batters the ground.,，猛击地面。
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.weak.2.0.0,", as ",，
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.weak.2.0.2, swings.,挥舞起来。
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.0,deflects,竭力格挡
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.1,evades,仓皇躲闪
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.1, as well as he can,着攻击
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1,parries slowly,动作迟缓地招架着
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2,ducks clumsily,笨拙地俯身躲避
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.0,flicks,弹开了
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.1,pushes,推开了
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.2,turns,拨转了
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.3, your ,你的
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.cycle.0,attack,进攻
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.cycle.1,blow,打击
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.4.cycle.2,swing,挥砍
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.cycle.0,neatly,，利落地
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.cycle.1,smartly,，灵巧地
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.cycle.2,easily,，轻易地
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.cycle.3,heavily,，重重地
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.7, away,令其偏向一旁
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.8.cycle.0, with his club,，那棍棒滑向一边
+Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.9,.,。
+Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.cycle.0,Lumbering in,你笨重地逼近
+Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.cycle.1,Hefting your sword,你掂着手中的长剑
+Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.0.0.0.0.else.0.cycle.0,Steeling your courage,你鼓起勇气
+Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.0.0.0.0.else.0.cycle.1,Taking a chance,你冒险一试
+Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.0.0.0.0.else.0.cycle.2,Readying yourself,你做好准备
+Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.0.0.0.1,", you move ",，
+Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.0,in,扭身而上
+Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.1,forwards,向前逼近
+Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.0.0.0.3.sequence.0.0,", aiming to trap ",，意在把
+Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.0.0.0.3.sequence.0.2, against the cave-wall,困在洞壁处
+Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.0.0.0.4,. ,。
+Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.1.0.0.0,You ,你再次
+Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0,strike,悍然挥剑
+Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1,lunge forwards,纵身突刺
+Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.1.0.0.2, again. ,。
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.0.0,Your sword swings wide,你这一剑挥得太偏，招式走样
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.0.1.sequence.0.0.then,", with too much power behind the blade",，且剑势过猛，根本无从收回
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.1,You are wide open,你此刻弱点尽显
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.2,You are too exposed,你露出的破绽太大
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.0.0.1, as the blow ,，正撞上敌人的重击
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.0,strikes home,直取你的要害
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.1,connects,结结实实打在你身上
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.2,lands,结实地命中了你
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.0.0.3,.,。
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.1.0.0,He ,他
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.0,smashes,粉碎了
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.1,thunders,雷霆般破开了
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.1.0.2, through your own ,你的
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.1.0.3.cycle.0,attack,攻势
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.1.0.3.cycle.1,stroke,招式
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.1.0.4,.,。
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,You are caught off-balance,你失去了平衡
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.sequence.0.0.then,", unused to your oversized body",，还不习惯这副巨大的身躯
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.weak.0.0.2,.,。
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.weak.1.0,He catches you off-guard.,他杀了你个措手不及。
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.weak.2.0,He catches you mid-movement.,他趁你动作未完，击中了你。
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,Your own ,你那
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,weak,绵软无力的
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,petty,微不足道的
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2, thrust is ,刺击被
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0,knocked aside,格挡在一旁
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1,batted away,轻易拨开
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.,。
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0,You try to ,你试图
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0,dodge,闪避
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1,move aside,躲开
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.1.0.2, but ,，但
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0,are not fast enough,速度不够快
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1,you are rooted to the spot with fear,恐惧让你定在原地动弹不得
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4,. ,。
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.sequence.0,That terrible wooden club almost crashes down on your skull!,那根可怕的木棒险些砸碎你的脑袋！
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.2.0.0,You try to ,你试图
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.2.0.1.cycle.0,defend,防御
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.2.0.1.cycle.1,fight back,反击
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.2.0.2,", but you are off-balance ",，但重心不稳
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.2.0.3.sequence.0,. Your feet slide in the dust,。你的双脚在尘土里打滑
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.2.0.4,.,。
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.3.0,"There is rock at your back, and no way to escape.",你背靠岩石，退无可退。
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1, raises its ,举起它那
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.sequence.0,enormous,巨大的
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3, club and brings it ,棍棒，狠狠地
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0,crushing,砸
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1,hammering,锤
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.then.0.cycle.0,into,向
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.then.0.cycle.1,for,往
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.then.1, you,你
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.else.0,down ,下
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.else.1.sequence.0,on you,，直冲你而来
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7,!,！
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.0,Grabbing you by the chest,一把抓住你的胸口
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.1,Swinging his fist,挥舞着拳头
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1,", ",，
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4.cycle.0,throws,发力将你扔向
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4.cycle.1,bashes,顺势把你砸往
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5, you ,那
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6.cycle.0,against the cave wall,洞壁
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6.cycle.1,to the ground,坚硬的地面
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.1.0.7,.,。
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1, kicks out with one ,飞起一只
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.else,over-sized,硕大的
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3, foot.,脚踢了过来。
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1, swipes for you with its club.,挥起棍棒扫向你。
+Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1, punches at you.,一拳打向你。
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.0,You ,你
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.0.0.cycle.0,attempt,尝试
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.0.0.cycle.1,risk,冒险
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.0.1, an attack,发起攻击，燃起
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.0.cycle.0,muster,鼓起
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.0.cycle.1,steel,坚定
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.1, your ,你的
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.2.cycle.0,courage,勇气
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.2.cycle.1,heart,斗志
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.0,and suffer for it,，却为此付出了代价
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.1,but it fails,，却无功而返
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.4,. ,。
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.1.0.0,You ,你
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.1.0.1.cycle.0,spy,窥见
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.1.0.1.cycle.1,sense,察觉
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.1.0.2, an ,到一个
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.1.0.3.cycle.0,opening,空档
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.1.0.3.cycle.1,opportunity,良机
+Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.1.0.4,", but misjudge.  ",，但判断失误了。
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You ,你
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0,stagger,踉跄倒向
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1,tumble,滚落在
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.strong.0.0.2," to the rock floor, stunned by the blow.",岩石地面，被这一击打得晕头转向。
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.strong.1.0.0,You are knocked flying by ,你被
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.strong.1.0.2, club.,的棍棒打得飞了出去。
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.0.0.0,You ,你向后
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,stagger,踉跄
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,fall,摔倒
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.0.0.2, backwards.,。
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.1.0.0,The blow catches ,这一击击中了
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.0,your arm,你的手臂
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.1,you in the side,你的侧腹
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.1.0.2, and you ,，让你
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.0,lose all feeling,失去知觉
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.1,gasp for breath,大口喘息
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.1.0.4,", almost ",，险些
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.0,dropping your sword,丢掉长剑
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.1,falling,摔倒
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.1.0.6,.,。
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You are ,你
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0,momentarily,瞬间
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1,briefly,短暂地
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.0,dazed,眩晕
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.1,stunned,惊呆了
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.dodge.0.0.4,.,。
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.defend.0.0.0,You are ,你
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.0,mostly,大体上
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.1,largely,基本上
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.0,unhurt,没受伤
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.1,unscathed,毫发无伤
+Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.defend.0.0.4,.,。
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.strong.0.0.1, doubles over in pain.,疼得蜷缩成一团
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.strong.1.0.1, gasps and heaves at the force of the blow.,在这一击的威力下喘息起伏。
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.strong.2.0.0.cycle.0,Thick,浓稠的
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.strong.2.0.0.cycle.1,An impossible amount of,多到令人心惊的大量
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.strong.2.0.1, blood ,鲜血
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.strong.2.0.2.cycle.0,streams,正如注流下
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.strong.2.0.2.cycle.1,gushes,正狂乱喷涌
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.strong.2.0.3, from ,，全从
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.strong.2.0.5,.,的躯体上淋漓而下。
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.weak.0.0.1," staggers against the cave wall, and the ground shakes.",踉跄撞向洞壁，连地面都随之震动。
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.weak.1.0.1, tumbles to ,颓然跪倒在
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.weak.1.0.3," knees, almost crushing you as he goes down.",双膝之上，倾倒而下的庞大躯体险些将你压在身下。
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.0,huffs and puffs.,气喘吁吁。
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.1,bellows with rage!,愤怒地咆哮！
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0,A little blood leaks from ,一丝鲜血从
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.0,arm,的手臂
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.1,leg,的腿上
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.2,skull,的头部
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.3,shoulder,的肩膀
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4,.,渗出。
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.defend.0.0.1, is left breathless,上气不接下气
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.then, and stung,，吃痛不已
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.else,", but otherwise unharmed",，但除此之外并无大碍
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.defend.0.0.3,.,。
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.defend.1.0.1, is ,只是
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.defend.1.0.2.then,grazed,被你的剑锋擦伤
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.defend.1.0.2.else,not touched,未被你的剑锋触及
+Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.defend.1.0.3, by your blade.,。
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.then.0.cycle.0,"Enraged by your attack, ",被你的攻击激怒，
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.then.0.cycle.1,"Determined to revenge himself on your blow, ",决意报复你这一击，
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.then.0.cycle.2,"Copying your tactics, ",模仿你的战术，
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3.cycle.0,beats,将棍棒拍打
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3.cycle.1,knocks,将棍棒敲打
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4, his club ,在
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.0,against his palm,手掌上
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.1,into his fist,拳头上
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0,", readying himself",，调整状态准备再战
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7,.,。
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.then.0.cycle.0,"Smelling your fear, ",嗅到了你的胆怯，
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.then.0.cycle.1,"Pushing for an advantage, ",试图扩大战果，
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.else.0.cycle.0,"Cautious but angry, ",虽心存戒备，却难掩怒火，
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.else.0.cycle.1,"Enraged but wary of you, ",暴怒却又对你心存忌惮，
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3.cycle.0,stomps,重踏
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3.cycle.1,paws,刨动
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4, the ,着
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.0,ground,地面
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.1,dust,尘土
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.2,earth,泥地
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6, with one ,，用那只
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7.cycle.0,enormous foot,巨足
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7.cycle.1,heel,脚跟
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.8.sequence.0,", growling",，嘴里咆哮着
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.8.sequence.1,", preparing to swing",，准备挥击
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.9,.,。
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,stupid,那愚蠢的
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,dim-witted,那迟钝的
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3, eyes ,双眼
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0,are watching you closely,紧盯着你
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1,follow your movements,紧盯你的一举一动
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5.sequence.0,", not wanting to take a risk",，不敢轻举妄动
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5.sequence.1, cautiously,，充满戒备
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6,.,。
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,raises,举起
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,lifts,抬起
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2,presses,横架
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3, his club across his body,他的棍棒挡在身前
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.sequence.0, defensively,以作防御
+Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5,.,。

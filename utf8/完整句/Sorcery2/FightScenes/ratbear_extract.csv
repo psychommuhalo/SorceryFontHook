@@ -1,0 +1,466 @@
+﻿Sorcery2.ratbear.weakeningText.enemyWeak,The Ratbear is bleeding into the water below.
+Sorcery2.ratbear.weakeningText.playerWeak,You find yourself gasping for breath. The foul smell coming off the beast is the stench of the grave.
+Sorcery2.ratbear.failingText.enemyFailing,The Ratbear screeches in an inhuman howl and you take heart. It has almost fallen!
+Sorcery2.ratbear.failingText.playerFailing,The Ratbear's long teeth are dripping wet - it is salivating over the thought of eating you…
+Sorcery2.ratbear.endText.victorious,"Then your sword finds its way down into the creature. The heavy beast screams, and the echo of the noise shakes the stones and disappears off down the tunnel. But the Ratbear is dead."
+Sorcery2.ratbear.endText.defeated,"You stagger, and fall into the filth. The Ratbear dives after you, pushing you under. You drown, and die of your wounds, all at once…"
+Sorcery2.ratbear.situationContent.opening.plays.playerLines.strong.0.0,But you will not be intimidated by an outsized rodent. You plant your feet and ready a mighty sword-swing.
+Sorcery2.ratbear.situationContent.opening.plays.playerLines.weak.0.0,"You thrust your sword out in front of you, hoping the creature will run itself through."
+Sorcery2.ratbear.situationContent.opening.plays.playerLines.dodge.0.0,"You wait for the last moment, then sidestep and swipe with your sword."
+Sorcery2.ratbear.situationContent.opening.plays.playerLines.defend.0.0,"You drop quickly backwards through the water, and raise your sword, ready to defend yourself."
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.strong.0.0.0,"At the last moment, the Ratbear leaps, all claws off the ground and ready to plunge into your body! "
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.strong.0.0.1.then.0.then,You chop it out of the air
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.strong.0.0.1.then.0.else,"It takes you by surprise, and wide open"
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.strong.0.0.1.then.1,.
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.strong.0.0.1.else.0.then,Your attack becomes a hurried defence
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.strong.0.0.1.else.0.else,You brace yourself as it comes down
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.strong.0.0.1.else.1,.
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.weak.0.0.0,The Ratbear stops a short way away from you and lets its tail lash out like a whip
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.weak.0.0.1.then,", catching you on the side of the head"
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.weak.0.0.1.else,". You chop it away, drawing thick blood"
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.weak.0.0.2,.
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.dodge.0.0.0,But the Ratbear is not risking a full attack. It stops and lashes out with a clawed paw and hooked nails
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.dodge.0.0.1.then,", drawing blood"
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.dodge.0.0.2.then,", hoping to knock away your blade"
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.dodge.0.0.3,.
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.defend.0.0.0,"But the Ratbear has changed its mind. It rears up, and guards itself with the tail instead"
+Sorcery2.ratbear.situationContent.opening.plays.monsterLines.defend.0.0.1.then,You circle one another in the tight confines of the chamber.
+Sorcery2.ratbear.situationContent.opening.formatStrings.0.0.0.1," advances at speed, splashing through filthy water on all fours with its vicious tail poised to spike! "
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0,"Squeaking with rage,"
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1,"In a wave of filth and grime,"
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2,"Moving like lightning,"
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.3,"Pounding through the water,"
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0,charges
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1,rushes
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.2,dashes
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0,forward
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1,towards you
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.0,", but you keep yourself guarded"
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.7.cycle.1,. You watch and parry
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.8,.
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.cycle.0,launches
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.cycle.1,"leaps, "
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.3, its 
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.4.cycle.0,front
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.4.cycle.1,vicious
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.5, claws 
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.cycle.0,aimed at
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.cycle.1,going for
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.cycle.2,digging for
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.7, your 
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.8.cycle.0,eyes
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.8.cycle.1,soft shoulders
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.8.cycle.2,jugular
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.9.sequence.0,", but you knock its attack away"
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.9.sequence.1,", but you dodge aside"
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.9.sequence.2,", but you splash through the water and away"
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.9.sequence.3,", but you dive into the muck, out of the way"
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.9.sequence.4,leap aside
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.10,.
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.1, tail 
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,whips
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,lashes
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.3, through the 
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0,water
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1,muck
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.sequence.0,", sending up showers of spray"
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.6,", but you "
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.0,leap
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.1,hurry
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.2,move
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.9.cycle.0,aside
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.9.cycle.1,back
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.11.cycle.0,to safety
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.11.cycle.1,out of harm
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.12,.
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.0,The creature 
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.1.cycle.0,snaps with
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.1.cycle.1,gnashes
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.2," its long teeth, but "
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.3.cycle.0,you knock it back with your sword-hilt
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.3.cycle.1,it only takes dust from a nearby wall
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.3.cycle.2,you dodge it
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.4,.
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.1, makes a 
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.2.cycle.0,nasty
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.2.cycle.1,vicious
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.3," swipe with its claws, but you "
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.4.cycle.0,duck
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.4.cycle.1,stay low
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.5.sequence.0, and escape injury
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.weak.2.0.6,.
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1, stays 
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,low
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,close to the water
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.2,down
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3, and 
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,tries
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,rushes
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5, to 
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.0,ram you
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1,knock you down
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7,.
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.1, rushes you. 
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.2.sequence.0,"At the last moment,"
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.3, you splash aside.
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.defend.0.0.1, sniffs around you. 
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.defend.1.0.1, paces the tight chamber.
+Sorcery2.ratbear.situationContent.playerDefends.plays.monsterLines.defend.2.0.1," hisses at you, but does not attack."
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.then,"Warily, you move into a defensive crouch"
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.0,You 
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.1.cycle.0,can almost smell
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.1.cycle.1,sense
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.2, the creature 
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.3.cycle.0,growing enraged
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.3.cycle.1,getting angry
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.3.cycle.2,coming for your blood
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.4,", and "
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.5.cycle.0,duck
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.5.cycle.1,drop
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.5.cycle.2,move
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.6, quickly 
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.7.cycle.0,back through the water
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.7.cycle.1,into a crouch
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.7.cycle.2,into a guarded stance
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.0.0.0.1,. 
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.1.0.0.0,You 
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,remain
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,stay
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0,hidden
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.1,low
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.2,covered
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.1.0.0.4,. 
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.0,You 
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,edge
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,circle
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,ease
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0,left
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.1,right
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.4, around 
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.1,the creature
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.2,the foul beast
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.6,", keeping your "
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.0,guard
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.1,sword
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.2,blade
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.3,defences
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.4,readiness
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.9.cycle.0,up
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.9.cycle.1,high
+Sorcery2.ratbear.situationContent.playerDefends.formatStrings.2.0.0.10,. 
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.0,"Rushing forward, "
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.1,"Splashing through the filth, "
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2,"Screaming, "
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.1, you 
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.0,charge
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.1,race
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.2,rush
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.0,at
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.1,into
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.strong.0.0.7,.
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.0,Standing firm against the wall
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.1,Dropping your weight
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.2,Back against the stone wall
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.1,", you "
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.0,swing
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.1,chop
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.2,deliver
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.3, a mighty 
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.0,blow at
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.1,stroke against
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.2,swing at
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.weak.0.0.7,.
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.0,Sidestepping
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.1,Feinting left
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.2,Quick as a flash
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.1,", you "
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.0,slash out
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.1,slice
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.2,slash
+Sorcery2.ratbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.3,.
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", "
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,catching
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,meeting
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.2,engaging
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.4, as it 
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.0,rears up
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.1,turns about
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.2,"roars, about to attack"
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.3,lifts its forearms
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.6,! 
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.0,You plunge your 
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.1.cycle.0,sword
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.1.cycle.1,blade
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.2, deep into its thick skin
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.0,Your 
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.1.cycle.0,sword
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.1.cycle.1,weapon
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.2, cuts deep
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.2,You feel the blade sink into the Ratbear's flesh
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.8,.
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", "
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,just as
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1,at the same moment as
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,comes for
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,charges
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.2,tries to rush
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.3,rears to attack
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.6, you! 
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.0,You cut its attack down
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.1,You cut it deep
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.2,You catch it exposed
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.3,You sink your blade into it
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.4,You make it bleed
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.8,.
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,", catching "
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2, a 
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,light blow
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1,passing cut
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4,.
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.0,", "
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.1.cycle.0,slipping
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.1.cycle.1,landing
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.2, a light 
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.0,blow
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.1,jab
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.4, past 
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.6, claws.
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,", but "
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.2, has 
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0,read
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1,guessed
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.4, your 
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0,intention
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.1,move
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.2,attack
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.6, and 
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.0,drops into a crouch
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.1,raises its claws to protect itself
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.2,whips out defensively with its tail
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.8,.
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.0,", but "
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.0,knocks
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.1,bats
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.2,pushes
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.4, you 
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.5.cycle.0,aside
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.5.cycle.1,back into the muck
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.5.cycle.2,away
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.6, with 
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.7.cycle.0,a paw
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.7.cycle.1,its tail
+Sorcery2.ratbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.8,.
+Sorcery2.ratbear.situationContent.playerLeads.formatStrings.0.0.0.0.then.0,You 
+Sorcery2.ratbear.situationContent.playerLeads.formatStrings.0.0.0.0.then.1.cycle.0,will not go easily
+Sorcery2.ratbear.situationContent.playerLeads.formatStrings.0.0.0.0.then.1.cycle.1,cannot let this rodent beat you
+Sorcery2.ratbear.situationContent.playerLeads.formatStrings.0.0.0.0.then.2,.
+Sorcery2.ratbear.situationContent.playerLeads.formatStrings.0.0.0.0.else.0.then,You test the creature.
+Sorcery2.ratbear.situationContent.playerLeads.formatStrings.0.0.0.0.else.0.else,You risk an attack.
+Sorcery2.ratbear.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.0,"The creature looms over you in the darkness, its terrible teeth flashing!"
+Sorcery2.ratbear.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0,Your own attack is forgotten as you try regain your balance.
+Sorcery2.ratbear.situationContent.monsterLeads.plays.playerLines.weak.1.0.0.sequence.0,"You almost drop your sword. If you had, it would have meant certain death."
+Sorcery2.ratbear.situationContent.monsterLeads.plays.playerLines.weak.2.0.0.sequence.0,"You struggle to regain your balance in the muck, but not until you have been badly wounded."
+Sorcery2.ratbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You 
+Sorcery2.ratbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,defend yourself as best you can
+Sorcery2.ratbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,parry swiftly
+Sorcery2.ratbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2,dodge down into the water
+Sorcery2.ratbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.3.0,"splash through the filth, away from "
+Sorcery2.ratbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2,.
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.0,is 
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.1.cycle.0,fighting for its life
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.1.cycle.1,desperate
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.2.cycle.0, -
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.2.cycle.1,:
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.3, it
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0,charges
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1,rushes forward
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5,", and "
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0,leaps
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.1,bounds
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.2,jumps
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.3,squeals
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7,", "
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.0,and you 
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.1.cycle.0,scramble
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.1.cycle.1,rush
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.2, to 
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.3.cycle.0,avoid
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.3.cycle.1,escape
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.4, the blow
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.0,and you are only 
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.1.cycle.0,saved
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.1.cycle.1,spared
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.2, by 
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.3.cycle.0,quick thinking
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.3.cycle.1,a fast reaction
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.1,.
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.0,and it is on you
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.0,", "
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.1.cycle.1,gnashing
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.2, teeth and 
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.3.cycle.0,slashing
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.4, claws and 
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.5.cycle.0,lashing
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.5.cycle.1,whipping
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.5.cycle.2,slicing
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.6, tail!
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.then.0.cycle.0,will not go easily
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.then.0.cycle.1,has not given up
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.then.1,: it
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0,whips out
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1,lashes out
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.2,gouges out
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.3,charges
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5, with its 
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.0,vicious tail
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.1,savage claws
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.2,gnashing teeth
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7,.
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0,scurries across the narrow chamber
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1,rushes past you
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3,", knocking "
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.0,you 
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.1.cycle.0,over
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.1.cycle.1,down
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.1,into you
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5,.
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,A quick lash with its 
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.0,tail
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.1,front paws
+Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2,.
+Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.0,Then you 
+Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.1.cycle.0,slip on the filth underfoot
+Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.1.cycle.1,make a mistake
+Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.1.cycle.2,mis-step
+Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2,", "
+Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.0,and leave yourself open
+Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.1,and can't turn fast enough
+Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.2.0,and 
+Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.2.2, is on you
+Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.4,.
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0,"If you die down here, your body will wash up in the river in a few more days."
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1,This sewer will become your tomb.
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.0,The 
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0,vicious
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1,horrible
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.2,vile
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0,creature
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1,monster
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.4, has 
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.5.cycle.0,wounded
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.5.cycle.1,injured
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.5.cycle.2,weakened
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.6, you
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.7.cycle.0.0, and 
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.7.cycle.0.1.sequence.0,"worse, it knows it"
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.7.cycle.0.1.sequence.1,cackles with inhuman glee
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.7.cycle.0.1.sequence.2,its nose twitches at the smell of blood
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.strong.1.0.8,.
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.0,"For a moment, you look away into the tunnel beyond. But the Ratbear can run faster than you."
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.0,Blood 
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.1.cycle.0,trickles
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.1.cycle.1,drips
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.1.cycle.2,oozes
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.3.cycle.0,"over the hilt of your sword, making it slippery"
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.3.cycle.1,into your boots
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.3.cycle.2,from the cuts on your arms
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.3.cycle.3,onto the dark filth below
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.4,.
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.0.cycle.0,A few more cuts
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.0.cycle.1,More punishment
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.1, like that will 
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.2.cycle.0,kill you
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.2.cycle.1,finish you
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.3,.
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.else.0.cycle.0,You shrug off the pain
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.else.0.cycle.1,You keep the creature ready in your sights
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.else.0.cycle.2,The Ratbear chitters at your suffering
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.else.1,.
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0.0,"For a moment, "
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0.2, is close enough for you to smell its sewer-breath.
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1,You murmur a hopeful prayer.
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.0,You 
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.1.cycle.0,swing your arm
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.1.cycle.1,adjust your grip
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.2, and 
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.3.cycle.0,refresh your stance
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.3.cycle.1,shift your weight
+Sorcery2.ratbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.4,.
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.strong.0.0.0,You have opened a deep wound in 
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.strong.0.0.2, side.
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.strong.1.0.0,Blood is now coursing freely through 
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.strong.1.0.2, fur.
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.strong.2.0.1, can barely stand.
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.strong.3.0.1, is wheezing as it breathes.
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, has lost a claw and limps as it splashes through the water.
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.weak.1.0.0,The tip of 
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.weak.1.0.2, tail is no longer attached.
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.weak.2.0.1, whines in pain.
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.weak.3.0.1, fur is thick with blood and scratches
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.weak.3.0.2.sequence.0,", to which you have added a few of your own"
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.weak.3.0.3,.
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1, looks angry.
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1, fur bristles with electricity.
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.0,You 
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0,scratch
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1,graze
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.2,slash
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.2, the creature's 
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.cycle.0,hide
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.cycle.1,fur
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.4,.
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.1," is weakening, little by little."
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.2.0.2.cycle.0,grunts
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.2.0.2.cycle.1,squeaks
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.2.0.3, as it 
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.2.0.4.cycle.0,pushes you away
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.2.0.4.cycle.1,rushes from you
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.2.0.4.cycle.2,scurries back
+Sorcery2.ratbear.situationContent.damageCaused.plays.monsterLines.defend.2.0.5,.
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,squeaks and snuffles
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,growls and grunts
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2,hisses and spits
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.3,squeaks and growls
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3,", "
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0,standing
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1,rearing
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5, up 
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0,onto its hind legs!
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1,showing its full height!
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.2,towering over you!
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,beats
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,slices
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,cuts
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3, the air with its tail.
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.cycle.0,wraps
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.cycle.1,works
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.3, its tail 
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.4.cycle.0,tightly
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.5, around 
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.6.cycle.0,itself
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.6.cycle.1,its dark body
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.7,.
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.2.0.2.cycle.0,bashes
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.2.0.2.cycle.1,thumps
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.2.0.3, a nearby tree with its tail. 
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.weak.2.0.4.sequence.0,Leaves tumble to the ground.
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.0.1, drops to all fours and lowers its head.
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.2.cycle.0,scurries
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.2.cycle.1,splashes
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.2.cycle.2,dashes
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.2.cycle.3,turns
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.3, away from you
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.4.sequence.0,", splashing across the room"
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.4.sequence.1,", into the far gloom"
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.4.sequence.2,eyes glinting in the dark
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.5,.
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.then.0.cycle.0,Afraid of you
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.then.0.cycle.1,Clearly intimidated
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.then.1,", "
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3.cycle.0,rears
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3.cycle.1,stumbles
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3.cycle.2,edges
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4," back, "
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5.cycle.0,claws raised
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5.cycle.1,tail whipped high in defence
+Sorcery2.ratbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6,.

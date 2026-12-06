@@ -1,0 +1,6 @@
+schema_version = 1
+
+[localization_build]
+paratranz_root = "utf8"
+registry_path = "config/paratranz-registry.json"
+output_dir = ".generated/localization"

@@ -1,0 +1,2172 @@
+[
+  {
+    "key": "Sorcery1.wolfhound-village.weakeningText.enemyWeak",
+    "original": "As the Wolfhound grows weaker, its snarl gets madder.",
+    "translation": "猎狼犬愈是虚弱，咆哮便愈显狂暴。",
+    "stage": 1,
+    "context": "例句：【As the Wolfhound grows weaker, its snarl gets madder.】\n完整句子：As the Wolfhound grows weaker, its snarl gets madder.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.weakeningText.playerWeak",
+    "original": "You feel yourself weakening.",
+    "translation": "你感到自己正逐渐虚弱。",
+    "stage": 1,
+    "context": "例句：【You feel yourself weakening.】\n完整句子：You feel yourself weakening.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.failingText.enemyFailing",
+    "original": "The Wolfhound is crawling now, its fur thick with dried blood.",
+    "translation": "猎狼犬此刻只能匍匐在地，皮毛因干涸的血迹而板结。",
+    "stage": 1,
+    "context": "例句：【The Wolfhound is crawling now, its fur thick with dried blood.】\n完整句子：The Wolfhound is crawling now, its fur thick with dried blood.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.failingText.playerFailing",
+    "original": "You feel yourself on the edge of death.",
+    "translation": "你感到自己正处于死亡边缘。",
+    "stage": 1,
+    "context": "例句：【You feel yourself on the edge of death.】\n完整句子：You feel yourself on the edge of death.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.endText.victorious",
+    "original": "As the Wolfhound weakly opens its jaws to bite, you plunge your blade through its skull. It collapses to the floor, now destined to be nothing but a rug for all time.",
+    "translation": "当猎狼犬虚弱地张嘴欲咬时，你将利刃刺入它的齿缝之间，直抵头骨。猎狼犬发出一声嚎叫，那是一种被鲜血呛住的浊响——随后它便断了气。",
+    "stage": 1,
+    "context": "例句：【As the Wolfhound weakly opens its jaws to bite, you plunge your blade through its skull. It collapses to the floor, now destined to be nothing but a rug for all time.】\n完整句子：As the Wolfhound weakly opens its jaws to bite, you plunge your blade through its skull. It collapses to the floor, now destined to be nothing but a rug for all time.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.endText.defeated",
+    "original": "The Wolfhound's jaws close around your throat and tear it free.",
+    "translation": "猎狼犬一口咬住你的喉咙，将它生生撕烂。",
+    "stage": 1,
+    "context": "例句：【The Wolfhound's jaws close around your throat and tear it free.】\n完整句子：The Wolfhound's jaws close around your throat and tear it free.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.playerLines.strong.0.0",
+    "original": "You charge headlong.",
+    "translation": "你埋头向前冲锋。",
+    "stage": 1,
+    "context": "例句：【You charge headlong.】\n完整句子：You charge headlong.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.playerLines.weak.0.0",
+    "original": "You curve your sword for its neck.",
+    "translation": "你挥剑划出一道弧线砍向它的脖子。",
+    "stage": 1,
+    "context": "例句：【You curve your sword for its neck.】\n完整句子：You curve your sword for its neck.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.playerLines.dodge.0.0",
+    "original": "You make a cautious stab, testing its strength.",
+    "translation": "你谨慎地刺出一剑，试探它的虚实。",
+    "stage": 1,
+    "context": "例句：【You make a cautious stab, testing its strength.】\n完整句子：You make a cautious stab, testing its strength.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.playerLines.defend.0.0",
+    "original": "You raise your sword to defend yourself, fearing the monster will jump!",
+    "translation": "你举剑防御，生怕这怪物扑上来！",
+    "stage": 1,
+    "context": "例句：【You raise your sword to defend yourself, fearing the monster will jump!】\n完整句子：You raise your sword to defend yourself, fearing the monster will jump!\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ bounds forward.⟦OnlyToRunItself:02⟧⟦YouScurryBackwardsAs:03⟧",
+    "translation": "⟦TheMonster:01⟧向前跃出。⟦OnlyToRunItself:02⟧⟦YouScurryBackwardsAs:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦OnlyToRunItself:02⟧ = {, only to run itself onto your blade. It writhes and howls.|∅}\n⟦YouScurryBackwardsAs:03⟧ = {You scurry backwards as fast as you can{, escaping the worst of its bite|, but you cannot move quickly enough. It takes a piece from your shoulder}.|∅}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.strong.0.0.2.then",
+    "original": ", only to run itself onto your blade. It writhes and howls.",
+    "translation": "，却一头撞在了你的剑锋之上。它痛苦地翻滚嚎叫。",
+    "stage": 1,
+    "context": "例句：[The monster] bounds forward.【, only to run itself onto your blade. It writhes and howls.】You scurry backwards as fast as you can, escaping the worst of its bite.\n完整句子：[The monster] bounds forward.{, only to run itself onto your blade. It writhes and howls.}{You scurry backwards as fast as you can{, escaping the worst of its bite|, but you cannot move quickly enough. It takes a piece from your shoulder}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦OnlyToRunItself:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.strong.0.0.3.then.__template__",
+    "original": "You scurry backwards as fast as you can⟦EscapingTheWorstOf:01⟧.",
+    "translation": "你尽可能快地急退⟦EscapingTheWorstOf:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦EscapingTheWorstOf:01⟧ = {, escaping the worst of its bite|, but you cannot move quickly enough. It takes a piece from your shoulder}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.strong.0.0.3.then.1.then",
+    "original": ", escaping the worst of its bite",
+    "translation": "，避开了它那最致命的一咬",
+    "stage": 1,
+    "context": "例句：[The monster] bounds forward., only to run itself onto your blade. It writhes and howls.You scurry backwards as fast as you can【, escaping the worst of its bite】.\n完整句子：[The monster] bounds forward.{, only to run itself onto your blade. It writhes and howls.}{You scurry backwards as fast as you can{, escaping the worst of its bite|, but you cannot move quickly enough. It takes a piece from your shoulder}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.strong.0.0.3.then.__template__\n所属槽位：⟦EscapingTheWorstOf:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.strong.0.0.3.then.1.else",
+    "original": ", but you cannot move quickly enough. It takes a piece from your shoulder",
+    "translation": "，但你动作还是不够快。它从你手臂上撕下了一块肉",
+    "stage": 1,
+    "context": "例句：[The monster] bounds forward., only to run itself onto your blade. It writhes and howls.You scurry backwards as fast as you can【, but you cannot move quickly enough. It takes a piece from your shoulder】.\n完整句子：[The monster] bounds forward.{, only to run itself onto your blade. It writhes and howls.}{You scurry backwards as fast as you can{, escaping the worst of its bite|, but you cannot move quickly enough. It takes a piece from your shoulder}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.strong.0.0.3.then.__template__\n所属槽位：⟦EscapingTheWorstOf:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ snarls at you.⟦ButYourManageTo:02⟧⟦YouScurryBackwardsAs:03⟧",
+    "translation": "⟦TheMonster:01⟧对你咆哮。⟦ButYourManageTo:02⟧⟦YouScurryBackwardsAs:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦ButYourManageTo:02⟧ = {, but your manage to land your blow into its fur.|∅}\n⟦YouScurryBackwardsAs:03⟧ = {You scurry backwards as fast as you can{, escaping the worst of its bite|, but you cannot move quickly enough. It gouges your side with its claws}.|∅}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.weak.0.0.2.then",
+    "original": ", but your manage to land your blow into its fur.",
+    "translation": "，但你成功击中了它的皮毛。",
+    "stage": 1,
+    "context": "例句：[The monster] snarls at you.【, but your manage to land your blow into its fur.】You scurry backwards as fast as you can, escaping the worst of its bite.\n完整句子：[The monster] snarls at you.{, but your manage to land your blow into its fur.}{You scurry backwards as fast as you can{, escaping the worst of its bite|, but you cannot move quickly enough. It gouges your side with its claws}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦ButYourManageTo:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.weak.0.0.3.then.__template__",
+    "original": "You scurry backwards as fast as you can⟦EscapingTheWorstOf:01⟧.",
+    "translation": "你尽可能快地急退⟦EscapingTheWorstOf:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦EscapingTheWorstOf:01⟧ = {, escaping the worst of its bite|, but you cannot move quickly enough. It gouges your side with its claws}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.weak.0.0.3.then.1.then",
+    "original": ", escaping the worst of its bite",
+    "translation": "，避开了它那最致命的一咬",
+    "stage": 1,
+    "context": "例句：[The monster] snarls at you., but your manage to land your blow into its fur.You scurry backwards as fast as you can【, escaping the worst of its bite】.\n完整句子：[The monster] snarls at you.{, but your manage to land your blow into its fur.}{You scurry backwards as fast as you can{, escaping the worst of its bite|, but you cannot move quickly enough. It gouges your side with its claws}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.weak.0.0.3.then.__template__\n所属槽位：⟦EscapingTheWorstOf:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.weak.0.0.3.then.1.else",
+    "original": ", but you cannot move quickly enough. It gouges your side with its claws",
+    "translation": "，但你动作还是不够快。它的利爪在你的侧腹挖出深痕",
+    "stage": 1,
+    "context": "例句：[The monster] snarls at you., but your manage to land your blow into its fur.You scurry backwards as fast as you can【, but you cannot move quickly enough. It gouges your side with its claws】.\n完整句子：[The monster] snarls at you.{, but your manage to land your blow into its fur.}{You scurry backwards as fast as you can{, escaping the worst of its bite|, but you cannot move quickly enough. It gouges your side with its claws}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.weak.0.0.3.then.__template__\n所属槽位：⟦EscapingTheWorstOf:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ lashes out with rapier-like claws.",
+    "translation": "⟦TheMonster:01⟧以迅雷不及掩耳之势挥出利爪。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦ButTheMonsterPaces:01⟧⟦TheMonsterPacesAway:02⟧.",
+    "translation": "⟦ButTheMonsterPaces:01⟧⟦TheMonsterPacesAway:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ButTheMonsterPaces:01⟧ = {But [the monster] paces around you, sniffing the air|∅}\n⟦TheMonsterPacesAway:02⟧ = {[The monster] paces away|∅}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.defend.0.0.0.then.__template__",
+    "original": "But ⟦TheMonster:01⟧ paces around you, sniffing the air",
+    "translation": "但⟦TheMonster:01⟧在你周围踱步，嗅着空气",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.plays.monsterLines.defend.0.0.1.then.__template__",
+    "original": "⟦TheMonster:01⟧ paces away",
+    "translation": "⟦TheMonster:01⟧踱步离开",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.opening.formatStrings.0.0.0.__template__",
+    "original": "For an animated rug, ⟦TheMonster:01⟧ is terrifying. It paces towards you, jaws dripping. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "像是成精的地毯，⟦TheMonster:01⟧令人心生恐惧。它向你逼近，血盆大口中淌着唾液。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheSlaveringBeast:01⟧ ⟦Charges:02⟧ for your ⟦Throat:03⟧.",
+    "translation": "⟦TheSlaveringBeast:01⟧⟦Charges:02⟧你的⟦Throat:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheSlaveringBeast:01⟧ = {The slavering beast|[The monster]|The Wolfhound}\n⟦Charges:02⟧ = {charges|runs|goes}\n⟦Throat:03⟧ = {throat|neck|blood}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.random.0",
+    "original": "The slavering beast",
+    "translation": "这头流涎的野兽",
+    "stage": 1,
+    "context": "例句：【The slavering beast】 charges for your throat.\n完整句子：{The slavering beast|[The monster]|The Wolfhound} {charges|runs|goes} for your {throat|neck|blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦TheSlaveringBeast:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.random.2",
+    "original": "The Wolfhound",
+    "translation": "猎狼犬",
+    "stage": 1,
+    "context": "例句：【The Wolfhound】 charges for your throat.\n完整句子：{The slavering beast|[The monster]|The Wolfhound} {charges|runs|goes} for your {throat|neck|blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦TheSlaveringBeast:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.0",
+    "original": "charges",
+    "translation": "猛冲向",
+    "stage": 1,
+    "context": "例句：The slavering beast 【charges】 for your throat.\n完整句子：{The slavering beast|[The monster]|The Wolfhound} {charges|runs|goes} for your {throat|neck|blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Charges:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.1",
+    "original": "runs",
+    "translation": "奔向",
+    "stage": 1,
+    "context": "例句：The slavering beast 【runs】 for your throat.\n完整句子：{The slavering beast|[The monster]|The Wolfhound} {charges|runs|goes} for your {throat|neck|blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Charges:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.2",
+    "original": "goes",
+    "translation": "直取",
+    "stage": 1,
+    "context": "例句：The slavering beast 【goes】 for your throat.\n完整句子：{The slavering beast|[The monster]|The Wolfhound} {charges|runs|goes} for your {throat|neck|blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Charges:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.0",
+    "original": "throat",
+    "translation": "咽喉",
+    "stage": 1,
+    "context": "例句：The slavering beast charges for your 【throat】.\n完整句子：{The slavering beast|[The monster]|The Wolfhound} {charges|runs|goes} for your {throat|neck|blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Throat:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.1",
+    "original": "neck",
+    "translation": "脖颈",
+    "stage": 1,
+    "context": "例句：The slavering beast charges for your 【neck】.\n完整句子：{The slavering beast|[The monster]|The Wolfhound} {charges|runs|goes} for your {throat|neck|blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Throat:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.2",
+    "original": "blood",
+    "translation": "要害",
+    "stage": 1,
+    "context": "例句：The slavering beast charges for your 【blood】.\n完整句子：{The slavering beast|[The monster]|The Wolfhound} {charges|runs|goes} for your {throat|neck|blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Throat:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦LashesOut:02⟧⟦WithItsCurvedClaws:03⟧",
+    "translation": "⟦TheMonster:01⟧⟦LashesOut:02⟧⟦WithItsCurvedClaws:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦LashesOut:02⟧ = {lashes out|slashes at you|slices the air between you}\n⟦WithItsCurvedClaws:03⟧ = { with its curved claws.|, trying to rip off your hide!|with its dagger-like claws.}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.0",
+    "original": "lashes out",
+    "translation": "猛击过来",
+    "stage": 1,
+    "context": "例句：[The monster] 【lashes out】 with its curved claws.\n完整句子：[The monster] {lashes out|slashes at you|slices the air between you}{ with its curved claws.|, trying to rip off your hide!|with its dagger-like claws.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LashesOut:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.1",
+    "original": "slashes at you",
+    "translation": "挥爪抓向你",
+    "stage": 1,
+    "context": "例句：[The monster] 【slashes at you】 with its curved claws.\n完整句子：[The monster] {lashes out|slashes at you|slices the air between you}{ with its curved claws.|, trying to rip off your hide!|with its dagger-like claws.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LashesOut:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.2",
+    "original": "slices the air between you",
+    "translation": "利爪挥过，撕裂了空气",
+    "stage": 1,
+    "context": "例句：[The monster] 【slices the air between you】 with its curved claws.\n完整句子：[The monster] {lashes out|slashes at you|slices the air between you}{ with its curved claws.|, trying to rip off your hide!|with its dagger-like claws.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LashesOut:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.0",
+    "original": " with its curved claws.",
+    "translation": "，挥舞着弯曲的利爪。",
+    "stage": 1,
+    "context": "例句：[The monster] lashes out【 with its curved claws.】\n完整句子：[The monster] {lashes out|slashes at you|slices the air between you}{ with its curved claws.|, trying to rip off your hide!|with its dagger-like claws.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦WithItsCurvedClaws:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.1",
+    "original": ", trying to rip off your hide!",
+    "translation": "，试图撕下你的皮肉！",
+    "stage": 1,
+    "context": "例句：[The monster] lashes out【, trying to rip off your hide!】\n完整句子：[The monster] {lashes out|slashes at you|slices the air between you}{ with its curved claws.|, trying to rip off your hide!|with its dagger-like claws.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦WithItsCurvedClaws:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.2",
+    "original": "with its dagger-like claws.",
+    "translation": "，那匕首般的利爪寒光闪烁。",
+    "stage": 1,
+    "context": "例句：[The monster] lashes out【with its dagger-like claws.】\n完整句子：[The monster] {lashes out|slashes at you|slices the air between you}{ with its curved claws.|, trying to rip off your hide!|with its dagger-like claws.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦WithItsCurvedClaws:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦SnapsAtYou:02⟧.",
+    "translation": "⟦TheMonster:01⟧⟦SnapsAtYou:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦SnapsAtYou:02⟧ = {snaps {at you|its teeth}|{snarls|swipes at you}}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.__template__",
+    "original": "snaps ⟦AtYou:01⟧",
+    "translation": "试图撕咬⟦AtYou:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦AtYou:01⟧ = {at you|its teeth}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.1.random.0",
+    "original": "at you",
+    "translation": "向你",
+    "stage": 1,
+    "context": "例句：[The monster] snaps 【at you】.\n完整句子：[The monster] {snaps {at you|its teeth}|snarls|swipes at you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.__template__\n所属槽位：⟦AtYou:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.1.random.1",
+    "original": "its teeth",
+    "translation": "，咬得牙齿作响",
+    "stage": 1,
+    "context": "例句：[The monster] snaps 【its teeth】.\n完整句子：[The monster] {snaps {at you|its teeth}|snarls|swipes at you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.__template__\n所属槽位：⟦AtYou:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.0.random.0",
+    "original": "snarls",
+    "translation": "发出咆哮",
+    "stage": 1,
+    "context": "例句：[The monster] 【snarls】.\n完整句子：[The monster] {snaps {at you|its teeth}|snarls|swipes at you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦SnapsAtYou:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.0.random.1",
+    "original": "swipes at you",
+    "translation": "挥爪扫向你",
+    "stage": 1,
+    "context": "例句：[The monster] 【swipes at you】.\n完整句子：[The monster] {snaps {at you|its teeth}|snarls|swipes at you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦SnapsAtYou:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Circles:02⟧ you, ⟦SnappingAtTheAir:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Circles:02⟧，⟦SnappingAtTheAir:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Circles:02⟧ = {circles|{circles|paces} {around|about}}\n⟦SnappingAtTheAir:03⟧ = {snapping at the air|snarling}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.0",
+    "original": "circles",
+    "translation": "绕着",
+    "stage": 1,
+    "context": "例句：[The monster] 【circles】 you, snapping at the air.\n完整句子：[The monster] {circles|circles|paces} {around|about} you, {snapping at the air|snarling}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Circles:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.__template__",
+    "original": "⟦Circles:01⟧ ⟦Around:02⟧",
+    "translation": "⟦Circles:01⟧⟦Around:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Circles:01⟧ = {circles|paces}\n⟦Around:02⟧ = {around|about}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.0.cycle.0",
+    "original": "circles",
+    "translation": "围着",
+    "stage": 1,
+    "context": "例句：[The monster] 【circles】 you, snapping at the air.\n完整句子：[The monster] {circles|circles|paces} {around|about} you, {snapping at the air|snarling}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.__template__\n所属槽位：⟦Circles:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.0.cycle.1",
+    "original": "paces",
+    "translation": "踱步于",
+    "stage": 1,
+    "context": "例句：[The monster] 【paces】 around you, snapping at the air.\n完整句子：[The monster] {circles|circles|paces} {around|about} you, {snapping at the air|snarling}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.__template__\n所属槽位：⟦Circles:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.2.cycle.0",
+    "original": "around",
+    "translation": "你转圈",
+    "stage": 1,
+    "context": "例句：[The monster] circles 【around】 you, snapping at the air.\n完整句子：[The monster] {circles|circles|paces} {around|about} you, {snapping at the air|snarling}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.__template__\n所属槽位：⟦Around:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.2.cycle.1",
+    "original": "about",
+    "translation": "你打转",
+    "stage": 1,
+    "context": "例句：[The monster] circles 【about】 you, snapping at the air.\n完整句子：[The monster] {circles|circles|paces} {around|about} you, {snapping at the air|snarling}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.__template__\n所属槽位：⟦Around:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0",
+    "original": "snapping at the air",
+    "translation": "对着空气撕咬",
+    "stage": 1,
+    "context": "例句：[The monster] circles you, 【snapping at the air】.\n完整句子：[The monster] {circles|circles|paces} {around|about} you, {snapping at the air|snarling}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦SnappingAtTheAir:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1",
+    "original": "snarling",
+    "translation": "咆哮连连",
+    "stage": 1,
+    "context": "例句：[The monster] circles you, 【snarling】.\n完整句子：[The monster] {circles|circles|paces} {around|about} you, {snapping at the air|snarling}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦SnappingAtTheAir:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦HoldsBack:02⟧⟦PawingAtTheEarth:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦HoldsBack:02⟧⟦PawingAtTheEarth:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦HoldsBack:02⟧ = {holds back|waits}\n⟦PawingAtTheEarth:03⟧ = {, pawing at the earth|dribbles spittle through its fangs|lifts its head to howl. {If it is calling others, you may be done for|∅}}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0",
+    "original": "holds back",
+    "translation": "按兵不动",
+    "stage": 1,
+    "context": "例句：[The monster] 【holds back】, pawing at the earth.\n完整句子：[The monster] {holds back|waits}{, pawing at the earth|dribbles spittle through its fangs|lifts its head to howl. {If it is calling others, you may be done for|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦HoldsBack:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1",
+    "original": "waits",
+    "translation": "等待时机",
+    "stage": 1,
+    "context": "例句：[The monster] 【waits】, pawing at the earth.\n完整句子：[The monster] {holds back|waits}{, pawing at the earth|dribbles spittle through its fangs|lifts its head to howl. {If it is calling others, you may be done for|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦HoldsBack:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.0",
+    "original": ", pawing at the earth",
+    "translation": "，利爪刨动着泥土",
+    "stage": 1,
+    "context": "例句：[The monster] holds back【, pawing at the earth】.\n完整句子：[The monster] {holds back|waits}{, pawing at the earth|dribbles spittle through its fangs|lifts its head to howl. {If it is calling others, you may be done for|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦PawingAtTheEarth:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.1",
+    "original": "dribbles spittle through its fangs",
+    "translation": "，唾液顺着獠牙滴落",
+    "stage": 1,
+    "context": "例句：[The monster] holds back【dribbles spittle through its fangs】.\n完整句子：[The monster] {holds back|waits}{, pawing at the earth|dribbles spittle through its fangs|lifts its head to howl. {If it is calling others, you may be done for|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦PawingAtTheEarth:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.2.__template__",
+    "original": "lifts its head to howl. ⟦IfItIsCalling:01⟧",
+    "translation": "，昂首长啸。⟦IfItIsCalling:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦IfItIsCalling:01⟧ = {If it is calling others, you may be done for|∅}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.2.1.sequence.0",
+    "original": "If it is calling others, you may be done for",
+    "translation": "如果它是在呼唤同伴，那你恐怕就要完了",
+    "stage": 1,
+    "context": "例句：[The monster] holds backlifts its head to howl. 【If it is calling others, you may be done for】.\n完整句子：[The monster] {holds back|waits}{, pawing at the earth|dribbles spittle through its fangs|lifts its head to howl. {If it is calling others, you may be done for|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.2.__template__\n所属槽位：⟦IfItIsCalling:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.__template__",
+    "original": "⟦MONSTERTEXT:01⟧⟦YouWaitEyesFixed:02⟧.",
+    "translation": "⟦MONSTERTEXT:01⟧⟦YouWaitEyesFixed:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MONSTERTEXT:01⟧ = [MONSTER TEXT]\n⟦YouWaitEyesFixed:02⟧ = {{You wait, eyes fixed on the beast|You hunch low, your sword ready}|{ You react on instinct, dodging around a table for cover| You fling your sword up and knock the beast back|, but you duck. Fur and spittle flies past your head}}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.0",
+    "original": "You wait, eyes fixed on the beast",
+    "translation": "你静观其变，目光紧锁着野兽",
+    "stage": 1,
+    "context": "例句：[MONSTER TEXT]【You wait, eyes fixed on the beast】.\n完整句子：[MONSTER TEXT]{{You wait, eyes fixed on the beast|You hunch low, your sword ready}| You react on instinct, dodging around a table for cover| You fling your sword up and knock the beast back|, but you duck. Fur and spittle flies past your head}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦YouWaitEyesFixed:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.1",
+    "original": "You hunch low, your sword ready",
+    "translation": "你压低身形，长剑蓄势待发",
+    "stage": 1,
+    "context": "例句：[MONSTER TEXT]【You hunch low, your sword ready】.\n完整句子：[MONSTER TEXT]{{You wait, eyes fixed on the beast|You hunch low, your sword ready}| You react on instinct, dodging around a table for cover| You fling your sword up and knock the beast back|, but you duck. Fur and spittle flies past your head}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦YouWaitEyesFixed:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.0",
+    "original": " You react on instinct, dodging around a table for cover",
+    "translation": "你本能地做出反应，闪身躲到一张桌子后寻找掩护",
+    "stage": 1,
+    "context": "例句：[MONSTER TEXT]【 You react on instinct, dodging around a table for cover】.\n完整句子：[MONSTER TEXT]{{You wait, eyes fixed on the beast|You hunch low, your sword ready}| You react on instinct, dodging around a table for cover| You fling your sword up and knock the beast back|, but you duck. Fur and spittle flies past your head}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦YouWaitEyesFixed:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.1",
+    "original": " You fling your sword up and knock the beast back",
+    "translation": "你猛地扬剑，将那野兽击退",
+    "stage": 1,
+    "context": "例句：[MONSTER TEXT]【 You fling your sword up and knock the beast back】.\n完整句子：[MONSTER TEXT]{{You wait, eyes fixed on the beast|You hunch low, your sword ready}| You react on instinct, dodging around a table for cover| You fling your sword up and knock the beast back|, but you duck. Fur and spittle flies past your head}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦YouWaitEyesFixed:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.2",
+    "original": ", but you duck. Fur and spittle flies past your head",
+    "translation": "，但你猛地一蹲。野兽的皮毛与唾液从你头顶飞掠而过",
+    "stage": 1,
+    "context": "例句：[MONSTER TEXT]【, but you duck. Fur and spittle flies past your head】.\n完整句子：[MONSTER TEXT]{{You wait, eyes fixed on the beast|You hunch low, your sword ready}| You react on instinct, dodging around a table for cover| You fling your sword up and knock the beast back|, but you duck. Fur and spittle flies past your head}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦YouWaitEyesFixed:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.__template__",
+    "original": "⟦YouStayLowAnd:01⟧ ⟦MONSTERTEXT:02⟧ ⟦AtTheLastMoment:03⟧",
+    "translation": "⟦YouStayLowAnd:01⟧⟦MONSTERTEXT:02⟧⟦AtTheLastMoment:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouStayLowAnd:01⟧ = {You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]\n⟦AtTheLastMoment:03⟧ = {∅|{At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.__template__",
+    "original": "You stay ⟦Low:01⟧, and ⟦Ready:02⟧.",
+    "translation": "你保持⟦Low:01⟧，⟦Ready:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Low:01⟧ = {low|crouched|poised}\n⟦Ready:02⟧ = {ready|alert|on the defensive|back behind the chairs|ready to run}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.1.random.0",
+    "original": "low",
+    "translation": "伏低身体",
+    "stage": 1,
+    "context": "例句：You stay 【low】, and ready. [MONSTER TEXT] At the last moment, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.1.random.1",
+    "original": "crouched",
+    "translation": "蹲伏着",
+    "stage": 1,
+    "context": "例句：You stay 【crouched】, and ready. [MONSTER TEXT] At the last moment, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.1.random.2",
+    "original": "poised",
+    "translation": "平稳架势",
+    "stage": 1,
+    "context": "例句：You stay 【poised】, and ready. [MONSTER TEXT] At the last moment, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.random.0",
+    "original": "ready",
+    "translation": "蓄势待发",
+    "stage": 1,
+    "context": "例句：You stay low, and 【ready】. [MONSTER TEXT] At the last moment, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.__template__\n所属槽位：⟦Ready:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.random.1",
+    "original": "alert",
+    "translation": "保持警惕",
+    "stage": 1,
+    "context": "例句：You stay low, and 【alert】. [MONSTER TEXT] At the last moment, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.__template__\n所属槽位：⟦Ready:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.random.2",
+    "original": "on the defensive",
+    "translation": "采取守势",
+    "stage": 1,
+    "context": "例句：You stay low, and 【on the defensive】. [MONSTER TEXT] At the last moment, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.__template__\n所属槽位：⟦Ready:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.random.3",
+    "original": "back behind the chairs",
+    "translation": "退到椅子后",
+    "stage": 1,
+    "context": "例句：You stay low, and 【back behind the chairs】. [MONSTER TEXT] At the last moment, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.__template__\n所属槽位：⟦Ready:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.random.4",
+    "original": "ready to run",
+    "translation": "准备逃跑",
+    "stage": 1,
+    "context": "例句：You stay low, and 【ready to run】. [MONSTER TEXT] At the last moment, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.__template__\n所属槽位：⟦Ready:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.__template__",
+    "original": "You are ⟦PantingWithExhaustion:01⟧ but still ⟦HangBack:02⟧⟦AfraidOfTheCreature:03⟧.",
+    "translation": "你⟦PantingWithExhaustion:01⟧，但依然⟦HangBack:02⟧⟦AfraidOfTheCreature:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PantingWithExhaustion:01⟧ = {panting with exhaustion|weakening}\n⟦HangBack:02⟧ = {hang back|hold your crouch}\n⟦AfraidOfTheCreature:03⟧ = {, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.1.random.0",
+    "original": "panting with exhaustion",
+    "translation": "累得气喘吁吁",
+    "stage": 1,
+    "context": "例句：You are 【panting with exhaustion】 but still hang back, afraid of the creature's snarling jaws and dripping fangs. [MONSTER TEXT] At the last moment, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.__template__\n所属槽位：⟦PantingWithExhaustion:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.1.random.1",
+    "original": "weakening",
+    "translation": "逐渐虚弱",
+    "stage": 1,
+    "context": "例句：You are 【weakening】 but still hang back, afraid of the creature's snarling jaws and dripping fangs. [MONSTER TEXT] At the last moment, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.__template__\n所属槽位：⟦PantingWithExhaustion:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.3.random.0",
+    "original": "hang back",
+    "translation": "犹豫不前",
+    "stage": 1,
+    "context": "例句：You are panting with exhaustion but still 【hang back】, afraid of the creature's snarling jaws and dripping fangs. [MONSTER TEXT] At the last moment, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.__template__\n所属槽位：⟦HangBack:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.3.random.1",
+    "original": "hold your crouch",
+    "translation": "保持蹲伏",
+    "stage": 1,
+    "context": "例句：You are panting with exhaustion but still 【hold your crouch】, afraid of the creature's snarling jaws and dripping fangs. [MONSTER TEXT] At the last moment, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.__template__\n所属槽位：⟦HangBack:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.4.cycle.0",
+    "original": ", afraid of the creature's snarling jaws and dripping fangs",
+    "translation": "，畏惧那生物咆哮的血口和滴血的獠牙",
+    "stage": 1,
+    "context": "例句：You are panting with exhaustion but still hang back【, afraid of the creature's snarling jaws and dripping fangs】. [MONSTER TEXT] At the last moment, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.__template__\n所属槽位：⟦AfraidOfTheCreature:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.4.cycle.1",
+    "original": ", expecting an attack",
+    "translation": "，预判着攻击",
+    "stage": 1,
+    "context": "例句：You are panting with exhaustion but still hang back【, expecting an attack】. [MONSTER TEXT] At the last moment, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.__template__\n所属槽位：⟦AfraidOfTheCreature:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.__template__",
+    "original": "⟦AtTheLastMoment:01⟧, you ⟦DiveAside:02⟧",
+    "translation": "⟦AtTheLastMoment:01⟧，你⟦DiveAside:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦AtTheLastMoment:01⟧ = {At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}\n⟦DiveAside:02⟧ = {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.random.0",
+    "original": "At the last moment",
+    "translation": "就在最后一刻",
+    "stage": 1,
+    "context": "例句：You stay low, and ready. [MONSTER TEXT] 【At the last moment】, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.__template__\n所属槽位：⟦AtTheLastMoment:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.random.1",
+    "original": "In the nick of time",
+    "translation": "千钧一发之际",
+    "stage": 1,
+    "context": "例句：You stay low, and ready. [MONSTER TEXT] 【In the nick of time】, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.__template__\n所属槽位：⟦AtTheLastMoment:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.random.2",
+    "original": "Without a heartbeat to spare",
+    "translation": "刻不容缓",
+    "stage": 1,
+    "context": "例句：You stay low, and ready. [MONSTER TEXT] 【Without a heartbeat to spare】, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.__template__\n所属槽位：⟦AtTheLastMoment:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.random.3",
+    "original": "Quick as a flash",
+    "translation": "快如闪电般",
+    "stage": 1,
+    "context": "例句：You stay low, and ready. [MONSTER TEXT] 【Quick as a flash】, you dive aside.\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.__template__\n所属槽位：⟦AtTheLastMoment:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.random.0",
+    "original": "dive aside.",
+    "translation": "扑向一旁。",
+    "stage": 1,
+    "context": "例句：You stay low, and ready. [MONSTER TEXT] At the last moment, you 【dive aside.】\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.__template__\n所属槽位：⟦DiveAside:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.random.1",
+    "original": "bring your sword around to defend yourself.",
+    "translation": "挥剑回防。",
+    "stage": 1,
+    "context": "例句：You stay low, and ready. [MONSTER TEXT] At the last moment, you 【bring your sword around to defend yourself.】\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.__template__\n所属槽位：⟦DiveAside:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.random.2",
+    "original": "leap out of the way.",
+    "translation": "跳开躲避。",
+    "stage": 1,
+    "context": "例句：You stay low, and ready. [MONSTER TEXT] At the last moment, you 【leap out of the way.】\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.__template__\n所属槽位：⟦DiveAside:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.random.3",
+    "original": "scramble aside.",
+    "translation": "连滚带爬地躲开。",
+    "stage": 1,
+    "context": "例句：You stay low, and ready. [MONSTER TEXT] At the last moment, you 【scramble aside.】\n完整句子：{You stay {low|crouched|poised}, and {ready|alert|on the defensive|back behind the chairs|ready to run}.|You are {panting with exhaustion|weakening} but still {hang back|hold your crouch}{, afraid of the creature's snarling jaws and dripping fangs|, expecting an attack}.} [MONSTER TEXT] {∅|At the last moment|In the nick of time|Without a heartbeat to spare|Quick as a flash}, you {dive aside.|bring your sword around to defend yourself.|leap out of the way.|scramble aside.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.1.0.0.4.else.__template__\n所属槽位：⟦DiveAside:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__",
+    "original": "You put all ⟦YourStrength:01⟧ into a ⟦Sweep:02⟧ of your ⟦Blade:03⟧⟦HopingToFinishThe:04⟧. ⟦TheBlowConnects:05⟧",
+    "translation": "你将⟦YourStrength:01⟧灌注进手中⟦Sweep:02⟧的⟦Blade:03⟧⟦HopingToFinishThe:04⟧。⟦TheBlowConnects:05⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YourStrength:01⟧ = {your strength|your power}\n⟦Sweep:02⟧ = {sweep|swing}\n⟦Blade:03⟧ = {blade|sword}\n⟦HopingToFinishThe:04⟧ = {, hoping to finish the creature in a stroke|∅}\n⟦TheBlowConnects:05⟧ = {∅|The {blow|strike|blade} {connects|sinks deep|cuts down into the flesh}.}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "your strength",
+    "translation": "你全部的力量",
+    "stage": 1,
+    "context": "例句：You put all 【your strength】 into a sweep of your blade, hoping to finish the creature in a stroke. The blow connects.\n完整句子：You put all {your strength|your power} into a {sweep|swing} of your {blade|sword}{, hoping to finish the creature in a stroke|∅}. {∅|The {blow|strike|blade} {connects|sinks deep|cuts down into the flesh}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦YourStrength:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "your power",
+    "translation": "你的劲力",
+    "stage": 1,
+    "context": "例句：You put all 【your power】 into a sweep of your blade, hoping to finish the creature in a stroke. The blow connects.\n完整句子：You put all {your strength|your power} into a {sweep|swing} of your {blade|sword}{, hoping to finish the creature in a stroke|∅}. {∅|The {blow|strike|blade} {connects|sinks deep|cuts down into the flesh}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦YourStrength:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.0",
+    "original": "sweep",
+    "translation": "利刃",
+    "stage": 1,
+    "context": "例句：You put all your strength into a 【sweep】 of your blade, hoping to finish the creature in a stroke. The blow connects.\n完整句子：You put all {your strength|your power} into a {sweep|swing} of your {blade|sword}{, hoping to finish the creature in a stroke|∅}. {∅|The {blow|strike|blade} {connects|sinks deep|cuts down into the flesh}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Sweep:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.1",
+    "original": "swing",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：You put all your strength into a 【swing】 of your blade, hoping to finish the creature in a stroke. The blow connects.\n完整句子：You put all {your strength|your power} into a {sweep|swing} of your {blade|sword}{, hoping to finish the creature in a stroke|∅}. {∅|The {blow|strike|blade} {connects|sinks deep|cuts down into the flesh}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Sweep:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.5.random.0",
+    "original": "blade",
+    "translation": "横扫",
+    "stage": 1,
+    "context": "例句：You put all your strength into a sweep of your 【blade】, hoping to finish the creature in a stroke. The 【blade】 connects.\n完整句子：You put all {your strength|your power} into a {sweep|swing} of your {blade|sword}{, hoping to finish the creature in a stroke|∅}. {∅|The {blow|strike|blade} {connects|sinks deep|cuts down into the flesh}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Blade:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.5.random.1",
+    "original": "sword",
+    "translation": "挥砍",
+    "stage": 1,
+    "context": "例句：You put all your strength into a sweep of your 【sword】, hoping to finish the creature in a stroke. The blow connects.\n完整句子：You put all {your strength|your power} into a {sweep|swing} of your {blade|sword}{, hoping to finish the creature in a stroke|∅}. {∅|The {blow|strike|blade} {connects|sinks deep|cuts down into the flesh}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Blade:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.6.sequence.0",
+    "original": ", hoping to finish the creature in a stroke",
+    "translation": "，希冀着能一击了结这头生物",
+    "stage": 1,
+    "context": "例句：You put all your strength into a sweep of your blade【, hoping to finish the creature in a stroke】. The blow connects.\n完整句子：You put all {your strength|your power} into a {sweep|swing} of your {blade|sword}{, hoping to finish the creature in a stroke|∅}. {∅|The {blow|strike|blade} {connects|sinks deep|cuts down into the flesh}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦HopingToFinishThe:04⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.__template__",
+    "original": "The ⟦Blow:01⟧ ⟦Connects:02⟧.",
+    "translation": "这⟦Blow:01⟧⟦Connects:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Blow:01⟧ = {blow|strike|blade}\n⟦Connects:02⟧ = {connects|sinks deep|cuts down into the flesh}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.1.random.0",
+    "original": "blow",
+    "translation": "一击",
+    "stage": 1,
+    "context": "例句：You put all your strength into a sweep of your blade, hoping to finish the creature in a stroke. The 【blow】 connects.\n完整句子：You put all {your strength|your power} into a {sweep|swing} of your {blade|sword}{, hoping to finish the creature in a stroke|∅}. {∅|The {blow|strike|blade} {connects|sinks deep|cuts down into the flesh}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.__template__\n所属槽位：⟦Blow:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.1.random.1",
+    "original": "strike",
+    "translation": "攻势",
+    "stage": 1,
+    "context": "例句：You put all your strength into a sweep of your blade, hoping to finish the creature in a stroke. The 【strike】 connects.\n完整句子：You put all {your strength|your power} into a {sweep|swing} of your {blade|sword}{, hoping to finish the creature in a stroke|∅}. {∅|The {blow|strike|blade} {connects|sinks deep|cuts down into the flesh}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.__template__\n所属槽位：⟦Blow:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.1.random.2",
+    "original": "blade",
+    "translation": "剑锋",
+    "stage": 1,
+    "context": "例句：You put all your strength into a sweep of your 【blade】, hoping to finish the creature in a stroke. The 【blade】 connects.\n完整句子：You put all {your strength|your power} into a {sweep|swing} of your {blade|sword}{, hoping to finish the creature in a stroke|∅}. {∅|The {blow|strike|blade} {connects|sinks deep|cuts down into the flesh}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.__template__\n所属槽位：⟦Blow:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.3.cycle.0",
+    "original": "connects",
+    "translation": "命中了",
+    "stage": 1,
+    "context": "例句：You put all your strength into a sweep of your blade, hoping to finish the creature in a stroke. The blow 【connects】.\n完整句子：You put all {your strength|your power} into a {sweep|swing} of your {blade|sword}{, hoping to finish the creature in a stroke|∅}. {∅|The {blow|strike|blade} {connects|sinks deep|cuts down into the flesh}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.__template__\n所属槽位：⟦Connects:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.3.cycle.1",
+    "original": "sinks deep",
+    "translation": "深深没入",
+    "stage": 1,
+    "context": "例句：You put all your strength into a sweep of your blade, hoping to finish the creature in a stroke. The blow 【sinks deep】.\n完整句子：You put all {your strength|your power} into a {sweep|swing} of your {blade|sword}{, hoping to finish the creature in a stroke|∅}. {∅|The {blow|strike|blade} {connects|sinks deep|cuts down into the flesh}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.__template__\n所属槽位：⟦Connects:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.3.cycle.2",
+    "original": "cuts down into the flesh",
+    "translation": "砍入血肉之中",
+    "stage": 1,
+    "context": "例句：You put all your strength into a sweep of your blade, hoping to finish the creature in a stroke. The blow 【cuts down into the flesh】.\n完整句子：You put all {your strength|your power} into a {sweep|swing} of your {blade|sword}{, hoping to finish the creature in a stroke|∅}. {∅|The {blow|strike|blade} {connects|sinks deep|cuts down into the flesh}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.__template__\n所属槽位：⟦Connects:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__",
+    "original": "You ⟦Bring:01⟧ your ⟦Sword:02⟧ ⟦About:03⟧ for a ⟦Wild:04⟧ ⟦Blow:05⟧. ⟦TheBlowCatchesHim:06⟧",
+    "translation": "你⟦Bring:01⟧手中的⟦Sword:02⟧⟦About:03⟧，发出一记⟦Wild:04⟧⟦Blow:05⟧。⟦TheBlowCatchesHim:06⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Bring:01⟧ = {bring|turn|twist}\n⟦Sword:02⟧ = {sword|blade|grip}\n⟦About:03⟧ = {about|around}\n⟦Wild:04⟧ = {wild|vicious|manic}\n⟦Blow:05⟧ = {blow|attack}\n⟦TheBlowCatchesHim:06⟧ = {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.1.random.0",
+    "original": "bring",
+    "translation": "挥动",
+    "stage": 1,
+    "context": "例句：You 【bring】 your sword about for a wild blow. The blow catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Bring:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.1.random.1",
+    "original": "turn",
+    "translation": "回转",
+    "stage": 1,
+    "context": "例句：You 【turn】 your sword about for a wild blow. The blow catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Bring:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.1.random.2",
+    "original": "twist",
+    "translation": "扭转",
+    "stage": 1,
+    "context": "例句：You 【twist】 your sword about for a wild blow. The blow catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Bring:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.0",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：You bring your 【sword】 about for a wild blow. The blow catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.1",
+    "original": "blade",
+    "translation": "利刃",
+    "stage": 1,
+    "context": "例句：You bring your 【blade】 about for a wild blow. The 【blade】 catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.2",
+    "original": "grip",
+    "translation": "剑柄",
+    "stage": 1,
+    "context": "例句：You bring your 【grip】 about for a wild blow. The blow catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.0",
+    "original": "about",
+    "translation": "，改换势头",
+    "stage": 1,
+    "context": "例句：You bring your sword 【about】 for a wild blow. The blow catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦About:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.1",
+    "original": "around",
+    "translation": "过来",
+    "stage": 1,
+    "context": "例句：You bring your sword 【around】 for a wild blow. The blow catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦About:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.7.random.0",
+    "original": "wild",
+    "translation": "狂野的",
+    "stage": 1,
+    "context": "例句：You bring your sword about for a 【wild】 blow. The blow catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Wild:04⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.7.random.1",
+    "original": "vicious",
+    "translation": "恶毒的",
+    "stage": 1,
+    "context": "例句：You bring your sword about for a 【vicious】 blow. The blow catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Wild:04⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.7.random.2",
+    "original": "manic",
+    "translation": "疯狂的",
+    "stage": 1,
+    "context": "例句：You bring your sword about for a 【manic】 blow. The blow catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Wild:04⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.0",
+    "original": "blow",
+    "translation": "重击",
+    "stage": 1,
+    "context": "例句：You bring your sword about for a wild 【blow】. The 【blow】 catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Blow:05⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.1",
+    "original": "attack",
+    "translation": "攻势",
+    "stage": 1,
+    "context": "例句：You bring your sword about for a wild 【attack】. The blow catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Blow:05⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.__template__",
+    "original": "The ⟦Blow:01⟧ ⟦CatchesHim:02⟧ deep.",
+    "translation": "这⟦Blow:01⟧⟦CatchesHim:02⟧极深。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Blow:01⟧ = {blow|strike|blade}\n⟦CatchesHim:02⟧ = {catches him|lands|cuts}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.1.random.0",
+    "original": "blow",
+    "translation": "一击",
+    "stage": 1,
+    "context": "例句：You bring your sword about for a wild 【blow】. The 【blow】 catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.__template__\n所属槽位：⟦Blow:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.1.random.1",
+    "original": "strike",
+    "translation": "次攻击",
+    "stage": 1,
+    "context": "例句：You bring your sword about for a wild blow. The 【strike】 catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.__template__\n所属槽位：⟦Blow:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.1.random.2",
+    "original": "blade",
+    "translation": "剑锋",
+    "stage": 1,
+    "context": "例句：You bring your 【blade】 about for a wild blow. The 【blade】 catches him deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.__template__\n所属槽位：⟦Blow:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.3.random.0",
+    "original": "catches him",
+    "translation": "击中",
+    "stage": 1,
+    "context": "例句：You bring your sword about for a wild blow. The blow 【catches him】 deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.__template__\n所属槽位：⟦CatchesHim:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.3.random.1",
+    "original": "lands",
+    "translation": "命中",
+    "stage": 1,
+    "context": "例句：You bring your sword about for a wild blow. The blow 【lands】 deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.__template__\n所属槽位：⟦CatchesHim:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.3.random.2",
+    "original": "cuts",
+    "translation": "切入",
+    "stage": 1,
+    "context": "例句：You bring your sword about for a wild blow. The blow 【cuts】 deep.\n完整句子：You {bring|turn|twist} your {sword|blade|grip} {about|around} for a {wild|vicious|manic} {blow|attack}. {∅|The {blow|strike|blade} {catches him|lands|cuts} deep.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.__template__\n所属槽位：⟦CatchesHim:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "You ⟦Risk:01⟧ a ⟦Lunge:02⟧.",
+    "translation": "你⟦Risk:01⟧打出一记⟦Lunge:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Risk:01⟧ = {risk|try}\n⟦Lunge:02⟧ = {lunge|jab|swipe|cut}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.random.0",
+    "original": "risk",
+    "translation": "冒险",
+    "stage": 1,
+    "context": "例句：You 【risk】 a lunge.\n完整句子：You {risk|try} a {lunge|jab|swipe|cut}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Risk:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.random.1",
+    "original": "try",
+    "translation": "尝试",
+    "stage": 1,
+    "context": "例句：You 【try】 a lunge.\n完整句子：You {risk|try} a {lunge|jab|swipe|cut}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Risk:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.0",
+    "original": "lunge",
+    "translation": "突刺",
+    "stage": 1,
+    "context": "例句：You risk a 【lunge】.\n完整句子：You {risk|try} a {lunge|jab|swipe|cut}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Lunge:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.1",
+    "original": "jab",
+    "translation": "刺击",
+    "stage": 1,
+    "context": "例句：You risk a 【jab】.\n完整句子：You {risk|try} a {lunge|jab|swipe|cut}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Lunge:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.2",
+    "original": "swipe",
+    "translation": "横扫",
+    "stage": 1,
+    "context": "例句：You risk a 【swipe】.\n完整句子：You {risk|try} a {lunge|jab|swipe|cut}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Lunge:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.3",
+    "original": "cut",
+    "translation": "劈砍",
+    "stage": 1,
+    "context": "例句：You risk a 【cut】.\n完整句子：You {risk|try} a {lunge|jab|swipe|cut}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Lunge:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.0",
+    "original": "Not wanting to leave yourself open, you try a gentle stinging strike.",
+    "translation": "为了不露出破绽，你试探地刺了一下。",
+    "stage": 1,
+    "context": "例句：【Not wanting to leave yourself open, you try a gentle stinging strike.】\n完整句子：{Not wanting to leave yourself open, you try a gentle stinging strike.|You lash out quickly.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1",
+    "original": "You lash out quickly.",
+    "translation": "你迅速发起猛攻。",
+    "stage": 1,
+    "context": "例句：【You lash out quickly.】\n完整句子：{Not wanting to leave yourself open, you try a gentle stinging strike.|You lash out quickly.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦ChargesTowardsYou:02⟧ with ⟦ItsJawsOpen:03⟧⟦ReadyToTearOut:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦ChargesTowardsYou:02⟧，⟦ItsJawsOpen:03⟧⟦ReadyToTearOut:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦ChargesTowardsYou:02⟧ = {charges towards you|rushes forward}\n⟦ItsJawsOpen:03⟧ = {its jaws open|a snarl|a roar}\n⟦ReadyToTearOut:04⟧ = {, ready to tear out your heart|the taste of your blood driving it crazy|∅}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.cycle.0",
+    "original": "charges towards you",
+    "translation": "冲向你",
+    "stage": 1,
+    "context": "例句：[The monster] 【charges towards you】 with its jaws open, ready to tear out your heart.\n完整句子：[The monster] {charges towards you|rushes forward} with {its jaws open|a snarl|a roar}{, ready to tear out your heart|the taste of your blood driving it crazy|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ChargesTowardsYou:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.cycle.1",
+    "original": "rushes forward",
+    "translation": "猛冲上前",
+    "stage": 1,
+    "context": "例句：[The monster] 【rushes forward】 with its jaws open, ready to tear out your heart.\n完整句子：[The monster] {charges towards you|rushes forward} with {its jaws open|a snarl|a roar}{, ready to tear out your heart|the taste of your blood driving it crazy|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ChargesTowardsYou:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.0",
+    "original": "its jaws open",
+    "translation": "张开血盆大口",
+    "stage": 1,
+    "context": "例句：[The monster] charges towards you with 【its jaws open】, ready to tear out your heart.\n完整句子：[The monster] {charges towards you|rushes forward} with {its jaws open|a snarl|a roar}{, ready to tear out your heart|the taste of your blood driving it crazy|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ItsJawsOpen:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.1",
+    "original": "a snarl",
+    "translation": "咆哮声大作",
+    "stage": 1,
+    "context": "例句：[The monster] charges towards you with 【a snarl】, ready to tear out your heart.\n完整句子：[The monster] {charges towards you|rushes forward} with {its jaws open|a snarl|a roar}{, ready to tear out your heart|the taste of your blood driving it crazy|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ItsJawsOpen:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.2",
+    "original": "a roar",
+    "translation": "咆哮着",
+    "stage": 1,
+    "context": "例句：[The monster] charges towards you with 【a roar】, ready to tear out your heart.\n完整句子：[The monster] {charges towards you|rushes forward} with {its jaws open|a snarl|a roar}{, ready to tear out your heart|the taste of your blood driving it crazy|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ItsJawsOpen:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.0",
+    "original": ", ready to tear out your heart",
+    "translation": "，妄图掏出你的心脏",
+    "stage": 1,
+    "context": "例句：[The monster] charges towards you with its jaws open【, ready to tear out your heart】.\n完整句子：[The monster] {charges towards you|rushes forward} with {its jaws open|a snarl|a roar}{, ready to tear out your heart|the taste of your blood driving it crazy|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ReadyToTearOut:04⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.1",
+    "original": "the taste of your blood driving it crazy",
+    "translation": "，你散发的血味令它陷入疯狂",
+    "stage": 1,
+    "context": "例句：[The monster] charges towards you with its jaws open【the taste of your blood driving it crazy】.\n完整句子：[The monster] {charges towards you|rushes forward} with {its jaws open|a snarl|a roar}{, ready to tear out your heart|the taste of your blood driving it crazy|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ReadyToTearOut:04⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦RearsBack:02⟧ and ⟦SwipesYouLikeA:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦RearsBack:02⟧，随即⟦SwipesYouLikeA:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦RearsBack:02⟧ = {rears back|stands upright for a moment, towering over you|rears up}\n⟦SwipesYouLikeA:03⟧ = {swipes you like a bear|bashes at you with its paws|swings its claws for your eyes}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.sequence.0",
+    "original": "rears back",
+    "translation": "仰起上身",
+    "stage": 1,
+    "context": "例句：[The monster] 【rears back】 and swipes you like a bear.\n完整句子：[The monster] {rears back|stands upright for a moment, towering over you|rears up} and {swipes you like a bear|bashes at you with its paws|swings its claws for your eyes}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦RearsBack:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.sequence.1",
+    "original": "stands upright for a moment, towering over you",
+    "translation": "瞬间直立而起，如铁塔般巍然耸立",
+    "stage": 1,
+    "context": "例句：[The monster] 【stands upright for a moment, towering over you】 and swipes you like a bear.\n完整句子：[The monster] {rears back|stands upright for a moment, towering over you|rears up} and {swipes you like a bear|bashes at you with its paws|swings its claws for your eyes}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦RearsBack:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.sequence.2",
+    "original": "rears up",
+    "translation": "直立而起",
+    "stage": 1,
+    "context": "例句：[The monster] 【rears up】 and swipes you like a bear.\n完整句子：[The monster] {rears back|stands upright for a moment, towering over you|rears up} and {swipes you like a bear|bashes at you with its paws|swings its claws for your eyes}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦RearsBack:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.sequence.0",
+    "original": "swipes you like a bear",
+    "translation": "像熊一样挥击",
+    "stage": 1,
+    "context": "例句：[The monster] rears back and 【swipes you like a bear】.\n完整句子：[The monster] {rears back|stands upright for a moment, towering over you|rears up} and {swipes you like a bear|bashes at you with its paws|swings its claws for your eyes}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦SwipesYouLikeA:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.sequence.1",
+    "original": "bashes at you with its paws",
+    "translation": "挥动爪子猛击你",
+    "stage": 1,
+    "context": "例句：[The monster] rears back and 【bashes at you with its paws】.\n完整句子：[The monster] {rears back|stands upright for a moment, towering over you|rears up} and {swipes you like a bear|bashes at you with its paws|swings its claws for your eyes}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦SwipesYouLikeA:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.sequence.2",
+    "original": "swings its claws for your eyes",
+    "translation": "挥舞利爪抓向你的双眼",
+    "stage": 1,
+    "context": "例句：[The monster] rears back and 【swings its claws for your eyes】.\n完整句子：[The monster] {rears back|stands upright for a moment, towering over you|rears up} and {swipes you like a bear|bashes at you with its paws|swings its claws for your eyes}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦SwipesYouLikeA:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Hangs:02⟧ back, ⟦SwipingWithItsHooked:03⟧. ⟦ItsFurSeemsTo:04⟧",
+    "translation": "⟦TheMonster:01⟧⟦Hangs:02⟧，⟦SwipingWithItsHooked:03⟧。⟦ItsFurSeemsTo:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Hangs:02⟧ = {hangs|holds}\n⟦SwipingWithItsHooked:03⟧ = {swiping with its hooked claws|lashing out with its paws}\n⟦ItsFurSeemsTo:04⟧ = {Its fur seems to bristle with electricity.|∅}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "hangs",
+    "translation": "踌躇不前",
+    "stage": 1,
+    "context": "例句：[The monster] 【hangs】 back, swiping with its hooked claws. Its fur seems to bristle with electricity.\n完整句子：[The monster] {hangs|holds} back, {swiping with its hooked claws|lashing out with its paws}. {Its fur seems to bristle with electricity.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Hangs:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "holds",
+    "translation": "按兵不动",
+    "stage": 1,
+    "context": "例句：[The monster] 【holds】 back, swiping with its hooked claws. Its fur seems to bristle with electricity.\n完整句子：[The monster] {hangs|holds} back, {swiping with its hooked claws|lashing out with its paws}. {Its fur seems to bristle with electricity.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Hangs:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.0",
+    "original": "swiping with its hooked claws",
+    "translation": "挥舞利爪示威",
+    "stage": 1,
+    "context": "例句：[The monster] hangs back, 【swiping with its hooked claws】. Its fur seems to bristle with electricity.\n完整句子：[The monster] {hangs|holds} back, {swiping with its hooked claws|lashing out with its paws}. {Its fur seems to bristle with electricity.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦SwipingWithItsHooked:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.1",
+    "original": "lashing out with its paws",
+    "translation": "挥动爪子猛击",
+    "stage": 1,
+    "context": "例句：[The monster] hangs back, 【lashing out with its paws】. Its fur seems to bristle with electricity.\n完整句子：[The monster] {hangs|holds} back, {swiping with its hooked claws|lashing out with its paws}. {Its fur seems to bristle with electricity.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦SwipingWithItsHooked:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6.sequence.0",
+    "original": "Its fur seems to bristle with electricity.",
+    "translation": "它的毛发根根竖立，其间电光流窜。",
+    "stage": 1,
+    "context": "例句：[The monster] hangs back, swiping with its hooked claws. 【Its fur seems to bristle with electricity.】\n完整句子：[The monster] {hangs|holds} back, {swiping with its hooked claws|lashing out with its paws}. {Its fur seems to bristle with electricity.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦ItsFurSeemsTo:04⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦DropsBack:02⟧.",
+    "translation": "⟦TheMonster:01⟧⟦DropsBack:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦DropsBack:02⟧ = {drops back|paces in a cautious circle of the hut|drops low and your blade misses}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.sequence.0",
+    "original": "drops back",
+    "translation": "后撤",
+    "stage": 1,
+    "context": "例句：[The monster] 【drops back】.\n完整句子：[The monster] {drops back|paces in a cautious circle of the hut|drops low and your blade misses}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦DropsBack:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.sequence.1",
+    "original": "paces in a cautious circle of the hut",
+    "translation": "在小屋里谨慎地绕圈踱步",
+    "stage": 1,
+    "context": "例句：[The monster] 【paces in a cautious circle of the hut】.\n完整句子：[The monster] {drops back|paces in a cautious circle of the hut|drops low and your blade misses}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦DropsBack:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.sequence.2",
+    "original": "drops low and your blade misses",
+    "translation": "伏低身体，你的剑刃挥了个空",
+    "stage": 1,
+    "context": "例句：[The monster] 【drops low and your blade misses】.\n完整句子：[The monster] {drops back|paces in a cautious circle of the hut|drops low and your blade misses}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦DropsBack:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__",
+    "original": ", but ⟦TheMonster:01⟧ ⟦TurnsTail:02⟧.",
+    "translation": "，但⟦TheMonster:01⟧⟦TurnsTail:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦TurnsTail:02⟧ = {turns tail|races away|escapes the blow}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.0",
+    "original": "turns tail",
+    "translation": "夹着尾巴逃了",
+    "stage": 1,
+    "context": "例句：, but [the monster] 【turns tail】.\n完整句子：, but [the monster] {turns tail|races away|escapes the blow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦TurnsTail:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.1",
+    "original": "races away",
+    "translation": "飞奔而去",
+    "stage": 1,
+    "context": "例句：, but [the monster] 【races away】.\n完整句子：, but [the monster] {turns tail|races away|escapes the blow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦TurnsTail:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.2",
+    "original": "escapes the blow",
+    "translation": "躲过了这一击",
+    "stage": 1,
+    "context": "例句：, but [the monster] 【escapes the blow】.\n完整句子：, but [the monster] {turns tail|races away|escapes the blow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦TurnsTail:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.__template__",
+    "original": "⟦TheMonster:01⟧ crouches low, then springs for your throat. You hurry backwards, stumble, then roll away as the creature lands - deep, onto the blade of your sword. The wolf howls with rage and fury.",
+    "translation": "⟦TheMonster:01⟧伏低身形，随即向你的喉咙扑来。你踉跄后退，重心不稳，但在它落地前滚向一旁，顺势将长剑上撩，你手中的利刃深深刺入了那野兽体内。狼人重重落在剑刃上，发出狂怒的嚎叫。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.1",
+    "original": "You draw back your blade for a strong blow, as the creature rushes forward, spittle flying. You wait a moment - another - and then swing, bringing all your strength to bear on the creature's hide.",
+    "translation": "你收剑蓄势准备重击，那生物正猛冲上前，唾液飞溅。你屏息凝神——再屏息一瞬。随即，你挥剑，将全身力量倾泻在那生物的皮毛之上。",
+    "stage": 1,
+    "context": "例句：【You draw back your blade for a strong blow, as the creature rushes forward, spittle flying. You wait a moment - another - and then swing, bringing all your strength to bear on the creature's hide.】\n完整句子：{{[The monster] crouches low, then springs for your throat. You hurry backwards, stumble, then roll away as the creature lands - deep, onto the blade of your sword. The wolf howls with rage and fury.|You draw back your blade for a strong blow, as the creature rushes forward, spittle flying. You wait a moment - another - and then swing, bringing all your strength to bear on the creature's hide.|You {ready|steel|muster} {yourself|your courage|all your strength} { and set your stance| and raise your blade|∅}. [MONSTER TEXT] [PLAYER TEXT]}|[PLAYER TEXT] [MONSTER TEXT]|[MONSTER TEXT] [PLAYER TEXT]}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.__template__",
+    "original": "You ⟦Ready:01⟧ ⟦Yourself:02⟧ ⟦AndSetYourStance:03⟧. ⟦MONSTERTEXT:04⟧ ⟦PLAYERTEXT:05⟧",
+    "translation": "你⟦Ready:01⟧⟦Yourself:02⟧⟦AndSetYourStance:03⟧。⟦MONSTERTEXT:04⟧⟦PLAYERTEXT:05⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Ready:01⟧ = {ready|steel|muster}\n⟦Yourself:02⟧ = {yourself|your courage|all your strength}\n⟦AndSetYourStance:03⟧ = { and set your stance| and raise your blade|∅}\n⟦MONSTERTEXT:04⟧ = [MONSTER TEXT]\n⟦PLAYERTEXT:05⟧ = [PLAYER TEXT]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.1.random.0",
+    "original": "ready",
+    "translation": "整顿好",
+    "stage": 1,
+    "context": "例句：You 【ready】 yourself  and set your stance. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{{[The monster] crouches low, then springs for your throat. You hurry backwards, stumble, then roll away as the creature lands - deep, onto the blade of your sword. The wolf howls with rage and fury.|You draw back your blade for a strong blow, as the creature rushes forward, spittle flying. You wait a moment - another - and then swing, bringing all your strength to bear on the creature's hide.|You {ready|steel|muster} {yourself|your courage|all your strength} { and set your stance| and raise your blade|∅}. [MONSTER TEXT] [PLAYER TEXT]}|[PLAYER TEXT] [MONSTER TEXT]|[MONSTER TEXT] [PLAYER TEXT]}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.__template__\n所属槽位：⟦Ready:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.1.random.1",
+    "original": "steel",
+    "translation": "坚定",
+    "stage": 1,
+    "context": "例句：You 【steel】 yourself  and set your stance. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{{[The monster] crouches low, then springs for your throat. You hurry backwards, stumble, then roll away as the creature lands - deep, onto the blade of your sword. The wolf howls with rage and fury.|You draw back your blade for a strong blow, as the creature rushes forward, spittle flying. You wait a moment - another - and then swing, bringing all your strength to bear on the creature's hide.|You {ready|steel|muster} {yourself|your courage|all your strength} { and set your stance| and raise your blade|∅}. [MONSTER TEXT] [PLAYER TEXT]}|[PLAYER TEXT] [MONSTER TEXT]|[MONSTER TEXT] [PLAYER TEXT]}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.__template__\n所属槽位：⟦Ready:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.1.random.2",
+    "original": "muster",
+    "translation": "鼓起",
+    "stage": 1,
+    "context": "例句：You 【muster】 yourself  and set your stance. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{{[The monster] crouches low, then springs for your throat. You hurry backwards, stumble, then roll away as the creature lands - deep, onto the blade of your sword. The wolf howls with rage and fury.|You draw back your blade for a strong blow, as the creature rushes forward, spittle flying. You wait a moment - another - and then swing, bringing all your strength to bear on the creature's hide.|You {ready|steel|muster} {yourself|your courage|all your strength} { and set your stance| and raise your blade|∅}. [MONSTER TEXT] [PLAYER TEXT]}|[PLAYER TEXT] [MONSTER TEXT]|[MONSTER TEXT] [PLAYER TEXT]}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.__template__\n所属槽位：⟦Ready:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.3.random.0",
+    "original": "yourself",
+    "translation": "你自己",
+    "stage": 1,
+    "context": "例句：You ready 【yourself】  and set your stance. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{{[The monster] crouches low, then springs for your throat. You hurry backwards, stumble, then roll away as the creature lands - deep, onto the blade of your sword. The wolf howls with rage and fury.|You draw back your blade for a strong blow, as the creature rushes forward, spittle flying. You wait a moment - another - and then swing, bringing all your strength to bear on the creature's hide.|You {ready|steel|muster} {yourself|your courage|all your strength} { and set your stance| and raise your blade|∅}. [MONSTER TEXT] [PLAYER TEXT]}|[PLAYER TEXT] [MONSTER TEXT]|[MONSTER TEXT] [PLAYER TEXT]}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.__template__\n所属槽位：⟦Yourself:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.3.random.1",
+    "original": "your courage",
+    "translation": "你的勇气",
+    "stage": 1,
+    "context": "例句：You ready 【your courage】  and set your stance. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{{[The monster] crouches low, then springs for your throat. You hurry backwards, stumble, then roll away as the creature lands - deep, onto the blade of your sword. The wolf howls with rage and fury.|You draw back your blade for a strong blow, as the creature rushes forward, spittle flying. You wait a moment - another - and then swing, bringing all your strength to bear on the creature's hide.|You {ready|steel|muster} {yourself|your courage|all your strength} { and set your stance| and raise your blade|∅}. [MONSTER TEXT] [PLAYER TEXT]}|[PLAYER TEXT] [MONSTER TEXT]|[MONSTER TEXT] [PLAYER TEXT]}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.__template__\n所属槽位：⟦Yourself:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.3.random.2",
+    "original": "all your strength",
+    "translation": "你全部的力量",
+    "stage": 1,
+    "context": "例句：You ready 【all your strength】  and set your stance. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{{[The monster] crouches low, then springs for your throat. You hurry backwards, stumble, then roll away as the creature lands - deep, onto the blade of your sword. The wolf howls with rage and fury.|You draw back your blade for a strong blow, as the creature rushes forward, spittle flying. You wait a moment - another - and then swing, bringing all your strength to bear on the creature's hide.|You {ready|steel|muster} {yourself|your courage|all your strength} { and set your stance| and raise your blade|∅}. [MONSTER TEXT] [PLAYER TEXT]}|[PLAYER TEXT] [MONSTER TEXT]|[MONSTER TEXT] [PLAYER TEXT]}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.__template__\n所属槽位：⟦Yourself:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.5.cycle.0",
+    "original": " and set your stance",
+    "translation": "，摆好架势",
+    "stage": 1,
+    "context": "例句：You ready yourself 【 and set your stance】. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{{[The monster] crouches low, then springs for your throat. You hurry backwards, stumble, then roll away as the creature lands - deep, onto the blade of your sword. The wolf howls with rage and fury.|You draw back your blade for a strong blow, as the creature rushes forward, spittle flying. You wait a moment - another - and then swing, bringing all your strength to bear on the creature's hide.|You {ready|steel|muster} {yourself|your courage|all your strength} { and set your stance| and raise your blade|∅}. [MONSTER TEXT] [PLAYER TEXT]}|[PLAYER TEXT] [MONSTER TEXT]|[MONSTER TEXT] [PLAYER TEXT]}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.__template__\n所属槽位：⟦AndSetYourStance:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.5.cycle.1",
+    "original": " and raise your blade",
+    "translation": "，举起长剑",
+    "stage": 1,
+    "context": "例句：You ready yourself 【 and raise your blade】. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{{[The monster] crouches low, then springs for your throat. You hurry backwards, stumble, then roll away as the creature lands - deep, onto the blade of your sword. The wolf howls with rage and fury.|You draw back your blade for a strong blow, as the creature rushes forward, spittle flying. You wait a moment - another - and then swing, bringing all your strength to bear on the creature's hide.|You {ready|steel|muster} {yourself|your courage|all your strength} { and set your stance| and raise your blade|∅}. [MONSTER TEXT] [PLAYER TEXT]}|[PLAYER TEXT] [MONSTER TEXT]|[MONSTER TEXT] [PLAYER TEXT]}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.__template__\n所属槽位：⟦AndSetYourStance:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.else.0.then.__template__",
+    "original": "⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.else.0.else.__template__",
+    "original": "⟦MONSTERTEXT:01⟧ ⟦PLAYERTEXT:02⟧",
+    "translation": "⟦MONSTERTEXT:01⟧⟦PLAYERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MONSTERTEXT:01⟧ = [MONSTER TEXT]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.1.0.0.0.then.__template__",
+    "original": "⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.1.0.0.0.else.__template__",
+    "original": "⟦MONSTERTEXT:01⟧ ⟦PLAYERTEXT:02⟧",
+    "translation": "⟦MONSTERTEXT:01⟧⟦PLAYERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MONSTERTEXT:01⟧ = [MONSTER TEXT]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.0",
+    "original": "Twisting your grip on the sword, you raise high, ready to stab into the creature's thick neck.",
+    "translation": "你调整握剑的手势，高举长剑，意图刺穿那生物粗壮的脖颈。",
+    "stage": 1,
+    "context": "例句：【Twisting your grip on the sword, you raise high, ready to stab into the creature's thick neck.】\n完整句子：{Twisting your grip on the sword, you raise high, ready to stab into the creature's thick neck.|You are pushed back against the fireplace, and swing wildly, hoping a wild stroke will cleave [the monster] in two.|You ready a wild swing.|You charge forward, screaming in pain.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.1.__template__",
+    "original": "You are pushed back against the fireplace, and swing wildly, hoping a wild stroke will cleave ⟦TheMonster:01⟧ in two.",
+    "translation": "你被逼退到壁炉旁，胡乱挥剑，指望这一记乱劈能将⟦TheMonster:01⟧劈成两半。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.2",
+    "original": "You ready a wild swing.",
+    "translation": "你准备狂乱挥砍。",
+    "stage": 1,
+    "context": "例句：【You ready a wild swing.】\n完整句子：{Twisting your grip on the sword, you raise high, ready to stab into the creature's thick neck.|You are pushed back against the fireplace, and swing wildly, hoping a wild stroke will cleave [the monster] in two.|You ready a wild swing.|You charge forward, screaming in pain.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.3",
+    "original": "You charge forward, screaming in pain.",
+    "translation": "你向前冲锋，痛苦地嘶吼着。",
+    "stage": 1,
+    "context": "例句：【You charge forward, screaming in pain.】\n完整句子：{Twisting your grip on the sword, you raise high, ready to stab into the creature's thick neck.|You are pushed back against the fireplace, and swing wildly, hoping a wild stroke will cleave [the monster] in two.|You ready a wild swing.|You charge forward, screaming in pain.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0.__template__",
+    "original": "Setting your stance, you make ready to stab and skewer ⟦TheMonster:01⟧ in its gaping throat.",
+    "translation": "你拉开架势，准备一剑刺穿⟦TheMonster:01⟧张开的喉咙。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.1",
+    "original": "You race back a few paces, then turn and swing.",
+    "translation": "你向后疾退几步，随即转身挥剑。",
+    "stage": 1,
+    "context": "例句：【You race back a few paces, then turn and swing.】\n完整句子：{Setting your stance, you make ready to stab and skewer [the monster] in its gaping throat.|You race back a few paces, then turn and swing.|You scramble up onto a table, hoping the higher vantage-point will give you the advantage.|You swing a heavy stroke.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.2",
+    "original": "You scramble up onto a table, hoping the higher vantage-point will give you the advantage.",
+    "translation": "你爬上一张桌子，指望居高临下能给你带来优势。",
+    "stage": 1,
+    "context": "例句：【You scramble up onto a table, hoping the higher vantage-point will give you the advantage.】\n完整句子：{Setting your stance, you make ready to stab and skewer [the monster] in its gaping throat.|You race back a few paces, then turn and swing.|You scramble up onto a table, hoping the higher vantage-point will give you the advantage.|You swing a heavy stroke.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.3",
+    "original": "You swing a heavy stroke.",
+    "translation": "你挥出一记重击。",
+    "stage": 1,
+    "context": "例句：【You swing a heavy stroke.】\n完整句子：{Setting your stance, you make ready to stab and skewer [the monster] in its gaping throat.|You race back a few paces, then turn and swing.|You scramble up onto a table, hoping the higher vantage-point will give you the advantage.|You swing a heavy stroke.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.sequence.0",
+    "original": "You flick out your blade at the wolf.",
+    "translation": "你手腕一抖，剑尖疾点那头恶狼。",
+    "stage": 1,
+    "context": "例句：【You flick out your blade at the wolf.】\n完整句子：{You flick out your blade at the wolf.|Dropping low, you try to frighten the creature off.|You test a wary jab.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.sequence.1",
+    "original": "Dropping low, you try to frighten the creature off.",
+    "translation": "伏低身形，你试图吓退这生物。",
+    "stage": 1,
+    "context": "例句：【Dropping low, you try to frighten the creature off.】\n完整句子：{You flick out your blade at the wolf.|Dropping low, you try to frighten the creature off.|You test a wary jab.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.sequence.2",
+    "original": "You test a wary jab.",
+    "translation": "你小心翼翼地刺出一剑试探。",
+    "stage": 1,
+    "context": "例句：【You test a wary jab.】\n完整句子：{You flick out your blade at the wolf.|Dropping low, you try to frighten the creature off.|You test a wary jab.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": "But ⟦TheMonster:01⟧ is ⟦TooFastForYou:02⟧⟦AndYouAreKnocked:03⟧.",
+    "translation": "但⟦TheMonster:01⟧的⟦TooFastForYou:02⟧⟦AndYouAreKnocked:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦TooFastForYou:02⟧ = {too fast for you|strong and unafraid, and charges you with the force of a felled tree|fast and strong}\n⟦AndYouAreKnocked:03⟧ = {, and you are knocked {flying|backwards into a tree}|. It sinks teeth into your {forearm|leg|side}}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.0",
+    "original": "too fast for you",
+    "translation": "动作太快，你根本来不及反应",
+    "stage": 1,
+    "context": "例句：But [the monster] is 【too fast for you】, and you are knocked flying.\n完整句子：But [the monster] is {too fast for you|strong and unafraid, and charges you with the force of a felled tree|fast and strong}{, and you are knocked {flying|backwards into a tree}|. It sinks teeth into your {forearm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦TooFastForYou:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.1",
+    "original": "strong and unafraid, and charges you with the force of a felled tree",
+    "translation": "强壮且无畏，带着如巨树倾倒般的力道向你冲来",
+    "stage": 1,
+    "context": "例句：But [the monster] is 【strong and unafraid, and charges you with the force of a felled tree】, and you are knocked flying.\n完整句子：But [the monster] is {too fast for you|strong and unafraid, and charges you with the force of a felled tree|fast and strong}{, and you are knocked {flying|backwards into a tree}|. It sinks teeth into your {forearm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦TooFastForYou:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.2",
+    "original": "fast and strong",
+    "translation": "既快又强",
+    "stage": 1,
+    "context": "例句：But [the monster] is 【fast and strong】, and you are knocked flying.\n完整句子：But [the monster] is {too fast for you|strong and unafraid, and charges you with the force of a felled tree|fast and strong}{, and you are knocked {flying|backwards into a tree}|. It sinks teeth into your {forearm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦TooFastForYou:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.__template__",
+    "original": ", and you are knocked ⟦Flying:01⟧",
+    "translation": "，你被撞得⟦Flying:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Flying:01⟧ = {flying|backwards into a tree}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.1.random.0",
+    "original": "flying",
+    "translation": "横飞出去",
+    "stage": 1,
+    "context": "例句：But [the monster] is too fast for you, and you are knocked 【flying】.\n完整句子：But [the monster] is {too fast for you|strong and unafraid, and charges you with the force of a felled tree|fast and strong}{, and you are knocked {flying|backwards into a tree}|. It sinks teeth into your {forearm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.__template__\n所属槽位：⟦Flying:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.1.random.1",
+    "original": "backwards into a tree",
+    "translation": "向后倒在了一棵树上",
+    "stage": 1,
+    "context": "例句：But [the monster] is too fast for you, and you are knocked 【backwards into a tree】.\n完整句子：But [the monster] is {too fast for you|strong and unafraid, and charges you with the force of a felled tree|fast and strong}{, and you are knocked {flying|backwards into a tree}|. It sinks teeth into your {forearm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.__template__\n所属槽位：⟦Flying:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.__template__",
+    "original": ". It sinks teeth into your ⟦Forearm:01⟧",
+    "translation": "。它将利齿深深嵌入你的⟦Forearm:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Forearm:01⟧ = {forearm|leg|side}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.random.0",
+    "original": "forearm",
+    "translation": "前臂",
+    "stage": 1,
+    "context": "例句：But [the monster] is too fast for you. It sinks teeth into your 【forearm】.\n完整句子：But [the monster] is {too fast for you|strong and unafraid, and charges you with the force of a felled tree|fast and strong}{, and you are knocked {flying|backwards into a tree}|. It sinks teeth into your {forearm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.__template__\n所属槽位：⟦Forearm:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.random.1",
+    "original": "leg",
+    "translation": "腿部",
+    "stage": 1,
+    "context": "例句：But [the monster] is too fast for you. It sinks teeth into your 【leg】.\n完整句子：But [the monster] is {too fast for you|strong and unafraid, and charges you with the force of a felled tree|fast and strong}{, and you are knocked {flying|backwards into a tree}|. It sinks teeth into your {forearm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.__template__\n所属槽位：⟦Forearm:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.random.2",
+    "original": "side",
+    "translation": "侧腹",
+    "stage": 1,
+    "context": "例句：But [the monster] is too fast for you. It sinks teeth into your 【side】.\n完整句子：But [the monster] is {too fast for you|strong and unafraid, and charges you with the force of a felled tree|fast and strong}{, and you are knocked {flying|backwards into a tree}|. It sinks teeth into your {forearm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.__template__\n所属槽位：⟦Forearm:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": "But ⟦TheMonster:01⟧ is ⟦AWhirlOfClaws:02⟧, and ⟦KnocksYourBlow:03⟧ ⟦Easily:04⟧ aside ⟦AsItComesFor:05⟧.",
+    "translation": "但⟦TheMonster:01⟧已⟦AWhirlOfClaws:02⟧，⟦KnocksYourBlow:03⟧⟦Easily:04⟧倒向一旁⟦AsItComesFor:05⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦AWhirlOfClaws:02⟧ = {a whirl of claws and swiping paws|ferocious and angry|mad with blood-lust}\n⟦KnocksYourBlow:03⟧ = {knocks your blow|bashes you|swipes you}\n⟦Easily:04⟧ = {easily|carelessly}\n⟦AsItComesFor:05⟧ = {as it comes for your blood|as it scrapes long claws into your face|as it tries to rip you apart}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.0",
+    "original": "a whirl of claws and swiping paws",
+    "translation": "化作了一团利爪与挥击的旋风",
+    "stage": 1,
+    "context": "例句：But [the monster] is 【a whirl of claws and swiping paws】, and knocks your blow easily aside as it comes for your blood.\n完整句子：But [the monster] is {a whirl of claws and swiping paws|ferocious and angry|mad with blood-lust}, and {knocks your blow|bashes you|swipes you} {easily|carelessly} aside {as it comes for your blood|as it scrapes long claws into your face|as it tries to rip you apart}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦AWhirlOfClaws:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1",
+    "original": "ferocious and angry",
+    "translation": "凶猛且狂怒",
+    "stage": 1,
+    "context": "例句：But [the monster] is 【ferocious and angry】, and knocks your blow easily aside as it comes for your blood.\n完整句子：But [the monster] is {a whirl of claws and swiping paws|ferocious and angry|mad with blood-lust}, and {knocks your blow|bashes you|swipes you} {easily|carelessly} aside {as it comes for your blood|as it scrapes long claws into your face|as it tries to rip you apart}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦AWhirlOfClaws:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.2",
+    "original": "mad with blood-lust",
+    "translation": "因嗜血的欲望而疯狂",
+    "stage": 1,
+    "context": "例句：But [the monster] is 【mad with blood-lust】, and knocks your blow easily aside as it comes for your blood.\n完整句子：But [the monster] is {a whirl of claws and swiping paws|ferocious and angry|mad with blood-lust}, and {knocks your blow|bashes you|swipes you} {easily|carelessly} aside {as it comes for your blood|as it scrapes long claws into your face|as it tries to rip you apart}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦AWhirlOfClaws:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.0",
+    "original": "knocks your blow",
+    "translation": "挡开了你的攻击，",
+    "stage": 1,
+    "context": "例句：But [the monster] is a whirl of claws and swiping paws, and 【knocks your blow】 easily aside as it comes for your blood.\n完整句子：But [the monster] is {a whirl of claws and swiping paws|ferocious and angry|mad with blood-lust}, and {knocks your blow|bashes you|swipes you} {easily|carelessly} aside {as it comes for your blood|as it scrapes long claws into your face|as it tries to rip you apart}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦KnocksYourBlow:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.1",
+    "original": "bashes you",
+    "translation": "猛撞向你，",
+    "stage": 1,
+    "context": "例句：But [the monster] is a whirl of claws and swiping paws, and 【bashes you】 easily aside as it comes for your blood.\n完整句子：But [the monster] is {a whirl of claws and swiping paws|ferocious and angry|mad with blood-lust}, and {knocks your blow|bashes you|swipes you} {easily|carelessly} aside {as it comes for your blood|as it scrapes long claws into your face|as it tries to rip you apart}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦KnocksYourBlow:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.2",
+    "original": "swipes you",
+    "translation": "横扫向你，",
+    "stage": 1,
+    "context": "例句：But [the monster] is a whirl of claws and swiping paws, and 【swipes you】 easily aside as it comes for your blood.\n完整句子：But [the monster] is {a whirl of claws and swiping paws|ferocious and angry|mad with blood-lust}, and {knocks your blow|bashes you|swipes you} {easily|carelessly} aside {as it comes for your blood|as it scrapes long claws into your face|as it tries to rip you apart}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦KnocksYourBlow:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0",
+    "original": "easily",
+    "translation": "轻易地",
+    "stage": 1,
+    "context": "例句：But [the monster] is a whirl of claws and swiping paws, and knocks your blow 【easily】 aside as it comes for your blood.\n完整句子：But [the monster] is {a whirl of claws and swiping paws|ferocious and angry|mad with blood-lust}, and {knocks your blow|bashes you|swipes you} {easily|carelessly} aside {as it comes for your blood|as it scrapes long claws into your face|as it tries to rip you apart}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Easily:04⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1",
+    "original": "carelessly",
+    "translation": "漫不经心地",
+    "stage": 1,
+    "context": "例句：But [the monster] is a whirl of claws and swiping paws, and knocks your blow 【carelessly】 aside as it comes for your blood.\n完整句子：But [the monster] is {a whirl of claws and swiping paws|ferocious and angry|mad with blood-lust}, and {knocks your blow|bashes you|swipes you} {easily|carelessly} aside {as it comes for your blood|as it scrapes long claws into your face|as it tries to rip you apart}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Easily:04⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.0",
+    "original": "as it comes for your blood",
+    "translation": "与此同时，它直取你的鲜血而来",
+    "stage": 1,
+    "context": "例句：But [the monster] is a whirl of claws and swiping paws, and knocks your blow easily aside 【as it comes for your blood】.\n完整句子：But [the monster] is {a whirl of claws and swiping paws|ferocious and angry|mad with blood-lust}, and {knocks your blow|bashes you|swipes you} {easily|carelessly} aside {as it comes for your blood|as it scrapes long claws into your face|as it tries to rip you apart}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦AsItComesFor:05⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.1",
+    "original": "as it scrapes long claws into your face",
+    "translation": "与此同时，它那修长的利爪刮过你的面门",
+    "stage": 1,
+    "context": "例句：But [the monster] is a whirl of claws and swiping paws, and knocks your blow easily aside 【as it scrapes long claws into your face】.\n完整句子：But [the monster] is {a whirl of claws and swiping paws|ferocious and angry|mad with blood-lust}, and {knocks your blow|bashes you|swipes you} {easily|carelessly} aside {as it comes for your blood|as it scrapes long claws into your face|as it tries to rip you apart}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦AsItComesFor:05⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.2",
+    "original": "as it tries to rip you apart",
+    "translation": "与此同时，它试图将你撕成碎片",
+    "stage": 1,
+    "context": "例句：But [the monster] is a whirl of claws and swiping paws, and knocks your blow easily aside 【as it tries to rip you apart】.\n完整句子：But [the monster] is {a whirl of claws and swiping paws|ferocious and angry|mad with blood-lust}, and {knocks your blow|bashes you|swipes you} {easily|carelessly} aside {as it comes for your blood|as it scrapes long claws into your face|as it tries to rip you apart}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦AsItComesFor:05⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.0.__template__",
+    "original": "⟦TheMonster:01⟧ springs, knocking you back with its weight.",
+    "translation": "⟦TheMonster:01⟧纵身一扑，借着沉重的身躯将你撞退。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Snaps:02⟧ at you and ⟦Snarls:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Snaps:02⟧你，同时⟦Snarls:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Snaps:02⟧ = {snaps|lashes out}\n⟦Snarls:03⟧ = {snarls|growls}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.2.cycle.0",
+    "original": "snaps",
+    "translation": "试图撕咬",
+    "stage": 1,
+    "context": "例句：[The monster] 【snaps】 at you and snarls.\n完整句子：{[The monster] springs, knocking you back with its weight.|[The monster] {snaps|lashes out} at you and {snarls|growls}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.__template__\n所属槽位：⟦Snaps:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.2.cycle.1",
+    "original": "lashes out",
+    "translation": "猛抓向",
+    "stage": 1,
+    "context": "例句：[The monster] 【lashes out】 at you and snarls.\n完整句子：{[The monster] springs, knocking you back with its weight.|[The monster] {snaps|lashes out} at you and {snarls|growls}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.__template__\n所属槽位：⟦Snaps:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.4.cycle.0",
+    "original": "snarls",
+    "translation": "咆哮连连",
+    "stage": 1,
+    "context": "例句：[The monster] snaps at you and 【snarls】.\n完整句子：{[The monster] springs, knocking you back with its weight.|[The monster] {snaps|lashes out} at you and {snarls|growls}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.__template__\n所属槽位：⟦Snarls:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.4.cycle.1",
+    "original": "growls",
+    "translation": "低吼出声",
+    "stage": 1,
+    "context": "例句：[The monster] snaps at you and 【growls】.\n完整句子：{[The monster] springs, knocking you back with its weight.|[The monster] {snaps|lashes out} at you and {snarls|growls}.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.__template__\n所属槽位：⟦Snarls:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Swipes:02⟧ you with ⟦APaw:03⟧, ⟦DrawingBlood:04⟧.",
+    "translation": "⟦TheMonster:01⟧用⟦APaw:03⟧⟦Swipes:02⟧了你，⟦DrawingBlood:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Swipes:02⟧ = {swipes|slashes}\n⟦APaw:03⟧ = {a paw|its claws}\n⟦DrawingBlood:04⟧ = {drawing blood|cutting flesh from your {arm|leg|side}}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.0",
+    "original": "swipes",
+    "translation": "重重拍击",
+    "stage": 1,
+    "context": "例句：[The monster] 【swipes】 you with a paw, drawing blood.\n完整句子：[The monster] {swipes|slashes} you with {a paw|its claws}, {drawing blood|cutting flesh from your {arm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Swipes:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.1",
+    "original": "slashes",
+    "translation": "划伤",
+    "stage": 1,
+    "context": "例句：[The monster] 【slashes】 you with a paw, drawing blood.\n完整句子：[The monster] {swipes|slashes} you with {a paw|its claws}, {drawing blood|cutting flesh from your {arm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Swipes:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.0",
+    "original": "a paw",
+    "translation": "它的脚掌",
+    "stage": 1,
+    "context": "例句：[The monster] swipes you with 【a paw】, drawing blood.\n完整句子：[The monster] {swipes|slashes} you with {a paw|its claws}, {drawing blood|cutting flesh from your {arm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦APaw:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.1",
+    "original": "its claws",
+    "translation": "它的利爪",
+    "stage": 1,
+    "context": "例句：[The monster] swipes you with 【its claws】, drawing blood.\n完整句子：[The monster] {swipes|slashes} you with {a paw|its claws}, {drawing blood|cutting flesh from your {arm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦APaw:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.0",
+    "original": "drawing blood",
+    "translation": "带出一串血珠",
+    "stage": 1,
+    "context": "例句：[The monster] swipes you with a paw, 【drawing blood】.\n完整句子：[The monster] {swipes|slashes} you with {a paw|its claws}, {drawing blood|cutting flesh from your {arm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦DrawingBlood:04⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.__template__",
+    "original": "cutting flesh from your ⟦Arm:01⟧",
+    "translation": "削去了你⟦Arm:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Arm:01⟧ = {arm|leg|side}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.1.random.0",
+    "original": "arm",
+    "translation": "手臂上的皮肉",
+    "stage": 1,
+    "context": "例句：[The monster] swipes you with a paw, cutting flesh from your 【arm】.\n完整句子：[The monster] {swipes|slashes} you with {a paw|its claws}, {drawing blood|cutting flesh from your {arm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.__template__\n所属槽位：⟦Arm:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.1.random.1",
+    "original": "leg",
+    "translation": "腿上的皮肉",
+    "stage": 1,
+    "context": "例句：[The monster] swipes you with a paw, cutting flesh from your 【leg】.\n完整句子：[The monster] {swipes|slashes} you with {a paw|its claws}, {drawing blood|cutting flesh from your {arm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.__template__\n所属槽位：⟦Arm:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.1.random.2",
+    "original": "side",
+    "translation": "侧腹上的皮肉",
+    "stage": 1,
+    "context": "例句：[The monster] swipes you with a paw, cutting flesh from your 【side】.\n完整句子：[The monster] {swipes|slashes} you with {a paw|its claws}, {drawing blood|cutting flesh from your {arm|leg|side}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.__template__\n所属槽位：⟦Arm:01⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.formatStrings.0.0.0.__template__",
+    "original": "⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.formatStrings.1.0.0.__template__",
+    "original": "⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧ ⟦TheMonsterSEyes:03⟧.",
+    "translation": "⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧⟦TheMonsterSEyes:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]\n⟦TheMonsterSEyes:03⟧ = {[The monster's] eyes are black and dark.|[The monster] licks your blood off the dirt floor and grins|[The monster] makes a deep growling noise|∅}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.0.__template__",
+    "original": "⟦TheMonsterS:01⟧ eyes are black and dark.",
+    "translation": "⟦TheMonsterS:01⟧的双眼漆黑而深邃。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterS:01⟧ = [The monster's]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.1.__template__",
+    "original": "⟦TheMonster:01⟧ licks your blood off the dirt floor and grins",
+    "translation": "⟦TheMonster:01⟧舔舐着泥地上的血迹，咧嘴露出狞笑",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.2.__template__",
+    "original": "⟦TheMonster:01⟧ makes a deep growling noise",
+    "translation": "⟦TheMonster:01⟧发出一声低沉的咆哮",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0",
+    "original": "Blood streams from your arm and into the dirt.",
+    "translation": "鲜血顺着你的手臂流淌而下，渗入泥土之中。",
+    "stage": 1,
+    "context": "例句：【Blood streams from your arm and into the dirt.】\n完整句子：{Blood streams from your arm and into the dirt.|You scream in pain. The empty village echoes with the sound, but somehow you think no help will come.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1",
+    "original": "You scream in pain. The empty village echoes with the sound, but somehow you think no help will come.",
+    "translation": "你痛呼出声。空荡荡的村庄回荡着这声音，但没人会来救你。",
+    "stage": 1,
+    "context": "例句：【You scream in pain. The empty village echoes with the sound, but somehow you think no help will come.】\n完整句子：{Blood streams from your arm and into the dirt.|You scream in pain. The empty village echoes with the sound, but somehow you think no help will come.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.0",
+    "original": "<br>You bring your hand up to staunch your wound. The smell of blood is in the Wolfhound's nostrils. It licks its lips with glee.",
+    "translation": "<br>你抬手按住伤口止血。血腥味钻入了那猎狼犬的鼻孔。它贪婪地舔舐着嘴唇。",
+    "stage": 1,
+    "context": "例句：【<br>You bring your hand up to staunch your wound. The smell of blood is in the Wolfhound's nostrils. It licks its lips with glee.】\n完整句子：{<br>You bring your hand up to staunch your wound. The smell of blood is in the Wolfhound's nostrils. It licks its lips with glee.|You howl with pain. The Wolfhound, across the floor from you now, howls too.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1",
+    "original": "You howl with pain. The Wolfhound, across the floor from you now, howls too.",
+    "translation": "你因剧痛而哀嚎。那只猎狼犬此刻就在空地的另一端，也仰头长啸起来。",
+    "stage": 1,
+    "context": "例句：【You howl with pain. The Wolfhound, across the floor from you now, howls too.】\n完整句子：{<br>You bring your hand up to staunch your wound. The smell of blood is in the Wolfhound's nostrils. It licks its lips with glee.|You howl with pain. The Wolfhound, across the floor from you now, howls too.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.0",
+    "original": "You shake your head to clear the pain.",
+    "translation": "你甩了甩头，试图驱散痛楚。",
+    "stage": 1,
+    "context": "例句：【You shake your head to clear the pain.】\n完整句子：{You shake your head to clear the pain.|You check your wounds, but you have only been scratched.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1",
+    "original": "You check your wounds, but you have only been scratched.",
+    "translation": "你检查伤势，发现自己只是受了点皮肉伤。",
+    "stage": 1,
+    "context": "例句：【You check your wounds, but you have only been scratched.】\n完整句子：{You shake your head to clear the pain.|You check your wounds, but you have only been scratched.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0",
+    "original": "You are shaken but unharmed.",
+    "translation": "你惊魂未定，但毫发无伤。",
+    "stage": 1,
+    "context": "例句：【You are shaken but unharmed.】\n完整句子：{You are shaken but unharmed.|But you cannot hide forever.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1",
+    "original": "But you cannot hide forever.",
+    "translation": "但你无法永远躲藏。",
+    "stage": 1,
+    "context": "例句：【But you cannot hide forever.】\n完整句子：{You are shaken but unharmed.|But you cannot hide forever.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦LimpsBack:02⟧, ⟦BleedingHeavily:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦LimpsBack:02⟧，⟦BleedingHeavily:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦LimpsBack:02⟧ = {limps back|stumbles}\n⟦BleedingHeavily:03⟧ = {bleeding heavily|dripping blood onto the soil}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0",
+    "original": "limps back",
+    "translation": "跛行后退",
+    "stage": 1,
+    "context": "例句：[The monster] 【limps back】, bleeding heavily.\n完整句子：[The monster] {limps back|stumbles}, {bleeding heavily|dripping blood onto the soil}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦LimpsBack:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1",
+    "original": "stumbles",
+    "translation": "脚步踉跄",
+    "stage": 1,
+    "context": "例句：[The monster] 【stumbles】, bleeding heavily.\n完整句子：[The monster] {limps back|stumbles}, {bleeding heavily|dripping blood onto the soil}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦LimpsBack:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0",
+    "original": "bleeding heavily",
+    "translation": "血流如注",
+    "stage": 1,
+    "context": "例句：[The monster] limps back, 【bleeding heavily】.\n完整句子：[The monster] {limps back|stumbles}, {bleeding heavily|dripping blood onto the soil}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦BleedingHeavily:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1",
+    "original": "dripping blood onto the soil",
+    "translation": "鲜血滴落在泥土之上",
+    "stage": 1,
+    "context": "例句：[The monster] limps back, 【dripping blood onto the soil】.\n完整句子：[The monster] {limps back|stumbles}, {bleeding heavily|dripping blood onto the soil}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦BleedingHeavily:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Howls:02⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Howls:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Howls:02⟧ = {howls|moans}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.0",
+    "original": "howls",
+    "translation": "发出长啸",
+    "stage": 1,
+    "context": "例句：[The monster] 【howls】.\n完整句子：[The monster] {howls|moans}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Howls:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.1",
+    "original": "moans",
+    "translation": "发出哀鸣",
+    "stage": 1,
+    "context": "例句：[The monster] 【moans】.\n完整句子：[The monster] {howls|moans}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Howls:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ twists and barks at you.",
+    "translation": "⟦TheMonster:01⟧扭过身躯，冲着你狂吠。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ is limping heavily.",
+    "translation": "⟦TheMonster:01⟧跛得厉害。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.weak.2.0",
+    "original": "The wolf's fur has been shredded at the shoulder.",
+    "translation": "猎狼犬肩部的皮毛已被撕裂。",
+    "stage": 1,
+    "context": "例句：【The wolf's fur has been shredded at the shoulder.】\n完整句子：The wolf's fur has been shredded at the shoulder.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonsterShrugsOff:01⟧.",
+    "translation": "⟦TheMonsterShrugsOff:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterShrugsOff:01⟧ = {[The monster] shrugs off the scratch you have given him|[The monster's] fur is wet with blood}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.0.__template__",
+    "original": "⟦TheMonster:01⟧ shrugs off the scratch you have given him",
+    "translation": "⟦TheMonster:01⟧对你造成的皮肉伤不屑一顾",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.1.__template__",
+    "original": "⟦TheMonsterS:01⟧ fur is wet with blood",
+    "translation": "⟦TheMonsterS:01⟧的毛皮已被鲜血浸湿",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterS:01⟧ = [The monster's]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦TwistsItsHeadTo:02⟧.",
+    "translation": "⟦TheMonster:01⟧⟦TwistsItsHeadTo:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦TwistsItsHeadTo:02⟧ = {twists its head to lick at its wound like a cat|growls at you}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.0",
+    "original": "twists its head to lick at its wound like a cat",
+    "translation": "扭过头去像猫一样舔舐伤口",
+    "stage": 1,
+    "context": "例句：[The monster] 【twists its head to lick at its wound like a cat】.\n完整句子：[The monster] {twists its head to lick at its wound like a cat|growls at you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦TwistsItsHeadTo:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.1",
+    "original": "growls at you",
+    "translation": "冲着你低吼",
+    "stage": 1,
+    "context": "例句：[The monster] 【growls at you】.\n完整句子：[The monster] {twists its head to lick at its wound like a cat|growls at you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦TwistsItsHeadTo:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.monsterLines.dodge.2.0.__template__",
+    "original": "⟦TheMonster:01⟧ whines at his injuries.",
+    "translation": "⟦TheMonster:01⟧因伤痛而发出呜咽声。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ is tensing, ⟦Preparing:02⟧ to ⟦Pounce:03⟧.",
+    "translation": "⟦TheMonster:01⟧浑身紧绷，⟦Preparing:02⟧想要⟦Pounce:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Preparing:02⟧ = {preparing|making ready}\n⟦Pounce:03⟧ = {pounce|spring|leap}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0",
+    "original": "preparing",
+    "translation": "正准备",
+    "stage": 1,
+    "context": "例句：[The monster] is tensing, 【preparing】 to pounce.\n完整句子：[The monster] is tensing, {preparing|making ready} to {pounce|spring|leap}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Preparing:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1",
+    "original": "making ready",
+    "translation": "正蓄势",
+    "stage": 1,
+    "context": "例句：[The monster] is tensing, 【making ready】 to pounce.\n完整句子：[The monster] is tensing, {preparing|making ready} to {pounce|spring|leap}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Preparing:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0",
+    "original": "pounce",
+    "translation": "猛扑上来",
+    "stage": 1,
+    "context": "例句：[The monster] is tensing, preparing to 【pounce】.\n完整句子：[The monster] is tensing, {preparing|making ready} to {pounce|spring|leap}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Pounce:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1",
+    "original": "spring",
+    "translation": "纵身蹿出",
+    "stage": 1,
+    "context": "例句：[The monster] is tensing, preparing to 【spring】.\n完整句子：[The monster] is tensing, {preparing|making ready} to {pounce|spring|leap}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Pounce:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.2",
+    "original": "leap",
+    "translation": "飞身跃起",
+    "stage": 1,
+    "context": "例句：[The monster] is tensing, preparing to 【leap】.\n完整句子：[The monster] is tensing, {preparing|making ready} to {pounce|spring|leap}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Pounce:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.1.0.__template__",
+    "original": "⟦TheMonsterS:01⟧ ⟦HindLegsTense:02⟧.",
+    "translation": "⟦TheMonsterS:01⟧⟦HindLegsTense:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterS:01⟧ = [The monster's]\n⟦HindLegsTense:02⟧ = {hind legs tense|front leg's stiffen}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2.cycle.0",
+    "original": "hind legs tense",
+    "translation": "后腿紧绷",
+    "stage": 1,
+    "context": "例句：[The monster's] 【hind legs tense】.\n完整句子：[The monster's] {hind legs tense|front leg's stiffen}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦HindLegsTense:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2.cycle.1",
+    "original": "front leg's stiffen",
+    "translation": "前肢绷直",
+    "stage": 1,
+    "context": "例句：[The monster's] 【front leg's stiffen】.\n完整句子：[The monster's] {hind legs tense|front leg's stiffen}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦HindLegsTense:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦DropsToACrouch:02⟧.",
+    "translation": "⟦TheMonster:01⟧⟦DropsToACrouch:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦DropsToACrouch:02⟧ = {drops to a crouch|crouches|is tense and low}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "drops to a crouch",
+    "translation": "伏低身形",
+    "stage": 1,
+    "context": "例句：[The monster] 【drops to a crouch】.\n完整句子：[The monster] {drops to a crouch|crouches|is tense and low}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦DropsToACrouch:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "crouches",
+    "translation": "蹲伏下来",
+    "stage": 1,
+    "context": "例句：[The monster] 【crouches】.\n完整句子：[The monster] {drops to a crouch|crouches|is tense and low}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦DropsToACrouch:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2",
+    "original": "is tense and low",
+    "translation": "压低重心，蓄势待发",
+    "stage": 1,
+    "context": "例句：[The monster] 【is tense and low】.\n完整句子：[The monster] {drops to a crouch|crouches|is tense and low}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦DropsToACrouch:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦TurnsAboutOnThe:02⟧.",
+    "translation": "⟦TheMonster:01⟧⟦TurnsAboutOnThe:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦TurnsAboutOnThe:02⟧ = {turns about on the spot|weaves and winds, snapping its jaws}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "turns about on the spot",
+    "translation": "在原地打转",
+    "stage": 1,
+    "context": "例句：[The monster] 【turns about on the spot】.\n完整句子：[The monster] {turns about on the spot|weaves and winds, snapping its jaws}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦TurnsAboutOnThe:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "weaves and winds, snapping its jaws",
+    "translation": "身形游走不定，牙齿咬得咔咔作响",
+    "stage": 1,
+    "context": "例句：[The monster] 【weaves and winds, snapping its jaws】.\n完整句子：[The monster] {turns about on the spot|weaves and winds, snapping its jaws}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦TurnsAboutOnThe:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦SlinksAwayTThe:02⟧.",
+    "translation": "⟦TheMonster:01⟧⟦SlinksAwayTThe:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦SlinksAwayTThe:02⟧ = {slinks away t the far side of the room|drops back a short way|snaps and snarl, but it is moving back}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.0",
+    "original": "slinks away t the far side of the room",
+    "translation": "溜到了房间的另一头",
+    "stage": 1,
+    "context": "例句：[The monster] 【slinks away t the far side of the room】.\n完整句子：[The monster] {slinks away t the far side of the room|drops back a short way|snaps and snarl, but it is moving back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦SlinksAwayTThe:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.1",
+    "original": "drops back a short way",
+    "translation": "向后撤了一小段距离",
+    "stage": 1,
+    "context": "例句：[The monster] 【drops back a short way】.\n完整句子：[The monster] {slinks away t the far side of the room|drops back a short way|snaps and snarl, but it is moving back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦SlinksAwayTThe:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.2",
+    "original": "snaps and snarl, but it is moving back",
+    "translation": "虽在撕咬咆哮，却在缓缓后退",
+    "stage": 1,
+    "context": "例句：[The monster] 【snaps and snarl, but it is moving back】.\n完整句子：[The monster] {slinks away t the far side of the room|drops back a short way|snaps and snarl, but it is moving back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦SlinksAwayTThe:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Howls:02⟧ and ⟦Whimpers:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Howls:02⟧，⟦Whimpers:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Howls:02⟧ = {howls|moans}\n⟦Whimpers:03⟧ = {whimpers|howls}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0",
+    "original": "howls",
+    "translation": "发出长啸",
+    "stage": 1,
+    "context": "例句：[The monster] 【howls】 and 【howls】.\n完整句子：[The monster] {howls|moans} and {whimpers|howls}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Howls:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1",
+    "original": "moans",
+    "translation": "发出呻吟",
+    "stage": 1,
+    "context": "例句：[The monster] 【moans】 and whimpers.\n完整句子：[The monster] {howls|moans} and {whimpers|howls}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Howls:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0",
+    "original": "whimpers",
+    "translation": "呜咽不止",
+    "stage": 1,
+    "context": "例句：[The monster] howls and 【whimpers】.\n完整句子：[The monster] {howls|moans} and {whimpers|howls}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Whimpers:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1",
+    "original": "howls",
+    "translation": "嚎叫连连",
+    "stage": 1,
+    "context": "例句：[The monster] 【howls】 and 【howls】.\n完整句子：[The monster] {howls|moans} and {whimpers|howls}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Whimpers:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ scrapes ⟦AtTheGround:02⟧⟦AsIfDiggingIts:03⟧.",
+    "translation": "⟦TheMonster:01⟧刨着⟦AtTheGround:02⟧⟦AsIfDiggingIts:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦AtTheGround:02⟧ = {at the ground|at the dirt}\n⟦AsIfDiggingIts:03⟧ = {, as if digging its own grave|∅}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0",
+    "original": "at the ground",
+    "translation": "地面",
+    "stage": 1,
+    "context": "例句：[The monster] scrapes 【at the ground】, as if digging its own grave.\n完整句子：[The monster] scrapes {at the ground|at the dirt}{, as if digging its own grave|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦AtTheGround:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1",
+    "original": "at the dirt",
+    "translation": "泥土",
+    "stage": 1,
+    "context": "例句：[The monster] scrapes 【at the dirt】, as if digging its own grave.\n完整句子：[The monster] scrapes {at the ground|at the dirt}{, as if digging its own grave|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦AtTheGround:02⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3.sequence.0",
+    "original": ", as if digging its own grave",
+    "translation": "，仿佛在自掘坟墓",
+    "stage": 1,
+    "context": "例句：[The monster] scrapes at the ground【, as if digging its own grave】.\n完整句子：[The monster] scrapes {at the ground|at the dirt}{, as if digging its own grave|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/wolfhound-village_extract.csv.json::Sorcery1.wolfhound-village.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦AsIfDiggingIts:03⟧"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.__template__",
+    "original": "⟦Snarls:01⟧",
+    "translation": "⟦Snarls:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Snarls:01⟧ = {snarls|swipes at you}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.1.then.__template__",
+    "original": "⟦YouWaitEyesFixed:01⟧",
+    "translation": "⟦YouWaitEyesFixed:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouWaitEyesFixed:01⟧ = {You wait, eyes fixed on the beast|You hunch low, your sword ready}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerDefends.formatStrings.0.0.0.1.else.__template__",
+    "original": "⟦YouReactOnInstinct:01⟧",
+    "translation": "⟦YouReactOnInstinct:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouReactOnInstinct:01⟧ = { You react on instinct, dodging around a table for cover| You fling your sword up and knock the beast back|, but you duck. Fur and spittle flies past your head}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.plays.playerLines.dodge.1.0.__template__",
+    "original": "⟦NotWantingToLeave:01⟧",
+    "translation": "⟦NotWantingToLeave:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦NotWantingToLeave:01⟧ = {Not wanting to leave yourself open, you try a gentle stinging strike.|You lash out quickly.}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.__template__",
+    "original": "⟦TheMonsterCrouchesLow:01⟧",
+    "translation": "⟦TheMonsterCrouchesLow:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterCrouchesLow:01⟧ = {{[The monster] crouches low, then springs for your throat. You hurry backwards, stumble, then roll away as the creature lands - deep, onto the blade of your sword. The wolf howls with rage and fury.|You draw back your blade for a strong blow, as the creature rushes forward, spittle flying. You wait a moment - another - and then swing, bringing all your strength to bear on the creature's hide.|You {ready|steel|muster} {yourself|your courage|all your strength} { and set your stance| and raise your blade|∅}. [MONSTER TEXT] [PLAYER TEXT]}|{[PLAYER TEXT] [MONSTER TEXT]|[MONSTER TEXT] [PLAYER TEXT]}}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.then.__template__",
+    "original": "⟦TheMonsterCrouchesLow:01⟧",
+    "translation": "⟦TheMonsterCrouchesLow:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterCrouchesLow:01⟧ = {[The monster] crouches low, then springs for your throat. You hurry backwards, stumble, then roll away as the creature lands - deep, onto the blade of your sword. The wolf howls with rage and fury.|You draw back your blade for a strong blow, as the creature rushes forward, spittle flying. You wait a moment - another - and then swing, bringing all your strength to bear on the creature's hide.|You {ready|steel|muster} {yourself|your courage|all your strength} { and set your stance| and raise your blade|∅}. [MONSTER TEXT] [PLAYER TEXT]}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.0.0.0.0.else.__template__",
+    "original": "⟦PLAYERTEXTMONSTERTEXT:01⟧",
+    "translation": "⟦PLAYERTEXTMONSTERTEXT:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXTMONSTERTEXT:01⟧ = {[PLAYER TEXT] [MONSTER TEXT]|[MONSTER TEXT] [PLAYER TEXT]}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.playerLeads.formatStrings.1.0.0.__template__",
+    "original": "⟦PLAYERTEXTMONSTERTEXT:01⟧",
+    "translation": "⟦PLAYERTEXTMONSTERTEXT:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXTMONSTERTEXT:01⟧ = {[PLAYER TEXT] [MONSTER TEXT]|[MONSTER TEXT] [PLAYER TEXT]}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__",
+    "original": "⟦TwistingYourGripOn:01⟧",
+    "translation": "⟦TwistingYourGripOn:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TwistingYourGripOn:01⟧ = {Twisting your grip on the sword, you raise high, ready to stab into the creature's thick neck.|You are pushed back against the fireplace, and swing wildly, hoping a wild stroke will cleave [the monster] in two.|You ready a wild swing.|You charge forward, screaming in pain.}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__",
+    "original": "⟦SettingYourStanceYou:01⟧",
+    "translation": "⟦SettingYourStanceYou:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦SettingYourStanceYou:01⟧ = {Setting your stance, you make ready to stab and skewer [the monster] in its gaping throat.|You race back a few paces, then turn and swing.|You scramble up onto a table, hoping the higher vantage-point will give you the advantage.|You swing a heavy stroke.}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "⟦YouFlickOutYour:01⟧",
+    "translation": "⟦YouFlickOutYour:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouFlickOutYour:01⟧ = {You flick out your blade at the wolf.|Dropping low, you try to frighten the creature off.|You test a wary jab.}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonsterSpringsKnocking:01⟧",
+    "translation": "⟦TheMonsterSpringsKnocking:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterSpringsKnocking:01⟧ = {[The monster] springs, knocking you back with its weight.|[The monster] {snaps|lashes out} at you and {snarls|growls}.}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__",
+    "original": "⟦BloodStreamsFromYour:01⟧",
+    "translation": "⟦BloodStreamsFromYour:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦BloodStreamsFromYour:01⟧ = {Blood streams from your arm and into the dirt.|You scream in pain. The empty village echoes with the sound, but somehow you think no help will come.|∅}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__",
+    "original": "⟦YouBringYourHand:01⟧",
+    "translation": "⟦YouBringYourHand:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouBringYourHand:01⟧ = {<br>You bring your hand up to staunch your wound. The smell of blood is in the Wolfhound's nostrils. It licks its lips with glee.|You howl with pain. The Wolfhound, across the floor from you now, howls too.|∅}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__",
+    "original": "⟦YouShakeYourHead:01⟧",
+    "translation": "⟦YouShakeYourHead:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouShakeYourHead:01⟧ = {You shake your head to clear the pain.|You check your wounds, but you have only been scratched.|∅}"
+  },
+  {
+    "key": "Sorcery1.wolfhound-village.situationContent.damageCaused.plays.playerLines.defend.0.0.__template__",
+    "original": "⟦YouAreShakenBut:01⟧",
+    "translation": "⟦YouAreShakenBut:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouAreShakenBut:01⟧ = {You are shaken but unharmed.|But you cannot hide forever.|∅}"
+  }
+]

@@ -1,0 +1,590 @@
+﻿Sorcery2.flayer.weakeningText.enemyWeak,The Flayer staggers backwards and burns his hand against his cooking pot.,剥皮者踉跄着向后退去，手被他的炖锅烫了一下。
+Sorcery2.flayer.weakeningText.playerWeak,"You feel yourself panting for breath. The close, fetid air of the kitchen is making your head swim.",你感到自己正大口喘息着。厨房里沉闷恶臭的空气让你头晕目眩。
+Sorcery2.flayer.failingText.enemyFailing,"The Flayer's tentacles rear up, suddenly, flailing with sudden pain!",剥皮者的触手猛地竖起，因突如其来的剧痛而疯狂挥舞！
+Sorcery2.flayer.failingText.playerFailing,You cannot take much more of this.,你已经快要支撑不住了。
+Sorcery2.flayer.endText.victorious,"Your strike passes between the waving tentacles and into the Flayer's neck. He falls to the floor of the kitchen, quite dead.",你的攻击穿过挥舞的触手，直直刺入剥皮者的脖颈。他轰然倒在厨房的地板上，死透了。
+Sorcery2.flayer.endText.defeated,"A tentacle strikes your neck and whips around. He has you in a vice-like grip. The last thing you see is a triumphant wave of his wooden spoon as he pulls hard, and you choke…",一根触手击中你的脖子并死死缠住。他像铁钳一样紧紧箍着你。你最后看到的画面，是他得意洋洋地挥舞着木勺，随后他用力一拽，你窒息了……
+Sorcery2.flayer.situationContent.opening.plays.playerLines.strong.0.0.0,You raise your own sword for a brutal attack ,你举起自己的剑发起凶狠的攻击
+Sorcery2.flayer.situationContent.opening.plays.playerLines.strong.0.0.1.then,but you waste your energy.,，但只是白费力气。
+Sorcery2.flayer.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.then,and knock him backwards.,，将他击退。
+Sorcery2.flayer.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.else,", but his tentacles are a deadly mass and a moment later his blade has landed!",然而他的触手如同致命的乱麻般纠缠，转瞬之间，利刃已经落下！
+Sorcery2.flayer.situationContent.opening.plays.playerLines.weak.0.0.0,You swing hard with your sword,你用力挥剑
+Sorcery2.flayer.situationContent.opening.plays.playerLines.weak.0.0.1.then,", but you waste your energy.",，却只是白费力气。
+Sorcery2.flayer.situationContent.opening.plays.playerLines.weak.0.0.1.else.0,. ,。
+Sorcery2.flayer.situationContent.opening.plays.playerLines.weak.0.0.1.else.1.then,But you have under-estimated just how many weapons he is swinging at you.,但你低估了他同时朝你挥舞的武器数量。
+Sorcery2.flayer.situationContent.opening.plays.playerLines.weak.0.0.1.else.1.else,Your blade slices deep.,你的剑刃深深切入。
+Sorcery2.flayer.situationContent.opening.plays.playerLines.dodge.0.0.0,"You dodge away across the kitchen, flicking your sword out to cover your movement. ",你穿过厨房抽身躲避，同时挥舞长剑掩护自己的走位。
+Sorcery2.flayer.situationContent.opening.plays.playerLines.dodge.0.0.1.then,But his tentacles are longer than you realised. They lash you with poisoned barbs!,但他的触手比你想象的更长。它们用带毒的倒刺狠狠抽打了你！
+Sorcery2.flayer.situationContent.opening.plays.playerLines.dodge.0.0.1.else,Your blade wounds him lightly.,你的剑刃在他的身上留下了一道轻伤。
+Sorcery2.flayer.situationContent.opening.plays.playerLines.defend.0.0,"You gather your wits, and drop into a defensive crouch.",你稳住心神，压低重心摆出防御姿态。
+Sorcery2.flayer.situationContent.opening.plays.monsterLines.strong.0.0,"Then you are under attack, from a rain of knives, cleavers and wooden spoons!",紧接着你便遭到了攻击，菜刀、切肉刀和木勺如雨点般向你袭来！
+Sorcery2.flayer.situationContent.opening.plays.monsterLines.weak.0.0,"Then he jabs forwards with his cooking knives, while poisoned tentacles whip for your neck!",随后他挥舞着菜刀向前突刺，同时带毒的触手如长鞭般抽向你的脖颈！
+Sorcery2.flayer.situationContent.opening.plays.monsterLines.dodge.0.0,"A few sting outwards, hoping to wound you.",几根触手向外突刺，企图将你刺伤。
+Sorcery2.flayer.situationContent.opening.plays.monsterLines.defend.0.0,They are covering his face.,它们遮挡着他的脸庞。
+Sorcery2.flayer.situationContent.opening.formatStrings.0.0.0.0,"The Flayer growls at you, and its tentacles rear up madly! ",剥皮者冲你低吼，它的触手疯狂地狂舞着！
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0,tries to,企图
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1,rushes forward to,猛冲上前试图
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0,batter you down,将你重击在地
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1,stab you,将你刺穿
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.sequence.0, with spoon and cleaver,，手中的木勺与切肉刀一起挥出
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.sequence.1, stabbing at you like you were a hung meat,，像捅一块挂着的生肉般捅向你
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.sequence.2,", both knives slashing across each other",，两把刀交叉着劈砍而来
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.sequence.3,", tentacles lashing",，伴随着触手的疯狂抽打
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0,", but you turn his blow aside",，但你将他的攻势化解了
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1,. You parry smartly,。你利落招架住了他的攻击
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.strong.0.0.7,.,。
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.weak.0.0.0,", as ",，此时
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.sequence.0,jabs with a knife,用刀猛然突刺
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.sequence.1,swings his cleaver,抡起切肉刀劈砍
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.sequence.2,tries to poke your eye out with the spoon handle,试图用木勺柄戳瞎你的眼睛
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.sequence.3,flails out with his poisoned tentacles,挥舞着带毒的触手猛抽
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.sequence.4,swings with great force,用尽全力挥砍而来
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.weak.0.0.4,. You ,。你
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.0,parry,顺势招架
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.1,deflect the blow,拨开攻势
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.0,in a flash of sparks!,，金铁交鸣间火花四溅，兵刃相交迸发出一阵火花！
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.1,at the last moment.,，在最后关头堪堪避开。
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.2,swiftly.,，动作迅捷无比。
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,", as ",，此时
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0.0.cycle.0,bashes,疯狂拍打
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0.0.cycle.1,beats,用力捶打
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0.1, at you,着你，
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1.0.cycle.0,flicks,猛然甩出
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1.0.cycle.1,unrolls,径直伸出
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1.1, a tentacle ,一根触手
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1.2.cycle.0,your way,朝你袭来
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1.2.cycle.1,in your direction,挥向你的方向
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.0,tosses ,抓起
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.1.cycle.0,salt,盐
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.1.cycle.1,pepper,胡椒粉
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.2, into your ,撒向你的
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.3.cycle.0,eyes,眼睛
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.3.cycle.1,face,面部
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.4,", then ",，随后
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.5.cycle.0,stabs,突刺而来
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.5.cycle.1,lunges,猛扑而至
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.3,makes a light attack,发起一次轻微的试探攻击
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4,. You ,。你顺势将其
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.0,knock,击开
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.1,push,推开
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.2,turn,拨转
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6, it ,
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.0,away,到一旁
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.1,aside,开来
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8,.,。
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0,circles,围着你绕圈
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1,paces,来回踱步
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.2,edges,围着你小心翼翼地游走
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.0.0.3, around you,，
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.sequence.0,", and almost trips over a stack of apples",差点被一堆苹果绊倒
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.sequence.1,", almost knocking into his soup",险些撞翻了他的汤锅
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.0.0.5,.,。
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0,cowers,畏缩在
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1,shields himself,将身体隐蔽在
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.3, behind ,
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.0.0,his ,他那
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.0.1.cycle.0,flurrying,狂舞的
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.0.1.cycle.1,waving,挥动的
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.1.0,a ,一团
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.1.1.cycle.0,cloud,如云般
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.1.1.cycle.1,blurred mess,模糊不清
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.1.2, of,的
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.6.cycle.0,tentacles,触手
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.6.cycle.1,utensils,厨具
+Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.7,.,之后。
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.0.0.0,You ,你
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,drop,沉下重心
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,shift,变换身形
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.0.0.2, into a ,摆出
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.0,defensive stance,防御姿态
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.1,crouch,蹲伏架势
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.0.0.4.sequence.0, behind a stand of pots and pans,，躲在一排锅碗瓢盆后面
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.0.0.5,.  ,。
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.1.0.0,You drop back,你向后退去
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.1.0.1.sequence.0," near a barrel filled with onions, and feel yourself tearing up",，靠近一个装满洋葱的木桶，感觉自己快被熏流泪了
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.1.0.2,. ,。
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.1.0.0.0,You ,你
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,keep,保持着
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,hold,维持着
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.1.0.0.2, your ,你的
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0,guard,防守架势
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.1,blade,刀刃
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.2,sword,长剑
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.0,high,，高举过头
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.1,up,，抬高护身
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.2,raised,，悬于半空
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.3,at the ready,，严阵以待
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.1.0.0.6,.  ,。
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0.0.cycle.0,watch,盯着
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0.0.cycle.1,eye,紧紧注视着
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0.1, him ,他
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0.2.cycle.0,fiercely,，目光如炬
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,don't take your eyes off him,，视线不曾移开半分
+Sorcery2.flayer.situationContent.playerDefends.formatStrings.2.0.0.2,. ,。
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.0.0.0,", ",，
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,levelling your blade,端平剑刃
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,swinging,奋力挥砍
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.2,striking,猛烈出击
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.0.0.2, with ,，带着
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0.0.sequence.0,expert precision and,大师般的精准度以及
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0.1, all of your ,你全部的
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0.2.cycle.0,strength,力量
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0.2.cycle.1,power,力气
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1,terrible might,骇人怪力
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.0.0.4,.,。
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.0,", and ",，随后向后
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.0,rear,蓄力
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.1,draw,收臂
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.2, back and bring your ,，将你的
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.0,sword,长剑
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.1,blade,利刃
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.5.cycle.0,down on,狠狠劈向
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.5.cycle.1,swinging across,横扫过
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.6, his ,他的
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.7.cycle.0,tentacled head,长满触手的脑袋
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.7.cycle.1,chest,胸膛
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.8,.,。
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.0,"You vault the table, lashing out with your sword as you land",你翻过桌子，在落地时挥剑猛劈
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.1.0,You ,你挥舞
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.1.1.cycle.0,sweep,刀刃
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.1.1.cycle.1,swing,长剑
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.1.2, out with your ,，
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.1.3.cycle.0,blade,横扫而出
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.1.3.cycle.1,sword,劈砍而出
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.1.4.sequence.0,", just shaving the top of a rack of onions",，刚刚好削平了一架子洋葱的顶部
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.0.0.1,.,。
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.1.0.0,You ,你
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.0,thrust,猛刺
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.1,swing,挥砍
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.2,draw your sword,拔出长剑
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.1.0.2.cycle.0,", pushing towards him",，向他逼近
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.1.0.2.cycle.1,forwards,向前疾刺
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.1.0.3,.,。
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.2.0.0,You ,你
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.2.0.1.cycle.0,harry,不断袭扰
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.2.0.1.cycle.1,worry,纠缠
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.2.0.1.cycle.2,cut at,连削带刺
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.2.0.2, him with your ,，用
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.2.0.3.cycle.0,blade,利刃
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.2.0.3.cycle.1,sword,长剑
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.2.0.4,.,不断和他缠斗。
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.sequence.0,"Reaching down, you toss a handful of flour into his eyes, and",你俯身抓起一把面粉撒向他的眼睛，
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.sequence.1,You,你
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.dodge.0.0.1, cut him as he ,在他
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.0,staggers,踉跄
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.1,tries to turn,试图转身
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.2,waggles his tentacles,疯狂挥舞触手
+Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.dodge.0.0.3,.,时砍中了他。
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,His own ,他的
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,knife-stroke,挥刀
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,wooden spoon,木勺
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.2,swing,挥砍
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.3,blow,重击
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.0.0.2, is knocked away.,被格挡开了。
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,His ,随着你的攻击命中，他那
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.0,scream,狂怒
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.1,cry,愤怒
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.1.0.2, of ,的
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.0,rage,尖叫
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.1,anger,嘶吼
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.1.0.4, turns to a curse of pain as your blow lands.,变成了一句痛苦的咒骂。
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.2.0.0,Your ,你的
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.2.0.1.cycle.0,blade,刀刃
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.2.0.1.cycle.1,sword,长剑
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.2.0.3.cycle.0,lands in,劈进
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.2.0.3.cycle.1,slips into,滑入
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.2.0.5.cycle.0,the soft parts of the Flayer's head with a gloopy sound,剥皮者脑袋柔软的部位，发出一声黏糊糊的闷响
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.2.0.5.cycle.1,the Flayer's shoulder,剥皮者的肩膀
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.2.0.6,.,。
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.3.0,He curses loudly out as your blow lands.,你的攻击得手，他大声咒骂起来。
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,His own ,他自己那
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,half-hearted,漫不经心的
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0,spoon-blow,木勺敲击
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,cleaver-stroke,切肉刀挥砍
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.0.0.4, is ,被
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,knocked away,打飞了
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1.0.cycle.0,pushed,推向
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1.0.cycle.1,swept,扫到
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1.1, aside,一旁
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.0.0.6,.,。
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.1.0.0,You catch him beneath his own ,你趁他
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.0,sweeping cleaver,挥舞切肉刀横扫
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.1,raised blade,高举刀刃
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.1.0.2,.,的空档，从下方击中了他。
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,He ,他
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.0,"thinks dodges back, defending himself",迅速后撤闪避，护住自己
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1,defends in a panic,慌乱地进行防守
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2,.,。
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.1.0.0,He ,他
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.1.0.1.cycle.0,goes to slash at,准备向你劈砍
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.1.0.1.cycle.1,tries to cut,试图砍伤你
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.1.0.2," you, but ",，但
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.0,cannot best you,根本不是你的对手
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.1,you have all the momentum of the fight,你已经完全掌握了战斗的主动权
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.1.0.4,.,。
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.2.0.0,You ,你
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.2.0.1.cycle.0,cut,劈开
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.2.0.1.cycle.1,slash,斩过
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.2.0.2, across his ,他
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.2.0.3.cycle.0,crossed knives,交叉的双刀
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.2.0.3.cycle.1,cleaver,的切肉刀
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.2.0.4,.,。
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,He ,他
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0,raises,抬起
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.1,lifts,抬高
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.2,moves,挪动
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.2, his ,他的
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0,spoon,木勺
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1,blades,双刃
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.sequence.0,quickly,，速度极快
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.6, to ,，借此来
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.0,defend,防御
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.1,cover,掩护
+Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.8, himself.,自己。
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0,"He looks over his shoulder to check his stock, and",他回头看了一眼他的存货，而
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.0.0.1, you ,你
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.0,seize,抓住
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.1,take,把握住
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.0.0.3, the ,这个
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.0.0.4.cycle.0,moment,时机
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.0.0.4.cycle.1,chance,机会
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.0.0.5, to strike. ,发动攻击。
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.1.0.0,You ,你
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.1.0.1.cycle.0.0,go on the ,发起
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.1.0.1.cycle.0.1.cycle.0,attack,攻击
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.1.0.1.cycle.0.1.cycle.1,offensive,攻势
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.1.0.1.cycle.1.0.cycle.0,launch,猛扑
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.1.0.1.cycle.1.0.cycle.1,charge,冲杀
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.1.0.1.cycle.1.1, forward,上前
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.1.0.2,. ,。
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.0.0.0,You ,你
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0,keep up,保持着
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1,maintain,维持着
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.0.0.2, the pressure. ,步步紧逼。
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.1.0.0,You ,你
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.1.0.1.cycle.0,will make steak of him,要把他剁成肉排
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.1.0.1.cycle.1,batter at his blades,猛烈击打他的刀刃
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.1.0.2,. ,。
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.2.0.0,You are easily the better swordsman,你显然是技高一筹的剑客
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.2.0.1.sequence.0, against his spoons,，特别是面对他的木勺时
+Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.2.0.2,. ,。
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,", as you ",，此时你
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,try,试图
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,attempt,企图
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.2,move,展开行动
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.2, to ,要
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,cut him down,把他砍倒
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,chop him in two,把他劈成两半
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,simply overpower him,直接在力量上压制他
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.3,overwhelm him,以绝对优势瓦解他
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.0,with a strong swipe,，抡起一记横扫千军的重击
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.2,with brute force,，全凭一股蛮劲
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.4,with sheer strength,，爆发出全身劲力
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,.,。
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,", as you ",，此时你
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,slice,挥砍
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1,swing,挥舞
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, your ,你的
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.0,blade,刀刃
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.1,sword,长剑
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.0,around in a wide arc,，划出一个巨大的弧线
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.1,across your body,横扫过身前
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.2,low,压低了重心
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.6,", leaving yourself ",，导致自己
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.cycle.0,open,破绽百出
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.cycle.1,exposed,暴露在危险中
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.cycle.2,vulnerable,变得不堪一击
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.8,.,。
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You try a ,你尝试发起一记
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,fast,迅猛的
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,quick,迅如闪电的
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2,light,轻灵的
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0,attack,攻击
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1,jab,突刺
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.2,cut,劈砍
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,", ",，
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.0,keeping yourself as much covered as you can,同时尽可能严密地护住周身要害
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.1,covering yourself,并摆出防守姿态
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.2,moving your feet nimbly,步法灵活地移动
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.3.0,darting into his ,如同离弦之箭般冲向他
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.3.1.cycle.0,fleshy head,肉乎乎的脑袋
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.3.1.cycle.1,exposed left side,毫无防备的左侧
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6,.,。
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0,You stab ,你
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0,quickly,快速
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1,rapidly,迅捷
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.2,quickly,极快
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.2,", then ",地刺出，然后将
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0,snatch,一把收回
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1,whip,猛然抽回
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.2,draw,拉回
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.3,pull,撤回
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4, your ,你
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.0,sword,手中的长剑
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.1,blade,的剑锋
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.2,guard,的守势
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.6, back ,向后而去
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.0.0,close,收近身侧
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.0.1.sequence.0, to cover your body,以护住身体
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.1,to your body,防守周身
+Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.8,.,。
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0,bangs his spoon against his knife,用木勺敲击着菜刀
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1,swishes his blades,挥舞着双刃呼呼作响
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2,whips out his stinging tentacles,甩出长满倒刺的触手
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0,in reply,作为回应
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5, and ,，接着直奔你的
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0,stabs,脖颈
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.1,swings,双腿
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.2,goes,持剑的手臂
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7, for your ,，
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.cycle.0,neck,猛刺而来
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.cycle.1,legs,挥砍而来
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.cycle.2,sword-arm,扑杀而去
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.9,! ,！
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2.cycle.0,rushes you crazily,疯狂地冲向你
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2.cycle.1,tumbles forward in a wild rush,在野蛮的冲锋中跌跌撞撞地向前扑
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.sequence.0, in a mess of waving tentacles,，伴随着一团胡乱挥舞的触手
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.sequence.1,"throwing parsley with one tentacle, and slashing a cleaver with another",，一根触手扔着欧芹，另一根触手挥舞着切肉刀乱砍
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4,.,。
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,stabs,突刺而来
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,lashes,猛然出击
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3, out ,，动作极其
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0,violently,狂暴
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1,wildly,疯狂
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5,.,。
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.1.0.2.cycle.0,slices,挥劈着
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.1.0.2.cycle.1,holds,握持着
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.1.0.2.cycle.2,wields,挥舞着
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3, his ,他的
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.cycle.0,knives,双刀
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.cycle.1,cleaver and spoon,切肉刀与木勺
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.cycle.2,utensils,厨具
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.1.0.5,", ",，
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.1.0.6.sequence.0,attempting to take you to pieces,企图把你大卸八块
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.1.0.6.sequence.1,carving at you,像切肉一样割向你
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.1.0.6.sequence.2,chopping and dicing,如剁菜般疯狂劈砍
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.1.0.7,.,。
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0,stabs,刺出
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1,jabs,突刺
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3, quickly. ,，动作轻快迅疾。
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1, own ,自身的
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.0,attack,攻击
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.1,swing,挥砍
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.2,blow,重击
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3, is ,显得
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.0,feeble,微弱
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.1,weak,无力
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5,", but ",，但却
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.0,stinging,刺痛难忍
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1,waspish,像黄蜂般狠毒刁钻
+Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7,.,。
+Sorcery2.flayer.situationContent.monsterLeads.formatStrings.0.0.0.0,Then he catches you off-guard. ,紧接着他打了个你猝不及防。
+Sorcery2.flayer.situationContent.monsterLeads.formatStrings.0.1.0.1," is fighting for his life, but fighting hard. ",为了活命而苦战，而且打得异常凶悍。
+Sorcery2.flayer.situationContent.monsterLeads.formatStrings.1.0.0.1, keeps on jabbing at you. ,不断向你突刺。
+Sorcery2.flayer.situationContent.monsterLeads.formatStrings.1.1.0.1, doesn't let up. ,毫不松懈。
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0,"Where his tentacles have touched you, you see angry red welts forming.",在他触手碰过的地方，你看到正浮现出骇人的红肿伤痕。
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.0,You ,你
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.cycle.0,stagger,踉跄
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.cycle.1,stumble,跌撞
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.cycle.2,fall,摔倒
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.cycle.3,trip,绊倒
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.3.cycle.0,backwards,向后退去
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.3.cycle.1,to one side,向一侧倒去
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.3.cycle.2,almost on your back,几乎仰面朝天
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.4,", ",，
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.5.cycle.0,clutching at,抓着
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.5.cycle.1,pressing at,紧紧按压着
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.5.cycle.2,fingers over,手指捂着
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.6, the ,那道
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.7.cycle.0,bleeding,鲜血直流的
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.7.cycle.1,deep,极深的
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.7.cycle.2,painful,剧痛难忍的
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.7.cycle.3,nasty,可怖
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.9.cycle.0,wound,伤口
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.9.cycle.1,gash,创口
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.10,.,。
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.0,His tentacles burn your skin where they touch you.,他的触手触碰到的地方，你的皮肤如同被烈火灼烧。
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.0,The ,那记
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.1.cycle.0,impact,冲击
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.1.cycle.1,blow,重击
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.2, is enough to send you ,的力道足以让你
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.3.sequence.0,staggering into a pile of herbs,踉跄着撞进一堆香草里
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.3.sequence.1,reeling,头晕目眩
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.4,.,。
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.1.0.0,You fall back against a table edge and a ,你向后倒去，撞在桌子边缘，一把
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.0,peeler,削皮刀
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.1,corer,去核器
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.0,lodges in,卡进了
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.1,pierces,刺穿了
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.1.0.4, your ,你的
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.0,arm,手臂
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.1,hand,手掌
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.2,leg,腿部
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.3,side,侧腹
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.1.0.6,.,。
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.2.0.0,You are ,你
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.2.0.1.sequence.0,beginning to sweat,满头大汗
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.2.0.1.sequence.1,sweating hard,汗流浃背
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.2.0.2.sequence.0,. It must be the heat,。一定是太热了
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.2.0.3,.,。
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.0,The Flayer's tentacles leave a nasty scalding mark on your,剥皮者的触手在你身上留下了一道可怕的烫伤印记，正中你的
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1.2.cycle.0,spoon,木勺
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1.2.cycle.1,cleaver,切肉刀
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1.2.cycle.2,two knives,双刀
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1.2.cycle.3,slice and cut,劈砍
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1.4.cycle.0,nicks,划伤了
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1.4.cycle.1,scratches,刮伤了
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1.4.cycle.2,gashes,深深割伤了
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1.5, you in the,你的
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.0,side,侧腹
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.1,shoulder,肩膀
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.2,leg,腿
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.3,elbow,手肘
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.3,.,。
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.0.0.0,You ,你
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.0,adjust,调整
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.1,shift,变换
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.0.0.2, your grip and ,握剑的姿势，并
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.0,square,沉下
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.1,ready,摆正
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.0.0.4, your ,你的
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.0.0.5.cycle.0,shoulders,肩膀
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.0.0.5.cycle.1,stance,身姿
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.0.0.5.cycle.2,position,架势
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.0.0.6,.,。
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.1.0.0,You ,你
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.1.0.1.cycle.0,watch,紧盯着
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.1.0.1.cycle.1,try to follow,试图跟上
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.1.0.2, his ,他那
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.1.0.3.sequence.0,goggling,瞪得圆圆的
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.1.0.5.cycle.0,eyes,眼睛，
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.1.0.5.cycle.1,tentacles,触手，
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.1.0.7.cycle.0,for,借此弄清
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.1.0.7.cycle.1,to read,以便判断
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.1.0.7.cycle.2,to learn,试图看穿
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.1.0.8, his next move.,他的下一步动作。
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.2.0,You breathe out heavily.,你沉重地呼出一口气。
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.3.0.0,Sweat ,汗水顺着你的额头
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.3.0.1.cycle.0,trickles from,滴落
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.3.0.1.cycle.1,pours down,流下
+Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.3.0.2, your brow.,。
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.0,He drips,他不断滴下
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.1, is ,身上正
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.2.cycle.0,losing,渗出
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.2.cycle.1,dribbling,滴淌下
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,blood,鲜血
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,green ooze from his tentacles,触手里的绿色黏液
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0,into his soup,，落进了他的汤锅里
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1,over his vegetables,，洒在了他的蔬菜上
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.2,into a pot of salt,，滴进了一罐盐里
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.0.0.5,. ,。
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.0,staggers,踉跄了一下
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.1,trips,绊了一跤
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.1.0.3, and ,，
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.cycle.0,falls,摔倒在地
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.cycle.1,tumbles sideways,侧翻倒地
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.1.0.5,", almost ",，差点用
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.1.0.6.cycle.0,stabbing,自己的刀
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.1.0.6.cycle.1,hitting,木勺
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.1.0.7, himself with his ,
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.1.0.8.cycle.0,own knife,刺中
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.1.0.8.cycle.1,wooden spoon,打中
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.1.0.9,.,自己。
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,swears like a sailor,骂得极其难听
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,curses loudly,大声咒骂
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2,winces,疼得一阵抽搐
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.3,yelps,痛呼一声
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.4,hisses,倒吸一口凉气
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.weak.0.0.3, at the ,，因为这可怖的
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.0,blow,一击
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.1,impact,冲击
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.2,injury,伤势
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.weak.0.0.5,.,。
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0,You catch ,你在
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2, a ,身上留下了一道
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.0,slight,轻微的
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.1,tiny,细小的
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.2,minor,微不足道的
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.0,nick,划痕
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.1,cut,切口
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.2,gash,裂口
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6,. ,。
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7.sequence.0,Blood trickles down his tentacles.,鲜血顺着他的触手滴落下来。
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.0,deflects,格挡住了
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.1,turns,偏移了
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.random.2,parries,招架住了
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.defend.0.0.3, the blow,这一击
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.sequence.0,", thanks to his waving tentacles",，多亏了他挥舞的触手
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.sequence.1, with his spoon,，用他那柄木勺
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.sequence.2.0, mostly ,，主要凭
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.sequence.2.1.cycle.0,by luck,运气
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.sequence.2.1.cycle.1,on instinct,本能
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.sequence.2.1.cycle.2,by sheer fortune,纯粹的狗屎运
+Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.defend.0.0.5,.,。
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,waves his spoon in the air!,在半空中挥舞着他的木勺！
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,whips the cleaver back and forth through the air.,在空中来回挥舞切肉刀，呼呼作响。
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2,sharpens one knife against the other.,将两把刀互相摩擦打磨。
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.3,hops from foot to foot.,双脚交替跳来跳去。
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.4,bangs his wooden spoon against a nearby pot.,用木勺敲打着附近的一口锅。
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2.cycle.0,eyes roll around in his fleshy head,的眼珠在他那肉乎乎的脑袋里乱转
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2.cycle.1,grimaces and drools,脸孔扭曲着，口水直流
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3,.,。
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0,',“
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.sequence.0,"If you can't stand the heat, you know what to do,",如果你受不了这里的热气，你知道该怎么做，
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.sequence.1,I'll turn you into pie!,我要把你做成肉饼！
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.sequence.2,"You lack the seasoning to defeat me,",你想打败我，还缺了点火候，
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.sequence.3,"I'll make mincemeat of you,",我要把你剁成肉酱，
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.sequence.4,"I'll slice and dice you,",我要把你切片剁碎，
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.sequence.5,"Put your head on that chopping board a moment, will you?",把你的脑袋放在那块砧板上一会儿，好吗？
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.sequence.6,"If I get an apple, will you put it in your mouth?",如果我拿个苹果，你会把它塞嘴里吗？
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.sequence.7.0,I'll ,我要
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.sequence.7.1.cycle.0,kill,杀了
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.sequence.7.1.cycle.1,skin,剥了
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.sequence.7.1.cycle.2,eat,吃了
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.sequence.7.2," you,",你，
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2,' the ,”那个
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3.cycle.0,Flayer,剥皮者
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3.cycle.1,creature,怪物
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3.cycle.2,monster,魔物
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.then.0.cycle.0,goads,挑衅
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.then.0.cycle.1,teases,戏弄
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.then.0.cycle.2,calls,大喊
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.then.0.cycle.3,chides,斥责
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.then.1.cycle.0, you,着你
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.else.0.cycle.0,winces,痛苦地皱着眉说
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.else.0.cycle.1,curses,咒骂道
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.else.0.cycle.2,grimaces,面目狰狞地说
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.else.0.cycle.3,declares,恶狠狠地说道
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6,.,。
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,steps,迈开脚步
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,shifts,挪动身形
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,moves,移动步伐
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0,back,向后退去
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1,away,拉开距离
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.2,from you,远离你
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.3,out of reach,退到攻击范围之外
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.1,quickly,，动作极快
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.2,fast,，速度极快
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.4,in swift steps,，步履迅捷
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7,.,，
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,turns,转过身
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,pauses,停顿了
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0,momentarily,片刻
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1,for a second,一秒
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.2,for an instance,一瞬间
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5, to ,，去
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.0.0,taste his soup,品尝他的汤
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.0.1.cycle.1, once more,，又多尝了一口
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.1.0,chop some ,切碎一些
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.1.1.cycle.1,more,额外的
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.1.2, herbs,香草
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.2.0,stir his pot ,搅动他的锅
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.2.1.cycle.1,again,，又搅了几下
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.3.0,add ,往他的
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.3.1.cycle.0,salt,菜肴里
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.3.1.cycle.1,pepper,锅里
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.3.2, to his ,加了点
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.3.3.cycle.0,cooking,盐
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.3.3.cycle.1,pot,胡椒粉
+Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.7,.,。

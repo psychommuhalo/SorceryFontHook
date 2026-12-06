@@ -1,0 +1,525 @@
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import stat
+import sys
+import tempfile
+import zlib
+from dataclasses import dataclass
+from pathlib import Path, PurePosixPath
+from typing import Any, Mapping
+from urllib.parse import quote
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from packages.packager.build_contracts import _sha256_file, safe_relative
+from packages.packager.incremental_tasks import ContentAddressedCache, localization_identity, materialize_task
+from packages.packager.apply import ObbIndexEntry, read_obb_index_bytes
+
+
+SCHEMA = "sorcery-font-hook-obb-install/v1"
+RELEASE = 1
+
+
+@dataclass(frozen=True)
+class PayloadContext:
+    original_root: Path
+    entries: dict[str, dict[str, ObbIndexEntry]]
+    members: tuple[str, ...]
+    game_size: int
+    game_sha256: str
+    obbs: dict[str, tuple[int, str]]
+    zlib_size: int
+    zlib_sha256: str
+
+
+def _sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest().upper()
+
+
+def _is_reparse_point(path: Path) -> bool:
+    metadata = os.lstat(path)
+    attributes = getattr(metadata, "st_file_attributes", 0)
+    return stat.S_ISLNK(metadata.st_mode) or bool(attributes & 0x400)
+
+
+def _reject_reparse_components(path: Path, label: str) -> Path:
+    absolute = Path(os.path.abspath(path))
+    current = Path(absolute.anchor)
+    for part in absolute.parts[1:]:
+        current /= part
+        try:
+            if _is_reparse_point(current):
+                raise ValueError(f"{label} contains a reparse point: {current}")
+        except FileNotFoundError:
+            break
+    return absolute
+
+
+def _file_identity(path: Path) -> tuple[int, str]:
+    _reject_reparse_components(path, "source path")
+    if not path.is_file():
+        raise ValueError(f"required file is missing: {path.name}")
+    return path.stat().st_size, _sha256_file(path).upper()
+
+
+def _source_bytes(path: Path) -> bytes:
+    _reject_reparse_components(path, "source path")
+    if not path.is_file():
+        raise ValueError(f"required file is missing: {path.name}")
+    return path.read_bytes()
+
+
+def _verify_unchanged(path: Path, expected_size: int, expected_hash: str) -> None:
+    try:
+        actual_size, actual_hash = _file_identity(path)
+        if actual_size != expected_size or actual_hash != expected_hash:
+            raise ValueError("size or SHA-256 differs from the prepared source")
+    except ValueError as exc:
+        raise ValueError(f"{path.name} changed after validation: {exc}") from exc
+
+
+def _strict_zlib_decode(packed: bytes, label: str) -> bytes:
+    decompressor = zlib.decompressobj()
+    try:
+        decoded = decompressor.decompress(packed) + decompressor.flush()
+    except zlib.error as exc:
+        raise ValueError(f"{label} has invalid zlib data") from exc
+    if not decompressor.eof or decompressor.unused_data or decompressor.unconsumed_tail:
+        raise ValueError(f"{label} has invalid zlib framing")
+    return decoded
+
+
+def _verify_target_entry(data: bytes, entry: ObbIndexEntry, obb_name: str) -> None:
+    if not entry.compressed:
+        return
+    packed = data[entry.data_offset : entry.data_offset + entry.packed_size]
+    decoded = _strict_zlib_decode(packed, f"target entry {entry.name!r} in {obb_name}")
+    if len(decoded) != entry.original_size:
+        raise ValueError(
+            f"target entry {entry.name!r} in {obb_name} has invalid decoded size"
+        )
+
+
+def _verify_payload_pair(decoded: bytes, packed: bytes, policy: str, member: str) -> None:
+    if policy == "raw":
+        valid = packed == decoded
+    else:
+        valid = _strict_zlib_decode(packed, f"packed payload for {member!r}") == decoded
+    if not valid:
+        raise ValueError(f"packed and decoded payload differ for {member!r}")
+
+
+def _encoded_path(value: str) -> str:
+    return quote(value, safe="/!$&'()+,-.;=@_~")
+
+
+def _ordinal(value: str) -> bytes:
+    return value.encode("utf-8")
+
+
+def _paths_overlap(left: Path, right: Path) -> bool:
+    return left == right or left.is_relative_to(right) or right.is_relative_to(left)
+
+
+def _localized_files(localized_root: Path) -> list[tuple[str, str, Path]]:
+    records: list[tuple[str, str, Path]] = []
+    collisions: dict[str, str] = {}
+
+    def visit(directory: Path) -> None:
+        with os.scandir(directory) as iterator:
+            children = sorted(iterator, key=lambda item: _ordinal(item.name))
+        for child in children:
+            path = Path(child.path)
+            if _is_reparse_point(path):
+                raise ValueError(f"localized resource contains a reparse point: {path}")
+            if child.is_dir(follow_symlinks=False):
+                visit(path)
+                continue
+            if not child.is_file(follow_symlinks=False):
+                raise ValueError(f"localized resource is not a regular file: {path}")
+            add_file(path)
+
+    def add_file(path: Path) -> None:
+        relative = path.relative_to(localized_root).as_posix()
+        safe = safe_relative(relative, "localized resource path")
+        if len(safe.parts) < 2:
+            raise ValueError(f"localized resource has no container: {relative}")
+        entry = PurePosixPath(*safe.parts[1:]).as_posix()
+        key = relative.casefold()
+        other = collisions.setdefault(key, relative)
+        if other != relative:
+            raise ValueError(f"case-colliding Windows paths: {other!r} and {relative!r}")
+        records.append((safe.parts[0], entry, path))
+
+    visit(localized_root)
+    records.sort(key=lambda item: _ordinal(f"{item[0]}/{item[1]}"))
+    return records
+
+
+def _entry_map(entries: tuple[ObbIndexEntry, ...], obb_name: str) -> dict[str, ObbIndexEntry]:
+    result: dict[str, ObbIndexEntry] = {}
+    for entry in entries:
+        safe_name = safe_relative(entry.name, f"entry in {obb_name}").as_posix()
+        if safe_name in result:
+            raise ValueError(f"duplicate OBB entry in {obb_name}: {safe_name}")
+        result[safe_name] = entry
+    return result
+
+
+def _verify_staged_file_set(root: Path, expected: dict[str, int]) -> None:
+    actual = {
+        path.relative_to(root).as_posix()
+        for path in root.rglob("*")
+        if path.is_file()
+    }
+    if actual != set(expected):
+        raise ValueError("staged payload file set changed")
+    for relative, size in expected.items():
+        path = root.joinpath(*PurePosixPath(relative).parts)
+        if path.stat().st_size != size:
+            raise ValueError(f"staged payload verification failed: {relative}")
+
+
+def _member_parts(context: PayloadContext, member: str) -> tuple[str, str, ObbIndexEntry]:
+    safe = safe_relative(member, "localized member")
+    if len(safe.parts) < 2:
+        raise ValueError(f"localized member has no container: {member}")
+    stem = safe.parts[0]
+    entry_name = PurePosixPath(*safe.parts[1:]).as_posix()
+    try:
+        entry = context.entries[stem][entry_name]
+    except KeyError as error:
+        raise ValueError(f"localized entry {entry_name!r} is not in {stem}.obb") from error
+    return stem, entry_name, entry
+
+
+def prepare_payload(original_root: Path, members: tuple[str, ...]) -> PayloadContext:
+    """Validate the game structures once and plan exact localized members."""
+
+    original = _reject_reparse_components(original_root, "original root").resolve(strict=True)
+    game_size, game_sha256 = _file_identity(original / "Sorcery!.exe")
+    planned = tuple(sorted(members, key=_ordinal))
+    if len(set(planned)) != len(planned):
+        raise ValueError("localized payload members contain duplicates")
+    targets: dict[str, set[str]] = {}
+    for member in planned:
+        safe = safe_relative(member, "localized member")
+        if len(safe.parts) < 2:
+            raise ValueError(f"localized member has no container: {member}")
+        stem = safe.parts[0]
+        targets.setdefault(stem, set()).add(PurePosixPath(*safe.parts[1:]).as_posix())
+
+    entries: dict[str, dict[str, ObbIndexEntry]] = {}
+    obbs: dict[str, tuple[int, str]] = {}
+    for stem in sorted(targets, key=_ordinal):
+        obb_name = f"{stem}.obb"
+        data = _source_bytes(original / obb_name)
+        entry_map = _entry_map(read_obb_index_bytes(data), obb_name)
+        for entry_name in targets[stem]:
+            entry = entry_map.get(entry_name)
+            if entry is None:
+                raise ValueError(f"localized entry {entry_name!r} is not in {obb_name}")
+            _verify_target_entry(data, entry, obb_name)
+        entries[stem] = entry_map
+        obbs[obb_name] = (len(data), _sha256_bytes(data))
+    zlib_size, zlib_sha256 = _file_identity(original / "zlib1.dll")
+    context = PayloadContext(
+        original,
+        entries,
+        planned,
+        game_size,
+        game_sha256,
+        obbs,
+        zlib_size,
+        zlib_sha256,
+    )
+    return context
+
+
+def payload_member_inputs(context: PayloadContext, member: str) -> dict[str, object]:
+    stem, entry_name, entry = _member_parts(context, member)
+    if member not in context.members:
+        raise ValueError(f"localized member was not planned: {member}")
+    return {
+        "entry": entry_name,
+        "obb": f"{stem}.obb",
+        "original_size": entry.original_size,
+        "packed_size": entry.packed_size,
+        "policy": "zlib" if entry.compressed else "raw",
+        "zlib": zlib.ZLIB_VERSION if entry.compressed else None,
+    }
+
+
+def encode_payload_member(
+    context: PayloadContext,
+    member: str,
+    decoded_path: Path,
+    destination: Path,
+) -> None:
+    inputs = payload_member_inputs(context, member)
+    decoded = Path(decoded_path).read_bytes()
+    packed = zlib.compress(decoded, level=9) if inputs["policy"] == "zlib" else decoded
+    destination = Path(destination)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(packed)
+
+
+def write_payload_manifest(
+    context: PayloadContext,
+    records: tuple[Mapping[str, Any], ...],
+    destination: Path,
+) -> dict[str, object]:
+    """Compose a fresh install manifest from verified cached member artifacts."""
+
+    replacements: list[list[str]] = []
+    seen: set[str] = set()
+    for record in records:
+        member = record.get("member")
+        decoded_path = record.get("decoded")
+        packed_path = record.get("packed")
+        if not isinstance(member, str) or member in seen:
+            raise ValueError("payload manifest member record is invalid")
+        seen.add(member)
+        stem, entry_name, _ = _member_parts(context, member)
+        inputs = payload_member_inputs(context, member)
+        decoded = Path(decoded_path).read_bytes()
+        packed = Path(packed_path).read_bytes()
+        policy = str(inputs["policy"])
+        _verify_payload_pair(decoded, packed, policy, member)
+        payload_relative = PurePosixPath(
+            "localization", "payload", member + "." + policy
+        ).as_posix()
+        replacements.append(
+            [
+                "replace",
+                f"{stem}.obb",
+                _encoded_path(entry_name),
+                _encoded_path(payload_relative),
+                str(len(packed)),
+                _sha256_bytes(packed),
+                str(len(decoded)),
+                _sha256_bytes(decoded),
+                policy,
+            ]
+        )
+    if seen != set(context.members):
+        raise ValueError("payload manifest member set differs from the plan")
+    lines = [
+        ["schema", SCHEMA],
+        ["release", str(RELEASE)],
+        ["game", "Sorcery!.exe", str(context.game_size), context.game_sha256],
+        ["zlib", "zlib1.dll", str(context.zlib_size), context.zlib_sha256],
+    ]
+    lines.extend(
+        ["obb", name, str(size), digest]
+        for name, (size, digest) in sorted(context.obbs.items())
+    )
+    lines.extend(sorted(replacements, key=lambda fields: (_ordinal(fields[1]), _ordinal(fields[2]))))
+    encoded = "".join("\t".join(fields) + "\r\n" for fields in lines).encode("ascii")
+    destination = Path(destination)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(encoded)
+    return {
+        "status": "verified",
+        "release": RELEASE,
+        "containers": len(context.obbs),
+        "replacements": len(replacements),
+        "manifest_sha256": _sha256_bytes(encoded),
+    }
+
+
+def verify_payload_source(context: PayloadContext) -> None:
+    """Keep only the OBB prepare-to-publish race check required by replacement offsets."""
+
+    for obb_name, (size, digest) in sorted(context.obbs.items()):
+        _verify_unchanged(context.original_root / obb_name, size, digest)
+
+
+def _project_cache_root(localized_root: Path) -> Path | None:
+    for candidate in (localized_root, *localized_root.parents):
+        if (candidate / "config" / "localization-build.toml").is_file():
+            return candidate / ".generated" / "cache" / "localization-toolchain"
+    return None
+
+
+def build_payload(
+    original_root: Path,
+    localized_root: Path,
+    output_root: Path,
+    *,
+    cache_root: Path | None = None,
+    no_cache: bool = False,
+) -> dict[str, object]:
+    """Validate all replacements against original OBB entries and publish atomically."""
+    original_root = _reject_reparse_components(original_root, "original root").resolve(
+        strict=True
+    )
+    localized_root = _reject_reparse_components(localized_root, "localized root").resolve(
+        strict=True
+    )
+    output_root = _reject_reparse_components(output_root, "output root").resolve(
+        strict=False
+    )
+    if _paths_overlap(output_root, original_root) or _paths_overlap(
+        output_root, localized_root
+    ):
+        raise ValueError("output directory overlaps an input root")
+    if output_root.exists():
+        raise ValueError(f"output directory already exists: {output_root}")
+    cache = None
+    if cache_root is None:
+        cache_root = _project_cache_root(localized_root)
+    if cache_root is not None:
+        cache_path = _reject_reparse_components(cache_root, "cache root").resolve(strict=False)
+        if (
+            cache_path == original_root
+            or original_root.is_relative_to(cache_path)
+            or _paths_overlap(cache_path, localized_root)
+        ):
+            raise ValueError("cache directory overlaps an input root")
+        cache = ContentAddressedCache(cache_path, "obb-payload-v1")
+
+    localized_files = _localized_files(localized_root)
+    context = prepare_payload(
+        original_root,
+        tuple(f"{stem}/{entry_name}" for stem, entry_name, _ in localized_files),
+    )
+    obb_entries = context.entries
+    localization = localization_identity(localized_root)
+
+    output_root.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(
+        tempfile.mkdtemp(prefix=f".{output_root.name}.staging-", dir=output_root.parent)
+    )
+    publish = staging / "publish"
+    publish.mkdir()
+    expected_files: dict[str, int] = {}
+    replacements: list[list[str]] = []
+    cache_hits = 0
+    cache_misses = 0
+    try:
+        for stem, entry_name, source in localized_files:
+            entry = obb_entries[stem].get(entry_name)
+            if entry is None:
+                raise ValueError(f"localized entry {entry_name!r} is not in {stem}.obb")
+            decoded = source.read_bytes()
+            policy = "zlib" if entry.compressed else "raw"
+            payload_relative = PurePosixPath(
+                "localization", "payload", stem, entry_name + "." + policy
+            ).as_posix()
+            payload_path = publish.joinpath(*PurePosixPath(payload_relative).parts)
+            decoded_hash = _sha256_bytes(decoded)
+
+            def write_member(staging: Path) -> None:
+                packed = zlib.compress(decoded, level=9) if entry.compressed else decoded
+                staged_path = staging.joinpath(*PurePosixPath(payload_relative).parts)
+                staged_path.parent.mkdir(parents=True, exist_ok=True)
+                staged_path.write_bytes(packed)
+
+            if cache is None:
+                write_member(publish)
+            else:
+                result = cache.run(
+                    "obb-member",
+                    {
+                        "adapter": "sorcery-obb-member/v1",
+                        "decoded_sha256": decoded_hash,
+                        "entry": entry_name,
+                        "obb": f"{stem}.obb",
+                        "policy": policy,
+                        "zlib": zlib.ZLIB_VERSION if entry.compressed else None,
+                    },
+                    write_member,
+                    no_cache=no_cache,
+                )
+                materialize_task(result, publish)
+                if result.hit:
+                    cache_hits += 1
+                else:
+                    cache_misses += 1
+            packed_size = payload_path.stat().st_size
+            packed_hash = _sha256_file(payload_path).upper()
+            expected_files[payload_relative] = packed_size
+            replacements.append(
+                [
+                    "replace",
+                    f"{stem}.obb",
+                    _encoded_path(entry_name),
+                    _encoded_path(payload_relative),
+                    str(packed_size),
+                    packed_hash,
+                    str(len(decoded)),
+                    decoded_hash,
+                    policy,
+                ]
+            )
+
+        lines = [
+            ["schema", SCHEMA],
+            ["release", str(RELEASE)],
+            ["game", "Sorcery!.exe", str(context.game_size), context.game_sha256],
+            ["zlib", "zlib1.dll", str(context.zlib_size), context.zlib_sha256],
+        ]
+        lines.extend(
+            ["obb", name, str(size), digest]
+            for name, (size, digest) in sorted(context.obbs.items())
+        )
+        lines.extend(
+            sorted(replacements, key=lambda fields: (_ordinal(fields[1]), _ordinal(fields[2])))
+        )
+        manifest = "".join("\t".join(fields) + "\r\n" for fields in lines).encode("ascii")
+        manifest_relative = "localization/install.manifest"
+        manifest_path = publish / "localization" / "install.manifest"
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_bytes(manifest)
+        manifest_hash = _sha256_bytes(manifest)
+        expected_files[manifest_relative] = len(manifest)
+
+        _verify_staged_file_set(publish, expected_files)
+        verify_payload_source(context)
+        os.replace(publish, output_root)
+        return {
+            "status": "verified",
+            "release": RELEASE,
+            "containers": len(context.obbs),
+            "replacements": len(replacements),
+            "manifest_sha256": manifest_hash,
+            "authoritative_localization": localization.manifest(),
+            "cache": {
+                "hits": cache_hits,
+                "misses": cache_misses,
+                "schema": "obb-payload-v1" if cache is not None else None,
+            },
+        }
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
+
+
+def _main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Build a verified Sorcery! localization install payload."
+    )
+    parser.add_argument("original_root", type=Path)
+    parser.add_argument("localized_root", type=Path)
+    parser.add_argument("output_root", type=Path)
+    parser.add_argument("--cache-root", type=Path)
+    parser.add_argument("--no-cache", action="store_true")
+    arguments = parser.parse_args()
+    report = build_payload(
+        arguments.original_root,
+        arguments.localized_root,
+        arguments.output_root,
+        cache_root=arguments.cache_root,
+        no_cache=arguments.no_cache,
+    )
+    print(json.dumps(report, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_main())

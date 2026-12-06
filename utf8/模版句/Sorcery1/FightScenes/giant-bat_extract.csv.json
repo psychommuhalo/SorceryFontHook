@@ -1,0 +1,1605 @@
+[
+  {
+    "key": "Sorcery1.giant-bat.weakeningText.enemyWeak",
+    "original": "The bat is flying erratically now.",
+    "translation": "那蝙蝠飞得忽左忽右，毫无章法。",
+    "stage": 3,
+    "context": "例句：【The bat is flying erratically now.】\n完整句子：The bat is flying erratically now.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.weakeningText.playerWeak",
+    "original": "You were tired before you lay down - now you are almost spent.",
+    "translation": "你躺下休息前便已疲惫不堪——此刻更是几乎筋疲力尽。",
+    "stage": 3,
+    "context": "例句：【You were tired before you lay down - now you are almost spent.】\n完整句子：You were tired before you lay down - now you are almost spent.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.failingText.enemyFailing",
+    "original": "[The monster] can barely stay in the air.",
+    "translation": "蝙蝠已几乎无法停留在空中。",
+    "stage": 3,
+    "context": "例句：【[The monster] can barely stay in the air.】\n完整句子：[The monster] can barely stay in the air.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.failingText.playerFailing",
+    "original": "You are exhausted. This night feels like it will go on forever.",
+    "translation": "你已筋疲力尽。这漫漫长夜仿佛永无尽头。",
+    "stage": 3,
+    "context": "例句：【You are exhausted. This night feels like it will go on forever.】\n完整句子：You are exhausted. This night feels like it will go on forever.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.endText.victorious",
+    "original": "The bat falls to the ground, and the light in its eyes goes dark.",
+    "translation": "蝙蝠坠落在地，眼中的光芒熄灭了。",
+    "stage": 3,
+    "context": "例句：【The bat falls to the ground, and the light in its eyes goes dark.】\n完整句子：The bat falls to the ground, and the light in its eyes goes dark.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.endText.defeated",
+    "original": "You collapse. The last thing you feel are thirty razor-sharp teeth at your neck…",
+    "translation": "你瘫倒在地。最后的知觉，是三十颗剃刀般的利齿咬穿了你的脖颈……",
+    "stage": 3,
+    "context": "例句：【You collapse. The last thing you feel are thirty razor-sharp teeth at your neck…】\n完整句子：You collapse. The last thing you feel are thirty razor-sharp teeth at your neck…\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.opening.plays.playerLines.strong.0.0",
+    "original": "You swing out wildly, hoping to chop it from the sky.",
+    "translation": "你胡乱挥舞武器，试图将它从空中斩落。",
+    "stage": 1,
+    "context": "例句：【You swing out wildly, hoping to chop it from the sky.】\n完整句子：You swing out wildly, hoping to chop it from the sky.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.opening.plays.playerLines.weak.0.0",
+    "original": "You slash out at the creature, hoping to cut off its wings.",
+    "translation": "你挥剑猛斩那怪物，企图斩断它的双翼。",
+    "stage": 1,
+    "context": "例句：【You slash out at the creature, hoping to cut off its wings.】\n完整句子：You slash out at the creature, hoping to cut off its wings.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.opening.plays.playerLines.dodge.0.0",
+    "original": "You keep your guard high, stabbing out.",
+    "translation": "你架起武器严密防守，伺机刺出一剑。",
+    "stage": 1,
+    "context": "例句：【You keep your guard high, stabbing out.】\n完整句子：You keep your guard high, stabbing out.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.opening.plays.playerLines.defend.0.0",
+    "original": "You drop into a defensive crouch, covering your head.",
+    "translation": "你立刻下蹲采取防御姿态，护住头部。",
+    "stage": 1,
+    "context": "例句：【You drop into a defensive crouch, covering your head.】\n完整句子：You drop into a defensive crouch, covering your head.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.opening.plays.monsterLines.strong.0.0",
+    "original": ", as the bat comes for you with claws and gnashing teeth.",
+    "translation": "，蝙蝠张牙舞爪地向你扑来。",
+    "stage": 1,
+    "context": "例句：【, as the bat comes for you with claws and gnashing teeth.】\n完整句子：, as the bat comes for you with claws and gnashing teeth.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.opening.plays.monsterLines.weak.0.0",
+    "original": ", as the bat slashes at you with its razor-sharp wings.",
+    "translation": "，蝙蝠用剃刀般锋利的翅膀横扫而来。",
+    "stage": 1,
+    "context": "例句：【, as the bat slashes at you with its razor-sharp wings.】\n完整句子：, as the bat slashes at you with its razor-sharp wings.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.opening.plays.monsterLines.dodge.0.0",
+    "original": ", as the bat dodges back, cutting with the hooks on its wingtips.",
+    "translation": "，蝙蝠向后闪避，同时用翼尖的钩爪划向你。",
+    "stage": 1,
+    "context": "例句：【, as the bat dodges back, cutting with the hooks on its wingtips.】\n完整句子：, as the bat dodges back, cutting with the hooks on its wingtips.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.opening.plays.monsterLines.defend.0.0",
+    "original": ", as the bat flutters back out of reach.",
+    "translation": "，蝙蝠拍打翅膀，退到了攻击范围之外。",
+    "stage": 1,
+    "context": "例句：【, as the bat flutters back out of reach.】\n完整句子：, as the bat flutters back out of reach.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.opening.formatStrings.0.0.0.__template__",
+    "original": "The Bat's great wings buffet at your face, making it hard to see. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "蝙蝠巨大的翅膀扑打在你脸上，遮蔽了视线。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ comes at you furiously, but you push the blow away.",
+    "translation": "⟦TheMonster:01⟧狂暴地向你扑来，但你格挡开了攻击。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Screams:02⟧ ⟦ThroughTheAir:03⟧, but you ⟦RepelItWithYour:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Screams:02⟧⟦ThroughTheAir:03⟧，但你⟦RepelItWithYour:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Screams:02⟧ = {screams|dives}\n⟦ThroughTheAir:03⟧ = {through the air|downwards|towards you}\n⟦RepelItWithYour:04⟧ = {{repel it|knock it aside} with your {blade|sword}|dodge quickly {behind a tree|around a rock}}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "screams",
+    "translation": "发出尖啸，",
+    "stage": 1,
+    "context": "例句：[The monster] 【screams】 through the air, but you repel it with your blade.\n完整句子：[The monster] {screams|dives} {through the air|downwards|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {behind a tree|around a rock}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Screams:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "dives",
+    "translation": "开始俯冲，",
+    "stage": 1,
+    "context": "例句：[The monster] 【dives】 through the air, but you repel it with your blade.\n完整句子：[The monster] {screams|dives} {through the air|downwards|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {behind a tree|around a rock}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Screams:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "through the air",
+    "translation": "划破长空",
+    "stage": 1,
+    "context": "例句：[The monster] screams 【through the air】, but you repel it with your blade.\n完整句子：[The monster] {screams|dives} {through the air|downwards|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {behind a tree|around a rock}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦ThroughTheAir:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1",
+    "original": "downwards",
+    "translation": "直冲而下",
+    "stage": 1,
+    "context": "例句：[The monster] screams 【downwards】, but you repel it with your blade.\n完整句子：[The monster] {screams|dives} {through the air|downwards|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {behind a tree|around a rock}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦ThroughTheAir:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.2",
+    "original": "towards you",
+    "translation": "径直朝你而来",
+    "stage": 1,
+    "context": "例句：[The monster] screams 【towards you】, but you repel it with your blade.\n完整句子：[The monster] {screams|dives} {through the air|downwards|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {behind a tree|around a rock}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦ThroughTheAir:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.__template__",
+    "original": "⟦RepelIt:01⟧ with your ⟦Blade:02⟧",
+    "translation": "⟦RepelIt:01⟧，⟦Blade:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦RepelIt:01⟧ = {repel it|knock it aside}\n⟦Blade:02⟧ = {blade|sword}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.0.cycle.0",
+    "original": "repel it",
+    "translation": "将其逼退",
+    "stage": 1,
+    "context": "例句：[The monster] screams through the air, but you 【repel it】 with your blade.\n完整句子：[The monster] {screams|dives} {through the air|downwards|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {behind a tree|around a rock}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.__template__\n所属槽位：⟦RepelIt:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.0.cycle.1",
+    "original": "knock it aside",
+    "translation": "将它撞向一侧",
+    "stage": 1,
+    "context": "例句：[The monster] screams through the air, but you 【knock it aside】 with your blade.\n完整句子：[The monster] {screams|dives} {through the air|downwards|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {behind a tree|around a rock}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.__template__\n所属槽位：⟦RepelIt:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.2.cycle.0",
+    "original": "blade",
+    "translation": "用手中的利刃",
+    "stage": 1,
+    "context": "例句：[The monster] screams through the air, but you repel it with your 【blade】.\n完整句子：[The monster] {screams|dives} {through the air|downwards|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {behind a tree|around a rock}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.__template__\n所属槽位：⟦Blade:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.2.cycle.1",
+    "original": "sword",
+    "translation": "用手中的长剑",
+    "stage": 1,
+    "context": "例句：[The monster] screams through the air, but you repel it with your 【sword】.\n完整句子：[The monster] {screams|dives} {through the air|downwards|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {behind a tree|around a rock}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.__template__\n所属槽位：⟦Blade:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.__template__",
+    "original": "dodge quickly ⟦BehindATree:01⟧",
+    "translation": "快速闪避到⟦BehindATree:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦BehindATree:01⟧ = {behind a tree|around a rock}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.1.cycle.0",
+    "original": "behind a tree",
+    "translation": "树后",
+    "stage": 1,
+    "context": "例句：[The monster] screams through the air, but you dodge quickly 【behind a tree】.\n完整句子：[The monster] {screams|dives} {through the air|downwards|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {behind a tree|around a rock}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.__template__\n所属槽位：⟦BehindATree:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.1.cycle.1",
+    "original": "around a rock",
+    "translation": "岩石旁",
+    "stage": 1,
+    "context": "例句：[The monster] screams through the air, but you dodge quickly 【around a rock】.\n完整句子：[The monster] {screams|dives} {through the air|downwards|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {behind a tree|around a rock}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.__template__\n所属槽位：⟦BehindATree:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ tries to ⟦Slice:02⟧ you with its ⟦Wings:03⟧, but you ⟦Duck:04⟧.",
+    "translation": "⟦TheMonster:01⟧试图用⟦Slice:02⟧来⟦Wings:03⟧，但你⟦Duck:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Slice:02⟧ = {slice|swipe}\n⟦Wings:03⟧ = {wings|vicious wings}\n⟦Duck:04⟧ = {duck|step quickly aside}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "slice",
+    "translation": "翅膀",
+    "stage": 1,
+    "context": "例句：[The monster] tries to 【slice】 you with its wings, but you duck.\n完整句子：[The monster] tries to {slice|swipe} you with its {wings|vicious wings}, but you {duck|step quickly aside}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Slice:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "swipe",
+    "translation": "凶狠的双翼",
+    "stage": 1,
+    "context": "例句：[The monster] tries to 【swipe】 you with its wings, but you duck.\n完整句子：[The monster] tries to {slice|swipe} you with its {wings|vicious wings}, but you {duck|step quickly aside}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Slice:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0",
+    "original": "wings",
+    "translation": "切割你",
+    "stage": 1,
+    "context": "例句：[The monster] tries to slice you with its 【wings】, but you duck.\n完整句子：[The monster] tries to {slice|swipe} you with its {wings|vicious wings}, but you {duck|step quickly aside}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Wings:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1",
+    "original": "vicious wings",
+    "translation": "横扫你",
+    "stage": 1,
+    "context": "例句：[The monster] tries to slice you with its 【vicious wings】, but you duck.\n完整句子：[The monster] tries to {slice|swipe} you with its {wings|vicious wings}, but you {duck|step quickly aside}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Wings:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.0",
+    "original": "duck",
+    "translation": "低头闪避",
+    "stage": 1,
+    "context": "例句：[The monster] tries to slice you with its wings, but you 【duck】.\n完整句子：[The monster] tries to {slice|swipe} you with its {wings|vicious wings}, but you {duck|step quickly aside}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Duck:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1",
+    "original": "step quickly aside",
+    "translation": "迅速侧身避开",
+    "stage": 1,
+    "context": "例句：[The monster] tries to slice you with its wings, but you 【step quickly aside】.\n完整句子：[The monster] tries to {slice|swipe} you with its {wings|vicious wings}, but you {duck|step quickly aside}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Duck:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦FlapsAround:02⟧ you, threatening but not ⟦Connecting:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦FlapsAround:02⟧，虽具威胁却⟦Connecting:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦FlapsAround:02⟧ = {flaps around|circles}\n⟦Connecting:03⟧ = {connecting|landing a blow}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0",
+    "original": "flaps around",
+    "translation": "拍打翅膀绕在你周围",
+    "stage": 1,
+    "context": "例句：[The monster] 【flaps around】 you, threatening but not connecting.\n完整句子：[The monster] {flaps around|circles} you, threatening but not {connecting|landing a blow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦FlapsAround:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1",
+    "original": "circles",
+    "translation": "盘旋在你周围",
+    "stage": 1,
+    "context": "例句：[The monster] 【circles】 you, threatening but not connecting.\n完整句子：[The monster] {flaps around|circles} you, threatening but not {connecting|landing a blow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦FlapsAround:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0",
+    "original": "connecting",
+    "translation": "并未击中",
+    "stage": 1,
+    "context": "例句：[The monster] flaps around you, threatening but not 【connecting】.\n完整句子：[The monster] {flaps around|circles} you, threatening but not {connecting|landing a blow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Connecting:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1",
+    "original": "landing a blow",
+    "translation": "未能得手",
+    "stage": 1,
+    "context": "例句：[The monster] flaps around you, threatening but not 【landing a blow】.\n完整句子：[The monster] {flaps around|circles} you, threatening but not {connecting|landing a blow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Connecting:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.0.0.0.__template__",
+    "original": "You ⟦DropIntoACrouch:01⟧.  ⟦MONSTERTEXT:02⟧",
+    "translation": "你⟦DropIntoACrouch:01⟧。⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦DropIntoACrouch:01⟧ = {drop into a crouch|fall back}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0",
+    "original": "drop into a crouch",
+    "translation": "伏低身体蹲下",
+    "stage": 1,
+    "context": "例句：You 【drop into a crouch】.  [MONSTER TEXT]\n完整句子：You {drop into a crouch|fall back}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦DropIntoACrouch:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1",
+    "original": "fall back",
+    "translation": "被击退了",
+    "stage": 1,
+    "context": "例句：You 【fall back】.  [MONSTER TEXT]\n完整句子：You {drop into a crouch|fall back}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦DropIntoACrouch:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.1.0.0.__template__",
+    "original": "You stay ⟦Low:01⟧.  ⟦MONSTERTEXT:02⟧",
+    "translation": "你⟦Low:01⟧。⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Low:01⟧ = {low|crouched}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0",
+    "original": "low",
+    "translation": "压低重心",
+    "stage": 1,
+    "context": "例句：You stay 【low】.  [MONSTER TEXT]\n完整句子：You stay {low|crouched}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1",
+    "original": "crouched",
+    "translation": "伏低身体",
+    "stage": 1,
+    "context": "例句：You stay 【crouched】.  [MONSTER TEXT]\n完整句子：You stay {low|crouched}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.2.0.0.__template__",
+    "original": "You keep up your guard.  ⟦MONSTERTEXT:01⟧",
+    "translation": "你维持着你的防御。⟦MONSTERTEXT:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MONSTERTEXT:01⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.playerLines.strong.0.0",
+    "original": "You cleave the air with your sword.",
+    "translation": "你的长剑劈开空气。",
+    "stage": 1,
+    "context": "例句：【You cleave the air with your sword.】\n完整句子：You cleave the air with your sword.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.playerLines.strong.1.0",
+    "original": "You bring your blade in heavily.",
+    "translation": "你重剑劈下。",
+    "stage": 1,
+    "context": "例句：【You bring your blade in heavily.】\n完整句子：You bring your blade in heavily.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.playerLines.weak.0.0",
+    "original": "Pushing off the tree behind, you thrust forward.",
+    "translation": "你蹬了一脚身后的树干，借力猛刺向前。",
+    "stage": 1,
+    "context": "例句：【Pushing off the tree behind, you thrust forward.】\n完整句子：Pushing off the tree behind, you thrust forward.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.playerLines.weak.1.0",
+    "original": "Swinging up from a low crouch, you aim for the beast's heart!",
+    "translation": "你从低蹲姿势猛然挥剑暴起，直取野兽心脏！",
+    "stage": 1,
+    "context": "例句：【Swinging up from a low crouch, you aim for the beast's heart!】\n完整句子：Swinging up from a low crouch, you aim for the beast's heart!\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.playerLines.dodge.0.0",
+    "original": "You cut a side blow.",
+    "translation": "你侧身斩出一剑。",
+    "stage": 1,
+    "context": "例句：【You cut a side blow.】\n完整句子：You cut a side blow.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.playerLines.dodge.1.0.__template__",
+    "original": "With the flat of your blade, you aim to knock ⟦TheMonster:01⟧ out of the sky!",
+    "translation": "你用剑面猛拍，试图将⟦TheMonster:01⟧从空中拍落！",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.strong.0.0",
+    "original": ", overpowering the Bat's wings and claws.",
+    "translation": "，压制住了蝙蝠的翅膀和利爪。",
+    "stage": 1,
+    "context": "例句：【, overpowering the Bat's wings and claws.】\n完整句子：, overpowering the Bat's wings and claws.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.strong.1.0",
+    "original": ", cutting straight through the Bat's own attack.",
+    "translation": "，直接斩穿了蝙蝠的攻势。",
+    "stage": 1,
+    "context": "例句：【, cutting straight through the Bat's own attack.】\n完整句子：, cutting straight through the Bat's own attack.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.weak.0.0",
+    "original": ", catching the Bat wide open.",
+    "translation": "，抓住了蝙蝠展露弱点的时机。",
+    "stage": 1,
+    "context": "例句：【, catching the Bat wide open.】\n完整句子：, catching the Bat wide open.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.weak.1.0",
+    "original": ", almost slicing off the Bat's stinging talons.",
+    "translation": "，险些斩断蝙蝠那带刺的脚爪。",
+    "stage": 1,
+    "context": "例句：【, almost slicing off the Bat's stinging talons.】\n完整句子：, almost slicing off the Bat's stinging talons.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ tries to cover itself but is too slow.",
+    "translation": "⟦TheMonster:01⟧试图护住自己，但动作太慢了。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.dodge.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ attempts to dodge behind a tree but can't move fast enough.",
+    "translation": "⟦TheMonster:01⟧试图躲到树后，但速度不够快。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.dodge.2.0",
+    "original": "Your blade cuts through a talon.",
+    "translation": "你的剑斩断了一根利爪。",
+    "stage": 1,
+    "context": "例句：【Your blade cuts through a talon.】\n完整句子：Your blade cuts through a talon.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__",
+    "original": ", but ⟦TheMonster:01⟧ closes its tough wings.",
+    "translation": "，但⟦TheMonster:01⟧合拢了坚韧的双翼。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__",
+    "original": ", but ⟦TheMonster:01⟧ reacts, shielding itself.",
+    "translation": "，但⟦TheMonster:01⟧反应迅速，护住了自己。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.defend.2.0.__template__",
+    "original": ", but ⟦TheMonster:01⟧ dodges away into the air.",
+    "translation": "，但⟦TheMonster:01⟧闪身飞入了空中。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.formatStrings.0.0.0.__template__",
+    "original": "You wait for the creature's wide wings to open and then you strike. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "你等待那宽大的翅膀张开，随后发动攻击。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.formatStrings.0.1.0.__template__",
+    "original": "An opening appears. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "破绽出现了。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.formatStrings.0.2.0.__template__",
+    "original": "Suddenly, you dive forwards. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "突然，你向前猛扑。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.formatStrings.1.0.0.__template__",
+    "original": "Another chance follows. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "又一个机会紧随而至。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.formatStrings.1.1.0.__template__",
+    "original": "The creature is now afraid. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "这生物此刻感到了恐惧。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.strong.0.0",
+    "original": "Your own strong blow is knocked aside by those great wings.",
+    "translation": "你那强力的一击被那巨大的翅膀格挡开了。",
+    "stage": 1,
+    "context": "例句：【Your own strong blow is knocked aside by those great wings.】\n完整句子：Your own strong blow is knocked aside by those great wings.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.weak.0.0",
+    "original": "You try a cut across the bat's body, but it catches the blow with its talons.",
+    "translation": "你试图斩过蝙蝠的躯干，但它用利爪接住了这一击。",
+    "stage": 1,
+    "context": "例句：【You try a cut across the bat's body, but it catches the blow with its talons.】\n完整句子：You try a cut across the bat's body, but it catches the blow with its talons.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.dodge.0.0",
+    "original": "You try a quick stab, but the bat dodges and you miss.",
+    "translation": "你试图快速突刺，但蝙蝠闪开了，你刺了个空。",
+    "stage": 1,
+    "context": "例句：【You try a quick stab, but the bat dodges and you miss.】\n完整句子：You try a quick stab, but the bat dodges and you miss.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__",
+    "original": "⟦Raising:01⟧ your ⟦Sword:02⟧ you ⟦DefendYourself:03⟧.",
+    "translation": "⟦Raising:01⟧那⟦Sword:02⟧，⟦DefendYourself:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Raising:01⟧ = {Raising|Bringing up}\n⟦Sword:02⟧ = {sword|blade|weapon}\n⟦DefendYourself:03⟧ = {defend yourself|cover your body|ready yourself|prepare to block}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.0.cycle.0",
+    "original": "Raising",
+    "translation": "你举起",
+    "stage": 1,
+    "context": "例句：【Raising】 your sword you defend yourself.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Raising:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.0.cycle.1",
+    "original": "Bringing up",
+    "translation": "你抬起",
+    "stage": 1,
+    "context": "例句：【Bringing up】 your sword you defend yourself.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Raising:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.cycle.0",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：Raising your 【sword】 you defend yourself.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.cycle.1",
+    "original": "blade",
+    "translation": "利刃",
+    "stage": 1,
+    "context": "例句：Raising your 【blade】 you defend yourself.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.cycle.2",
+    "original": "weapon",
+    "translation": "武器",
+    "stage": 1,
+    "context": "例句：Raising your 【weapon】 you defend yourself.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.0",
+    "original": "defend yourself",
+    "translation": "进行防御",
+    "stage": 1,
+    "context": "例句：Raising your sword you 【defend yourself】.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦DefendYourself:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.1",
+    "original": "cover your body",
+    "translation": "护住身体",
+    "stage": 1,
+    "context": "例句：Raising your sword you 【cover your body】.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦DefendYourself:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.2",
+    "original": "ready yourself",
+    "translation": "做好准备",
+    "stage": 1,
+    "context": "例句：Raising your sword you 【ready yourself】.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦DefendYourself:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.3",
+    "original": "prepare to block",
+    "translation": "准备格挡",
+    "stage": 1,
+    "context": "例句：Raising your sword you 【prepare to block】.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦DefendYourself:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__",
+    "original": "You ⟦SideStep:01⟧ ⟦Quickly:02⟧, ⟦Trying:03⟧ to put ⟦TheTrees:04⟧ ⟦BetweenYouAnd:05⟧ ⟦YourEnemy:06⟧.",
+    "translation": "你⟦SideStep:01⟧⟦Quickly:02⟧，⟦Trying:03⟧让⟦TheTrees:04⟧⟦BetweenYouAnd:05⟧⟦YourEnemy:06⟧的屏障。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦SideStep:01⟧ = {side-step|move}\n⟦Quickly:02⟧ = {quickly|smartly|suddenly}\n⟦Trying:03⟧ = {trying|hoping|∅}\n⟦TheTrees:04⟧ = {the trees|a space|the roots}\n⟦BetweenYouAnd:05⟧ = {between you and|in the way of}\n⟦YourEnemy:06⟧ = {your enemy|the Bat|the monster's wings}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.1.cycle.0",
+    "original": "side-step",
+    "translation": "侧步闪避",
+    "stage": 1,
+    "context": "例句：You 【side-step】 quickly, trying to put the trees between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {the trees|a space|the roots} {between you and|in the way of} {your enemy|the Bat|the monster's wings}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦SideStep:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.1.cycle.1",
+    "original": "move",
+    "translation": "移动",
+    "stage": 1,
+    "context": "例句：You 【move】 quickly, trying to put the trees between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {the trees|a space|the roots} {between you and|in the way of} {your enemy|the Bat|the monster's wings}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦SideStep:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.cycle.0",
+    "original": "quickly",
+    "translation": "得飞快",
+    "stage": 1,
+    "context": "例句：You side-step 【quickly】, trying to put the trees between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {the trees|a space|the roots} {between you and|in the way of} {your enemy|the Bat|the monster's wings}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦Quickly:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.cycle.1",
+    "original": "smartly",
+    "translation": "得灵巧",
+    "stage": 1,
+    "context": "例句：You side-step 【smartly】, trying to put the trees between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {the trees|a space|the roots} {between you and|in the way of} {your enemy|the Bat|the monster's wings}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦Quickly:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.cycle.2",
+    "original": "suddenly",
+    "translation": "得突然",
+    "stage": 1,
+    "context": "例句：You side-step 【suddenly】, trying to put the trees between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {the trees|a space|the roots} {between you and|in the way of} {your enemy|the Bat|the monster's wings}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦Quickly:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.5.cycle.0",
+    "original": "trying",
+    "translation": "试图",
+    "stage": 1,
+    "context": "例句：You side-step quickly, 【trying】 to put the trees between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {the trees|a space|the roots} {between you and|in the way of} {your enemy|the Bat|the monster's wings}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦Trying:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.5.cycle.1",
+    "original": "hoping",
+    "translation": "希望",
+    "stage": 1,
+    "context": "例句：You side-step quickly, 【hoping】 to put the trees between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {the trees|a space|the roots} {between you and|in the way of} {your enemy|the Bat|the monster's wings}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦Trying:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.7.cycle.0",
+    "original": "the trees",
+    "translation": "树木",
+    "stage": 1,
+    "context": "例句：You side-step quickly, trying to put 【the trees】 between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {the trees|a space|the roots} {between you and|in the way of} {your enemy|the Bat|the monster's wings}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦TheTrees:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.7.cycle.1",
+    "original": "a space",
+    "translation": "一片空间",
+    "stage": 1,
+    "context": "例句：You side-step quickly, trying to put 【a space】 between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {the trees|a space|the roots} {between you and|in the way of} {your enemy|the Bat|the monster's wings}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦TheTrees:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.7.cycle.2",
+    "original": "the roots",
+    "translation": "树根",
+    "stage": 1,
+    "context": "例句：You side-step quickly, trying to put 【the roots】 between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {the trees|a space|the roots} {between you and|in the way of} {your enemy|the Bat|the monster's wings}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦TheTrees:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.9.cycle.0",
+    "original": "between you and",
+    "translation": "成为",
+    "stage": 1,
+    "context": "例句：You side-step quickly, trying to put the trees 【between you and】 your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {the trees|a space|the roots} {between you and|in the way of} {your enemy|the Bat|the monster's wings}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦BetweenYouAnd:05⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.9.cycle.1",
+    "original": "in the way of",
+    "translation": "变成",
+    "stage": 1,
+    "context": "例句：You side-step quickly, trying to put the trees 【in the way of】 your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {the trees|a space|the roots} {between you and|in the way of} {your enemy|the Bat|the monster's wings}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦BetweenYouAnd:05⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.11.cycle.0",
+    "original": "your enemy",
+    "translation": "你们之间",
+    "stage": 1,
+    "context": "例句：You side-step quickly, trying to put the trees between you and 【your enemy】.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {the trees|a space|the roots} {between you and|in the way of} {your enemy|the Bat|the monster's wings}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦YourEnemy:06⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.11.cycle.1",
+    "original": "the Bat",
+    "translation": "你和蝙蝠之间",
+    "stage": 1,
+    "context": "例句：You side-step quickly, trying to put the trees between you and 【the Bat】.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {the trees|a space|the roots} {between you and|in the way of} {your enemy|the Bat|the monster's wings}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦YourEnemy:06⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.11.cycle.2",
+    "original": "the monster's wings",
+    "translation": "你和怪物的翅膀之间",
+    "stage": 1,
+    "context": "例句：You side-step quickly, trying to put the trees between you and 【the monster's wings】.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {the trees|a space|the roots} {between you and|in the way of} {your enemy|the Bat|the monster's wings}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦YourEnemy:06⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Batters:02⟧ you with its ⟦Wings:03⟧, and its ⟦Claws:04⟧ ⟦Grasp:05⟧ at your ⟦Eyes:06⟧⟦CatchingALongBloody:07⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Batters:02⟧你，就用它那⟦Wings:03⟧，它的⟦Claws:04⟧⟦Grasp:05⟧你的⟦Eyes:06⟧⟦CatchingALongBloody:07⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Batters:02⟧ = {batters|punches|pummels}\n⟦Wings:03⟧ = {wings|flapping wings}\n⟦Claws:04⟧ = {claws|teeth|talons|jaws|nails}\n⟦Grasp:05⟧ = {grasp|are|scratch|scrape}\n⟦Eyes:06⟧ = {eyes|side|shoulder|leg|back}\n⟦CatchingALongBloody:07⟧ = {, catching a long bloody gash down your face|∅}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0",
+    "original": "batters",
+    "translation": "猛击",
+    "stage": 1,
+    "context": "例句：[The monster] 【batters】 you with its wings, and its claws grasp at your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Batters:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1",
+    "original": "punches",
+    "translation": "重击",
+    "stage": 1,
+    "context": "例句：[The monster] 【punches】 you with its wings, and its claws grasp at your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Batters:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2",
+    "original": "pummels",
+    "translation": "连续拍打",
+    "stage": 1,
+    "context": "例句：[The monster] 【pummels】 you with its wings, and its claws grasp at your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Batters:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0",
+    "original": "wings",
+    "translation": "双翅膀",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its 【wings】, and its claws grasp at your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Wings:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1",
+    "original": "flapping wings",
+    "translation": "拍动的双翼",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its 【flapping wings】, and its claws grasp at your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Wings:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0",
+    "original": "claws",
+    "translation": "爪子",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its wings, and its 【claws】 grasp at your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Claws:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.1",
+    "original": "teeth",
+    "translation": "牙齿",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its wings, and its 【teeth】 grasp at your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Claws:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.2",
+    "original": "talons",
+    "translation": "利爪",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its wings, and its 【talons】 grasp at your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Claws:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.3",
+    "original": "jaws",
+    "translation": "下颚",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its wings, and its 【jaws】 grasp at your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Claws:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.4",
+    "original": "nails",
+    "translation": "爪尖",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its wings, and its 【nails】 grasp at your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Claws:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.cycle.0",
+    "original": "grasp",
+    "translation": "缠抱",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its wings, and its claws 【grasp】 at your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Grasp:05⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.cycle.1",
+    "original": "are",
+    "translation": "逼近",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its wings, and its claws 【are】 at your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Grasp:05⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.cycle.2",
+    "original": "scratch",
+    "translation": "抓挠",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its wings, and its claws 【scratch】 at your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Grasp:05⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.cycle.3",
+    "original": "scrape",
+    "translation": "刮擦",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its wings, and its claws 【scrape】 at your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Grasp:05⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.10.cycle.0",
+    "original": "eyes",
+    "translation": "眼睛",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its wings, and its claws grasp at your 【eyes】, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Eyes:06⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.10.cycle.1",
+    "original": "side",
+    "translation": "侧腹",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its wings, and its claws grasp at your 【side】, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Eyes:06⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.10.cycle.2",
+    "original": "shoulder",
+    "translation": "肩膀",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its wings, and its claws grasp at your 【shoulder】, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Eyes:06⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.10.cycle.3",
+    "original": "leg",
+    "translation": "腿部",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its wings, and its claws grasp at your 【leg】, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Eyes:06⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.10.cycle.4",
+    "original": "back",
+    "translation": "后背",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its wings, and its claws grasp at your 【back】, catching a long bloody gash down your face.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Eyes:06⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.11.sequence.0",
+    "original": ", catching a long bloody gash down your face",
+    "translation": "，在你脸上留下一道长长的血痕。",
+    "stage": 1,
+    "context": "例句：[The monster] batters you with its wings, and its claws grasp at your eyes【, catching a long bloody gash down your face】.\n完整句子：[The monster] {batters|punches|pummels} you with its {wings|flapping wings}, and its {claws|teeth|talons|jaws|nails} {grasp|are|scratch|scrape} at your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦CatchingALongBloody:07⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Knocks:02⟧ you ⟦Backwards:03⟧ against ⟦OneOfTheTrees:04⟧. You stumble, head spinning.",
+    "translation": "⟦TheMonster:01⟧⟦Knocks:02⟧你⟦Backwards:03⟧在了⟦OneOfTheTrees:04⟧。你跌跌撞撞，头晕目眩。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Knocks:02⟧ = {knocks|sends|flings}\n⟦Backwards:03⟧ = {backwards|reeling}\n⟦OneOfTheTrees:04⟧ = {one of the trees|a tree-root|a boulder}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "knocks",
+    "translation": "撞得",
+    "stage": 1,
+    "context": "例句：[The monster] 【knocks】 you backwards against one of the trees. You stumble, head spinning.\n完整句子：[The monster] {knocks|sends|flings} you {backwards|reeling} against {one of the trees|a tree-root|a boulder}. You stumble, head spinning.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Knocks:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "sends",
+    "translation": "打得",
+    "stage": 1,
+    "context": "例句：[The monster] 【sends】 you backwards against one of the trees. You stumble, head spinning.\n完整句子：[The monster] {knocks|sends|flings} you {backwards|reeling} against {one of the trees|a tree-root|a boulder}. You stumble, head spinning.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Knocks:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.2",
+    "original": "flings",
+    "translation": "甩得",
+    "stage": 1,
+    "context": "例句：[The monster] 【flings】 you backwards against one of the trees. You stumble, head spinning.\n完整句子：[The monster] {knocks|sends|flings} you {backwards|reeling} against {one of the trees|a tree-root|a boulder}. You stumble, head spinning.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Knocks:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "backwards",
+    "translation": "向后倒",
+    "stage": 1,
+    "context": "例句：[The monster] knocks you 【backwards】 against one of the trees. You stumble, head spinning.\n完整句子：[The monster] {knocks|sends|flings} you {backwards|reeling} against {one of the trees|a tree-root|a boulder}. You stumble, head spinning.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Backwards:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1",
+    "original": "reeling",
+    "translation": "踉跄地撞",
+    "stage": 1,
+    "context": "例句：[The monster] knocks you 【reeling】 against one of the trees. You stumble, head spinning.\n完整句子：[The monster] {knocks|sends|flings} you {backwards|reeling} against {one of the trees|a tree-root|a boulder}. You stumble, head spinning.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Backwards:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.0",
+    "original": "one of the trees",
+    "translation": "一棵树上",
+    "stage": 1,
+    "context": "例句：[The monster] knocks you backwards against 【one of the trees】. You stumble, head spinning.\n完整句子：[The monster] {knocks|sends|flings} you {backwards|reeling} against {one of the trees|a tree-root|a boulder}. You stumble, head spinning.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦OneOfTheTrees:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.1",
+    "original": "a tree-root",
+    "translation": "一截树根上",
+    "stage": 1,
+    "context": "例句：[The monster] knocks you backwards against 【a tree-root】. You stumble, head spinning.\n完整句子：[The monster] {knocks|sends|flings} you {backwards|reeling} against {one of the trees|a tree-root|a boulder}. You stumble, head spinning.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦OneOfTheTrees:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.2",
+    "original": "a boulder",
+    "translation": "一块巨石上",
+    "stage": 1,
+    "context": "例句：[The monster] knocks you backwards against 【a boulder】. You stumble, head spinning.\n完整句子：[The monster] {knocks|sends|flings} you {backwards|reeling} against {one of the trees|a tree-root|a boulder}. You stumble, head spinning.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦OneOfTheTrees:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ catches you a grazing blow with its ⟦Front:02⟧ ⟦Claws:03⟧.",
+    "translation": "⟦TheMonster:01⟧用它的⟦Front:02⟧⟦Claws:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Front:02⟧ = {front|hind}\n⟦Claws:03⟧ = {claws|talons|nails}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "front",
+    "translation": "前",
+    "stage": 1,
+    "context": "例句：[The monster] catches you a grazing blow with its 【front】 claws.\n完整句子：[The monster] catches you a grazing blow with its {front|hind} {claws|talons|nails}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Front:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "hind",
+    "translation": "后",
+    "stage": 1,
+    "context": "例句：[The monster] catches you a grazing blow with its 【hind】 claws.\n完整句子：[The monster] catches you a grazing blow with its {front|hind} {claws|talons|nails}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Front:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0",
+    "original": "claws",
+    "translation": "爪擦伤了你",
+    "stage": 1,
+    "context": "例句：[The monster] catches you a grazing blow with its front 【claws】.\n完整句子：[The monster] catches you a grazing blow with its {front|hind} {claws|talons|nails}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Claws:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.1",
+    "original": "talons",
+    "translation": "部利爪擦伤了你",
+    "stage": 1,
+    "context": "例句：[The monster] catches you a grazing blow with its front 【talons】.\n完整句子：[The monster] catches you a grazing blow with its {front|hind} {claws|talons|nails}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Claws:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.2",
+    "original": "nails",
+    "translation": "部指甲擦伤了你",
+    "stage": 1,
+    "context": "例句：[The monster] catches you a grazing blow with its front 【nails】.\n完整句子：[The monster] catches you a grazing blow with its {front|hind} {claws|talons|nails}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Claws:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.0.0.0.__template__",
+    "original": "Then the creature is after your blood! ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "紧接着，这怪物就要嗜血了！⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.1.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ stays close. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦TheMonster:01⟧紧追不舍。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.1.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ hounds and baffles you with its darkness. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦TheMonster:01⟧裹挟着黑暗如影随形，让你晕头转向。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.__template__",
+    "original": "You ⟦BellowInRage:01⟧ at ⟦TheMonster:02⟧, but it ⟦DoesNoGood:03⟧. ⟦PLAYERTEXT:04⟧ ⟦MONSTERTEXT:05⟧",
+    "translation": "你⟦BellowInRage:01⟧，朝着那⟦TheMonster:02⟧，但⟦DoesNoGood:03⟧。⟦PLAYERTEXT:04⟧⟦MONSTERTEXT:05⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦BellowInRage:01⟧ = {bellow in rage|howl in frustration|cry out}\n⟦TheMonster:02⟧ = [the monster]\n⟦DoesNoGood:03⟧ = {does no good|is not afraid of you|only attacks again}\n⟦PLAYERTEXT:04⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:05⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.1.cycle.0",
+    "original": "bellow in rage",
+    "translation": "愤怒地咆哮",
+    "stage": 1,
+    "context": "例句：You 【bellow in rage】 at [the monster], but it does no good. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {bellow in rage|howl in frustration|cry out} at [the monster], but it {does no good|is not afraid of you|only attacks again}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦BellowInRage:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.1.cycle.1",
+    "original": "howl in frustration",
+    "translation": "挫败地怒吼",
+    "stage": 1,
+    "context": "例句：You 【howl in frustration】 at [the monster], but it does no good. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {bellow in rage|howl in frustration|cry out} at [the monster], but it {does no good|is not afraid of you|only attacks again}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦BellowInRage:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.1.cycle.2",
+    "original": "cry out",
+    "translation": "大喊",
+    "stage": 1,
+    "context": "例句：You 【cry out】 at [the monster], but it does no good. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {bellow in rage|howl in frustration|cry out} at [the monster], but it {does no good|is not afraid of you|only attacks again}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦BellowInRage:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.5.cycle.0",
+    "original": "does no good",
+    "translation": "这毫无用处",
+    "stage": 1,
+    "context": "例句：You bellow in rage at [the monster], but it 【does no good】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {bellow in rage|howl in frustration|cry out} at [the monster], but it {does no good|is not afraid of you|only attacks again}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦DoesNoGood:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.5.cycle.1",
+    "original": "is not afraid of you",
+    "translation": "它并不怕你",
+    "stage": 1,
+    "context": "例句：You bellow in rage at [the monster], but it 【is not afraid of you】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {bellow in rage|howl in frustration|cry out} at [the monster], but it {does no good|is not afraid of you|only attacks again}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦DoesNoGood:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.5.cycle.2",
+    "original": "only attacks again",
+    "translation": "这只会招来再次攻击",
+    "stage": 1,
+    "context": "例句：You bellow in rage at [the monster], but it 【only attacks again】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {bellow in rage|howl in frustration|cry out} at [the monster], but it {does no good|is not afraid of you|only attacks again}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦DoesNoGood:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__",
+    "original": "Blood is trickling ⟦DownYourArm:01⟧.",
+    "translation": "鲜血正⟦DownYourArm:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦DownYourArm:01⟧ = {down your arm|along your sword|over your eyes|into your boots}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "down your arm",
+    "translation": "顺着你的手臂流下",
+    "stage": 1,
+    "context": "例句：Blood is trickling 【down your arm】.\n完整句子：Blood is trickling {down your arm|along your sword|over your eyes|into your boots}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦DownYourArm:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "along your sword",
+    "translation": "沿着剑身流下",
+    "stage": 1,
+    "context": "例句：Blood is trickling 【along your sword】.\n完整句子：Blood is trickling {down your arm|along your sword|over your eyes|into your boots}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦DownYourArm:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2",
+    "original": "over your eyes",
+    "translation": "淌过眼睛",
+    "stage": 1,
+    "context": "例句：Blood is trickling 【over your eyes】.\n完整句子：Blood is trickling {down your arm|along your sword|over your eyes|into your boots}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦DownYourArm:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.3",
+    "original": "into your boots",
+    "translation": "流进靴子里",
+    "stage": 1,
+    "context": "例句：Blood is trickling 【into your boots】.\n完整句子：Blood is trickling {down your arm|along your sword|over your eyes|into your boots}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦DownYourArm:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__",
+    "original": "The ⟦Attack:01⟧ is ⟦Punishing:02⟧.",
+    "translation": "这次⟦Attack:01⟧确实⟦Punishing:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Attack:01⟧ = {attack|blow|impact|pain}\n⟦Punishing:02⟧ = {punishing|painful|severe}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0",
+    "original": "attack",
+    "translation": "攻击",
+    "stage": 1,
+    "context": "例句：The 【attack】 is punishing.\n完整句子：The {attack|blow|impact|pain} is {punishing|painful|severe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Attack:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1",
+    "original": "blow",
+    "translation": "打击",
+    "stage": 1,
+    "context": "例句：The 【blow】 is punishing.\n完整句子：The {attack|blow|impact|pain} is {punishing|painful|severe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Attack:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.2",
+    "original": "impact",
+    "translation": "冲击",
+    "stage": 1,
+    "context": "例句：The 【impact】 is punishing.\n完整句子：The {attack|blow|impact|pain} is {punishing|painful|severe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Attack:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.3",
+    "original": "pain",
+    "translation": "疼痛",
+    "stage": 1,
+    "context": "例句：The 【pain】 is punishing.\n完整句子：The {attack|blow|impact|pain} is {punishing|painful|severe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Attack:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0",
+    "original": "punishing",
+    "translation": "极其沉重",
+    "stage": 1,
+    "context": "例句：The attack is 【punishing】.\n完整句子：The {attack|blow|impact|pain} is {punishing|painful|severe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Punishing:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1",
+    "original": "painful",
+    "translation": "剧痛无比",
+    "stage": 1,
+    "context": "例句：The attack is 【painful】.\n完整句子：The {attack|blow|impact|pain} is {punishing|painful|severe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Punishing:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.2",
+    "original": "severe",
+    "translation": "极其严重",
+    "stage": 1,
+    "context": "例句：The attack is 【severe】.\n完整句子：The {attack|blow|impact|pain} is {punishing|painful|severe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Punishing:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__",
+    "original": "You ⟦Scream:01⟧ as ⟦TheCreature:02⟧ ⟦DrawsBlood:03⟧.",
+    "translation": "你⟦Scream:01⟧——⟦TheCreature:02⟧⟦DrawsBlood:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Scream:01⟧ = {scream|cry out|grimace|pant}\n⟦TheCreature:02⟧ = {the creature|the Bat|[the monster]}\n⟦DrawsBlood:03⟧ = {draws blood|gashes you|takes a piece of your flesh}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0",
+    "original": "scream",
+    "translation": "发出惨叫",
+    "stage": 1,
+    "context": "例句：You 【scream】 as the creature draws blood.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Bat|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Scream:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1",
+    "original": "cry out",
+    "translation": "痛呼一声",
+    "stage": 1,
+    "context": "例句：You 【cry out】 as the creature draws blood.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Bat|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Scream:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.2",
+    "original": "grimace",
+    "translation": "痛苦地龇牙",
+    "stage": 1,
+    "context": "例句：You 【grimace】 as the creature draws blood.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Bat|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Scream:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.3",
+    "original": "pant",
+    "translation": "不住地喘息",
+    "stage": 1,
+    "context": "例句：You 【pant】 as the creature draws blood.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Bat|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Scream:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.0",
+    "original": "the creature",
+    "translation": "那怪物",
+    "stage": 1,
+    "context": "例句：You scream as 【the creature】 draws blood.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Bat|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦TheCreature:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.1",
+    "original": "the Bat",
+    "translation": "蝙蝠",
+    "stage": 1,
+    "context": "例句：You scream as 【the Bat】 draws blood.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Bat|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦TheCreature:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.0",
+    "original": "draws blood",
+    "translation": "让你流血了",
+    "stage": 1,
+    "context": "例句：You scream as the creature 【draws blood】.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Bat|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦DrawsBlood:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.1",
+    "original": "gashes you",
+    "translation": "割伤你了",
+    "stage": 1,
+    "context": "例句：You scream as the creature 【gashes you】.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Bat|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦DrawsBlood:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.2",
+    "original": "takes a piece of your flesh",
+    "translation": "撕下了你一块肉",
+    "stage": 1,
+    "context": "例句：You scream as the creature 【takes a piece of your flesh】.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Bat|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦DrawsBlood:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Scratches:02⟧ ⟦You:03⟧⟦ButYouHaveHad:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Scratches:02⟧⟦You:03⟧⟦ButYouHaveHad:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Scratches:02⟧ = {scratches|cuts|gashes}\n⟦You:03⟧ = {you|your arm|your leg|your face}\n⟦ButYouHaveHad:04⟧ = {, but you have had worse}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.0",
+    "original": "scratches",
+    "translation": "抓伤",
+    "stage": 1,
+    "context": "例句：[The monster] 【scratches】 you, but you have had worse.\n完整句子：[The monster] {scratches|cuts|gashes} {you|your arm|your leg|your face}{, but you have had worse}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Scratches:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.1",
+    "original": "cuts",
+    "translation": "割伤",
+    "stage": 1,
+    "context": "例句：[The monster] 【cuts】 you, but you have had worse.\n完整句子：[The monster] {scratches|cuts|gashes} {you|your arm|your leg|your face}{, but you have had worse}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Scratches:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.2",
+    "original": "gashes",
+    "translation": "划破",
+    "stage": 1,
+    "context": "例句：[The monster] 【gashes】 you, but you have had worse.\n完整句子：[The monster] {scratches|cuts|gashes} {you|your arm|your leg|your face}{, but you have had worse}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Scratches:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.0",
+    "original": "you",
+    "translation": "了你",
+    "stage": 1,
+    "context": "例句：[The monster] scratches 【you】, but you have had worse.\n完整句子：[The monster] {scratches|cuts|gashes} {you|your arm|your leg|your face}{, but you have had worse}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦You:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.1",
+    "original": "your arm",
+    "translation": "了你的手臂",
+    "stage": 1,
+    "context": "例句：[The monster] scratches 【your arm】, but you have had worse.\n完整句子：[The monster] {scratches|cuts|gashes} {you|your arm|your leg|your face}{, but you have had worse}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦You:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.2",
+    "original": "your leg",
+    "translation": "了你的腿",
+    "stage": 1,
+    "context": "例句：[The monster] scratches 【your leg】, but you have had worse.\n完整句子：[The monster] {scratches|cuts|gashes} {you|your arm|your leg|your face}{, but you have had worse}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦You:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.3",
+    "original": "your face",
+    "translation": "了你的脸",
+    "stage": 1,
+    "context": "例句：[The monster] scratches 【your face】, but you have had worse.\n完整句子：[The monster] {scratches|cuts|gashes} {you|your arm|your leg|your face}{, but you have had worse}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦You:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.5.sequence.0",
+    "original": ", but you have had worse",
+    "translation": "，但这不算你受过最重的伤",
+    "stage": 1,
+    "context": "例句：[The monster] scratches you【, but you have had worse】.\n完整句子：[The monster] {scratches|cuts|gashes} {you|your arm|your leg|your face}{, but you have had worse}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦ButYouHaveHad:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.defend.0.0",
+    "original": "You escape mostly unscathed.",
+    "translation": "你逃过一劫，所幸并无大碍。",
+    "stage": 1,
+    "context": "例句：【You escape mostly unscathed.】\n完整句子：You escape mostly unscathed.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.defend.1.0",
+    "original": "You breathe a sigh of relief.",
+    "translation": "你松了一口气。",
+    "stage": 1,
+    "context": "例句：【You breathe a sigh of relief.】\n完整句子：You breathe a sigh of relief.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.defend.2.0",
+    "original": "You ready yourself for the next wave.",
+    "translation": "你准备好迎接下一波。",
+    "stage": 1,
+    "context": "例句：【You ready yourself for the next wave.】\n完整句子：You ready yourself for the next wave.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.strong.0.0",
+    "original": "You cut the monster deep in its belly.",
+    "translation": "你的剑深深切入怪物的腹部。",
+    "stage": 1,
+    "context": "例句：【You cut the monster deep in its belly.】\n完整句子：You cut the monster deep in its belly.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.strong.1.0",
+    "original": "Blood fountains down your blade.",
+    "translation": "鲜血顺着剑身喷涌而出。",
+    "stage": 1,
+    "context": "例句：【Blood fountains down your blade.】\n完整句子：Blood fountains down your blade.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Tumbles:02⟧ ⟦Backwards:03⟧ into a tree⟦InACrashOf:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Tumbles:02⟧⟦Backwards:03⟧撞在树上⟦InACrashOf:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Tumbles:02⟧ = {tumbles|falls|collapses}\n⟦Backwards:03⟧ = {backwards|∅}\n⟦InACrashOf:04⟧ = {, in a crash of branches|∅}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "tumbles",
+    "translation": "翻滚",
+    "stage": 1,
+    "context": "例句：[The monster] 【tumbles】 backwards into a tree, in a crash of branches.\n完整句子：[The monster] {tumbles|falls|collapses} {backwards|∅} into a tree{, in a crash of branches|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Tumbles:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "falls",
+    "translation": "坠落",
+    "stage": 1,
+    "context": "例句：[The monster] 【falls】 backwards into a tree, in a crash of branches.\n完整句子：[The monster] {tumbles|falls|collapses} {backwards|∅} into a tree{, in a crash of branches|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Tumbles:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2",
+    "original": "collapses",
+    "translation": "瘫倒",
+    "stage": 1,
+    "context": "例句：[The monster] 【collapses】 backwards into a tree, in a crash of branches.\n完整句子：[The monster] {tumbles|falls|collapses} {backwards|∅} into a tree{, in a crash of branches|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Tumbles:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "backwards",
+    "translation": "着向后退去，",
+    "stage": 1,
+    "context": "例句：[The monster] tumbles 【backwards】 into a tree, in a crash of branches.\n完整句子：[The monster] {tumbles|falls|collapses} {backwards|∅} into a tree{, in a crash of branches|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Backwards:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.6.cycle.0",
+    "original": ", in a crash of branches",
+    "translation": "，压断了一片树枝",
+    "stage": 1,
+    "context": "例句：[The monster] tumbles backwards into a tree【, in a crash of branches】.\n完整句子：[The monster] {tumbles|falls|collapses} {backwards|∅} into a tree{, in a crash of branches|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦InACrashOf:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ flutters in a wild panic at your blow.",
+    "translation": "⟦TheMonster:01⟧被你这一击打得惊慌失措，乱拍翅膀。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.dodge.0.0",
+    "original": "You cut a strip from its wing.",
+    "translation": "你从它的翅膀上削下一条皮膜。",
+    "stage": 1,
+    "context": "例句：【You cut a strip from its wing.】\n完整句子：You cut a strip from its wing.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.dodge.1.0",
+    "original": "You draw blood.",
+    "translation": "你见血了。",
+    "stage": 1,
+    "context": "例句：【You draw blood.】\n完整句子：You draw blood.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.dodge.2.0",
+    "original": "The creature wobbles and almost falls.",
+    "translation": "怪物摇摇晃晃，险些坠落。",
+    "stage": 1,
+    "context": "例句：【The creature wobbles and almost falls.】\n完整句子：The creature wobbles and almost falls.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__",
+    "original": "You do not harm ⟦TheMonster:01⟧.",
+    "translation": "你没能伤到⟦TheMonster:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.defend.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ escapes your blow.",
+    "translation": "⟦TheMonster:01⟧逃过了你的攻击。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.defend.2.0",
+    "original": "You are wearing it down, but only by a little.",
+    "translation": "你在一点点消耗它，但也仅此而已。",
+    "stage": 1,
+    "context": "例句：【You are wearing it down, but only by a little.】\n完整句子：You are wearing it down, but only by a little.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__",
+    "original": "The ⟦CreatureS:01⟧ eyes ⟦GlowAFierceMaddening:02⟧.",
+    "translation": "那⟦CreatureS:01⟧的双眼⟦GlowAFierceMaddening:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦CreatureS:01⟧ = {creature's|bat's}\n⟦GlowAFierceMaddening:02⟧ = {glow a fierce, maddening red|are on fire|are fixed on you}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1.cycle.0",
+    "original": "creature's",
+    "translation": "怪物",
+    "stage": 1,
+    "context": "例句：The 【creature's】 eyes glow a fierce, maddening red.\n完整句子：The {creature's|bat's} eyes {glow a fierce, maddening red|are on fire|are fixed on you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦CreatureS:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1.cycle.1",
+    "original": "bat's",
+    "translation": "蝙蝠",
+    "stage": 1,
+    "context": "例句：The 【bat's】 eyes glow a fierce, maddening red.\n完整句子：The {creature's|bat's} eyes {glow a fierce, maddening red|are on fire|are fixed on you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦CreatureS:01⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3.cycle.0",
+    "original": "glow a fierce, maddening red",
+    "translation": "闪烁着凶猛疯狂的红光",
+    "stage": 1,
+    "context": "例句：The creature's eyes 【glow a fierce, maddening red】.\n完整句子：The {creature's|bat's} eyes {glow a fierce, maddening red|are on fire|are fixed on you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦GlowAFierceMaddening:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3.cycle.1",
+    "original": "are on fire",
+    "translation": "仿佛在燃烧",
+    "stage": 1,
+    "context": "例句：The creature's eyes 【are on fire】.\n完整句子：The {creature's|bat's} eyes {glow a fierce, maddening red|are on fire|are fixed on you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦GlowAFierceMaddening:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3.cycle.2",
+    "original": "are fixed on you",
+    "translation": "死死盯着你",
+    "stage": 1,
+    "context": "例句：The creature's eyes 【are fixed on you】.\n完整句子：The {creature's|bat's} eyes {glow a fierce, maddening red|are on fire|are fixed on you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦GlowAFierceMaddening:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦FluttersUpwards:02⟧.",
+    "translation": "⟦TheMonster:01⟧⟦FluttersUpwards:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦FluttersUpwards:02⟧ = {flutters upwards|dodges higher|climbs a little}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "flutters upwards",
+    "translation": "向上飞去",
+    "stage": 1,
+    "context": "例句：[The monster] 【flutters upwards】.\n完整句子：[The monster] {flutters upwards|dodges higher|climbs a little}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦FluttersUpwards:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "dodges higher",
+    "translation": "闪避拉高",
+    "stage": 1,
+    "context": "例句：[The monster] 【dodges higher】.\n完整句子：[The monster] {flutters upwards|dodges higher|climbs a little}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦FluttersUpwards:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2",
+    "original": "climbs a little",
+    "translation": "爬升了少许",
+    "stage": 1,
+    "context": "例句：[The monster] 【climbs a little】.\n完整句子：[The monster] {flutters upwards|dodges higher|climbs a little}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦FluttersUpwards:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Flaps:02⟧ its ⟦Wings:03⟧ ⟦Threateningly:04⟧⟦ClearlyTryingToFrighten:05⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Flaps:02⟧它那⟦Wings:03⟧⟦Threateningly:04⟧⟦ClearlyTryingToFrighten:05⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Flaps:02⟧ = {flaps|ruffles}\n⟦Wings:03⟧ = {wings|sleek leathery wings}\n⟦Threateningly:04⟧ = {threateningly|intimidatingly|aggressively}\n⟦ClearlyTryingToFrighten:05⟧ = {, clearly trying to frighten you|∅}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "flaps",
+    "translation": "拍打着",
+    "stage": 1,
+    "context": "例句：[The monster] 【flaps】 its wings threateningly, clearly trying to frighten you.\n完整句子：[The monster] {flaps|ruffles} its {wings|sleek leathery wings} {threateningly|intimidatingly|aggressively}{, clearly trying to frighten you|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Flaps:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "ruffles",
+    "translation": "抖动着",
+    "stage": 1,
+    "context": "例句：[The monster] 【ruffles】 its wings threateningly, clearly trying to frighten you.\n完整句子：[The monster] {flaps|ruffles} its {wings|sleek leathery wings} {threateningly|intimidatingly|aggressively}{, clearly trying to frighten you|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Flaps:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0",
+    "original": "wings",
+    "translation": "双翼",
+    "stage": 1,
+    "context": "例句：[The monster] flaps its 【wings】 threateningly, clearly trying to frighten you.\n完整句子：[The monster] {flaps|ruffles} its {wings|sleek leathery wings} {threateningly|intimidatingly|aggressively}{, clearly trying to frighten you|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Wings:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1",
+    "original": "sleek leathery wings",
+    "translation": "光滑的皮质翅膀",
+    "stage": 1,
+    "context": "例句：[The monster] flaps its 【sleek leathery wings】 threateningly, clearly trying to frighten you.\n完整句子：[The monster] {flaps|ruffles} its {wings|sleek leathery wings} {threateningly|intimidatingly|aggressively}{, clearly trying to frighten you|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Wings:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.0",
+    "original": "threateningly",
+    "translation": "，姿态充满了威胁",
+    "stage": 1,
+    "context": "例句：[The monster] flaps its wings 【threateningly】, clearly trying to frighten you.\n完整句子：[The monster] {flaps|ruffles} its {wings|sleek leathery wings} {threateningly|intimidatingly|aggressively}{, clearly trying to frighten you|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Threateningly:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.1",
+    "original": "intimidatingly",
+    "translation": "，显得咄咄逼人",
+    "stage": 1,
+    "context": "例句：[The monster] flaps its wings 【intimidatingly】, clearly trying to frighten you.\n完整句子：[The monster] {flaps|ruffles} its {wings|sleek leathery wings} {threateningly|intimidatingly|aggressively}{, clearly trying to frighten you|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Threateningly:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.2",
+    "original": "aggressively",
+    "translation": "，极具攻击性",
+    "stage": 1,
+    "context": "例句：[The monster] flaps its wings 【aggressively】, clearly trying to frighten you.\n完整句子：[The monster] {flaps|ruffles} its {wings|sleek leathery wings} {threateningly|intimidatingly|aggressively}{, clearly trying to frighten you|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Threateningly:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7.sequence.0",
+    "original": ", clearly trying to frighten you",
+    "translation": "，显然是想吓唬你",
+    "stage": 1,
+    "context": "例句：[The monster] flaps its wings threateningly【, clearly trying to frighten you】.\n完整句子：[The monster] {flaps|ruffles} its {wings|sleek leathery wings} {threateningly|intimidatingly|aggressively}{, clearly trying to frighten you|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦ClearlyTryingToFrighten:05⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Drops:02⟧ to the ⟦Ground:03⟧⟦WingsFolded:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Drops:02⟧到⟦Ground:03⟧⟦WingsFolded:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Drops:02⟧ = {drops|flutters|drifts|flaps}\n⟦Ground:03⟧ = {ground|earth|forest floor}\n⟦WingsFolded:04⟧ = {, wings folded|∅}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0",
+    "original": "drops",
+    "translation": "降落",
+    "stage": 1,
+    "context": "例句：[The monster] 【drops】 to the ground, wings folded.\n完整句子：[The monster] {drops|flutters|drifts|flaps} to the {ground|earth|forest floor}{, wings folded|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Drops:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1",
+    "original": "flutters",
+    "translation": "飘落",
+    "stage": 1,
+    "context": "例句：[The monster] 【flutters】 to the ground, wings folded.\n完整句子：[The monster] {drops|flutters|drifts|flaps} to the {ground|earth|forest floor}{, wings folded|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Drops:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2",
+    "original": "drifts",
+    "translation": "滑翔",
+    "stage": 1,
+    "context": "例句：[The monster] 【drifts】 to the ground, wings folded.\n完整句子：[The monster] {drops|flutters|drifts|flaps} to the {ground|earth|forest floor}{, wings folded|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Drops:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.3",
+    "original": "flaps",
+    "translation": "扑腾",
+    "stage": 1,
+    "context": "例句：[The monster] 【flaps】 to the ground, wings folded.\n完整句子：[The monster] {drops|flutters|drifts|flaps} to the {ground|earth|forest floor}{, wings folded|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Drops:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0",
+    "original": "ground",
+    "translation": "地面上",
+    "stage": 1,
+    "context": "例句：[The monster] drops to the 【ground】, wings folded.\n完整句子：[The monster] {drops|flutters|drifts|flaps} to the {ground|earth|forest floor}{, wings folded|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Ground:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1",
+    "original": "earth",
+    "translation": "泥土上",
+    "stage": 1,
+    "context": "例句：[The monster] drops to the 【earth】, wings folded.\n完整句子：[The monster] {drops|flutters|drifts|flaps} to the {ground|earth|forest floor}{, wings folded|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Ground:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.2",
+    "original": "forest floor",
+    "translation": "林地上",
+    "stage": 1,
+    "context": "例句：[The monster] drops to the 【forest floor】, wings folded.\n完整句子：[The monster] {drops|flutters|drifts|flaps} to the {ground|earth|forest floor}{, wings folded|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Ground:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5.cycle.0",
+    "original": ", wings folded",
+    "translation": "，收起了翅膀",
+    "stage": 1,
+    "context": "例句：[The monster] drops to the ground【, wings folded】.\n完整句子：[The monster] {drops|flutters|drifts|flaps} to the {ground|earth|forest floor}{, wings folded|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦WingsFolded:04⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ stays ⟦CloseTo:02⟧ the ⟦ForestFloor:03⟧.",
+    "translation": "⟦TheMonster:01⟧就⟦CloseTo:02⟧在⟦ForestFloor:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦CloseTo:02⟧ = {close to|near|just above}\n⟦ForestFloor:03⟧ = {forest floor|ground}"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0",
+    "original": "close to",
+    "translation": "贴近",
+    "stage": 1,
+    "context": "例句：[The monster] stays 【close to】 the forest floor.\n完整句子：[The monster] stays {close to|near|just above} the {forest floor|ground}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦CloseTo:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1",
+    "original": "near",
+    "translation": "靠近",
+    "stage": 1,
+    "context": "例句：[The monster] stays 【near】 the forest floor.\n完整句子：[The monster] stays {close to|near|just above} the {forest floor|ground}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦CloseTo:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.2",
+    "original": "just above",
+    "translation": "悬停",
+    "stage": 1,
+    "context": "例句：[The monster] stays 【just above】 the forest floor.\n完整句子：[The monster] stays {close to|near|just above} the {forest floor|ground}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦CloseTo:02⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4.cycle.0",
+    "original": "forest floor",
+    "translation": "林地上方",
+    "stage": 1,
+    "context": "例句：[The monster] stays close to the 【forest floor】.\n完整句子：[The monster] stays {close to|near|just above} the {forest floor|ground}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦ForestFloor:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4.cycle.1",
+    "original": "ground",
+    "translation": "地面上方",
+    "stage": 1,
+    "context": "例句：[The monster] stays close to the 【ground】.\n完整句子：[The monster] stays {close to|near|just above} the {forest floor|ground}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦ForestFloor:03⟧"
+  }
+]

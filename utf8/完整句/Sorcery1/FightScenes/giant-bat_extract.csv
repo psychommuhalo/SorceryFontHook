@@ -1,0 +1,267 @@
+﻿Sorcery1.giant-bat.weakeningText.enemyWeak,The bat is flying erratically now.,那蝙蝠飞得忽左忽右，毫无章法。
+Sorcery1.giant-bat.weakeningText.playerWeak,You were tired before you lay down - now you are almost spent.,你躺下休息前便已疲惫不堪——此刻更是几乎筋疲力尽。
+Sorcery1.giant-bat.failingText.enemyFailing,[The monster] can barely stay in the air.,蝙蝠已几乎无法停留在空中。
+Sorcery1.giant-bat.failingText.playerFailing,You are exhausted. This night feels like it will go on forever.,你已筋疲力尽。这漫漫长夜仿佛永无尽头。
+Sorcery1.giant-bat.endText.victorious,"The bat falls to the ground, and the light in its eyes goes dark.",蝙蝠坠落在地，眼中的光芒熄灭了。
+Sorcery1.giant-bat.endText.defeated,You collapse. The last thing you feel are thirty razor-sharp teeth at your neck…,你瘫倒在地。最后的知觉，是三十颗剃刀般的利齿咬穿了你的脖颈……
+Sorcery1.giant-bat.situationContent.opening.plays.playerLines.strong.0.0,"You swing out wildly, hoping to chop it from the sky.",你胡乱挥舞武器，试图将它从空中斩落。
+Sorcery1.giant-bat.situationContent.opening.plays.playerLines.weak.0.0,"You slash out at the creature, hoping to cut off its wings.",你挥剑猛斩那怪物，企图斩断它的双翼。
+Sorcery1.giant-bat.situationContent.opening.plays.playerLines.dodge.0.0,"You keep your guard high, stabbing out.",你架起武器严密防守，伺机刺出一剑。
+Sorcery1.giant-bat.situationContent.opening.plays.playerLines.defend.0.0,"You drop into a defensive crouch, covering your head.",你立刻下蹲采取防御姿态，护住头部。
+Sorcery1.giant-bat.situationContent.opening.plays.monsterLines.strong.0.0,", as the bat comes for you with claws and gnashing teeth.",，蝙蝠张牙舞爪地向你扑来。
+Sorcery1.giant-bat.situationContent.opening.plays.monsterLines.weak.0.0,", as the bat slashes at you with its razor-sharp wings.",，蝙蝠用剃刀般锋利的翅膀横扫而来。
+Sorcery1.giant-bat.situationContent.opening.plays.monsterLines.dodge.0.0,", as the bat dodges back, cutting with the hooks on its wingtips.",，蝙蝠向后闪避，同时用翼尖的钩爪划向你。
+Sorcery1.giant-bat.situationContent.opening.plays.monsterLines.defend.0.0,", as the bat flutters back out of reach.",，蝙蝠拍打翅膀，退到了攻击范围之外。
+Sorcery1.giant-bat.situationContent.opening.formatStrings.0.0.0.0,"The Bat's great wings buffet at your face, making it hard to see. ",蝙蝠巨大的翅膀扑打在你脸上，遮蔽了视线。
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.strong.0.0.1," comes at you furiously, but you push the blow away.",狂暴地向你扑来，但你格挡开了攻击。
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,screams,发出尖啸，
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,dives,开始俯冲，
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0,through the air,划破长空
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1,downwards,直冲而下
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.2,towards you,径直朝你而来
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.5,", but you ",，但你
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.0.cycle.0,repel it,将其逼退
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.0.cycle.1,knock it aside,将它撞向一侧
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.1, with your ,，
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.2.cycle.0,blade,用手中的利刃
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.2.cycle.1,sword,用手中的长剑
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.0,dodge quickly ,快速闪避到
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.1.cycle.0,behind a tree,树后
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.1.cycle.1,around a rock,岩石旁
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.7,.,。
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1, tries to ,试图用
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,slice,翅膀
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,swipe,凶狠的双翼
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3, you with its ,来
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,wings,切割你
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,vicious wings,横扫你
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5,", but you ",，但你
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.0,duck,低头闪避
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1,step quickly aside,迅速侧身避开
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7,.,。
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0,flaps around,拍打翅膀绕在你周围
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1,circles,盘旋在你周围
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.3," you, threatening but not ",，虽具威胁却
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0,connecting,并未击中
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1,landing a blow,未能得手
+Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.5,.,。
+Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.0.0.0.0,You ,你
+Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,drop into a crouch,伏低身体蹲下
+Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,fall back,被击退了
+Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.0.0.0.2,.  ,。
+Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.1.0.0.0,You stay ,你
+Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,low,压低重心
+Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,crouched,伏低身体
+Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.1.0.0.2,.  ,。
+Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.2.0.0.0,You keep up your guard.  ,你维持着你的防御。
+Sorcery1.giant-bat.situationContent.playerLeads.plays.playerLines.strong.0.0,You cleave the air with your sword.,你的长剑劈开空气。
+Sorcery1.giant-bat.situationContent.playerLeads.plays.playerLines.strong.1.0,You bring your blade in heavily.,你重剑劈下。
+Sorcery1.giant-bat.situationContent.playerLeads.plays.playerLines.weak.0.0,"Pushing off the tree behind, you thrust forward.",你蹬了一脚身后的树干，借力猛刺向前。
+Sorcery1.giant-bat.situationContent.playerLeads.plays.playerLines.weak.1.0,"Swinging up from a low crouch, you aim for the beast's heart!",你从低蹲姿势猛然挥剑暴起，直取野兽心脏！
+Sorcery1.giant-bat.situationContent.playerLeads.plays.playerLines.dodge.0.0,You cut a side blow.,你侧身斩出一剑。
+Sorcery1.giant-bat.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,"With the flat of your blade, you aim to knock ",你用剑面猛拍，试图将
+Sorcery1.giant-bat.situationContent.playerLeads.plays.playerLines.dodge.1.0.2, out of the sky!,从空中拍落！
+Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.strong.0.0,", overpowering the Bat's wings and claws.",，压制住了蝙蝠的翅膀和利爪。
+Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.strong.1.0,", cutting straight through the Bat's own attack.",，直接斩穿了蝙蝠的攻势。
+Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.weak.0.0,", catching the Bat wide open.",，抓住了蝙蝠展露弱点的时机。
+Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.weak.1.0,", almost slicing off the Bat's stinging talons.",，险些斩断蝙蝠那带刺的脚爪。
+Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1, tries to cover itself but is too slow.,试图护住自己，但动作太慢了。
+Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.dodge.1.0.1, attempts to dodge behind a tree but can't move fast enough.,试图躲到树后，但速度不够快。
+Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.dodge.2.0,Your blade cuts through a talon.,你的剑斩断了一根利爪。
+Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,", but ",，但
+Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.defend.0.0.2, closes its tough wings.,合拢了坚韧的双翼。
+Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.defend.1.0.0,", but ",，但
+Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.defend.1.0.2," reacts, shielding itself.",反应迅速，护住了自己。
+Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.defend.2.0.0,", but ",，但
+Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.defend.2.0.2, dodges away into the air.,闪身飞入了空中。
+Sorcery1.giant-bat.situationContent.playerLeads.formatStrings.0.0.0.0,You wait for the creature's wide wings to open and then you strike. ,你等待那宽大的翅膀张开，随后发动攻击。
+Sorcery1.giant-bat.situationContent.playerLeads.formatStrings.0.1.0.0,An opening appears. ,破绽出现了。
+Sorcery1.giant-bat.situationContent.playerLeads.formatStrings.0.2.0.0,"Suddenly, you dive forwards. ",突然，你向前猛扑。
+Sorcery1.giant-bat.situationContent.playerLeads.formatStrings.1.0.0.0,Another chance follows. ,又一个机会紧随而至。
+Sorcery1.giant-bat.situationContent.playerLeads.formatStrings.1.1.0.0,The creature is now afraid. ,这生物此刻感到了恐惧。
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.strong.0.0,Your own strong blow is knocked aside by those great wings.,你那强力的一击被那巨大的翅膀格挡开了。
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.weak.0.0,"You try a cut across the bat's body, but it catches the blow with its talons.",你试图斩过蝙蝠的躯干，但它用利爪接住了这一击。
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.dodge.0.0,"You try a quick stab, but the bat dodges and you miss.",你试图快速突刺，但蝙蝠闪开了，你刺了个空。
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.0.cycle.0,Raising,你举起
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.0.cycle.1,Bringing up,你抬起
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.1, your ,那
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.cycle.0,sword,长剑
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.cycle.1,blade,利刃
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.cycle.2,weapon,武器
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.3, you ,，
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.0,defend yourself,进行防御
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.1,cover your body,护住身体
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.2,ready yourself,做好准备
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.3,prepare to block,准备格挡
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.5,.,。
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.0,You ,你
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.1.cycle.0,side-step,侧步闪避
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.1.cycle.1,move,移动
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.cycle.0,quickly,得飞快
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.cycle.1,smartly,得灵巧
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.cycle.2,suddenly,得突然
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.4,", ",，
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.5.cycle.0,trying,试图
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.5.cycle.1,hoping,希望
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.6, to put ,让
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.7.cycle.0,the trees,树木
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.7.cycle.1,a space,一片空间
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.7.cycle.2,the roots,树根
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.9.cycle.0,between you and,成为
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.9.cycle.1,in the way of,变成
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.11.cycle.0,your enemy,你们之间
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.11.cycle.1,the Bat,你和蝙蝠之间
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.11.cycle.2,the monster's wings,你和怪物的翅膀之间
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.12,.,的屏障。
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0,batters,猛击
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1,punches,重击
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2,pummels,连续拍打
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3, you with its ,你，就用它那
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0,wings,双翅膀
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1,flapping wings,拍动的双翼
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5,", and its ",，它的
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0,claws,爪子
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.1,teeth,牙齿
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.2,talons,利爪
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.3,jaws,下颚
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.4,nails,爪尖
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.cycle.0,grasp,缠抱
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.cycle.1,are,逼近
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.cycle.2,scratch,抓挠
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.cycle.3,scrape,刮擦
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.9, at your ,你的
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.10.cycle.0,eyes,眼睛
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.10.cycle.1,side,侧腹
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.10.cycle.2,shoulder,肩膀
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.10.cycle.3,leg,腿部
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.10.cycle.4,back,后背
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.11.sequence.0,", catching a long bloody gash down your face",，在你脸上留下一道长长的血痕。
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.12,.,。
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,knocks,撞得
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,sends,打得
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.2,flings,甩得
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3, you ,你
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0,backwards,向后倒
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1,reeling,踉跄地撞
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5, against ,在了
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.0,one of the trees,一棵树上
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.1,a tree-root,一截树根上
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.2,a boulder,一块巨石上
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7,". You stumble, head spinning.",。你跌跌撞撞，头晕目眩。
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1, catches you a grazing blow with its ,用它的
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0,front,前
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1,hind,后
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0,claws,爪擦伤了你
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.1,talons,部利爪擦伤了你
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.2,nails,部指甲擦伤了你
+Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.0.0.0.0,Then the creature is after your blood! ,紧接着，这怪物就要嗜血了！
+Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.1.0.0.1, stays close. ,紧追不舍。
+Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.1.1.0.1, hounds and baffles you with its darkness. ,裹挟着黑暗如影随形，让你晕头转向。
+Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.0,You ,你
+Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.1.cycle.0,bellow in rage,愤怒地咆哮
+Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.1.cycle.1,howl in frustration,挫败地怒吼
+Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.1.cycle.2,cry out,大喊
+Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.2, at ,，朝着那
+Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.4,", but it ",，但
+Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.5.cycle.0,does no good,这毫无用处
+Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.5.cycle.1,is not afraid of you,它并不怕你
+Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.5.cycle.2,only attacks again,这只会招来再次攻击
+Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.6,. ,。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.0,Blood is trickling ,鲜血正
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0,down your arm,顺着你的手臂流下
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1,along your sword,沿着剑身流下
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2,over your eyes,淌过眼睛
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.3,into your boots,流进靴子里
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.2,.,。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.0,The ,这次
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0,attack,攻击
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1,blow,打击
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.2,impact,冲击
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.3,pain,疼痛
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.2, is ,确实
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0,punishing,极其沉重
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1,painful,剧痛无比
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.2,severe,极其严重
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.4,.,。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.0,You ,你
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,scream,发出惨叫
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,cry out,痛呼一声
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.2,grimace,痛苦地龇牙
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.3,pant,不住地喘息
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.2, as ,——
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.0,the creature,那怪物
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.1,the Bat,蝙蝠
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.0,draws blood,让你流血了
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.1,gashes you,割伤你了
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.2,takes a piece of your flesh,撕下了你一块肉
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.6,.,。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.0,scratches,抓伤
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.1,cuts,割伤
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.2,gashes,划破
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.0,you,了你
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.1,your arm,了你的手臂
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.2,your leg,了你的腿
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.3,your face,了你的脸
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.5.sequence.0,", but you have had worse",，但这不算你受过最重的伤
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.6,.,。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.defend.0.0,You escape mostly unscathed.,你逃过一劫，所幸并无大碍。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.defend.1.0,You breathe a sigh of relief.,你松了一口气。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.defend.2.0,You ready yourself for the next wave.,你准备好迎接下一波。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.strong.0.0,You cut the monster deep in its belly.,你的剑深深切入怪物的腹部。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.strong.1.0,Blood fountains down your blade.,鲜血顺着剑身喷涌而出。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,tumbles,翻滚
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,falls,坠落
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2,collapses,瘫倒
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.0,backwards,着向后退去，
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.5, into a tree,撞在树上
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.6.cycle.0,", in a crash of branches",，压断了一片树枝
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.7,.,。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.1.0.1, flutters in a wild panic at your blow.,被你这一击打得惊慌失措，乱拍翅膀。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.dodge.0.0,You cut a strip from its wing.,你从它的翅膀上削下一条皮膜。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.dodge.1.0,You draw blood.,你见血了。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.dodge.2.0,The creature wobbles and almost falls.,怪物摇摇晃晃，险些坠落。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.defend.0.0.0,You do not harm ,你没能伤到
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.defend.0.0.2,.,。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.defend.1.0.1, escapes your blow.,逃过了你的攻击。
+Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.defend.2.0,"You are wearing it down, but only by a little.",你在一点点消耗它，但也仅此而已。
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0,The ,那
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1.cycle.0,creature's,怪物
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1.cycle.1,bat's,蝙蝠
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2, eyes ,的双眼
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3.cycle.0,"glow a fierce, maddening red",闪烁着凶猛疯狂的红光
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3.cycle.1,are on fire,仿佛在燃烧
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3.cycle.2,are fixed on you,死死盯着你
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4,.,。
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,flutters upwards,向上飞去
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,dodges higher,闪避拉高
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,climbs a little,爬升了少许
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3,.,。
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,flaps,拍打着
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,ruffles,抖动着
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3, its ,它那
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0,wings,双翼
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1,sleek leathery wings,光滑的皮质翅膀
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.0,threateningly,，姿态充满了威胁
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.1,intimidatingly,，显得咄咄逼人
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.2,aggressively,，极具攻击性
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7.sequence.0,", clearly trying to frighten you",，显然是想吓唬你
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.8,.,。
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,drops,降落
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,flutters,飘落
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2,drifts,滑翔
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.3,flaps,扑腾
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3, to the ,到
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0,ground,地面上
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1,earth,泥土上
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.2,forest floor,林地上
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5.cycle.0,", wings folded",，收起了翅膀
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6,.,。
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1, stays ,就
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0,close to,贴近
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1,near,靠近
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.2,just above,悬停
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3, the ,在
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4.cycle.0,forest floor,林地上方
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4.cycle.1,ground,地面上方
+Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.5,.,。

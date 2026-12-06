@@ -1,0 +1,369 @@
+﻿Sorcery2.thug.weakeningText.enemyWeak,The Thug can barely find his balance.
+Sorcery2.thug.weakeningText.playerWeak,This little fight is weakening you.
+Sorcery2.thug.failingText.enemyFailing,The Thug is limping now and cursing with fear.
+Sorcery2.thug.failingText.playerFailing,You cannot take much more of this harrying.
+Sorcery2.thug.endText.victorious,"Your strike is more than the Thug can take. He strikes the ground, quite dead."
+Sorcery2.thug.endText.defeated,"The Thug's blow lands deep in the side of your neck. You hear his cry - surprise, delight, alarm - as you fall to the ground, dead…"
+Sorcery2.thug.situationContent.opening.plays.playerLines.strong.0.0.0,You raise your own sword for a brutal attack 
+Sorcery2.thug.situationContent.opening.plays.playerLines.strong.0.0.1.then,and knock him to the grass.
+Sorcery2.thug.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.then,", but there is real strength behind his flailing!"
+Sorcery2.thug.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.else.0.then,. The clash is mighty!
+Sorcery2.thug.situationContent.opening.plays.playerLines.strong.0.0.1.else.0.else.0.else,", and crash against his defences."
+Sorcery2.thug.situationContent.opening.plays.playerLines.weak.0.0.0,"You swing hard with your sword, aiming to cut him down in a stroke. "
+Sorcery2.thug.situationContent.opening.plays.playerLines.weak.0.0.1.then,But you are overpowered!
+Sorcery2.thug.situationContent.opening.plays.playerLines.weak.0.0.2.then,Your two blades crash together!
+Sorcery2.thug.situationContent.opening.plays.playerLines.weak.0.0.3.then,Your blade slices deep.
+Sorcery2.thug.situationContent.opening.plays.playerLines.dodge.0.0.0,"You dodge away quickly, positioning yourself on the other side of a rocky outcrop. "
+Sorcery2.thug.situationContent.opening.plays.playerLines.dodge.0.0.1.then,"But his stabbing strike is stronger than expected, and cuts you!"
+Sorcery2.thug.situationContent.opening.plays.playerLines.dodge.0.0.2.then,"Your blades meet, then part once more."
+Sorcery2.thug.situationContent.opening.plays.playerLines.dodge.0.0.3.then,Your blade wounds him lightly.
+Sorcery2.thug.situationContent.opening.plays.playerLines.defend.0.0,"You gather your wits, and drop into a defensive crouch."
+Sorcery2.thug.situationContent.opening.plays.monsterLines.strong.0.0,"The Thug is perhaps crazy: he screams wildly, as he hurtles forward!"
+Sorcery2.thug.situationContent.opening.plays.monsterLines.weak.0.0,"The Thug comes at you, slashing wildly!"
+Sorcery2.thug.situationContent.opening.plays.monsterLines.dodge.0.0,"The Thug is shivering, and almost drops his little knife in fear. He comes at you, as nervous as boy."
+Sorcery2.thug.situationContent.opening.plays.monsterLines.defend.0.0,The Thug cowers behind his stubby little blade.
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.strong.0.0.1, tries to 
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0,batter you down
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1,stab you
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.0,", but you turn his blow aside"
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.1,. You parry smartly
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.strong.0.0.4,.
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.strong.1.0.0,", as "
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.strong.1.0.2, comes at you 
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.0,wildly
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.1,forcefully
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.strong.1.0.3.cycle.2,screaming and shouting
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.strong.1.0.4,. You 
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.strong.1.0.5.cycle.0,rebuff him
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.strong.1.0.5.cycle.1,knock him back
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.strong.1.0.6,.
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.weak.0.0.0,", as "
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.weak.0.0.2, swings with great force. You parry in a flash of sparks!
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.weak.1.0.0,", as "
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.weak.1.0.2, tries to run you through. You turn his blow aside.
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,", as "
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2, makes a light attack. You knock it away.
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.dodge.1.0.0,", and knock "
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.dodge.1.0.1.cycle.0,away
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.dodge.1.0.1.cycle.1,aside
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.dodge.1.0.4, light attack.
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.defend.0.0.1, circles around you
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.sequence.0,", and almost trips over his an outcrop of stone"
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.defend.0.0.3,.
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.defend.1.0.1, cowers behind his tiny blade.
+Sorcery2.thug.situationContent.playerDefends.plays.monsterLines.defend.2.0.1," covers himself, looking over his shoulder to see if he can run."
+Sorcery2.thug.situationContent.playerDefends.formatStrings.0.0.0.0,You 
+Sorcery2.thug.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,drop
+Sorcery2.thug.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,shift
+Sorcery2.thug.situationContent.playerDefends.formatStrings.0.0.0.2, into a 
+Sorcery2.thug.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.0,defensive stance
+Sorcery2.thug.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.1,crouch
+Sorcery2.thug.situationContent.playerDefends.formatStrings.0.0.0.4,.  
+Sorcery2.thug.situationContent.playerDefends.formatStrings.0.1.0.0,You drop back. 
+Sorcery2.thug.situationContent.playerDefends.formatStrings.1.0.0.0,You 
+Sorcery2.thug.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,keep
+Sorcery2.thug.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,hold
+Sorcery2.thug.situationContent.playerDefends.formatStrings.1.0.0.2, your 
+Sorcery2.thug.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0,guard
+Sorcery2.thug.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.1,blade
+Sorcery2.thug.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.2,sword
+Sorcery2.thug.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.0,high
+Sorcery2.thug.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.1,up
+Sorcery2.thug.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.2,raised
+Sorcery2.thug.situationContent.playerDefends.formatStrings.1.0.0.5.cycle.3,at the ready
+Sorcery2.thug.situationContent.playerDefends.formatStrings.1.0.0.6,.  
+Sorcery2.thug.situationContent.playerDefends.formatStrings.2.0.0.0,You watch him fiercely. 
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.0.0.0,", "
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,swinging
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,striking
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.0.0.2, with 
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0,expert precision and all of your strength
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1,terrible might
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.0.0.4,.
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.1.0.0,", and "
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.0,rear
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.1,draw
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.1.0.2, back and bring your 
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.0,sword
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.1,blade
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.1.0.5.cycle.0,down on
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.1.0.5.cycle.1,swinging across
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.1.0.6, his 
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.1.0.7.cycle.0,head
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.1.0.7.cycle.1,chest
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.strong.1.0.8,.
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.0,"You climb an outcrop and leap foward, lashing out with your sword as you land"
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.1,You lash out with your blade
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.weak.0.0.1,.
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.weak.1.0.0,You thrust
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.0,", making swift progress across the dirt towards him"
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.1,forwards
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.weak.1.0.2,.
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.weak.2.0.0,You 
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.weak.2.0.1.cycle.0,harry
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.weak.2.0.1.cycle.1,worry
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.weak.2.0.2, him with your blade.
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.sequence.0,"Reaching down, you toss a handful of dust into his eyes, and"
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.sequence.1,You
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.dodge.0.0.1, cut him as he 
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.0,staggers
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.1,tries to turn
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.2,stumbles over his feet
+Sorcery2.thug.situationContent.playerLeads.plays.playerLines.dodge.0.0.3,.
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,His own 
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,swing
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,blow
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.strong.0.0.2, is knocked away.
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.strong.1.0,His scream of rage turns to a cry of pain as your blow lands.
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.strong.2.0,Your blade lands with a sickening crunch.
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.strong.3.0,He screams out as your blow connects.
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.weak.0.0,His own half-hearted blow is knocked away.
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.weak.1.0,You catch him beneath his own raised blade.
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.weak.2.0,You knock him off-balance and he staggers back up the hillside.
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,He 
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.0,"thinks better of his own attack, and defends instead."
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.sequence.1,defends in a panic.
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.dodge.1.0,"He tries to cut you, but you have all the momentum of the fight."
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.dodge.2.0,You cut across his stumpy blade.
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.defend.0.0,He raises his sword quickly to defend himself.
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.defend.1.0,He yelps as he brings up his sword.
+Sorcery2.thug.situationContent.playerLeads.plays.monsterLines.defend.2.0,"He parries, with his eyes shut in fear!"
+Sorcery2.thug.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0,"He looks over his shoulder, and"
+Sorcery2.thug.situationContent.playerLeads.formatStrings.0.0.0.1, you seize the moment to strike. 
+Sorcery2.thug.situationContent.playerLeads.formatStrings.0.1.0.0,You spy an opening and go on the attack. 
+Sorcery2.thug.situationContent.playerLeads.formatStrings.1.0.0.0,You keep up the pressure. 
+Sorcery2.thug.situationContent.playerLeads.formatStrings.1.1.0.0,You batter at his blade. 
+Sorcery2.thug.situationContent.playerLeads.formatStrings.1.2.0.0,You are easily the better swordsman. 
+Sorcery2.thug.situationContent.playerLeads.formatStrings.1.3.0.0,The fight will be yours. 
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,", as you "
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,try
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,attempt
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.2,move
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.strong.0.0.2, to 
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,cut him down
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,chop him in two
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,simply overpower him
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.3,overwhelm him
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.0,with a strong swipe
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.2,with brute force
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.4,with sheer strength
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,.
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,", as you "
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,slice
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1,swing
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, your 
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.0,blade
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.cycle.1,sword
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.0,around in a wide arc
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.1,across your body
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.2,low
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.weak.0.0.6,", leaving yourself "
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.cycle.0,open
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.cycle.1,exposed
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.weak.0.0.7.cycle.2,vulnerable
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.weak.0.0.8,.
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You try a 
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,fast
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,quick
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2,light
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0,attack
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1,jab
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.2,cut
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,", "
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.0,keeping yourself as much covered as you can
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.1,covering yourself
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.2,moving your feet nimbly
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.3,darting into his exposed left side
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6,.
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0,You stab 
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0,quickly
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1,rapidly
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.2,quickly
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.2,", then "
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0,snatch
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1,whip
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.2,draw
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.3,pull
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4, your 
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.0,sword
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.1,blade
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.2,guard
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.6, back 
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.0.0,close
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.0.1.sequence.0, to cover your body
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.1,to your body
+Sorcery2.thug.situationContent.monsterLeads.plays.playerLines.dodge.1.0.8,.
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0,roars like a lion
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1,screams crazily
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3, in reply and 
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0,swings
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1,goes
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5, for your 
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0,neck
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.1,legs
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.2,sword-arm
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7,! 
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2.cycle.0,rushes you crazily
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2.cycle.1,tumbles forward in a wild rush
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3,.
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.strong.2.0.1, hurls himself into the air and down onto you.
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,stabs
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,lashes
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3, out 
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0,violently
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1,wildly
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5,.
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.1.0.1, fights 
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.1.0.2.cycle.0,wildly
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.1.0.2.cycle.1,madly
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3,", like a "
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.cycle.0,caged beast
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.cycle.1,injured animal
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.1.0.5,.
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.2.0.2.cycle.0,holds
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.2.0.2.cycle.1,wields
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.2.0.3, his weapon like a 
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.2.0.4.cycle.0,meat-cleaver
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.2.0.4.cycle.1,butcher's boy
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.2.0.6.sequence.0,and attempts to take you to pieces
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.weak.2.0.7,.
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0,stabs
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1,jabs
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3, quickly. 
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1, own 
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.0,attack
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.1,swing
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.2,blow
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3, is 
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.0,feeble
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.1,weak
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5,", but "
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.0,stinging
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1,waspish
+Sorcery2.thug.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7,.
+Sorcery2.thug.situationContent.monsterLeads.formatStrings.0.0.0.0,Then he catches you off-guard. 
+Sorcery2.thug.situationContent.monsterLeads.formatStrings.0.1.0.1," is fighting for his life, but fighting hard. "
+Sorcery2.thug.situationContent.monsterLeads.formatStrings.1.0.0.1, keeps on jabbing at you. 
+Sorcery2.thug.situationContent.monsterLeads.formatStrings.1.1.0.1, doesn't let up. 
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You 
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0,stagger
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1,stumble
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2,fall
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.3,trip
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.0,backwards
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.1,to one side
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.2,almost on your back
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.4,", "
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.0,clutching at
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.1,pressing at
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.2,fingers over
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.6, the 
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.0,bleeding
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.1,deep
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.2,painful
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.7.cycle.3,nasty
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.9.cycle.0,wound
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.9.cycle.1,gash
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.strong.0.0.10,.
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.weak.0.0,The impact is enough to send you reeling.
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.weak.1.0,"You fall back against a sharp rock, which cuts your arm."
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.weak.2.0,You can feel blood trickling down your legs and into your shoes.
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.weak.3.0,You are beginning to sweat.
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.0,sword
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.1,swipe
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.2,sword-point
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.3,lucky blow
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.0,nicks
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.1,scratches
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.2,gashes
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.dodge.0.0.5, you in the 
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.0,side
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.1,shoulder
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.2,leg
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.dodge.0.0.6.cycle.3,elbow
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.dodge.0.0.7,.
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.defend.0.0,You adjust your grip and square your shoulders.
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.defend.1.0,You watch his eyes carefully for his next move.
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.defend.2.0,You breathe out heavily.
+Sorcery2.thug.situationContent.damageCaused.plays.playerLines.defend.3.0,Sweat trickles from your brow.
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.strong.0.0,"You knock him down, bleeding hard."
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.strong.1.0.1," staggers and falls, almost stabbing himself with his own sword."
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,winces
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,yelps
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2,hisses
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.0.0.3, at the 
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.0,blow
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.1,impact
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.0.0.5,.
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.1.0.0,Blood 
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.0,leaks
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.1,seeps
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.0,down
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.1,across
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.1.0.7.cycle.0,legs
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.1.0.7.cycle.1,hair
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.1.0.7.cycle.2,filthy tunic
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.weak.1.0.8,.
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0,You catch 
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2, a 
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.0,slight
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.1,tiny
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.2,minor
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.0,nick
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.1,cut
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5.cycle.2,gash
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6,. 
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7.sequence.0,Blood springs to the surface of his clothing.
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.0,deflects
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.1,turns
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.2,parries
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.defend.0.0.3," the blow, mostly "
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0,by luck
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.1,on instinct
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.2,by sheer fortune
+Sorcery2.thug.situationContent.damageCaused.plays.monsterLines.defend.0.0.5,.
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1, starts 
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.random.0,yelling
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.random.1,screaming
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.random.2,wailing
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3, and 
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.random.0,shouting
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.random.1,cursing at you
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.random.2,gnashing his teeth
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.random.3,panting for breath
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.random.4,swearing
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5,.
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1, shifts 
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,his grip
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,his clutch
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,his hold
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3, on his 
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.sequence.1,useless little
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.sequence.3,pathetic little
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5, dagger.
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.weak.1.0.1, turns his little knife sideways
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.sequence.0,", trying to remember what he was taught"
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.weak.1.0.3,.
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,steps
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,shifts
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,moves
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0,back
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1,away
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.2,from you
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.3,out of reach
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.1,quickly
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.2,fast
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.cycle.4,in swift steps
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7,.
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,knife-point
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,dagger
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3, is shaking. 
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1, is quivering 
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0,in his boots
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1,where he stands
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.2,as he watches you
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3,.
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.defend.2.0.1,'s eyes are 
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.defend.2.0.2.cycle.0,wide
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.defend.2.0.2.cycle.1,large as twin new moons
+Sorcery2.thug.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3, with fear.

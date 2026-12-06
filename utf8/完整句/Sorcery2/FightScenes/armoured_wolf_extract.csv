@@ -1,0 +1,417 @@
+﻿Sorcery2.armoured_wolf.weakeningText.enemyWeak,"As the Werewolf grows weaker, its eyes grow redder and more desperate. ",狼人愈是虚弱，那双血瞳便愈发赤红，透出绝望的疯狂。
+Sorcery2.armoured_wolf.weakeningText.playerWeak,You feel yourself weakening.,你感到自己正逐渐虚弱。
+Sorcery2.armoured_wolf.failingText.enemyFailing,"The beast is crawling, dragging its wounded belly through the mud below. The armour seems too heavy for it now.",那头野兽匍匐在地，受伤的腹部拖过身下的泥泞。那身盔甲对此刻的它来说似乎已过于沉重。
+Sorcery2.armoured_wolf.failingText.playerFailing,You feel yourself on the edge of death.,你感到自己正处于死亡边缘。
+Sorcery2.armoured_wolf.endText.victorious,"As the Werewolf weakly turns its jaws towards your leg, you lift your blade and plunge it into its throat. The Werewolf gurgles as it curls around the blade and dies.",当猎狼犬虚弱地将巨颚转向你的小腿，你猛然扬起利刃，深深贯穿了它的咽喉。它喉咙里发出一阵绝望的咕噜声，身躯痛苦地蜷曲在剑刃上——随后它便断了气。
+Sorcery2.armoured_wolf.endText.defeated,The Werewolf's jaws close around your throat as it tears its head back. Your death is brief but violent.,狼人的双颚死死锁住你的咽喉，随即猛地向后仰头撕扯。你的死亡转瞬即至，却惨烈无比。
+Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.strong.0.0.0,"Driven by fear, you charge headlong",你在恐惧的驱使下闷头猛冲
+Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.strong.0.0.1.then,", blade slicing the air",，手中利刃撕裂空气
+Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.strong.0.0.2,.,。
+Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.weak.0.0.0,You swing your ,你疯狂挥舞
+Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.weak.0.0.1.then,sharpened,锋利的
+Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.weak.0.0.2, sword wildly for the gap between its body-armour and its skull.,长剑，砍向它护身甲与头骨之间的缝隙。
+Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.dodge.0.0.0,You make a cautious stab,你握着
+Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.dodge.0.0.1.then, with your vicious blade,手中凶狠的利刃
+Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.dodge.0.0.2,", testing the Werewolf's strength.",谨慎地刺出一剑，试探这狼人的虚实。
+Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.defend.0.0.0,You raise your ,你举起
+Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.defend.0.0.1.then,invisible shield,隐形盾
+Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.defend.0.0.1.else,sword,长剑
+Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.defend.0.0.2," to defend yourself, expecting the monster to spring.",护住自己，预判着怪物的扑击。
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.strong.0.0.1, rushes you,向你
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.strong.0.0.2.then, in return,反身
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.strong.0.0.3,.,猛扑而来。
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.strong.0.0.4.then.0,", only to skewer itself ",，却一头
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.strong.0.0.4.then.1.then,deeply,深深
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.strong.0.0.4.then.2, on your blade. It twists and writhes.,撞在你的剑尖上。它痛苦地扭曲挣扎着。
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.strong.0.0.5.then.0,You scramble back as fast as possible,你尽可能快地手脚并用向后退去
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.strong.0.0.5.then.1.then,", bringing your shield up fast",，迅速举盾格挡
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.strong.0.0.5.then.2.then,", but you do not escape unscathed!",，但还是没能毫发无伤地逃脱！
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.strong.0.0.5.then.2.else,.,。
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.weak.0.0.2.cycle.0,bites at the air,对着空气乱咬
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.weak.0.0.2.cycle.1,snaps at you,朝你凶猛撕咬
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.weak.0.0.3,.,。
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.weak.0.0.4.then.0,", but your blow lands ",，但你的一击
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.weak.0.0.4.then.1.then,deep,深深
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.weak.0.0.4.then.2, in a spurt of blood and fur.,命中，激起一片血水与狼毛。
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.dodge.0.0.1, nips around you,在你身侧不断试探
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.dodge.0.0.2.then,", but with shield and sword you are well covered",，但仗着盾坚剑利，你防守得密不透风
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.defend.0.0.0.then.0,But ,但这只
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.defend.0.0.0.then.2, circles around you cautiously,只是警惕地绕着你打转
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.defend.0.0.1.then.1, paces away quickly,迅速踱步拉开距离
+Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.defend.0.0.2,.,。
+Sorcery2.armoured_wolf.situationContent.opening.formatStrings.0.0.0.1," paces the mud before you, its armour flashing in the narrow moonlight. ",在你面前的泥地里踱步，身上的甲胄在微弱的月光下寒光闪烁。
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.cycle.0,The slavering beast,这头流涎的野兽
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.cycle.2,The vile wolf,那头邪恶的狼
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0,charges,猛攻
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1,runs,奔袭
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.2,goes,冲向
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.3, for your ,你的
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0,throat,咽喉
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1,neck,脖颈
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.2,blood,要害
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.5,.,。
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,lashes out,猛然出击
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,slashes at you,挥爪砍向你
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.2,slices the air between you,利爪挥过，撕裂了空气
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.0, with its claws.,，用的正是它的利爪。
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.1,", trying to rip off your hide!",，试图撕下你的皮肉！
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.2,with its vicious claws.,，凭借着它那凶恶的利爪。
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.0,gnashes,咬牙切齿
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.1,snaps,猛然撕咬
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.0.0,at the air ,，对着空气
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.0.1.sequence.0,between you,，远离那
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.1,its teeth,，亮出獠牙
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.0.cycle.0,snarls,，咆哮着
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.0.cycle.1,swipes at you,，挥爪扫向你
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.0,circles,盘旋绕圈，
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.0.cycle.0,circles,盘旋绕圈，
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.0.cycle.1,paces,踱步
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.2.cycle.0,around,在
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.2.cycle.1,about,于
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3," you, ",你身侧，
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0,snapping at the air,对着空气乱咬
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1,snarling,咆哮连连
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.5,.,。
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0,holds back,按兵不动
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1,waits,静静等待
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.0,", pawing at the earth",，利爪刨动着泥土
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.1,", its armour flashing in the moonlight",，甲胄在月光下闪烁
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.2,", dribbling spittle through its fangs",，唾液顺着獠牙滴落
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.3,", lifting its head to howl to the grey moon above",，昂首向着头顶那轮灰暗的月亮长啸
+Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.4,.,。
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.0,"You hold back, waiting, eyes not leaving the beast",你按兵不动，等待着，目光分毫不离那野兽
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.1.0,You crouch low,你
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.1.1.then, behind your shield,在盾后压低身形
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.1.1.else,", with your sword ready",压低身形，利剑出鞘
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.2,"The tension is unbearable, out here in the dark of the City",黑暗的城中，此时的压抑令人窒息
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.0.0,", but you react fast, dropping ",，但你反应极快，
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.0.1.then,down behind your shield,缩身躲入盾牌之后
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.0.1.else,back,迅速后撤
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.1.0,. You fling your ,。你猛地扬起
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.1.1.then,shield,盾牌
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.1.1.else,sword,长剑
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.1.2, up and knock it away,将它击退
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.2,", but you duck. Fur and spittle flies past your head",，但你猛地低头闪避。皮毛与唾液贴着你的头皮飞过
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.2,.,。
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.0,You stay ,你
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.1.cycle.0,low,压低重心
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.1.cycle.1,crouched,伏低身体
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.1.cycle.2,poised,严阵以待
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.2,", and ",，
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.cycle.0,ready,做好准备
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.cycle.1,alert,保持警惕
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.cycle.2,on the defensive,采取守势
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.cycle.3,back,后撤几步
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.cycle.4,ready to run,准备逃跑
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.4,.,。
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.0,You are ,你
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.1.cycle.0,panting with exhaustion,累得气喘吁吁
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.1.cycle.1,weakening,逐渐虚弱
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.2, but still ,，但依然
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.3.cycle.0,hang back,犹豫不前
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.3.cycle.1,hold your crouch,保持蹲伏
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.4.cycle.0,", afraid of the creature's snapping jaws and dripping fangs",，畏惧那怪物的撕咬和滴血的獠牙
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.4.cycle.1,", expecting an attack",，预判着攻击
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.5,.,。
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.cycle.0,At the last moment,就在最后一刻
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.cycle.1,In the nick of time,千钧一发之际
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.cycle.2,Without a heartbeat to spare,刻不容缓
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.cycle.3,Quick as a flash,快如闪电般
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.1,", you ",，你
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.cycle.0,dive aside.,扑向一旁。
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.cycle.1.0,bring your ,扬起
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.cycle.1.1.then,shield,盾牌
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.cycle.1.1.else,sword,长剑
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.cycle.1.2, around to defend yourself.,自卫。
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.cycle.2,leap out of the way.,跳开躲避。
+Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.cycle.3,scramble aside.,连滚带爬地躲开。
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.0,You put all your ,你将所有的
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,might,力量
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,strength,劲力
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.2,power,威力
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.2, into a ,灌注于那一记
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0,sweep,横扫
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1,swing,挥砍
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.4, of your ,之中，挥动起你那
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.5.then.0.cycle.0,ruthless,无情的
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.5.then.0.cycle.1,vicious,凶狠的
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.7.random.0,blade,利刃
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.7.random.1,sword,长剑
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.8.sequence.0,", hoping to finish the creature in a stroke",，希冀着能一击了结这头生物
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.9,. ,。
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.else.0,The ,那
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.else.1.cycle.0,blow,一击
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.else.1.cycle.1,strike,攻击
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.else.1.cycle.2,blade,利刃
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.else.3.cycle.0,connects,命中了
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.else.3.cycle.1,sinks deep,深深没入
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.else.3.cycle.2,cuts in,切了进去
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.else.4.sequence.0,", despite the creature's armour",，尽管这生物身披重甲
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.else.5,.,。
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.0,You ,你
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0,bring,挥动
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1,turn,转动
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.2,twist,扭转
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.2, your ,手中
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0.0.then,sharpened ,锋锐
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0.1,sword,的长剑
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.1,blade,的利刃
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.2,grip,的剑柄
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.0,about,调转方向
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1,around,回身
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.6, for a ,发动一记
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.0,wild,狂野的
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.1,vicious,凶恶的
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.2,manic,疯狂的
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.0,blow,猛击
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.1,attack,攻势
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.10,.,。
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.0,", and the ",，
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.1.cycle.0,strike,剑锋
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.1.cycle.1,blade,利刃
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.1.cycle.2,blow,重击
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.3.cycle.0,catches the beast,击中了野兽
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.3.cycle.1,lands,结实地命中了它
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.3.cycle.2,cuts,深深切入
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.5.sequence.0.0.then,bone-,—
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.6,deep.,—深可见骨。
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,risk,冒险
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,try,尝试
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, a ,着
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,lunge,突刺
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,jab,刺击
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.2,swipe,挥砍
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.3,cut,斩击
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.4,.,。
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.0.0,"Not wanting to leave yourself open, you try a ",为了不露破绽，你使出一记
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.0.1.then,vicious,凶狠的
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.0.1.else,gentle,轻巧的
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.0.2, stinging strike.,刺击。
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.0,You lash out quickly,你迅速发起猛攻
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.1.then.0, with your ,，挥动你那
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.1.then.1.cycle.0,lethal,致命的
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.1.then.1.cycle.1,sharpened,锋利的
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.1.then.1.cycle.2,razor-like,如剃刀般锋利的
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.1.then.2, blade,剑刃
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.2,.,。
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.cycle.0,charges towards you,冲向你
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.cycle.1,rushes forward,猛冲上前
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.3, with ,，
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.0,its jaws open,张开血盆大口
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.1,a snarl,咆哮声大作
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.2,a roar,咆哮着
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.0,", trying to knock you back with its weight",，试图用身体将你撞飞
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.1,", ready to tear out your heart",，妄图掏出你的心脏
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.2,the taste of your blood driving it crazy,，你散发的血味令它陷入疯狂
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.6,.,。
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.sequence.0,rears back,仰起上身
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.sequence.1,"stands upright for a moment, towering over you",瞬间直立而起，如铁塔般巍然耸立
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.sequence.2,rears up,直立而起
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.3, and ,，随即
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.sequence.0,swipes you like a bear,像熊一样挥击
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.sequence.1,bashes at you with its paws,挥动爪子猛击你
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.sequence.2,swings its claws for your eyes,挥舞利爪抓向你的双眼
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.5,.,。
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0,hangs,踌躇不前
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1,holds,按兵不动
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3," back, ",，
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.0,swiping with its claws,挥舞利爪示威
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.1,lashing out with its paws,挥动爪子猛击空气
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5,. ,。
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6.sequence.0,Its fur seems to bristle with electricity.,它身上的毛发仿佛通了电一般根根倒竖起来。
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,The ,这
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0,blow,一击
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.1,strike,一剑
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.2, hits ,砍在了
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.4," armour, and slides away. ",的盔甲上，滑向一旁。
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.0,But your ,但你的
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.1.cycle.0,sword,长剑
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.1.cycle.1,blade,利刃
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.2, cannot penetrate ,无法穿透
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.4, armour.,的盔甲。
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.0,But ,但
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.2," is hunched low, and your ",伏得很低，你的
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.3.cycle.0,blade,利刃
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.3.cycle.1,sword,长剑
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.4, cannot ,够不着
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.5.cycle.0,reach it,它
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.5.cycle.1,touch it,它
+Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.6,.,。
+Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.1," crouches low, then all at once, springs up. You stumble back and lose your stance, only to ",伏低身子，突然弹射而起。你踉跄后退失去平衡，却在那生物落地前
+Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.2.then,raise your shield quickly as,迅速举盾格挡
+Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.2.else,roll aside before,侧身翻滚躲避
+Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.3," the creature lands. You bring your sword up underneath it, catching a gap in its armour. The wolf howls, with almost-human rage.",。你由下而上挥剑，刺入它盔甲的缝隙。狼人发出近乎人类愤怒的嚎叫。
+Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.1,"You draw back your blade for a strong blow, as the creature rushes forward, spittle flying from its slathering jaws. For a moment you almost hesitate - your blade will not be able to pierce the armour! But then you spot a thin gap between haunch and shoulder, and you bring your blade down deep into the creature's side.",你撤回长剑蓄力重击，此时那生物正猛冲上前，唾液从那张流着涎水的颚部飞溅而出。有一瞬间你几乎犹豫了——你的剑穿不透那身盔甲！但随后你瞥见它胯部与肩部之间的一道细缝，便将利刃狠狠刺入那生物的体侧。
+Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.0,You ,你
+Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.1.cycle.0,ready,准备好
+Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.1.cycle.1,steel,坚定
+Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.1.cycle.2,muster,振作
+Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.3.cycle.0,yourself,自己
+Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.3.cycle.1,your courage,你的勇气
+Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.3.cycle.2,all your strength,你全部的力量
+Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.5.cycle.0, and set your stance,，摆好架势
+Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.5.cycle.1, and raise your blade,，举起长剑
+Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.6,. ,。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.0.0,Twisting your grip on the ,你反手握紧那
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.0.1.then,vicious,恶毒的
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.0.2," sword, you raise it high, intending to stab down into the creature's thick neck.",长剑，高高举起，意图向下刺入生物粗壮的脖颈。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.1.0,"You are pushed back across the field, swinging wildly, hoping a wild stroke might pierce ",你被逼得退过半个战场，疯狂挥舞武器，寄希望于乱剑能穿透
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.1.2, armour.,的盔甲。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.2.0,You ready a wild ,你准备发动一记
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.2.1.then,savage,野蛮的
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.2.2, swing.,胡乱挥砍。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.3,"You charge forward, screaming in pain.",你尖叫着冲上前去，痛苦万分。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0.0,"Setting your stance, you ready to stab forward, hoping to skewer ",你拉开架势，准备向前一剑刺穿
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0.2, in its one weak spot - its gaping throat.,唯一的弱点——它那敞开的喉咙。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.1.0,"You race back a few paces, then turn and swing. ",你疾退几步，随即转身挥砍。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.1.1.then,The sword keens as it cuts through the air.,剑刃划破空气，发出尖啸。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.2,"You scramble up onto a nearby stone, hoping the higher ground will give an advantage.",你爬上附近的一块石头，希望高地能带来优势。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.3,You swing a heavy stroke.,你施出一记重击。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.sequence.0,You flick out your blade.,你轻弹剑锋。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.sequence.1,"Dropping low, you try to frighten the creature back.",你伏低身子，试图把那生物吓退。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.sequence.2,You test a wary jab.,你小心翼翼地刺出一剑试探。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,But ,但
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2, is ,它
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.0,barrelling forward,横冲直撞而来
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.1,too fast for you,快速冲来
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.2,"strong and unafraid, and charges you with the force of a flash flood",强壮无畏，带着洪水般的冲击力撞向你
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.3,fast and strong,既快又强
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.0,", and you are knocked ",，你被撞得
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.1.random.0,flying,离地飞起
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.1.random.1.0,backwards across the mud,向后摔在泥地里
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.1.random.1.1.sequence.0, in a rush of heat and fur and hair,，伴随着热浪、毛皮与乱发
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.0,. It sinks ,。它将
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.cycle.0,teeth like daggers,匕首般的牙齿
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.cycle.1,its fangs,毒牙
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.2, into your ,深深嵌入你的
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.3.random.0,forearm,前臂
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.3.random.1,leg,腿部
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.3.random.2,side,肋侧
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5,.,。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,But ,但
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2, is ,正
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.0,a whirl of claws and swiping paws,化作了一团利爪与挥击的旋风
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1,ferocious and angry,凶猛且狂怒
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.2,mad with blood-lust,因嗜血的欲望而疯狂
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4,", and ",，并
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.0,knocks your blow,挡开了你的攻击，
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.1,bashes you,猛撞向你，
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.2,swipes you,横扫向你，
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0,easily,轻易地
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1,carelessly,随意地
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8, aside ,把你的攻击挡向一旁
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.0,as it comes for your blood,，只为吸食你的鲜血
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.1,", scraping long claws across your face",，长长的利爪在你脸上刮过
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.2,as it tries to rip you apart,，试图将你撕成碎片
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10,.,。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.0.1," springs, knocking you back with its heavy weight.",纵身一扑，借着沉重的身躯将你撞退。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.2.cycle.0,snaps,猛咬
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.2.cycle.1,lashes out,猛击
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.3, at you and ,向你，
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.4.cycle.0,snarls,发出咆哮
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.4.cycle.1,growls,低声嘶吼
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.5,.,。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.0,swipes,横扫
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.1,slashes,挥爪划伤
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3, you with ,了你，所用的正是
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.0,a paw,一只爪子
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.1,its claws,它的利爪
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5,", ",，
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.0,drawing blood,带出一串血珠
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.0,cutting flesh from your ,削去了你
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.1.random.0,arm,手臂
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.1.random.1,leg,腿部
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.1.random.2,side,肋侧
+Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7,.,的血肉。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.formatStrings.0.0.0.0.sequence.0,"Then the beast is pounding forward, spittle flying from its open jaws. ",紧接着野兽猛冲上前，张开的大嘴唾液飞溅。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.0.1," eyes gleam with cruel glory. For a moment, you see a human face beneath the armoured mask. Then the gleam is gone, and the wolf returns.",双眼闪烁着残酷的荣光。有一瞬间，你看到了盔甲面具下一张人类的脸。随即便光芒消逝，变回了狼。
+Sorcery2.armoured_wolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.1.1, licks your blood off its teeth and smiles,舔舐着牙齿上的鲜血，露出了微笑
+Sorcery2.armoured_wolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.2.1," makes a deep growling noise, something like a laugh",发出一声低沉的咆哮，听起来像是在笑
+Sorcery2.armoured_wolf.situationContent.monsterLeads.formatStrings.1.0.0.5,.,。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0,"<br>You crawl back in horror. A Werewolf's bite! It does not mean your are cursed, yet. But every time it tastes you blood the chance that you will lose your soul grows higher.",<br>你惊恐地向后爬去。狼人的咬伤！这并不意味着你已经被诅咒了，暂时还没有。但每当它尝到你的鲜血，你灵魂沦丧的风险便随之增加一分。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1,Blood streams from your arm and into the dirt.,鲜血顺着你的手臂流淌而下，渗入泥土之中。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.2,"You scream in pain. The forest echoes with the sound, but no help will come.",你痛苦地尖叫出声。这声音在森林中回荡，但没人会来救你。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.0,<br>You bring your hand up to staunch your wound. The smell of blood is in the wolf's nostrils. It licks its lips with glee.,<br>你抬手按住伤口止血。血腥味钻入了那恶狼的鼻孔。它贪婪地舔舐着嘴唇。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1,"You howl with pain. The wolf, across the clearing from you now, howls too.",你因剧痛而哀嚎。那狼此刻就在空地的另一端，也仰头长啸起来。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.0,You shake your head to clear the pain.,你甩了甩头，试图驱散痛楚。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1.0,"You check your wounds, but ",你检查伤势，但
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1.1.then,"thanks to your shield, you have only been scratched",多亏了盾牌，你只是受了点皮肉伤
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1.1.else,the injury is not as bad as you first thought,伤口没你初想的那么严重
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1.2,.,。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0,You are shaken but unharmed.,你惊魂未定，但毫发无伤。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1,But you cannot hide forever.,但你无法永远躲藏。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,limps back,跛行后退
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,stumbles,脚步踉跄
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.3,", ",，
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0,bleeding heavily,血流如注
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1,dripping blood onto the soil,鲜血滴落在泥土之上
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.5,.,。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.0,howls,长啸
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.1,moans,哀鸣
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.sequence.0,in an almost human voice,，声音近乎人类
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.sequence.1,and whimpers,，发出一阵呜咽
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.strong.1.0.5,.,。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, twists and barks at you.,扭过身躯，冲着你狂吠。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.weak.1.0.1, is limping heavily.,跛得厉害。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.weak.2.0,The wolf's fur has been shredded at the shoulder.,狼人肩部的皮毛已被撕裂。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.0.1, shrugs off the scratch you have given him,对你造成的皮肉伤不屑一顾
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.1.1, fur is wet with blood,的毛皮已被鲜血浸湿
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1,.,。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.0,twists its head to lick at its wound like a cat,扭过头去像猫一样舔舐伤口
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.1,growls at you,冲着你低吼
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3,.,。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.dodge.2.0.1, whines at his injuries.,因伤痛而发出呜咽声。
+Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.defend.0.0.0.sequence.0,The watching trees whisper and groan.,四周窥伺的林木在风中低语、哀鸣。
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0,"The Werewolf pauses, to lift its neck to the sky and howl.",狼人停顿片刻，昂起脖颈向天长啸。
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.2.cycle.0,hind legs,后腿
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.2.cycle.1,front paws,前爪
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.4.cycle.0,stiffen,紧绷
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.4.cycle.1,tense,绷紧
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.5,", ",，
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.6.cycle.0,preparing,准备
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.6.cycle.1,making ready,正蓄势
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.7, to ,
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.8.cycle.0,pounce,扑击
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.8.cycle.1,spring,弹射
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.8.cycle.2,leap,跳跃
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.8.cycle.3,attack,攻击
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.9,.,。
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.cycle.0,The wolf,那狼
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.cycle.1,The beast,这野兽
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,drops to a crouch,伏低身形
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,crouches,压低身形
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,is tense and low,压低重心，蓄势待发
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3,.,。
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.cycle.0,The creature,这生物
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.cycle.1,The Werewolf,这狼人
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.cycle.2,The hound,这猎犬
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.0,turns about on the spot,在原地打转
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.random.1,"weaves and winds, snapping its jaws",身形游走不定，牙齿咬得咔咔作响
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.0,"drops back across the field, snapping and snarling",退回战场另一侧，且战且退地撕咬咆哮
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.1,drops back a short way,向后退了一小段
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.2.sequence.2,snaps and snarls: but it is moving back,虽在撕咬咆哮，却在缓缓后退
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.3,.,。
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.cycle.0,The monster,这怪物
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.cycle.1,The creature,那怪物
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.cycle.2,The beast,这野兽
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1, crouches ,正
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,down into,缩进
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,low beneath,伏低在
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3, its armour and ,盔甲之下，
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0,snarls,咆哮连连
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1,growls,低吼出声
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5,.,。
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1, scratches ,抓挠着
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0,at its fur,它的毛皮
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1,at the earth,地面
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3,.,。
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.2.0.2.cycle.0,howls,长啸
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.2.0.2.cycle.1,moans,哀鸣
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3, and ,着，
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.2.0.4.cycle.0,whimpers,呜咽不止
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.2.0.4.cycle.1,howls,嚎叫连连
+Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.2.0.5,.,。

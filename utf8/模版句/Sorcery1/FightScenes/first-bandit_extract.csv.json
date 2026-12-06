@@ -1,0 +1,1941 @@
+[
+  {
+    "key": "Sorcery1.first-bandit.weakeningText.enemyWeak",
+    "original": "The Bandit stops and coughs blood onto the earth.",
+    "translation": "强盗停下脚步，咳出一口鲜血，溅落在地。",
+    "stage": 3,
+    "context": "例句：【The Bandit stops and coughs blood onto the earth.】\n完整句子：The Bandit stops and coughs blood onto the earth.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.weakeningText.playerWeak",
+    "original": "You are suffering badly.",
+    "translation": "你伤势严重，痛苦不堪。",
+    "stage": 3,
+    "context": "例句：【You are suffering badly.】\n完整句子：You are suffering badly.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.failingText.enemyFailing",
+    "original": "The Bandit is barely able to stand.",
+    "translation": "强盗身形踉跄，难以站立。",
+    "stage": 3,
+    "context": "例句：【The Bandit is barely able to stand.】\n完整句子：The Bandit is barely able to stand.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.failingText.playerFailing",
+    "original": "You are terribly weakened.",
+    "translation": "你的气息已虚弱至极。",
+    "stage": 3,
+    "context": "例句：【You are terribly weakened.】\n完整句子：You are terribly weakened.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.endText.victorious",
+    "original": "The Bandit gasps his last as you run him through.",
+    "translation": "你一剑贯穿了强盗的胸膛，看着他咽下了最后一口气。",
+    "stage": 3,
+    "context": "例句：【The Bandit gasps his last as you run him through.】\n完整句子：The Bandit gasps his last as you run him through.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.endText.defeated",
+    "original": "You stagger and fall, and the Bandit cuts your throat with brutal efficiency.",
+    "translation": "你踉跄倒地，强盗手起刀落，精准而残忍地割断了你的喉咙。",
+    "stage": 3,
+    "context": "例句：【You stagger and fall, and the Bandit cuts your throat with brutal efficiency.】\n完整句子：You stagger and fall, and the Bandit cuts your throat with brutal efficiency.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.playerLines.strong.0.0.__template__",
+    "original": "You go straight for his throat. ⟦ButHisOwnStroke:01⟧⟦YourBladesClash:02⟧⟦KnockingHimBackHard:03⟧",
+    "translation": "你直取他的咽喉。⟦ButHisOwnStroke:01⟧⟦YourBladesClash:02⟧⟦KnockingHimBackHard:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ButHisOwnStroke:01⟧ = {, but his own stroke is the stronger.|∅}\n⟦YourBladesClash:02⟧ = {Your blades clash!|∅}\n⟦KnockingHimBackHard:03⟧ = {, knocking him back hard. The smile on his face splits into a cry!|∅}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.playerLines.strong.0.0.1.then",
+    "original": ", but his own stroke is the stronger.",
+    "translation": "，但他这一击力道更胜一筹。",
+    "stage": 3,
+    "context": "例句：You go straight for his throat. 【, but his own stroke is the stronger.】Your blades clash!, knocking him back hard. The smile on his face splits into a cry!\n完整句子：You go straight for his throat. {, but his own stroke is the stronger.}{Your blades clash!}{, knocking him back hard. The smile on his face splits into a cry!}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.opening.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦ButHisOwnStroke:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.playerLines.strong.0.0.2.then",
+    "original": "Your blades clash!",
+    "translation": "兵刃相交，铮铮作响！",
+    "stage": 3,
+    "context": "例句：You go straight for his throat. , but his own stroke is the stronger.【Your blades clash!】, knocking him back hard. The smile on his face splits into a cry!\n完整句子：You go straight for his throat. {, but his own stroke is the stronger.}{Your blades clash!}{, knocking him back hard. The smile on his face splits into a cry!}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.opening.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦YourBladesClash:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.playerLines.strong.0.0.3.then",
+    "original": ", knocking him back hard. The smile on his face splits into a cry!",
+    "translation": "，将他狠狠击退。他脸上的狞笑瞬间扭曲成一声惨叫！",
+    "stage": 1,
+    "context": "例句：You go straight for his throat. , but his own stroke is the stronger.Your blades clash!【, knocking him back hard. The smile on his face splits into a cry!】\n完整句子：You go straight for his throat. {, but his own stroke is the stronger.}{Your blades clash!}{, knocking him back hard. The smile on his face splits into a cry!}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.opening.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦KnockingHimBackHard:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.playerLines.weak.0.0.__template__",
+    "original": "You launch a strong attack. ⟦ButHisOwnStroke:01⟧⟦YourBladesClash:02⟧⟦KnockingHimBackHard:03⟧",
+    "translation": "你猛然发起攻势。⟦ButHisOwnStroke:01⟧⟦YourBladesClash:02⟧⟦KnockingHimBackHard:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ButHisOwnStroke:01⟧ = {, but his own stroke is the stronger.|∅}\n⟦YourBladesClash:02⟧ = {Your blades clash!|∅}\n⟦KnockingHimBackHard:03⟧ = {, knocking him back hard. The smile on his face drops away in a moment.|∅}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.playerLines.weak.0.0.1.then",
+    "original": ", but his own stroke is the stronger.",
+    "translation": "，但他这一击力道更胜一筹。",
+    "stage": 3,
+    "context": "例句：You launch a strong attack. 【, but his own stroke is the stronger.】Your blades clash!, knocking him back hard. The smile on his face drops away in a moment.\n完整句子：You launch a strong attack. {, but his own stroke is the stronger.}{Your blades clash!}{, knocking him back hard. The smile on his face drops away in a moment.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.opening.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦ButHisOwnStroke:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.playerLines.weak.0.0.2.then",
+    "original": "Your blades clash!",
+    "translation": "兵刃相交，铮铮作响！",
+    "stage": 3,
+    "context": "例句：You launch a strong attack. , but his own stroke is the stronger.【Your blades clash!】, knocking him back hard. The smile on his face drops away in a moment.\n完整句子：You launch a strong attack. {, but his own stroke is the stronger.}{Your blades clash!}{, knocking him back hard. The smile on his face drops away in a moment.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.opening.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦YourBladesClash:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.playerLines.weak.0.0.3.then",
+    "original": ", knocking him back hard. The smile on his face drops away in a moment.",
+    "translation": "，将他狠狠击退。他脸上的笑容瞬间凝固消失。",
+    "stage": 1,
+    "context": "例句：You launch a strong attack. , but his own stroke is the stronger.Your blades clash!【, knocking him back hard. The smile on his face drops away in a moment.】\n完整句子：You launch a strong attack. {, but his own stroke is the stronger.}{Your blades clash!}{, knocking him back hard. The smile on his face drops away in a moment.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.opening.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦KnockingHimBackHard:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.playerLines.dodge.0.0.__template__",
+    "original": "You try to cut him in the side. ⟦ButHisOwnStroke:01⟧⟦YourBladesPingOff:02⟧⟦WoundingHimLightlyThe:03⟧",
+    "translation": "你挥剑砍向他的侧腹。⟦ButHisOwnStroke:01⟧⟦YourBladesPingOff:02⟧⟦WoundingHimLightlyThe:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ButHisOwnStroke:01⟧ = {, but his own stroke is the stronger.|∅}\n⟦YourBladesPingOff:02⟧ = {Your blades ping off one another!|∅}\n⟦WoundingHimLightlyThe:03⟧ = {, wounding him lightly. The smile on his face turns to a grimace.|∅}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.playerLines.dodge.0.0.1.then",
+    "original": ", but his own stroke is the stronger.",
+    "translation": "，但他这一击力道更胜一筹。",
+    "stage": 3,
+    "context": "例句：You try to cut him in the side. 【, but his own stroke is the stronger.】Your blades ping off one another!, wounding him lightly. The smile on his face turns to a grimace.\n完整句子：You try to cut him in the side. {, but his own stroke is the stronger.}{Your blades ping off one another!}{, wounding him lightly. The smile on his face turns to a grimace.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.opening.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦ButHisOwnStroke:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.playerLines.dodge.0.0.2.then",
+    "original": "Your blades ping off one another!",
+    "translation": "双剑相击，火星四溅！",
+    "stage": 1,
+    "context": "例句：You try to cut him in the side. , but his own stroke is the stronger.【Your blades ping off one another!】, wounding him lightly. The smile on his face turns to a grimace.\n完整句子：You try to cut him in the side. {, but his own stroke is the stronger.}{Your blades ping off one another!}{, wounding him lightly. The smile on his face turns to a grimace.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.opening.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦YourBladesPingOff:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.playerLines.dodge.0.0.3.then",
+    "original": ", wounding him lightly. The smile on his face turns to a grimace.",
+    "translation": "，受了轻伤。他痛得面容扭曲，原本的笑容僵在了脸上。",
+    "stage": 1,
+    "context": "例句：You try to cut him in the side. , but his own stroke is the stronger.Your blades ping off one another!【, wounding him lightly. The smile on his face turns to a grimace.】\n完整句子：You try to cut him in the side. {, but his own stroke is the stronger.}{Your blades ping off one another!}{, wounding him lightly. The smile on his face turns to a grimace.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.opening.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦WoundingHimLightlyThe:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.playerLines.defend.0.0",
+    "original": "You make good a defence.",
+    "translation": "你稳稳架起防御。",
+    "stage": 1,
+    "context": "例句：【You make good a defence.】\n完整句子：You make good a defence.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.monsterLines.strong.0.0",
+    "original": ", as he swings recklessly for your skull.",
+    "translation": "，此时，他正发疯般挥剑砍向你的头颅。",
+    "stage": 1,
+    "context": "例句：【, as he swings recklessly for your skull.】\n完整句子：, as he swings recklessly for your skull.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.monsterLines.weak.0.0",
+    "original": ", and launches forward with his sword.",
+    "translation": "，随即挥剑猛扑向前。",
+    "stage": 1,
+    "context": "例句：【, and launches forward with his sword.】\n完整句子：, and launches forward with his sword.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.monsterLines.dodge.0.0",
+    "original": ", and dodges left, cutting with his sword.",
+    "translation": "，向左闪身，同时挥剑横斩。",
+    "stage": 1,
+    "context": "例句：【, and dodges left, cutting with his sword.】\n完整句子：, and dodges left, cutting with his sword.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.plays.monsterLines.defend.0.0",
+    "original": ", as he lifts his sword to protect himself.",
+    "translation": "，就在他举剑护身之时。",
+    "stage": 1,
+    "context": "例句：【, as he lifts his sword to protect himself.】\n完整句子：, as he lifts his sword to protect himself.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.opening.formatStrings.0.0.0.__template__",
+    "original": "'You should have made things easier for yourself,' ⟦TheMonster:01⟧ goads. ⟦MONSTERTEXT:02⟧ ⟦PLAYERTEXT:03⟧",
+    "translation": "“你本来可以死得痛快点，”⟦TheMonster:01⟧挑衅道。⟦MONSTERTEXT:02⟧⟦PLAYERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]\n⟦PLAYERTEXT:03⟧ = [PLAYER TEXT]"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.strong.0.0",
+    "original": "He comes at you regardless. You toss his heavy blow aside, leaving him panting.",
+    "translation": "他不顾一切地冲来。你随手拨开那沉重的一击，震得他踉跄喘息。",
+    "stage": 1,
+    "context": "例句：【He comes at you regardless. You toss his heavy blow aside, leaving him panting.】\n完整句子：He comes at you regardless. You toss his heavy blow aside, leaving him panting.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0",
+    "original": "He charges forward, throwing himself against your defence.",
+    "translation": "他猛冲向前，整个人撞在你的防御架势上。",
+    "stage": 1,
+    "context": "例句：【He charges forward, throwing himself against your defence.】\n完整句子：He charges forward, throwing himself against your defence.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦LikeAFoolHe:01⟧. You ⟦Flick:02⟧ his ⟦Blade:03⟧ ⟦Away:04⟧.",
+    "translation": "⟦LikeAFoolHe:01⟧。你⟦Flick:02⟧，将他的⟦Blade:03⟧⟦Away:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦LikeAFoolHe:01⟧ = {Like a fool, he tries to cut your head from your shoulder|Recklessly, he goes for your throat}\n⟦Flick:02⟧ = {flick|turn|push|deflect}\n⟦Blade:03⟧ = {blade|effort}\n⟦Away:04⟧ = {away|aside|back}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.cycle.0",
+    "original": "Like a fool, he tries to cut your head from your shoulder",
+    "translation": "他像个蠢货一样，试图砍下你的脑袋",
+    "stage": 1,
+    "context": "例句：【Like a fool, he tries to cut your head from your shoulder】. You flick his blade away.\n完整句子：{Like a fool, he tries to cut your head from your shoulder|Recklessly, he goes for your throat}. You {flick|turn|push|deflect} his {blade|effort} {away|aside|back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LikeAFoolHe:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.cycle.1",
+    "original": "Recklessly, he goes for your throat",
+    "translation": "他鲁莽地直取你的咽喉",
+    "stage": 1,
+    "context": "例句：【Recklessly, he goes for your throat】. You flick his blade away.\n完整句子：{Like a fool, he tries to cut your head from your shoulder|Recklessly, he goes for your throat}. You {flick|turn|push|deflect} his {blade|effort} {away|aside|back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LikeAFoolHe:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "flick",
+    "translation": "轻弹",
+    "stage": 1,
+    "context": "例句：Like a fool, he tries to cut your head from your shoulder. You 【flick】 his blade away.\n完整句子：{Like a fool, he tries to cut your head from your shoulder|Recklessly, he goes for your throat}. You {flick|turn|push|deflect} his {blade|effort} {away|aside|back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Flick:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "turn",
+    "translation": "拨转",
+    "stage": 1,
+    "context": "例句：Like a fool, he tries to cut your head from your shoulder. You 【turn】 his blade away.\n完整句子：{Like a fool, he tries to cut your head from your shoulder|Recklessly, he goes for your throat}. You {flick|turn|push|deflect} his {blade|effort} {away|aside|back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Flick:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.2",
+    "original": "push",
+    "translation": "推挡",
+    "stage": 1,
+    "context": "例句：Like a fool, he tries to cut your head from your shoulder. You 【push】 his blade away.\n完整句子：{Like a fool, he tries to cut your head from your shoulder|Recklessly, he goes for your throat}. You {flick|turn|push|deflect} his {blade|effort} {away|aside|back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Flick:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.3",
+    "original": "deflect",
+    "translation": "偏斜",
+    "stage": 1,
+    "context": "例句：Like a fool, he tries to cut your head from your shoulder. You 【deflect】 his blade away.\n完整句子：{Like a fool, he tries to cut your head from your shoulder|Recklessly, he goes for your throat}. You {flick|turn|push|deflect} his {blade|effort} {away|aside|back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Flick:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "blade",
+    "translation": "利刃",
+    "stage": 1,
+    "context": "例句：Like a fool, he tries to cut your head from your shoulder. You flick his 【blade】 away.\n完整句子：{Like a fool, he tries to cut your head from your shoulder|Recklessly, he goes for your throat}. You {flick|turn|push|deflect} his {blade|effort} {away|aside|back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Blade:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1",
+    "original": "effort",
+    "translation": "攻势",
+    "stage": 1,
+    "context": "例句：Like a fool, he tries to cut your head from your shoulder. You flick his 【effort】 away.\n完整句子：{Like a fool, he tries to cut your head from your shoulder|Recklessly, he goes for your throat}. You {flick|turn|push|deflect} his {blade|effort} {away|aside|back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Blade:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0",
+    "original": "away",
+    "translation": "拨到一旁",
+    "stage": 1,
+    "context": "例句：Like a fool, he tries to cut your head from your shoulder. You flick his blade 【away】.\n完整句子：{Like a fool, he tries to cut your head from your shoulder|Recklessly, he goes for your throat}. You {flick|turn|push|deflect} his {blade|effort} {away|aside|back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Away:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1",
+    "original": "aside",
+    "translation": "震开",
+    "stage": 1,
+    "context": "例句：Like a fool, he tries to cut your head from your shoulder. You flick his blade 【aside】.\n完整句子：{Like a fool, he tries to cut your head from your shoulder|Recklessly, he goes for your throat}. You {flick|turn|push|deflect} his {blade|effort} {away|aside|back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Away:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.2",
+    "original": "back",
+    "translation": "顶了回去",
+    "stage": 1,
+    "context": "例句：Like a fool, he tries to cut your head from your shoulder. You flick his blade 【back】.\n完整句子：{Like a fool, he tries to cut your head from your shoulder|Recklessly, he goes for your throat}. You {flick|turn|push|deflect} his {blade|effort} {away|aside|back}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Away:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.dodge.0.0",
+    "original": "He finds a hole in your defence to slip his sword through, but only for a moment.",
+    "translation": "他发现了你防御中的一处漏洞，刚想趁机出剑，但这破绽转瞬即逝。",
+    "stage": 1,
+    "context": "例句：【He finds a hole in your defence to slip his sword through, but only for a moment.】\n完整句子：He finds a hole in your defence to slip his sword through, but only for a moment.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.dodge.1.0",
+    "original": "He slips a light jab past you.",
+    "translation": "他趁你不备，轻刺一剑。",
+    "stage": 1,
+    "context": "例句：【He slips a light jab past you.】\n完整句子：He slips a light jab past you.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.defend.0.0",
+    "original": "He circles the other way.",
+    "translation": "他向反方向绕行。",
+    "stage": 1,
+    "context": "例句：【He circles the other way.】\n完整句子：He circles the other way.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.plays.monsterLines.defend.1.0",
+    "original": "He stays low himself.",
+    "translation": "他压低了身形。",
+    "stage": 1,
+    "context": "例句：【He stays low himself.】\n完整句子：He stays low himself.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.0.0.0.__template__",
+    "original": "You drop back, raising your sword to protect your body.  ⟦MONSTERTEXT:01⟧",
+    "translation": "你后撤几步，举剑护住身体。⟦MONSTERTEXT:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MONSTERTEXT:01⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.0.1.0.__template__",
+    "original": "You circle away from ⟦TheMonster:01⟧. ⟦MONSTERTEXT:02⟧",
+    "translation": "你绕行避开⟦TheMonster:01⟧。⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.1.0.0.__template__",
+    "original": "You stay ⟦Low:01⟧.  ⟦MONSTERTEXT:02⟧",
+    "translation": "你⟦Low:01⟧。⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Low:01⟧ = {low|down}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0",
+    "original": "low",
+    "translation": "压低重心",
+    "stage": 1,
+    "context": "例句：You stay 【low】.  [MONSTER TEXT]\n完整句子：You stay {low|down}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1",
+    "original": "down",
+    "translation": "伏低身体",
+    "stage": 1,
+    "context": "例句：You stay 【down】.  [MONSTER TEXT]\n完整句子：You stay {low|down}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.2.0.0.__template__",
+    "original": "You ⟦BideYourTime:01⟧.  ⟦MONSTERTEXT:02⟧",
+    "translation": "你⟦BideYourTime:01⟧。⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦BideYourTime:01⟧ = {bide your time|wait|circle around him}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0",
+    "original": "bide your time",
+    "translation": "伺机而动",
+    "stage": 1,
+    "context": "例句：You 【bide your time】.  [MONSTER TEXT]\n完整句子：You {bide your time|wait|circle around him}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦BideYourTime:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1",
+    "original": "wait",
+    "translation": "静候时机",
+    "stage": 1,
+    "context": "例句：You 【wait】.  [MONSTER TEXT]\n完整句子：You {bide your time|wait|circle around him}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦BideYourTime:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2",
+    "original": "circle around him",
+    "translation": "绕着他移动",
+    "stage": 1,
+    "context": "例句：You 【circle around him】.  [MONSTER TEXT]\n完整句子：You {bide your time|wait|circle around him}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerDefends.formatStrings.2.0.0.__template__\n所属槽位：⟦BideYourTime:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.strong.0.0",
+    "original": "You go for his throat with all your strength.",
+    "translation": "你使出全力刺向他的咽喉。",
+    "stage": 1,
+    "context": "例句：【You go for his throat with all your strength.】\n完整句子：You go for his throat with all your strength.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0",
+    "original": "You spin around, bringing your sword backhanded across his skull.",
+    "translation": "你猛然回身，反手一剑扫过他的头骨。",
+    "stage": 1,
+    "context": "例句：【You spin around, bringing your sword backhanded across his skull.】\n完整句子：You spin around, bringing your sword backhanded across his skull.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.weak.0.0",
+    "original": "You aim a savage blow at his heart.",
+    "translation": "你凶狠地一击直刺他的心脏。",
+    "stage": 1,
+    "context": "例句：【You aim a savage blow at his heart.】\n完整句子：You aim a savage blow at his heart.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.weak.1.0",
+    "original": "You leap forward, cutting down through the air.",
+    "translation": "你飞身向前，利刃破空劈下。",
+    "stage": 1,
+    "context": "例句：【You leap forward, cutting down through the air.】\n完整句子：You leap forward, cutting down through the air.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "⟦Hurrying:01⟧ ⟦ForwardQuickly:02⟧, you ⟦AimToLetHis:03⟧.",
+    "translation": "⟦Hurrying:01⟧⟦ForwardQuickly:02⟧，⟦AimToLetHis:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Hurrying:01⟧ = {Hurrying|Striking}\n⟦ForwardQuickly:02⟧ = {forward, quickly|deeply}\n⟦AimToLetHis:03⟧ = {aim to let his blood|go for his heart|aim for his midriff}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.0",
+    "original": "Hurrying",
+    "translation": "你疾步",
+    "stage": 1,
+    "context": "例句：【Hurrying】 forward, quickly, you aim to let his blood.\n完整句子：{Hurrying|Striking} {forward, quickly|deeply}, you {aim to let his blood|go for his heart|aim for his midriff}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Hurrying:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.1",
+    "original": "Striking",
+    "translation": "你猛攻",
+    "stage": 1,
+    "context": "例句：【Striking】 forward, quickly, you aim to let his blood.\n完整句子：{Hurrying|Striking} {forward, quickly|deeply}, you {aim to let his blood|go for his heart|aim for his midriff}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Hurrying:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.0",
+    "original": "forward, quickly",
+    "translation": "向前，动作迅速",
+    "stage": 1,
+    "context": "例句：Hurrying 【forward, quickly】, you aim to let his blood.\n完整句子：{Hurrying|Striking} {forward, quickly|deeply}, you {aim to let his blood|go for his heart|aim for his midriff}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦ForwardQuickly:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.1",
+    "original": "deeply",
+    "translation": "深刺",
+    "stage": 1,
+    "context": "例句：Hurrying 【deeply】, you aim to let his blood.\n完整句子：{Hurrying|Striking} {forward, quickly|deeply}, you {aim to let his blood|go for his heart|aim for his midriff}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦ForwardQuickly:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.cycle.0",
+    "original": "aim to let his blood",
+    "translation": "意图让他血溅当场",
+    "stage": 1,
+    "context": "例句：Hurrying forward, quickly, you 【aim to let his blood】.\n完整句子：{Hurrying|Striking} {forward, quickly|deeply}, you {aim to let his blood|go for his heart|aim for his midriff}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦AimToLetHis:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.cycle.1",
+    "original": "go for his heart",
+    "translation": "直取他的心脏",
+    "stage": 1,
+    "context": "例句：Hurrying forward, quickly, you 【go for his heart】.\n完整句子：{Hurrying|Striking} {forward, quickly|deeply}, you {aim to let his blood|go for his heart|aim for his midriff}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦AimToLetHis:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.cycle.2",
+    "original": "aim for his midriff",
+    "translation": "瞄准他的腹部",
+    "stage": 1,
+    "context": "例句：Hurrying forward, quickly, you 【aim for his midriff】.\n完整句子：{Hurrying|Striking} {forward, quickly|deeply}, you {aim to let his blood|go for his heart|aim for his midriff}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦AimToLetHis:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.__template__",
+    "original": "You ⟦Sting:01⟧ for his ⟦Shoulder:02⟧.",
+    "translation": "你⟦Sting:01⟧他的⟦Shoulder:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Sting:01⟧ = {sting|lurch forward}\n⟦Shoulder:02⟧ = {shoulder|arm|groin}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0",
+    "original": "sting",
+    "translation": "疾刺向",
+    "stage": 1,
+    "context": "例句：You 【sting】 for his shoulder.\n完整句子：You {sting|lurch forward} for his {shoulder|arm|groin}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Sting:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.1",
+    "original": "lurch forward",
+    "translation": "猛扑向",
+    "stage": 1,
+    "context": "例句：You 【lurch forward】 for his shoulder.\n完整句子：You {sting|lurch forward} for his {shoulder|arm|groin}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Sting:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.0",
+    "original": "shoulder",
+    "translation": "肩头",
+    "stage": 1,
+    "context": "例句：You sting for his 【shoulder】.\n完整句子：You {sting|lurch forward} for his {shoulder|arm|groin}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Shoulder:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.1",
+    "original": "arm",
+    "translation": "手臂",
+    "stage": 1,
+    "context": "例句：You sting for his 【arm】.\n完整句子：You {sting|lurch forward} for his {shoulder|arm|groin}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Shoulder:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.cycle.2",
+    "original": "groin",
+    "translation": "裆部",
+    "stage": 1,
+    "context": "例句：You sting for his 【groin】.\n完整句子：You {sting|lurch forward} for his {shoulder|arm|groin}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Shoulder:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.monsterLines.strong.0.0",
+    "original": "His own clumsy attack is easily overpowered.",
+    "translation": "他那笨拙的攻击轻易就被压制了。",
+    "stage": 1,
+    "context": "例句：【His own clumsy attack is easily overpowered.】\n完整句子：His own clumsy attack is easily overpowered.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.monsterLines.strong.1.0",
+    "original": "He is wide open; and you knock him down.",
+    "translation": "他浑身破绽；你顺势将他击倒。",
+    "stage": 1,
+    "context": "例句：【He is wide open; and you knock him down.】\n完整句子：He is wide open; and you knock him down.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.monsterLines.weak.0.0",
+    "original": "His own attack is easily turned.",
+    "translation": "他的攻击被轻易化解。",
+    "stage": 1,
+    "context": "例句：【His own attack is easily turned.】\n完整句子：His own attack is easily turned.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.monsterLines.dodge.0.0",
+    "original": "His own stance is defensive and he turns most of the force of the blow.",
+    "translation": "他采取防御架势，卸掉了这一击的大部分力道。",
+    "stage": 1,
+    "context": "例句：【His own stance is defensive and he turns most of the force of the blow.】\n完整句子：His own stance is defensive and he turns most of the force of the blow.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.monsterLines.defend.0.0",
+    "original": "He raises his sword at the last moment to deflect the blow.",
+    "translation": "他在千钧一发之际举剑格挡，卸开了这一击。",
+    "stage": 1,
+    "context": "例句：【He raises his sword at the last moment to deflect the blow.】\n完整句子：He raises his sword at the last moment to deflect the blow.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.monsterLines.defend.1.0",
+    "original": "Quickly, he covers himself.",
+    "translation": "他迅速回防，护住周身要害。",
+    "stage": 1,
+    "context": "例句：【Quickly, he covers himself.】\n完整句子：Quickly, he covers himself.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.plays.monsterLines.defend.2.0",
+    "original": "He manages to parry, just in time.",
+    "translation": "他勉强格挡，堪堪挡下这一击。",
+    "stage": 1,
+    "context": "例句：【He manages to parry, just in time.】\n完整句子：He manages to parry, just in time.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.formatStrings.0.0.0.__template__",
+    "original": "Enough of this. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "到此为止。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.formatStrings.1.0.0.__template__",
+    "original": "You ⟦CutTheImbecileNo:01⟧. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "你⟦CutTheImbecileNo:01⟧。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦CutTheImbecileNo:01⟧ = {cut the imbecile no slack|show no mercy|keep up the pressure}\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0",
+    "original": "cut the imbecile no slack",
+    "translation": "对这蠢货毫不手软",
+    "stage": 1,
+    "context": "例句：You 【cut the imbecile no slack】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {cut the imbecile no slack|show no mercy|keep up the pressure}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦CutTheImbecileNo:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1",
+    "original": "show no mercy",
+    "translation": "出手绝不留情",
+    "stage": 1,
+    "context": "例句：You 【show no mercy】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {cut the imbecile no slack|show no mercy|keep up the pressure}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦CutTheImbecileNo:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.2",
+    "original": "keep up the pressure",
+    "translation": "乘胜追击，步步紧逼",
+    "stage": 1,
+    "context": "例句：You 【keep up the pressure】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {cut the imbecile no slack|show no mercy|keep up the pressure}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦CutTheImbecileNo:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0",
+    "original": "Readying a heavy stroke, you leave yourself open.",
+    "translation": "你蓄力准备一记重击，却露出了破绽。",
+    "stage": 1,
+    "context": "例句：【Readying a heavy stroke, you leave yourself open.】\n完整句子：Readying a heavy stroke, you leave yourself open.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.strong.1.0",
+    "original": "With your sword up and back you are off-balance.",
+    "translation": "你高举长剑向后蓄力，一时重心不稳。",
+    "stage": 1,
+    "context": "例句：【With your sword up and back you are off-balance.】\n完整句子：With your sword up and back you are off-balance.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__",
+    "original": "⟦Sweeping:01⟧ ⟦Wide:02⟧ leaves you ⟦Open:03⟧.",
+    "translation": "⟦Sweeping:01⟧⟦Wide:02⟧，致使你⟦Open:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Sweeping:01⟧ = {Sweeping|Cutting|Slashing|Pivoting|Thrusting|Lashing out|Arcing}\n⟦Wide:02⟧ = {wide|low|sideways}\n⟦Open:03⟧ = {open|unprotected|undefended|vulnerable}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.0",
+    "original": "Sweeping",
+    "translation": "你横扫",
+    "stage": 1,
+    "context": "例句：【Sweeping】 wide leaves you open.\n完整句子：{Sweeping|Cutting|Slashing|Pivoting|Thrusting|Lashing out|Arcing} {wide|low|sideways} leaves you {open|unprotected|undefended|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Sweeping:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.1",
+    "original": "Cutting",
+    "translation": "你劈砍",
+    "stage": 1,
+    "context": "例句：【Cutting】 wide leaves you open.\n完整句子：{Sweeping|Cutting|Slashing|Pivoting|Thrusting|Lashing out|Arcing} {wide|low|sideways} leaves you {open|unprotected|undefended|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Sweeping:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.2",
+    "original": "Slashing",
+    "translation": "你挥斩",
+    "stage": 1,
+    "context": "例句：【Slashing】 wide leaves you open.\n完整句子：{Sweeping|Cutting|Slashing|Pivoting|Thrusting|Lashing out|Arcing} {wide|low|sideways} leaves you {open|unprotected|undefended|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Sweeping:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.3",
+    "original": "Pivoting",
+    "translation": "你转身",
+    "stage": 1,
+    "context": "例句：【Pivoting】 wide leaves you open.\n完整句子：{Sweeping|Cutting|Slashing|Pivoting|Thrusting|Lashing out|Arcing} {wide|low|sideways} leaves you {open|unprotected|undefended|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Sweeping:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.4",
+    "original": "Thrusting",
+    "translation": "你突刺",
+    "stage": 1,
+    "context": "例句：【Thrusting】 wide leaves you open.\n完整句子：{Sweeping|Cutting|Slashing|Pivoting|Thrusting|Lashing out|Arcing} {wide|low|sideways} leaves you {open|unprotected|undefended|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Sweeping:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.5",
+    "original": "Lashing out",
+    "translation": "你猛攻",
+    "stage": 1,
+    "context": "例句：【Lashing out】 wide leaves you open.\n完整句子：{Sweeping|Cutting|Slashing|Pivoting|Thrusting|Lashing out|Arcing} {wide|low|sideways} leaves you {open|unprotected|undefended|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Sweeping:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.6",
+    "original": "Arcing",
+    "translation": "你划出的弧线",
+    "stage": 1,
+    "context": "例句：【Arcing】 wide leaves you open.\n完整句子：{Sweeping|Cutting|Slashing|Pivoting|Thrusting|Lashing out|Arcing} {wide|low|sideways} leaves you {open|unprotected|undefended|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Sweeping:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.0",
+    "original": "wide",
+    "translation": "幅度过大",
+    "stage": 1,
+    "context": "例句：Sweeping 【wide】 leaves you open.\n完整句子：{Sweeping|Cutting|Slashing|Pivoting|Thrusting|Lashing out|Arcing} {wide|low|sideways} leaves you {open|unprotected|undefended|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Wide:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.1",
+    "original": "low",
+    "translation": "压得太低",
+    "stage": 1,
+    "context": "例句：Sweeping 【low】 leaves you open.\n完整句子：{Sweeping|Cutting|Slashing|Pivoting|Thrusting|Lashing out|Arcing} {wide|low|sideways} leaves you {open|unprotected|undefended|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Wide:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.2",
+    "original": "sideways",
+    "translation": "偏向一侧",
+    "stage": 1,
+    "context": "例句：Sweeping 【sideways】 leaves you open.\n完整句子：{Sweeping|Cutting|Slashing|Pivoting|Thrusting|Lashing out|Arcing} {wide|low|sideways} leaves you {open|unprotected|undefended|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Wide:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.0",
+    "original": "open",
+    "translation": "破绽百出",
+    "stage": 1,
+    "context": "例句：Sweeping wide leaves you 【open】.\n完整句子：{Sweeping|Cutting|Slashing|Pivoting|Thrusting|Lashing out|Arcing} {wide|low|sideways} leaves you {open|unprotected|undefended|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Open:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.1",
+    "original": "unprotected",
+    "translation": "失去保护",
+    "stage": 1,
+    "context": "例句：Sweeping wide leaves you 【unprotected】.\n完整句子：{Sweeping|Cutting|Slashing|Pivoting|Thrusting|Lashing out|Arcing} {wide|low|sideways} leaves you {open|unprotected|undefended|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Open:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.2",
+    "original": "undefended",
+    "translation": "防御空虚",
+    "stage": 1,
+    "context": "例句：Sweeping wide leaves you 【undefended】.\n完整句子：{Sweeping|Cutting|Slashing|Pivoting|Thrusting|Lashing out|Arcing} {wide|low|sideways} leaves you {open|unprotected|undefended|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Open:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.3",
+    "original": "vulnerable",
+    "translation": "暴露弱点",
+    "stage": 1,
+    "context": "例句：Sweeping wide leaves you 【vulnerable】.\n完整句子：{Sweeping|Cutting|Slashing|Pivoting|Thrusting|Lashing out|Arcing} {wide|low|sideways} leaves you {open|unprotected|undefended|vulnerable}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Open:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "You ⟦LurchForward:01⟧, but ⟦HeIsStronger:02⟧.",
+    "translation": "你⟦LurchForward:01⟧，但⟦HeIsStronger:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦LurchForward:01⟧ = {lurch forward|strike|try to {slice|cut} him from {the left|the right|above}}\n⟦HeIsStronger:02⟧ = {he is {stronger|more determined}|it is {too weak|easily overpowered}}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0",
+    "original": "lurch forward",
+    "translation": "猛冲向前",
+    "stage": 1,
+    "context": "例句：You 【lurch forward】, but he is stronger.\n完整句子：You {lurch forward|strike|try to {slice|cut} him from {the left|the right|above}}, but {he is {stronger|more determined}|it is {too weak|easily overpowered}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦LurchForward:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1",
+    "original": "strike",
+    "translation": "出招",
+    "stage": 1,
+    "context": "例句：You 【strike】, but he is stronger.\n完整句子：You {lurch forward|strike|try to {slice|cut} him from {the left|the right|above}}, but {he is {stronger|more determined}|it is {too weak|easily overpowered}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦LurchForward:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.__template__",
+    "original": "try to ⟦Slice:01⟧ him from ⟦TheLeft:02⟧",
+    "translation": "试图⟦Slice:01⟧向他⟦TheLeft:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Slice:01⟧ = {slice|cut}\n⟦TheLeft:02⟧ = {the left|the right|above}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.0",
+    "original": "slice",
+    "translation": "削",
+    "stage": 1,
+    "context": "例句：You try to 【slice】 him from the left, but he is stronger.\n完整句子：You {lurch forward|strike|try to {slice|cut} him from {the left|the right|above}}, but {he is {stronger|more determined}|it is {too weak|easily overpowered}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.__template__\n所属槽位：⟦Slice:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.1",
+    "original": "cut",
+    "translation": "砍",
+    "stage": 1,
+    "context": "例句：You try to 【cut】 him from the left, but he is stronger.\n完整句子：You {lurch forward|strike|try to {slice|cut} him from {the left|the right|above}}, but {he is {stronger|more determined}|it is {too weak|easily overpowered}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.__template__\n所属槽位：⟦Slice:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.0",
+    "original": "the left",
+    "translation": "，攻其左路",
+    "stage": 1,
+    "context": "例句：You try to slice him from 【the left】, but he is stronger.\n完整句子：You {lurch forward|strike|try to {slice|cut} him from {the left|the right|above}}, but {he is {stronger|more determined}|it is {too weak|easily overpowered}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.__template__\n所属槽位：⟦TheLeft:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.1",
+    "original": "the right",
+    "translation": "，攻其右路",
+    "stage": 1,
+    "context": "例句：You try to slice him from 【the right】, but he is stronger.\n完整句子：You {lurch forward|strike|try to {slice|cut} him from {the left|the right|above}}, but {he is {stronger|more determined}|it is {too weak|easily overpowered}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.__template__\n所属槽位：⟦TheLeft:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.2",
+    "original": "above",
+    "translation": "，从他上方进攻",
+    "stage": 1,
+    "context": "例句：You try to slice him from 【above】, but he is stronger.\n完整句子：You {lurch forward|strike|try to {slice|cut} him from {the left|the right|above}}, but {he is {stronger|more determined}|it is {too weak|easily overpowered}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.__template__\n所属槽位：⟦TheLeft:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.__template__",
+    "original": "he is ⟦Stronger:01⟧",
+    "translation": "他⟦Stronger:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Stronger:01⟧ = {stronger|more determined}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.0",
+    "original": "stronger",
+    "translation": "力道更沉",
+    "stage": 1,
+    "context": "例句：You lurch forward, but he is 【stronger】.\n完整句子：You {lurch forward|strike|try to {slice|cut} him from {the left|the right|above}}, but {he is {stronger|more determined}|it is {too weak|easily overpowered}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.__template__\n所属槽位：⟦Stronger:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.1",
+    "original": "more determined",
+    "translation": "意志更坚定",
+    "stage": 1,
+    "context": "例句：You lurch forward, but he is 【more determined】.\n完整句子：You {lurch forward|strike|try to {slice|cut} him from {the left|the right|above}}, but {he is {stronger|more determined}|it is {too weak|easily overpowered}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.__template__\n所属槽位：⟦Stronger:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.__template__",
+    "original": "it is ⟦TooWeak:01⟧",
+    "translation": "这一击⟦TooWeak:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TooWeak:01⟧ = {too weak|easily overpowered}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.0",
+    "original": "too weak",
+    "translation": "软弱无力",
+    "stage": 1,
+    "context": "例句：You lurch forward, but it is 【too weak】.\n完整句子：You {lurch forward|strike|try to {slice|cut} him from {the left|the right|above}}, but {he is {stronger|more determined}|it is {too weak|easily overpowered}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.__template__\n所属槽位：⟦TooWeak:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.1",
+    "original": "easily overpowered",
+    "translation": "轻易就被化解",
+    "stage": 1,
+    "context": "例句：You lurch forward, but it is 【easily overpowered】.\n完整句子：You {lurch forward|strike|try to {slice|cut} him from {the left|the right|above}}, but {he is {stronger|more determined}|it is {too weak|easily overpowered}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.__template__\n所属槽位：⟦TooWeak:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": ", and he ⟦Charges:01⟧ with ⟦EveryOunceOfHis:02⟧, ⟦KnockingYouBack:03⟧.",
+    "translation": "，他⟦Charges:01⟧，⟦EveryOunceOfHis:02⟧，⟦KnockingYouBack:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Charges:01⟧ = {charges|lurches|lunges}\n⟦EveryOunceOfHis:02⟧ = {every ounce of his strength|all the force he can|everything he's got}\n⟦KnockingYouBack:03⟧ = {knocking you back|beating you down|getting past your sword|striking home}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0",
+    "original": "charges",
+    "translation": "猛冲向前",
+    "stage": 1,
+    "context": "例句：, and he 【charges】 with every ounce of his strength, knocking you back.\n完整句子：, and he {charges|lurches|lunges} with {every ounce of his strength|all the force he can|everything he's got}, {knocking you back|beating you down|getting past your sword|striking home}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Charges:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1",
+    "original": "lurches",
+    "translation": "向前冲撞",
+    "stage": 1,
+    "context": "例句：, and he 【lurches】 with every ounce of his strength, knocking you back.\n完整句子：, and he {charges|lurches|lunges} with {every ounce of his strength|all the force he can|everything he's got}, {knocking you back|beating you down|getting past your sword|striking home}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Charges:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.2",
+    "original": "lunges",
+    "translation": "挺剑突刺",
+    "stage": 1,
+    "context": "例句：, and he 【lunges】 with every ounce of his strength, knocking you back.\n完整句子：, and he {charges|lurches|lunges} with {every ounce of his strength|all the force he can|everything he's got}, {knocking you back|beating you down|getting past your sword|striking home}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Charges:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0",
+    "original": "every ounce of his strength",
+    "translation": "孤注一掷",
+    "stage": 1,
+    "context": "例句：, and he charges with 【every ounce of his strength】, knocking you back.\n完整句子：, and he {charges|lurches|lunges} with {every ounce of his strength|all the force he can|everything he's got}, {knocking you back|beating you down|getting past your sword|striking home}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦EveryOunceOfHis:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1",
+    "original": "all the force he can",
+    "translation": "尽其所能",
+    "stage": 1,
+    "context": "例句：, and he charges with 【all the force he can】, knocking you back.\n完整句子：, and he {charges|lurches|lunges} with {every ounce of his strength|all the force he can|everything he's got}, {knocking you back|beating you down|getting past your sword|striking home}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦EveryOunceOfHis:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.2",
+    "original": "everything he's got",
+    "translation": "倾尽所有",
+    "stage": 1,
+    "context": "例句：, and he charges with 【everything he's got】, knocking you back.\n完整句子：, and he {charges|lurches|lunges} with {every ounce of his strength|all the force he can|everything he's got}, {knocking you back|beating you down|getting past your sword|striking home}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦EveryOunceOfHis:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0",
+    "original": "knocking you back",
+    "translation": "将你击退",
+    "stage": 1,
+    "context": "例句：, and he charges with every ounce of his strength, 【knocking you back】.\n完整句子：, and he {charges|lurches|lunges} with {every ounce of his strength|all the force he can|everything he's got}, {knocking you back|beating you down|getting past your sword|striking home}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦KnockingYouBack:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.1",
+    "original": "beating you down",
+    "translation": "将你打倒",
+    "stage": 1,
+    "context": "例句：, and he charges with every ounce of his strength, 【beating you down】.\n完整句子：, and he {charges|lurches|lunges} with {every ounce of his strength|all the force he can|everything he's got}, {knocking you back|beating you down|getting past your sword|striking home}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦KnockingYouBack:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.2",
+    "original": "getting past your sword",
+    "translation": "突破你的剑法",
+    "stage": 1,
+    "context": "例句：, and he charges with every ounce of his strength, 【getting past your sword】.\n完整句子：, and he {charges|lurches|lunges} with {every ounce of his strength|all the force he can|everything he's got}, {knocking you back|beating you down|getting past your sword|striking home}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦KnockingYouBack:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.3",
+    "original": "striking home",
+    "translation": "直中要害",
+    "stage": 1,
+    "context": "例句：, and he charges with every ounce of his strength, 【striking home】.\n完整句子：, and he {charges|lurches|lunges} with {every ounce of his strength|all the force he can|everything he's got}, {knocking you back|beating you down|getting past your sword|striking home}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦KnockingYouBack:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__",
+    "original": "With ⟦AGreatCry:01⟧, he ⟦Unleashes:02⟧ a ⟦PowerfulSwordStroke:03⟧.",
+    "translation": "随着⟦AGreatCry:01⟧，他⟦Unleashes:02⟧一记⟦PowerfulSwordStroke:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦AGreatCry:01⟧ = {a great cry|all the force he can muster}\n⟦Unleashes:02⟧ = {unleashes|jabs with|makes}\n⟦PowerfulSwordStroke:03⟧ = {powerful sword-stroke|strong attack}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.0",
+    "original": "a great cry",
+    "translation": "一声大吼",
+    "stage": 1,
+    "context": "例句：With 【a great cry】, he unleashes a powerful sword-stroke.\n完整句子：With {a great cry|all the force he can muster}, he {unleashes|jabs with|makes} a {powerful sword-stroke|strong attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦AGreatCry:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.1",
+    "original": "all the force he can muster",
+    "translation": "他聚起全身力气",
+    "stage": 1,
+    "context": "例句：With 【all the force he can muster】, he unleashes a powerful sword-stroke.\n完整句子：With {a great cry|all the force he can muster}, he {unleashes|jabs with|makes} a {powerful sword-stroke|strong attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦AGreatCry:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.0",
+    "original": "unleashes",
+    "translation": "猛然挥出",
+    "stage": 1,
+    "context": "例句：With a great cry, he 【unleashes】 a powerful sword-stroke.\n完整句子：With {a great cry|all the force he can muster}, he {unleashes|jabs with|makes} a {powerful sword-stroke|strong attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Unleashes:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1",
+    "original": "jabs with",
+    "translation": "刺出",
+    "stage": 1,
+    "context": "例句：With a great cry, he 【jabs with】 a powerful sword-stroke.\n完整句子：With {a great cry|all the force he can muster}, he {unleashes|jabs with|makes} a {powerful sword-stroke|strong attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Unleashes:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.2",
+    "original": "makes",
+    "translation": "打出",
+    "stage": 1,
+    "context": "例句：With a great cry, he 【makes】 a powerful sword-stroke.\n完整句子：With {a great cry|all the force he can muster}, he {unleashes|jabs with|makes} a {powerful sword-stroke|strong attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Unleashes:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.cycle.0",
+    "original": "powerful sword-stroke",
+    "translation": "威力巨大的剑斩",
+    "stage": 1,
+    "context": "例句：With a great cry, he unleashes a 【powerful sword-stroke】.\n完整句子：With {a great cry|all the force he can muster}, he {unleashes|jabs with|makes} a {powerful sword-stroke|strong attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦PowerfulSwordStroke:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5.cycle.1",
+    "original": "strong attack",
+    "translation": "强力攻击",
+    "stage": 1,
+    "context": "例句：With a great cry, he unleashes a 【strong attack】.\n完整句子：With {a great cry|all the force he can muster}, he {unleashes|jabs with|makes} a {powerful sword-stroke|strong attack}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦PowerfulSwordStroke:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦WavingHisHandsAs:01⟧ ⟦CutsClumsily:02⟧ ⟦Past:03⟧ your ⟦Sword:04⟧.",
+    "translation": "⟦WavingHisHandsAs:01⟧⟦CutsClumsily:02⟧⟦Past:03⟧你的⟦Sword:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦WavingHisHandsAs:01⟧ = {Waving his hands as though drunk, he|He}\n⟦CutsClumsily:02⟧ = {cuts clumsily|stabs underneath|sweeps low}\n⟦Past:03⟧ = {past|avoiding|missing|out of reach of}\n⟦Sword:04⟧ = {sword|blade|stroke|defences}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.sequence.0",
+    "original": "Waving his hands as though drunk, he",
+    "translation": "他脚步虚浮，似醉非醉地挥舞着双手，",
+    "stage": 1,
+    "context": "例句：【Waving his hands as though drunk, he】 cuts clumsily past your sword.\n完整句子：{Waving his hands as though drunk, he|He} {cuts clumsily|stabs underneath|sweeps low} {past|avoiding|missing|out of reach of} your {sword|blade|stroke|defences}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦WavingHisHandsAs:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.sequence.1",
+    "original": "He",
+    "translation": "他",
+    "stage": 1,
+    "context": "例句：【He】 cuts clumsily past your sword.\n完整句子：{Waving his hands as though drunk, he|He} {cuts clumsily|stabs underneath|sweeps low} {past|avoiding|missing|out of reach of} your {sword|blade|stroke|defences}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦WavingHisHandsAs:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "cuts clumsily",
+    "translation": "笨拙地劈砍",
+    "stage": 1,
+    "context": "例句：Waving his hands as though drunk, he 【cuts clumsily】 past your sword.\n完整句子：{Waving his hands as though drunk, he|He} {cuts clumsily|stabs underneath|sweeps low} {past|avoiding|missing|out of reach of} your {sword|blade|stroke|defences}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦CutsClumsily:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "stabs underneath",
+    "translation": "冲着下路突刺",
+    "stage": 1,
+    "context": "例句：Waving his hands as though drunk, he 【stabs underneath】 past your sword.\n完整句子：{Waving his hands as though drunk, he|He} {cuts clumsily|stabs underneath|sweeps low} {past|avoiding|missing|out of reach of} your {sword|blade|stroke|defences}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦CutsClumsily:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.2",
+    "original": "sweeps low",
+    "translation": "低身横扫",
+    "stage": 1,
+    "context": "例句：Waving his hands as though drunk, he 【sweeps low】 past your sword.\n完整句子：{Waving his hands as though drunk, he|He} {cuts clumsily|stabs underneath|sweeps low} {past|avoiding|missing|out of reach of} your {sword|blade|stroke|defences}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦CutsClumsily:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "past",
+    "translation": "，绕过",
+    "stage": 1,
+    "context": "例句：Waving his hands as though drunk, he cuts clumsily 【past】 your sword.\n完整句子：{Waving his hands as though drunk, he|He} {cuts clumsily|stabs underneath|sweeps low} {past|avoiding|missing|out of reach of} your {sword|blade|stroke|defences}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Past:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1",
+    "original": "avoiding",
+    "translation": "，避开",
+    "stage": 1,
+    "context": "例句：Waving his hands as though drunk, he cuts clumsily 【avoiding】 your sword.\n完整句子：{Waving his hands as though drunk, he|He} {cuts clumsily|stabs underneath|sweeps low} {past|avoiding|missing|out of reach of} your {sword|blade|stroke|defences}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Past:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.2",
+    "original": "missing",
+    "translation": "，躲过",
+    "stage": 1,
+    "context": "例句：Waving his hands as though drunk, he cuts clumsily 【missing】 your sword.\n完整句子：{Waving his hands as though drunk, he|He} {cuts clumsily|stabs underneath|sweeps low} {past|avoiding|missing|out of reach of} your {sword|blade|stroke|defences}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Past:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.3",
+    "original": "out of reach of",
+    "translation": "，刚好避开",
+    "stage": 1,
+    "context": "例句：Waving his hands as though drunk, he cuts clumsily 【out of reach of】 your sword.\n完整句子：{Waving his hands as though drunk, he|He} {cuts clumsily|stabs underneath|sweeps low} {past|avoiding|missing|out of reach of} your {sword|blade|stroke|defences}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Past:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.0",
+    "original": "sword",
+    "translation": "剑锋",
+    "stage": 1,
+    "context": "例句：Waving his hands as though drunk, he cuts clumsily past your 【sword】.\n完整句子：{Waving his hands as though drunk, he|He} {cuts clumsily|stabs underneath|sweeps low} {past|avoiding|missing|out of reach of} your {sword|blade|stroke|defences}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Sword:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.1",
+    "original": "blade",
+    "translation": "利刃",
+    "stage": 1,
+    "context": "例句：Waving his hands as though drunk, he cuts clumsily past your 【blade】.\n完整句子：{Waving his hands as though drunk, he|He} {cuts clumsily|stabs underneath|sweeps low} {past|avoiding|missing|out of reach of} your {sword|blade|stroke|defences}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Sword:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.2",
+    "original": "stroke",
+    "translation": "招式",
+    "stage": 1,
+    "context": "例句：Waving his hands as though drunk, he cuts clumsily past your 【stroke】.\n完整句子：{Waving his hands as though drunk, he|He} {cuts clumsily|stabs underneath|sweeps low} {past|avoiding|missing|out of reach of} your {sword|blade|stroke|defences}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Sword:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.3",
+    "original": "defences",
+    "translation": "防御圈",
+    "stage": 1,
+    "context": "例句：Waving his hands as though drunk, he cuts clumsily past your 【defences】.\n完整句子：{Waving his hands as though drunk, he|He} {cuts clumsily|stabs underneath|sweeps low} {past|avoiding|missing|out of reach of} your {sword|blade|stroke|defences}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Sword:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.0.0",
+    "original": "He lands a slight, stinging jab.",
+    "translation": "他刺中一剑，轻微但钻心。",
+    "stage": 1,
+    "context": "例句：【He lands a slight, stinging jab.】\n完整句子：He lands a slight, stinging jab.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0",
+    "original": "He places a quick sword-point on your skin.",
+    "translation": "他的剑尖在你皮肤上快速点了一下。",
+    "stage": 1,
+    "context": "例句：【He places a quick sword-point on your skin.】\n完整句子：He places a quick sword-point on your skin.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.2.0",
+    "original": "He nicks you, drawing blood.",
+    "translation": "他划伤了你，带出一抹血痕。",
+    "stage": 1,
+    "context": "例句：【He nicks you, drawing blood.】\n完整句子：He nicks you, drawing blood.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.formatStrings.0.0.0.__template__",
+    "original": "Then the brute gets the upper hand. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "紧接着，这莽夫占了上风。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.formatStrings.0.1.0.__template__",
+    "original": "A moment later, he has you pinned. ⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "片刻间，你已被他彻底压制。⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.formatStrings.0.2.0.__template__",
+    "original": "⟦TheMonster:01⟧ dodges round the boulder, then is on you. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦TheMonster:01⟧绕过巨石，随即扑到了你面前。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.formatStrings.1.0.0.__template__",
+    "original": "He ⟦BestsYouAgain:01⟧. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "他⟦BestsYouAgain:01⟧。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦BestsYouAgain:01⟧ = {bests you again|keeps coming}\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.0",
+    "original": "bests you again",
+    "translation": "再次压制了你",
+    "stage": 1,
+    "context": "例句：He 【bests you again】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：He {bests you again|keeps coming}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦BestsYouAgain:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.1",
+    "original": "keeps coming",
+    "translation": "攻势连绵不绝",
+    "stage": 1,
+    "context": "例句：He 【keeps coming】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：He {bests you again|keeps coming}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monsterLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦BestsYouAgain:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__",
+    "original": "You ⟦Stagger:01⟧ backwards⟦AlmostRollingDownhill:02⟧.",
+    "translation": "你⟦Stagger:01⟧后退⟦AlmostRollingDownhill:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Stagger:01⟧ = {stagger|tumble}\n⟦AlmostRollingDownhill:02⟧ = {∅|, almost rolling downhill|falling over a boulder|∅|and slip over some mud}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "stagger",
+    "translation": "踉跄",
+    "stage": 1,
+    "context": "例句：You 【stagger】 backwards, almost rolling downhill.\n完整句子：You {stagger|tumble} backwards{∅|, almost rolling downhill|falling over a boulder|∅|and slip over some mud}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Stagger:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "tumble",
+    "translation": "狼狈翻滚",
+    "stage": 1,
+    "context": "例句：You 【tumble】 backwards, almost rolling downhill.\n完整句子：You {stagger|tumble} backwards{∅|, almost rolling downhill|falling over a boulder|∅|and slip over some mud}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Stagger:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.1",
+    "original": ", almost rolling downhill",
+    "translation": "，差点滚下山坡",
+    "stage": 1,
+    "context": "例句：You stagger backwards【, almost rolling downhill】.\n完整句子：You {stagger|tumble} backwards{∅|, almost rolling downhill|falling over a boulder|∅|and slip over some mud}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦AlmostRollingDownhill:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.2",
+    "original": "falling over a boulder",
+    "translation": "，被巨石绊倒在地",
+    "stage": 1,
+    "context": "例句：You stagger backwards【falling over a boulder】.\n完整句子：You {stagger|tumble} backwards{∅|, almost rolling downhill|falling over a boulder|∅|and slip over some mud}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦AlmostRollingDownhill:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.4",
+    "original": "and slip over some mud",
+    "translation": "，脚踩泥泞滑了一跤",
+    "stage": 1,
+    "context": "例句：You stagger backwards【and slip over some mud】.\n完整句子：You {stagger|tumble} backwards{∅|, almost rolling downhill|falling over a boulder|∅|and slip over some mud}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦AlmostRollingDownhill:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__",
+    "original": "You are ⟦BadlyBruisedAt:01⟧ the ⟦Stomach:02⟧.",
+    "translation": "一道⟦BadlyBruisedAt:01⟧浮现在⟦Stomach:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦BadlyBruisedAt:01⟧ = {badly bruised at|bleeding from}\n⟦Stomach:02⟧ = {stomach|leg|arm|chest|shoulder}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0",
+    "original": "badly bruised at",
+    "translation": "严重的淤青",
+    "stage": 1,
+    "context": "例句：You are 【badly bruised at】 the stomach.\n完整句子：You are {badly bruised at|bleeding from} the {stomach|leg|arm|chest|shoulder}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦BadlyBruisedAt:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1",
+    "original": "bleeding from",
+    "translation": "不止的血流",
+    "stage": 1,
+    "context": "例句：You are 【bleeding from】 the stomach.\n完整句子：You are {badly bruised at|bleeding from} the {stomach|leg|arm|chest|shoulder}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦BadlyBruisedAt:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0",
+    "original": "stomach",
+    "translation": "你的腹部",
+    "stage": 1,
+    "context": "例句：You are badly bruised at the 【stomach】.\n完整句子：You are {badly bruised at|bleeding from} the {stomach|leg|arm|chest|shoulder}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Stomach:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1",
+    "original": "leg",
+    "translation": "你的腿上",
+    "stage": 1,
+    "context": "例句：You are badly bruised at the 【leg】.\n完整句子：You are {badly bruised at|bleeding from} the {stomach|leg|arm|chest|shoulder}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Stomach:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.2",
+    "original": "arm",
+    "translation": "你的手臂",
+    "stage": 1,
+    "context": "例句：You are badly bruised at the 【arm】.\n完整句子：You are {badly bruised at|bleeding from} the {stomach|leg|arm|chest|shoulder}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Stomach:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.3",
+    "original": "chest",
+    "translation": "你的胸膛",
+    "stage": 1,
+    "context": "例句：You are badly bruised at the 【chest】.\n完整句子：You are {badly bruised at|bleeding from} the {stomach|leg|arm|chest|shoulder}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Stomach:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.4",
+    "original": "shoulder",
+    "translation": "你的肩膀",
+    "stage": 1,
+    "context": "例句：You are badly bruised at the 【shoulder】.\n完整句子：You are {badly bruised at|bleeding from} the {stomach|leg|arm|chest|shoulder}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Stomach:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.weak.0.0",
+    "original": "You check for blood, but see none.",
+    "translation": "你检查伤处，却并未见血。",
+    "stage": 1,
+    "context": "例句：【You check for blood, but see none.】\n完整句子：You check for blood, but see none.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.weak.1.0",
+    "original": "A broken bone? Perhaps not this time.",
+    "translation": "骨头断了吗？看来这次侥幸逃过一劫。",
+    "stage": 1,
+    "context": "例句：【A broken bone? Perhaps not this time.】\n完整句子：A broken bone? Perhaps not this time.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.weak.2.0",
+    "original": "You tumble to your feet, and get painfully up.",
+    "translation": "你翻身而起，忍着剧痛站直了身体。",
+    "stage": 1,
+    "context": "例句：【You tumble to your feet, and get painfully up.】\n完整句子：You tumble to your feet, and get painfully up.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0",
+    "original": "The wound stings but doesn't bleed.",
+    "translation": "伤口刺痛，但未流血。",
+    "stage": 1,
+    "context": "例句：【The wound stings but doesn't bleed.】\n完整句子：The wound stings but doesn't bleed.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.dodge.1.0",
+    "original": "A scratch, only.",
+    "translation": "只是擦伤而已。",
+    "stage": 1,
+    "context": "例句：【A scratch, only.】\n完整句子：A scratch, only.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.0.0",
+    "original": "You are safe.",
+    "translation": "你安然无恙。",
+    "stage": 1,
+    "context": "例句：【You are safe.】\n完整句子：You are safe.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.1.0",
+    "original": "The blow does little harm.",
+    "translation": "这一击并无大碍。",
+    "stage": 1,
+    "context": "例句：【The blow does little harm.】\n完整句子：The blow does little harm.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0.__template__",
+    "original": "You ⟦Grunt:01⟧ ⟦FromTheStrain:02⟧.",
+    "translation": "你因⟦Grunt:01⟧⟦FromTheStrain:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Grunt:01⟧ = {grunt|grimace}\n⟦FromTheStrain:02⟧ = {from the strain|with the effort|∅}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0.1.cycle.0",
+    "original": "grunt",
+    "translation": "用力过猛",
+    "stage": 1,
+    "context": "例句：You 【grunt】 from the strain.\n完整句子：You {grunt|grimace} {from the strain|with the effort|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0.__template__\n所属槽位：⟦Grunt:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0.1.cycle.1",
+    "original": "grimace",
+    "translation": "费力抵抗",
+    "stage": 1,
+    "context": "例句：You 【grimace】 from the strain.\n完整句子：You {grunt|grimace} {from the strain|with the effort|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0.__template__\n所属槽位：⟦Grunt:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0.3.cycle.0",
+    "original": "from the strain",
+    "translation": "而发出一声闷哼",
+    "stage": 1,
+    "context": "例句：You grunt 【from the strain】.\n完整句子：You {grunt|grimace} {from the strain|with the effort|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0.__template__\n所属槽位：⟦FromTheStrain:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0.3.cycle.1",
+    "original": "with the effort",
+    "translation": "痛苦地龇牙咧嘴",
+    "stage": 1,
+    "context": "例句：You grunt 【with the effort】.\n完整句子：You {grunt|grimace} {from the strain|with the effort|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.playerLines.defend.2.0.__template__\n所属槽位：⟦FromTheStrain:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Shrieks:02⟧ as ⟦BloodLeaksOnto:03⟧ ⟦HisShirt:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Shrieks:02⟧，⟦BloodLeaksOnto:03⟧⟦HisShirt:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Shrieks:02⟧ = {shrieks|screams}\n⟦BloodLeaksOnto:03⟧ = {blood leaks onto|a bone protrudes from}\n⟦HisShirt:04⟧ = {his shirt|his tunic leg}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0",
+    "original": "shrieks",
+    "translation": "发出尖啸",
+    "stage": 1,
+    "context": "例句：[The monster] 【shrieks】 as blood leaks onto his shirt.\n完整句子：[The monster] {shrieks|screams} as {blood leaks onto|a bone protrudes from} {his shirt|his tunic leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Shrieks:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1",
+    "original": "screams",
+    "translation": "发出惨叫",
+    "stage": 1,
+    "context": "例句：[The monster] 【screams】 as blood leaks onto his shirt.\n完整句子：[The monster] {shrieks|screams} as {blood leaks onto|a bone protrudes from} {his shirt|his tunic leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Shrieks:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0",
+    "original": "blood leaks onto",
+    "translation": "鲜血浸透了",
+    "stage": 1,
+    "context": "例句：[The monster] shrieks as 【blood leaks onto】 his shirt.\n完整句子：[The monster] {shrieks|screams} as {blood leaks onto|a bone protrudes from} {his shirt|his tunic leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦BloodLeaksOnto:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1",
+    "original": "a bone protrudes from",
+    "translation": "一根断骨刺穿了",
+    "stage": 1,
+    "context": "例句：[The monster] shrieks as 【a bone protrudes from】 his shirt.\n完整句子：[The monster] {shrieks|screams} as {blood leaks onto|a bone protrudes from} {his shirt|his tunic leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦BloodLeaksOnto:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.6.cycle.0",
+    "original": "his shirt",
+    "translation": "衬衣",
+    "stage": 1,
+    "context": "例句：[The monster] shrieks as blood leaks onto 【his shirt】.\n完整句子：[The monster] {shrieks|screams} as {blood leaks onto|a bone protrudes from} {his shirt|his tunic leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦HisShirt:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.6.cycle.1",
+    "original": "his tunic leg",
+    "translation": "裤腿",
+    "stage": 1,
+    "context": "例句：[The monster] shrieks as blood leaks onto 【his tunic leg】.\n完整句子：[The monster] {shrieks|screams} as {blood leaks onto|a bone protrudes from} {his shirt|his tunic leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦HisShirt:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Staggers:02⟧ ⟦BackwardsOverTheBoulder:03⟧, ⟦BarelyAble:04⟧ to get back up.",
+    "translation": "⟦TheMonster:01⟧⟦Staggers:02⟧⟦BackwardsOverTheBoulder:03⟧，⟦BarelyAble:04⟧爬起来。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Staggers:02⟧ = {staggers|tumbles}\n⟦BackwardsOverTheBoulder:03⟧ = {backwards over the boulder|to the {dirt|ground}}\n⟦BarelyAble:04⟧ = {barely able|and struggles}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.0",
+    "original": "staggers",
+    "translation": "踉跄",
+    "stage": 1,
+    "context": "例句：[The monster] 【staggers】 backwards over the boulder, barely able to get back up.\n完整句子：[The monster] {staggers|tumbles} {backwards over the boulder|to the {dirt|ground}}, {barely able|and struggles} to get back up.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Staggers:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.1",
+    "original": "tumbles",
+    "translation": "翻滚着",
+    "stage": 1,
+    "context": "例句：[The monster] 【tumbles】 backwards over the boulder, barely able to get back up.\n完整句子：[The monster] {staggers|tumbles} {backwards over the boulder|to the {dirt|ground}}, {barely able|and struggles} to get back up.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Staggers:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.cycle.0",
+    "original": "backwards over the boulder",
+    "translation": "向后绊倒在巨石上",
+    "stage": 1,
+    "context": "例句：[The monster] staggers 【backwards over the boulder】, barely able to get back up.\n完整句子：[The monster] {staggers|tumbles} {backwards over the boulder|to the {dirt|ground}}, {barely able|and struggles} to get back up.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦BackwardsOverTheBoulder:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.cycle.1.__template__",
+    "original": "to the ⟦Dirt:01⟧",
+    "translation": "倒在⟦Dirt:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Dirt:01⟧ = {dirt|ground}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.cycle.1.1.cycle.0",
+    "original": "dirt",
+    "translation": "泥尘中",
+    "stage": 1,
+    "context": "例句：[The monster] staggers to the 【dirt】, barely able to get back up.\n完整句子：[The monster] {staggers|tumbles} {backwards over the boulder|to the {dirt|ground}}, {barely able|and struggles} to get back up.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.cycle.1.__template__\n所属槽位：⟦Dirt:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.cycle.1.1.cycle.1",
+    "original": "ground",
+    "translation": "地上",
+    "stage": 1,
+    "context": "例句：[The monster] staggers to the 【ground】, barely able to get back up.\n完整句子：[The monster] {staggers|tumbles} {backwards over the boulder|to the {dirt|ground}}, {barely able|and struggles} to get back up.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.cycle.1.__template__\n所属槽位：⟦Dirt:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.6.cycle.0",
+    "original": "barely able",
+    "translation": "已无力",
+    "stage": 1,
+    "context": "例句：[The monster] staggers backwards over the boulder, 【barely able】 to get back up.\n完整句子：[The monster] {staggers|tumbles} {backwards over the boulder|to the {dirt|ground}}, {barely able|and struggles} to get back up.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦BarelyAble:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.6.cycle.1",
+    "original": "and struggles",
+    "translation": "挣扎着试图",
+    "stage": 1,
+    "context": "例句：[The monster] staggers backwards over the boulder, 【and struggles】 to get back up.\n完整句子：[The monster] {staggers|tumbles} {backwards over the boulder|to the {dirt|ground}}, {barely able|and struggles} to get back up.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦BarelyAble:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ is badly ⟦Bruised:02⟧.",
+    "translation": "⟦TheMonster:01⟧已经⟦Bruised:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Bruised:02⟧ = {bruised|winded|bleeding}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "bruised",
+    "translation": "浑身淤青",
+    "stage": 1,
+    "context": "例句：[The monster] is badly 【bruised】.\n完整句子：[The monster] is badly {bruised|winded|bleeding}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Bruised:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "winded",
+    "translation": "气息奄奄",
+    "stage": 1,
+    "context": "例句：[The monster] is badly 【winded】.\n完整句子：[The monster] is badly {bruised|winded|bleeding}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Bruised:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2",
+    "original": "bleeding",
+    "translation": "血流不止",
+    "stage": 1,
+    "context": "例句：[The monster] is badly 【bleeding】.\n完整句子：[The monster] is badly {bruised|winded|bleeding}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Bruised:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__",
+    "original": "He ⟦StumblesBackOntoThe:01⟧ and ⟦CrawlsAway:02⟧ before ⟦GettingUp:03⟧.",
+    "translation": "他⟦StumblesBackOntoThe:01⟧，⟦CrawlsAway:02⟧，随即⟦GettingUp:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦StumblesBackOntoThe:01⟧ = {stumbles back onto the grass|trips over|is pushed back by the blow}\n⟦CrawlsAway:02⟧ = {crawls away|pants for a moment|spits out a tooth|curses you}\n⟦GettingUp:03⟧ = {getting up|standing again|rising}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.0",
+    "original": "stumbles back onto the grass",
+    "translation": "跌跌撞撞退到草地上",
+    "stage": 1,
+    "context": "例句：He 【stumbles back onto the grass】 and crawls away before getting up.\n完整句子：He {stumbles back onto the grass|trips over|is pushed back by the blow} and {crawls away|pants for a moment|spits out a tooth|curses you} before {getting up|standing again|rising}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦StumblesBackOntoThe:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.1",
+    "original": "trips over",
+    "translation": "绊了一跤",
+    "stage": 1,
+    "context": "例句：He 【trips over】 and crawls away before getting up.\n完整句子：He {stumbles back onto the grass|trips over|is pushed back by the blow} and {crawls away|pants for a moment|spits out a tooth|curses you} before {getting up|standing again|rising}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦StumblesBackOntoThe:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.2",
+    "original": "is pushed back by the blow",
+    "translation": "被这一击震退",
+    "stage": 1,
+    "context": "例句：He 【is pushed back by the blow】 and crawls away before getting up.\n完整句子：He {stumbles back onto the grass|trips over|is pushed back by the blow} and {crawls away|pants for a moment|spits out a tooth|curses you} before {getting up|standing again|rising}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦StumblesBackOntoThe:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.0",
+    "original": "crawls away",
+    "translation": "手脚并用地爬开",
+    "stage": 1,
+    "context": "例句：He stumbles back onto the grass and 【crawls away】 before getting up.\n完整句子：He {stumbles back onto the grass|trips over|is pushed back by the blow} and {crawls away|pants for a moment|spits out a tooth|curses you} before {getting up|standing again|rising}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦CrawlsAway:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.1",
+    "original": "pants for a moment",
+    "translation": "喘息片刻",
+    "stage": 1,
+    "context": "例句：He stumbles back onto the grass and 【pants for a moment】 before getting up.\n完整句子：He {stumbles back onto the grass|trips over|is pushed back by the blow} and {crawls away|pants for a moment|spits out a tooth|curses you} before {getting up|standing again|rising}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦CrawlsAway:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.2",
+    "original": "spits out a tooth",
+    "translation": "吐出一颗断牙",
+    "stage": 1,
+    "context": "例句：He stumbles back onto the grass and 【spits out a tooth】 before getting up.\n完整句子：He {stumbles back onto the grass|trips over|is pushed back by the blow} and {crawls away|pants for a moment|spits out a tooth|curses you} before {getting up|standing again|rising}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦CrawlsAway:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.cycle.3",
+    "original": "curses you",
+    "translation": "咒骂着你",
+    "stage": 1,
+    "context": "例句：He stumbles back onto the grass and 【curses you】 before getting up.\n完整句子：He {stumbles back onto the grass|trips over|is pushed back by the blow} and {crawls away|pants for a moment|spits out a tooth|curses you} before {getting up|standing again|rising}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦CrawlsAway:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.cycle.0",
+    "original": "getting up",
+    "translation": "挣扎爬起",
+    "stage": 1,
+    "context": "例句：He stumbles back onto the grass and crawls away before 【getting up】.\n完整句子：He {stumbles back onto the grass|trips over|is pushed back by the blow} and {crawls away|pants for a moment|spits out a tooth|curses you} before {getting up|standing again|rising}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦GettingUp:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.cycle.1",
+    "original": "standing again",
+    "translation": "再次站立",
+    "stage": 1,
+    "context": "例句：He stumbles back onto the grass and crawls away before 【standing again】.\n完整句子：He {stumbles back onto the grass|trips over|is pushed back by the blow} and {crawls away|pants for a moment|spits out a tooth|curses you} before {getting up|standing again|rising}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦GettingUp:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.cycle.2",
+    "original": "rising",
+    "translation": "起身再战",
+    "stage": 1,
+    "context": "例句：He stumbles back onto the grass and crawls away before 【rising】.\n完整句子：He {stumbles back onto the grass|trips over|is pushed back by the blow} and {crawls away|pants for a moment|spits out a tooth|curses you} before {getting up|standing again|rising}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦GettingUp:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.__template__",
+    "original": "⟦YouHearA:01⟧ ⟦Crack:02⟧ as your ⟦Blade:03⟧ ⟦Hits:04⟧ his ⟦Arm:05⟧.",
+    "translation": "⟦YouHearA:01⟧⟦Crack:02⟧你的⟦Blade:03⟧⟦Hits:04⟧他的⟦Arm:05⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouHearA:01⟧ = {You hear a|His bones|There is a}\n⟦Crack:02⟧ = {crack|whimper}\n⟦Blade:03⟧ = {blade|stroke}\n⟦Hits:04⟧ = {hits|impacts|breaks across}\n⟦Arm:05⟧ = {arm|back|leg}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.0.cycle.0",
+    "original": "You hear a",
+    "translation": "只听",
+    "stage": 1,
+    "context": "例句：【You hear a】 crack as your blade hits his arm.\n完整句子：{You hear a|His bones|There is a} {crack|whimper} as your {blade|stroke} {hits|impacts|breaks across} his {arm|back|leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦YouHearA:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.0.cycle.1",
+    "original": "His bones",
+    "translation": "他的骨头发出",
+    "stage": 1,
+    "context": "例句：【His bones】 crack as your blade hits his arm.\n完整句子：{You hear a|His bones|There is a} {crack|whimper} as your {blade|stroke} {hits|impacts|breaks across} his {arm|back|leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦YouHearA:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.0.cycle.2",
+    "original": "There is a",
+    "translation": "空气中传来",
+    "stage": 1,
+    "context": "例句：【There is a】 crack as your blade hits his arm.\n完整句子：{You hear a|His bones|There is a} {crack|whimper} as your {blade|stroke} {hits|impacts|breaks across} his {arm|back|leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦YouHearA:01⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.2.cycle.0",
+    "original": "crack",
+    "translation": "一声脆响，",
+    "stage": 1,
+    "context": "例句：You hear a 【crack】 as your blade hits his arm.\n完整句子：{You hear a|His bones|There is a} {crack|whimper} as your {blade|stroke} {hits|impacts|breaks across} his {arm|back|leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Crack:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.2.cycle.1",
+    "original": "whimper",
+    "translation": "一阵哀鸣，",
+    "stage": 1,
+    "context": "例句：You hear a 【whimper】 as your blade hits his arm.\n完整句子：{You hear a|His bones|There is a} {crack|whimper} as your {blade|stroke} {hits|impacts|breaks across} his {arm|back|leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Crack:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.4.cycle.0",
+    "original": "blade",
+    "translation": "利刃",
+    "stage": 1,
+    "context": "例句：You hear a crack as your 【blade】 hits his arm.\n完整句子：{You hear a|His bones|There is a} {crack|whimper} as your {blade|stroke} {hits|impacts|breaks across} his {arm|back|leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Blade:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.4.cycle.1",
+    "original": "stroke",
+    "translation": "重击",
+    "stage": 1,
+    "context": "例句：You hear a crack as your 【stroke】 hits his arm.\n完整句子：{You hear a|His bones|There is a} {crack|whimper} as your {blade|stroke} {hits|impacts|breaks across} his {arm|back|leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Blade:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.6.cycle.0",
+    "original": "hits",
+    "translation": "正击中",
+    "stage": 1,
+    "context": "例句：You hear a crack as your blade 【hits】 his arm.\n完整句子：{You hear a|His bones|There is a} {crack|whimper} as your {blade|stroke} {hits|impacts|breaks across} his {arm|back|leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Hits:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.6.cycle.1",
+    "original": "impacts",
+    "translation": "狠狠砸向",
+    "stage": 1,
+    "context": "例句：You hear a crack as your blade 【impacts】 his arm.\n完整句子：{You hear a|His bones|There is a} {crack|whimper} as your {blade|stroke} {hits|impacts|breaks across} his {arm|back|leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Hits:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.6.cycle.2",
+    "original": "breaks across",
+    "translation": "生生砸断了",
+    "stage": 1,
+    "context": "例句：You hear a crack as your blade 【breaks across】 his arm.\n完整句子：{You hear a|His bones|There is a} {crack|whimper} as your {blade|stroke} {hits|impacts|breaks across} his {arm|back|leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Hits:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.8.cycle.0",
+    "original": "arm",
+    "translation": "手臂",
+    "stage": 1,
+    "context": "例句：You hear a crack as your blade hits his 【arm】.\n完整句子：{You hear a|His bones|There is a} {crack|whimper} as your {blade|stroke} {hits|impacts|breaks across} his {arm|back|leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Arm:05⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.8.cycle.1",
+    "original": "back",
+    "translation": "后背",
+    "stage": 1,
+    "context": "例句：You hear a crack as your blade hits his 【back】.\n完整句子：{You hear a|His bones|There is a} {crack|whimper} as your {blade|stroke} {hits|impacts|breaks across} his {arm|back|leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Arm:05⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.8.cycle.2",
+    "original": "leg",
+    "translation": "腿骨",
+    "stage": 1,
+    "context": "例句：You hear a crack as your blade hits his 【leg】.\n完整句子：{You hear a|His bones|There is a} {crack|whimper} as your {blade|stroke} {hits|impacts|breaks across} his {arm|back|leg}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.weak.2.0.__template__\n所属槽位：⟦Arm:05⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Yelps:02⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Yelps:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Yelps:02⟧ = {yelps|grimaces|grunts|gasps}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "yelps",
+    "translation": "痛呼一声",
+    "stage": 1,
+    "context": "例句：[The monster] 【yelps】.\n完整句子：[The monster] {yelps|grimaces|grunts|gasps}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Yelps:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "grimaces",
+    "translation": "痛得龇牙",
+    "stage": 1,
+    "context": "例句：[The monster] 【grimaces】.\n完整句子：[The monster] {yelps|grimaces|grunts|gasps}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Yelps:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.2",
+    "original": "grunts",
+    "translation": "闷哼一声",
+    "stage": 1,
+    "context": "例句：[The monster] 【grunts】.\n完整句子：[The monster] {yelps|grimaces|grunts|gasps}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Yelps:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.3",
+    "original": "gasps",
+    "translation": "倒吸一口凉气",
+    "stage": 1,
+    "context": "例句：[The monster] 【gasps】.\n完整句子：[The monster] {yelps|grimaces|grunts|gasps}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Yelps:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Rubs:02⟧ his ⟦Arm:03⟧ ⟦Ruefully:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Rubs:02⟧他的⟦Arm:03⟧⟦Ruefully:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Rubs:02⟧ = {rubs|squeezes|clutches}\n⟦Arm:03⟧ = {arm|leg|chest|skull|midriff}\n⟦Ruefully:04⟧ = {ruefully|in pain}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.0",
+    "original": "rubs",
+    "translation": "揉着",
+    "stage": 1,
+    "context": "例句：[The monster] 【rubs】 his arm ruefully.\n完整句子：[The monster] {rubs|squeezes|clutches} his {arm|leg|chest|skull|midriff} {ruefully|in pain}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Rubs:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.1",
+    "original": "squeezes",
+    "translation": "按压着",
+    "stage": 1,
+    "context": "例句：[The monster] 【squeezes】 his arm ruefully.\n完整句子：[The monster] {rubs|squeezes|clutches} his {arm|leg|chest|skull|midriff} {ruefully|in pain}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Rubs:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.2",
+    "original": "clutches",
+    "translation": "紧捂着",
+    "stage": 1,
+    "context": "例句：[The monster] 【clutches】 his arm ruefully.\n完整句子：[The monster] {rubs|squeezes|clutches} his {arm|leg|chest|skull|midriff} {ruefully|in pain}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Rubs:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.cycle.0",
+    "original": "arm",
+    "translation": "手臂",
+    "stage": 1,
+    "context": "例句：[The monster] rubs his 【arm】 ruefully.\n完整句子：[The monster] {rubs|squeezes|clutches} his {arm|leg|chest|skull|midriff} {ruefully|in pain}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Arm:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.cycle.1",
+    "original": "leg",
+    "translation": "腿部",
+    "stage": 1,
+    "context": "例句：[The monster] rubs his 【leg】 ruefully.\n完整句子：[The monster] {rubs|squeezes|clutches} his {arm|leg|chest|skull|midriff} {ruefully|in pain}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Arm:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.cycle.2",
+    "original": "chest",
+    "translation": "胸口",
+    "stage": 1,
+    "context": "例句：[The monster] rubs his 【chest】 ruefully.\n完整句子：[The monster] {rubs|squeezes|clutches} his {arm|leg|chest|skull|midriff} {ruefully|in pain}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Arm:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.cycle.3",
+    "original": "skull",
+    "translation": "头骨",
+    "stage": 1,
+    "context": "例句：[The monster] rubs his 【skull】 ruefully.\n完整句子：[The monster] {rubs|squeezes|clutches} his {arm|leg|chest|skull|midriff} {ruefully|in pain}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Arm:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.cycle.4",
+    "original": "midriff",
+    "translation": "腹部",
+    "stage": 1,
+    "context": "例句：[The monster] rubs his 【midriff】 ruefully.\n完整句子：[The monster] {rubs|squeezes|clutches} his {arm|leg|chest|skull|midriff} {ruefully|in pain}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Arm:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6.cycle.0",
+    "original": "ruefully",
+    "translation": "，显得懊丧不已",
+    "stage": 1,
+    "context": "例句：[The monster] rubs his arm 【ruefully】.\n完整句子：[The monster] {rubs|squeezes|clutches} his {arm|leg|chest|skull|midriff} {ruefully|in pain}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Ruefully:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6.cycle.1",
+    "original": "in pain",
+    "translation": "，疼得龇牙咧嘴",
+    "stage": 1,
+    "context": "例句：[The monster] rubs his arm 【in pain】.\n完整句子：[The monster] {rubs|squeezes|clutches} his {arm|leg|chest|skull|midriff} {ruefully|in pain}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Ruefully:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Grins:02⟧ with ⟦Pleasure:03⟧ ⟦AtEscapingUnharmed:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Grins:02⟧，神情中透着⟦Pleasure:03⟧⟦AtEscapingUnharmed:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Grins:02⟧ = {grins|chuckles|breathes|mutters}\n⟦Pleasure:03⟧ = {pleasure|relief|glee}\n⟦AtEscapingUnharmed:04⟧ = {at escaping unharmed|, still in one piece|∅}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.0",
+    "original": "grins",
+    "translation": "咧嘴一笑",
+    "stage": 1,
+    "context": "例句：[The monster] 【grins】 with pleasure at escaping unharmed.\n完整句子：[The monster] {grins|chuckles|breathes|mutters} with {pleasure|relief|glee} {at escaping unharmed|, still in one piece|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Grins:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.1",
+    "original": "chuckles",
+    "translation": "低声轻笑",
+    "stage": 1,
+    "context": "例句：[The monster] 【chuckles】 with pleasure at escaping unharmed.\n完整句子：[The monster] {grins|chuckles|breathes|mutters} with {pleasure|relief|glee} {at escaping unharmed|, still in one piece|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Grins:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.2",
+    "original": "breathes",
+    "translation": "大口喘息",
+    "stage": 1,
+    "context": "例句：[The monster] 【breathes】 with pleasure at escaping unharmed.\n完整句子：[The monster] {grins|chuckles|breathes|mutters} with {pleasure|relief|glee} {at escaping unharmed|, still in one piece|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Grins:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.3",
+    "original": "mutters",
+    "translation": "低声咕哝",
+    "stage": 1,
+    "context": "例句：[The monster] 【mutters】 with pleasure at escaping unharmed.\n完整句子：[The monster] {grins|chuckles|breathes|mutters} with {pleasure|relief|glee} {at escaping unharmed|, still in one piece|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Grins:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.0",
+    "original": "pleasure",
+    "translation": "几分愉悦",
+    "stage": 1,
+    "context": "例句：[The monster] grins with 【pleasure】 at escaping unharmed.\n完整句子：[The monster] {grins|chuckles|breathes|mutters} with {pleasure|relief|glee} {at escaping unharmed|, still in one piece|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Pleasure:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.1",
+    "original": "relief",
+    "translation": "如释重负",
+    "stage": 1,
+    "context": "例句：[The monster] grins with 【relief】 at escaping unharmed.\n完整句子：[The monster] {grins|chuckles|breathes|mutters} with {pleasure|relief|glee} {at escaping unharmed|, still in one piece|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Pleasure:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.cycle.2",
+    "original": "glee",
+    "translation": "幸灾乐祸",
+    "stage": 1,
+    "context": "例句：[The monster] grins with 【glee】 at escaping unharmed.\n完整句子：[The monster] {grins|chuckles|breathes|mutters} with {pleasure|relief|glee} {at escaping unharmed|, still in one piece|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Pleasure:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.sequence.0",
+    "original": "at escaping unharmed",
+    "translation": "，庆幸自己毫发无伤",
+    "stage": 1,
+    "context": "例句：[The monster] grins with pleasure 【at escaping unharmed】.\n完整句子：[The monster] {grins|chuckles|breathes|mutters} with {pleasure|relief|glee} {at escaping unharmed|, still in one piece|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦AtEscapingUnharmed:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.sequence.1",
+    "original": ", still in one piece",
+    "translation": "，庆幸还没缺胳膊少腿",
+    "stage": 1,
+    "context": "例句：[The monster] grins with pleasure 【, still in one piece】.\n完整句子：[The monster] {grins|chuckles|breathes|mutters} with {pleasure|relief|glee} {at escaping unharmed|, still in one piece|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦AtEscapingUnharmed:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦NarrowsHisEyesIn:02⟧.",
+    "translation": "⟦TheMonster:01⟧⟦NarrowsHisEyesIn:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦NarrowsHisEyesIn:02⟧ = {narrows his eyes in readiness|wipes sweat from his brow|tenses his arm}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0",
+    "original": "narrows his eyes in readiness",
+    "translation": "眯起双眼蓄势待发",
+    "stage": 1,
+    "context": "例句：[The monster] 【narrows his eyes in readiness】.\n完整句子：[The monster] {narrows his eyes in readiness|wipes sweat from his brow|tenses his arm}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦NarrowsHisEyesIn:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1",
+    "original": "wipes sweat from his brow",
+    "translation": "擦去额头的汗水",
+    "stage": 1,
+    "context": "例句：[The monster] 【wipes sweat from his brow】.\n完整句子：[The monster] {narrows his eyes in readiness|wipes sweat from his brow|tenses his arm}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦NarrowsHisEyesIn:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2",
+    "original": "tenses his arm",
+    "translation": "紧绷手臂肌肉",
+    "stage": 1,
+    "context": "例句：[The monster] 【tenses his arm】.\n完整句子：[The monster] {narrows his eyes in readiness|wipes sweat from his brow|tenses his arm}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦NarrowsHisEyesIn:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonsterS:01⟧ ⟦Grip:02⟧ ⟦TightensOnHisSword:03⟧.",
+    "translation": "⟦TheMonsterS:01⟧⟦Grip:02⟧⟦TightensOnHisSword:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterS:01⟧ = [The monster's]\n⟦Grip:02⟧ = {grip|fingers}\n⟦TightensOnHisSword:03⟧ = {tightens on his sword|clutch his sword more tightly}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "grip",
+    "translation": "握剑的手",
+    "stage": 1,
+    "context": "例句：[The monster's] 【grip】 tightens on his sword.\n完整句子：[The monster's] {grip|fingers} {tightens on his sword|clutch his sword more tightly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Grip:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "fingers",
+    "translation": "的手指",
+    "stage": 1,
+    "context": "例句：[The monster's] 【fingers】 tightens on his sword.\n完整句子：[The monster's] {grip|fingers} {tightens on his sword|clutch his sword more tightly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Grip:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "tightens on his sword",
+    "translation": "猛然收紧",
+    "stage": 1,
+    "context": "例句：[The monster's] grip 【tightens on his sword】.\n完整句子：[The monster's] {grip|fingers} {tightens on his sword|clutch his sword more tightly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦TightensOnHisSword:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.1",
+    "original": "clutch his sword more tightly",
+    "translation": "更加用力地攥紧了剑柄",
+    "stage": 1,
+    "context": "例句：[The monster's] grip 【clutch his sword more tightly】.\n完整句子：[The monster's] {grip|fingers} {tightens on his sword|clutch his sword more tightly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦TightensOnHisSword:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦FeintsLeft:02⟧.",
+    "translation": "⟦TheMonster:01⟧⟦FeintsLeft:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦FeintsLeft:02⟧ = {feints left|dodges right|steps back|adjusts his stance}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "feints left",
+    "translation": "向左虚晃",
+    "stage": 1,
+    "context": "例句：[The monster] 【feints left】.\n完整句子：[The monster] {feints left|dodges right|steps back|adjusts his stance}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦FeintsLeft:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "dodges right",
+    "translation": "向右闪避",
+    "stage": 1,
+    "context": "例句：[The monster] 【dodges right】.\n完整句子：[The monster] {feints left|dodges right|steps back|adjusts his stance}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦FeintsLeft:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2",
+    "original": "steps back",
+    "translation": "后撤一步",
+    "stage": 1,
+    "context": "例句：[The monster] 【steps back】.\n完整句子：[The monster] {feints left|dodges right|steps back|adjusts his stance}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦FeintsLeft:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.3",
+    "original": "adjusts his stance",
+    "translation": "调整站位",
+    "stage": 1,
+    "context": "例句：[The monster] 【adjusts his stance】.\n完整句子：[The monster] {feints left|dodges right|steps back|adjusts his stance}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦FeintsLeft:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Raises:02⟧ his ⟦Sword:03⟧ ⟦Ready:04⟧ to ⟦Protect:05⟧ ⟦Himself:06⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Raises:02⟧他那⟦Sword:03⟧⟦Ready:04⟧试图⟦Protect:05⟧⟦Himself:06⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Raises:02⟧ = {raises|lifts|shifts}\n⟦Sword:03⟧ = {sword|blade}\n⟦Ready:04⟧ = {, ready|∅}\n⟦Protect:05⟧ = {protect|defend}\n⟦Himself:06⟧ = {himself|his body}"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0",
+    "original": "raises",
+    "translation": "举起",
+    "stage": 1,
+    "context": "例句：[The monster] 【raises】 his sword , ready to protect himself.\n完整句子：[The monster] {raises|lifts|shifts} his {sword|blade} {, ready|∅} to {protect|defend} {himself|his body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Raises:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1",
+    "original": "lifts",
+    "translation": "抬起",
+    "stage": 1,
+    "context": "例句：[The monster] 【lifts】 his sword , ready to protect himself.\n完整句子：[The monster] {raises|lifts|shifts} his {sword|blade} {, ready|∅} to {protect|defend} {himself|his body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Raises:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2",
+    "original": "shifts",
+    "translation": "移动",
+    "stage": 1,
+    "context": "例句：[The monster] 【shifts】 his sword , ready to protect himself.\n完整句子：[The monster] {raises|lifts|shifts} his {sword|blade} {, ready|∅} to {protect|defend} {himself|his body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Raises:02⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：[The monster] raises his 【sword】 , ready to protect himself.\n完整句子：[The monster] {raises|lifts|shifts} his {sword|blade} {, ready|∅} to {protect|defend} {himself|his body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Sword:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1",
+    "original": "blade",
+    "translation": "利刃",
+    "stage": 1,
+    "context": "例句：[The monster] raises his 【blade】 , ready to protect himself.\n完整句子：[The monster] {raises|lifts|shifts} his {sword|blade} {, ready|∅} to {protect|defend} {himself|his body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Sword:03⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.0",
+    "original": ", ready",
+    "translation": "，蓄势待发，",
+    "stage": 1,
+    "context": "例句：[The monster] raises his sword 【, ready】 to protect himself.\n完整句子：[The monster] {raises|lifts|shifts} his {sword|blade} {, ready|∅} to {protect|defend} {himself|his body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Ready:04⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.cycle.0",
+    "original": "protect",
+    "translation": "保护",
+    "stage": 1,
+    "context": "例句：[The monster] raises his sword , ready to 【protect】 himself.\n完整句子：[The monster] {raises|lifts|shifts} his {sword|blade} {, ready|∅} to {protect|defend} {himself|his body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Protect:05⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.cycle.1",
+    "original": "defend",
+    "translation": "防御",
+    "stage": 1,
+    "context": "例句：[The monster] raises his sword , ready to 【defend】 himself.\n完整句子：[The monster] {raises|lifts|shifts} his {sword|blade} {, ready|∅} to {protect|defend} {himself|his body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Protect:05⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.10.cycle.0",
+    "original": "himself",
+    "translation": "自己",
+    "stage": 1,
+    "context": "例句：[The monster] raises his sword , ready to protect 【himself】.\n完整句子：[The monster] {raises|lifts|shifts} his {sword|blade} {, ready|∅} to {protect|defend} {himself|his body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Himself:06⟧"
+  },
+  {
+    "key": "Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.10.cycle.1",
+    "original": "his body",
+    "translation": "自己的躯体",
+    "stage": 1,
+    "context": "例句：[The monster] raises his sword , ready to protect 【his body】.\n完整句子：[The monster] {raises|lifts|shifts} his {sword|blade} {, ready|∅} to {protect|defend} {himself|his body}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/first-bandit_extract.csv.json::Sorcery1.first-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Himself:06⟧"
+  }
+]

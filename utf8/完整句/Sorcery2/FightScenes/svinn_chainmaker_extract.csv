@@ -1,0 +1,524 @@
+﻿Sorcery2.svinn_chainmaker.weakeningText.enemyWeak,"The Chainmaker staggers, suddenly. You have hurt him more than perhaps you thought."
+Sorcery2.svinn_chainmaker.weakeningText.playerWeak,"'When you're dead,' the Chainmaker growls, 'I'll use your knuckles as rivets and your eye-teeth to test my whetstone.'"
+Sorcery2.svinn_chainmaker.failingText.enemyFailing,"The Chainmaker's eyes are bloodshot, and he is groaning as he moves."
+Sorcery2.svinn_chainmaker.failingText.playerFailing,A mist is starting to cover your eyes. You begin to dread the lash of the Chainmaker's terrible whip…
+Sorcery2.svinn_chainmaker.endText.victorious,"Then the Chainmaker stumbles, and you have him. With one stroke you end his life."
+Sorcery2.svinn_chainmaker.endText.defeated,"Then the heavy metal chain catches you on the side of the head.<br>You spin twice as the chain passes clean through your skull, then you hit the floor, quite dead…"
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.strong.0.0.0,"Boldly, you swing your "
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.strong.0.0.1.then,sharpened
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.strong.0.0.2, sword for his thick neck
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.strong.0.0.3.then,", aiming to slice clean through"
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.strong.0.0.4,. 
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.weak.0.0.0,You try to 
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.weak.0.0.1.random.0,seize
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.weak.0.0.1.random.1,take
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.weak.0.0.2," the advantage, with a deep lunge for his "
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.weak.0.0.3.random.0,heart
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.weak.0.0.3.random.1,throat
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.weak.0.0.4,.
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.dodge.0.0.0,You 
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.dodge.0.0.1.random.0,swing
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.dodge.0.0.1.random.1,try
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.dodge.0.0.2, to catch him a 
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.dodge.0.0.3.random.0,passing
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.dodge.0.0.3.random.1,sidelong
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.dodge.0.0.4, blow will 
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.dodge.0.0.5.random.0,cut
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.dodge.0.0.5.random.1,wound
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.dodge.0.0.7.random.0,deep
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.dodge.0.0.7.random.1,painfully
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.dodge.0.0.7.random.2,severely
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.dodge.0.0.8,.
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.playerLines.defend.0.0,You raise your blade to cover your body.
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.monsterLines.strong.0.0.0,", as "
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.monsterLines.strong.0.0.2, throws his chain through the air towards your skull!
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.monsterLines.weak.0.0.0,", as "
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.monsterLines.weak.0.0.2, lashes at you.
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.monsterLines.dodge.0.0.0,", as "
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.monsterLines.dodge.0.0.2, tries to take your legs out from under you with a whip of his chain.
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.monsterLines.defend.0.0.1," raises his chain between two hands, defensively"
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.monsterLines.defend.0.0.2.then,. You circle one another.
+Sorcery2.svinn_chainmaker.situationContent.opening.plays.monsterLines.defend.0.0.2.else,", in time to stop your blow."
+Sorcery2.svinn_chainmaker.situationContent.opening.formatStrings.0.0.0.1, whips his chain against his open palm and paces towards you. 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0,Just in time:
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0,whirls
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1,hefts
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.5, his chain 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0,above his head
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1,high
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.7, and 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.sequence.0,attempts to lash your skull clean from your neck
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.sequence.1,tries to whip you
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.sequence.2,brings it down with all his power
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.9, in a single 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.cycle.0,blow
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.cycle.1,stroke
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.11,! You 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.12.random.0,are just in time to dodge to one side
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.12.random.1,escape by a hair's-breadth
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.12.random.2.0,are 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.12.random.2.1.sequence.0,only
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.12.random.2.2, just quick enough to 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.12.random.2.3.sequence.0,avoid it
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.12.random.2.3.sequence.1,dodge the blow
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.strong.0.0.13,.
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.weak.0.0.0,", as "
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.0,swipes
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.1,swings
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.weak.0.0.4, his terrible chain. You 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.0,throw yourself to the wall
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.1,duck and roll under the workbench
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.2,press yourself against the wall of chains for cover
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.weak.0.0.6,.
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,", as "
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0,whips out
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1,lunges
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5.cycle.0,with his chain
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6,. You 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.0,step smartly aside
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.1,turn the blow with your sword
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.2,parry neatly
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.cycle.3,push it aside
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8,.
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.defend.0.0.1, watches you stupidly in return.
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.defend.1.0.1, spits and waits.
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.0,growls but doesn't attack
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.cycle.1,waits
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.plays.monsterLines.defend.2.0.3,.
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.0.0.0.0,You drop 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,down
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,back
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.0.0.0.2,", "
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.0,protecting
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.1,covering
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.2,defending
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.0.0.0.4, yourself. 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.0.1.0.0,Expecting 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0.0.cycle.0,a storm
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0.0.cycle.1,to be charged
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0.0.cycle.2,to be rushed
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1,the worst
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.0.1.0.2,", you raise your guard. "
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.1.0.0.0,You stay 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,low
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,down
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.2,back
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.1.0.0.2,. 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.0.0.0,You keep up your 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,defences
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,sword
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,guard
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.0.0.2,. 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.1.0.0,You 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.1.0.1.cycle.0,move
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.1.0.1.cycle.1,circle
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.1.0.2, around the 
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.1.0.3.cycle.0,table
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.1.0.3.cycle.1,room
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.1.0.4,", "
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.1.0.5.cycle.0,trying to keep distance between you and
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.1.0.5.cycle.1,staying away from
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.1.0.5.cycle.2,keeping out of reach of
+Sorcery2.svinn_chainmaker.situationContent.playerDefends.formatStrings.2.1.0.8,. 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.0,Readying
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.1,Preparing
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.2,Mustering
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.1, a 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.2.then.0.cycle.0,slicing
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.2.then.0.cycle.1,biting
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.2.then.0.cycle.2,cutting
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.2.else.0.cycle.0,forceful
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.2.else.0.cycle.1,heavy
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.2.else.0.cycle.2,lumberjack
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.0,blow
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.1,swing
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.5,", you "
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0,hurtle
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.1,charge
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.2,lunge
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.0,forwards
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.1,for your opponent
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.strong.0.0.9,.
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.0,Moving 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0,swiftly
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1,quickly
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.2,efficiently
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.2,", you "
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0,aim
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.1,go
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.2,thrust
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.5.sequence.0,a straight lunge
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.6, for his 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.0,heart
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.1,eye
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.2,chest
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.3,ribs
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.7.cycle.4,throat
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.weak.0.0.8,.
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,", "
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.then.0.cycle.0,using
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.then.0.cycle.1,stinging him with
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.then.1, the 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.then.2.cycle.0,lightest
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.then.2.cycle.1,sharpest
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.then.2.cycle.2,fastest
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.then.4.cycle.0,stroke of your sword
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.then.4.cycle.1,attack
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.else.0.cycle.0,teasing
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.else.0.cycle.1,chasing
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.else.0.cycle.2,punishing
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.else.1, him with a 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.else.2.cycle.0,passing blow
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.else.2.cycle.1,worrying cut
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.else.3.cycle.0,", wearing him down"
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.playerLines.dodge.0.0.2,.
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.strong.0.0.1," is wide open, chain raised high"
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.sequence.0,", and cannot defend himself"
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.strong.0.0.3,.
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,You meet in a 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.0,mighty clash
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.1,exchange of blows
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.strong.1.0.2,", but "
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.0,you manage to force his blow aside
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.1,come off the victor
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.strong.1.0.4,.
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", as "
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.weak.0.0.2, swings for your head.
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.weak.1.0.0,", as "
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.weak.1.0.2, stomps and beats the ground 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.sequence.0,with his chain
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.weak.1.0.4,.
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.weak.2.0.0,", as "
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.weak.2.0.2, swings.
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0,deflects as well as he can
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1,parries slowly
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2,ducks clumsily
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3,.
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.0.1," tumbles backwards into the walls of chains, bringing them raining to the floor. The sound is deafening and makes you both stop to cover your ears until the echoes die away."
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.2.cycle.0,defends
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.2.cycle.1,covers
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.2.cycle.2,protects
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.3, himself 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.4.cycle.0,with his chain
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.5,", "
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.then.0,but your 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.then.1.cycle.0,blade cuts through
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.then.1.cycle.1,sword slices past
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.then.1.cycle.2,sword cleaves through
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.then.2,", "
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.then.3.cycle.0,biting into his flesh
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.then.3.cycle.1,into his arm
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.then.3.cycle.2,cutting into his body
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.then.4,. He 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.then.5.cycle.0,winces
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.then.5.cycle.1,screams out
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.then.5.cycle.2,squirms
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.then.6,.
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.else.0,and 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.else.1.cycle.0,flicks
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.else.1.cycle.1,knocks
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.else.1.cycle.2,deflects
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.else.2, your 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.else.3.random.0,attack
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.else.3.random.1,swing
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.else.3.random.2,sword
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.else.5.cycle.0,neatly
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.else.5.cycle.1,mostly
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.else.6, away 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.else.7.cycle.0,with his chain
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.else.8.sequence.0,", with only light injury"
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.sequence.1.6.else.9,.
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.0,Steeling your courage
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.1,Taking a chance
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.2,With all your strength
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.3.0,Taking a 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.3.1.then,careful
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.3.2, risk
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.1,", you "
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.0,move
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.1,charge
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.2,hurry
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.3,push
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.4.cycle.0,in
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.4.cycle.1,forwards
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.5.sequence.0.0,", aiming to "
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.5.sequence.0.1.then.0.cycle.0,slice through the chain
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.5.sequence.0.1.then.0.cycle.1.0,split the chain with your 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.5.sequence.0.1.then.0.cycle.1.1.sequence.0,sharpened
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.5.sequence.0.1.then.0.cycle.1.2, sword
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.5.sequence.0.1.else.0,trap 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.5.sequence.0.1.else.2, against the 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.5.sequence.0.1.else.3.cycle.0,wall
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.5.sequence.0.1.else.3.cycle.1,door
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.0.0.0.6,. 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.1.0.0.0,You 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0,strike
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1,lunge forwards
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.1.0.0.3.cycle.0,again
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.1.0.0.3.cycle.1,once more
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.1.0.0.3.cycle.2,without pause
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.1.0.0.4,. 
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.2.0.0.0.cycle.0,Another attack
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.2.0.0.0.cycle.1,You keep him harried
+Sorcery2.svinn_chainmaker.situationContent.playerLeads.formatStrings.2.0.0.1,. 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.0,Your sword swings wide
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.1,You are wide open
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.2,You are too exposed
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.0.0.1, as the lash of the chain 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.0,crosses your back
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.1,strikes home
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.2,connects
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.3,lands
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.0.0.3,. 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.0.0.4.sequence.0,"'Take that, intruder!' the Chainmaker roars."
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.1.0.0,He 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.0,smashes
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.1,thunders
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.1.0.2, through your own 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.1.0.3.cycle.0,attack
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.1.0.3.cycle.1,stroke
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.strong.1.0.4,.
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,You are caught off-balance. 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.sequence.0.0,<br>'Teach you to try shop-lifting!' 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.sequence.0.2, growls.
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.weak.1.0,He catches you off-guard.
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.weak.2.0,He catches you mid-movement.
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,Your own 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,weak
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,petty
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2, thrust is 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0,knocked aside
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1,batted away
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0,You try to 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0,dodge
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1,move aside
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.1.0.2, but 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0,are not fast enough
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1,you are rooted to the spot with fear
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4,. 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.sequence.0,That terrible chain almost crashes down on your skull!
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.2.0.0,You try to 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.2.0.1.cycle.0,defend
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.2.0.1.cycle.1,fight back
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.2.0.2,", but you are off-balance "
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.2.0.3.sequence.0,. Your feet slide in the dust
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.2.0.4,.
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.playerLines.dodge.3.0,"There is a wall at your back, and no way to escape."
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.random.0,swings
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.random.1,lashes
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.random.2,raises
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.random.3,whirls
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3, his 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0,hefty
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5, chain and brings it 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0,crushing
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.1,smashing
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7, down 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.sequence.0,on you
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.0.0.9,!
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.0,Grabbing you by the chest
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.1,Swinging his fist
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1,", "
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4.cycle.0,throws
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4.cycle.1,bashes
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5, you 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6.cycle.0,against the shop wall
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6.cycle.1,over the workbench
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6.cycle.2,to the ground
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.strong.1.0.7,.
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,lashes
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,bashes
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3, out with his chain
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.sequence.0,", taking one or two your teeth with the blow"
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5,.
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0,swipes
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1,lashes
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3, for you with 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0,his
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.1,the
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5, chain.
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1, punches at you.
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.0.0.0,You 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.0.0.cycle.0,rush forward to make
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.0.0.cycle.1,attempt
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.0.0.cycle.2,risk
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.0.1, an attack
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.0.cycle.0,muster
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.0.cycle.1,steel
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.1, your 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.2.cycle.0,courage
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.2.cycle.1,heart
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.0,but you have made a mistake
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.1,but only at the last moment do you see the whirling chain
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.2,and suffer for it
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.0.0.3.cycle.3,but it fails
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.0.0.4,. 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.0,Then you 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.1.cycle.0,misjudge
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.1.cycle.1,make an error
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.1.cycle.2,go wrong
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.2,", "
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.3.cycle.0,spying
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.3.cycle.1,sensing
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.4, an 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.5.cycle.0,opening
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.5.cycle.1,opportunity
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.6, that 
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.7.cycle.0,turns into disaster
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.7.cycle.1,closes as soon as you move
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.7.cycle.2,leads you into a trap
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.7.cycle.3,brings you within his grasp
+Sorcery2.svinn_chainmaker.situationContent.monsterLeads.formatStrings.0.1.0.8,.  
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0,stagger
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1,tumble
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.0,to the floor
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.0.0.3.cycle.1,against the wall
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.0.0.4,", stunned "
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.0.0.5.cycle.0,by the blow
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.0.0.6,. 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.0.0.7.sequence.0.1, pauses to pick his teeth.
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.0.0.7.sequence.1,The chains rattle and tinkle in reply.
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.1.0.0,You are knocked 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0,flying
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1,sprawling
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.2,to one side like a fly
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.1.0.3.sequence.0.0,by 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.1.0.3.sequence.0.2, chain
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.1.0.4,. 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.strong.1.0.5.sequence.0,"'Let that be a lesson to you,' growls the Chainmaker."
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.0.0.0,You 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,stagger
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,fall
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.0.0.2, backwards 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.0.0.3.sequence.0,into a table
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.0.0.3.sequence.1,against the door
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.0.0.4,. 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.0.0.5.sequence.1.1," breaks wind, and scowls."
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.0.0.7.sequence.0,"'Shop-keepers in Kharé aren't the type to be messed with,' he growls."
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.1.0.0,The 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.0,blow
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.1,strike
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.1.0.1.cycle.2,impact
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.1.0.2, catches 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.0,your arm
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.1.0.3.cycle.1,you in the side
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.1.0.4, and you 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.0,lose all feeling
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.1.0.5.cycle.1,gasp for breath
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.1.0.6,", almost "
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.0,dropping your sword
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.1.0.7.cycle.1,falling
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.weak.1.0.8,.
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You are 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0,momentarily
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1,briefly
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.0,dazed
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.1,stunned
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.dodge.0.0.4,.
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.defend.0.0.0,You are 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.0,mostly
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.1,largely
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.0,unhurt
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.1,unscathed
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.playerLines.defend.0.0.4,.
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,doubles over
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,chokes
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.0.0.3, in pain
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.then.0.sequence.0, from your slicing blade
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.0.0.5,.
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.0,gasps and heaves
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.1,grunts and squeals
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.1.0.3, at the 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.then,cutting
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.1.0.4.else,force of the
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.1.0.5, blow.
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.2.0.0.cycle.0,Thick
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.2.0.0.cycle.1,Treacle-coloured
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.2.0.1, blood 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.2.0.2.cycle.0,oozes
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.2.0.2.cycle.1,gushes
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.2.0.3, from 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.2.0.6.cycle.0,head
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.2.0.6.cycle.1,eye
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.2.0.6.cycle.2,side
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.strong.2.0.7,.
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,staggers
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,tumbles
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2,falls
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.3,trips
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.random.0,against the wall
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.random.1,to his knees
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.random.2,against the door
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.random.3,into the workbench
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.random.4.0,against the rack of chains
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.random.4.1.sequence.0,", which sing in reply"
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.weak.0.0.5,.
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.0,huffs and puffs.
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.1,grunts with rage!
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.cycle.0,A little blood
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.cycle.1,Blood
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.0,leaks
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.1,runs
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3, from 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6.cycle.0,arm
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6.cycle.1,leg
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6.cycle.2,skull
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6.cycle.3,shoulder
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.dodge.1.0.7,.
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.defend.0.0.1, is 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.0,left breathless
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.1,gasping
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.then.0, and 
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.then.1.cycle.0,bleeding
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.then.1.cycle.1,cursing
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.else.0,", but "
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.else.1.cycle.0,otherwise largely unharmed
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.defend.0.0.3.else.1.cycle.1,mostly unhurt
+Sorcery2.svinn_chainmaker.situationContent.damageCaused.plays.monsterLines.defend.0.0.4,.
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,growls
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,licks his teeth
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2,dribbles
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3, at you 
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1.0,and 
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1.1.cycle.0,stamps his feet
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1.1.cycle.1,lashes his chain on the ground
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1.1.cycle.2,beats his chest
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5,. 
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.sequence.0,"'I'll have you reported to the guard,' he complains. 'Once you're dead.'"
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.then.0.cycle.0,"Smelling your fear, "
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.then.0.cycle.1,"Pushing for an advantage, "
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.else.0.cycle.0,"Cautious but angry, "
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.else.0.cycle.1,"Enraged but wary of you, "
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3.cycle.0,stomps
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3.cycle.1,paws
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4, the 
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.0,ground
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.1,dust
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.2,floor
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6, with one 
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7.cycle.0,enormous foot
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7.cycle.1,heel
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.8.sequence.0,", growling"
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.8.sequence.1,", preparing to swing"
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.weak.0.0.9,.
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,narrow
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,deep black
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0.0,gaze 
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0.1.cycle.0,follows you closely
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0.1.cycle.1,is locked on you
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1.0,eyes 
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1.1.cycle.0,are watching you closely
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1.1.cycle.1,follow your movements
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5.sequence.0,", not wanting to take a risk"
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5.sequence.1,", quite cautious"
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6,.
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,raises
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,lifts
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2,presses
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3, his massive arms across his body
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.sequence.0, defensively
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5.cycle.0,", chain wrapped around his forearms"
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5.cycle.1,", chain ready"
+Sorcery2.svinn_chainmaker.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6,.

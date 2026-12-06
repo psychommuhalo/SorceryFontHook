@@ -1,0 +1,2305 @@
+[
+  {
+    "key": "Sorcery2.painted_you.weakeningText.enemyWeak",
+    "original": "The painting staggers and drifts sideways.",
+    "translation": "这幅画踉跄了一下，向一侧滑退。",
+    "stage": 1,
+    "context": "例句：【The painting staggers and drifts sideways.】\n完整句子：The painting staggers and drifts sideways.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.weakeningText.playerWeak",
+    "original": "You feel your breath coming quickly.",
+    "translation": "你感到自己的呼吸愈发急促。",
+    "stage": 1,
+    "context": "例句：【You feel your breath coming quickly.】\n完整句子：You feel your breath coming quickly.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.failingText.enemyFailing",
+    "original": "The painting begins to buckle and twist, its outlines blurring and uneven.",
+    "translation": "这幅画开始扭曲变形，轮廓变得模糊而参差不齐。",
+    "stage": 1,
+    "context": "例句：【The painting begins to buckle and twist, its outlines blurring and uneven.】\n完整句子：The painting begins to buckle and twist, its outlines blurring and uneven.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.failingText.playerFailing",
+    "original": "You are almost without strength, worn down by your double.",
+    "translation": "你几乎脱力，被你这个画中分身折磨得筋疲力尽。",
+    "stage": 1,
+    "context": "例句：【You are almost without strength, worn down by your double.】\n完整句子：You are almost without strength, worn down by your double.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.endText.victorious",
+    "original": "Your blade cuts through the fabric of the picture and suddenly, its fibres unravel and part.<br>The painting moves forward, tearing itself in two! The pieces collapse to the floor, the magic broken.",
+    "translation": "你的剑刃划破了画作的画布，顷刻间，它的纤维松脱断裂。<br>画作向前冲去，竟把自己撕成了两半！残片散落一地，魔法就此解除。",
+    "stage": 1,
+    "context": "例句：【Your blade cuts through the fabric of the picture and suddenly, its fibres unravel and part.<br>The painting moves forward, tearing itself in two! The pieces collapse to the floor, the magic broken.】\n完整句子：Your blade cuts through the fabric of the picture and suddenly, its fibres unravel and part.<br>The painting moves forward, tearing itself in two! The pieces collapse to the floor, the magic broken.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.endText.defeated",
+    "original": "A moment later, the creature's sword has sliced forward and entered your neck. You stagger and fall.",
+    "translation": "片刻之后，这怪物的剑向前挥砍，刺入了你的脖颈。你踉跄着倒下。",
+    "stage": 1,
+    "context": "例句：【A moment later, the creature's sword has sliced forward and entered your neck. You stagger and fall.】\n完整句子：A moment later, the creature's sword has sliced forward and entered your neck. You stagger and fall.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.playerLines.strong.0.0",
+    "original": "You raise your sword, and strike hard.",
+    "translation": "你举起剑，用力劈砍。",
+    "stage": 1,
+    "context": "例句：【You raise your sword, and strike hard.】\n完整句子：You raise your sword, and strike hard.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.playerLines.weak.0.0",
+    "original": "You rush it quickly, stabbing forwards.",
+    "translation": "你快速冲向它，向前刺击。",
+    "stage": 1,
+    "context": "例句：【You rush it quickly, stabbing forwards.】\n完整句子：You rush it quickly, stabbing forwards.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.playerLines.dodge.0.0",
+    "original": "You jab with your sword, staying back and clear.",
+    "translation": "你用剑刺击，同时保持着安全距离。",
+    "stage": 1,
+    "context": "例句：【You jab with your sword, staying back and clear.】\n完整句子：You jab with your sword, staying back and clear.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.playerLines.defend.0.0",
+    "original": "You fall back into a crouch.",
+    "translation": "你顺势后撤并蹲下身姿。",
+    "stage": 1,
+    "context": "例句：【You fall back into a crouch.】\n完整句子：You fall back into a crouch.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.monsterLines.strong.0.0.__template__",
+    "original": "It swings its own sword at you. ⟦TheBlowWhenIt:01⟧⟦YouKnockItBack:02⟧",
+    "translation": "它向你挥舞着它的剑。⟦TheBlowWhenIt:01⟧⟦YouKnockItBack:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheBlowWhenIt:01⟧ = {The blow, when it comes, is deep enough{ despite your defence|∅}.|∅}\n⟦YouKnockItBack:02⟧ = {You knock it back, cutting the creature's fabric.|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.monsterLines.strong.0.0.1.then.__template__",
+    "original": "The blow, when it comes, is deep enough⟦DespiteYourDefence:01⟧.",
+    "translation": "当这一击落下⟦DespiteYourDefence:01⟧，造成的伤口极深。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦DespiteYourDefence:01⟧ = { despite your defence|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.monsterLines.strong.0.0.1.then.1.then",
+    "original": " despite your defence",
+    "translation": "，尽管你做出了防备",
+    "stage": 1,
+    "context": "例句：It swings its own sword at you. The blow, when it comes, is deep enough【 despite your defence】.You knock it back, cutting the creature's fabric.\n完整句子：It swings its own sword at you. {The blow, when it comes, is deep enough{ despite your defence}.}{You knock it back, cutting the creature's fabric.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.opening.plays.monsterLines.strong.0.0.1.then.__template__\n所属槽位：⟦DespiteYourDefence:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.monsterLines.strong.0.0.2.then",
+    "original": "You knock it back, cutting the creature's fabric.",
+    "translation": "你将其击退，割破了这怪物的画布。",
+    "stage": 1,
+    "context": "例句：It swings its own sword at you. The blow, when it comes, is deep enough despite your defence.【You knock it back, cutting the creature's fabric.】\n完整句子：It swings its own sword at you. {The blow, when it comes, is deep enough{ despite your defence}.}{You knock it back, cutting the creature's fabric.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.opening.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦YouKnockItBack:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.monsterLines.weak.0.0.__template__",
+    "original": "It cuts at you. ⟦TheBladeCatchesYour:01⟧⟦YouOverpowerItSlashing:02⟧",
+    "translation": "它向你砍来。⟦TheBladeCatchesYour:01⟧⟦YouOverpowerItSlashing:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheBladeCatchesYour:01⟧ = { The blade catches your side{, despite your defence|∅}.|∅}\n⟦YouOverpowerItSlashing:02⟧ = {You overpower it, slashing into the picture.|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.monsterLines.weak.0.0.1.then.__template__",
+    "original": " The blade catches your side⟦DespiteYourDefence:01⟧.",
+    "translation": "剑刃划伤了你的侧腰⟦DespiteYourDefence:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦DespiteYourDefence:01⟧ = {, despite your defence|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.monsterLines.weak.0.0.1.then.1.then",
+    "original": ", despite your defence",
+    "translation": "，尽管你做出了防御",
+    "stage": 1,
+    "context": "例句：It cuts at you.  The blade catches your side【, despite your defence】.You overpower it, slashing into the picture.\n完整句子：It cuts at you. { The blade catches your side{, despite your defence}.}{You overpower it, slashing into the picture.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.opening.plays.monsterLines.weak.0.0.1.then.__template__\n所属槽位：⟦DespiteYourDefence:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.monsterLines.weak.0.0.2.then",
+    "original": "You overpower it, slashing into the picture.",
+    "translation": "你压制住了它，一剑砍进了画里。",
+    "stage": 1,
+    "context": "例句：It cuts at you.  The blade catches your side, despite your defence.【You overpower it, slashing into the picture.】\n完整句子：It cuts at you. { The blade catches your side{, despite your defence}.}{You overpower it, slashing into the picture.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.opening.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦YouOverpowerItSlashing:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ turns its blade quickly, ⟦CuttingAtYou:02⟧⟦ButYouEasilyOverpower:03⟧",
+    "translation": "⟦TheMonster:01⟧ 迅速翻转剑刃，⟦CuttingAtYou:02⟧⟦ButYouEasilyOverpower:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦CuttingAtYou:02⟧ = {cutting at you.|∅}\n⟦ButYouEasilyOverpower:03⟧ = {but you easily overpower it.|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.monsterLines.dodge.0.0.2.then",
+    "original": "cutting at you.",
+    "translation": "向你砍来。",
+    "stage": 1,
+    "context": "例句：[The monster] turns its blade quickly, 【cutting at you.】but you easily overpower it.\n完整句子：[The monster] turns its blade quickly, {cutting at you.}{but you easily overpower it.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.opening.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦CuttingAtYou:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.monsterLines.dodge.0.0.3.then",
+    "original": "but you easily overpower it.",
+    "translation": "但你轻松地压制住了它。",
+    "stage": 1,
+    "context": "例句：[The monster] turns its blade quickly, cutting at you.【but you easily overpower it.】\n完整句子：[The monster] turns its blade quickly, {cutting at you.}{but you easily overpower it.}\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.opening.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦ButYouEasilyOverpower:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.monsterLines.defend.0.0.0.then",
+    "original": "It copies you.",
+    "translation": "它模仿了你的动作。",
+    "stage": 1,
+    "context": "例句：【It copies you.】\n完整句子：{It copies you.|The painting falls back into a crouch.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.monsterLines.defend.0.0.0.else",
+    "original": "The painting falls back into a crouch.",
+    "translation": "画作顺势后撤并蹲下身姿。",
+    "stage": 1,
+    "context": "例句：【The painting falls back into a crouch.】\n完整句子：{It copies you.|The painting falls back into a crouch.}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.formatStrings.0.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ advances towards you, a fixed expression on its face. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦TheMonster:01⟧向你逼近，脸上挂着僵硬的表情。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__",
+    "original": "The painting ⟦Swings:01⟧ with all its ⟦Force:02⟧.",
+    "translation": "画作使出全部的⟦Force:02⟧⟦Swings:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Swings:01⟧ = {swings|slashes|cuts|lashes}\n⟦Force:02⟧ = {force|strength}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.0",
+    "original": "swings",
+    "translation": "挥砍",
+    "stage": 1,
+    "context": "例句：The painting 【swings】 with all its force.\n完整句子：The painting {swings|slashes|cuts|lashes} with all its {force|strength}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Swings:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.1",
+    "original": "slashes",
+    "translation": "劈砍",
+    "stage": 1,
+    "context": "例句：The painting 【slashes】 with all its force.\n完整句子：The painting {swings|slashes|cuts|lashes} with all its {force|strength}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Swings:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.2",
+    "original": "cuts",
+    "translation": "砍击",
+    "stage": 1,
+    "context": "例句：The painting 【cuts】 with all its force.\n完整句子：The painting {swings|slashes|cuts|lashes} with all its {force|strength}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Swings:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.1.cycle.3",
+    "original": "lashes",
+    "translation": "猛击",
+    "stage": 1,
+    "context": "例句：The painting 【lashes】 with all its force.\n完整句子：The painting {swings|slashes|cuts|lashes} with all its {force|strength}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Swings:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.0",
+    "original": "force",
+    "translation": "力量",
+    "stage": 1,
+    "context": "例句：The painting swings with all its 【force】.\n完整句子：The painting {swings|slashes|cuts|lashes} with all its {force|strength}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Force:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.3.cycle.1",
+    "original": "strength",
+    "translation": "力气",
+    "stage": 1,
+    "context": "例句：The painting swings with all its 【strength】.\n完整句子：The painting {swings|slashes|cuts|lashes} with all its {force|strength}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Force:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__",
+    "original": "The painting ⟦Slashes:01⟧ its blade back and forth.",
+    "translation": "画作来回⟦Slashes:01⟧着它的剑刃。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Slashes:01⟧ = {slashes|slices}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.0",
+    "original": "slashes",
+    "translation": "劈砍",
+    "stage": 1,
+    "context": "例句：The painting 【slashes】 its blade back and forth.\n完整句子：The painting {slashes|slices} its blade back and forth.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Slashes:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.1",
+    "original": "slices",
+    "translation": "挥舞",
+    "stage": 1,
+    "context": "例句：The painting 【slices】 its blade back and forth.\n完整句子：The painting {slashes|slices} its blade back and forth.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Slashes:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__",
+    "original": "The painting ⟦Darts:01⟧ forward ⟦WithItsSword:02⟧.",
+    "translation": "画作⟦Darts:01⟧⟦WithItsSword:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Darts:01⟧ = {darts|lunges}\n⟦WithItsSword:02⟧ = {with its sword|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.0",
+    "original": "darts",
+    "translation": "向前冲刺",
+    "stage": 1,
+    "context": "例句：The painting 【darts】 forward with its sword.\n完整句子：The painting {darts|lunges} forward {with its sword|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Darts:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.1",
+    "original": "lunges",
+    "translation": "向前猛扑",
+    "stage": 1,
+    "context": "例句：The painting 【lunges】 forward with its sword.\n完整句子：The painting {darts|lunges} forward {with its sword|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Darts:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0",
+    "original": "with its sword",
+    "translation": "，手中的剑直刺而来",
+    "stage": 1,
+    "context": "例句：The painting darts forward 【with its sword】.\n完整句子：The painting {darts|lunges} forward {with its sword|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦WithItsSword:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__",
+    "original": "The painting drops into a defensive ⟦Crouch:01⟧ in return.",
+    "translation": "画作随即放低身姿，摆出防御⟦Crouch:01⟧作为回应。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Crouch:01⟧ = {crouch|stance}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.0",
+    "original": "crouch",
+    "translation": "蹲姿",
+    "stage": 1,
+    "context": "例句：The painting drops into a defensive 【crouch】 in return.\n完整句子：The painting drops into a defensive {crouch|stance} in return.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Crouch:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.1",
+    "original": "stance",
+    "translation": "架势",
+    "stage": 1,
+    "context": "例句：The painting drops into a defensive 【stance】 in return.\n完整句子：The painting drops into a defensive {crouch|stance} in return.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Crouch:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__",
+    "original": "The painting ⟦Circles:01⟧ around you ⟦InReturn:02⟧.",
+    "translation": "画作⟦Circles:01⟧，⟦InReturn:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Circles:01⟧ = {circles|moves}\n⟦InReturn:02⟧ = {in return|at arms'-length}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.0",
+    "original": "circles",
+    "translation": "绕着你打转",
+    "stage": 1,
+    "context": "例句：The painting 【circles】 around you in return.\n完整句子：The painting {circles|moves} around you {in return|at arms'-length}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Circles:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.cycle.1",
+    "original": "moves",
+    "translation": "在你周围移动",
+    "stage": 1,
+    "context": "例句：The painting 【moves】 around you in return.\n完整句子：The painting {circles|moves} around you {in return|at arms'-length}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Circles:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.cycle.0",
+    "original": "in return",
+    "translation": "以此作为回应",
+    "stage": 1,
+    "context": "例句：The painting circles around you 【in return】.\n完整句子：The painting {circles|moves} around you {in return|at arms'-length}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦InReturn:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.cycle.1",
+    "original": "at arms'-length",
+    "translation": "并保持着一臂的距离",
+    "stage": 1,
+    "context": "例句：The painting circles around you 【at arms'-length】.\n完整句子：The painting {circles|moves} around you {in return|at arms'-length}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦InReturn:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.0.0.__template__",
+    "original": "You ⟦Drop:01⟧ ⟦IntoACrouch:02⟧. ⟦MONSTERTEXT:03⟧",
+    "translation": "你⟦IntoACrouch:02⟧放低身姿，⟦Drop:01⟧。⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Drop:01⟧ = {drop|lower yourself}\n⟦IntoACrouch:02⟧ = {into a crouch|defensively}\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0",
+    "original": "drop",
+    "translation": "蹲下",
+    "stage": 1,
+    "context": "例句：You 【drop】 into a crouch. [MONSTER TEXT]You lift your guard. [MONSTER TEXT]\n完整句子：You {drop|lower yourself} {into a crouch|defensively}. [MONSTER TEXT]You {lift|raise} your {guard|weapon|defences}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦Drop:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1",
+    "original": "lower yourself",
+    "translation": "采取守势",
+    "stage": 1,
+    "context": "例句：You 【lower yourself】 into a crouch. [MONSTER TEXT]You lift your guard. [MONSTER TEXT]\n完整句子：You {drop|lower yourself} {into a crouch|defensively}. [MONSTER TEXT]You {lift|raise} your {guard|weapon|defences}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦Drop:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.0",
+    "original": "into a crouch",
+    "translation": "顺势",
+    "stage": 1,
+    "context": "例句：You drop 【into a crouch】. [MONSTER TEXT]You lift your guard. [MONSTER TEXT]\n完整句子：You {drop|lower yourself} {into a crouch|defensively}. [MONSTER TEXT]You {lift|raise} your {guard|weapon|defences}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦IntoACrouch:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.1",
+    "original": "defensively",
+    "translation": "主动",
+    "stage": 1,
+    "context": "例句：You drop 【defensively】. [MONSTER TEXT]You lift your guard. [MONSTER TEXT]\n完整句子：You {drop|lower yourself} {into a crouch|defensively}. [MONSTER TEXT]You {lift|raise} your {guard|weapon|defences}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦IntoACrouch:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.__template__",
+    "original": "You ⟦Lift:01⟧ your ⟦Guard:02⟧. ⟦MONSTERTEXT:03⟧",
+    "translation": "你⟦Lift:01⟧你的⟦Guard:02⟧。⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Lift:01⟧ = {lift|raise}\n⟦Guard:02⟧ = {guard|weapon|defences}\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0",
+    "original": "lift",
+    "translation": "举起",
+    "stage": 1,
+    "context": "例句：You drop into a crouch. [MONSTER TEXT]You 【lift】 your guard. [MONSTER TEXT]\n完整句子：You {drop|lower yourself} {into a crouch|defensively}. [MONSTER TEXT]You {lift|raise} your {guard|weapon|defences}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.__template__\n所属槽位：⟦Lift:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1",
+    "original": "raise",
+    "translation": "抬起",
+    "stage": 1,
+    "context": "例句：You drop into a crouch. [MONSTER TEXT]You 【raise】 your guard. [MONSTER TEXT]\n完整句子：You {drop|lower yourself} {into a crouch|defensively}. [MONSTER TEXT]You {lift|raise} your {guard|weapon|defences}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.__template__\n所属槽位：⟦Lift:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.3.cycle.0",
+    "original": "guard",
+    "translation": "防御工具",
+    "stage": 1,
+    "context": "例句：You drop into a crouch. [MONSTER TEXT]You lift your 【guard】. [MONSTER TEXT]\n完整句子：You {drop|lower yourself} {into a crouch|defensively}. [MONSTER TEXT]You {lift|raise} your {guard|weapon|defences}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.__template__\n所属槽位：⟦Guard:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.3.cycle.1",
+    "original": "weapon",
+    "translation": "武器",
+    "stage": 1,
+    "context": "例句：You drop into a crouch. [MONSTER TEXT]You lift your 【weapon】. [MONSTER TEXT]\n完整句子：You {drop|lower yourself} {into a crouch|defensively}. [MONSTER TEXT]You {lift|raise} your {guard|weapon|defences}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.__template__\n所属槽位：⟦Guard:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.3.cycle.2",
+    "original": "defences",
+    "translation": "防具",
+    "stage": 1,
+    "context": "例句：You drop into a crouch. [MONSTER TEXT]You lift your 【defences】. [MONSTER TEXT]\n完整句子：You {drop|lower yourself} {into a crouch|defensively}. [MONSTER TEXT]You {lift|raise} your {guard|weapon|defences}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.0.1.0.__template__\n所属槽位：⟦Guard:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.__template__",
+    "original": "You ⟦Circle:01⟧ around him⟦AtArmSLength:02⟧. ⟦MONSTERTEXT:03⟧",
+    "translation": "你绕着他⟦Circle:01⟧⟦AtArmSLength:02⟧。⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Circle:01⟧ = {circle|pace|move}\n⟦AtArmSLength:02⟧ = {, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0",
+    "original": "circle",
+    "translation": "打转",
+    "stage": 1,
+    "context": "例句：You 【circle】 around him, at arm's length. [MONSTER TEXT]\n完整句子：You {circle|pace|move} around him{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Circle:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1",
+    "original": "pace",
+    "translation": "踱步",
+    "stage": 1,
+    "context": "例句：You 【pace】 around him, at arm's length. [MONSTER TEXT]\n完整句子：You {circle|pace|move} around him{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Circle:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.2",
+    "original": "move",
+    "translation": "移动",
+    "stage": 1,
+    "context": "例句：You 【move】 around him, at arm's length. [MONSTER TEXT]\n完整句子：You {circle|pace|move} around him{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Circle:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0.__template__",
+    "original": ", ⟦AtArmSLength:01⟧",
+    "translation": "，⟦AtArmSLength:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦AtArmSLength:01⟧ = {at arm's length|a sword's-length away|at a distance|slowly}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0.1.cycle.0",
+    "original": "at arm's length",
+    "translation": "保持着一臂的距离",
+    "stage": 1,
+    "context": "例句：You circle around him, 【at arm's length】. [MONSTER TEXT]\n完整句子：You {circle|pace|move} around him{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0.__template__\n所属槽位：⟦AtArmSLength:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0.1.cycle.1",
+    "original": "a sword's-length away",
+    "translation": "保持着一剑的距离",
+    "stage": 1,
+    "context": "例句：You circle around him, 【a sword's-length away】. [MONSTER TEXT]\n完整句子：You {circle|pace|move} around him{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0.__template__\n所属槽位：⟦AtArmSLength:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0.1.cycle.2",
+    "original": "at a distance",
+    "translation": "保持一段距离",
+    "stage": 1,
+    "context": "例句：You circle around him, 【at a distance】. [MONSTER TEXT]\n完整句子：You {circle|pace|move} around him{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0.__template__\n所属槽位：⟦AtArmSLength:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0.1.cycle.3",
+    "original": "slowly",
+    "translation": "动作缓慢",
+    "stage": 1,
+    "context": "例句：You circle around him, 【slowly】. [MONSTER TEXT]\n完整句子：You {circle|pace|move} around him{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0.__template__\n所属槽位：⟦AtArmSLength:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.1",
+    "original": " carefully",
+    "translation": "，显得小心翼翼",
+    "stage": 1,
+    "context": "例句：You circle around him【 carefully】. [MONSTER TEXT]\n完整句子：You {circle|pace|move} around him{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦AtArmSLength:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.2",
+    "original": " watchfully",
+    "translation": "，始终保持警惕",
+    "stage": 1,
+    "context": "例句：You circle around him【 watchfully】. [MONSTER TEXT]\n完整句子：You {circle|pace|move} around him{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦AtArmSLength:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__",
+    "original": "you ⟦Lunge:01⟧ ⟦Forward:02⟧⟦With:03⟧ a ⟦DeepHeavy:04⟧ ⟦Slash:05⟧.",
+    "translation": "你⟦Lunge:01⟧⟦Forward:02⟧⟦With:03⟧⟦DeepHeavy:04⟧⟦Slash:05⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Lunge:01⟧ = {lunge|rush|charge}\n⟦Forward:02⟧ = {forward|at it}\n⟦With:03⟧ = { with|, swinging}\n⟦DeepHeavy:04⟧ = {deep{, heavy|∅}|masterful|strong}\n⟦Slash:05⟧ = {slash|slice}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "lunge",
+    "translation": "猛扑",
+    "stage": 1,
+    "context": "例句：you 【lunge】 forward with a deep, heavy slash.\n完整句子：you {lunge|rush|charge} {forward|at it}{ with|, swinging} a {deep{, heavy|∅}|masterful|strong} {slash|slice}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Lunge:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "rush",
+    "translation": "冲刺",
+    "stage": 1,
+    "context": "例句：you 【rush】 forward with a deep, heavy slash.\n完整句子：you {lunge|rush|charge} {forward|at it}{ with|, swinging} a {deep{, heavy|∅}|masterful|strong} {slash|slice}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Lunge:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.2",
+    "original": "charge",
+    "translation": "猛冲",
+    "stage": 1,
+    "context": "例句：you 【charge】 forward with a deep, heavy slash.\n完整句子：you {lunge|rush|charge} {forward|at it}{ with|, swinging} a {deep{, heavy|∅}|masterful|strong} {slash|slice}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Lunge:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0",
+    "original": "forward",
+    "translation": "向前",
+    "stage": 1,
+    "context": "例句：you lunge 【forward】 with a deep, heavy slash.\n完整句子：you {lunge|rush|charge} {forward|at it}{ with|, swinging} a {deep{, heavy|∅}|masterful|strong} {slash|slice}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Forward:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1",
+    "original": "at it",
+    "translation": "向它",
+    "stage": 1,
+    "context": "例句：you lunge 【at it】 with a deep, heavy slash.\n完整句子：you {lunge|rush|charge} {forward|at it}{ with|, swinging} a {deep{, heavy|∅}|masterful|strong} {slash|slice}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Forward:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.0",
+    "original": " with",
+    "translation": "，带起一记",
+    "stage": 1,
+    "context": "例句：you lunge forward【 with】 a deep, heavy slash.\n完整句子：you {lunge|rush|charge} {forward|at it}{ with|, swinging} a {deep{, heavy|∅}|masterful|strong} {slash|slice}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦With:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.1",
+    "original": ", swinging",
+    "translation": "，挥出一记",
+    "stage": 1,
+    "context": "例句：you lunge forward【, swinging】 a deep, heavy slash.\n完整句子：you {lunge|rush|charge} {forward|at it}{ with|, swinging} a {deep{, heavy|∅}|masterful|strong} {slash|slice}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦With:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0.__template__",
+    "original": "deep⟦Heavy:01⟧",
+    "translation": "极深⟦Heavy:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Heavy:01⟧ = {, heavy|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0.1.sequence.0",
+    "original": ", heavy",
+    "translation": "且沉重",
+    "stage": 1,
+    "context": "例句：you lunge forward with a deep【, heavy】 slash.\n完整句子：you {lunge|rush|charge} {forward|at it}{ with|, swinging} a {deep{, heavy|∅}|masterful|strong} {slash|slice}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.0.__template__\n所属槽位：⟦Heavy:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.1",
+    "original": "masterful",
+    "translation": "精湛的",
+    "stage": 1,
+    "context": "例句：you lunge forward with a 【masterful】 slash.\n完整句子：you {lunge|rush|charge} {forward|at it}{ with|, swinging} a {deep{, heavy|∅}|masterful|strong} {slash|slice}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦DeepHeavy:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.2",
+    "original": "strong",
+    "translation": "强力的",
+    "stage": 1,
+    "context": "例句：you lunge forward with a 【strong】 slash.\n完整句子：you {lunge|rush|charge} {forward|at it}{ with|, swinging} a {deep{, heavy|∅}|masterful|strong} {slash|slice}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦DeepHeavy:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.0",
+    "original": "slash",
+    "translation": "劈砍",
+    "stage": 1,
+    "context": "例句：you lunge forward with a deep, heavy 【slash】.\n完整句子：you {lunge|rush|charge} {forward|at it}{ with|, swinging} a {deep{, heavy|∅}|masterful|strong} {slash|slice}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Slash:05⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.1",
+    "original": "slice",
+    "translation": "斩击",
+    "stage": 1,
+    "context": "例句：you lunge forward with a deep, heavy 【slice】.\n完整句子：you {lunge|rush|charge} {forward|at it}{ with|, swinging} a {deep{, heavy|∅}|masterful|strong} {slash|slice}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Slash:05⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__",
+    "original": "you ⟦Sweep:01⟧ your sword into ⟦ItsFabric:02⟧⟦TearingAndCutting:03⟧.",
+    "translation": "你将剑⟦Sweep:01⟧⟦ItsFabric:02⟧⟦TearingAndCutting:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Sweep:01⟧ = {sweep|cleave}\n⟦ItsFabric:02⟧ = {its fabric|the canvas}\n⟦TearingAndCutting:03⟧ = {, tearing and cutting|, sending flecks of paint raining to the floor|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.0",
+    "original": "sweep",
+    "translation": "挥向",
+    "stage": 1,
+    "context": "例句：you 【sweep】 your sword into its fabric, tearing and cutting.\n完整句子：you {sweep|cleave} your sword into {its fabric|the canvas}{, tearing and cutting|, sending flecks of paint raining to the floor|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Sweep:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.1",
+    "original": "cleave",
+    "translation": "劈入",
+    "stage": 1,
+    "context": "例句：you 【cleave】 your sword into its fabric, tearing and cutting.\n完整句子：you {sweep|cleave} your sword into {its fabric|the canvas}{, tearing and cutting|, sending flecks of paint raining to the floor|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Sweep:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.0",
+    "original": "its fabric",
+    "translation": "它的布料",
+    "stage": 1,
+    "context": "例句：you sweep your sword into 【its fabric】, tearing and cutting.\n完整句子：you {sweep|cleave} your sword into {its fabric|the canvas}{, tearing and cutting|, sending flecks of paint raining to the floor|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦ItsFabric:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.1",
+    "original": "the canvas",
+    "translation": "这幅画布",
+    "stage": 1,
+    "context": "例句：you sweep your sword into 【the canvas】, tearing and cutting.\n完整句子：you {sweep|cleave} your sword into {its fabric|the canvas}{, tearing and cutting|, sending flecks of paint raining to the floor|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦ItsFabric:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.4.sequence.0",
+    "original": ", tearing and cutting",
+    "translation": "，将其撕裂割破",
+    "stage": 1,
+    "context": "例句：you sweep your sword into its fabric【, tearing and cutting】.\n完整句子：you {sweep|cleave} your sword into {its fabric|the canvas}{, tearing and cutting|, sending flecks of paint raining to the floor|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦TearingAndCutting:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.4.sequence.1",
+    "original": ", sending flecks of paint raining to the floor",
+    "translation": "，让颜料碎屑如雨点般洒落一地",
+    "stage": 1,
+    "context": "例句：you sweep your sword into its fabric【, sending flecks of paint raining to the floor】.\n完整句子：you {sweep|cleave} your sword into {its fabric|the canvas}{, tearing and cutting|, sending flecks of paint raining to the floor|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦TearingAndCutting:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__",
+    "original": "you ⟦Swing:01⟧ your sword fast⟦InTowardsItsChest:02⟧.",
+    "translation": "你迅速⟦Swing:01⟧你的剑⟦InTowardsItsChest:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Swing:01⟧ = {swing|twist and lower}\n⟦InTowardsItsChest:02⟧ = {, in towards its chest|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0",
+    "original": "swing",
+    "translation": "挥舞",
+    "stage": 1,
+    "context": "例句：you 【swing】 your sword fast, in towards its chest.\n完整句子：you {swing|twist and lower} your sword fast{, in towards its chest|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Swing:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1",
+    "original": "twist and lower",
+    "translation": "翻转并压低",
+    "stage": 1,
+    "context": "例句：you 【twist and lower】 your sword fast, in towards its chest.\n完整句子：you {swing|twist and lower} your sword fast{, in towards its chest|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Swing:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0",
+    "original": ", in towards its chest",
+    "translation": "，直指它的胸口",
+    "stage": 1,
+    "context": "例句：you swing your sword fast【, in towards its chest】.\n完整句子：you {swing|twist and lower} your sword fast{, in towards its chest|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦InTowardsItsChest:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__",
+    "original": "you ⟦Slash:01⟧ ⟦Violently:02⟧ across ⟦Her:03⟧ ⟦Chest:04⟧.",
+    "translation": "你⟦Slash:01⟧，⟦Violently:02⟧撕裂了⟦Her:03⟧的⟦Chest:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Slash:01⟧ = {slash|cleave your blade}\n⟦Violently:02⟧ = {violently|mercilessly}\n⟦Her:03⟧ = {her|his}\n⟦Chest:04⟧ = {chest|back|knees}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.0",
+    "original": "slash",
+    "translation": "挥出斩击",
+    "stage": 1,
+    "context": "例句：you 【slash】 violently across her chest.\n完整句子：you {slash|cleave your blade} {violently|mercilessly} across {her|his} {chest|back|knees}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Slash:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.1.cycle.1",
+    "original": "cleave your blade",
+    "translation": "劈下剑刃",
+    "stage": 1,
+    "context": "例句：you 【cleave your blade】 violently across her chest.\n完整句子：you {slash|cleave your blade} {violently|mercilessly} across {her|his} {chest|back|knees}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Slash:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.0",
+    "original": "violently",
+    "translation": "狂暴地",
+    "stage": 1,
+    "context": "例句：you slash 【violently】 across her chest.\n完整句子：you {slash|cleave your blade} {violently|mercilessly} across {her|his} {chest|back|knees}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Violently:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.1",
+    "original": "mercilessly",
+    "translation": "无情地",
+    "stage": 1,
+    "context": "例句：you slash 【mercilessly】 across her chest.\n完整句子：you {slash|cleave your blade} {violently|mercilessly} across {her|his} {chest|back|knees}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Violently:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.5.then",
+    "original": "her",
+    "translation": "她",
+    "stage": 1,
+    "context": "例句：you slash violently across 【her】 chest.\n完整句子：you {slash|cleave your blade} {violently|mercilessly} across {her|his} {chest|back|knees}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Her:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.5.else",
+    "original": "his",
+    "translation": "他",
+    "stage": 1,
+    "context": "例句：you slash violently across 【his】 chest.\n完整句子：you {slash|cleave your blade} {violently|mercilessly} across {her|his} {chest|back|knees}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Her:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.7.cycle.0",
+    "original": "chest",
+    "translation": "胸膛",
+    "stage": 1,
+    "context": "例句：you slash violently across her 【chest】.\n完整句子：you {slash|cleave your blade} {violently|mercilessly} across {her|his} {chest|back|knees}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Chest:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.7.cycle.1",
+    "original": "back",
+    "translation": "后背",
+    "stage": 1,
+    "context": "例句：you slash violently across her 【back】.\n完整句子：you {slash|cleave your blade} {violently|mercilessly} across {her|his} {chest|back|knees}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Chest:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.7.cycle.2",
+    "original": "knees",
+    "translation": "双膝",
+    "stage": 1,
+    "context": "例句：you slash violently across her 【knees】.\n完整句子：you {slash|cleave your blade} {violently|mercilessly} across {her|his} {chest|back|knees}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Chest:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "you ⟦StingThePicture:01⟧ with your ⟦Blade:02⟧, ⟦LowAndFast:03⟧ ⟦SavingYourEnergy:04⟧. ",
+    "translation": "你⟦StingThePicture:01⟧，手中的⟦Blade:02⟧挥出⟦LowAndFast:03⟧的一击⟦SavingYourEnergy:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦StingThePicture:01⟧ = {sting the picture|spike forwards|sweep low}\n⟦Blade:02⟧ = {blade|sword}\n⟦LowAndFast:03⟧ = {low and fast|mean and vicious}\n⟦SavingYourEnergy:04⟧ = {, saving your energy|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0",
+    "original": "sting the picture",
+    "translation": "刺向画作",
+    "stage": 1,
+    "context": "例句：you 【sting the picture】 with your blade, low and fast , saving your energy. \n完整句子：you {sting the picture|spike forwards|sweep low} with your {blade|sword}, {low and fast|mean and vicious} {, saving your energy|∅}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦StingThePicture:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1",
+    "original": "spike forwards",
+    "translation": "猛刺向前",
+    "stage": 1,
+    "context": "例句：you 【spike forwards】 with your blade, low and fast , saving your energy. \n完整句子：you {sting the picture|spike forwards|sweep low} with your {blade|sword}, {low and fast|mean and vicious} {, saving your energy|∅}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦StingThePicture:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.2",
+    "original": "sweep low",
+    "translation": "低身扫击",
+    "stage": 1,
+    "context": "例句：you 【sweep low】 with your blade, low and fast , saving your energy. \n完整句子：you {sting the picture|spike forwards|sweep low} with your {blade|sword}, {low and fast|mean and vicious} {, saving your energy|∅}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦StingThePicture:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0",
+    "original": "blade",
+    "translation": "剑刃",
+    "stage": 1,
+    "context": "例句：you sting the picture with your 【blade】, low and fast , saving your energy. \n完整句子：you {sting the picture|spike forwards|sweep low} with your {blade|sword}, {low and fast|mean and vicious} {, saving your energy|∅}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Blade:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：you sting the picture with your 【sword】, low and fast , saving your energy. \n完整句子：you {sting the picture|spike forwards|sweep low} with your {blade|sword}, {low and fast|mean and vicious} {, saving your energy|∅}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Blade:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0",
+    "original": "low and fast",
+    "translation": "低矮且迅猛",
+    "stage": 1,
+    "context": "例句：you sting the picture with your blade, 【low and fast】 , saving your energy. \n完整句子：you {sting the picture|spike forwards|sweep low} with your {blade|sword}, {low and fast|mean and vicious} {, saving your energy|∅}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦LowAndFast:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1",
+    "original": "mean and vicious",
+    "translation": "狠毒且刁钻",
+    "stage": 1,
+    "context": "例句：you sting the picture with your blade, 【mean and vicious】 , saving your energy. \n完整句子：you {sting the picture|spike forwards|sweep low} with your {blade|sword}, {low and fast|mean and vicious} {, saving your energy|∅}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦LowAndFast:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.7.sequence.0",
+    "original": ", saving your energy",
+    "translation": "，同时保留了体力",
+    "stage": 1,
+    "context": "例句：you sting the picture with your blade, low and fast 【, saving your energy】. \n完整句子：you {sting the picture|spike forwards|sweep low} with your {blade|sword}, {low and fast|mean and vicious} {, saving your energy|∅}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦SavingYourEnergy:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": ", and ⟦CatchIt:01⟧ ⟦WithItsArmsRaised:02⟧.",
+    "translation": "，并且趁它⟦WithItsArmsRaised:02⟧之时，⟦CatchIt:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦CatchIt:01⟧ = {catch it|connect with it|land a blow on it}\n⟦WithItsArmsRaised:02⟧ = {with its arms raised to swing|mid-swing|open and exposed}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0",
+    "original": "catch it",
+    "translation": "逮住机会命中了它",
+    "stage": 1,
+    "context": "例句：, and 【catch it】 with its arms raised to swing.\n完整句子：, and {catch it|connect with it|land a blow on it} {with its arms raised to swing|mid-swing|open and exposed}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦CatchIt:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1",
+    "original": "connect with it",
+    "translation": "击中了它",
+    "stage": 1,
+    "context": "例句：, and 【connect with it】 with its arms raised to swing.\n完整句子：, and {catch it|connect with it|land a blow on it} {with its arms raised to swing|mid-swing|open and exposed}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦CatchIt:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.2",
+    "original": "land a blow on it",
+    "translation": "给了它一击",
+    "stage": 1,
+    "context": "例句：, and 【land a blow on it】 with its arms raised to swing.\n完整句子：, and {catch it|connect with it|land a blow on it} {with its arms raised to swing|mid-swing|open and exposed}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦CatchIt:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.0",
+    "original": "with its arms raised to swing",
+    "translation": "高举双臂准备挥击",
+    "stage": 1,
+    "context": "例句：, and catch it 【with its arms raised to swing】.\n完整句子：, and {catch it|connect with it|land a blow on it} {with its arms raised to swing|mid-swing|open and exposed}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦WithItsArmsRaised:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.1",
+    "original": "mid-swing",
+    "translation": "挥击到一半",
+    "stage": 1,
+    "context": "例句：, and catch it 【mid-swing】.\n完整句子：, and {catch it|connect with it|land a blow on it} {with its arms raised to swing|mid-swing|open and exposed}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦WithItsArmsRaised:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.2",
+    "original": "open and exposed",
+    "translation": "空门大开破绽百出",
+    "stage": 1,
+    "context": "例句：, and catch it 【open and exposed】.\n完整句子：, and {catch it|connect with it|land a blow on it} {with its arms raised to swing|mid-swing|open and exposed}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦WithItsArmsRaised:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__",
+    "original": ", ⟦Easily:01⟧ ⟦Overpowering:02⟧ its ⟦Own:03⟧ ⟦Strong:04⟧ ⟦Attack:05⟧.",
+    "translation": "，⟦Easily:01⟧⟦Overpowering:02⟧它⟦Own:03⟧⟦Strong:04⟧⟦Attack:05⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Easily:01⟧ = {easily|∅|swiftly|magnificently}\n⟦Overpowering:02⟧ = {overpowering|outclassing|pushing aside|overcoming}\n⟦Own:03⟧ = {own|∅}\n⟦Strong:04⟧ = {strong|heavy}\n⟦Attack:05⟧ = {attack|blow|sword-swing}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.0",
+    "original": "easily",
+    "translation": "轻松地",
+    "stage": 1,
+    "context": "例句：, 【easily】 overpowering its own strong attack.\n完整句子：, {easily|∅|swiftly|magnificently} {overpowering|outclassing|pushing aside|overcoming} its {own|∅} {strong|heavy} {attack|blow|sword-swing}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Easily:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.2",
+    "original": "swiftly",
+    "translation": "迅速地",
+    "stage": 1,
+    "context": "例句：, 【swiftly】 overpowering its own strong attack.\n完整句子：, {easily|∅|swiftly|magnificently} {overpowering|outclassing|pushing aside|overcoming} its {own|∅} {strong|heavy} {attack|blow|sword-swing}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Easily:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.random.3",
+    "original": "magnificently",
+    "translation": "漂亮地",
+    "stage": 1,
+    "context": "例句：, 【magnificently】 overpowering its own strong attack.\n完整句子：, {easily|∅|swiftly|magnificently} {overpowering|outclassing|pushing aside|overcoming} its {own|∅} {strong|heavy} {attack|blow|sword-swing}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Easily:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.0",
+    "original": "overpowering",
+    "translation": "压制了",
+    "stage": 1,
+    "context": "例句：, easily 【overpowering】 its own strong attack.\n完整句子：, {easily|∅|swiftly|magnificently} {overpowering|outclassing|pushing aside|overcoming} its {own|∅} {strong|heavy} {attack|blow|sword-swing}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Overpowering:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.1",
+    "original": "outclassing",
+    "translation": "力压了",
+    "stage": 1,
+    "context": "例句：, easily 【outclassing】 its own strong attack.\n完整句子：, {easily|∅|swiftly|magnificently} {overpowering|outclassing|pushing aside|overcoming} its {own|∅} {strong|heavy} {attack|blow|sword-swing}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Overpowering:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.2",
+    "original": "pushing aside",
+    "translation": "格开了",
+    "stage": 1,
+    "context": "例句：, easily 【pushing aside】 its own strong attack.\n完整句子：, {easily|∅|swiftly|magnificently} {overpowering|outclassing|pushing aside|overcoming} its {own|∅} {strong|heavy} {attack|blow|sword-swing}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Overpowering:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.random.3",
+    "original": "overcoming",
+    "translation": "化解了",
+    "stage": 1,
+    "context": "例句：, easily 【overcoming】 its own strong attack.\n完整句子：, {easily|∅|swiftly|magnificently} {overpowering|outclassing|pushing aside|overcoming} its {own|∅} {strong|heavy} {attack|blow|sword-swing}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Overpowering:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0",
+    "original": "own",
+    "translation": "那",
+    "stage": 1,
+    "context": "例句：, easily overpowering its 【own】 strong attack.\n完整句子：, {easily|∅|swiftly|magnificently} {overpowering|outclassing|pushing aside|overcoming} its {own|∅} {strong|heavy} {attack|blow|sword-swing}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Own:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.cycle.0",
+    "original": "strong",
+    "translation": "强悍的",
+    "stage": 1,
+    "context": "例句：, easily overpowering its own 【strong】 attack.\n完整句子：, {easily|∅|swiftly|magnificently} {overpowering|outclassing|pushing aside|overcoming} its {own|∅} {strong|heavy} {attack|blow|sword-swing}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Strong:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.cycle.1",
+    "original": "heavy",
+    "translation": "沉重的",
+    "stage": 1,
+    "context": "例句：, easily overpowering its own 【heavy】 attack.\n完整句子：, {easily|∅|swiftly|magnificently} {overpowering|outclassing|pushing aside|overcoming} its {own|∅} {strong|heavy} {attack|blow|sword-swing}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Strong:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.9.random.0",
+    "original": "attack",
+    "translation": "攻击",
+    "stage": 1,
+    "context": "例句：, easily overpowering its own strong 【attack】.\n完整句子：, {easily|∅|swiftly|magnificently} {overpowering|outclassing|pushing aside|overcoming} its {own|∅} {strong|heavy} {attack|blow|sword-swing}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Attack:05⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.9.random.1",
+    "original": "blow",
+    "translation": "击打",
+    "stage": 1,
+    "context": "例句：, easily overpowering its own strong 【blow】.\n完整句子：, {easily|∅|swiftly|magnificently} {overpowering|outclassing|pushing aside|overcoming} its {own|∅} {strong|heavy} {attack|blow|sword-swing}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Attack:05⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.9.random.2",
+    "original": "sword-swing",
+    "translation": "一剑",
+    "stage": 1,
+    "context": "例句：, easily overpowering its own strong 【sword-swing】.\n完整句子：, {easily|∅|swiftly|magnificently} {overpowering|outclassing|pushing aside|overcoming} its {own|∅} {strong|heavy} {attack|blow|sword-swing}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.strong.1.0.__template__\n所属槽位：⟦Attack:05⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": ", ⟦Overwhelming:01⟧ its own ⟦Strong:02⟧ ⟦Slash:03⟧.",
+    "translation": "，⟦Overwhelming:01⟧它那⟦Strong:02⟧⟦Slash:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Overwhelming:01⟧ = {overwhelming|cutting through|knocking aside}\n⟦Strong:02⟧ = {∅|strong}\n⟦Slash:03⟧ = {slash|swing|smash}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0",
+    "original": "overwhelming",
+    "translation": "压制了",
+    "stage": 1,
+    "context": "例句：, 【overwhelming】 its own strong slash.\n完整句子：, {overwhelming|cutting through|knocking aside} its own {∅|strong} {slash|swing|smash}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Overwhelming:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1",
+    "original": "cutting through",
+    "translation": "切开了",
+    "stage": 1,
+    "context": "例句：, 【cutting through】 its own strong slash.\n完整句子：, {overwhelming|cutting through|knocking aside} its own {∅|strong} {slash|swing|smash}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Overwhelming:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.2",
+    "original": "knocking aside",
+    "translation": "格开了",
+    "stage": 1,
+    "context": "例句：, 【knocking aside】 its own strong slash.\n完整句子：, {overwhelming|cutting through|knocking aside} its own {∅|strong} {slash|swing|smash}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Overwhelming:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1",
+    "original": "strong",
+    "translation": "强有力的",
+    "stage": 1,
+    "context": "例句：, overwhelming its own 【strong】 slash.\n完整句子：, {overwhelming|cutting through|knocking aside} its own {∅|strong} {slash|swing|smash}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Strong:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0",
+    "original": "slash",
+    "translation": "劈砍",
+    "stage": 1,
+    "context": "例句：, overwhelming its own strong 【slash】.\n完整句子：, {overwhelming|cutting through|knocking aside} its own {∅|strong} {slash|swing|smash}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Slash:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1",
+    "original": "swing",
+    "translation": "挥击",
+    "stage": 1,
+    "context": "例句：, overwhelming its own strong 【swing】.\n完整句子：, {overwhelming|cutting through|knocking aside} its own {∅|strong} {slash|swing|smash}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Slash:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.2",
+    "original": "smash",
+    "translation": "猛砸",
+    "stage": 1,
+    "context": "例句：, overwhelming its own strong 【smash】.\n完整句子：, {overwhelming|cutting through|knocking aside} its own {∅|strong} {slash|swing|smash}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Slash:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": "But ⟦ItsOwnMove:01⟧ is ⟦FastAndCareful:02⟧⟦AndIsAbleTo:03⟧.",
+    "translation": "但⟦ItsOwnMove:01⟧⟦FastAndCareful:02⟧⟦AndIsAbleTo:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ItsOwnMove:01⟧ = {its own move|its own strike|its reply|it {meets the blow|parries|responds} with a {stroke|move} that}\n⟦FastAndCareful:02⟧ = {fast and careful|defensive}\n⟦AndIsAbleTo:03⟧ = {, and is able to parry the very worst of the strike|, and it darts away from the force of your blow|, and it escapes the worst}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.0",
+    "original": "its own move",
+    "translation": "它的动作",
+    "stage": 1,
+    "context": "例句：But 【its own move】 is fast and careful, and is able to parry the very worst of the strike.\n完整句子：But {its own move|its own strike|its reply|it {meets the blow|parries|responds} with a {stroke|move} that} is {fast and careful|defensive}{, and is able to parry the very worst of the strike|, and it darts away from the force of your blow|, and it escapes the worst}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦ItsOwnMove:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.1",
+    "original": "its own strike",
+    "translation": "它的攻击",
+    "stage": 1,
+    "context": "例句：But 【its own strike】 is fast and careful, and is able to parry the very worst of the strike.\n完整句子：But {its own move|its own strike|its reply|it {meets the blow|parries|responds} with a {stroke|move} that} is {fast and careful|defensive}{, and is able to parry the very worst of the strike|, and it darts away from the force of your blow|, and it escapes the worst}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦ItsOwnMove:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.2",
+    "original": "its reply",
+    "translation": "它的反击",
+    "stage": 1,
+    "context": "例句：But 【its reply】 is fast and careful, and is able to parry the very worst of the strike.\n完整句子：But {its own move|its own strike|its reply|it {meets the blow|parries|responds} with a {stroke|move} that} is {fast and careful|defensive}{, and is able to parry the very worst of the strike|, and it darts away from the force of your blow|, and it escapes the worst}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦ItsOwnMove:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.__template__",
+    "original": "it ⟦MeetsTheBlow:01⟧ with a ⟦Stroke:02⟧ that",
+    "translation": "它⟦MeetsTheBlow:01⟧的⟦Stroke:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MeetsTheBlow:01⟧ = {meets the blow|parries|responds}\n⟦Stroke:02⟧ = {stroke|move}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.1.cycle.0",
+    "original": "meets the blow",
+    "translation": "接下这一击",
+    "stage": 1,
+    "context": "例句：But it 【meets the blow】 with a stroke that is fast and careful, and is able to parry the very worst of the strike.\n完整句子：But {its own move|its own strike|its reply|it {meets the blow|parries|responds} with a {stroke|move} that} is {fast and careful|defensive}{, and is able to parry the very worst of the strike|, and it darts away from the force of your blow|, and it escapes the worst}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.__template__\n所属槽位：⟦MeetsTheBlow:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.1.cycle.1",
+    "original": "parries",
+    "translation": "进行招架",
+    "stage": 1,
+    "context": "例句：But it 【parries】 with a stroke that is fast and careful, and is able to parry the very worst of the strike.\n完整句子：But {its own move|its own strike|its reply|it {meets the blow|parries|responds} with a {stroke|move} that} is {fast and careful|defensive}{, and is able to parry the very worst of the strike|, and it darts away from the force of your blow|, and it escapes the worst}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.__template__\n所属槽位：⟦MeetsTheBlow:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.1.cycle.2",
+    "original": "responds",
+    "translation": "做出回应",
+    "stage": 1,
+    "context": "例句：But it 【responds】 with a stroke that is fast and careful, and is able to parry the very worst of the strike.\n完整句子：But {its own move|its own strike|its reply|it {meets the blow|parries|responds} with a {stroke|move} that} is {fast and careful|defensive}{, and is able to parry the very worst of the strike|, and it darts away from the force of your blow|, and it escapes the worst}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.__template__\n所属槽位：⟦MeetsTheBlow:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.3.cycle.0",
+    "original": "stroke",
+    "translation": "招式",
+    "stage": 1,
+    "context": "例句：But it meets the blow with a 【stroke】 that is fast and careful, and is able to parry the very worst of the strike.\n完整句子：But {its own move|its own strike|its reply|it {meets the blow|parries|responds} with a {stroke|move} that} is {fast and careful|defensive}{, and is able to parry the very worst of the strike|, and it darts away from the force of your blow|, and it escapes the worst}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.__template__\n所属槽位：⟦Stroke:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.3.cycle.1",
+    "original": "move",
+    "translation": "动作",
+    "stage": 1,
+    "context": "例句：But it meets the blow with a 【move】 that is fast and careful, and is able to parry the very worst of the strike.\n完整句子：But {its own move|its own strike|its reply|it {meets the blow|parries|responds} with a {stroke|move} that} is {fast and careful|defensive}{, and is able to parry the very worst of the strike|, and it darts away from the force of your blow|, and it escapes the worst}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.__template__\n所属槽位：⟦Stroke:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0",
+    "original": "fast and careful",
+    "translation": "迅速又谨慎",
+    "stage": 1,
+    "context": "例句：But its own move is 【fast and careful】, and is able to parry the very worst of the strike.\n完整句子：But {its own move|its own strike|its reply|it {meets the blow|parries|responds} with a {stroke|move} that} is {fast and careful|defensive}{, and is able to parry the very worst of the strike|, and it darts away from the force of your blow|, and it escapes the worst}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦FastAndCareful:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1",
+    "original": "defensive",
+    "translation": "充满防御性",
+    "stage": 1,
+    "context": "例句：But its own move is 【defensive】, and is able to parry the very worst of the strike.\n完整句子：But {its own move|its own strike|its reply|it {meets the blow|parries|responds} with a {stroke|move} that} is {fast and careful|defensive}{, and is able to parry the very worst of the strike|, and it darts away from the force of your blow|, and it escapes the worst}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦FastAndCareful:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.sequence.0",
+    "original": ", and is able to parry the very worst of the strike",
+    "translation": "，成功格挡住了最具威胁的攻势",
+    "stage": 1,
+    "context": "例句：But its own move is fast and careful【, and is able to parry the very worst of the strike】.\n完整句子：But {its own move|its own strike|its reply|it {meets the blow|parries|responds} with a {stroke|move} that} is {fast and careful|defensive}{, and is able to parry the very worst of the strike|, and it darts away from the force of your blow|, and it escapes the worst}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦AndIsAbleTo:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.sequence.1",
+    "original": ", and it darts away from the force of your blow",
+    "translation": "，借势躲开了你这一击的威力",
+    "stage": 1,
+    "context": "例句：But its own move is fast and careful【, and it darts away from the force of your blow】.\n完整句子：But {its own move|its own strike|its reply|it {meets the blow|parries|responds} with a {stroke|move} that} is {fast and careful|defensive}{, and is able to parry the very worst of the strike|, and it darts away from the force of your blow|, and it escapes the worst}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦AndIsAbleTo:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.sequence.2",
+    "original": ", and it escapes the worst",
+    "translation": "，逃过了最沉重的打击",
+    "stage": 1,
+    "context": "例句：But its own move is fast and careful【, and it escapes the worst】.\n完整句子：But {its own move|its own strike|its reply|it {meets the blow|parries|responds} with a {stroke|move} that} is {fast and careful|defensive}{, and is able to parry the very worst of the strike|, and it darts away from the force of your blow|, and it escapes the worst}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦AndIsAbleTo:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__",
+    "original": "It stays low and defensive ⟦ProtectingItsThreadsAs:01⟧.",
+    "translation": "它压低身姿保持防守⟦ProtectingItsThreadsAs:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ProtectingItsThreadsAs:01⟧ = {, protecting its threads as best it can|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.sequence.0",
+    "original": ", protecting its threads as best it can",
+    "translation": "，尽可能地保护着自己的画布纤维",
+    "stage": 1,
+    "context": "例句：It stays low and defensive 【, protecting its threads as best it can】.\n完整句子：It stays low and defensive {, protecting its threads as best it can|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ProtectingItsThreadsAs:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__",
+    "original": "It keeps itself in a crouch⟦FabricCurledUpDefensively:01⟧.",
+    "translation": "它保持着下蹲的姿态⟦FabricCurledUpDefensively:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦FabricCurledUpDefensively:01⟧ = {, fabric curled up defensively around its middle|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.1.0.1.sequence.0",
+    "original": ", fabric curled up defensively around its middle",
+    "translation": "，画布在腰间蜷缩起作防御",
+    "stage": 1,
+    "context": "例句：It keeps itself in a crouch【, fabric curled up defensively around its middle】.\n完整句子：It keeps itself in a crouch{, fabric curled up defensively around its middle|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦FabricCurledUpDefensively:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.2.0.__template__",
+    "original": "It blocks efficiently⟦TurningYourBlowWith:01⟧.",
+    "translation": "它高效地格挡了攻击⟦TurningYourBlowWith:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TurningYourBlowWith:01⟧ = {, turning your blow with surprising force for a painting|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.2.0.1.sequence.0",
+    "original": ", turning your blow with surprising force for a painting",
+    "translation": "，以一幅画作不该有的惊人力量弹开了你的挥击",
+    "stage": 1,
+    "context": "例句：It blocks efficiently【, turning your blow with surprising force for a painting】.\n完整句子：It blocks efficiently{, turning your blow with surprising force for a painting|∅}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.plays.monsterLines.defend.2.0.__template__\n所属槽位：⟦TurningYourBlowWith:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.__template__",
+    "original": "You ⟦LeapForwardToStrike:01⟧. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "你⟦LeapForwardToStrike:01⟧。 ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦LeapForwardToStrike:01⟧ = {leap forward to strike{, wielding your sword like a brush|∅}|turn the tables{ on the painting|∅}|will not let it land a blow|do not make things easy for it}\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.0.__template__",
+    "original": "leap forward to strike⟦WieldingYourSwordLike:01⟧",
+    "translation": "跃步向前发起攻击⟦WieldingYourSwordLike:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦WieldingYourSwordLike:01⟧ = {, wielding your sword like a brush|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.0.1.sequence.0",
+    "original": ", wielding your sword like a brush",
+    "translation": "，像挥动画笔一般挥舞长剑",
+    "stage": 1,
+    "context": "例句：You leap forward to strike【, wielding your sword like a brush】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {leap forward to strike{, wielding your sword like a brush|∅}|turn the tables{ on the painting|∅}|will not let it land a blow|do not make things easy for it}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.0.__template__\n所属槽位：⟦WieldingYourSwordLike:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.1.__template__",
+    "original": "turn the tables⟦OnThePainting:01⟧",
+    "translation": "扭转了局面⟦OnThePainting:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦OnThePainting:01⟧ = { on the painting|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.1.1.sequence.0",
+    "original": " on the painting",
+    "translation": "，开始压制这幅画",
+    "stage": 1,
+    "context": "例句：You turn the tables【 on the painting】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {leap forward to strike{, wielding your sword like a brush|∅}|turn the tables{ on the painting|∅}|will not let it land a blow|do not make things easy for it}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.1.__template__\n所属槽位：⟦OnThePainting:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.2",
+    "original": "will not let it land a blow",
+    "translation": "绝不让它打中一击",
+    "stage": 1,
+    "context": "例句：You 【will not let it land a blow】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {leap forward to strike{, wielding your sword like a brush|∅}|turn the tables{ on the painting|∅}|will not let it land a blow|do not make things easy for it}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦LeapForwardToStrike:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.1.cycle.3",
+    "original": "do not make things easy for it",
+    "translation": "不会让它轻易得逞",
+    "stage": 1,
+    "context": "例句：You 【do not make things easy for it】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {leap forward to strike{, wielding your sword like a brush|∅}|turn the tables{ on the painting|∅}|will not let it land a blow|do not make things easy for it}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦LeapForwardToStrike:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.playerLeads.formatStrings.1.0.0.__template__",
+    "original": "⟦PLAYERTEXT:01⟧ ⟦MONSTERTEXT:02⟧",
+    "translation": "⟦PLAYERTEXT:01⟧⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦PLAYERTEXT:01⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__",
+    "original": "You ⟦Attempt:01⟧ a ⟦Strong:02⟧ ⟦Blow:03⟧, only to be ⟦Sorely:04⟧ ⟦Outclassed:05⟧.",
+    "translation": "你⟦Attempt:01⟧⟦Strong:02⟧⟦Blow:03⟧，结果却⟦Sorely:04⟧⟦Outclassed:05⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Attempt:01⟧ = {attempt|swing}\n⟦Strong:02⟧ = {strong|heavy|deep and powerful}\n⟦Blow:03⟧ = {blow|attack}\n⟦Sorely:04⟧ = {sorely|∅}\n⟦Outclassed:05⟧ = {outclassed|overpowered|painfully knocked aside}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "attempt",
+    "translation": "试图发起",
+    "stage": 1,
+    "context": "例句：You 【attempt】 a strong blow, only to be sorely outclassed.\n完整句子：You {attempt|swing} a {strong|heavy|deep and powerful} {blow|attack}, only to be {sorely|∅} {outclassed|overpowered|painfully knocked aside}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Attempt:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "swing",
+    "translation": "挥出一记",
+    "stage": 1,
+    "context": "例句：You 【swing】 a strong blow, only to be sorely outclassed.\n完整句子：You {attempt|swing} a {strong|heavy|deep and powerful} {blow|attack}, only to be {sorely|∅} {outclassed|overpowered|painfully knocked aside}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Attempt:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0",
+    "original": "strong",
+    "translation": "强力的",
+    "stage": 1,
+    "context": "例句：You attempt a 【strong】 blow, only to be sorely outclassed.\n完整句子：You {attempt|swing} a {strong|heavy|deep and powerful} {blow|attack}, only to be {sorely|∅} {outclassed|overpowered|painfully knocked aside}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Strong:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1",
+    "original": "heavy",
+    "translation": "沉重的",
+    "stage": 1,
+    "context": "例句：You attempt a 【heavy】 blow, only to be sorely outclassed.\n完整句子：You {attempt|swing} a {strong|heavy|deep and powerful} {blow|attack}, only to be {sorely|∅} {outclassed|overpowered|painfully knocked aside}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Strong:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2",
+    "original": "deep and powerful",
+    "translation": "极深且强劲的",
+    "stage": 1,
+    "context": "例句：You attempt a 【deep and powerful】 blow, only to be sorely outclassed.\n完整句子：You {attempt|swing} a {strong|heavy|deep and powerful} {blow|attack}, only to be {sorely|∅} {outclassed|overpowered|painfully knocked aside}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Strong:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.0",
+    "original": "blow",
+    "translation": "重击",
+    "stage": 1,
+    "context": "例句：You attempt a strong 【blow】, only to be sorely outclassed.\n完整句子：You {attempt|swing} a {strong|heavy|deep and powerful} {blow|attack}, only to be {sorely|∅} {outclassed|overpowered|painfully knocked aside}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Blow:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.cycle.1",
+    "original": "attack",
+    "translation": "攻击",
+    "stage": 1,
+    "context": "例句：You attempt a strong 【attack】, only to be sorely outclassed.\n完整句子：You {attempt|swing} a {strong|heavy|deep and powerful} {blow|attack}, only to be {sorely|∅} {outclassed|overpowered|painfully knocked aside}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Blow:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.7.sequence.0",
+    "original": "sorely",
+    "translation": "惨遭",
+    "stage": 1,
+    "context": "例句：You attempt a strong blow, only to be 【sorely】 outclassed.\n完整句子：You {attempt|swing} a {strong|heavy|deep and powerful} {blow|attack}, only to be {sorely|∅} {outclassed|overpowered|painfully knocked aside}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Sorely:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.9.random.0",
+    "original": "outclassed",
+    "translation": "碾压",
+    "stage": 1,
+    "context": "例句：You attempt a strong blow, only to be sorely 【outclassed】.\n完整句子：You {attempt|swing} a {strong|heavy|deep and powerful} {blow|attack}, only to be {sorely|∅} {outclassed|overpowered|painfully knocked aside}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Outclassed:05⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.9.random.1",
+    "original": "overpowered",
+    "translation": "压制",
+    "stage": 1,
+    "context": "例句：You attempt a strong blow, only to be sorely 【overpowered】.\n完整句子：You {attempt|swing} a {strong|heavy|deep and powerful} {blow|attack}, only to be {sorely|∅} {outclassed|overpowered|painfully knocked aside}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Outclassed:05⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.9.random.2",
+    "original": "painfully knocked aside",
+    "translation": "痛苦地一把推开",
+    "stage": 1,
+    "context": "例句：You attempt a strong blow, only to be sorely 【painfully knocked aside】.\n完整句子：You {attempt|swing} a {strong|heavy|deep and powerful} {blow|attack}, only to be {sorely|∅} {outclassed|overpowered|painfully knocked aside}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Outclassed:05⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__",
+    "original": "Your ⟦OwnStroke:01⟧ is ⟦Badly:02⟧ ⟦Overpowered:03⟧.",
+    "translation": "你的⟦OwnStroke:01⟧被⟦Badly:02⟧⟦Overpowered:03⟧了。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦OwnStroke:01⟧ = {own stroke|attempt to fight back}\n⟦Badly:02⟧ = {badly|∅}\n⟦Overpowered:03⟧ = {overpowered|knocked aside|pushed away}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0",
+    "original": "own stroke",
+    "translation": "挥击",
+    "stage": 1,
+    "context": "例句：Your 【own stroke】 is badly overpowered.\n完整句子：Your {own stroke|attempt to fight back} is {badly|∅} {overpowered|knocked aside|pushed away}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦OwnStroke:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1",
+    "original": "attempt to fight back",
+    "translation": "反击尝试",
+    "stage": 1,
+    "context": "例句：Your 【attempt to fight back】 is badly overpowered.\n完整句子：Your {own stroke|attempt to fight back} is {badly|∅} {overpowered|knocked aside|pushed away}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦OwnStroke:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.3.sequence.0",
+    "original": "badly",
+    "translation": "立刻",
+    "stage": 1,
+    "context": "例句：Your own stroke is 【badly】 overpowered.\n完整句子：Your {own stroke|attempt to fight back} is {badly|∅} {overpowered|knocked aside|pushed away}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Badly:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.0",
+    "original": "overpowered",
+    "translation": "压制",
+    "stage": 1,
+    "context": "例句：Your own stroke is badly 【overpowered】.\n完整句子：Your {own stroke|attempt to fight back} is {badly|∅} {overpowered|knocked aside|pushed away}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Overpowered:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.1",
+    "original": "knocked aside",
+    "translation": "格挡开",
+    "stage": 1,
+    "context": "例句：Your own stroke is badly 【knocked aside】.\n完整句子：Your {own stroke|attempt to fight back} is {badly|∅} {overpowered|knocked aside|pushed away}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Overpowered:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.2",
+    "original": "pushed away",
+    "translation": "推开",
+    "stage": 1,
+    "context": "例句：Your own stroke is badly 【pushed away】.\n完整句子：Your {own stroke|attempt to fight back} is {badly|∅} {overpowered|knocked aside|pushed away}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Overpowered:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "⟦With:01⟧ your ⟦Blade:02⟧ ⟦Close:03⟧, you are ⟦Ready:04⟧ to ⟦Parry:05⟧.",
+    "translation": "为了⟦Ready:04⟧⟦Parry:05⟧敌人，你⟦With:01⟧你的⟦Blade:02⟧⟦Close:03⟧，。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦With:01⟧ = {With|Keeping}\n⟦Blade:02⟧ = {blade|sword|weapon}\n⟦Close:03⟧ = {close|low|loose|ready}\n⟦Ready:04⟧ = {ready|able}\n⟦Parry:05⟧ = {parry|counter|react}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.0",
+    "original": "With",
+    "translation": "将",
+    "stage": 1,
+    "context": "例句：【With】 your blade close, you are ready to parry.\n完整句子：{With|Keeping} your {blade|sword|weapon} {close|low|loose|ready}, you are {ready|able} to {parry|counter|react}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦With:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.cycle.1",
+    "original": "Keeping",
+    "translation": "让",
+    "stage": 1,
+    "context": "例句：【Keeping】 your blade close, you are ready to parry.\n完整句子：{With|Keeping} your {blade|sword|weapon} {close|low|loose|ready}, you are {ready|able} to {parry|counter|react}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦With:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.0",
+    "original": "blade",
+    "translation": "剑刃",
+    "stage": 1,
+    "context": "例句：With your 【blade】 close, you are ready to parry.\n完整句子：{With|Keeping} your {blade|sword|weapon} {close|low|loose|ready}, you are {ready|able} to {parry|counter|react}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Blade:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.1",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：With your 【sword】 close, you are ready to parry.\n完整句子：{With|Keeping} your {blade|sword|weapon} {close|low|loose|ready}, you are {ready|able} to {parry|counter|react}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Blade:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.cycle.2",
+    "original": "weapon",
+    "translation": "武器",
+    "stage": 1,
+    "context": "例句：With your 【weapon】 close, you are ready to parry.\n完整句子：{With|Keeping} your {blade|sword|weapon} {close|low|loose|ready}, you are {ready|able} to {parry|counter|react}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Blade:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.0",
+    "original": "close",
+    "translation": "贴近身体",
+    "stage": 1,
+    "context": "例句：With your blade 【close】, you are ready to parry.\n完整句子：{With|Keeping} your {blade|sword|weapon} {close|low|loose|ready}, you are {ready|able} to {parry|counter|react}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Close:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.1",
+    "original": "low",
+    "translation": "压低",
+    "stage": 1,
+    "context": "例句：With your blade 【low】, you are ready to parry.\n完整句子：{With|Keeping} your {blade|sword|weapon} {close|low|loose|ready}, you are {ready|able} to {parry|counter|react}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Close:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.2",
+    "original": "loose",
+    "translation": "保持放松",
+    "stage": 1,
+    "context": "例句：With your blade 【loose】, you are ready to parry.\n完整句子：{With|Keeping} your {blade|sword|weapon} {close|low|loose|ready}, you are {ready|able} to {parry|counter|react}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Close:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4.cycle.3",
+    "original": "ready",
+    "translation": "严阵以待",
+    "stage": 1,
+    "context": "例句：With your blade 【ready】, you are 【ready】 to parry.\n完整句子：{With|Keeping} your {blade|sword|weapon} {close|low|loose|ready}, you are {ready|able} to {parry|counter|react}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Close:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6.cycle.0",
+    "original": "ready",
+    "translation": "做好准备",
+    "stage": 1,
+    "context": "例句：With your blade 【ready】, you are 【ready】 to parry.\n完整句子：{With|Keeping} your {blade|sword|weapon} {close|low|loose|ready}, you are {ready|able} to {parry|counter|react}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Ready:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6.cycle.1",
+    "original": "able",
+    "translation": "能够",
+    "stage": 1,
+    "context": "例句：With your blade close, you are 【able】 to parry.\n完整句子：{With|Keeping} your {blade|sword|weapon} {close|low|loose|ready}, you are {ready|able} to {parry|counter|react}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Ready:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.0",
+    "original": "parry",
+    "translation": "招架",
+    "stage": 1,
+    "context": "例句：With your blade close, you are ready to 【parry】.\n完整句子：{With|Keeping} your {blade|sword|weapon} {close|low|loose|ready}, you are {ready|able} to {parry|counter|react}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Parry:05⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.1",
+    "original": "counter",
+    "translation": "反击",
+    "stage": 1,
+    "context": "例句：With your blade close, you are ready to 【counter】.\n完整句子：{With|Keeping} your {blade|sword|weapon} {close|low|loose|ready}, you are {ready|able} to {parry|counter|react}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Parry:05⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8.cycle.2",
+    "original": "react",
+    "translation": "做出反应",
+    "stage": 1,
+    "context": "例句：With your blade close, you are ready to 【react】.\n完整句子：{With|Keeping} your {blade|sword|weapon} {close|low|loose|ready}, you are {ready|able} to {parry|counter|react}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Parry:05⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__",
+    "original": "You ⟦Parry:01⟧ ⟦AsBestYouCan:02⟧.",
+    "translation": "你⟦AsBestYouCan:02⟧地⟦Parry:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Parry:01⟧ = {parry|counter}\n⟦AsBestYouCan:02⟧ = {as best you can|your best}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.0",
+    "original": "parry",
+    "translation": "进行招架",
+    "stage": 1,
+    "context": "例句：You 【parry】 as best you can.\n完整句子：You {parry|counter} {as best you can|your best}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Parry:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.1.0.1.cycle.1",
+    "original": "counter",
+    "translation": "发起反击",
+    "stage": 1,
+    "context": "例句：You 【counter】 as best you can.\n完整句子：You {parry|counter} {as best you can|your best}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Parry:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.0",
+    "original": "as best you can",
+    "translation": "尽己所能",
+    "stage": 1,
+    "context": "例句：You parry 【as best you can】.\n完整句子：You {parry|counter} {as best you can|your best}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦AsBestYouCan:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.1.0.3.cycle.1",
+    "original": "your best",
+    "translation": "拼尽全力",
+    "stage": 1,
+    "context": "例句：You parry 【your best】.\n完整句子：You {parry|counter} {as best you can|your best}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦AsBestYouCan:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": "It ⟦Rushes:01⟧ ⟦Forward:02⟧ with a ⟦DeepHeavy:03⟧ slash.",
+    "translation": "它⟦Rushes:01⟧⟦Forward:02⟧，带起一记⟦DeepHeavy:03⟧劈砍。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Rushes:01⟧ = {rushes|reaches|lunges}\n⟦Forward:02⟧ = {forward|towards you|in}\n⟦DeepHeavy:03⟧ = {deep, heavy|masterful}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0",
+    "original": "rushes",
+    "translation": "冲向",
+    "stage": 1,
+    "context": "例句：It 【rushes】 forward with a deep, heavy slash.\n完整句子：It {rushes|reaches|lunges} {forward|towards you|in} with a {deep, heavy|masterful} slash.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Rushes:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1",
+    "original": "reaches",
+    "translation": "探向",
+    "stage": 1,
+    "context": "例句：It 【reaches】 forward with a deep, heavy slash.\n完整句子：It {rushes|reaches|lunges} {forward|towards you|in} with a {deep, heavy|masterful} slash.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Rushes:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.2",
+    "original": "lunges",
+    "translation": "猛扑向",
+    "stage": 1,
+    "context": "例句：It 【lunges】 forward with a deep, heavy slash.\n完整句子：It {rushes|reaches|lunges} {forward|towards you|in} with a {deep, heavy|masterful} slash.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Rushes:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0",
+    "original": "forward",
+    "translation": "前方",
+    "stage": 1,
+    "context": "例句：It rushes 【forward】 with a deep, heavy slash.\n完整句子：It {rushes|reaches|lunges} {forward|towards you|in} with a {deep, heavy|masterful} slash.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Forward:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1",
+    "original": "towards you",
+    "translation": "你",
+    "stage": 1,
+    "context": "例句：It rushes 【towards you】 with a deep, heavy slash.\n完整句子：It {rushes|reaches|lunges} {forward|towards you|in} with a {deep, heavy|masterful} slash.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Forward:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.2",
+    "original": "in",
+    "translation": "近前",
+    "stage": 1,
+    "context": "例句：It rushes 【in】 with a deep, heavy slash.\n完整句子：It {rushes|reaches|lunges} {forward|towards you|in} with a {deep, heavy|masterful} slash.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Forward:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0",
+    "original": "deep, heavy",
+    "translation": "极深且沉重的",
+    "stage": 1,
+    "context": "例句：It rushes forward with a 【deep, heavy】 slash.\n完整句子：It {rushes|reaches|lunges} {forward|towards you|in} with a {deep, heavy|masterful} slash.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦DeepHeavy:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.1",
+    "original": "masterful",
+    "translation": "精湛绝伦的",
+    "stage": 1,
+    "context": "例句：It rushes forward with a 【masterful】 slash.\n完整句子：It {rushes|reaches|lunges} {forward|towards you|in} with a {deep, heavy|masterful} slash.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦DeepHeavy:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦Swinging:01⟧ its ⟦Weapon:02⟧ ⟦Fast:03⟧, it ⟦GoesFor:04⟧ your ⟦Chest:05⟧.",
+    "translation": "它⟦Swinging:01⟧着它的⟦Weapon:02⟧，动作⟦Fast:03⟧，顺势⟦GoesFor:04⟧你的⟦Chest:05⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Swinging:01⟧ = {Swinging|Twisting {and lowering|∅}}\n⟦Weapon:02⟧ = {weapon|sword}\n⟦Fast:03⟧ = {fast|quickly}\n⟦GoesFor:04⟧ = {goes for|cuts towards|makes a strike for}\n⟦Chest:05⟧ = {chest|side}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.cycle.0",
+    "original": "Swinging",
+    "translation": "挥动",
+    "stage": 1,
+    "context": "例句：【Swinging】 its weapon fast, it goes for your chest.\n完整句子：{Swinging|Twisting {and lowering|∅}} its {weapon|sword} {fast|quickly}, it {goes for|cuts towards|makes a strike for} your {chest|side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Swinging:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.cycle.1.__template__",
+    "original": "Twisting ⟦AndLowering:01⟧",
+    "translation": "翻转⟦AndLowering:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦AndLowering:01⟧ = {and lowering|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.cycle.1.1.sequence.0",
+    "original": "and lowering",
+    "translation": "并压低",
+    "stage": 1,
+    "context": "例句：Twisting 【and lowering】 its weapon fast, it goes for your chest.\n完整句子：{Swinging|Twisting {and lowering|∅}} its {weapon|sword} {fast|quickly}, it {goes for|cuts towards|makes a strike for} your {chest|side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0.cycle.1.__template__\n所属槽位：⟦AndLowering:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "weapon",
+    "translation": "武器",
+    "stage": 1,
+    "context": "例句：Swinging its 【weapon】 fast, it goes for your chest.\n完整句子：{Swinging|Twisting {and lowering|∅}} its {weapon|sword} {fast|quickly}, it {goes for|cuts towards|makes a strike for} your {chest|side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Weapon:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：Swinging its 【sword】 fast, it goes for your chest.\n完整句子：{Swinging|Twisting {and lowering|∅}} its {weapon|sword} {fast|quickly}, it {goes for|cuts towards|makes a strike for} your {chest|side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Weapon:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "fast",
+    "translation": "迅捷",
+    "stage": 1,
+    "context": "例句：Swinging its weapon 【fast】, it goes for your chest.\n完整句子：{Swinging|Twisting {and lowering|∅}} its {weapon|sword} {fast|quickly}, it {goes for|cuts towards|makes a strike for} your {chest|side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Fast:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1",
+    "original": "quickly",
+    "translation": "极快",
+    "stage": 1,
+    "context": "例句：Swinging its weapon 【quickly】, it goes for your chest.\n完整句子：{Swinging|Twisting {and lowering|∅}} its {weapon|sword} {fast|quickly}, it {goes for|cuts towards|makes a strike for} your {chest|side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Fast:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.0",
+    "original": "goes for",
+    "translation": "直取",
+    "stage": 1,
+    "context": "例句：Swinging its weapon fast, it 【goes for】 your chest.\n完整句子：{Swinging|Twisting {and lowering|∅}} its {weapon|sword} {fast|quickly}, it {goes for|cuts towards|makes a strike for} your {chest|side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦GoesFor:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.1",
+    "original": "cuts towards",
+    "translation": "砍向",
+    "stage": 1,
+    "context": "例句：Swinging its weapon fast, it 【cuts towards】 your chest.\n完整句子：{Swinging|Twisting {and lowering|∅}} its {weapon|sword} {fast|quickly}, it {goes for|cuts towards|makes a strike for} your {chest|side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦GoesFor:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.cycle.2",
+    "original": "makes a strike for",
+    "translation": "猛击向",
+    "stage": 1,
+    "context": "例句：Swinging its weapon fast, it 【makes a strike for】 your chest.\n完整句子：{Swinging|Twisting {and lowering|∅}} its {weapon|sword} {fast|quickly}, it {goes for|cuts towards|makes a strike for} your {chest|side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦GoesFor:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8.cycle.0",
+    "original": "chest",
+    "translation": "胸口",
+    "stage": 1,
+    "context": "例句：Swinging its weapon fast, it goes for your 【chest】.\n完整句子：{Swinging|Twisting {and lowering|∅}} its {weapon|sword} {fast|quickly}, it {goes for|cuts towards|makes a strike for} your {chest|side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Chest:05⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8.cycle.1",
+    "original": "side",
+    "translation": "侧腰",
+    "stage": 1,
+    "context": "例句：Swinging its weapon fast, it goes for your 【side】.\n完整句子：{Swinging|Twisting {and lowering|∅}} its {weapon|sword} {fast|quickly}, it {goes for|cuts towards|makes a strike for} your {chest|side}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Chest:05⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": ", as it ⟦CatchesYouWith:01⟧ ⟦APassing:02⟧ ⟦Slice:03⟧ across your cheek.",
+    "translation": "，趁机在你的脸颊上⟦CatchesYouWith:01⟧⟦APassing:02⟧⟦Slice:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦CatchesYouWith:01⟧ = {catches you with|lands|manages}\n⟦APassing:02⟧ = {a passing|a cheeky gash}\n⟦Slice:03⟧ = {slice|cut}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.0",
+    "original": "catches you with",
+    "translation": "留下",
+    "stage": 1,
+    "context": "例句：, as it 【catches you with】 a passing slice across your cheek.\n完整句子：, as it {catches you with|lands|manages} {a passing|a cheeky gash} {slice|cut} across your cheek.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦CatchesYouWith:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.1",
+    "original": "lands",
+    "translation": "命中",
+    "stage": 1,
+    "context": "例句：, as it 【lands】 a passing slice across your cheek.\n完整句子：, as it {catches you with|lands|manages} {a passing|a cheeky gash} {slice|cut} across your cheek.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦CatchesYouWith:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.2",
+    "original": "manages",
+    "translation": "成功划出",
+    "stage": 1,
+    "context": "例句：, as it 【manages】 a passing slice across your cheek.\n完整句子：, as it {catches you with|lands|manages} {a passing|a cheeky gash} {slice|cut} across your cheek.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦CatchesYouWith:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.0",
+    "original": "a passing",
+    "translation": "一记擦过的",
+    "stage": 1,
+    "context": "例句：, as it catches you with 【a passing】 slice across your cheek.\n完整句子：, as it {catches you with|lands|manages} {a passing|a cheeky gash} {slice|cut} across your cheek.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦APassing:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.1",
+    "original": "a cheeky gash",
+    "translation": "一道嚣张的",
+    "stage": 1,
+    "context": "例句：, as it catches you with 【a cheeky gash】 slice across your cheek.\n完整句子：, as it {catches you with|lands|manages} {a passing|a cheeky gash} {slice|cut} across your cheek.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦APassing:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.0",
+    "original": "slice",
+    "translation": "划痕",
+    "stage": 1,
+    "context": "例句：, as it catches you with a passing 【slice】 across your cheek.\n完整句子：, as it {catches you with|lands|manages} {a passing|a cheeky gash} {slice|cut} across your cheek.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Slice:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1",
+    "original": "cut",
+    "translation": "口子",
+    "stage": 1,
+    "context": "例句：, as it catches you with a passing 【cut】 across your cheek.\n完整句子：, as it {catches you with|lands|manages} {a passing|a cheeky gash} {slice|cut} across your cheek.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Slice:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__",
+    "original": ", as it ⟦Touches:01⟧ your ⟦Heart:02⟧ with ⟦TheTipOf:03⟧ ⟦His:04⟧ ⟦Painted:05⟧ sword.",
+    "translation": "，用⟦His:04⟧那把⟦Painted:05⟧长剑⟦TheTipOf:03⟧⟦Touches:01⟧了你的⟦Heart:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Touches:01⟧ = {touches|reaches|taps}\n⟦Heart:02⟧ = {heart|kidney|neck}\n⟦TheTipOf:03⟧ = {the tip of|the flat of|∅}\n⟦His:04⟧ = {his|her}\n⟦Painted:05⟧ = {painted|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.0",
+    "original": "touches",
+    "translation": "触及",
+    "stage": 1,
+    "context": "例句：, as it 【touches】 your heart with the tip of his painted sword.\n完整句子：, as it {touches|reaches|taps} your {heart|kidney|neck} with {the tip of|the flat of|∅} {his|her} {painted|∅} sword.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Touches:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.1",
+    "original": "reaches",
+    "translation": "够到",
+    "stage": 1,
+    "context": "例句：, as it 【reaches】 your heart with the tip of his painted sword.\n完整句子：, as it {touches|reaches|taps} your {heart|kidney|neck} with {the tip of|the flat of|∅} {his|her} {painted|∅} sword.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Touches:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.2",
+    "original": "taps",
+    "translation": "轻敲",
+    "stage": 1,
+    "context": "例句：, as it 【taps】 your heart with the tip of his painted sword.\n完整句子：, as it {touches|reaches|taps} your {heart|kidney|neck} with {the tip of|the flat of|∅} {his|her} {painted|∅} sword.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Touches:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.0",
+    "original": "heart",
+    "translation": "心脏",
+    "stage": 1,
+    "context": "例句：, as it touches your 【heart】 with the tip of his painted sword.\n完整句子：, as it {touches|reaches|taps} your {heart|kidney|neck} with {the tip of|the flat of|∅} {his|her} {painted|∅} sword.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Heart:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.1",
+    "original": "kidney",
+    "translation": "腰部",
+    "stage": 1,
+    "context": "例句：, as it touches your 【kidney】 with the tip of his painted sword.\n完整句子：, as it {touches|reaches|taps} your {heart|kidney|neck} with {the tip of|the flat of|∅} {his|her} {painted|∅} sword.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Heart:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.2",
+    "original": "neck",
+    "translation": "脖颈",
+    "stage": 1,
+    "context": "例句：, as it touches your 【neck】 with the tip of his painted sword.\n完整句子：, as it {touches|reaches|taps} your {heart|kidney|neck} with {the tip of|the flat of|∅} {his|her} {painted|∅} sword.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Heart:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.sequence.0",
+    "original": "the tip of",
+    "translation": "的剑尖",
+    "stage": 1,
+    "context": "例句：, as it touches your heart with 【the tip of】 his painted sword.\n完整句子：, as it {touches|reaches|taps} your {heart|kidney|neck} with {the tip of|the flat of|∅} {his|her} {painted|∅} sword.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦TheTipOf:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.sequence.1",
+    "original": "the flat of",
+    "translation": "的剑脊",
+    "stage": 1,
+    "context": "例句：, as it touches your heart with 【the flat of】 his painted sword.\n完整句子：, as it {touches|reaches|taps} your {heart|kidney|neck} with {the tip of|the flat of|∅} {his|her} {painted|∅} sword.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦TheTipOf:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7.then",
+    "original": "his",
+    "translation": "他",
+    "stage": 1,
+    "context": "例句：, as it touches your heart with the tip of 【his】 painted sword.\n完整句子：, as it {touches|reaches|taps} your {heart|kidney|neck} with {the tip of|the flat of|∅} {his|her} {painted|∅} sword.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦His:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7.else",
+    "original": "her",
+    "translation": "她",
+    "stage": 1,
+    "context": "例句：, as it touches your heart with the tip of 【her】 painted sword.\n完整句子：, as it {touches|reaches|taps} your {heart|kidney|neck} with {the tip of|the flat of|∅} {his|her} {painted|∅} sword.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦His:04⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.9.sequence.0",
+    "original": "painted",
+    "translation": "画出的",
+    "stage": 1,
+    "context": "例句：, as it touches your heart with the tip of his 【painted】 sword.\n完整句子：, as it {touches|reaches|taps} your {heart|kidney|neck} with {the tip of|the flat of|∅} {his|her} {painted|∅} sword.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦Painted:05⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.0.0.0.__template__",
+    "original": "⟦SuddenlyYouAreOn:01⟧ ⟦MONSTERTEXT:02⟧ ⟦PLAYERTEXT:03⟧",
+    "translation": "⟦SuddenlyYouAreOn:01⟧ ⟦MONSTERTEXT:02⟧ ⟦PLAYERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦SuddenlyYouAreOn:01⟧ = {Suddenly you are on the retreat.|The picture roars, and is on you like a nightmare.|Suddenly, the hut is a mess of cloth and metal.|Paint flecks fly everywhere as the creature rushes forwards.|∅}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]\n⟦PLAYERTEXT:03⟧ = [PLAYER TEXT]"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.0",
+    "original": "Suddenly you are on the retreat.",
+    "translation": "突然间你被迫节节败退。",
+    "stage": 1,
+    "context": "例句：【Suddenly you are on the retreat.】 [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Suddenly you are on the retreat.|The picture roars, and is on you like a nightmare.|Suddenly, the hut is a mess of cloth and metal.|Paint flecks fly everywhere as the creature rushes forwards.|∅} [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦SuddenlyYouAreOn:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1",
+    "original": "The picture roars, and is on you like a nightmare.",
+    "translation": "这幅画咆哮着，像梦魇一样向你扑来。",
+    "stage": 1,
+    "context": "例句：【The picture roars, and is on you like a nightmare.】 [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Suddenly you are on the retreat.|The picture roars, and is on you like a nightmare.|Suddenly, the hut is a mess of cloth and metal.|Paint flecks fly everywhere as the creature rushes forwards.|∅} [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦SuddenlyYouAreOn:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.2",
+    "original": "Suddenly, the hut is a mess of cloth and metal.",
+    "translation": "突然间，小屋里乱作一团，满是布料与金属的碰撞。",
+    "stage": 1,
+    "context": "例句：【Suddenly, the hut is a mess of cloth and metal.】 [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Suddenly you are on the retreat.|The picture roars, and is on you like a nightmare.|Suddenly, the hut is a mess of cloth and metal.|Paint flecks fly everywhere as the creature rushes forwards.|∅} [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦SuddenlyYouAreOn:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.3",
+    "original": "Paint flecks fly everywhere as the creature rushes forwards.",
+    "translation": "这怪物猛冲向前，颜料的碎屑四处飞溅。",
+    "stage": 1,
+    "context": "例句：【Paint flecks fly everywhere as the creature rushes forwards.】 [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Suddenly you are on the retreat.|The picture roars, and is on you like a nightmare.|Suddenly, the hut is a mess of cloth and metal.|Paint flecks fly everywhere as the creature rushes forwards.|∅} [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦SuddenlyYouAreOn:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.1.0.0.__template__",
+    "original": "It ⟦KeepsUpThePressure:01⟧. ⟦MONSTERTEXT:02⟧ ⟦PLAYERTEXT:03⟧",
+    "translation": "它⟦KeepsUpThePressure:01⟧。 ⟦MONSTERTEXT:02⟧ ⟦PLAYERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦KeepsUpThePressure:01⟧ = {keeps up the pressure on you|will not let you land a blow|does not make things easy}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]\n⟦PLAYERTEXT:03⟧ = [PLAYER TEXT]"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.0",
+    "original": "keeps up the pressure on you",
+    "translation": "对你持续施加压力",
+    "stage": 1,
+    "context": "例句：It 【keeps up the pressure on you】. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：It {keeps up the pressure on you|will not let you land a blow|does not make things easy}. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦KeepsUpThePressure:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.1",
+    "original": "will not let you land a blow",
+    "translation": "绝不让你打中一击",
+    "stage": 1,
+    "context": "例句：It 【will not let you land a blow】. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：It {keeps up the pressure on you|will not let you land a blow|does not make things easy}. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦KeepsUpThePressure:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.2",
+    "original": "does not make things easy",
+    "translation": "绝不会让你轻松应付",
+    "stage": 1,
+    "context": "例句：It 【does not make things easy】. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：It {keeps up the pressure on you|will not let you land a blow|does not make things easy}. [MONSTER TEXT] [PLAYER TEXT]\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monsterLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦KeepsUpThePressure:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0",
+    "original": "<br>You fall into the fabric of the hut, almost bringing it down on top of you.",
+    "translation": "<br>你撞进了小屋的布墙，几乎要把整座小屋都扯得垮塌在你身上。",
+    "stage": 1,
+    "context": "例句：【<br>You fall into the fabric of the hut, almost bringing it down on top of you.】\n完整句子：{<br>You fall into the fabric of the hut, almost bringing it down on top of you.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.0",
+    "original": "<br>You stagger backwards into a pile of paint, tipping blues and greens all over the hut floor.",
+    "translation": "<br>你向后踉跄着撞倒了一堆颜料，把蓝色和绿色的颜料洒满了小屋的地板。",
+    "stage": 1,
+    "context": "例句：【<br>You stagger backwards into a pile of paint, tipping blues and greens all over the hut floor.】\n完整句子：{<br>You stagger backwards into a pile of paint, tipping blues and greens all over the hut floor.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.0",
+    "original": "You step quickly aside, around the easel, hoping to regain your breath.",
+    "translation": "你迅速向旁边闪身，绕到了画架周围，希望能借机喘口气。",
+    "stage": 1,
+    "context": "例句：【You step quickly aside, around the easel, hoping to regain your breath.】\n完整句子：{You step quickly aside, around the easel, hoping to regain your breath.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.__template__",
+    "original": "You ⟦Escape:01⟧ ⟦Mostly:02⟧ ⟦Uninjured:03⟧.",
+    "translation": "你⟦Escape:01⟧⟦Mostly:02⟧⟦Uninjured:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Escape:01⟧ = {escape|are}\n⟦Mostly:02⟧ = {mostly|largely}\n⟦Uninjured:03⟧ = {uninjured|unhurt|unharmed}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.0",
+    "original": "escape",
+    "translation": "侥幸逃过一劫，",
+    "stage": 1,
+    "context": "例句：You 【escape】 mostly uninjured.\n完整句子：You {escape|are} {mostly|largely} {uninjured|unhurt|unharmed}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Escape:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.1.cycle.1",
+    "original": "are",
+    "translation": "看起来",
+    "stage": 1,
+    "context": "例句：You 【are】 mostly uninjured.\n完整句子：You {escape|are} {mostly|largely} {uninjured|unhurt|unharmed}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Escape:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.0",
+    "original": "mostly",
+    "translation": "大体上",
+    "stage": 1,
+    "context": "例句：You escape 【mostly】 uninjured.\n完整句子：You {escape|are} {mostly|largely} {uninjured|unhurt|unharmed}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Mostly:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.1",
+    "original": "largely",
+    "translation": "基本",
+    "stage": 1,
+    "context": "例句：You escape 【largely】 uninjured.\n完整句子：You {escape|are} {mostly|largely} {uninjured|unhurt|unharmed}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Mostly:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.5.cycle.0",
+    "original": "uninjured",
+    "translation": "毫发无损",
+    "stage": 1,
+    "context": "例句：You escape mostly 【uninjured】.\n完整句子：You {escape|are} {mostly|largely} {uninjured|unhurt|unharmed}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Uninjured:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.5.cycle.1",
+    "original": "unhurt",
+    "translation": "没有受伤",
+    "stage": 1,
+    "context": "例句：You escape mostly 【unhurt】.\n完整句子：You {escape|are} {mostly|largely} {uninjured|unhurt|unharmed}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Uninjured:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.5.cycle.2",
+    "original": "unharmed",
+    "translation": "安然无恙",
+    "stage": 1,
+    "context": "例句：You escape mostly 【unharmed】.\n完整句子：You {escape|are} {mostly|largely} {uninjured|unhurt|unharmed}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Uninjured:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.0",
+    "original": "<br>Frayed threads are falling from the painting's sides.",
+    "translation": "<br>磨损的线头正从画作的边缘纷纷掉落。",
+    "stage": 1,
+    "context": "例句：【<br>Frayed threads are falling from the painting's sides.】\n完整句子：{<br>Frayed threads are falling from the painting's sides.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.weak.0.0.0.sequence.0",
+    "original": "<br>Thin, painted legs drag the creature across the floor.",
+    "translation": "<br>那画出来的细长双腿拖着这怪物穿过了地板。",
+    "stage": 1,
+    "context": "例句：【<br>Thin, painted legs drag the creature across the floor.】\n完整句子：{<br>Thin, painted legs drag the creature across the floor.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.sequence.0",
+    "original": "<br>The painting's fixed mouth cracks open and a hollow laugh emerges.",
+    "translation": "<br>画作上那原本固定着的嘴巴裂开了，传出一阵空洞的笑声。",
+    "stage": 1,
+    "context": "例句：【<br>The painting's fixed mouth cracks open and a hollow laugh emerges.】\n完整句子：{<br>The painting's fixed mouth cracks open and a hollow laugh emerges.|∅}\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__",
+    "original": "<br>⟦ThePaintingFraysAnd:01⟧.",
+    "translation": "<br>⟦ThePaintingFraysAnd:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ThePaintingFraysAnd:01⟧ = {The {painting|canvas} {frays and tears|rips and unwinds|unravels further}|{Threads|Flecks of paint} are {falling|tumbling|dropping} from the {canvas|picture|painting}}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.__template__",
+    "original": "The ⟦Painting:01⟧ ⟦FraysAndTears:02⟧",
+    "translation": "⟦Painting:01⟧已⟦FraysAndTears:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Painting:01⟧ = {painting|canvas}\n⟦FraysAndTears:02⟧ = {frays and tears|rips and unwinds|unravels further}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.1.cycle.0",
+    "original": "painting",
+    "translation": "画作",
+    "stage": 1,
+    "context": "例句：<br>The 【painting】 frays and tears.\n完整句子：<br>{The {painting|canvas} {frays and tears|rips and unwinds|unravels further}|Threads|Flecks of paint} are {falling|tumbling|dropping} from the {canvas|picture|painting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.__template__\n所属槽位：⟦Painting:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.1.cycle.1",
+    "original": "canvas",
+    "translation": "画布",
+    "stage": 1,
+    "context": "例句：<br>The 【canvas】 frays and tears.\n完整句子：<br>{The {painting|canvas} {frays and tears|rips and unwinds|unravels further}|Threads|Flecks of paint} are {falling|tumbling|dropping} from the {canvas|picture|painting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.__template__\n所属槽位：⟦Painting:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.3.cycle.0",
+    "original": "frays and tears",
+    "translation": "磨损撕裂",
+    "stage": 1,
+    "context": "例句：<br>The painting 【frays and tears】.\n完整句子：<br>{The {painting|canvas} {frays and tears|rips and unwinds|unravels further}|Threads|Flecks of paint} are {falling|tumbling|dropping} from the {canvas|picture|painting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.__template__\n所属槽位：⟦FraysAndTears:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.3.cycle.1",
+    "original": "rips and unwinds",
+    "translation": "裂开并松脱",
+    "stage": 1,
+    "context": "例句：<br>The painting 【rips and unwinds】.\n完整句子：<br>{The {painting|canvas} {frays and tears|rips and unwinds|unravels further}|Threads|Flecks of paint} are {falling|tumbling|dropping} from the {canvas|picture|painting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.__template__\n所属槽位：⟦FraysAndTears:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.3.cycle.2",
+    "original": "unravels further",
+    "translation": "进一步散架",
+    "stage": 1,
+    "context": "例句：<br>The painting 【unravels further】.\n完整句子：<br>{The {painting|canvas} {frays and tears|rips and unwinds|unravels further}|Threads|Flecks of paint} are {falling|tumbling|dropping} from the {canvas|picture|painting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.0.__template__\n所属槽位：⟦FraysAndTears:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.__template__",
+    "original": "⟦Threads:01⟧ are ⟦Falling:02⟧ from the ⟦Canvas:03⟧",
+    "translation": "⟦Threads:01⟧正从⟦Canvas:03⟧上⟦Falling:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Threads:01⟧ = {Threads|Flecks of paint}\n⟦Falling:02⟧ = {falling|tumbling|dropping}\n⟦Canvas:03⟧ = {canvas|picture|painting}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.0.cycle.0",
+    "original": "Threads",
+    "translation": "线头",
+    "stage": 1,
+    "context": "例句：<br>【Threads】 are falling from the canvas.\n完整句子：<br>{The {painting|canvas} {frays and tears|rips and unwinds|unravels further}|Threads|Flecks of paint} are {falling|tumbling|dropping} from the {canvas|picture|painting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.__template__\n所属槽位：⟦Threads:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.0.cycle.1",
+    "original": "Flecks of paint",
+    "translation": "颜料碎屑",
+    "stage": 1,
+    "context": "例句：<br>【Flecks of paint】 are falling from the canvas.\n完整句子：<br>{The {painting|canvas} {frays and tears|rips and unwinds|unravels further}|Threads|Flecks of paint} are {falling|tumbling|dropping} from the {canvas|picture|painting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.__template__\n所属槽位：⟦Threads:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.2.cycle.0",
+    "original": "falling",
+    "translation": "掉落",
+    "stage": 1,
+    "context": "例句：<br>Threads are 【falling】 from the canvas.\n完整句子：<br>{The {painting|canvas} {frays and tears|rips and unwinds|unravels further}|Threads|Flecks of paint} are {falling|tumbling|dropping} from the {canvas|picture|painting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.__template__\n所属槽位：⟦Falling:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.2.cycle.1",
+    "original": "tumbling",
+    "translation": "滚落",
+    "stage": 1,
+    "context": "例句：<br>Threads are 【tumbling】 from the canvas.\n完整句子：<br>{The {painting|canvas} {frays and tears|rips and unwinds|unravels further}|Threads|Flecks of paint} are {falling|tumbling|dropping} from the {canvas|picture|painting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.__template__\n所属槽位：⟦Falling:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.2.cycle.2",
+    "original": "dropping",
+    "translation": "洒落",
+    "stage": 1,
+    "context": "例句：<br>Threads are 【dropping】 from the canvas.\n完整句子：<br>{The {painting|canvas} {frays and tears|rips and unwinds|unravels further}|Threads|Flecks of paint} are {falling|tumbling|dropping} from the {canvas|picture|painting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.__template__\n所属槽位：⟦Falling:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.4.cycle.0",
+    "original": "canvas",
+    "translation": "画布",
+    "stage": 1,
+    "context": "例句：<br>The 【canvas】 frays and tears.\n完整句子：<br>{The {painting|canvas} {frays and tears|rips and unwinds|unravels further}|Threads|Flecks of paint} are {falling|tumbling|dropping} from the {canvas|picture|painting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.__template__\n所属槽位：⟦Canvas:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.4.cycle.1",
+    "original": "picture",
+    "translation": "画作",
+    "stage": 1,
+    "context": "例句：<br>Threads are falling from the 【picture】.\n完整句子：<br>{The {painting|canvas} {frays and tears|rips and unwinds|unravels further}|Threads|Flecks of paint} are {falling|tumbling|dropping} from the {canvas|picture|painting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.__template__\n所属槽位：⟦Canvas:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.4.cycle.2",
+    "original": "painting",
+    "translation": "画面",
+    "stage": 1,
+    "context": "例句：<br>The 【painting】 frays and tears.\n完整句子：<br>{The {painting|canvas} {frays and tears|rips and unwinds|unravels further}|Threads|Flecks of paint} are {falling|tumbling|dropping} from the {canvas|picture|painting}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.defend.0.0.1.cycle.1.__template__\n所属槽位：⟦Canvas:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦ThePainting:01⟧ is ⟦RaisingItsArm:02⟧ ⟦ToStrike:03⟧.",
+    "translation": "⟦ThePainting:01⟧正⟦RaisingItsArm:02⟧⟦ToStrike:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ThePainting:01⟧ = {The painting|Your opponent}\n⟦RaisingItsArm:02⟧ = {raising its arm|swing back}\n⟦ToStrike:03⟧ = {to strike|for a blow|to attack}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.cycle.0",
+    "original": "The painting",
+    "translation": "这幅画",
+    "stage": 1,
+    "context": "例句：【The painting】 is raising its arm to strike.\n完整句子：{The painting|Your opponent} is {raising its arm|swing back} {to strike|for a blow|to attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ThePainting:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.cycle.1",
+    "original": "Your opponent",
+    "translation": "你的对手",
+    "stage": 1,
+    "context": "例句：【Your opponent】 is raising its arm to strike.\n完整句子：{The painting|Your opponent} is {raising its arm|swing back} {to strike|for a blow|to attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ThePainting:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0",
+    "original": "raising its arm",
+    "translation": "抬起它的手臂",
+    "stage": 1,
+    "context": "例句：The painting is 【raising its arm】 to strike.\n完整句子：{The painting|Your opponent} is {raising its arm|swing back} {to strike|for a blow|to attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦RaisingItsArm:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1",
+    "original": "swing back",
+    "translation": "向后挥舞手臂",
+    "stage": 1,
+    "context": "例句：The painting is 【swing back】 to strike.\n完整句子：{The painting|Your opponent} is {raising its arm|swing back} {to strike|for a blow|to attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦RaisingItsArm:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0",
+    "original": "to strike",
+    "translation": "准备猛击",
+    "stage": 1,
+    "context": "例句：The painting is raising its arm 【to strike】.\n完整句子：{The painting|Your opponent} is {raising its arm|swing back} {to strike|for a blow|to attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ToStrike:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1",
+    "original": "for a blow",
+    "translation": "准备给出一击",
+    "stage": 1,
+    "context": "例句：The painting is raising its arm 【for a blow】.\n完整句子：{The painting|Your opponent} is {raising its arm|swing back} {to strike|for a blow|to attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ToStrike:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.2",
+    "original": "to attack",
+    "translation": "准备发起攻击",
+    "stage": 1,
+    "context": "例句：The painting is raising its arm 【to attack】.\n完整句子：{The painting|Your opponent} is {raising its arm|swing back} {to strike|for a blow|to attack}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ToStrike:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦NowThe:01⟧ painting is ⟦Dropping:02⟧ ⟦IntoACrouch:03⟧.",
+    "translation": "⟦NowThe:01⟧画正⟦Dropping:02⟧⟦IntoACrouch:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦NowThe:01⟧ = {Now the|The}\n⟦Dropping:02⟧ = {dropping|lowering itself}\n⟦IntoACrouch:03⟧ = {into a crouch|defensively}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.0",
+    "original": "Now the",
+    "translation": "现在这幅",
+    "stage": 1,
+    "context": "例句：【Now the】 painting is dropping into a crouch.\n完整句子：{Now the|The} painting is {dropping|lowering itself} {into a crouch|defensively}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦NowThe:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1",
+    "original": "The",
+    "translation": "这幅",
+    "stage": 1,
+    "context": "例句：【The】 painting is dropping into a crouch.\n完整句子：{Now the|The} painting is {dropping|lowering itself} {into a crouch|defensively}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦NowThe:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0",
+    "original": "dropping",
+    "translation": "俯身",
+    "stage": 1,
+    "context": "例句：Now the painting is 【dropping】 into a crouch.\n完整句子：{Now the|The} painting is {dropping|lowering itself} {into a crouch|defensively}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Dropping:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1",
+    "original": "lowering itself",
+    "translation": "放低身姿",
+    "stage": 1,
+    "context": "例句：Now the painting is 【lowering itself】 into a crouch.\n完整句子：{Now the|The} painting is {dropping|lowering itself} {into a crouch|defensively}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Dropping:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0",
+    "original": "into a crouch",
+    "translation": "蹲下",
+    "stage": 1,
+    "context": "例句：Now the painting is dropping 【into a crouch】.\n完整句子：{Now the|The} painting is {dropping|lowering itself} {into a crouch|defensively}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦IntoACrouch:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1",
+    "original": "defensively",
+    "translation": "采取守势",
+    "stage": 1,
+    "context": "例句：Now the painting is dropping 【defensively】.\n完整句子：{Now the|The} painting is {dropping|lowering itself} {into a crouch|defensively}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦IntoACrouch:03⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__",
+    "original": "The painting is ⟦Lifting:01⟧ its ⟦Guard:02⟧.",
+    "translation": "画作正⟦Lifting:01⟧它的⟦Guard:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Lifting:01⟧ = {lifting|raising}\n⟦Guard:02⟧ = {guard|weapon|defences}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1.cycle.0",
+    "original": "lifting",
+    "translation": "举起",
+    "stage": 1,
+    "context": "例句：The painting is 【lifting】 its guard.\n完整句子：The painting is {lifting|raising} its {guard|weapon|defences}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Lifting:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1.cycle.1",
+    "original": "raising",
+    "translation": "抬起",
+    "stage": 1,
+    "context": "例句：The painting is 【raising】 its guard.\n完整句子：The painting is {lifting|raising} its {guard|weapon|defences}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Lifting:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3.cycle.0",
+    "original": "guard",
+    "translation": "防御工具",
+    "stage": 1,
+    "context": "例句：The painting is lifting its 【guard】.\n完整句子：The painting is {lifting|raising} its {guard|weapon|defences}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Guard:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3.cycle.1",
+    "original": "weapon",
+    "translation": "武器",
+    "stage": 1,
+    "context": "例句：The painting is lifting its 【weapon】.\n完整句子：The painting is {lifting|raising} its {guard|weapon|defences}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Guard:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3.cycle.2",
+    "original": "defences",
+    "translation": "防具",
+    "stage": 1,
+    "context": "例句：The painting is lifting its 【defences】.\n完整句子：The painting is {lifting|raising} its {guard|weapon|defences}.\n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦Guard:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.__template__",
+    "original": "The painting ⟦Circles:01⟧ around you⟦AtArmSLength:02⟧. ",
+    "translation": "画作绕着你⟦Circles:01⟧⟦AtArmSLength:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Circles:01⟧ = {circles|paces|moves}\n⟦AtArmSLength:02⟧ = {, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.1.cycle.0",
+    "original": "circles",
+    "translation": "打转",
+    "stage": 1,
+    "context": "例句：The painting 【circles】 around you, at arm's length. \n完整句子：The painting {circles|paces|moves} around you{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.__template__\n所属槽位：⟦Circles:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.1.cycle.1",
+    "original": "paces",
+    "translation": "踱步",
+    "stage": 1,
+    "context": "例句：The painting 【paces】 around you, at arm's length. \n完整句子：The painting {circles|paces|moves} around you{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.__template__\n所属槽位：⟦Circles:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.1.cycle.2",
+    "original": "moves",
+    "translation": "移动",
+    "stage": 1,
+    "context": "例句：The painting 【moves】 around you, at arm's length. \n完整句子：The painting {circles|paces|moves} around you{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.__template__\n所属槽位：⟦Circles:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.0.__template__",
+    "original": ", ⟦AtArmSLength:01⟧",
+    "translation": ", ⟦AtArmSLength:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦AtArmSLength:01⟧ = {at arm's length|a sword's-length away|at a distance|slowly}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.0.1.cycle.0",
+    "original": "at arm's length",
+    "translation": "保持着一臂的距离",
+    "stage": 1,
+    "context": "例句：The painting circles around you, 【at arm's length】. \n完整句子：The painting {circles|paces|moves} around you{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.0.__template__\n所属槽位：⟦AtArmSLength:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.0.1.cycle.1",
+    "original": "a sword's-length away",
+    "translation": "保持着一剑的距离",
+    "stage": 1,
+    "context": "例句：The painting circles around you, 【a sword's-length away】. \n完整句子：The painting {circles|paces|moves} around you{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.0.__template__\n所属槽位：⟦AtArmSLength:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.0.1.cycle.2",
+    "original": "at a distance",
+    "translation": "保持一段距离",
+    "stage": 1,
+    "context": "例句：The painting circles around you, 【at a distance】. \n完整句子：The painting {circles|paces|moves} around you{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.0.__template__\n所属槽位：⟦AtArmSLength:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.0.1.cycle.3",
+    "original": "slowly",
+    "translation": "动作缓慢",
+    "stage": 1,
+    "context": "例句：The painting circles around you, 【slowly】. \n完整句子：The painting {circles|paces|moves} around you{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.0.__template__\n所属槽位：⟦AtArmSLength:01⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.1",
+    "original": " carefully",
+    "translation": "，显得小心翼翼",
+    "stage": 1,
+    "context": "例句：The painting circles around you【 carefully】. \n完整句子：The painting {circles|paces|moves} around you{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.__template__\n所属槽位：⟦AtArmSLength:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3.cycle.2",
+    "original": " watchfully",
+    "translation": "，始终保持警惕",
+    "stage": 1,
+    "context": "例句：The painting circles around you【 watchfully】. \n完整句子：The painting {circles|paces|moves} around you{, {at arm's length|a sword's-length away|at a distance|slowly}| carefully| watchfully}. \n上文：\n下文：\n所属模板：Sorcery2/FightScenes/painted_you_extract.csv.json::Sorcery2.painted_you.situationContent.monstersPlan.plays.monsterLines.defend.2.0.__template__\n所属槽位：⟦AtArmSLength:02⟧"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.opening.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦ItCopiesYou:01⟧",
+    "translation": "⟦ItCopiesYou:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ItCopiesYou:01⟧ = {It copies you.|The painting falls back into a crouch.}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__",
+    "original": "⟦YouFallIntoThe:01⟧",
+    "translation": "⟦YouFallIntoThe:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouFallIntoThe:01⟧ = {<br>You fall into the fabric of the hut, almost bringing it down on top of you.|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__",
+    "original": "⟦YouStaggerBackwardsInto:01⟧",
+    "translation": "⟦YouStaggerBackwardsInto:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouStaggerBackwardsInto:01⟧ = {<br>You stagger backwards into a pile of paint, tipping blues and greens all over the hut floor.|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__",
+    "original": "⟦YouStepQuicklyAside:01⟧",
+    "translation": "⟦YouStepQuicklyAside:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouStepQuicklyAside:01⟧ = {You step quickly aside, around the easel, hoping to regain your breath.|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦FrayedThreadsAreFalling:01⟧",
+    "translation": "⟦FrayedThreadsAreFalling:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦FrayedThreadsAreFalling:01⟧ = {<br>Frayed threads are falling from the painting's sides.|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦ThinPaintedLegsDrag:01⟧",
+    "translation": "⟦ThinPaintedLegsDrag:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ThinPaintedLegsDrag:01⟧ = {<br>Thin, painted legs drag the creature across the floor.|∅}"
+  },
+  {
+    "key": "Sorcery2.painted_you.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦ThePaintingSFixed:01⟧",
+    "translation": "⟦ThePaintingSFixed:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ThePaintingSFixed:01⟧ = {<br>The painting's fixed mouth cracks open and a hollow laugh emerges.|∅}"
+  }
+]

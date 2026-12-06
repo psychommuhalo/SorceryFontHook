@@ -1,0 +1,287 @@
+﻿Sorcery1.sightmaster-tutorial.weakeningText.enemyWeak,"<t>The enemy's stamina is at the top. If this reaches zero, you've won the fight.</t>",<t>敌人的体力值显示在顶部。一旦其归零，你便能赢得这场战斗</t>
+Sorcery1.sightmaster-tutorial.weakeningText.playerWeak,"<t>Pay attention to your stamina at the top. When this reaches zero, you are dead…</t>",<t>留意你上方的体力值。一旦归零，你就没命了……</t>
+Sorcery1.sightmaster-tutorial.failingText.enemyFailing,<t>Your enemy is almost defeated…</t>,<t>你的敌人已是强弩之末……</t>
+Sorcery1.sightmaster-tutorial.failingText.playerFailing,<t>Your stamina is getting dangerously low!</t>,<t>你的体力已低得岌岌可危！</t>
+Sorcery1.sightmaster-tutorial.endText.victorious,He bows. 'You have finished me. Excellent.',他鞠了一躬。“你战胜了我。精彩。”
+Sorcery1.sightmaster-tutorial.endText.defeated,He knocks you to the ground. You have been defeated!,他将你击倒在地。你败了！
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.playerLines.strong.0.0,"But instead, you attack!",然而，你却选择了激进的进攻！
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.playerLines.weak.0.0,"But instead, you try a medium attack!",然而，你却发出了一次常规的进攻！
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.playerLines.dodge.0.0,"But instead, you chance a light jab.",然而，你冒险刺出轻巧的一剑。
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.strong.0.0.0.then.1," meets your attack perfectly, then laughs - it is a draw! 'I thought you might try to trick me,' he declares.<br>You each step back, unhurt, but with less power for the next clash.",完美地招架住了你的攻击，随即大笑——平手！“我就猜到你会使诈，”他大喝道。<br>你们各自后退，毫发无伤，但为了下一次交锋都消耗了些气力。
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.strong.0.0.0.else.1, chooses a strong attack! ,挥出一记强力的棍击
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.strong.0.0.0.else.2.then,You turn it away with minimum impact.,！你将其格开，自身仅受到轻微冲击。
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.strong.0.0.0.else.2.else.0.then.0,He overpowers you ,，
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.strong.0.0.0.else.2.else.0.then.1.then,in a clash of wood and metal,在一阵刺耳的金属木石碰撞声中，他以压倒性的力量击溃了你
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.strong.0.0.0.else.2.else.0.then.1.else,easily,轻而易举地冲破了你的攻势
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.strong.0.0.0.else.2.else.1,.,。
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.weak.0.0.1," chooses a medium attack, strong, but saving some strength for the next round. ",选择了常规的攻击。力道刚猛，却仍为下一回合留有余地。
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.weak.0.0.2.then,Your defence spares you most of the impact.,你成功防御，卸去了大部分的冲击。
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.weak.0.0.2.else.0.then,Your blow overpowers him.,你迎面一击，将他的攻势压制。
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.weak.0.0.2.else.0.else.0.then,He overpowers you.,他压过了你的攻势。
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.dodge.0.0.2.then,"makes a light attack, saving his energy against your defence.",发起一次轻巧的攻势，意在保存体力来应对你的防御。
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.dodge.0.0.2.else.0,"chooses a light attack, betting yours will be even lower - ",选择了试探性的轻击，赌你的攻势会更弱——
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.dodge.0.0.2.else.1.then,and he is right,看来他赌对了
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.dodge.0.0.2.else.1.else,so your attack damages him,然后被你一剑致创
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.dodge.0.0.2.else.2,.,。
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.defend.0.0.1, defends himself ,
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.defend.0.0.2.then,as well. The round is a stalemate.,同样采取了防守。这一轮陷入了僵局。
+Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.defend.0.0.2.else,". You score the minimum amount of damage against him.<br>'Well, then,' he laughs. 'Perhaps we will <i>not</i> practice defence.'",摆出防御架势。你的攻击只勉强造成了一点伤害。<br>“好吧，”他笑道，“看来防御课可以<i>提前 </i>下课了。”
+Sorcery1.sightmaster-tutorial.situationContent.opening.formatStrings.0.0.0.0,"The Sightmaster is a powerful enemy. By defending, you will receive the minimum damage from any attack he makes. ",观士是一个强大的敌人。通过防御，你可以将他任何攻击造成的伤害降至最低。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0,attempts,试图
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1,tries,尝试
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.3, a strong attack,发起强力攻击
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.sequence.0,", but you receive only a small amount of damage",，但这一下几乎不痛不痒。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.sequence.1.0,. Your defence ,。你的防御
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.sequence.1.1.cycle.0,works well,十分奏效
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.sequence.1.1.cycle.1,protects you,保护了你
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.5,. ,。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.sequence.0,"He will be weaker now, so his next attack will be lower.",他应该没剩多少体力了，下次攻击不会有这么猛烈了。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.sequence.1,His next attack will not be as strong.,他的下一次攻击将不再那么强力。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,attempts,尝试发起
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,swings with,挥来
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.3, a medium attack,一记中等强度的攻击
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.0,", but you receive only a small amount of damage",，但这一下几乎不痛不痒。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.1.0,. Your defence ,。你的防御
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.1.1.cycle.0,works well,十分奏效
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.1.1.cycle.1,keeps you covered,挡住了大部分的冲击
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.5,.,。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.0,performs,发起了
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.1,delivers,使出了
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.1, a ,了一记
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.0,weak,力道微弱的
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.1,low,低强度的
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.2,simple,简单的
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.3, attack,攻击
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.0,attacks ,
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.1.cycle.0,weakly,向你发出了虚弱的攻势
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.1.cycle.1,swiftly but lightly,迅速且轻巧地向你攻来
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3,. ,。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,You receive a small amount of damage,你受到了一点伤害。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,"You defend, losing some stamina",你成功防御，但消耗了些许体力。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.2,You defend,你进行了防守
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5,. ,。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.sequence.0,"But he will be stronger now, so his next attack may be more powerful. ",但这番试探让他积蓄了力量，下一次攻击恐怕会更为猛烈。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7.sequence.0,"<br><t>A weak attack is a good opportunity to overpower your opponent, if you can!</t>",<br><t>若能抓住机会，针对弱攻击进行反制是压制对手的好机会！</t>
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.defend.0.0.1, also defends. ,同样选择了防守。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.sequence.0,"No-one is hurt, but both of you will have more power next turn.",无人受伤，但你们都为下一回合积蓄了力量。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.sequence.1,You circle each other nervously.,你们紧张地互相绕圈对峙。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.sequence.2,You pace around each other.,你们谨慎地周旋踱步。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.0.0.0.0,You ,你
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,defend yourself,进行防守
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,raise your guard,举起武器防御
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.2,hold back,按兵不动
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.0.0.0.2,.  ,。
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.1.0.0.0,You ,你
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,defend yourself again,再次防守
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,keep yourself defended,保持防御姿态
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.1.0.0.2,", ",，
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0,building up your power for next turn,为下一轮积蓄力量
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.1,saving your strength,为自己保存体力
+Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.1.0.0.4,.  ,。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.0,You ,你
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,play,决定
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,choose,选择
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.2, a , 
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0,strong,采取强力的攻击
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1,powerful,向他发起激烈的进攻
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.2,forceful,奉上极具威慑的进攻
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.4, attack.,。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.0,You ,你
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0,make,发起
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1,perform,发动
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.2, a medium ,了
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0,attack,一次力道沉稳的攻击
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.1,play,一轮节奏平稳的攻势
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.4,.,。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,swing with,挥出
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,play,试探性地打出
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, a ,一记
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,weak,轻
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,low,弱
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.4, attack.,击。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.then,"So does he. You meet in an equal clash, both unharmed!",他也一样。你们互相预判，谁也没伤到谁！
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.else.0,", ",，
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.else.1.cycle.0,whose own attack was also strong,他也同样回应你激进的攻势
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.else.1.cycle.1,who was also attacking strongly,他的攻势也同样猛烈
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.else.2,. ,。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.else.3.sequence.0,You have injured him badly!,你重创了他！
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.else.3.sequence.1,He staggers and gasps.,但你更胜一筹，他踉跄着大口喘息着后退。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.else.4.sequence.0,"<br><t>Situations when both of you are fully attacking cause the most damage, this time to the Sightmaster.</t>",<br><t>当双方都全力对攻时，造成的伤害最大——这一次，遭创的是观士。</t>
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.else.4.sequence.1,<br><t>Well played!</t>,<br><t>打得好！</t>
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", who ",，而他的
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,tries,攻击
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1,swings with,挥击
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.2, a ,
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0,weak,平实而常规
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,moderate,中规中矩
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.2,medium,力道平平
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.4, attack,
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,", which has left him exposed",，为你暴露出了明显的破绽
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,. But he has left himself open,，让自己陷入了失势。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.2,. You catch his blow and turn it against him,。你顺势格开他的长杖，并借其力道反制回去
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.6,.,。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.sequence.0,<br><t>A stronger losing attack will lead to more damage.</t>,<br><t>攻击方力道越猛，失利时承受的反击伤害就越大。</t>
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.sequence.1,<br><t>Well done! You caught him out again!</t>,<br><t>干得好！你又抓住了他的破绽！</t>
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,", who tries a ",，而他
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.0,"low, careful",的动作小心谨慎
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.1,weak,的攻势谨慎而微弱
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.2,cautious,的攻击试探与谨慎
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2, attack.,，很轻易的就被你当场化解了。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.0.0,"<br><t>Overpowering a weak attack is easy, ",<br><t>压制弱攻击很容易，
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.0.1.then,so you should aim to use as little power as possible!,所以你需要尽可能地保留体力！
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.0.1.else,so you did well to win without using too much power!,所以你能在不消耗太多体力的情况下获胜，做得很好！
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.0.2,</t>,</t>
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.1.0,<br><t>,<br><t>
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.1.1.then,You wasted some power there - a weaker hit would have been as better.,你刚才有点浪费体力了——用轻一点的攻势也能达到同样的效果。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.1.1.else,Well played!,打得好！
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.1.2,</t>,</t>
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,", who ",，
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0,is defending,攻在了他的防御之上
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.1,raises his defence,被他格挡了开来
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.2,.,。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.0.0,<br><t>,<br><t>
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.0.1.then,Good choice! A stronger attack would have wasted more of your power.,明智的进攻！更猛烈的攻势反而会浪费更多体力。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.0.1.else,"You could have played a lower attack, and saved more power for the next turn.",你可以选择轻微的试探攻击为下一轮节省更多体力。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.0.2,</t>,</t>
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.1.0,<br><t>,<br><t>
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.1.1.then,"You played carefully, and won that round. Well done!",你出招谨慎，赢下了这一轮。干得好！
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.1.1.else,"Remember, playing weaker attacks saves your power for the next round.",记住，使用弱攻击可以为下一轮积蓄体力。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.1.2,</t>,</t>
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.0.0.0.1,", ",，
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.0.0.0.2.then.0.cycle.0,rushing,步伐极速地冲向
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.0.0.0.2.then.0.cycle.1,going,动作敏捷地袭向
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.0.0.0.2.then.1, for,
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.0.0.0.2.else.0.cycle.0,overpowering,以求反制
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.0.0.0.2.else.0.cycle.1,beating,一招致胜了
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.0.0.0.5,. ,。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.1.0.0.1,", ",，
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.1.0.0.2.cycle.0,overpowering,再一次压制住了
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.1.0.0.2.cycle.1,injuring,又一次中伤了
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.1.0.0.2.cycle.2,wounding,再一次重创了
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.1.0.0.6.cycle.0,again,。看来你把握到了节奏
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.1.0.0.6.cycle.1,once more,。看来你这几次的预判掌握得不错。
+Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.1.0.0.7,. ,。
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.then.0,Your own attack is ,你
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.then.1.cycle.0,equal to his,的攻击与他不相上下
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.then.1.cycle.1,exactly equal,这一击与他旗鼓相当
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.then.2,", and you meet in ",，双方武器轰然交击
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.then.3.cycle.0,a clash of splinters,一阵木屑飞溅四扬
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.then.3.cycle.1,an almighty crash,，刹那间撞出尖锐的声响
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.then.4,! ,！
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.then.5.cycle.0,Neither of you is harmed,这一轮你们谁也都没受伤
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.then.5.cycle.1,You are both unharmed,这一轮你们俩都毫发无损
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.then.6,.,。
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.0,He ,结果他
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.1.cycle.0,overpowers,出手直接反制了
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.1.cycle.1,bests,轻易地化解了
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.2, your own strong ,你那
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.3.cycle.0,attack,激进的攻势
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.3.cycle.1,swing,猛烈的攻势
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.4,. ,，给你了一记重创。
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.5.sequence.0,This situation causes maximum damage.,这种局面会造成最大程度的伤害。
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.5.sequence.1.0,You ,你
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.5.sequence.1.1.cycle.0,gasp and cry out,大口喘息着，痛呼出声
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.5.sequence.1.1.cycle.1,stumble and gasp,踉跄着后退，痛苦地喘息了起来
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.5.sequence.1.2, in pain!,！
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.6.sequence.0,<br><t>Avoid strong attacks unless you are confident of winning.</t>,<br><t>除非你有必胜的把握，否则尽量避免使用强力攻击。</t>
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.6.sequence.1,<br><t>Being overpowered when performing a strong attack is the fastest way to a nasty end in combat!</t>,<br><t>全力攻击时一旦被压制，你在战斗中会死得很快！</t>
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.then,This is much higher than your attack,他的攻势远胜于你
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.else.0.cycle.0,But your attack is weaker,你这一手的攻击相较乏力
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.else.0.cycle.1,Your own play is lower,你的攻势处于下风
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.1,", ",，
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.0,so you are hurt,为此你受了创
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.1,and you are injured,导致你受了伤
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.3,. ,。
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.0,You will suffer more damage because you left yourself so undefended.,由于你专注于攻击几乎毫无防备，承受了比格挡更重的伤害。
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.1.0,You ,
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.1.1.cycle.0,stumble,冲击力袭来，你踉跄后退
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.1.1.cycle.1,gasp,剧烈的交击产生了振波，你倒抽了一口冷气
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.1.2, from the impact.,。
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.sequence.0,"<br><t>If you think you will be overpowered, you should play smaller attacks or defend.</t>",<br><t>如果你觉得自己会被压制，选择保守的攻击或转为防御。</t>
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.sequence.1,<br><t>Defend if you think you will be overpowered!</t>,<br><t>若你预感不敌，请果断防御！</t>
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.then,This is much higher than your attack,他的攻势远胜于你
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.else,But your attack is lower still,你这轮的攻击相较乏力
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1,", so you are hurt. ",，所以你为此受了创。
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.0,But you will suffer less damage because your attack was defensive.,但好在你出招偏重防御，伤害不大。
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.1,But your defensive play has kept you safe.,但好在你的打法相对保守，所以伤害也没有多大。
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2.sequence.2,You brush off the impact.,不过，你倒是对这点冲击不以为意。
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.sequence.0,"<br><t>If you think you will be overpowered, you should play smaller attacks or defend.</t>",<br><t>如果你觉得自己会被压制，选择保守的攻击或转为防御。</t>
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.sequence.1,"<br><t>Remember, defending will prevent you from suffering damage.</t>",<br><t>记住，防守能让你尽量免于伤害。</t>
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0,performs a strong attack.,向你发起了猛攻。
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1,comes at you with full force.,全力向你冲来。
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2,swings for your head!,拿杖朝你的额头挥去！
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,performs a medium attack.,向你发动了一轮沉稳的攻势。
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,charges at you!,朝你猛冲过来！
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.2,tries to knock your legs out from under you!,试图攻你下盘，将你扫倒！
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0,performs a light attack.,向你轻巧地攻来
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1,attacks lightly.,以轻快的招式攻来。
+Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.2,jabs with his staff.,用手杖轻刺试探。
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0.0,"'My next attack will be one of my strongest,' ",“下一击，我将用上全力，”
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0.2," declares. 'If you can perform a full attack you may overpower me - but otherwise, you had best defend yourself.'<br><t>",提醒道。“要是你能全力攻击，或许能够压制我的攻势——否则，你最好选择防守。”<br><t>
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0.3.then,"To defend yourself, pull your character over to the left.",要进行防守，请将你的角色向左拉。
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0.3.else,"For a strong attack, pull your character to the right. To defend, pull your character left.",想要强力攻击，将你的角色向右拉。要防守，将你的角色向左拉。
+situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0.4,</t>
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.0,"'I will make another strong attack,' ",“我会再度发起一次强力攻击，”
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.2, declares.<br><t>,这么说。<br><t>
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.3.then,Do you want to take a risk and try to overpower him? Or play it safe and defend?,你想冒险试着压制他吗？还是稳妥地防守？
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.3.else,Prepare to defend!,准备防守！
+situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.4,</t>
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.0,'Prepare for a strong attack!' ,“准备好迎接强力攻击！”
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.2, declares.,喝道。
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.0,"'My next attack will be of medium strength,' ",“我下一次会常规的进攻，”
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.2, declares. ,告诉你，
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.then,"'But you will be able to overpower me.'<br><t>To overpower the Sightmaster, perform a strong attack by sliding your character to the right.</t>",“但你有能力破解我的招式。”<br><t>想要压制观士，请通过向右滑动你的角色来发起一次强力攻击。</t>
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.0,'You ,“你
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.1.then,will not,现在没办法
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.1.else,may,也许能
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.2," be able to overpower me, ",压制我，
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.3.then,so you would do better to defend yourself and regain your strength,所以最好这一轮防守，先恢复一下体力
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.3.else,if you wish to try,你可以试一试
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.4,.'<br><t>,。”<br><t>
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.5.then,"To defend, pull your character left",要防守，向左拉动你的角色
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.5.else,"To attack, pull your character to the right",要攻击，向右拉动你的角色
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.6,.</t>,。</t>
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.0,"'My next attack will be moderate,' ",“我的下一次攻击会比较温和，”
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.2, says.,指导着。
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.0.0,"'My next attack will be weak,' ",“我的下一次攻击会有所保留，”
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.0.2, declares. ,提示道。
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.0.3.then,"'However, you have little power left, so you should defend yourself and rebuild your power.'<br><t>To defend yourself, pull your character left.</t>",“不过，我看你已经开始喘气了，所以最好还是保守一点，先把体力恢复。”<br><t>要进行防御，请将你的角色向左拉动。</t>
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.0.3.else,'You will be able to overpower me by playing a stronger attack. But be sure your attack <i>is</i> stronger.'<br><t>Make a strong attack by pulling your character to the right.</t>,“想反制我，你的攻击就得比我<i>激进 </i>才行。”<br><t>通过向右拉动你的角色来发起一次强力攻击。</t>
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.0,',”
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.1.cycle.0.0,My next ,我
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.1.cycle.0.1.cycle.0,attack,下一击
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.1.cycle.0.1.cycle.1,blow,等下
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.1.cycle.1.0,This next ,我接下来的
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.1.cycle.1.1.cycle.0,strike,招式
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.1.cycle.1.1.cycle.1,one,攻击
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.3.cycle.0,will be,会
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.3.cycle.1,I shall make,会给你
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.3.cycle.2,shall be,要
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.5.cycle.0,low,略微放水
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.5.cycle.1,another low one,继续采取保守
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.5.cycle.2,will be weak,放低些强度
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.6,",' says the Sergeant.<br><t>",，”士长示意道。<br><t>
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.7.then,You should defend yourself.,你现在应该防守。
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.7.else,"You can overpower him, by dragging your character right until you think you have the stronger attack.",要反击他，就向右拖动角色，直到你感觉积蓄了足够强大的力量来压制他。
+situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.8,</t>
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.2,"'My next attack will be a low one,' the Sergeant says.",“我的下一次攻击偏向防守，”士长告诉你。
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.0.0,"'I will now defend myself,' ",“现在我要防守了，”
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.0.2," says. 'Whatever attack you play will damage me, but a strong attack will use up more power. You should choose a weak attack.'<br><t>To select a weak attack, move your character a small distance to the right of the defending stance.</t>",提醒道。“你无论怎么攻击都能伤到我，但强力攻击会消耗更多体力。你最好出轻招。”<br><t>要选择轻微攻击，请将你的角色在防御姿态的基础上向右移动一小段距离。</t>
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.0,'I will defend myself,“我会
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.1.then, again,继续
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.2,",' ",防守一回，”
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.4, says.,提示道。
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.2.cycle.0,raises,提起
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.2.cycle.1,lifts,架起
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.2.cycle.2,moves up,上移
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.3, his ,
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.4.cycle.0,defence,防御
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.4.cycle.1,guard,防御姿态
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.6.sequence.0,but,，却
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.6.sequence.1,and,，
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.8.cycle.0,says nothing,一言不发
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.8.cycle.1,gives you no other clue,未给你其他任何提示
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.8.cycle.2,but stays silent,保持着沉默
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.8.cycle.3,does not speak,没有再说话
+Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.9,.,。

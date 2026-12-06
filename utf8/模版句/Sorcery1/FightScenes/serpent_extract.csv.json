@@ -1,0 +1,2452 @@
+[
+  {
+    "key": "Sorcery1.serpent.weakeningText.enemyWeak",
+    "original": "The terrible creature is suffering: it can barely hold up its neck.",
+    "translation": "那可怕的生物正痛苦不堪：它几乎支撑不起自己的脖颈。",
+    "stage": 1,
+    "context": "例句：【The terrible creature is suffering: it can barely hold up its neck.】\n完整句子：The terrible creature is suffering: it can barely hold up its neck.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.weakeningText.playerWeak",
+    "original": "You are fighting for your life!",
+    "translation": "你正为保命而战！",
+    "stage": 1,
+    "context": "例句：【You are fighting for your life!】\n完整句子：You are fighting for your life!\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.failingText.enemyFailing",
+    "original": "The Serpent's movements have become sluggish and pained.",
+    "translation": "巨蛇的动作已变得迟缓而痛苦。",
+    "stage": 1,
+    "context": "例句：【The Serpent's movements have become sluggish and pained.】\n完整句子：The Serpent's movements have become sluggish and pained.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.failingText.playerFailing",
+    "original": "You are exhausted. There is nowhere to run!",
+    "translation": "你已精疲力竭，无处可逃！",
+    "stage": 1,
+    "context": "例句：【You are exhausted. There is nowhere to run!】\n完整句子：You are exhausted. There is nowhere to run!\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.endText.victorious",
+    "original": "With a great cloud of dust, the head of the Serpent crashes to the ground, and the light in its eyes goes forever dark.",
+    "translation": "大蛇的头颅轰然坠地，激起漫天尘土，眼中最后一点光芒也彻底熄灭了。",
+    "stage": 1,
+    "context": "例句：【With a great cloud of dust, the head of the Serpent crashes to the ground, and the light in its eyes goes forever dark.】\n完整句子：With a great cloud of dust, the head of the Serpent crashes to the ground, and the light in its eyes goes forever dark.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.endText.defeated",
+    "original": "You collapse. The last thing you feel are razor-sharp teeth sliding deep into your neck…",
+    "translation": "你瘫倒在地。最后的知觉是那剃刀般锋利的毒牙深深刺入你的脖颈……",
+    "stage": 1,
+    "context": "例句：【You collapse. The last thing you feel are razor-sharp teeth sliding deep into your neck…】\n完整句子：You collapse. The last thing you feel are razor-sharp teeth sliding deep into your neck…\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.playerLines.strong.0.0",
+    "original": "You swing out wildly, hoping to chop it in two.",
+    "translation": "你疯狂地挥剑，希望能将它一分为二。",
+    "stage": 1,
+    "context": "例句：【You swing out wildly, hoping to chop it in two.】\n完整句子：You swing out wildly, hoping to chop it in two.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.playerLines.weak.0.0.__template__",
+    "original": "You slash out at ⟦TheMonster:01⟧, hoping to cut off its head.",
+    "translation": "你挥剑砍向⟦TheMonster:01⟧，意图斩下它的头颅。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.playerLines.dodge.0.0",
+    "original": "You keep your guard high, stabbing out.",
+    "translation": "你严密防守，随即刺出一剑。",
+    "stage": 1,
+    "context": "例句：【You keep your guard high, stabbing out.】\n完整句子：You keep your guard high, stabbing out.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.playerLines.defend.0.0",
+    "original": "You drop into a defensive crouch, stepping well back.",
+    "translation": "你俯身防御，向后撤了一大步。",
+    "stage": 1,
+    "context": "例句：【You drop into a defensive crouch, stepping well back.】\n完整句子：You drop into a defensive crouch, stepping well back.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.strong.0.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ launches forward ⟦WithInexorableSpeed:02⟧.",
+    "translation": "，⟦TheMonster:01⟧猛然发力向前冲去⟦WithInexorableSpeed:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦WithInexorableSpeed:02⟧ = {with inexorable speed|like lightning}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.strong.0.0.3.then",
+    "original": "with inexorable speed",
+    "translation": "猝然前扑",
+    "stage": 1,
+    "context": "例句：, as [the monster] launches forward 【with inexorable speed】.\n完整句子：, as [the monster] launches forward {with inexorable speed|like lightning}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.opening.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦WithInexorableSpeed:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.strong.0.0.3.else",
+    "original": "like lightning",
+    "translation": "如一道闪电般像前冲去",
+    "stage": 1,
+    "context": "例句：, as [the monster] launches forward 【like lightning】.\n完整句子：, as [the monster] launches forward {with inexorable speed|like lightning}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.opening.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦WithInexorableSpeed:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.weak.0.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ ⟦Yawns:02⟧ with its razor-sharp fangs.",
+    "translation": "，⟦TheMonster:01⟧⟦Yawns:02⟧那剃刀般锋利的毒牙。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦Yawns:02⟧ = {yawns|snaps at you}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.weak.0.0.3.then",
+    "original": "yawns",
+    "translation": "血口大张，露出",
+    "stage": 1,
+    "context": "例句：, as [the monster] 【yawns】 with its razor-sharp fangs.\n完整句子：, as [the monster] {yawns|snaps at you} with its razor-sharp fangs.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.opening.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Yawns:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.weak.0.0.3.else",
+    "original": "snaps at you",
+    "translation": "张口咬向你，露出",
+    "stage": 1,
+    "context": "例句：, as [the monster] 【snaps at you】 with its razor-sharp fangs.\n完整句子：, as [the monster] {yawns|snaps at you} with its razor-sharp fangs.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.opening.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Yawns:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.dodge.0.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ curls back, ⟦KnockingOutCarelessly:02⟧ with its tail.",
+    "translation": "，⟦TheMonster:01⟧向后卷曲身躯，⟦KnockingOutCarelessly:02⟧它的尾巴。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦KnockingOutCarelessly:02⟧ = {knocking out carelessly|lashing out}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.dodge.0.0.3.then",
+    "original": "knocking out carelessly",
+    "translation": "漫不经心地扫出",
+    "stage": 1,
+    "context": "例句：, as [the monster] curls back, 【knocking out carelessly】 with its tail.\n完整句子：, as [the monster] curls back, {knocking out carelessly|lashing out} with its tail.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.opening.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦KnockingOutCarelessly:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.dodge.0.0.3.else",
+    "original": "lashing out",
+    "translation": "猛地甩出",
+    "stage": 1,
+    "context": "例句：, as [the monster] curls back, 【lashing out】 with its tail.\n完整句子：, as [the monster] curls back, {knocking out carelessly|lashing out} with its tail.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.opening.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦KnockingOutCarelessly:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.defend.0.0.__template__",
+    "original": ", as ⟦TheMonster:01⟧ ⟦Leans:02⟧ back out of reach.",
+    "translation": "，⟦TheMonster:01⟧⟦Leans:02⟧，躲到了攻击范围之外。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦Leans:02⟧ = {leans|rears}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.defend.0.0.3.then",
+    "original": "leans",
+    "translation": "向后倾身",
+    "stage": 1,
+    "context": "例句：, as [the monster] 【leans】 back out of reach.\n完整句子：, as [the monster] {leans|rears} back out of reach.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.opening.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Leans:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.defend.0.0.3.else",
+    "original": "rears",
+    "translation": "昂起上身",
+    "stage": 1,
+    "context": "例句：, as [the monster] 【rears】 back out of reach.\n完整句子：, as [the monster] {leans|rears} back out of reach.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.opening.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Leans:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.formatStrings.0.0.0.__template__",
+    "original": "⟦TheMonsterS:01⟧ great coils are winding ⟦Slowly:02⟧ around your feet. In a moment they will tighten and snap your ankles. ⟦PLAYERTEXT:03⟧ ⟦MONSTERTEXT:04⟧",
+    "translation": "⟦TheMonsterS:01⟧巨大的身躯正⟦Slowly:02⟧缠向你的双脚。顷刻之间它们便会收紧，绞断你的脚踝。⟦PLAYERTEXT:03⟧⟦MONSTERTEXT:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterS:01⟧ = [The monster's]\n⟦Slowly:02⟧ = {slowly|∅}\n⟦PLAYERTEXT:03⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:04⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.formatStrings.0.0.0.2.then",
+    "original": "slowly",
+    "translation": "缓慢地",
+    "stage": 1,
+    "context": "例句：[The monster's] great coils are winding 【slowly】 around your feet. In a moment they will tighten and snap your ankles. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster's] great coils are winding {slowly} around your feet. In a moment they will tighten and snap your ankles. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.opening.formatStrings.0.0.0.__template__\n所属槽位：⟦Slowly:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦DespiteItsDizziness:01⟧ ⟦TheMonster:02⟧ ⟦Strikes:03⟧ You ⟦DesperatelyDefendYourself:04⟧.",
+    "translation": "⟦DespiteItsDizziness:01⟧⟦TheMonster:02⟧⟦Strikes:03⟧你⟦DesperatelyDefendYourself:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦DespiteItsDizziness:01⟧ = {{Despite its dizziness|∅}|∅}\n⟦TheMonster:02⟧ = [the monster]\n⟦Strikes:03⟧ = {strikes!|whips out with its tail.}\n⟦DesperatelyDefendYourself:04⟧ = {desperately defend yourself|leap out of the way}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.0.then",
+    "original": "Despite its dizziness",
+    "translation": "尽管头晕目眩，",
+    "stage": 1,
+    "context": "例句：【Despite its dizziness】 [the monster] strikes! You desperately defend yourself.\n完整句子：{Despite its dizziness|∅} [the monster] {strikes!|whips out with its tail.} You {desperately defend yourself|leap out of the way}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦DespiteItsDizziness:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0",
+    "original": "strikes!",
+    "translation": "仍发动了攻击！",
+    "stage": 1,
+    "context": "例句：Despite its dizziness [the monster] 【strikes!】 You desperately defend yourself.\n完整句子：{Despite its dizziness|∅} [the monster] {strikes!|whips out with its tail.} You {desperately defend yourself|leap out of the way}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Strikes:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1",
+    "original": "whips out with its tail.",
+    "translation": "依然甩出尾巴横扫。",
+    "stage": 1,
+    "context": "例句：Despite its dizziness [the monster] 【whips out with its tail.】 You desperately defend yourself.\n完整句子：{Despite its dizziness|∅} [the monster] {strikes!|whips out with its tail.} You {desperately defend yourself|leap out of the way}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Strikes:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0",
+    "original": "desperately defend yourself",
+    "translation": "拼命防守",
+    "stage": 1,
+    "context": "例句：Despite its dizziness [the monster] strikes! You 【desperately defend yourself】.\n完整句子：{Despite its dizziness|∅} [the monster] {strikes!|whips out with its tail.} You {desperately defend yourself|leap out of the way}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦DesperatelyDefendYourself:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1",
+    "original": "leap out of the way",
+    "translation": "跳开躲避",
+    "stage": 1,
+    "context": "例句：Despite its dizziness [the monster] strikes! You 【leap out of the way】.\n完整句子：{Despite its dizziness|∅} [the monster] {strikes!|whips out with its tail.} You {desperately defend yourself|leap out of the way}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦DesperatelyDefendYourself:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦LoomsShakily:02⟧ ⟦ThroughTheGrass:03⟧, but you ⟦RepelItWithYour:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦LoomsShakily:02⟧⟦ThroughTheGrass:03⟧，但你⟦RepelItWithYour:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦LoomsShakily:02⟧ = {{looms shakily|oozes|lumbers|shudders}|{screams|dives}}\n⟦ThroughTheGrass:03⟧ = {through the grass|up|towards you}\n⟦RepelItWithYour:04⟧ = {{repel it|knock it aside} with your {blade|sword}|dodge quickly {to one side|back}}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.then.0.cycle.0",
+    "original": "looms shakily",
+    "translation": "摇摇晃晃地逼近着",
+    "stage": 1,
+    "context": "例句：[The monster] 【looms shakily】 through the grass, but you repel it with your blade.\n完整句子：[The monster] {{looms shakily|oozes|lumbers|shudders}|screams|dives} {through the grass|up|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {to one side|back}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LoomsShakily:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.then.0.cycle.1",
+    "original": "oozes",
+    "translation": "缓缓蠕动着",
+    "stage": 1,
+    "context": "例句：[The monster] 【oozes】 through the grass, but you repel it with your blade.\n完整句子：[The monster] {{looms shakily|oozes|lumbers|shudders}|screams|dives} {through the grass|up|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {to one side|back}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LoomsShakily:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.then.0.cycle.2",
+    "original": "lumbers",
+    "translation": "笨重地移动着",
+    "stage": 1,
+    "context": "例句：[The monster] 【lumbers】 through the grass, but you repel it with your blade.\n完整句子：[The monster] {{looms shakily|oozes|lumbers|shudders}|screams|dives} {through the grass|up|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {to one side|back}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LoomsShakily:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.then.0.cycle.3",
+    "original": "shudders",
+    "translation": "颤抖着",
+    "stage": 1,
+    "context": "例句：[The monster] 【shudders】 through the grass, but you repel it with your blade.\n完整句子：[The monster] {{looms shakily|oozes|lumbers|shudders}|screams|dives} {through the grass|up|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {to one side|back}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LoomsShakily:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0",
+    "original": "screams",
+    "translation": "尖啸着",
+    "stage": 1,
+    "context": "例句：[The monster] 【screams】 through the grass, but you repel it with your blade.\n完整句子：[The monster] {{looms shakily|oozes|lumbers|shudders}|screams|dives} {through the grass|up|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {to one side|back}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LoomsShakily:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.1",
+    "original": "dives",
+    "translation": "俯冲",
+    "stage": 1,
+    "context": "例句：[The monster] 【dives】 through the grass, but you repel it with your blade.\n完整句子：[The monster] {{looms shakily|oozes|lumbers|shudders}|screams|dives} {through the grass|up|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {to one side|back}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦LoomsShakily:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "through the grass",
+    "translation": "穿过草丛",
+    "stage": 1,
+    "context": "例句：[The monster] looms shakily 【through the grass】, but you repel it with your blade.\n完整句子：[The monster] {{looms shakily|oozes|lumbers|shudders}|screams|dives} {through the grass|up|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {to one side|back}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦ThroughTheGrass:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1",
+    "original": "up",
+    "translation": "腾空而起",
+    "stage": 1,
+    "context": "例句：[The monster] looms shakily 【up】, but you repel it with your blade.\n完整句子：[The monster] {{looms shakily|oozes|lumbers|shudders}|screams|dives} {through the grass|up|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {to one side|back}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦ThroughTheGrass:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.2",
+    "original": "towards you",
+    "translation": "朝你逼近",
+    "stage": 1,
+    "context": "例句：[The monster] looms shakily 【towards you】, but you repel it with your blade.\n完整句子：[The monster] {{looms shakily|oozes|lumbers|shudders}|screams|dives} {through the grass|up|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {to one side|back}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦ThroughTheGrass:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.__template__",
+    "original": "⟦RepelIt:01⟧ with your ⟦Blade:02⟧",
+    "translation": "⟦RepelIt:01⟧，凭着⟦Blade:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦RepelIt:01⟧ = {repel it|knock it aside}\n⟦Blade:02⟧ = {blade|sword}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.0.cycle.0",
+    "original": "repel it",
+    "translation": "将其逼退",
+    "stage": 1,
+    "context": "例句：[The monster] looms shakily through the grass, but you 【repel it】 with your blade.\n完整句子：[The monster] {{looms shakily|oozes|lumbers|shudders}|screams|dives} {through the grass|up|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {to one side|back}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.__template__\n所属槽位：⟦RepelIt:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.0.cycle.1",
+    "original": "knock it aside",
+    "translation": "将其架开",
+    "stage": 1,
+    "context": "例句：[The monster] looms shakily through the grass, but you 【knock it aside】 with your blade.\n完整句子：[The monster] {{looms shakily|oozes|lumbers|shudders}|screams|dives} {through the grass|up|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {to one side|back}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.__template__\n所属槽位：⟦RepelIt:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.2.cycle.0",
+    "original": "blade",
+    "translation": "利刃",
+    "stage": 1,
+    "context": "例句：[The monster] looms shakily through the grass, but you repel it with your 【blade】.\n完整句子：[The monster] {{looms shakily|oozes|lumbers|shudders}|screams|dives} {through the grass|up|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {to one side|back}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.__template__\n所属槽位：⟦Blade:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.2.cycle.1",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：[The monster] looms shakily through the grass, but you repel it with your 【sword】.\n完整句子：[The monster] {{looms shakily|oozes|lumbers|shudders}|screams|dives} {through the grass|up|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {to one side|back}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.__template__\n所属槽位：⟦Blade:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.__template__",
+    "original": "dodge quickly ⟦ToOneSide:01⟧",
+    "translation": "迅捷的身法，⟦ToOneSide:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ToOneSide:01⟧ = {to one side|back}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.1.cycle.0",
+    "original": "to one side",
+    "translation": "侧身闪避",
+    "stage": 1,
+    "context": "例句：[The monster] looms shakily through the grass, but you dodge quickly 【to one side】.\n完整句子：[The monster] {{looms shakily|oozes|lumbers|shudders}|screams|dives} {through the grass|up|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {to one side|back}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.__template__\n所属槽位：⟦ToOneSide:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.1.cycle.1",
+    "original": "back",
+    "translation": "向后跃开",
+    "stage": 1,
+    "context": "例句：[The monster] looms shakily through the grass, but you dodge quickly 【back】.\n完整句子：[The monster] {{looms shakily|oozes|lumbers|shudders}|screams|dives} {through the grass|up|towards you}, but you {repel it|knock it aside} with your {blade|sword|dodge quickly {to one side|back}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.__template__\n所属槽位：⟦ToOneSide:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ tries to ⟦KnockYouOver:02⟧ you with its ⟦ThickNeck:03⟧, but you ⟦Duck:04⟧.",
+    "translation": "⟦TheMonster:01⟧试图⟦KnockYouOver:02⟧，凭借它那⟦ThickNeck:03⟧，但你⟦Duck:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦KnockYouOver:02⟧ = {knock you over|swipe}\n⟦ThickNeck:03⟧ = {thick neck|vicious tail}\n⟦Duck:04⟧ = {duck|step quickly aside}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0",
+    "original": "knock you over",
+    "translation": "把你撞倒",
+    "stage": 1,
+    "context": "例句：[The monster] tries to 【knock you over】 you with its thick neck, but you duck.\n完整句子：[The monster] tries to {knock you over|swipe} you with its {thick neck|vicious tail}, but you {duck|step quickly aside}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦KnockYouOver:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "swipe",
+    "translation": "发起横扫",
+    "stage": 1,
+    "context": "例句：[The monster] tries to 【swipe】 you with its thick neck, but you duck.\n完整句子：[The monster] tries to {knock you over|swipe} you with its {thick neck|vicious tail}, but you {duck|step quickly aside}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦KnockYouOver:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0",
+    "original": "thick neck",
+    "translation": "粗壮的脖颈",
+    "stage": 1,
+    "context": "例句：[The monster] tries to knock you over you with its 【thick neck】, but you duck.\n完整句子：[The monster] tries to {knock you over|swipe} you with its {thick neck|vicious tail}, but you {duck|step quickly aside}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦ThickNeck:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1",
+    "original": "vicious tail",
+    "translation": "阴狠的长尾",
+    "stage": 1,
+    "context": "例句：[The monster] tries to knock you over you with its 【vicious tail】, but you duck.\n完整句子：[The monster] tries to {knock you over|swipe} you with its {thick neck|vicious tail}, but you {duck|step quickly aside}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦ThickNeck:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.0",
+    "original": "duck",
+    "translation": "伏低身子",
+    "stage": 1,
+    "context": "例句：[The monster] tries to knock you over you with its thick neck, but you 【duck】.\n完整句子：[The monster] tries to {knock you over|swipe} you with its {thick neck|vicious tail}, but you {duck|step quickly aside}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Duck:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1",
+    "original": "step quickly aside",
+    "translation": "迅捷地闪向一旁",
+    "stage": 1,
+    "context": "例句：[The monster] tries to knock you over you with its thick neck, but you 【step quickly aside】.\n完整句子：[The monster] tries to {knock you over|swipe} you with its {thick neck|vicious tail}, but you {duck|step quickly aside}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Duck:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦CoilsAround:02⟧ you, ⟦Hissing:03⟧ but not ⟦Connecting:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦CoilsAround:02⟧你，⟦Hissing:03⟧却并未⟦Connecting:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦CoilsAround:02⟧ = {coils around|circles}\n⟦Hissing:03⟧ = {hissing|threatening you}\n⟦Connecting:04⟧ = {connecting|landing a blow}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0",
+    "original": "coils around",
+    "translation": "盘绕着",
+    "stage": 1,
+    "context": "例句：[The monster] 【coils around】 you, hissing but not connecting.\n完整句子：[The monster] {coils around|circles} you, {hissing|threatening you} but not {connecting|landing a blow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦CoilsAround:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1",
+    "original": "circles",
+    "translation": "绕着",
+    "stage": 1,
+    "context": "例句：[The monster] 【circles】 you, hissing but not connecting.\n完整句子：[The monster] {coils around|circles} you, {hissing|threatening you} but not {connecting|landing a blow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦CoilsAround:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0",
+    "original": "hissing",
+    "translation": "发出嘶鸣",
+    "stage": 1,
+    "context": "例句：[The monster] coils around you, 【hissing】 but not connecting.\n完整句子：[The monster] {coils around|circles} you, {hissing|threatening you} but not {connecting|landing a blow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Hissing:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1",
+    "original": "threatening you",
+    "translation": "以此威胁你",
+    "stage": 1,
+    "context": "例句：[The monster] coils around you, 【threatening you】 but not connecting.\n完整句子：[The monster] {coils around|circles} you, {hissing|threatening you} but not {connecting|landing a blow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Hissing:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.cycle.0",
+    "original": "connecting",
+    "translation": "真正接触",
+    "stage": 1,
+    "context": "例句：[The monster] coils around you, hissing but not 【connecting】.\n完整句子：[The monster] {coils around|circles} you, {hissing|threatening you} but not {connecting|landing a blow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Connecting:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.cycle.1",
+    "original": "landing a blow",
+    "translation": "发起攻击",
+    "stage": 1,
+    "context": "例句：[The monster] coils around you, hissing but not 【landing a blow】.\n完整句子：[The monster] {coils around|circles} you, {hissing|threatening you} but not {connecting|landing a blow}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦Connecting:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.formatStrings.0.0.0.__template__",
+    "original": "You ⟦DropIntoACrouch:01⟧.  ⟦MONSTERTEXT:02⟧",
+    "translation": "你⟦DropIntoACrouch:01⟧。⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦DropIntoACrouch:01⟧ = {drop into a crouch|fall back}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0",
+    "original": "drop into a crouch",
+    "translation": "蹲下身子",
+    "stage": 1,
+    "context": "例句：You 【drop into a crouch】.  [MONSTER TEXT]\n完整句子：You {drop into a crouch|fall back}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦DropIntoACrouch:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1",
+    "original": "fall back",
+    "translation": "向后退去",
+    "stage": 1,
+    "context": "例句：You 【fall back】.  [MONSTER TEXT]\n完整句子：You {drop into a crouch|fall back}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.formatStrings.0.0.0.__template__\n所属槽位：⟦DropIntoACrouch:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.formatStrings.1.0.0.__template__",
+    "original": "You stay ⟦Low:01⟧.  ⟦MONSTERTEXT:02⟧",
+    "translation": "你保持⟦Low:01⟧。⟦MONSTERTEXT:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Low:01⟧ = {low|crouched}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0",
+    "original": "low",
+    "translation": "低身姿态",
+    "stage": 1,
+    "context": "例句：You stay 【low】.  [MONSTER TEXT]\n完整句子：You stay {low|crouched}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1",
+    "original": "crouched",
+    "translation": "蹲伏",
+    "stage": 1,
+    "context": "例句：You stay 【crouched】.  [MONSTER TEXT]\n完整句子：You stay {low|crouched}.  [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerDefends.formatStrings.1.0.0.__template__\n所属槽位：⟦Low:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.formatStrings.2.0.0.__template__",
+    "original": "You keep up your guard.  ⟦MONSTERTEXT:01⟧",
+    "translation": "你保持防御姿态。⟦MONSTERTEXT:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦MONSTERTEXT:01⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__",
+    "original": "You ⟦Cleave:01⟧ the air with your ⟦Sword:02⟧.",
+    "translation": "你⟦Cleave:01⟧遭的阵阵气浪，凭借手中那⟦Sword:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Cleave:01⟧ = {cleave|split}\n⟦Sword:02⟧ = {sword|blade|sword-stroke}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "cleave",
+    "translation": "劈开了",
+    "stage": 1,
+    "context": "例句：You 【cleave】 the air with your sword.\n完整句子：You {cleave|split} the air with your {sword|blade|sword-stroke}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Cleave:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "split",
+    "translation": "斩断了",
+    "stage": 1,
+    "context": "例句：You 【split】 the air with your sword.\n完整句子：You {cleave|split} the air with your {sword|blade|sword-stroke}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Cleave:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0",
+    "original": "sword",
+    "translation": "柄长剑",
+    "stage": 1,
+    "context": "例句：You cleave the air with your 【sword】.\n完整句子：You {cleave|split} the air with your {sword|blade|sword-stroke}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1",
+    "original": "blade",
+    "translation": "柄利刃",
+    "stage": 1,
+    "context": "例句：You cleave the air with your 【blade】.\n完整句子：You {cleave|split} the air with your {sword|blade|sword-stroke}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.2",
+    "original": "sword-stroke",
+    "translation": "一记凌厉剑式",
+    "stage": 1,
+    "context": "例句：You cleave the air with your 【sword-stroke】.\n完整句子：You {cleave|split} the air with your {sword|blade|sword-stroke}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__",
+    "original": "You ⟦Bring:01⟧ your blade ⟦InHeavily:02⟧.",
+    "translation": "你将利刃⟦Bring:01⟧狠狠⟦InHeavily:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Bring:01⟧ = {bring|ram|drive}\n⟦InHeavily:02⟧ = {in heavily|forwards|deep}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.0",
+    "original": "bring",
+    "translation": "重重地",
+    "stage": 1,
+    "context": "例句：You 【bring】 your blade in heavily.\n完整句子：You {bring|ram|drive} your blade {in heavily|forwards|deep}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Bring:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.1",
+    "original": "ram",
+    "translation": "向前",
+    "stage": 1,
+    "context": "例句：You 【ram】 your blade in heavily.\n完整句子：You {bring|ram|drive} your blade {in heavily|forwards|deep}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Bring:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.2",
+    "original": "drive",
+    "translation": "深深地",
+    "stage": 1,
+    "context": "例句：You 【drive】 your blade in heavily.\n完整句子：You {bring|ram|drive} your blade {in heavily|forwards|deep}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Bring:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.0",
+    "original": "in heavily",
+    "translation": "刺入",
+    "stage": 1,
+    "context": "例句：You bring your blade 【in heavily】.\n完整句子：You {bring|ram|drive} your blade {in heavily|forwards|deep}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦InHeavily:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.1",
+    "original": "forwards",
+    "translation": "捅去",
+    "stage": 1,
+    "context": "例句：You bring your blade 【forwards】.\n完整句子：You {bring|ram|drive} your blade {in heavily|forwards|deep}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦InHeavily:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.2",
+    "original": "deep",
+    "translation": "扎进",
+    "stage": 1,
+    "context": "例句：You bring your blade 【deep】.\n完整句子：You {bring|ram|drive} your blade {in heavily|forwards|deep}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦InHeavily:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__",
+    "original": "⟦LaunchingOffYourHeels:01⟧, you ⟦LungeForTheBeast:02⟧",
+    "translation": "⟦LaunchingOffYourHeels:01⟧，⟦LungeForTheBeast:02⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦LaunchingOffYourHeels:01⟧ = {Launching off your heels|Risking your weight}\n⟦LungeForTheBeast:02⟧ = {lunge for the beast's neck!|thrust forward.}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.0",
+    "original": "Launching off your heels",
+    "translation": "你脚跟猛蹬地面",
+    "stage": 1,
+    "context": "例句：【Launching off your heels】, you lunge for the beast's neck!\n完整句子：{Launching off your heels|Risking your weight}, you {lunge for the beast's neck!|thrust forward.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦LaunchingOffYourHeels:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.1",
+    "original": "Risking your weight",
+    "translation": "你利用全身重量孤注一掷",
+    "stage": 1,
+    "context": "例句：【Risking your weight】, you lunge for the beast's neck!\n完整句子：{Launching off your heels|Risking your weight}, you {lunge for the beast's neck!|thrust forward.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦LaunchingOffYourHeels:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.0",
+    "original": "lunge for the beast's neck!",
+    "translation": "直取那野兽的脖颈！",
+    "stage": 1,
+    "context": "例句：Launching off your heels, you 【lunge for the beast's neck!】\n完整句子：{Launching off your heels|Risking your weight}, you {lunge for the beast's neck!|thrust forward.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦LungeForTheBeast:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.1",
+    "original": "thrust forward.",
+    "translation": "向前突刺。",
+    "stage": 1,
+    "context": "例句：Launching off your heels, you 【thrust forward.】\n完整句子：{Launching off your heels|Risking your weight}, you {lunge for the beast's neck!|thrust forward.}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦LungeForTheBeast:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__",
+    "original": "⟦SwingingUp:01⟧ from a low ⟦Crouch:02⟧, you aim to sever ⟦TheMonsterS:03⟧ head!",
+    "translation": "⟦SwingingUp:01⟧，从低矮的⟦Crouch:02⟧中突施奇袭，誓要斩下⟦TheMonsterS:03⟧的头颅！",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦SwingingUp:01⟧ = {Swinging up|Carving up}\n⟦Crouch:02⟧ = {crouch|grip}\n⟦TheMonsterS:03⟧ = [the monster's]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.0",
+    "original": "Swinging up",
+    "translation": "你挥剑挑起",
+    "stage": 1,
+    "context": "例句：【Swinging up】 from a low crouch, you aim to sever [the monster's] head!\n完整句子：{Swinging up|Carving up} from a low {crouch|grip}, you aim to sever [the monster's] head!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦SwingingUp:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.1",
+    "original": "Carving up",
+    "translation": "你发力上撩",
+    "stage": 1,
+    "context": "例句：【Carving up】 from a low crouch, you aim to sever [the monster's] head!\n完整句子：{Swinging up|Carving up} from a low {crouch|grip}, you aim to sever [the monster's] head!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦SwingingUp:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.2.cycle.0",
+    "original": "crouch",
+    "translation": "蹲伏姿态",
+    "stage": 1,
+    "context": "例句：Swinging up from a low 【crouch】, you aim to sever [the monster's] head!\n完整句子：{Swinging up|Carving up} from a low {crouch|grip}, you aim to sever [the monster's] head!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Crouch:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.2.cycle.1",
+    "original": "grip",
+    "translation": "下路架势",
+    "stage": 1,
+    "context": "例句：Swinging up from a low 【grip】, you aim to sever [the monster's] head!\n完整句子：{Swinging up|Carving up} from a low {crouch|grip}, you aim to sever [the monster's] head!\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.__template__\n所属槽位：⟦Crouch:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "You cut a ⟦Side:01⟧ ⟦Blow:02⟧.",
+    "translation": "你打出一记⟦Side:01⟧⟦Blow:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Side:01⟧ = {side|sideways}\n⟦Blow:02⟧ = {blow|strike|swipe}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0",
+    "original": "side",
+    "translation": "侧向",
+    "stage": 1,
+    "context": "例句：You cut a 【side】 blow.\n完整句子：You cut a {side|sideways} {blow|strike|swipe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Side:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1",
+    "original": "sideways",
+    "translation": "侧面",
+    "stage": 1,
+    "context": "例句：You cut a 【sideways】 blow.\n完整句子：You cut a {side|sideways} {blow|strike|swipe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Side:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0",
+    "original": "blow",
+    "translation": "斩击",
+    "stage": 1,
+    "context": "例句：You cut a side 【blow】.\n完整句子：You cut a {side|sideways} {blow|strike|swipe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Blow:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1",
+    "original": "strike",
+    "translation": "重击",
+    "stage": 1,
+    "context": "例句：You cut a side 【strike】.\n完整句子：You cut a {side|sideways} {blow|strike|swipe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Blow:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.2",
+    "original": "swipe",
+    "translation": "挥砍",
+    "stage": 1,
+    "context": "例句：You cut a side 【swipe】.\n完整句子：You cut a {side|sideways} {blow|strike|swipe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Blow:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.1.0.__template__",
+    "original": "With the point of your blade, you aim to skewer ⟦TheMonster:01⟧ to the earth.",
+    "translation": "你剑尖向下，意图将⟦TheMonster:01⟧钉死在地上。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": ", ⟦Cutting:01⟧ into the ⟦SoftFlesh:02⟧ of the snake's ⟦ExposedNeck:03⟧.",
+    "translation": "，⟦Cutting:01⟧那⟦SoftFlesh:02⟧，狠狠砍入大蛇⟦ExposedNeck:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Cutting:01⟧ = {cutting|slicing deep|blade slipping}\n⟦SoftFlesh:02⟧ = {soft flesh|unguarded|less scaly skin}\n⟦ExposedNeck:03⟧ = {exposed neck|underside|soft under-jaws|belly}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0",
+    "original": "cutting",
+    "translation": "砍入",
+    "stage": 1,
+    "context": "例句：, 【cutting】 into the soft flesh of the snake's exposed neck.\n完整句子：, {cutting|slicing deep|blade slipping} into the {soft flesh|unguarded|less scaly skin} of the snake's {exposed neck|underside|soft under-jaws|belly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Cutting:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1",
+    "original": "slicing deep",
+    "translation": "深深切入",
+    "stage": 1,
+    "context": "例句：, 【slicing deep】 into the soft flesh of the snake's exposed neck.\n完整句子：, {cutting|slicing deep|blade slipping} into the {soft flesh|unguarded|less scaly skin} of the snake's {exposed neck|underside|soft under-jaws|belly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Cutting:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.2",
+    "original": "blade slipping",
+    "translation": "剑锋滑入",
+    "stage": 1,
+    "context": "例句：, 【blade slipping】 into the soft flesh of the snake's exposed neck.\n完整句子：, {cutting|slicing deep|blade slipping} into the {soft flesh|unguarded|less scaly skin} of the snake's {exposed neck|underside|soft under-jaws|belly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Cutting:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0",
+    "original": "soft flesh",
+    "translation": "柔软的血肉",
+    "stage": 1,
+    "context": "例句：, cutting into the 【soft flesh】 of the snake's exposed neck.\n完整句子：, {cutting|slicing deep|blade slipping} into the {soft flesh|unguarded|less scaly skin} of the snake's {exposed neck|underside|soft under-jaws|belly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦SoftFlesh:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1",
+    "original": "unguarded",
+    "translation": "无防备之处",
+    "stage": 1,
+    "context": "例句：, cutting into the 【unguarded】 of the snake's exposed neck.\n完整句子：, {cutting|slicing deep|blade slipping} into the {soft flesh|unguarded|less scaly skin} of the snake's {exposed neck|underside|soft under-jaws|belly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦SoftFlesh:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2",
+    "original": "less scaly skin",
+    "translation": "鳞片稀疏的皮肤",
+    "stage": 1,
+    "context": "例句：, cutting into the 【less scaly skin】 of the snake's exposed neck.\n完整句子：, {cutting|slicing deep|blade slipping} into the {soft flesh|unguarded|less scaly skin} of the snake's {exposed neck|underside|soft under-jaws|belly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦SoftFlesh:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.0",
+    "original": "exposed neck",
+    "translation": "暴露的颈部",
+    "stage": 1,
+    "context": "例句：, cutting into the soft flesh of the snake's 【exposed neck】.\n完整句子：, {cutting|slicing deep|blade slipping} into the {soft flesh|unguarded|less scaly skin} of the snake's {exposed neck|underside|soft under-jaws|belly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ExposedNeck:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.1",
+    "original": "underside",
+    "translation": "的身下",
+    "stage": 1,
+    "context": "例句：, cutting into the soft flesh of the snake's 【underside】.\n完整句子：, {cutting|slicing deep|blade slipping} into the {soft flesh|unguarded|less scaly skin} of the snake's {exposed neck|underside|soft under-jaws|belly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ExposedNeck:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.2",
+    "original": "soft under-jaws",
+    "translation": "柔软的下颚",
+    "stage": 1,
+    "context": "例句：, cutting into the soft flesh of the snake's 【soft under-jaws】.\n完整句子：, {cutting|slicing deep|blade slipping} into the {soft flesh|unguarded|less scaly skin} of the snake's {exposed neck|underside|soft under-jaws|belly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ExposedNeck:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.3",
+    "original": "belly",
+    "translation": "的腹部",
+    "stage": 1,
+    "context": "例句：, cutting into the soft flesh of the snake's 【belly】.\n完整句子：, {cutting|slicing deep|blade slipping} into the {soft flesh|unguarded|less scaly skin} of the snake's {exposed neck|underside|soft under-jaws|belly}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ExposedNeck:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": ", catching ⟦TheMonster:01⟧ ⟦Unguarded:02⟧.",
+    "translation": "，击中⟦TheMonster:01⟧⟦Unguarded:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦Unguarded:02⟧ = {unguarded|from behind|from the side}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0",
+    "original": "unguarded",
+    "translation": "的空档",
+    "stage": 1,
+    "context": "例句：, catching [the monster] 【unguarded】.\n完整句子：, catching [the monster] {unguarded|from behind|from the side}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Unguarded:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1",
+    "original": "from behind",
+    "translation": "的后背",
+    "stage": 1,
+    "context": "例句：, catching [the monster] 【from behind】.\n完整句子：, catching [the monster] {unguarded|from behind|from the side}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Unguarded:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.2",
+    "original": "from the side",
+    "translation": "的侧面",
+    "stage": 1,
+    "context": "例句：, catching [the monster] 【from the side】.\n完整句子：, catching [the monster] {unguarded|from behind|from the side}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Unguarded:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__",
+    "original": ", almost ⟦SlicingOff:01⟧ the viper's ⟦GreatTeeth:02⟧.",
+    "translation": "，险些⟦SlicingOff:01⟧那毒蛇的⟦GreatTeeth:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦SlicingOff:01⟧ = {slicing off|severing}\n⟦GreatTeeth:02⟧ = {great teeth|head|tail}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.0",
+    "original": "slicing off",
+    "translation": "削掉",
+    "stage": 1,
+    "context": "例句：, almost 【slicing off】 the viper's great teeth.\n完整句子：, almost {slicing off|severing} the viper's {great teeth|head|tail}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦SlicingOff:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.1",
+    "original": "severing",
+    "translation": "斩下",
+    "stage": 1,
+    "context": "例句：, almost 【severing】 the viper's great teeth.\n完整句子：, almost {slicing off|severing} the viper's {great teeth|head|tail}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦SlicingOff:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.0",
+    "original": "great teeth",
+    "translation": "毒牙",
+    "stage": 1,
+    "context": "例句：, almost slicing off the viper's 【great teeth】.\n完整句子：, almost {slicing off|severing} the viper's {great teeth|head|tail}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦GreatTeeth:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.1",
+    "original": "head",
+    "translation": "头颅",
+    "stage": 1,
+    "context": "例句：, almost slicing off the viper's 【head】.\n完整句子：, almost {slicing off|severing} the viper's {great teeth|head|tail}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦GreatTeeth:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.2",
+    "original": "tail",
+    "translation": "长尾",
+    "stage": 1,
+    "context": "例句：, almost slicing off the viper's 【tail】.\n完整句子：, almost {slicing off|severing} the viper's {great teeth|head|tail}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦GreatTeeth:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦SlipsAway:02⟧ ⟦FromBeneathYourBlade:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦SlipsAway:02⟧⟦FromBeneathYourBlade:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦SlipsAway:02⟧ = {{slips|slithers} away|recoils|rears back}\n⟦FromBeneathYourBlade:03⟧ = {from beneath your blade|quickly|desperately}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.__template__",
+    "original": "⟦Slips:01⟧ away",
+    "translation": "⟦Slips:01⟧而去",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Slips:01⟧ = {slips|slithers}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.0",
+    "original": "slips",
+    "translation": "借势滑开",
+    "stage": 1,
+    "context": "例句：[The monster] 【slips】 away from beneath your blade.\n完整句子：[The monster] {{slips|slithers} away|recoils|rears back} {from beneath your blade|quickly|desperately}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.__template__\n所属槽位：⟦Slips:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.1",
+    "original": "slithers",
+    "translation": "游走",
+    "stage": 1,
+    "context": "例句：[The monster] 【slithers】 away from beneath your blade.\n完整句子：[The monster] {{slips|slithers} away|recoils|rears back} {from beneath your blade|quickly|desperately}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.__template__\n所属槽位：⟦Slips:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1",
+    "original": "recoils",
+    "translation": "猛然后缩",
+    "stage": 1,
+    "context": "例句：[The monster] 【recoils】 from beneath your blade.\n完整句子：[The monster] {{slips|slithers} away|recoils|rears back} {from beneath your blade|quickly|desperately}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦SlipsAway:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2",
+    "original": "rears back",
+    "translation": "仰身后撤",
+    "stage": 1,
+    "context": "例句：[The monster] 【rears back】 from beneath your blade.\n完整句子：[The monster] {{slips|slithers} away|recoils|rears back} {from beneath your blade|quickly|desperately}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦SlipsAway:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.0",
+    "original": "from beneath your blade",
+    "translation": "，竟从你的利刃之下脱身",
+    "stage": 1,
+    "context": "例句：[The monster] slips away 【from beneath your blade】.\n完整句子：[The monster] {{slips|slithers} away|recoils|rears back} {from beneath your blade|quickly|desperately}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦FromBeneathYourBlade:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.1",
+    "original": "quickly",
+    "translation": "，动作迅疾无比",
+    "stage": 1,
+    "context": "例句：[The monster] slips away 【quickly】.\n完整句子：[The monster] {{slips|slithers} away|recoils|rears back} {from beneath your blade|quickly|desperately}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦FromBeneathYourBlade:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.2",
+    "original": "desperately",
+    "translation": "，显得狼狈不堪",
+    "stage": 1,
+    "context": "例句：[The monster] slips away 【desperately】.\n完整句子：[The monster] {{slips|slithers} away|recoils|rears back} {from beneath your blade|quickly|desperately}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦FromBeneathYourBlade:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__",
+    "original": ", but ⟦TheMonster:01⟧ recoils⟦HissingAndSpitting:02⟧.",
+    "translation": "，但⟦TheMonster:01⟧猛然后缩⟦HissingAndSpitting:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦HissingAndSpitting:02⟧ = {, hissing and spitting|∅}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.0",
+    "original": ", hissing and spitting",
+    "translation": "，一边嘶鸣一边喷吐毒液",
+    "stage": 1,
+    "context": "例句：, but [the monster] recoils【, hissing and spitting】.\n完整句子：, but [the monster] recoils{, hissing and spitting|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦HissingAndSpitting:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__",
+    "original": ", but ⟦TheMonster:01⟧ slithers quickly away⟦IntoTheGrass:02⟧.",
+    "translation": "，但⟦TheMonster:01⟧飞快地游走⟦IntoTheGrass:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [the monster]\n⟦IntoTheGrass:02⟧ = { into the grass|out of reach|∅}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.sequence.0",
+    "original": " into the grass",
+    "translation": "进草丛里",
+    "stage": 1,
+    "context": "例句：, but [the monster] slithers quickly away【 into the grass】.\n完整句子：, but [the monster] slithers quickly away{ into the grass|out of reach|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦IntoTheGrass:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.sequence.1",
+    "original": "out of reach",
+    "translation": "，躲到了攻击范围之外",
+    "stage": 1,
+    "context": "例句：, but [the monster] slithers quickly away【out of reach】.\n完整句子：, but [the monster] slithers quickly away{ into the grass|out of reach|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦IntoTheGrass:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.__template__",
+    "original": "⟦YouWaitAs:01⟧ ⟦TheMonster:02⟧ shifts, ⟦Carelessly:03⟧ exposing its ⟦Belly:04⟧. ⟦Then:05⟧ you attack ⟦Immediately:06⟧. ⟦PLAYERTEXT:07⟧ ⟦MONSTERTEXT:08⟧",
+    "translation": "⟦YouWaitAs:01⟧⟦TheMonster:02⟧移动身躯，⟦Carelessly:03⟧暴露出它的⟦Belly:04⟧。⟦Then:05⟧你发动攻击⟦Immediately:06⟧。⟦PLAYERTEXT:07⟧⟦MONSTERTEXT:08⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦YouWaitAs:01⟧ = {You wait as|∅}\n⟦TheMonster:02⟧ = [the monster]\n⟦Carelessly:03⟧ = {{carelessly|foolishly}|∅}\n⟦Belly:04⟧ = {belly|neck}\n⟦Then:05⟧ = {Then|∅}\n⟦Immediately:06⟧ = {∅|immediately}\n⟦PLAYERTEXT:07⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:08⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0",
+    "original": "You wait as",
+    "translation": "你静观其变，只见",
+    "stage": 1,
+    "context": "例句：【You wait as】 [the monster] shifts, carelessly exposing its belly. Then you attack immediately. [PLAYER TEXT] [MONSTER TEXT]An opening appears. [PLAYER TEXT] [MONSTER TEXT]Charging forward through the grass, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{You wait as|∅} [the monster] shifts, {{carelessly|foolishly}} exposing its {belly|neck}. {Then|∅} you attack {∅|immediately}. [PLAYER TEXT] [MONSTER TEXT]{An opening appears.|The perfect moment to strike!} [PLAYER TEXT] [MONSTER TEXT]{Charging forward through the grass|Suddenly}, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦YouWaitAs:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.4.then.0.cycle.0",
+    "original": "carelessly",
+    "translation": "漫不经心地",
+    "stage": 1,
+    "context": "例句：You wait as [the monster] shifts, 【carelessly】 exposing its belly. Then you attack immediately. [PLAYER TEXT] [MONSTER TEXT]An opening appears. [PLAYER TEXT] [MONSTER TEXT]Charging forward through the grass, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{You wait as|∅} [the monster] shifts, {{carelessly|foolishly}} exposing its {belly|neck}. {Then|∅} you attack {∅|immediately}. [PLAYER TEXT] [MONSTER TEXT]{An opening appears.|The perfect moment to strike!} [PLAYER TEXT] [MONSTER TEXT]{Charging forward through the grass|Suddenly}, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦Carelessly:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.4.then.0.cycle.1",
+    "original": "foolishly",
+    "translation": "愚蠢地",
+    "stage": 1,
+    "context": "例句：You wait as [the monster] shifts, 【foolishly】 exposing its belly. Then you attack immediately. [PLAYER TEXT] [MONSTER TEXT]An opening appears. [PLAYER TEXT] [MONSTER TEXT]Charging forward through the grass, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{You wait as|∅} [the monster] shifts, {{carelessly|foolishly}} exposing its {belly|neck}. {Then|∅} you attack {∅|immediately}. [PLAYER TEXT] [MONSTER TEXT]{An opening appears.|The perfect moment to strike!} [PLAYER TEXT] [MONSTER TEXT]{Charging forward through the grass|Suddenly}, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦Carelessly:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.6.cycle.0",
+    "original": "belly",
+    "translation": "腹部",
+    "stage": 1,
+    "context": "例句：You wait as [the monster] shifts, carelessly exposing its 【belly】. Then you attack immediately. [PLAYER TEXT] [MONSTER TEXT]An opening appears. [PLAYER TEXT] [MONSTER TEXT]Charging forward through the grass, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{You wait as|∅} [the monster] shifts, {{carelessly|foolishly}} exposing its {belly|neck}. {Then|∅} you attack {∅|immediately}. [PLAYER TEXT] [MONSTER TEXT]{An opening appears.|The perfect moment to strike!} [PLAYER TEXT] [MONSTER TEXT]{Charging forward through the grass|Suddenly}, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦Belly:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.6.cycle.1",
+    "original": "neck",
+    "translation": "脖颈",
+    "stage": 1,
+    "context": "例句：You wait as [the monster] shifts, carelessly exposing its 【neck】. Then you attack immediately. [PLAYER TEXT] [MONSTER TEXT]An opening appears. [PLAYER TEXT] [MONSTER TEXT]Charging forward through the grass, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{You wait as|∅} [the monster] shifts, {{carelessly|foolishly}} exposing its {belly|neck}. {Then|∅} you attack {∅|immediately}. [PLAYER TEXT] [MONSTER TEXT]{An opening appears.|The perfect moment to strike!} [PLAYER TEXT] [MONSTER TEXT]{Charging forward through the grass|Suddenly}, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦Belly:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.8.cycle.0",
+    "original": "Then",
+    "translation": "随即",
+    "stage": 1,
+    "context": "例句：You wait as [the monster] shifts, carelessly exposing its belly. 【Then】 you attack immediately. [PLAYER TEXT] [MONSTER TEXT]An opening appears. [PLAYER TEXT] [MONSTER TEXT]Charging forward through the grass, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{You wait as|∅} [the monster] shifts, {{carelessly|foolishly}} exposing its {belly|neck}. {Then|∅} you attack {∅|immediately}. [PLAYER TEXT] [MONSTER TEXT]{An opening appears.|The perfect moment to strike!} [PLAYER TEXT] [MONSTER TEXT]{Charging forward through the grass|Suddenly}, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦Then:05⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.10.cycle.1",
+    "original": "immediately",
+    "translation": "，不浪费任何机会",
+    "stage": 1,
+    "context": "例句：You wait as [the monster] shifts, carelessly exposing its belly. Then you attack 【immediately】. [PLAYER TEXT] [MONSTER TEXT]An opening appears. [PLAYER TEXT] [MONSTER TEXT]Charging forward through the grass, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{You wait as|∅} [the monster] shifts, {{carelessly|foolishly}} exposing its {belly|neck}. {Then|∅} you attack {∅|immediately}. [PLAYER TEXT] [MONSTER TEXT]{An opening appears.|The perfect moment to strike!} [PLAYER TEXT] [MONSTER TEXT]{Charging forward through the grass|Suddenly}, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦Immediately:06⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.1.0.__template__",
+    "original": "⟦AnOpeningAppears:01⟧ ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦AnOpeningAppears:01⟧⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦AnOpeningAppears:01⟧ = {An opening appears.|The perfect moment to strike!}\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.1.0.0.cycle.0",
+    "original": "An opening appears.",
+    "translation": "一个空档出现了。",
+    "stage": 1,
+    "context": "例句：You wait as [the monster] shifts, carelessly exposing its belly. Then you attack immediately. [PLAYER TEXT] [MONSTER TEXT]【An opening appears.】 [PLAYER TEXT] [MONSTER TEXT]Charging forward through the grass, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{You wait as|∅} [the monster] shifts, {{carelessly|foolishly}} exposing its {belly|neck}. {Then|∅} you attack {∅|immediately}. [PLAYER TEXT] [MONSTER TEXT]{An opening appears.|The perfect moment to strike!} [PLAYER TEXT] [MONSTER TEXT]{Charging forward through the grass|Suddenly}, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.1.0.__template__\n所属槽位：⟦AnOpeningAppears:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.1.0.0.cycle.1",
+    "original": "The perfect moment to strike!",
+    "translation": "正是出击的绝佳时机！",
+    "stage": 1,
+    "context": "例句：You wait as [the monster] shifts, carelessly exposing its belly. Then you attack immediately. [PLAYER TEXT] [MONSTER TEXT]【The perfect moment to strike!】 [PLAYER TEXT] [MONSTER TEXT]Charging forward through the grass, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{You wait as|∅} [the monster] shifts, {{carelessly|foolishly}} exposing its {belly|neck}. {Then|∅} you attack {∅|immediately}. [PLAYER TEXT] [MONSTER TEXT]{An opening appears.|The perfect moment to strike!} [PLAYER TEXT] [MONSTER TEXT]{Charging forward through the grass|Suddenly}, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.1.0.__template__\n所属槽位：⟦AnOpeningAppears:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.2.0.__template__",
+    "original": "⟦ChargingForwardThroughThe:01⟧, you dive forwards. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦ChargingForwardThroughThe:01⟧向前扑去。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦ChargingForwardThroughThe:01⟧ = {Charging forward through the grass|Suddenly}\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.2.0.0.cycle.0",
+    "original": "Charging forward through the grass",
+    "translation": "你猛冲穿过草丛，",
+    "stage": 1,
+    "context": "例句：You wait as [the monster] shifts, carelessly exposing its belly. Then you attack immediately. [PLAYER TEXT] [MONSTER TEXT]An opening appears. [PLAYER TEXT] [MONSTER TEXT]【Charging forward through the grass】, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{You wait as|∅} [the monster] shifts, {{carelessly|foolishly}} exposing its {belly|neck}. {Then|∅} you attack {∅|immediately}. [PLAYER TEXT] [MONSTER TEXT]{An opening appears.|The perfect moment to strike!} [PLAYER TEXT] [MONSTER TEXT]{Charging forward through the grass|Suddenly}, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.2.0.__template__\n所属槽位：⟦ChargingForwardThroughThe:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.2.0.0.cycle.1",
+    "original": "Suddenly",
+    "translation": "突然间，你",
+    "stage": 1,
+    "context": "例句：You wait as [the monster] shifts, carelessly exposing its belly. Then you attack immediately. [PLAYER TEXT] [MONSTER TEXT]An opening appears. [PLAYER TEXT] [MONSTER TEXT]【Suddenly】, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{You wait as|∅} [the monster] shifts, {{carelessly|foolishly}} exposing its {belly|neck}. {Then|∅} you attack {∅|immediately}. [PLAYER TEXT] [MONSTER TEXT]{An opening appears.|The perfect moment to strike!} [PLAYER TEXT] [MONSTER TEXT]{Charging forward through the grass|Suddenly}, you dive forwards. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.2.0.__template__\n所属槽位：⟦ChargingForwardThroughThe:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦IsRetreating:02⟧ but you ⟦GiveChase:03⟧. ⟦PLAYERTEXT:04⟧ ⟦MONSTERTEXT:05⟧",
+    "translation": "⟦TheMonster:01⟧⟦IsRetreating:02⟧，但你⟦GiveChase:03⟧。⟦PLAYERTEXT:04⟧⟦MONSTERTEXT:05⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦IsRetreating:02⟧ = {is retreating|turns|moves sideways}\n⟦GiveChase:03⟧ = {give chase|won't let it escape|keep on its tail}\n⟦PLAYERTEXT:04⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:05⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.2.cycle.0",
+    "original": "is retreating",
+    "translation": "正欲撤退",
+    "stage": 1,
+    "context": "例句：[The monster] 【is retreating】 but you give chase. [PLAYER TEXT] [MONSTER TEXT][The monster] is now afraid. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {is retreating|turns|moves sideways} but you {give chase|won't let it escape|keep on its tail}. [PLAYER TEXT] [MONSTER TEXT][The monster] is now {afraid|wary}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦IsRetreating:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.2.cycle.1",
+    "original": "turns",
+    "translation": "转身",
+    "stage": 1,
+    "context": "例句：[The monster] 【turns】 but you give chase. [PLAYER TEXT] [MONSTER TEXT][The monster] is now afraid. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {is retreating|turns|moves sideways} but you {give chase|won't let it escape|keep on its tail}. [PLAYER TEXT] [MONSTER TEXT][The monster] is now {afraid|wary}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦IsRetreating:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.2.cycle.2",
+    "original": "moves sideways",
+    "translation": "向侧面移动",
+    "stage": 1,
+    "context": "例句：[The monster] 【moves sideways】 but you give chase. [PLAYER TEXT] [MONSTER TEXT][The monster] is now afraid. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {is retreating|turns|moves sideways} but you {give chase|won't let it escape|keep on its tail}. [PLAYER TEXT] [MONSTER TEXT][The monster] is now {afraid|wary}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦IsRetreating:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.4.cycle.0",
+    "original": "give chase",
+    "translation": "紧追不舍",
+    "stage": 1,
+    "context": "例句：[The monster] is retreating but you 【give chase】. [PLAYER TEXT] [MONSTER TEXT][The monster] is now afraid. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {is retreating|turns|moves sideways} but you {give chase|won't let it escape|keep on its tail}. [PLAYER TEXT] [MONSTER TEXT][The monster] is now {afraid|wary}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦GiveChase:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.4.cycle.1",
+    "original": "won't let it escape",
+    "translation": "不肯放它逃走",
+    "stage": 1,
+    "context": "例句：[The monster] is retreating but you 【won't let it escape】. [PLAYER TEXT] [MONSTER TEXT][The monster] is now afraid. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {is retreating|turns|moves sideways} but you {give chase|won't let it escape|keep on its tail}. [PLAYER TEXT] [MONSTER TEXT][The monster] is now {afraid|wary}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦GiveChase:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.4.cycle.2",
+    "original": "keep on its tail",
+    "translation": "紧咬在它身后",
+    "stage": 1,
+    "context": "例句：[The monster] is retreating but you 【keep on its tail】. [PLAYER TEXT] [MONSTER TEXT][The monster] is now afraid. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {is retreating|turns|moves sideways} but you {give chase|won't let it escape|keep on its tail}. [PLAYER TEXT] [MONSTER TEXT][The monster] is now {afraid|wary}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.__template__\n所属槽位：⟦GiveChase:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ is now ⟦Afraid:02⟧. ⟦PLAYERTEXT:03⟧ ⟦MONSTERTEXT:04⟧",
+    "translation": "⟦TheMonster:01⟧此刻⟦Afraid:02⟧。⟦PLAYERTEXT:03⟧⟦MONSTERTEXT:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Afraid:02⟧ = {afraid|wary}\n⟦PLAYERTEXT:03⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:04⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.1.0.2.cycle.0",
+    "original": "afraid",
+    "translation": "心生畏惧",
+    "stage": 1,
+    "context": "例句：[The monster] is retreating but you give chase. [PLAYER TEXT] [MONSTER TEXT][The monster] is now 【afraid】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {is retreating|turns|moves sideways} but you {give chase|won't let it escape|keep on its tail}. [PLAYER TEXT] [MONSTER TEXT][The monster] is now {afraid|wary}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.1.0.__template__\n所属槽位：⟦Afraid:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.1.0.2.cycle.1",
+    "original": "wary",
+    "translation": "充满戒备",
+    "stage": 1,
+    "context": "例句：[The monster] is retreating but you give chase. [PLAYER TEXT] [MONSTER TEXT][The monster] is now 【wary】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：[The monster] {is retreating|turns|moves sideways} but you {give chase|won't let it escape|keep on its tail}. [PLAYER TEXT] [MONSTER TEXT][The monster] is now {afraid|wary}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.1.0.__template__\n所属槽位：⟦Afraid:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__",
+    "original": "Your own ⟦Strong:01⟧ ⟦Blow:02⟧ is knocked aside by a sweep of the neck⟦SendingYouReeling:03⟧.",
+    "translation": "你那⟦Strong:01⟧⟦Blow:02⟧被它脖颈的一扫给荡开了⟦SendingYouReeling:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Strong:01⟧ = {strong|forceful}\n⟦Blow:02⟧ = {blow|swipe|swing}\n⟦SendingYouReeling:03⟧ = {, sending you reeling|pushing you off-balance|∅}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "strong",
+    "translation": "强劲的",
+    "stage": 1,
+    "context": "例句：Your own 【strong】 blow is knocked aside by a sweep of the neck, sending you reeling.\n完整句子：Your own {strong|forceful} {blow|swipe|swing} is knocked aside by a sweep of the neck{, sending you reeling|pushing you off-balance|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Strong:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "forceful",
+    "translation": "有力的",
+    "stage": 1,
+    "context": "例句：Your own 【forceful】 blow is knocked aside by a sweep of the neck, sending you reeling.\n完整句子：Your own {strong|forceful} {blow|swipe|swing} is knocked aside by a sweep of the neck{, sending you reeling|pushing you off-balance|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Strong:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0",
+    "original": "blow",
+    "translation": "一击",
+    "stage": 1,
+    "context": "例句：Your own strong 【blow】 is knocked aside by a sweep of the neck, sending you reeling.\n完整句子：Your own {strong|forceful} {blow|swipe|swing} is knocked aside by a sweep of the neck{, sending you reeling|pushing you off-balance|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Blow:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1",
+    "original": "swipe",
+    "translation": "重挥",
+    "stage": 1,
+    "context": "例句：Your own strong 【swipe】 is knocked aside by a sweep of the neck, sending you reeling.\n完整句子：Your own {strong|forceful} {blow|swipe|swing} is knocked aside by a sweep of the neck{, sending you reeling|pushing you off-balance|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Blow:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2",
+    "original": "swing",
+    "translation": "挥砍",
+    "stage": 1,
+    "context": "例句：Your own strong 【swing】 is knocked aside by a sweep of the neck, sending you reeling.\n完整句子：Your own {strong|forceful} {blow|swipe|swing} is knocked aside by a sweep of the neck{, sending you reeling|pushing you off-balance|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦Blow:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.0",
+    "original": ", sending you reeling",
+    "translation": "，令你踉跄后退",
+    "stage": 1,
+    "context": "例句：Your own strong blow is knocked aside by a sweep of the neck【, sending you reeling】.\n完整句子：Your own {strong|forceful} {blow|swipe|swing} is knocked aside by a sweep of the neck{, sending you reeling|pushing you off-balance|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦SendingYouReeling:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.1",
+    "original": "pushing you off-balance",
+    "translation": "，令你重心不稳",
+    "stage": 1,
+    "context": "例句：Your own strong blow is knocked aside by a sweep of the neck【pushing you off-balance】.\n完整句子：Your own {strong|forceful} {blow|swipe|swing} is knocked aside by a sweep of the neck{, sending you reeling|pushing you off-balance|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦SendingYouReeling:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__",
+    "original": "You ⟦Try:01⟧ a cut across ⟦TheMonsterS:02⟧ body, but it ⟦Catches:03⟧ the blow with its hard tail-tip.",
+    "translation": "你⟦Try:01⟧横斩⟦TheMonsterS:02⟧的躯干，但它用坚硬的尾尖⟦Catches:03⟧了这一击。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Try:01⟧ = {try|aim}\n⟦TheMonsterS:02⟧ = [the monster's]\n⟦Catches:03⟧ = {catches|parries}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0",
+    "original": "try",
+    "translation": "试图",
+    "stage": 1,
+    "context": "例句：You 【try】 a cut across [the monster's] body, but it catches the blow with its hard tail-tip.\n完整句子：You {try|aim} a cut across [the monster's] body, but it {catches|parries} the blow with its hard tail-tip.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Try:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1",
+    "original": "aim",
+    "translation": "意图",
+    "stage": 1,
+    "context": "例句：You 【aim】 a cut across [the monster's] body, but it catches the blow with its hard tail-tip.\n完整句子：You {try|aim} a cut across [the monster's] body, but it {catches|parries} the blow with its hard tail-tip.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Try:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.0",
+    "original": "catches",
+    "translation": "架住",
+    "stage": 1,
+    "context": "例句：You try a cut across [the monster's] body, but it 【catches】 the blow with its hard tail-tip.\n完整句子：You {try|aim} a cut across [the monster's] body, but it {catches|parries} the blow with its hard tail-tip.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Catches:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.1",
+    "original": "parries",
+    "translation": "格挡",
+    "stage": 1,
+    "context": "例句：You try a cut across [the monster's] body, but it 【parries】 the blow with its hard tail-tip.\n完整句子：You {try|aim} a cut across [the monster's] body, but it {catches|parries} the blow with its hard tail-tip.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Catches:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__",
+    "original": "You try a ⟦Quick:01⟧ ⟦Stab:02⟧, but ⟦TheMonster:03⟧ ⟦MovesLikeWater:04⟧ and ⟦YourBladeSeemsTo:05⟧.",
+    "translation": "你尝试发起一记⟦Quick:01⟧⟦Stab:02⟧，但⟦TheMonster:03⟧⟦MovesLikeWater:04⟧，导致⟦YourBladeSeemsTo:05⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Quick:01⟧ = {quick|sharp}\n⟦Stab:02⟧ = {stab|lunge|jab}\n⟦TheMonster:03⟧ = [the monster]\n⟦MovesLikeWater:04⟧ = {moves like water|arcs|slithers aside}\n⟦YourBladeSeemsTo:05⟧ = {your blade seems to pass straight through it|you {miss|stumble forward}}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0",
+    "original": "quick",
+    "translation": "快速的",
+    "stage": 1,
+    "context": "例句：You try a 【quick】 stab, but [the monster] moves like water and your blade seems to pass straight through it.\n完整句子：You try a {quick|sharp} {stab|lunge|jab}, but [the monster] {moves like water|arcs|slithers aside} and {your blade seems to pass straight through it|you {miss|stumble forward}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Quick:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1",
+    "original": "sharp",
+    "translation": "凌厉的",
+    "stage": 1,
+    "context": "例句：You try a 【sharp】 stab, but [the monster] moves like water and your blade seems to pass straight through it.\n完整句子：You try a {quick|sharp} {stab|lunge|jab}, but [the monster] {moves like water|arcs|slithers aside} and {your blade seems to pass straight through it|you {miss|stumble forward}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Quick:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0",
+    "original": "stab",
+    "translation": "刺击",
+    "stage": 1,
+    "context": "例句：You try a quick 【stab】, but [the monster] moves like water and your blade seems to pass straight through it.\n完整句子：You try a {quick|sharp} {stab|lunge|jab}, but [the monster] {moves like water|arcs|slithers aside} and {your blade seems to pass straight through it|you {miss|stumble forward}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Stab:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1",
+    "original": "lunge",
+    "translation": "突刺",
+    "stage": 1,
+    "context": "例句：You try a quick 【lunge】, but [the monster] moves like water and your blade seems to pass straight through it.\n完整句子：You try a {quick|sharp} {stab|lunge|jab}, but [the monster] {moves like water|arcs|slithers aside} and {your blade seems to pass straight through it|you {miss|stumble forward}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Stab:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.2",
+    "original": "jab",
+    "translation": "戳刺",
+    "stage": 1,
+    "context": "例句：You try a quick 【jab】, but [the monster] moves like water and your blade seems to pass straight through it.\n完整句子：You try a {quick|sharp} {stab|lunge|jab}, but [the monster] {moves like water|arcs|slithers aside} and {your blade seems to pass straight through it|you {miss|stumble forward}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Stab:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.cycle.0",
+    "original": "moves like water",
+    "translation": "如流水般游动",
+    "stage": 1,
+    "context": "例句：You try a quick stab, but [the monster] 【moves like water】 and your blade seems to pass straight through it.\n完整句子：You try a {quick|sharp} {stab|lunge|jab}, but [the monster] {moves like water|arcs|slithers aside} and {your blade seems to pass straight through it|you {miss|stumble forward}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦MovesLikeWater:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.cycle.1",
+    "original": "arcs",
+    "translation": "拱起身躯",
+    "stage": 1,
+    "context": "例句：You try a quick stab, but [the monster] 【arcs】 and your blade seems to pass straight through it.\n完整句子：You try a {quick|sharp} {stab|lunge|jab}, but [the monster] {moves like water|arcs|slithers aside} and {your blade seems to pass straight through it|you {miss|stumble forward}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦MovesLikeWater:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.cycle.2",
+    "original": "slithers aside",
+    "translation": "滑向一旁",
+    "stage": 1,
+    "context": "例句：You try a quick stab, but [the monster] 【slithers aside】 and your blade seems to pass straight through it.\n完整句子：You try a {quick|sharp} {stab|lunge|jab}, but [the monster] {moves like water|arcs|slithers aside} and {your blade seems to pass straight through it|you {miss|stumble forward}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦MovesLikeWater:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.sequence.0",
+    "original": "your blade seems to pass straight through it",
+    "translation": "你的剑锋似乎径直滑过了它",
+    "stage": 1,
+    "context": "例句：You try a quick stab, but [the monster] moves like water and 【your blade seems to pass straight through it】.\n完整句子：You try a {quick|sharp} {stab|lunge|jab}, but [the monster] {moves like water|arcs|slithers aside} and {your blade seems to pass straight through it|you {miss|stumble forward}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦YourBladeSeemsTo:05⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.sequence.1.__template__",
+    "original": "you ⟦Miss:01⟧",
+    "translation": "你⟦Miss:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Miss:01⟧ = {miss|stumble forward}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.sequence.1.1.cycle.0",
+    "original": "miss",
+    "translation": "一击落空",
+    "stage": 1,
+    "context": "例句：You try a quick stab, but [the monster] moves like water and you 【miss】.\n完整句子：You try a {quick|sharp} {stab|lunge|jab}, but [the monster] {moves like water|arcs|slithers aside} and {your blade seems to pass straight through it|you {miss|stumble forward}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.sequence.1.__template__\n所属槽位：⟦Miss:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.sequence.1.1.cycle.1",
+    "original": "stumble forward",
+    "translation": "踉跄向前",
+    "stage": 1,
+    "context": "例句：You try a quick stab, but [the monster] moves like water and you 【stumble forward】.\n完整句子：You try a {quick|sharp} {stab|lunge|jab}, but [the monster] {moves like water|arcs|slithers aside} and {your blade seems to pass straight through it|you {miss|stumble forward}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.sequence.1.__template__\n所属槽位：⟦Miss:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__",
+    "original": "⟦Raising:01⟧ your ⟦Sword:02⟧ you ⟦DefendYourself:03⟧.",
+    "translation": "⟦Raising:01⟧那⟦Sword:02⟧，⟦DefendYourself:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Raising:01⟧ = {Raising|Bringing up}\n⟦Sword:02⟧ = {sword|blade|weapon}\n⟦DefendYourself:03⟧ = {defend yourself|cover your body|ready yourself|prepare to block}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.0.cycle.0",
+    "original": "Raising",
+    "translation": "你举起",
+    "stage": 1,
+    "context": "例句：【Raising】 your sword you defend yourself.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Raising:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.0.cycle.1",
+    "original": "Bringing up",
+    "translation": "你抬起",
+    "stage": 1,
+    "context": "例句：【Bringing up】 your sword you defend yourself.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Raising:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.cycle.0",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 1,
+    "context": "例句：Raising your 【sword】 you defend yourself.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.cycle.1",
+    "original": "blade",
+    "translation": "利刃",
+    "stage": 1,
+    "context": "例句：Raising your 【blade】 you defend yourself.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.cycle.2",
+    "original": "weapon",
+    "translation": "武器",
+    "stage": 1,
+    "context": "例句：Raising your 【weapon】 you defend yourself.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦Sword:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.0",
+    "original": "defend yourself",
+    "translation": "进行防御",
+    "stage": 1,
+    "context": "例句：Raising your sword you 【defend yourself】.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦DefendYourself:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.1",
+    "original": "cover your body",
+    "translation": "护住身体",
+    "stage": 1,
+    "context": "例句：Raising your sword you 【cover your body】.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦DefendYourself:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.2",
+    "original": "ready yourself",
+    "translation": "做好准备",
+    "stage": 1,
+    "context": "例句：Raising your sword you 【ready yourself】.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦DefendYourself:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.3",
+    "original": "prepare to block",
+    "translation": "准备格挡",
+    "stage": 1,
+    "context": "例句：Raising your sword you 【prepare to block】.\n完整句子：{Raising|Bringing up} your {sword|blade|weapon} you {defend yourself|cover your body|ready yourself|prepare to block}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.__template__\n所属槽位：⟦DefendYourself:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__",
+    "original": "You ⟦SideStep:01⟧ ⟦Quickly:02⟧, ⟦Trying:03⟧ to put ⟦ADistance:04⟧ between you and ⟦YourEnemy:05⟧.",
+    "translation": "你⟦SideStep:01⟧⟦Quickly:02⟧，⟦Trying:03⟧保持一定⟦ADistance:04⟧，远离那⟦YourEnemy:05⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦SideStep:01⟧ = {side-step|move}\n⟦Quickly:02⟧ = {quickly|smartly|suddenly}\n⟦Trying:03⟧ = {trying|hoping|∅}\n⟦ADistance:04⟧ = {a distance|some space}\n⟦YourEnemy:05⟧ = {your enemy|the Serpent|the viper's flashing fangs}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.1.cycle.0",
+    "original": "side-step",
+    "translation": "侧步闪避",
+    "stage": 1,
+    "context": "例句：You 【side-step】 quickly, trying to put a distance between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {a distance|some space} between you and {your enemy|the Serpent|the viper's flashing fangs}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦SideStep:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.1.cycle.1",
+    "original": "move",
+    "translation": "移动",
+    "stage": 1,
+    "context": "例句：You 【move】 quickly, trying to put a distance between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {a distance|some space} between you and {your enemy|the Serpent|the viper's flashing fangs}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦SideStep:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.cycle.0",
+    "original": "quickly",
+    "translation": "得飞快",
+    "stage": 1,
+    "context": "例句：You side-step 【quickly】, trying to put a distance between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {a distance|some space} between you and {your enemy|the Serpent|the viper's flashing fangs}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦Quickly:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.cycle.1",
+    "original": "smartly",
+    "translation": "得灵巧",
+    "stage": 1,
+    "context": "例句：You side-step 【smartly】, trying to put a distance between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {a distance|some space} between you and {your enemy|the Serpent|the viper's flashing fangs}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦Quickly:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.cycle.2",
+    "original": "suddenly",
+    "translation": "得突然",
+    "stage": 1,
+    "context": "例句：You side-step 【suddenly】, trying to put a distance between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {a distance|some space} between you and {your enemy|the Serpent|the viper's flashing fangs}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦Quickly:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.5.cycle.0",
+    "original": "trying",
+    "translation": "试图",
+    "stage": 1,
+    "context": "例句：You side-step quickly, 【trying】 to put a distance between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {a distance|some space} between you and {your enemy|the Serpent|the viper's flashing fangs}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦Trying:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.5.cycle.1",
+    "original": "hoping",
+    "translation": "希望",
+    "stage": 1,
+    "context": "例句：You side-step quickly, 【hoping】 to put a distance between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {a distance|some space} between you and {your enemy|the Serpent|the viper's flashing fangs}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦Trying:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.7.cycle.0",
+    "original": "a distance",
+    "translation": "距离",
+    "stage": 1,
+    "context": "例句：You side-step quickly, trying to put 【a distance】 between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {a distance|some space} between you and {your enemy|the Serpent|the viper's flashing fangs}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦ADistance:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.7.cycle.1",
+    "original": "some space",
+    "translation": "空间",
+    "stage": 1,
+    "context": "例句：You side-step quickly, trying to put 【some space】 between you and your enemy.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {a distance|some space} between you and {your enemy|the Serpent|the viper's flashing fangs}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦ADistance:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.9.cycle.0",
+    "original": "your enemy",
+    "translation": "敌人",
+    "stage": 1,
+    "context": "例句：You side-step quickly, trying to put a distance between you and 【your enemy】.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {a distance|some space} between you and {your enemy|the Serpent|the viper's flashing fangs}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦YourEnemy:05⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.9.cycle.1",
+    "original": "the Serpent",
+    "translation": "巨蛇",
+    "stage": 1,
+    "context": "例句：You side-step quickly, trying to put a distance between you and 【the Serpent】.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {a distance|some space} between you and {your enemy|the Serpent|the viper's flashing fangs}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦YourEnemy:05⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.9.cycle.2",
+    "original": "the viper's flashing fangs",
+    "translation": "毒蛇寒光闪闪的毒牙",
+    "stage": 1,
+    "context": "例句：You side-step quickly, trying to put a distance between you and 【the viper's flashing fangs】.\n完整句子：You {side-step|move} {quickly|smartly|suddenly}, {trying|hoping|∅} to put {a distance|some space} between you and {your enemy|the Serpent|the viper's flashing fangs}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.__template__\n所属槽位：⟦YourEnemy:05⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Bashes:02⟧ you with ⟦ACarelessFlickOf:03⟧⟦AndItsDeadlyTeeth:04⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Bashes:02⟧你，⟦ACarelessFlickOf:03⟧⟦AndItsDeadlyTeeth:04⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Bashes:02⟧ = {bashes|knocks}\n⟦ACarelessFlickOf:03⟧ = {a {careless|∅} flick of its tail|a movement of its coils|its head}\n⟦AndItsDeadlyTeeth:04⟧ = {, and its {deadly teeth|vicious fangs|heavy coils} come for your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0",
+    "original": "bashes",
+    "translation": "猛砸向",
+    "stage": 1,
+    "context": "例句：[The monster] 【bashes】 you with a careless flick of its tail, and its deadly teeth come for your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {bashes|knocks} you with {a {careless} flick of its tail|a movement of its coils|its head}{, and its {deadly teeth|vicious fangs|heavy coils} come for your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Bashes:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1",
+    "original": "knocks",
+    "translation": "狠狠撞向",
+    "stage": 1,
+    "context": "例句：[The monster] 【knocks】 you with a careless flick of its tail, and its deadly teeth come for your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {bashes|knocks} you with {a {careless} flick of its tail|a movement of its coils|its head}{, and its {deadly teeth|vicious fangs|heavy coils} come for your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Bashes:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0.__template__",
+    "original": "a ⟦Careless:01⟧ flick of its tail",
+    "translation": "借着那⟦Careless:01⟧一记甩尾",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Careless:01⟧ = {careless|∅}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0.1.then",
+    "original": "careless",
+    "translation": "漫不经心的",
+    "stage": 1,
+    "context": "例句：[The monster] bashes you with a 【careless】 flick of its tail, and its deadly teeth come for your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {bashes|knocks} you with {a {careless} flick of its tail|a movement of its coils|its head}{, and its {deadly teeth|vicious fangs|heavy coils} come for your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0.__template__\n所属槽位：⟦Careless:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1",
+    "original": "a movement of its coils",
+    "translation": "借着那盘卷的身躯",
+    "stage": 1,
+    "context": "例句：[The monster] bashes you with 【a movement of its coils】, and its deadly teeth come for your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {bashes|knocks} you with {a {careless} flick of its tail|a movement of its coils|its head}{, and its {deadly teeth|vicious fangs|heavy coils} come for your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ACarelessFlickOf:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.2",
+    "original": "its head",
+    "translation": "借着头部",
+    "stage": 1,
+    "context": "例句：[The monster] bashes you with 【its head】, and its deadly teeth come for your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {bashes|knocks} you with {a {careless} flick of its tail|a movement of its coils|its head}{, and its {deadly teeth|vicious fangs|heavy coils} come for your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦ACarelessFlickOf:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.__template__",
+    "original": ", and its ⟦DeadlyTeeth:01⟧ come for your ⟦Eyes:02⟧⟦CatchingALongBloody:03⟧",
+    "translation": "，紧接着其⟦DeadlyTeeth:01⟧直取你的⟦Eyes:02⟧⟦CatchingALongBloody:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦DeadlyTeeth:01⟧ = {deadly teeth|vicious fangs|heavy coils}\n⟦Eyes:02⟧ = {eyes|side|shoulder|leg|back}\n⟦CatchingALongBloody:03⟧ = {, catching a long bloody gash down your face|∅}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.1.cycle.0",
+    "original": "deadly teeth",
+    "translation": "夺命的利齿",
+    "stage": 1,
+    "context": "例句：[The monster] bashes you with a careless flick of its tail, and its 【deadly teeth】 come for your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {bashes|knocks} you with {a {careless} flick of its tail|a movement of its coils|its head}{, and its {deadly teeth|vicious fangs|heavy coils} come for your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.__template__\n所属槽位：⟦DeadlyTeeth:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.1.cycle.1",
+    "original": "vicious fangs",
+    "translation": "阴狠的毒牙",
+    "stage": 1,
+    "context": "例句：[The monster] bashes you with a careless flick of its tail, and its 【vicious fangs】 come for your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {bashes|knocks} you with {a {careless} flick of its tail|a movement of its coils|its head}{, and its {deadly teeth|vicious fangs|heavy coils} come for your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.__template__\n所属槽位：⟦DeadlyTeeth:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.1.cycle.2",
+    "original": "heavy coils",
+    "translation": "沉重的身躯",
+    "stage": 1,
+    "context": "例句：[The monster] bashes you with a careless flick of its tail, and its 【heavy coils】 come for your eyes, catching a long bloody gash down your face.\n完整句子：[The monster] {bashes|knocks} you with {a {careless} flick of its tail|a movement of its coils|its head}{, and its {deadly teeth|vicious fangs|heavy coils} come for your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.__template__\n所属槽位：⟦DeadlyTeeth:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.3.cycle.0",
+    "original": "eyes",
+    "translation": "双眼",
+    "stage": 1,
+    "context": "例句：[The monster] bashes you with a careless flick of its tail, and its deadly teeth come for your 【eyes】, catching a long bloody gash down your face.\n完整句子：[The monster] {bashes|knocks} you with {a {careless} flick of its tail|a movement of its coils|its head}{, and its {deadly teeth|vicious fangs|heavy coils} come for your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.__template__\n所属槽位：⟦Eyes:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.3.cycle.1",
+    "original": "side",
+    "translation": "侧腹",
+    "stage": 1,
+    "context": "例句：[The monster] bashes you with a careless flick of its tail, and its deadly teeth come for your 【side】, catching a long bloody gash down your face.\n完整句子：[The monster] {bashes|knocks} you with {a {careless} flick of its tail|a movement of its coils|its head}{, and its {deadly teeth|vicious fangs|heavy coils} come for your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.__template__\n所属槽位：⟦Eyes:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.3.cycle.2",
+    "original": "shoulder",
+    "translation": "肩膀",
+    "stage": 1,
+    "context": "例句：[The monster] bashes you with a careless flick of its tail, and its deadly teeth come for your 【shoulder】, catching a long bloody gash down your face.\n完整句子：[The monster] {bashes|knocks} you with {a {careless} flick of its tail|a movement of its coils|its head}{, and its {deadly teeth|vicious fangs|heavy coils} come for your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.__template__\n所属槽位：⟦Eyes:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.3.cycle.3",
+    "original": "leg",
+    "translation": "腿部",
+    "stage": 1,
+    "context": "例句：[The monster] bashes you with a careless flick of its tail, and its deadly teeth come for your 【leg】, catching a long bloody gash down your face.\n完整句子：[The monster] {bashes|knocks} you with {a {careless} flick of its tail|a movement of its coils|its head}{, and its {deadly teeth|vicious fangs|heavy coils} come for your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.__template__\n所属槽位：⟦Eyes:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.3.cycle.4",
+    "original": "back",
+    "translation": "后背",
+    "stage": 1,
+    "context": "例句：[The monster] bashes you with a careless flick of its tail, and its deadly teeth come for your 【back】, catching a long bloody gash down your face.\n完整句子：[The monster] {bashes|knocks} you with {a {careless} flick of its tail|a movement of its coils|its head}{, and its {deadly teeth|vicious fangs|heavy coils} come for your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.__template__\n所属槽位：⟦Eyes:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.4.sequence.0",
+    "original": ", catching a long bloody gash down your face",
+    "translation": "，在你身上留下一道长长的血痕",
+    "stage": 1,
+    "context": "例句：[The monster] bashes you with a careless flick of its tail, and its deadly teeth come for your eyes【, catching a long bloody gash down your face】.\n完整句子：[The monster] {bashes|knocks} you with {a {careless} flick of its tail|a movement of its coils|its head}{, and its {deadly teeth|vicious fangs|heavy coils} come for your {eyes|side|shoulder|leg|back}{, catching a long bloody gash down your face|∅}}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.__template__\n所属槽位：⟦CatchingALongBloody:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Knocks:02⟧ you ⟦Backwards:03⟧ into the grass. ⟦YourHeadSpins:04⟧",
+    "translation": "⟦TheMonster:01⟧⟦Knocks:02⟧你⟦Backwards:03⟧跌入草丛。⟦YourHeadSpins:04⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Knocks:02⟧ = {knocks|sends|flings}\n⟦Backwards:03⟧ = {backwards|reeling}\n⟦YourHeadSpins:04⟧ = {Your head spins.|∅}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "knocks",
+    "translation": "将",
+    "stage": 1,
+    "context": "例句：[The monster] 【knocks】 you backwards into the grass. Your head spins.\n完整句子：[The monster] {knocks|sends|flings} you {backwards|reeling} into the grass. {Your head spins.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Knocks:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "sends",
+    "translation": "震得",
+    "stage": 1,
+    "context": "例句：[The monster] 【sends】 you backwards into the grass. Your head spins.\n完整句子：[The monster] {knocks|sends|flings} you {backwards|reeling} into the grass. {Your head spins.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Knocks:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.2",
+    "original": "flings",
+    "translation": "掀得",
+    "stage": 1,
+    "context": "例句：[The monster] 【flings】 you backwards into the grass. Your head spins.\n完整句子：[The monster] {knocks|sends|flings} you {backwards|reeling} into the grass. {Your head spins.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Knocks:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "backwards",
+    "translation": "向后撞去",
+    "stage": 1,
+    "context": "例句：[The monster] knocks you 【backwards】 into the grass. Your head spins.\n完整句子：[The monster] {knocks|sends|flings} you {backwards|reeling} into the grass. {Your head spins.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Backwards:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1",
+    "original": "reeling",
+    "translation": "踉跄着",
+    "stage": 1,
+    "context": "例句：[The monster] knocks you 【reeling】 into the grass. Your head spins.\n完整句子：[The monster] {knocks|sends|flings} you {backwards|reeling} into the grass. {Your head spins.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Backwards:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.sequence.0",
+    "original": "Your head spins.",
+    "translation": "你只觉一阵天旋地转。",
+    "stage": 1,
+    "context": "例句：[The monster] knocks you backwards into the grass. 【Your head spins.】\n完整句子：[The monster] {knocks|sends|flings} you {backwards|reeling} into the grass. {Your head spins.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦YourHeadSpins:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ snatches a taste of your blood.",
+    "translation": "⟦TheMonster:01⟧尝到了你的鲜血。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ knocks you sprawling with its coils.",
+    "translation": "⟦TheMonster:01⟧用身躯将你撞得四脚朝天。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.__template__",
+    "original": "⟦Then:01⟧ ⟦TheMonster:02⟧ is ⟦SlidingAcrossTheGrass:03⟧ towards you ⟦WithLethalSpeed:04⟧⟦DespiteItsStunnedState:05⟧. ⟦PLAYERTEXT:06⟧ ⟦MONSTERTEXT:07⟧",
+    "translation": "⟦Then:01⟧⟦TheMonster:02⟧正⟦SlidingAcrossTheGrass:03⟧冲向你，⟦WithLethalSpeed:04⟧⟦DespiteItsStunnedState:05⟧。⟦PLAYERTEXT:06⟧⟦MONSTERTEXT:07⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Then:01⟧ = {Then|Suddenly|∅}\n⟦TheMonster:02⟧ = [the monster]\n⟦SlidingAcrossTheGrass:03⟧ = {sliding across the grass|slipping between the grass blades|rushing}\n⟦WithLethalSpeed:04⟧ = { with lethal speed|∅|with evil intent}\n⟦DespiteItsStunnedState:05⟧ = {, {despite its stunned state|moving on instinct|despite its dizziness}|∅}\n⟦PLAYERTEXT:06⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:07⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.0",
+    "original": "Then",
+    "translation": "随即",
+    "stage": 1,
+    "context": "例句：【Then】 [the monster] is sliding across the grass towards you  with lethal speed, despite its stunned state. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Then|Suddenly|∅} [the monster] is {sliding across the grass|slipping between the grass blades|rushing} towards you { with lethal speed|∅|with evil intent}{, {despite its stunned state|moving on instinct|despite its dizziness}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦Then:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1",
+    "original": "Suddenly",
+    "translation": "突然间",
+    "stage": 1,
+    "context": "例句：【Suddenly】 [the monster] is sliding across the grass towards you  with lethal speed, despite its stunned state. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Then|Suddenly|∅} [the monster] is {sliding across the grass|slipping between the grass blades|rushing} towards you { with lethal speed|∅|with evil intent}{, {despite its stunned state|moving on instinct|despite its dizziness}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦Then:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.4.cycle.0",
+    "original": "sliding across the grass",
+    "translation": "紧贴地面滑过草丛",
+    "stage": 1,
+    "context": "例句：Then [the monster] is 【sliding across the grass】 towards you  with lethal speed, despite its stunned state. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Then|Suddenly|∅} [the monster] is {sliding across the grass|slipping between the grass blades|rushing} towards you { with lethal speed|∅|with evil intent}{, {despite its stunned state|moving on instinct|despite its dizziness}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦SlidingAcrossTheGrass:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.4.cycle.1",
+    "original": "slipping between the grass blades",
+    "translation": "穿梭于草叶间",
+    "stage": 1,
+    "context": "例句：Then [the monster] is 【slipping between the grass blades】 towards you  with lethal speed, despite its stunned state. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Then|Suddenly|∅} [the monster] is {sliding across the grass|slipping between the grass blades|rushing} towards you { with lethal speed|∅|with evil intent}{, {despite its stunned state|moving on instinct|despite its dizziness}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦SlidingAcrossTheGrass:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.4.cycle.2",
+    "original": "rushing",
+    "translation": "咆哮着",
+    "stage": 1,
+    "context": "例句：Then [the monster] is 【rushing】 towards you  with lethal speed, despite its stunned state. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Then|Suddenly|∅} [the monster] is {sliding across the grass|slipping between the grass blades|rushing} towards you { with lethal speed|∅|with evil intent}{, {despite its stunned state|moving on instinct|despite its dizziness}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦SlidingAcrossTheGrass:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.0",
+    "original": " with lethal speed",
+    "translation": "，速度快如流星",
+    "stage": 1,
+    "context": "例句：Then [the monster] is sliding across the grass towards you 【 with lethal speed】, despite its stunned state. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Then|Suddenly|∅} [the monster] is {sliding across the grass|slipping between the grass blades|rushing} towards you { with lethal speed|∅|with evil intent}{, {despite its stunned state|moving on instinct|despite its dizziness}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦WithLethalSpeed:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.2",
+    "original": "with evil intent",
+    "translation": "，满怀恶意",
+    "stage": 1,
+    "context": "例句：Then [the monster] is sliding across the grass towards you 【with evil intent】, despite its stunned state. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Then|Suddenly|∅} [the monster] is {sliding across the grass|slipping between the grass blades|rushing} towards you { with lethal speed|∅|with evil intent}{, {despite its stunned state|moving on instinct|despite its dizziness}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.__template__\n所属槽位：⟦WithLethalSpeed:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.7.then.__template__",
+    "original": ", ⟦DespiteItsStunnedState:01⟧",
+    "translation": "，⟦DespiteItsStunnedState:01⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦DespiteItsStunnedState:01⟧ = {despite its stunned state|moving on instinct|despite its dizziness}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.7.then.1.cycle.0",
+    "original": "despite its stunned state",
+    "translation": "即便它处于惊愕之中",
+    "stage": 1,
+    "context": "例句：Then [the monster] is sliding across the grass towards you  with lethal speed, 【despite its stunned state】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Then|Suddenly|∅} [the monster] is {sliding across the grass|slipping between the grass blades|rushing} towards you { with lethal speed|∅|with evil intent}{, {despite its stunned state|moving on instinct|despite its dizziness}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.7.then.__template__\n所属槽位：⟦DespiteItsStunnedState:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.7.then.1.cycle.1",
+    "original": "moving on instinct",
+    "translation": "全凭野兽本能驱使",
+    "stage": 1,
+    "context": "例句：Then [the monster] is sliding across the grass towards you  with lethal speed, 【moving on instinct】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Then|Suddenly|∅} [the monster] is {sliding across the grass|slipping between the grass blades|rushing} towards you { with lethal speed|∅|with evil intent}{, {despite its stunned state|moving on instinct|despite its dizziness}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.7.then.__template__\n所属槽位：⟦DespiteItsStunnedState:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.7.then.1.cycle.2",
+    "original": "despite its dizziness",
+    "translation": "尽管它头晕目眩",
+    "stage": 1,
+    "context": "例句：Then [the monster] is sliding across the grass towards you  with lethal speed, 【despite its dizziness】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：{Then|Suddenly|∅} [the monster] is {sliding across the grass|slipping between the grass blades|rushing} towards you { with lethal speed|∅|with evil intent}{, {despite its stunned state|moving on instinct|despite its dizziness}}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.7.then.__template__\n所属槽位：⟦DespiteItsStunnedState:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.1.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ stays close. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦TheMonster:01⟧紧逼不舍。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.1.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ hounds and baffles you. ⟦PLAYERTEXT:02⟧ ⟦MONSTERTEXT:03⟧",
+    "translation": "⟦TheMonster:01⟧对你穷追猛打，令你手忙脚乱。⟦PLAYERTEXT:02⟧⟦MONSTERTEXT:03⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦PLAYERTEXT:02⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:03⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.__template__",
+    "original": "You ⟦BellowInRage:01⟧ at ⟦TheMonster:02⟧, but it ⟦DoesNoGood:03⟧. ⟦PLAYERTEXT:04⟧ ⟦MONSTERTEXT:05⟧",
+    "translation": "你⟦BellowInRage:01⟧，吼向⟦TheMonster:02⟧，但这⟦DoesNoGood:03⟧。⟦PLAYERTEXT:04⟧⟦MONSTERTEXT:05⟧",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦BellowInRage:01⟧ = {bellow in rage|howl in frustration|cry out}\n⟦TheMonster:02⟧ = [the monster]\n⟦DoesNoGood:03⟧ = {does no good|is not afraid of you|only attacks again}\n⟦PLAYERTEXT:04⟧ = [PLAYER TEXT]\n⟦MONSTERTEXT:05⟧ = [MONSTER TEXT]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.1.cycle.0",
+    "original": "bellow in rage",
+    "translation": "发出狂怒的咆哮",
+    "stage": 1,
+    "context": "例句：You 【bellow in rage】 at [the monster], but it does no good. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {bellow in rage|howl in frustration|cry out} at [the monster], but it {does no good|is not afraid of you|only attacks again}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦BellowInRage:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.1.cycle.1",
+    "original": "howl in frustration",
+    "translation": "发出挫败的哀鸣",
+    "stage": 1,
+    "context": "例句：You 【howl in frustration】 at [the monster], but it does no good. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {bellow in rage|howl in frustration|cry out} at [the monster], but it {does no good|is not afraid of you|only attacks again}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦BellowInRage:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.1.cycle.2",
+    "original": "cry out",
+    "translation": "厉声大喝",
+    "stage": 1,
+    "context": "例句：You 【cry out】 at [the monster], but it does no good. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {bellow in rage|howl in frustration|cry out} at [the monster], but it {does no good|is not afraid of you|only attacks again}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦BellowInRage:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.5.cycle.0",
+    "original": "does no good",
+    "translation": "却毫无意义",
+    "stage": 1,
+    "context": "例句：You bellow in rage at [the monster], but it 【does no good】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {bellow in rage|howl in frustration|cry out} at [the monster], but it {does no good|is not afraid of you|only attacks again}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦DoesNoGood:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.5.cycle.1",
+    "original": "is not afraid of you",
+    "translation": "根本吓不倒它",
+    "stage": 1,
+    "context": "例句：You bellow in rage at [the monster], but it 【is not afraid of you】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {bellow in rage|howl in frustration|cry out} at [the monster], but it {does no good|is not afraid of you|only attacks again}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦DoesNoGood:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.5.cycle.2",
+    "original": "only attacks again",
+    "translation": "只是让它再次发起进攻",
+    "stage": 1,
+    "context": "例句：You bellow in rage at [the monster], but it 【only attacks again】. [PLAYER TEXT] [MONSTER TEXT]\n完整句子：You {bellow in rage|howl in frustration|cry out} at [the monster], but it {does no good|is not afraid of you|only attacks again}. [PLAYER TEXT] [MONSTER TEXT]\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.__template__\n所属槽位：⟦DoesNoGood:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__",
+    "original": "Blood is trickling ⟦DownYourArm:01⟧.",
+    "translation": "鲜血正⟦DownYourArm:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦DownYourArm:01⟧ = {down your arm|along your sword|over your eyes|into your boots}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.0",
+    "original": "down your arm",
+    "translation": "顺着你的手臂流下",
+    "stage": 1,
+    "context": "例句：Blood is trickling 【down your arm】.\n完整句子：Blood is trickling {down your arm|along your sword|over your eyes|into your boots}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦DownYourArm:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.1",
+    "original": "along your sword",
+    "translation": "沿着剑身流下",
+    "stage": 1,
+    "context": "例句：Blood is trickling 【along your sword】.\n完整句子：Blood is trickling {down your arm|along your sword|over your eyes|into your boots}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦DownYourArm:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2",
+    "original": "over your eyes",
+    "translation": "淌过眼睛",
+    "stage": 1,
+    "context": "例句：Blood is trickling 【over your eyes】.\n完整句子：Blood is trickling {down your arm|along your sword|over your eyes|into your boots}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦DownYourArm:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.3",
+    "original": "into your boots",
+    "translation": "流进靴子里",
+    "stage": 1,
+    "context": "例句：Blood is trickling 【into your boots】.\n完整句子：Blood is trickling {down your arm|along your sword|over your eyes|into your boots}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\n所属槽位：⟦DownYourArm:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__",
+    "original": "The ⟦Attack:01⟧ is ⟦Punishing:02⟧.",
+    "translation": "这⟦Attack:01⟧的却⟦Punishing:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Attack:01⟧ = {attack|blow|impact|pain}\n⟦Punishing:02⟧ = {punishing|painful|severe}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.0",
+    "original": "attack",
+    "translation": "攻击",
+    "stage": 1,
+    "context": "例句：The 【attack】 is punishing.\n完整句子：The {attack|blow|impact|pain} is {punishing|painful|severe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Attack:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.1",
+    "original": "blow",
+    "translation": "一击",
+    "stage": 1,
+    "context": "例句：The 【blow】 is punishing.\n完整句子：The {attack|blow|impact|pain} is {punishing|painful|severe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Attack:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.2",
+    "original": "impact",
+    "translation": "冲击",
+    "stage": 1,
+    "context": "例句：The 【impact】 is punishing.\n完整句子：The {attack|blow|impact|pain} is {punishing|painful|severe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Attack:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.1.cycle.3",
+    "original": "pain",
+    "translation": "剧痛",
+    "stage": 1,
+    "context": "例句：The 【pain】 is punishing.\n完整句子：The {attack|blow|impact|pain} is {punishing|painful|severe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Attack:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.0",
+    "original": "punishing",
+    "translation": "令人难以招架",
+    "stage": 1,
+    "context": "例句：The attack is 【punishing】.\n完整句子：The {attack|blow|impact|pain} is {punishing|painful|severe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Punishing:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.1",
+    "original": "painful",
+    "translation": "痛苦万分",
+    "stage": 1,
+    "context": "例句：The attack is 【painful】.\n完整句子：The {attack|blow|impact|pain} is {punishing|painful|severe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Punishing:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.3.cycle.2",
+    "original": "severe",
+    "translation": "猛烈至极",
+    "stage": 1,
+    "context": "例句：The attack is 【severe】.\n完整句子：The {attack|blow|impact|pain} is {punishing|painful|severe}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.__template__\n所属槽位：⟦Punishing:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.2.0",
+    "original": "The prairie wind snatches away your scream.",
+    "translation": "草原的疾风瞬间卷走了你的惨叫。",
+    "stage": 1,
+    "context": "例句：【The prairie wind snatches away your scream.】\n完整句子：The prairie wind snatches away your scream.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__",
+    "original": "You ⟦Scream:01⟧ as ⟦TheCreature:02⟧ ⟦DrawsBlood:03⟧.",
+    "translation": "你⟦Scream:01⟧，就在⟦TheCreature:02⟧⟦DrawsBlood:03⟧之时。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Scream:01⟧ = {scream|cry out|grimace|pant}\n⟦TheCreature:02⟧ = {the creature|the Serpent|[the monster]}\n⟦DrawsBlood:03⟧ = {draws blood|gashes you|takes a piece of your flesh}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0",
+    "original": "scream",
+    "translation": "发出惨叫",
+    "stage": 1,
+    "context": "例句：You 【scream】 as the creature draws blood.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Serpent|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Scream:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1",
+    "original": "cry out",
+    "translation": "痛呼一声",
+    "stage": 1,
+    "context": "例句：You 【cry out】 as the creature draws blood.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Serpent|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Scream:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.2",
+    "original": "grimace",
+    "translation": "痛苦地龇牙",
+    "stage": 1,
+    "context": "例句：You 【grimace】 as the creature draws blood.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Serpent|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Scream:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.3",
+    "original": "pant",
+    "translation": "急促地粗喘",
+    "stage": 1,
+    "context": "例句：You 【pant】 as the creature draws blood.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Serpent|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦Scream:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.0",
+    "original": "the creature",
+    "translation": "那怪物",
+    "stage": 1,
+    "context": "例句：You scream as 【the creature】 draws blood.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Serpent|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦TheCreature:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.3.cycle.1",
+    "original": "the Serpent",
+    "translation": "那条巨蛇",
+    "stage": 1,
+    "context": "例句：You scream as 【the Serpent】 draws blood.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Serpent|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦TheCreature:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.0",
+    "original": "draws blood",
+    "translation": "令你鲜血飞溅",
+    "stage": 1,
+    "context": "例句：You scream as the creature 【draws blood】.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Serpent|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦DrawsBlood:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.1",
+    "original": "gashes you",
+    "translation": "割开了一道深长的创口",
+    "stage": 1,
+    "context": "例句：You scream as the creature 【gashes you】.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Serpent|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦DrawsBlood:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.2",
+    "original": "takes a piece of your flesh",
+    "translation": "生生撕去了一块血肉",
+    "stage": 1,
+    "context": "例句：You scream as the creature 【takes a piece of your flesh】.\n完整句子：You {scream|cry out|grimace|pant} as {the creature|the Serpent|[the monster]} {draws blood|gashes you|takes a piece of your flesh}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.__template__\n所属槽位：⟦DrawsBlood:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__",
+    "original": "You ⟦Grunt:01⟧⟦You:02⟧ have ⟦Had:03⟧ worse.",
+    "translation": "你⟦Grunt:01⟧⟦You:02⟧曾⟦Had:03⟧比这更重的伤。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Grunt:01⟧ = {grunt|groan}\n⟦You:02⟧ = {. You|, but you| - but you}\n⟦Had:03⟧ = {had|suffered}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0",
+    "original": "grunt",
+    "translation": "闷哼一声",
+    "stage": 1,
+    "context": "例句：You 【grunt】. You have had worse.\n完整句子：You {grunt|groan}{. You|, but you| - but you} have {had|suffered} worse.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Grunt:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1",
+    "original": "groan",
+    "translation": "发出呻吟",
+    "stage": 1,
+    "context": "例句：You 【groan】. You have had worse.\n完整句子：You {grunt|groan}{. You|, but you| - but you} have {had|suffered} worse.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Grunt:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.0",
+    "original": ". You",
+    "translation": "。你",
+    "stage": 1,
+    "context": "例句：You grunt【. You】 have had worse.\n完整句子：You {grunt|groan}{. You|, but you| - but you} have {had|suffered} worse.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦You:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.1",
+    "original": ", but you",
+    "translation": "，但你",
+    "stage": 1,
+    "context": "例句：You grunt【, but you】 have had worse.\n完整句子：You {grunt|groan}{. You|, but you| - but you} have {had|suffered} worse.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦You:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.2",
+    "original": " - but you",
+    "translation": "——但你",
+    "stage": 1,
+    "context": "例句：You grunt【 - but you】 have had worse.\n完整句子：You {grunt|groan}{. You|, but you| - but you} have {had|suffered} worse.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦You:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.0",
+    "original": "had",
+    "translation": "受过",
+    "stage": 1,
+    "context": "例句：You grunt. You have 【had】 worse.\n完整句子：You {grunt|groan}{. You|, but you| - but you} have {had|suffered} worse.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Had:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.1",
+    "original": "suffered",
+    "translation": "遭受过",
+    "stage": 1,
+    "context": "例句：You grunt. You have 【suffered】 worse.\n完整句子：You {grunt|groan}{. You|, but you| - but you} have {had|suffered} worse.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.__template__\n所属槽位：⟦Had:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.__template__",
+    "original": "The ⟦Grass:01⟧ below is ⟦Red:02⟧ with ⟦Blood:03⟧.",
+    "translation": "脚下的⟦Grass:01⟧已⟦Red:02⟧，满是⟦Blood:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Grass:01⟧ = {grass|earth}\n⟦Red:02⟧ = {red|thick}\n⟦Blood:03⟧ = {blood|your blood}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.0",
+    "original": "grass",
+    "translation": "草丛",
+    "stage": 1,
+    "context": "例句：The 【grass】 below is red with blood.\n完整句子：The {grass|earth} below is {red|thick} with {blood|your blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Grass:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.1",
+    "original": "earth",
+    "translation": "泥土",
+    "stage": 1,
+    "context": "例句：The 【earth】 below is red with blood.\n完整句子：The {grass|earth} below is {red|thick} with {blood|your blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Grass:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.cycle.0",
+    "original": "red",
+    "translation": "变得一片猩红",
+    "stage": 1,
+    "context": "例句：The grass below is 【red】 with blood.\n完整句子：The {grass|earth} below is {red|thick} with {blood|your blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Red:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.cycle.1",
+    "original": "thick",
+    "translation": "变得粘稠腥秽",
+    "stage": 1,
+    "context": "例句：The grass below is 【thick】 with blood.\n完整句子：The {grass|earth} below is {red|thick} with {blood|your blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Red:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.5.cycle.0",
+    "original": "blood",
+    "translation": "流淌的鲜血",
+    "stage": 1,
+    "context": "例句：The grass below is red with 【blood】.\n完整句子：The {grass|earth} below is {red|thick} with {blood|your blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Blood:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.5.cycle.1",
+    "original": "your blood",
+    "translation": "你流出的鲜血",
+    "stage": 1,
+    "context": "例句：The grass below is red with 【your blood】.\n完整句子：The {grass|earth} below is {red|thick} with {blood|your blood}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.__template__\n所属槽位：⟦Blood:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.2.0",
+    "original": "You tighten your slippery grip on your sword.",
+    "translation": "你握紧了手中滑腻的长剑。",
+    "stage": 1,
+    "context": "例句：【You tighten your slippery grip on your sword.】\n完整句子：You tighten your slippery grip on your sword.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.defend.0.0",
+    "original": "You escape mostly unscathed.",
+    "translation": "你逃过一劫，所幸并无大碍。",
+    "stage": 1,
+    "context": "例句：【You escape mostly unscathed.】\n完整句子：You escape mostly unscathed.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.defend.1.0",
+    "original": "You breathe a sigh of relief.",
+    "translation": "你松了一口气。",
+    "stage": 1,
+    "context": "例句：【You breathe a sigh of relief.】\n完整句子：You breathe a sigh of relief.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.defend.2.0",
+    "original": "You ready yourself for the next wave.",
+    "translation": "你准备好迎接下一波。",
+    "stage": 1,
+    "context": "例句：【You ready yourself for the next wave.】\n完整句子：You ready yourself for the next wave.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.strong.0.0",
+    "original": "You cut the monster deep in its soft belly.",
+    "translation": "你一剑深深砍入怪物柔软的腹部。",
+    "stage": 1,
+    "context": "例句：【You cut the monster deep in its soft belly.】\n完整句子：You cut the monster deep in its soft belly.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.strong.1.0",
+    "original": "Blood fountains down your blade.",
+    "translation": "鲜血顺着剑身喷涌而出。",
+    "stage": 1,
+    "context": "例句：【Blood fountains down your blade.】\n完整句子：Blood fountains down your blade.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonsterS:01⟧ ⟦Head:02⟧ ⟦Tumbles:03⟧ ⟦Backwards:04⟧ into the grass.",
+    "translation": "⟦TheMonsterS:01⟧⟦Head:02⟧⟦Tumbles:03⟧⟦Backwards:04⟧跌入了草丛之中。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterS:01⟧ = [The monster's]\n⟦Head:02⟧ = {head|great neck}\n⟦Tumbles:03⟧ = {tumbles|falls|collapses}\n⟦Backwards:04⟧ = {backwards|∅}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0",
+    "original": "head",
+    "translation": "的脑袋",
+    "stage": 1,
+    "context": "例句：[The monster's] 【head】 tumbles backwards into the grass.\n完整句子：[The monster's] {head|great neck} {tumbles|falls|collapses} {backwards|∅} into the grass.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Head:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1",
+    "original": "great neck",
+    "translation": "粗壮的脖颈",
+    "stage": 1,
+    "context": "例句：[The monster's] 【great neck】 tumbles backwards into the grass.\n完整句子：[The monster's] {head|great neck} {tumbles|falls|collapses} {backwards|∅} into the grass.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Head:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.0",
+    "original": "tumbles",
+    "translation": "滚落",
+    "stage": 1,
+    "context": "例句：[The monster's] head 【tumbles】 backwards into the grass.\n完整句子：[The monster's] {head|great neck} {tumbles|falls|collapses} {backwards|∅} into the grass.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Tumbles:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.1",
+    "original": "falls",
+    "translation": "坠下",
+    "stage": 1,
+    "context": "例句：[The monster's] head 【falls】 backwards into the grass.\n完整句子：[The monster's] {head|great neck} {tumbles|falls|collapses} {backwards|∅} into the grass.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Tumbles:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.2",
+    "original": "collapses",
+    "translation": "瘫倒",
+    "stage": 1,
+    "context": "例句：[The monster's] head 【collapses】 backwards into the grass.\n完整句子：[The monster's] {head|great neck} {tumbles|falls|collapses} {backwards|∅} into the grass.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Tumbles:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.6.cycle.0",
+    "original": "backwards",
+    "translation": "向后，",
+    "stage": 1,
+    "context": "例句：[The monster's] head tumbles 【backwards】 into the grass.\n完整句子：[The monster's] {head|great neck} {tumbles|falls|collapses} {backwards|∅} into the grass.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦Backwards:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦Recoils:02⟧ in a ⟦WildPanic:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦Recoils:02⟧地⟦WildPanic:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Recoils:02⟧ = {recoils|slithers away}\n⟦WildPanic:03⟧ = {wild panic|fury}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.0",
+    "original": "recoils",
+    "translation": "极度惊恐",
+    "stage": 1,
+    "context": "例句：[The monster] 【recoils】 in a wild panic.\n完整句子：[The monster] {recoils|slithers away} in a {wild panic|fury}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Recoils:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.1",
+    "original": "slithers away",
+    "translation": "狂怒",
+    "stage": 1,
+    "context": "例句：[The monster] 【slithers away】 in a wild panic.\n完整句子：[The monster] {recoils|slithers away} in a {wild panic|fury}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦Recoils:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.cycle.0",
+    "original": "wild panic",
+    "translation": "退缩",
+    "stage": 1,
+    "context": "例句：[The monster] recoils in a 【wild panic】.\n完整句子：[The monster] {recoils|slithers away} in a {wild panic|fury}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦WildPanic:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.cycle.1",
+    "original": "fury",
+    "translation": "游开",
+    "stage": 1,
+    "context": "例句：[The monster] recoils in a 【fury】.\n完整句子：[The monster] {recoils|slithers away} in a {wild panic|fury}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.__template__\n所属槽位：⟦WildPanic:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__",
+    "original": "You ⟦Scrape:01⟧ scales from its ⟦Back:02⟧⟦CreatingWeakSpots:03⟧.",
+    "translation": "你⟦Scrape:01⟧那些覆盖在它⟦Back:02⟧⟦CreatingWeakSpots:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Scrape:01⟧ = {scrape|slice more}\n⟦Back:02⟧ = {back|hide}\n⟦CreatingWeakSpots:03⟧ = {∅|, creating weak spots|∅}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.0",
+    "original": "scrape",
+    "translation": "不断刮落",
+    "stage": 1,
+    "context": "例句：You 【scrape】 scales from its back, creating weak spots.\n完整句子：You {scrape|slice more} scales from its {back|hide}{∅|, creating weak spots|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Scrape:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.1",
+    "original": "slice more",
+    "translation": "再度切开",
+    "stage": 1,
+    "context": "例句：You 【slice more】 scales from its back, creating weak spots.\n完整句子：You {scrape|slice more} scales from its {back|hide}{∅|, creating weak spots|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Scrape:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.0",
+    "original": "back",
+    "translation": "背部上的鳞片",
+    "stage": 1,
+    "context": "例句：You scrape scales from its 【back】, creating weak spots.\n完整句子：You {scrape|slice more} scales from its {back|hide}{∅|, creating weak spots|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Back:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.1",
+    "original": "hide",
+    "translation": "厚皮上的鳞片",
+    "stage": 1,
+    "context": "例句：You scrape scales from its 【hide】, creating weak spots.\n完整句子：You {scrape|slice more} scales from its {back|hide}{∅|, creating weak spots|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Back:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.sequence.1",
+    "original": ", creating weak spots",
+    "translation": "，给它造出几处弱点",
+    "stage": 1,
+    "context": "例句：You scrape scales from its back【, creating weak spots】.\n完整句子：You {scrape|slice more} scales from its {back|hide}{∅|, creating weak spots|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦CreatingWeakSpots:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__",
+    "original": "The creature ⟦CoilsAndRears:01⟧.",
+    "translation": "那怪物⟦CoilsAndRears:01⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦CoilsAndRears:01⟧ = {coils and rears|spits in pain and fury}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.0",
+    "original": "coils and rears",
+    "translation": "盘起身体昂起头",
+    "stage": 1,
+    "context": "例句：The creature 【coils and rears】.\n完整句子：The creature {coils and rears|spits in pain and fury}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦CoilsAndRears:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.1",
+    "original": "spits in pain and fury",
+    "translation": "痛苦而愤怒地喷吐毒液",
+    "stage": 1,
+    "context": "例句：The creature 【spits in pain and fury】.\n完整句子：The creature {coils and rears|spits in pain and fury}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.1.0.__template__\n所属槽位：⟦CoilsAndRears:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.__template__",
+    "original": "Thick blood ⟦Leaks:01⟧ ⟦FromBetween:02⟧ ⟦TheMonsterS:03⟧ ⟦Heavy:04⟧ scales.",
+    "translation": "浓稠的鲜血⟦Leaks:01⟧⟦FromBetween:02⟧⟦TheMonsterS:03⟧⟦Heavy:04⟧的鳞片。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Leaks:01⟧ = {leaks|oozes}\n⟦FromBetween:02⟧ = {from between|through}\n⟦TheMonsterS:03⟧ = [the monster's]\n⟦Heavy:04⟧ = {heavy|∅}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.1.cycle.0",
+    "original": "leaks",
+    "translation": "正不断渗出",
+    "stage": 1,
+    "context": "例句：Thick blood 【leaks】 from between [the monster's] heavy scales.\n完整句子：Thick blood {leaks|oozes} {from between|through} [the monster's] {heavy|∅} scales.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.__template__\n所属槽位：⟦Leaks:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.1.cycle.1",
+    "original": "oozes",
+    "translation": "正汩汩涌动",
+    "stage": 1,
+    "context": "例句：Thick blood 【oozes】 from between [the monster's] heavy scales.\n完整句子：Thick blood {leaks|oozes} {from between|through} [the monster's] {heavy|∅} scales.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.__template__\n所属槽位：⟦Leaks:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.3.cycle.0",
+    "original": "from between",
+    "translation": "，从缝隙间",
+    "stage": 1,
+    "context": "例句：Thick blood leaks 【from between】 [the monster's] heavy scales.\n完整句子：Thick blood {leaks|oozes} {from between|through} [the monster's] {heavy|∅} scales.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.__template__\n所属槽位：⟦FromBetween:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.3.cycle.1",
+    "original": "through",
+    "translation": "，穿透了",
+    "stage": 1,
+    "context": "例句：Thick blood leaks 【through】 [the monster's] heavy scales.\n完整句子：Thick blood {leaks|oozes} {from between|through} [the monster's] {heavy|∅} scales.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.__template__\n所属槽位：⟦FromBetween:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.7.sequence.0",
+    "original": "heavy",
+    "translation": "那层厚重",
+    "stage": 1,
+    "context": "例句：Thick blood leaks from between [the monster's] 【heavy】 scales.\n完整句子：Thick blood {leaks|oozes} {from between|through} [the monster's] {heavy|∅} scales.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.__template__\n所属槽位：⟦Heavy:04⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ sidles away, hissing.",
+    "translation": "⟦TheMonster:01⟧嘶嘶作响，向一侧扭身滑开。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.defend.1.0.__template__",
+    "original": "⟦TheMonster:01⟧ escapes your blow.",
+    "translation": "⟦TheMonster:01⟧躲过了你的一击。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.defend.2.0",
+    "original": "You are wearing it down, but only by a little.",
+    "translation": "你在一点点消耗它，但也仅此而已。",
+    "stage": 1,
+    "context": "例句：【You are wearing it down, but only by a little.】\n完整句子：You are wearing it down, but only by a little.\n上文：\n下文："
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__",
+    "original": "The ⟦CreatureS:01⟧ ⟦Dizzy:02⟧ eyes ⟦GlitterAndGlow:03⟧.",
+    "translation": "那⟦CreatureS:01⟧⟦Dizzy:02⟧的双眼⟦GlitterAndGlow:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦CreatureS:01⟧ = {creature's|Serpent's}\n⟦Dizzy:02⟧ = {{dizzy|∅}|∅}\n⟦GlitterAndGlow:03⟧ = {glitter and glow|are a-flame|are fixed on you}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1.cycle.0",
+    "original": "creature's",
+    "translation": "怪物",
+    "stage": 1,
+    "context": "例句：The 【creature's】 dizzy eyes glitter and glow.\n完整句子：The {creature's|Serpent's} {dizzy|∅} eyes {glitter and glow|are a-flame|are fixed on you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦CreatureS:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1.cycle.1",
+    "original": "Serpent's",
+    "translation": "大蛇",
+    "stage": 1,
+    "context": "例句：The 【Serpent's】 dizzy eyes glitter and glow.\n完整句子：The {creature's|Serpent's} {dizzy|∅} eyes {glitter and glow|are a-flame|are fixed on you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦CreatureS:01⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3.sequence.0.0.then",
+    "original": "dizzy",
+    "translation": "眩晕",
+    "stage": 1,
+    "context": "例句：The creature's 【dizzy】 eyes glitter and glow.\n完整句子：The {creature's|Serpent's} {dizzy|∅} eyes {glitter and glow|are a-flame|are fixed on you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦Dizzy:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.0",
+    "original": "glitter and glow",
+    "translation": "闪烁着光芒",
+    "stage": 1,
+    "context": "例句：The creature's dizzy eyes 【glitter and glow】.\n完整句子：The {creature's|Serpent's} {dizzy|∅} eyes {glitter and glow|are a-flame|are fixed on you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦GlitterAndGlow:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.1",
+    "original": "are a-flame",
+    "translation": "燃烧着怒火",
+    "stage": 1,
+    "context": "例句：The creature's dizzy eyes 【are a-flame】.\n完整句子：The {creature's|Serpent's} {dizzy|∅} eyes {glitter and glow|are a-flame|are fixed on you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦GlitterAndGlow:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.2",
+    "original": "are fixed on you",
+    "translation": "死死盯着你",
+    "stage": 1,
+    "context": "例句：The creature's dizzy eyes 【are fixed on you】.\n完整句子：The {creature's|Serpent's} {dizzy|∅} eyes {glitter and glow|are a-flame|are fixed on you}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.__template__\n所属槽位：⟦GlitterAndGlow:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ coils towards you⟦MovingWithSilentGrace:02⟧.",
+    "translation": "⟦TheMonster:01⟧盘绕着身躯向你逼近⟦MovingWithSilentGrace:02⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦MovingWithSilentGrace:02⟧ = {, moving with silent grace|∅}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.sequence.0",
+    "original": ", moving with silent grace",
+    "translation": "，动作无声而优雅",
+    "stage": 1,
+    "context": "例句：[The monster] coils towards you【, moving with silent grace】.\n完整句子：[The monster] coils towards you{, moving with silent grace|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.weak.0.0.__template__\n所属槽位：⟦MovingWithSilentGrace:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ snaps and bites ⟦Slowly:02⟧ at the air between you.",
+    "translation": "⟦TheMonster:01⟧不断咬合利齿，⟦Slowly:02⟧咬向你们之间的虚空。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦Slowly:02⟧ = {{slowly|lazily}|∅}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.then.0.cycle.0",
+    "original": "slowly",
+    "translation": "动作迟缓地",
+    "stage": 1,
+    "context": "例句：[The monster] snaps and bites 【slowly】 at the air between you.\n完整句子：[The monster] snaps and bites {{slowly|lazily}} at the air between you.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Slowly:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.then.0.cycle.1",
+    "original": "lazily",
+    "translation": "没精打采地",
+    "stage": 1,
+    "context": "例句：[The monster] snaps and bites 【lazily】 at the air between you.\n完整句子：[The monster] snaps and bites {{slowly|lazily}} at the air between you.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.__template__\n所属槽位：⟦Slowly:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__",
+    "original": "⟦TheMonster:01⟧ ⟦ClosesUpItsCoils:02⟧⟦ShrinkingLikeMeltingSnow:03⟧.",
+    "translation": "⟦TheMonster:01⟧⟦ClosesUpItsCoils:02⟧⟦ShrinkingLikeMeltingSnow:03⟧。",
+    "stage": 1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]\n⟦ClosesUpItsCoils:02⟧ = {closes up its coils|tightens its body|coils up}\n⟦ShrinkingLikeMeltingSnow:03⟧ = {, shrinking like melting snow|∅}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0",
+    "original": "closes up its coils",
+    "translation": "收紧身躯",
+    "stage": 1,
+    "context": "例句：[The monster] 【closes up its coils】, shrinking like melting snow.\n完整句子：[The monster] {closes up its coils|tightens its body|coils up}{, shrinking like melting snow|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ClosesUpItsCoils:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1",
+    "original": "tightens its body",
+    "translation": "紧绷身体",
+    "stage": 1,
+    "context": "例句：[The monster] 【tightens its body】, shrinking like melting snow.\n完整句子：[The monster] {closes up its coils|tightens its body|coils up}{, shrinking like melting snow|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ClosesUpItsCoils:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.2",
+    "original": "coils up",
+    "translation": "盘起身体",
+    "stage": 1,
+    "context": "例句：[The monster] 【coils up】, shrinking like melting snow.\n完整句子：[The monster] {closes up its coils|tightens its body|coils up}{, shrinking like melting snow|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ClosesUpItsCoils:02⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3.sequence.0",
+    "original": ", shrinking like melting snow",
+    "translation": "，仿佛融雪般消融萎缩",
+    "stage": 1,
+    "context": "例句：[The monster] closes up its coils【, shrinking like melting snow】.\n完整句子：[The monster] {closes up its coils|tightens its body|coils up}{, shrinking like melting snow|∅}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/serpent_extract.csv.json::Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.defend.0.0.__template__\n所属槽位：⟦ShrinkingLikeMeltingSnow:03⟧"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.then.__template__",
+    "original": "⟦LoomsShakily:01⟧",
+    "translation": "⟦LoomsShakily:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦LoomsShakily:01⟧ = {looms shakily|oozes|lumbers|shudders}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.__template__",
+    "original": "⟦Screams:01⟧",
+    "translation": "⟦Screams:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Screams:01⟧ = {screams|dives}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.4.then.__template__",
+    "original": "⟦Carelessly:01⟧",
+    "translation": "⟦Carelessly:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Carelessly:01⟧ = {carelessly|foolishly}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.then.__template__",
+    "original": "⟦Slowly:01⟧",
+    "translation": "⟦Slowly:01⟧",
+    "stage": -1,
+    "context": "上文：\n下文：\n包含槽位：\n⟦Slowly:01⟧ = {slowly|lazily}"
+  }
+]

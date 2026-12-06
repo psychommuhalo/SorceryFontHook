@@ -1,0 +1,539 @@
+﻿Sorcery2.first_black_elf.weakeningText.enemyWeak,"The Black Elf gasps, then giggles manically. You see blood trickling from under her clothing.",黑暗精灵倒抽了一口凉气，随后发出神经质的狂笑。你看到鲜血正从她的衣袍下蜿蜒流出。
+Sorcery2.first_black_elf.weakeningText.playerWeak,The Black Elf cackles as she sees you stagger and stumble.,看着你踉跄跌退的窘状，黑暗精灵发出阵阵尖笑。
+Sorcery2.first_black_elf.failingText.enemyFailing,"'You'll have to kill me twice,' the Black Elf declares bravely, but from the way she is standing, it does not seem to be true.",“你得杀我两次才行，”黑暗精灵故作勇猛地宣告，但从她站立不稳的姿势来看，这不过是虚张声势。
+Sorcery2.first_black_elf.failingText.playerFailing,"'Sit down,' calls one of the other Elves.<br>'I will,' she replies. 'Once I've swatted this fly.'",“坐下歇会儿吧，”另一名精灵喊道。<br>“我会的，”她回答，“等我拍死这只烦人的苍蝇就歇。”
+Sorcery2.first_black_elf.endText.victorious,The Black Elf gasps her last as you run her through.,随着你一剑贯穿她的躯壳，黑暗精灵咽下了最后一口气。
+Sorcery2.first_black_elf.endText.defeated,"You stagger and fall, and the Black Elf slashes your throat with a giggle of glee.",你踉跄着摔倒在地，黑暗精灵在满心欢喜的娇笑声中割开了你的喉咙。
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.strong.0.0.0,"You waste no time, and swing for ",你毫不迟疑，挥剑直取
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.strong.0.0.2," throat, your blade putting a slice in the fabric wall of the hut as it moves through the air. ",的咽喉，剑刃破空而出，甚至在小屋的布壁上划出一道口子。
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.strong.0.0.3.then.0,But she is too fast! You feel the metal of ,但她的速度太快了！你感到
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.strong.0.0.3.then.2, blade sink into your flesh!,的冰冷刀锋已深深刺入你的血肉！
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.strong.0.0.3.else.0.then,She floats quickly up and out of reach.,她身形轻盈地向上飘起，脱离了你的攻击范围。
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.strong.0.0.3.else.0.else.0,<br>But ,<br>然而
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.strong.0.0.3.else.0.else.1.then,you catch her in the side as she turns.,你趁她转身之机一剑击中她的侧肋。
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.strong.0.0.3.else.0.else.1.else,your blade lands deep.,你的剑锋已深陷入肉。
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.weak.0.0.0,You lunge for ,你猛然扑向
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.weak.0.0.2, shoulder ,的肩膀
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.weak.0.0.3.then,", but despite the creature's blank eyes, she is too fast for you and she lands the first blow",，但尽管这怪物目光空洞，速度却远超于你，竟然抢先一步击中了你
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.weak.0.0.3.else.0,and ,，随后
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.weak.0.0.3.else.1.then,clash against her defence,与她的防御怦然相撞
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.weak.0.0.3.else.1.else.0,your blade ,你的利刃
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.weak.0.0.3.else.1.else.1.then,catches her in the side as she turns,趁她转身之机划破了她的侧腰
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.weak.0.0.3.else.1.else.1.else,slices deep.,深深剖开她的血肉
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.weak.0.0.4,.,。
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.dodge.0.0.0,"You side-step, knocking over the brazier in the centre of the hut, and ",你横跨一步，撞翻了小屋中央的火盆，
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.dodge.0.0.1.then,and turn your sword to deflect her blow,翻转剑身荡开了她的攻击
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.dodge.0.0.1.else,cut her easily in the side,轻而易举地砍中了她的侧腰
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.dodge.0.0.2,.,。
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.defend.0.0.0,You drop into a defensive crouch,你伏低身躯摆出防御姿态
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.defend.0.0.1.then,", only just in time!",，千钧一发之际挡住了致命一击！
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.defend.0.0.2.then,. The two of you watch each other patiently.,。你们双方耐心地注视着彼此。
+Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.defend.0.0.3.then,.,。
+Sorcery2.first_black_elf.situationContent.opening.plays.monsterLines.strong.0.0,She strikes out for your eyeballs.,她探出利刃，直取你的双眼。
+Sorcery2.first_black_elf.situationContent.opening.plays.monsterLines.weak.0.0,She is trying to stab you in the neck!,她正试图将利刃刺入你的咽喉！
+Sorcery2.first_black_elf.situationContent.opening.plays.monsterLines.dodge.0.0,"Then she dodges around the brazier, whipping out with her blade.",紧接着她绕过火盆灵活闪避，猛然抽出利刃向你袭来。
+Sorcery2.first_black_elf.situationContent.opening.plays.monsterLines.defend.0.0,"But then she startles and changes her mind, dropping back and cowering behind a table.",但随即她似乎受了惊吓，瞬间改变了主意，向后退缩，蜷缩在一张桌子后面。
+Sorcery2.first_black_elf.situationContent.opening.formatStrings.0.0.0.1," draws a short sword, and stumbles across the pile of mattresses towards you. ",拔出一把短剑，跌跌撞撞地穿过那堆床垫向你逼近。
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0,darts,向你飞奔而来
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1,rushes,猛冲向你
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.2,charges,向你悍然冲锋
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.3, towards you ,
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.sequence.0,regardless,，全然不顾防守
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.5,. You ,。你一把
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.0.cycle.0,toss,格开
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.0.cycle.1,throw,挑飞
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.3," slashing blade aside, leaving her ",劈砍而下的剑刃，逼得她只能
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.4.cycle.0,stumbling,跌跌撞撞地退开
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.4.cycle.1,fumbling,手忙脚乱地收势
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.0.cycle.0,dodge,闪身
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.0.cycle.1,scramble,连滚带爬地躲避
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.0.cycle.2,roll,狼狈翻滚
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.1, out of the ,，逃离那
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.2.cycle.0,way,挥舞的利刃
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.2.cycle.1,path,锋利劈砍
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.3, of her ,的
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.4.cycle.0,swinging blade,致命轨迹
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.4.cycle.1,slicing blade,致命路径
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.6.cycle.0,in the nick of time,，在千钧一发之际保住性命
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.6.cycle.1,at the last moment,，在最后关头堪堪避开
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.6.cycle.3,at the crucial second,，在生死攸关的瞬间躲过一劫
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.7,.,。
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0.0,"With drunken carelessness, ",带着醉汉般的鲁莽，
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0.2, tries to slice your head from your shoulder with her tiny blade,试图用她那小巧的利刃将你的头颅斩下
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.0,"Moving swiftly, ",身形快若闪电，
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.2, goes for your throat,直取你的咽喉
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.1,. ,。
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0.0,You ,你
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0.1.cycle.0,flick,轻挑着
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0.1.cycle.1,turn,拨转着
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0.1.cycle.2,push,用力推着
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0.1.cycle.3,deflect,偏转了
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0.2, her ,她的
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0.3.cycle.0,blade,刀锋
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0.3.cycle.1,effort,攻势
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0.5.cycle.0,away,，将其引向一旁
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0.5.cycle.1,aside,，使其偏离
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0.5.cycle.2,back,，将其引向后方
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1.0,You ,你
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1.1.cycle.0,dive,猛扑
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1.1.cycle.1,leap,跃
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1.1.cycle.2,jump,纵身跳
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1.3.cycle.0,into a pile of mattresses,进一堆床垫中
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1.3.cycle.1,over the fire in the middle of the hut,过小屋中央的火堆
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1.3.cycle.2,to one side,向一侧
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1.3.cycle.3,out of the way,出攻击范围
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1.5.cycle.0,to evade,以避开锋芒
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1.5.cycle.1,and the blow goes wide,，让这一击落了空
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1.5.cycle.2,and the blade sails over your head,，任由利刃从头顶呼啸而过
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.3,.,。
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0.cycle.0,Shimmering,她闪烁身形
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0.cycle.1,Skimming,她贴地飞掠
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0.cycle.2,Darting,她如飞镖般
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,in close,逼近
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,up to you,冲到你面前
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.2,within reach,进入攻击范围
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,for an instant,，仅仅一瞬之间
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,for a moment,，仅仅片刻的工夫
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.2,quickly,以极快的速度
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5,", ",，
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.cycle.0,nicks,划伤了
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.cycle.1,catches,击中了
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.cycle.2,gashes,深深割伤了
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9, you ,你
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.0.0,with a ,，用的正是那把
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.0.1.cycle.0,lightning-fast,快若闪电的
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.0.1.cycle.1,shining,闪烁寒芒的
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.0.2, blade,利刃
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11,. ,。
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.12.sequence.0,"'Stay still,' she complains. 'How can I kill you if you keep moving?'",“乖乖别动，”她抱怨道，“你这样动来动去的，叫我怎么杀你？”
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.0.0.1, steps back ,向后退去
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.sequence.0,shakily,，摇摇晃晃
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.sequence.0,", stumbling through the blankets",，跌跌撞撞地穿过一堆毛毯
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.sequence.1, across the floor of the hut,，退过小屋的地板
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.sequence.2,"near to her fellows, who look on, quite oblivious",，退到了她的同伴附近，而那些同伴只顾冷眼旁观，完全无动于衷
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.0.0.4,. ,。
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.0.0.5.sequence.0,"'Too afraid to face me?' she goads, despite her own defensive play.",“怕得都不敢正眼看我了？”她挑衅道，丝毫不顾自己此刻也在防守。
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0,raises,举起
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1,lifts,抬高
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.3, her ,她的
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.0,little blade,小刀
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.1,sword,长剑
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.5, and ,，
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.6.cycle.0,waits,静候时机
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.6.cycle.1,watches you,注视着你
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.6.cycle.2,keeps her eyes fixed on you,双眼死死盯住你
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.7.cycle.1,", defensive",，摆出防御架势
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.8,.,。
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.2.0.1, hangs back. ,徘徊不前。
+Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.2.0.2.sequence.0,"'Which of you six wants some knifing?' she sneers, staggering as she stands.",“你们这六个家伙，谁想先吃一刀？”她冷笑着嘲讽，站立的姿势却摇摇欲坠。
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.0.0.0,You drop back ,你向后退去
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.0.0.1.sequence.0,to the other side of the tent,，一直退到帐篷的另一侧
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.0.0.2,", raising your sword to protect your ",，高举长剑护住你的
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.0,body,身躯
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.0.0.3.cycle.1,chest,胸口
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.0.0.4,.  ,。
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.1.0.0,You ,你
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0,circle the small hut,绕着这间狭小的屋子打转
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1,wade through the mattresses,艰难地蹚过满地的床垫
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.2,push the chairs aside as you circle the small room,推开椅子在这间小房间里兜圈
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.1.0.2,", away from ",，试图远离
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.1.0.5.sequence.0,and her blade,和她那把利刃
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.1.0.6,. ,。
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.1.0.0.0,You ,你
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,stay,保持
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,remain,维持着
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0,low,俯身的姿态
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.1,down,低矮的姿态
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.2,crouched,蹲伏的架势
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.3,back,后撤的脚步
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.1.0.0.4,.  ,。
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,bide your time,静待良机
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,wait,耐心等待着
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,circle around her,绕着她游走徘徊
+Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.2.0.0.2,.  ,。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.0,"Stomping through the piles of mattresses, you ready",你重踏过一堆堆床垫，蓄力准备着
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.0.cycle.1,You ready,你拉开架势，蓄力准备
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.1, a ,一记
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.0,heavy,势如万钧的
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.1,mighty,威力惊人的
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.3, swing,挥砍
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.4.sequence.0,", good to cleave her in two!",，足以把她劈成两半！
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.4.sequence.1.0, aiming for her ,，直指她的
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.4.sequence.1.1.cycle.0,heart,心脏
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.4.sequence.1.1.cycle.1,chest,胸口
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.4.sequence.1.2,.,。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.0,You ,你
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.0,spin around,猛然转身
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.1,rush forward,疾冲向前
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.2,", ",，
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.0,bringing,挥动
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.1,flinging,狠甩
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.4, your sword ,长剑
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.5.cycle.0,backwards across her skull,向后横斩她的头骨
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.5.cycle.1,upwards to catch her in mid-air,向上挑击半空中的她
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.6,.,。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.2.0.0.cycle.0,Leaping forward,你向前跃出
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.2.0.0.cycle.1,With a cry,你一声怒吼
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.2.0.1,", you strike with a ",，施展出一记
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.2.0.2.cycle.0,heavy,极其沉重的
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.2.0.2.cycle.1,strong,势大力沉的
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.2.0.2.cycle.2,mighty,威力惊人的
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.2.0.4.cycle.0,downward,向下重劈
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.2.0.4.cycle.1,sideways,侧身横扫
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.2.0.5, blow.,。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.0,You ,你
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.1.random.0,aim,瞄准了
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.1.random.1,power,倾注了
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.2, a ,一记
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.0,savage,野蛮狠毒的
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.1,cutting,撕裂血肉的
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.2,heavy,沉重无比的
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.4, blow at her ,猛击于她的
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.0,heart,心脏
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.1,chest,胸膛
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.6,.,。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.1.0.0,You ,你向前
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.1.0.1.random.0,leap,跃起
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.1.0.1.random.1,jump,起跳
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.1.0.2," forward, ",，将剑锋
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.0,cutting,划破空气
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.1.0.3.cycle.1,swiping,向她
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.1.0.4, down ,重重
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.1.0.5.random.0,through the air,劈下
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.1.0.5.random.1,on her,扫落
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.1.0.6,.,。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.random.0,Hurrying,你急促地
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.random.1,Striking,你狠厉地
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.random.0,"forward, quickly",急速向前
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.random.1,deeply,深入敌阵
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.3,", you ",，
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.random.0,aim to let her blood,誓要让她血溅当场
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.random.1,go for her heart,直取她的心脏
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.4.random.2,aim for her midriff,瞄准了她的腰腹
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.5,.,。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,You ,你
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.random.0,sting,猛刺
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.random.1,lurch forward,身形猛扑向
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.1.0.2, for her ,她的
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.0,shoulder,肩膀
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.1,arm,手臂
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.random.2,groin,裆部
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.1.0.4,.,。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,You catch ,你抓住了
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.2, wide-open ,空门大开
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.0,and off-balance,且失去平衡的机会
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.sequence.1,again,的又一个瞬间
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.4,", and your blade ",，剑刃
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.0,plunges deep,深深刺入其中
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.1,sinks into her flesh,没入她的血肉
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.6,. ,。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.sequence.0,She gasps and her dark eyes narrow to slits of pain.,她倒吸一口凉气，漆黑的双眼因剧痛而眯成一条缝。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.sequence.1,She cannot take more of this.,她再也承受不住更多的创伤了。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,Her sword lifts for a blow,她举起长剑准备发起攻击
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.sequence.0, - you strike fast and knock her back,——但你出招更迅猛，一剑把她击退
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.sequence.1,", but you are faster",，但你的动作比她更快
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.1.0.2,.,。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,You ,你
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,catch her as,趁
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1,wait until,一直等到
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2, she ,她
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0,darts in,飞窜而来
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,swoops,猛扑而至
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0,close,贴身
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,near,逼近
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.6,. ,时发起反击。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.8, is ,被向后
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.9.cycle.0,knocked,击飞
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.9.cycle.1,sent,打退
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.10, backwards,，
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.11.cycle.0, into the wall of the hut,撞上小屋的墙壁
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.11.cycle.1,", reeling",连连踉跄
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.12,. ,。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.13.sequence.0,"'A lucky strike!' she complains, but you have scared her.",“算你走运！”她抱怨道，但你这一击显然已经让她胆寒。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,", but she ",，但她
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.0,has enough balance,身法足够稳健
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.1,is cautious enough,表现得足够谨慎
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2, to ,，顺势
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,turn,转身
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1,catch,招架
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.2,dodge back,向后闪避
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.3,lean away,侧身倾斜
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4, and ,，
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.0,deflect,偏转了
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.1,rebuff,挡回了
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5.cycle.2,knock aside,荡开了
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6, most of the ,绝大部分的力道，从而化解了这波
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7.cycle.0,force of the,力道，从而化解了这波
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.9.cycle.0,blow,猛击
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.9.cycle.1,impact,冲击
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.9.cycle.2,strike,击打
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.10,.,。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,", but she ",，但她
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0,rushes,急退
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.1,floats,飘退
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.2,shimmers,如幻影般闪
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0,back,向后方
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1,away,到远处
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.4,", ",，
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.sequence.0,out of reach behind the brazier.,躲到火盆后让你望尘莫及。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.sequence.1.0.cycle.0,out of your reach,脱离了你的攻击范围
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.sequence.1.0.cycle.1,where you cannot reach her,逃到了你够不着的地方
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.sequence.1.1,.,。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.0.cycle.0,Quickly,她飞快地
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.0.cycle.1,Efficiently,她利落地
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.0.cycle.2,Moving swiftly,她身形快若闪电地
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.1,", she ",将长剑
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.cycle.0,whips,一抖
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.cycle.1,turns,翻转
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.cycle.2,snaps,猛地收拢
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.3, her sword ,，
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.4.cycle.0,back to cover her body,猛然抽回以护住周身
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.4.cycle.1,in,迅速翻转内收
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.5,",  and ",，随后
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.cycle.0,stops your blow,挡下了你的攻击
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.cycle.1,your blow is blocked,让你的攻击被死死封住
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.cycle.2,you can only catch her the smallest graze,使你只能勉强擦伤她一点皮毛
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.7,. ,。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.8.sequence.0,"'I'll see you in pieces,' she teases.",“我会把你切成碎块，”她戏谑道。
+Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.8.sequence.1,'You make this too easy!' she declares.,“你也太弱了吧！”她大声宣告。
+Sorcery2.first_black_elf.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.0,Enough of this,受够这闹剧了
+Sorcery2.first_black_elf.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.1,You feel a blood-lust upon you,你感到一阵嗜血的狂热涌上心头
+Sorcery2.first_black_elf.situationContent.playerLeads.formatStrings.0.0.0.0.cycle.2,You sense an opening,你察觉到了一个破绽
+Sorcery2.first_black_elf.situationContent.playerLeads.formatStrings.0.0.0.1,. ,。
+Sorcery2.first_black_elf.situationContent.playerLeads.formatStrings.1.0.0.0,You ,你
+Sorcery2.first_black_elf.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0,show no mercy,毫无怜悯地出重手
+Sorcery2.first_black_elf.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1,attack again,再次发起攻击
+Sorcery2.first_black_elf.situationContent.playerLeads.formatStrings.1.0.0.2,. ,。
+Sorcery2.first_black_elf.situationContent.playerLeads.formatStrings.1.1.0.0.cycle.0,You will not die here,你绝不会死在这里
+Sorcery2.first_black_elf.situationContent.playerLeads.formatStrings.1.1.0.0.cycle.1,You strike home again,你的攻击再次命中要害
+Sorcery2.first_black_elf.situationContent.playerLeads.formatStrings.1.1.0.1,. ,。
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.0,Readying,蓄力准备着
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.1,Swinging,猛力挥出
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.1, a ,一记
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.0,heavy,重
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.2.cycle.1,massive,沉
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.4.cycle.0,stroke,劈
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.4.cycle.1,blow,击
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.5,", you leave yourself ",让你
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.cycle.0,off-balance,失去了平衡
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.cycle.1,open,露出了破绽
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.cycle.2,exposed,要害毕露
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.cycle.3,in peril,身陷险境
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.7,.,。
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.1.0.0,With your sword up and back you ,你将长剑高高举向后方，这让你
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.0,are off-balance,失去了平衡
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.1,cannot cover yourself in time,来不及护住自身
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.1.0.2,.,。
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.0,Sweeping,大开大合的横扫
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.1,Cutting,斩切
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.2,Slashing,劈砍
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.3,Pivoting,猛然转身
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.4,Thrusting,挺剑突刺
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.5,Lashing out,猛力抽打
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.cycle.6,Arcing,你划出的弧线
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.0,wide,幅度过大
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.1,low,角度太低
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.2.cycle.2,sideways,偏向一侧
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.3, leaves you ,，这让你
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.0,open,露出了破绽
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.1,unprotected,毫无防备
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.2,undefended,防御空虚
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.cycle.3,vulnerable,暴露出弱点
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.5,.,。
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,lurch forward,猛扑向前
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,strike,发起攻击
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.0,try to ,试图
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.0,slice,切裂
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.1.cycle.1,cut,砍伤
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.2, her from ,她
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.0,the left,，攻其左路
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.1,the right,，攻其右路
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.3.cycle.2,above,，从上方进攻
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2,", but ",，但
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.0,she is ,她
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.0,stronger,力量更大
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1.cycle.1,more determined,更加决绝
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.0,it is ,你的攻势实在
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.0,too weak,太过软弱
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.1.cycle.1,easily overpowered,轻易就被压制了
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.,。
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,", and she ",，而她则向前
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0,dashes,猛冲
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1,leaps,飞跃
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.2,darts,飞窜
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2," forwards, ",，
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0,sword jabbing outwards,长剑向外猛刺
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1,sword flashing,剑锋闪烁寒芒
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.0,", ",，
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.1.cycle.0,scaring you back,吓得你连连后退
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.1.cycle.1,beating you down,将你死死压制
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.1.cycle.2,getting past your sword,突破了你的剑网
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.1.cycle.3,striking home,直击你的要害
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5,.,。
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,", and she ",，而她则向前
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.0,jumps,跳跃
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.1,shimmers,如幻影般闪现
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.2,darts,飞窜
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.3,rushes,猛冲
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2," forwards, ",，
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.0,jabbing with that cruel blade,用那残忍的利刃猛刺
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1,cutting sharply,狠狠地劈下一剑
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4,.,。
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,She ,她
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.sequence.0,darts through the air and ,从半空中飞窜而来，
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2,"lands a slight, stinging jab.",刺出了一记轻巧狠毒的刺击。
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,She ,她
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.sequence.0,"giggles, as she",一边娇笑着，一边
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.sequence.1,"stumbles, even as she",脚下一个踉跄，却依然
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.0,places a quick,以迅雷不及掩耳之势将
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.1,touches a,轻轻将
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4, dagger-point ,匕首的尖端
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.cycle.0,on your skin,抵在你的皮肤上
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.cycle.1,to your neck,贴上你的脖颈
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6,.,。
+Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.2.0,"She nicks you, drawing blood.",她划伤了你，带出一抹血痕。
+Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.0.0.0.0,Then ,紧接着
+Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.0.0.0.2, gets the better of you. ,占据了上风。
+Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.0.1.0.0,"A moment later, ",片刻之后，
+Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.0.1.0.2, has you ,逼得你
+Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.0.1.0.3.cycle.0,diving backwards,向后翻滚躲闪
+Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.0.1.0.3.cycle.1,pinned,动弹不得
+Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.0.1.0.3.cycle.2,on the back foot,步步退让
+Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.0.1.0.4,. ,。
+Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.1.0.0.0,She ,她
+Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.0,"rounds on you, blade flashing",剑锋闪烁寒芒，在你周围打转
+Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.1,bests you again,再次击败了你
+Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.1.0.0.1.cycle.2,keeps coming,攻势连绵不绝
+Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.1.0.0.2,. ,。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.0.0.0,You ,你
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.0,stagger,连连踉跄
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.0.0.1.random.1,tumble,跌跌撞撞
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.0.0.2.random.1,", falling over a chair",，被一把椅子绊倒
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.0.0.2.random.3,", slipping on the matting below",，在脚下的草席上滑了一跤
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.0.0.3,. ,。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.0.0.4.sequence.0,The Black Elf cackles. 'Good of you to entertain us!' she cries.,黑暗精灵发出尖笑。“你这小丑还挺逗人的嘛！”她大叫道。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.1.0.0,You are ,一道
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.0,badly bruised at,骇人的淤青浮现在
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.1.0.1.random.1,bleeding from,止不住的血流涌出于
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.1.0.2, the ,你的
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.0,stomach,腹部
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.1,leg,大腿
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.2,arm,手臂
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.3,chest,胸膛
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.1.0.3.random.4,shoulder,肩膀
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.1.0.4,.,。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.weak.0.0,"You check for blood, but see none.",你检查伤处，却并未见血。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.weak.1.0,A broken bone? Perhaps not this time.,骨头断了吗？看来这次侥幸逃过一劫。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.weak.2.0,"You tumble to your feet, and get painfully up.",你踉跄起身，忍着剧痛站直了身体。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,The wound ,伤口
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0,stings,火辣辣地疼
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1,smarts,刺痛难忍
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.0.0.2, but ,，但是
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.0,doesn't bleed,没有流血
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.0.0.3.cycle.1,closes fast,很快就止血结痂了
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.0.0.4,.,。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.1.0.0,A ,仅仅是些
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.0,scratch,划伤
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.1,graze,擦伤
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.1.0.2,", only.",而已。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.defend.0.0,You are safe.,你安然无恙。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.defend.1.0,The blow does little harm.,这一击并无大碍。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.defend.2.0.0,You ,你
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.defend.2.0.1.cycle.0,grunt,闷哼出声
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.defend.2.0.1.cycle.1,grimace,痛苦地龇牙咧嘴
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.defend.2.0.3.random.0,from the strain,——是用力过猛了
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.defend.2.0.3.random.1,with the effort,——你已经竭尽全力了
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.defend.2.0.4,.,。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,shrieks,发出尖啸
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,screams,发出凄厉的惨叫
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.2,giggles madly,癫狂地咯咯笑
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.3, as blood ,，鲜血
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0.0,leaks onto ,浸透了
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0.1.cycle.0,her shirt,她的衬衣
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0.1.cycle.1,her clothing,她的衣袍
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1,spreads across the straw matting underfoot,在你脚下的草席上蔓延开来
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.5,.,。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, is badly ,已经
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,bruised,伤痕累累
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,winded,气喘吁吁
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.2,bleeding,鲜血淋漓
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.0.0.3,.,。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.0,She ,她
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.0,stumbles back into the wall of the tent,跌跌撞撞地撞上帐篷的墙壁
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.1,trips over into a pile of mattresses and is lost from sight for a moment,被绊倒在一堆床垫里，有一瞬间消失在视线中
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.1.cycle.2,is pushed back by the blow into the brazier,被这一击打退，撞上了火盆
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.2, and ,，随后
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.random.0,crawls away,连滚带爬地逃开
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.random.1,pants for a moment,大口喘息了片刻
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.random.2,spits out a tooth,吐出一颗带血的牙齿
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.3.random.3,curses you,恶狠狠地咒骂着你
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.4, before ,，接着才
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.random.0,getting up,爬起身来
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.random.1,standing again,重新站定
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.5.random.2,rising,支撑起身体
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.6,.,。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.0.cycle.0,You hear a,你听到一声
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.0.cycle.1,Her bones,她的骨头发出了
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.0.cycle.2,There is a,空气中响起一声
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.2.cycle.0,crack,脆响，
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.2.cycle.1,whimper,哀鸣，
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.3, as your ,——你的
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.4.cycle.0,blade,利刃
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.4.cycle.1,stroke,斩击
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.6.cycle.0,hits,正中
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.6.cycle.1,impacts,狠狠砸向
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.6.cycle.2,breaks across,生生砸断了
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.7, her ,她的
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.8.random.0,arm,手臂
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.8.random.1,back,后背
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.8.random.2,leg,大腿
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.9,.,，
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.0,yelps,痛呼一声
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.1,grimaces,面容扭曲
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.2,grunts,闷哼了一声
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.random.3,gasps,倒吸一口凉气
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.random.0,rubs,揉着
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.random.1,squeezes,按着
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.random.2,clutches,紧捂着
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3, her ,她的
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.random.0,arm,手臂
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.random.1,leg,大腿
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.random.2,chest,胸膛
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.random.3,skull,脑袋
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4.random.4,midriff,腹部
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6.random.0,ruefully,，带着无限的懊恼
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6.random.1,in pain,，带着巨大的痛苦
+Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.7,.,。
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,narrows her thin eyes ready for a strong blow,眯起那双细长的眼睛，准备迎接一记重击
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,readies herself,摆好了架势
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2,"moves nearer, making stabbing gestures",逼近过来，不断做出虚晃突刺的动作
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.3,tenses her arm for a strong stabbing blow,绷紧手臂，准备发起致命的突刺
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3,.,。
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,tilts her sword up a little,将剑身微微上扬
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,readies her sword,架起了长剑
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,adjusts her grip,调整了握剑的姿势
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.3,takes a sight-line down the edge of her blade,目光顺着剑刃锋锐的边缘死死锁定你
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3,.,。
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,shifts,挪移身位
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,dodges,闪身躲避
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,steps,迈步
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0,left,向左
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1,right,向右
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.2,back,向后
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.3,up,向前
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.sequence.0,across the hut,，穿行在小屋内
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.sequence.1,between the mattresses,，穿行在床垫之间
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.sequence.2,through the piles of pillows,，穿行在那一堆堆枕头中
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7,.,。
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0.0.cycle.0,leaps,向后跃开
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0.0.cycle.1,drifts,向后飘退
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0.1, a little way back,了一小段距离
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1.0.cycle.0,cowers,瑟缩着身子
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1.0.cycle.1,goes very still,变得如同死一般静止
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1.1,", ",，
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1.2.cycle.0,and quiet,悄无声息
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1.2.cycle.1,hoping perhaps that you can't see her,或许是奢望着你能无视她的存在
+Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3,.,。

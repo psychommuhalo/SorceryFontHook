@@ -1,0 +1,433 @@
+﻿Sorcery2.sprite_pixie.weakeningText.enemyWeak,The Pixie is looked tired from holding the Sprite up in the air.
+Sorcery2.sprite_pixie.weakeningText.playerWeak,These two annoying creatures have managed to hurt you!
+Sorcery2.sprite_pixie.failingText.enemyFailing,'Are you flappin' at all?' demands the Pixie of the Sprite. He is huffing and wheezing now.
+Sorcery2.sprite_pixie.failingText.playerFailing,You are on your last legs. These creatures are wearing you down!
+Sorcery2.sprite_pixie.endText.victorious,"Finally, the Pixie gives up, and collapses to the dust, and the Sprite falls down with him."
+Sorcery2.sprite_pixie.endText.defeated,"The Sprite lands a final punch, just as the Pixie head-butts you in the midriff. You collapse to the dust, quite exhausted by it all…"
+Sorcery2.sprite_pixie.situationContent.opening.plays.playerLines.strong.0.0,You roll up your own sleeves and lay a roundhouse punch at the creature.
+Sorcery2.sprite_pixie.situationContent.opening.plays.playerLines.weak.0.0,"You put up your guard, then strike hard."
+Sorcery2.sprite_pixie.situationContent.opening.plays.playerLines.dodge.0.0,"You dodge to one side, sweeping a kick at the Pixie."
+Sorcery2.sprite_pixie.situationContent.opening.plays.playerLines.defend.0.0,"You dodge back, guard raised."
+Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.strong.0.0.0,", as the Sprite's claws come for your eyes, with surprising viciousness! "
+Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.strong.0.0.1.then,<br>But your own punch sends them both staggering back across the ring.
+Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.weak.0.0.0,", as the Pixie frees one hand to punch you in the ribs. "
+Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.weak.0.0.1.then,You slip past their defences.
+Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.dodge.0.0.0,"The Sprite flaps its wings, and then kicks at your face. "
+Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.dodge.0.0.1.then,Your own blow lands.
+Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.defend.0.0.0,The pair scurry quickly backwards
+Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.defend.0.0.1.then,", just as cautious"
+Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.defend.0.0.1.else,", almost avoiding your blow"
+Sorcery2.sprite_pixie.situationContent.opening.plays.monsterLines.defend.0.0.2,.
+Sorcery2.sprite_pixie.situationContent.opening.formatStrings.0.0.0.0,"The Sprite hops up onto the Pixie's shoulders, and begins to swing punches in the air! "
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0,charge
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1,rush
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.0.0.3," forward, the Sprite's wings "
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0,battering at the air
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1,slashing out!
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.0.cycle.0,Long
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.0.cycle.1,Sharp
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.1, claws 
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.cycle.0,come for
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.cycle.1,slash at
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.3, your 
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.4.cycle.0,eyes
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.4.cycle.1,face
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.1.0.5,!
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.0,The Pixie 
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.1.cycle.0,head-butts
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.1.cycle.1,kicks
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.2, your 
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.3.cycle.0,chest
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.3.cycle.1,leg
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.3.cycle.2,midriff
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.strong.2.0.4,.
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.0,The Pixie 
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.0,paces
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.1.cycle.1,stomps
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.0,forward
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.1,over
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.4,", then "
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.0,kicks
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.1,punches
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.6, at your 
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.0,midriff
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.1,side
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.7.cycle.2,head
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.0.0.8,.
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.1.0.0,The Sprite's wings 
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.1.0.1.cycle.0,flash back and forth in your face
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.1.0.1.cycle.1,flutter and flash
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.1.0.2,.
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.0,The Pixie 
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.1.cycle.0,swings
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.1.cycle.1,throws
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.2, a 
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.3.cycle.0,quick
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.3.cycle.1,hefty
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.4, punch
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.5.sequence.0,", while the Sprite kicks at you"
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.weak.2.0.6,.
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0,The Sprite 
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.0,flutters
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1.cycle.1,flickers
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2, its 
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0,"wings, trying to catch you with their sharp tips"
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1,sharp-tipped wings
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4,.
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.1.0.0,The Pixie 
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.1.0.1.cycle.0,throws a handful of dust at your eyes
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.1.0.1.cycle.1,spits at you as he punches
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.dodge.1.0.2,.
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.0.0.0,The two creatures 
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.0,shuffle back across the ring
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.0.0.1.cycle.1,retreat
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.0.0.2,.
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.1.0.0,The Pixie paces backwards
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.1.0.1.sequence.0,", and the Sprite struggles to keep its balance"
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.1.0.2,.
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.2.0.0,The Sprite covers itself with its wings. 
+Sorcery2.sprite_pixie.situationContent.playerDefends.plays.monsterLines.defend.2.0.1.sequence.0,"'Coward,' hisses the Pixie."
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.0.0.0.0,You 
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0.0,drop your 
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0.1.cycle.0,guard
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0.1.cycle.1,weight
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0.2, down low
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,"crouch, expecting attack"
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.0.0.0.2,. 
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.1.0.0.0,You keep your fists raised
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.1.0.0.1.sequence.0,",expecting to be rushed"
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.1.0.0.1.sequence.1,not liking the look in the Sprite's eyes
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.1.0.0.2,. 
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.2.0.0.0,Your heart is 
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,hammering
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,pounding
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.2.0.0.2,. 
+Sorcery2.sprite_pixie.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0,You stay tense.
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.0,", "
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.0.cycle.0,swinging
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.0.cycle.1,punching
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.2.cycle.0,hard
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.2.cycle.1,quickly
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.2.cycle.2,powerfully
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.3, at
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.0.cycle.0,charge
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.0.cycle.1,rush
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.2.cycle.0,forward at
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.2.cycle.1,towards
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.2, the 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0,Sprite
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1,Pixie
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.strong.0.0.4,.
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.0,", "
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.0,hurling
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.1.cycle.1,swinging
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.2, a 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0,medium punch
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.1,strong blow
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.4, at the 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.0,Sprite
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1,Pixie
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.weak.0.0.6,.
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,A 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,quick kick
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,light jab
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, makes the 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,Sprite
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,Pixie
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.0,stagger and almost fall
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.5.cycle.1,stumble
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.playerLines.dodge.0.0.6,.
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", who has left himself "
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,open
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,vulnerable
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.2,|who tries to 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0,rush you
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1,charge at you
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.4,", but he "
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.0,stumbles
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.1,falls
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.0.0.6,.
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.0,He 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.0,stumbles
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.1.cycle.1,staggers
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.0,sideways
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.3.cycle.1,to one side
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.4,", his own "
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0,attack
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.1,charge
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.6, thrown 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.cycle.0,overcome
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.7.cycle.1,off the one side
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.strong.1.0.8,. 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,The Sprite 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,has its wings wide
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1,is open
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.2,", and the "
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0,punch
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,blow
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.0.cycle.0,lands
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.0.cycle.1,hits
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.1, home
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1,connects
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.0.0.6,.
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.0,The 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.0,fluttering of Sprite's
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.1,open
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.2, wings cannot 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.0,protect
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.1,cover
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.weak.1.0.4, them.
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,They 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.0,hurry
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.1,move
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.1.cycle.2,shift
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.0,backwards
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.cycle.1,away
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0.0,to keep themselves 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0.1.cycle.0,protected
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0.1.cycle.1,covered
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.1,out of your reach
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.0.0.6,.
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.0.cycle.0,Moving
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.0.cycle.1,Shifting
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.cycle.0,backwards quickly
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.2.cycle.1,away
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.3, across the 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.4.cycle.0,dirt
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.4.cycle.1,ring
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.5,", the "
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.cycle.0,pair
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.6.cycle.1,two creatures
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.8.cycle.0,escape
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.8.cycle.1,survive
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.10.cycle.0,most of
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.11, your 
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.12.cycle.0,blow
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.12.cycle.1,attack
+Sorcery2.sprite_pixie.situationContent.playerLeads.plays.monsterLines.defend.1.0.13,.
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0,Loosening your shoulders
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1,Adjusting your stance
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.2,Shifting your weight
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.3,Moving fast
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.1,", "
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.0,you land a blow
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.1,you get the upper hand
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.2.cycle.2,you cause some damage
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.0.0.0.3,. 
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.0,You 
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0,batter them back
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.0.cycle.0,drive
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.0.cycle.1,rush
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.2.cycle.0,towards
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.2.cycle.1,over to
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.3, them once 
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.4.cycle.0,more
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.4.cycle.1,again
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.0.0.2,. 
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.1.0.0,You 
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.1.0.1.cycle.0,best
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.1.0.1.cycle.1,overpower
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.1.0.4, again. 
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.0,You 
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.1.cycle.0,make
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.1.cycle.1,deliver
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.1.cycle.2,perform
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.2, another
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.1,Another
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.2.cycle.0,excellent
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.2.cycle.1,superb
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.2.cycle.2,good
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.4.cycle.0,stroke
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.4.cycle.1,hit
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.4.cycle.2,blow
+Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.5,. 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,You 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,draw
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,pull
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.2, back for a 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,mighty swing
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,strong punch
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,tough attack
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.0.0.4,.
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.0,You are 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.0,off-balance
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.1.cycle.1,exposed
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.2,", "
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.3.cycle.0,fists raised
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.3.cycle.1,arms back
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.strong.1.0.4,.
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,You 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,make a
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, swing.
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.0,You 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.1.cycle.0,"sweep,"
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.1.cycle.1,"kick, aiming"
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.2, to 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.3.cycle.0,knock
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.3.cycle.1,push
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.3.cycle.2,bash
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.4, the 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.5.cycle.0.0,Pixie to the 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.5.cycle.0.1.cycle.0,ground
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.5.cycle.0.1.cycle.1,floor
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.5.cycle.1,Sprite off the Pixie's shoulders
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.weak.1.0.6,.
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,attempt
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,swing
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0,an upper-cut
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1,a quick punch
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,.
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,", but the Sprite's wings "
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.0,"are around you, sharp edges in your flesh"
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.1,are cutting at you
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1.cycle.2,are blinding you so you can't defend against their punches
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2,.
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0,", but Pixie is "
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.0,battering
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1.cycle.1,punching
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2, through 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.0,your attack
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1,past your arms
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4,.
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,", but you "
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.0,stumble
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.1,stagger
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1.cycle.2,tumble
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2,", and the "
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.0,Sprite
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1,Pixie
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.0,swings
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.1,throws
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.cycle.2,chucks
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6, a 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0,heavy
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1,hefty
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.2,tough
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.0,punch
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.1,blow
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10.cycle.0, that knocks you down
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.0.0.11,.
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.0,", but the Pixie "
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.1.cycle.0,bashes
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.1.cycle.1,knocks
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.1.cycle.2,bangs
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.2, into your 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3.cycle.0,stomach
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3.cycle.1,side
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3.cycle.2,lungs
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.sequence.0,", winding you"
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.sequence.1,", making you cough and splutter"
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.4.sequence.2,", knocking the air from your body"
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.weak.1.0.5,.
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0,", but the Pixie "
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.0,catches
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1.cycle.1,grabs
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2, your 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.0,fist
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3.cycle.1,flow
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4,", letting the Sprite "
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.0,knock you down
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1.0,punch you in the 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1.1.cycle.0,head
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5.cycle.1.1.cycle.1,eye
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6,.
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,", but the Pixie "
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.0,dodges
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.1,jumps
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.2,shifts
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.0,sideways
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.1,backwards
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3.cycle.2,away
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4,. The Sprite 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.cycle.0,flies
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5.cycle.1,jumps
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7.cycle.0,over
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7.cycle.1,across
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.8.cycle.0,", kicks you"
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.8.cycle.1, and punches you
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.9,", "
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.10.cycle.0,and
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.10.cycle.1,then
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.12.cycle.0,goes back
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.12.cycle.1,returns
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.13.cycle.0, to the Pixie's shoulders
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.14,.
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.0,", but Sprite's wings "
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.1.cycle.0,take the blow
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.1.cycle.1,cover themselves from the impact
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.2, while Pixie 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.3.cycle.0,kicks
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.3.cycle.1,smacks
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.4, you in the 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.5.cycle.0,leg
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.5.cycle.1,shin
+Sorcery2.sprite_pixie.situationContent.monsterLeads.plays.monsterLines.dodge.2.0.6,.
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.0,"The Pixie tosses a handful of dirt into your eyes, throwing you off-balance."
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1.0,Then 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1.3.cycle.0,charge
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1.3.cycle.1,rush forward
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1.3.cycle.2,are stamping forward across the ring
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1.4,!
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.0.0.cycle.0,keep on at you
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.0.0.cycle.1,don't let up
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.0.0.cycle.2,keep coming
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.0,are 
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.1.cycle.0,working together
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.1.cycle.1,co-ordinating their attacks
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.3.cycle.0,confidently
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.3.cycle.1,well
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.2.cycle.1.3.cycle.2,seamlessly
+Sorcery2.sprite_pixie.situationContent.monsterLeads.formatStrings.1.0.0.3,. 
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0,You have split your lip. Blood dribbles down your chin.
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1,A throbbing lump is growing on the side of your head.
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.0,"You gasp for breath, winded."
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1,The Sprite and Pixie are beaming with pride at their treatment of you.
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.2.0,"'A few more like that,' the Pixie remarks, 'and we'll have "
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.2.1.then,her
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.2.1.else,him
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.2.2," on the dirt, I'd say.'"
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You 
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0,flinch
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1,wince
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.2,gasp
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.dodge.0.0.2, with pain.
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.defend.0.0,You cover yourself well.
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.defend.1.0,You are mostly unharmed.
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.playerLines.defend.2.0,You keep your body covered.
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.0,The Pixie curses to himself.
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.0,<br>The Pixie tugs at the Sprite's leg. 'Do this 
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.1.then,lady
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.1.else,man
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.2," in, won't you?'"
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.weak.0.0.0.sequence.0,<br>'Watch what you're doing!' the Sprite calls to the Pixie.
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.sequence.0,"<br>'Good footwork,' the Sprite says to the Pixie, as the two stumble out of reach."
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.defend.0.0.0.sequence.0,"<br>'That was close,' the Pixie grumbles.<br>'Too close,' the Sprite replies."
+Sorcery2.sprite_pixie.situationContent.damageCaused.plays.monsterLines.defend.0.0.0.sequence.1,"<br>'Let's have no more like that,' the Sprite remarks shrilly."
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.0.0,The Pixie paces at the ground restlessly and adjusts his shoulders.
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.1.0,"The Sprite flaps its wings hard, and jumps from shoulder to shoulder."
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.2.0.0,'Just lamp 
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.2.0.1.then,her
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.2.0.1.else,him
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.2.0.2,!' the Pixie mutters to the Sprite.
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.3.0,The Sprite curses loudly.
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.strong.4.0,The Pixie spits.
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.weak.0.0,"The Pixie braces its back legs, ready to run."
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.weak.1.0,"The Sprite settles its grip on the Pixie's shoulders, ready to swing."
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.weak.2.0,"'Now?' murmurs the Sprite to the Pixie, who nods."
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.weak.3.0.0,"'This time,' the Pixie hisses up to the Sprite, 'try to knock "
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.weak.3.0.1.then,her
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.weak.3.0.1.else,him
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.weak.3.0.2," over. Not out, but over.'"
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0,'
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.then,She's
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.else,He's
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2," no push-over,' the Sprite murmurs. 'We're in trouble.'"
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.dodge.1.0,"The Sprite covers itself with its wings. The Pixie still looks like causing trouble, though."
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.dodge.2.0,"The Pixie is dodging backwards, even though the Sprite looks like it's about to swing."
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.dodge.3.0,"The Sprite is cowering, but the Pixie is coming for you!"
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.defend.0.0,The Pixie is pacing back across the ring.
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.defend.1.0,"The Sprite is gasping for breath. 'Get us out of here,' he mutters to the Pixie below."
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.defend.2.0,"'You need a breather?' the Pixie asks the Sprite, who nods."
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.defend.3.0,The Sprite points desperately backwards.
+Sorcery2.sprite_pixie.situationContent.monstersPlan.plays.monsterLines.defend.4.0,'Drop back!' hisses the Sprite. 'Back!'

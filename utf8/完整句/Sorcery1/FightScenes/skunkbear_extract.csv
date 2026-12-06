@@ -1,0 +1,516 @@
+﻿Sorcery1.skunkbear.weakeningText.enemyWeak,"The Skunkbear emits a new terrible odour: the smell of fear, perhaps?",臭鼬熊散发出了一股前所未有的恶臭：莫非那是恐惧的味道？
+Sorcery1.skunkbear.weakeningText.playerWeak,You find yourself gasping for breath. The foul smell coming off the beast is the stench of the grave!,你感到呼吸困难。这野兽身上散发着坟墓般的恶臭。
+Sorcery1.skunkbear.failingText.enemyFailing,"The Skunkbear staggers backwards into a tree, which bends and almost snaps.",臭鼬熊踉跄后退撞上一棵树，树干被撞得弯曲，险些折断。
+Sorcery1.skunkbear.failingText.playerFailing,Your stomach turns as you see the Skunkbear's claws are red with your blood!,眼见臭鼬熊的利爪染红了你的鲜血，你胃里不禁一阵翻腾！
+Sorcery1.skunkbear.endText.victorious,"Then your sword finds a soft place in the Skunkbear's body. The beast roars and tumbles to the ground, quite dead.",你的剑得手了，刺入了臭鼬熊柔软的部位。那野兽咆哮一声，轰然倒地，死透了。
+Sorcery1.skunkbear.endText.defeated,"You stagger, and the bear, sensing your weakness, stomps over and lifts its tail directly above your face.<br>The smell is excruciating and it fills your being with a foul, rotting stench. That smell is the smell of your death, and the last thing you ever experience…",你步履蹒跚，而那熊察觉到了你的虚弱，重踏而来，将尾巴直接翘到了你脸部的正上方。<br>那气味令人窒息，腐烂的恶臭侵蚀了你的五脏六腑。那是死亡的味道，也是你此生最后的感知……
+Sorcery1.skunkbear.situationContent.opening.plays.playerLines.strong.0.0,Killing it quickly will be your best chance of avoiding losing your last meal. You swing your sword in a mighty arc.,速战速决是你保住刚吃那顿饭的最好办法。你挥剑划出一道强劲的弧线。
+Sorcery1.skunkbear.situationContent.opening.plays.playerLines.weak.0.0,"You thrust your sword out in front of you, hoping to skewer the monster.",你将剑刺向前方，希望能刺穿这怪物。
+Sorcery1.skunkbear.situationContent.opening.plays.playerLines.dodge.0.0,"You sidestep as the creature lumbers forward, then swipe with your sword.",那怪物笨重地逼近时，你侧身闪避，随即挥剑横扫。
+Sorcery1.skunkbear.situationContent.opening.plays.playerLines.defend.0.0,"You drop around a tree, and raise your sword, ready to defend yourself.",你闪身绕过一棵树，举起长剑，准备自卫。
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.strong.0.0.0.then,"Slowly and sour-faced, the monster lumbers forward.",那怪物一脸凶相，缓慢笨重地向前逼近。
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.strong.0.0.0.else.0,"At the last moment, ",就在最后一刻，
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.strong.0.0.0.else.2, charges!,发起了冲锋！
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.then.0,"You drop and chop for its legs, cutting them out from underneath its body ",你俯身猛砍它的双腿，将其斩断
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.then.1.then,. It doesn't seem surprised by the turn of events,。它似乎对这突如其来的变故并不惊讶
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.else,"It takes you by surprise, and wide open",这让你措手不及，弱点尽显
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.strong.0.0.2.then.1,.,。
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0.then,Your attack becomes a hurried defence,你的攻击变成了仓促的防御
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0.else,You brace yourself as it comes down,当它落下时，你做好了承受冲击的准备
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.strong.0.0.2.else.1,.,。
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.weak.0.0.2.then,gives up,的冲势止
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.weak.0.0.2.else,stops,猛然停步
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.weak.0.0.3, a short way away from you and swipes with its enormous paws,在离你仅有几步之遥处，挥动巨爪向你扫来
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.weak.0.0.4.then,", catching you on the side of the skull",，狠狠地击中了你的侧颅
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.weak.0.0.4.else,"You chop it away, drawing thick blood",。你回身斜劈，带出一股浓稠的鲜血
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.weak.0.0.5,.,。
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.dodge.0.0.0,But ,但
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.dodge.0.0.2, is  ,已
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.dodge.0.0.3.then,not interested in a fight,无心恋战
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.dodge.0.0.3.else,cautious,十分谨慎
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.dodge.0.0.4,. It stops and bats with a clawed paw,。它停在原地，用利爪试探着拍击
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.dodge.0.0.5.then,", drawing blood and making you see stars",，抓得你皮开肉绽，眼冒金星
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.dodge.0.0.6.then,", hoping to knock away your blade",，试图击落你手中的利刃
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.dodge.0.0.7,.,。
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.defend.0.0.0,But ,但那
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.defend.0.0.2,",  ",它
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.defend.0.0.3.then,doesn't want to attack,似乎并无进攻之意
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.defend.0.0.3.else,"for all its growling, is afraid of you",尽管低吼不断，实则对你心存畏惧
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.defend.0.0.4,". It rears up and waits, trying to stay out of reach. ",。它挺起身躯，警惕地对峙着，试图保持在你的攻击范围之外。
+Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.defend.0.0.5.then,You wait in the tense silence of the forest.,在这林间剑拔弩张的死寂中，你屏息静候。
+Sorcery1.skunkbear.situationContent.opening.formatStrings.0.0.0.0,The ,这
+Sorcery1.skunkbear.situationContent.opening.formatStrings.0.0.0.1.then,miserable,可悲的
+Sorcery1.skunkbear.situationContent.opening.formatStrings.0.0.0.2," creature has two main weapons - its long claws, and its terrible smell. ",生物主要有两种武器——它的长爪，和它可怕的气味。
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.0,Emitting a  ,散发出一股犹如乱葬岗倾覆在周围一般
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.1.then,miserable,阴惨
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.1.else,terrible,恐怖
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.2," smell like a graveyard had been dumped around you,",的恶臭，
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1,"Moving like lightning,",移动快如闪电，
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2,"Bursting through the leaves,",撞碎层层林叶，
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0,thumps,重步迈向
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1,rushes,猛冲向
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.2,dashes,疾步杀向
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0,forward,正前方
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1,towards you,你身前
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.7,", ",，
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.0,unleashing,宣泄出
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.1.0,attacking with ,在挥动其
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.1.1.cycle.0,claws,利爪
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.1.1.cycle.1,teeth,獠牙
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.1.2, and,发起猛攻的同时，
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.2,hurting you with,以那一阵恶气侵扰着你的感官，
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.cycle.0,a terrible,一阵极其骇人的
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.10.cycle.1,an appalling,一股令人作呕的
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.12.cycle.0,stench,腐臭
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.12.cycle.1,smell,臭气
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.13, as it comes near.,随着其逼近而扑面而来。
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.cycle.0,turns to lift,转身翘起
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.2.cycle.1,twitches,抽动
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.3, its ,它
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.4.cycle.0,gigantic,巨大的
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.4.cycle.1,bushy,蓬松的
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.5," tail, ",尾巴，
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.cycle.0,but you see the smell attack coming and run out of reach into the trees,但你看穿了这招气味攻击，迅速躲进树林
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.6.cycle.1,so you run quickly away,于是你飞快逃离
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.7,", ",，
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.8.cycle.0,gagging on,喉咙里翻腾着
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.8.cycle.1,coughing from,肺里呛咳着
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.9, the ,那股
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.10.cycle.0,smell,气味
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.10.cycle.1,stench,恶臭
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.10.cycle.2,foul smell,污浊的臭气
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.11,.,。
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.1, makes a  ,挥出了一记
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.then.0.cycle.0,lazy,绵软无力
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.then.0.cycle.1,miserable,毫无章法
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0,nasty,阴狠
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.1,vicious,暴戾
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.3," swipe with its claws, but you ",的爪击，但你
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0,duck,敏捷地闪过
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1,stay low,稳稳地伏低
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.5,. You are ,。你
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0,slightly hurt,虽只是皮肉受损
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1,lightly injured,仅受了些轻微创伤
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.7,", ",，
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.cycle.0,and,而且
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.cycle.1,but,但
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.cycle.0,the creature's,这头怪物散发的
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.10.cycle.1,the beast's,这头野兽散发的
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.12.cycle.0,stench,冲天恶臭
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.12.cycle.1,foul smell,刺鼻秽气
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.14.cycle.0,seems to get into the wound and make it worse,似乎正在侵蚀伤口，令其进一步恶化
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.14.cycle.1,makes you gag and splutter,熏得你阵阵作呕，连声咳嗽
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.14.cycle.2,makes the wound sting and smart,刺得那处伤口疼痛难忍
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.15,!,！
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.2.then.0.cycle.0,thumps,沉重拍
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.2.then.0.cycle.1,bashes,轰然砸
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.2.else.0.cycle.0,whips,疾速挥
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.2.else.0.cycle.1,lashes,狠辣扫
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.3," out with its claws, but you leap ",出利爪，你纵身
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.4.cycle.0,aside,向侧方
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.4.cycle.1,back,向后
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.5, - ,闪避——
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.6.sequence.0,but not far enough to avoid the <i>smell</i> that seems to burn your lungs,但这一跃还不够远，那股似乎能烧穿你肺叶的<i>恶臭 </i>依然扑面而来
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.6.sequence.1,but you can't escape the stench,却没能逃脱那股腥臭
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.6.sequence.2,but you can't outrun the foul odour,却没能甩掉那腐烂的余臭
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.6.sequence.3.0.cycle.0,coughing,不住地咳嗽
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.6.sequence.3.0.cycle.1,gagging,只觉得喉头窒息
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.6.sequence.3.1, and ,，
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.6.sequence.3.2.cycle.0,spluttering,咳得喘不过气
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.6.sequence.3.2.cycle.1,almost vomiting,险些呕吐出来
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.7,.,。
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1, stays ,压低身形
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,low,紧贴地面
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,close to the mud,伏在泥浆中
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.2,down,蓄势待发
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3, and ,，
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,tries,试图
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,rushes,猛冲过来
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5, to ,直直地
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.0,ram you,撞向你
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1,knock you down,将你撞翻在地
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7,. Then ,。紧接着
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.cycle.0,the,那条
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8.cycle.1,the beast's,野兽的
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9, tail ,尾巴
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.0,lifts,翘了起来
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.1,goes up,竖了起来
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11,", and you are ",，熏得你
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.12.cycle.0,coughing and choking,咳呛不止
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.12.cycle.1,retching and spluttering,干呕气喘
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.13,!,！
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.2.then,tries to walk right over,试图直接踩过
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.2.else,rushes,猛扑向
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.3, you. ,你。
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.4.sequence.0,"At the last moment,",在这千钧一发之际，
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.4.sequence.1,"Almost too late,",眼看就要来不及了，
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.5," you dive to one side, ",你向侧面猛扑闪避，
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.6.cycle.0,gasping for air,大口喘息
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.6.cycle.1,lungs burning,肺部如火烧般刺痛
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.6.cycle.2,half poisoned by the smell,感觉快被这毒气熏晕了
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.7,.,。
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0,growls and grunts,低吼咆哮
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1,snarls,龇牙咧嘴
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0,around you,，围着你游走
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1,and paces the ground,，在地上焦躁地踱步
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.defend.0.0.5,. ,。
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0,paces,徘徊在
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1,treads,踏行过
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.defend.1.0.3, the clearing ,这片空地
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.sequence.0.0.then,", shoulders slumped",，耸拉着双肩
+Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.defend.1.0.5,.,。
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.then,"Warily, you move into a defensive crouch",你警惕地蹲下身子，摆出防御姿态
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.0,You ,你
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.1.cycle.0,can almost smell,几乎能嗅到
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.1.cycle.1,sense,能感觉到
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.2, the creature ,那生物
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.3.cycle.0,growing enraged,愈发狂暴
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.3.cycle.1,getting angry,怒火中烧
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.3.cycle.2,coming for your blood,嗜血的杀意
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.4,", and ",，于是迅速
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.5.cycle.0,duck,低头闪避
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.5.cycle.1,drop,伏低身子
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.5.cycle.2,move,敏捷移步
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.6, quickly ,，
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.7.cycle.0,behind a tree,躲到树后
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.7.cycle.1,into a crouch,蹲伏在地
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.7.cycle.2,into a guarded stance,摆好架势严阵以待
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.1,. ,。
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.1.0.0.0,You ,你
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,remain,保持
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,stay,继续
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.0,hidden,隐蔽
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.1,low,伏低身体
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.1.0.0.3.cycle.2,covered,寻找掩护
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.1.0.0.4,. ,。
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.0,You ,你
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0,edge,侧步挪向
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1,circle,环绕着
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2,ease,缓步移向
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0,left,左侧
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.1,right,右侧
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.4, around ,绕过
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.1,the creature,这头怪物
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.2,the foul beast,这头恶兽
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.6,", keeping your ",，同时让自己的
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.0,guard,守势
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.1,sword,长剑
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.2,blade,利刃
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.3,defences,防御
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.4,readiness,戒备
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.9.cycle.0,up,提至最高
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.9.cycle.1,high,保持高位
+Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.10,. ,。
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.0,"Rushing forward, ",猛冲向前，
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.1,"Splashing through the mud, ",踏着飞溅的泥水，
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.2,"Screaming, ",在一声嘶吼中，
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.strong.0.0.1, you ,你
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.0,charge,冲锋
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.1,race,疾奔
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.strong.0.0.2.cycle.2,rush,猛冲
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.0,at,向
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.strong.0.0.4.cycle.1,into,撞向
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.strong.0.0.7,.,。
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.0,Standing firm,你站稳脚跟
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.1,Dropping your weight,你沉下重心
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.2,Back against a tree,你背靠树干
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.weak.0.0.1,", you ",，朝
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.0,swing,挥出
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.1,chop,劈出
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.2,deliver,使出
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.weak.0.0.3, a mighty ,了一记
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.0,blow at,势如破竹的重击，袭向
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.1,stroke against,势大力沉的斩击，劈向
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.2,swing at,力逾万钧的挥砍，扫向
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.weak.0.0.7,.,。
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.0,Sidestepping,你侧步滑开
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.1,Feinting left,你向左虚晃一枪
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.0.cycle.2,Quick as a flash,你快如闪电
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.1,", you ",，挥剑
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.0,slash out,斩
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.1,slice,削
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.2.cycle.2,slash,划
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.3, at ,向
+Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.5,.,。
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", ",，正
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.random.0,catching,截住那
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.random.1,meeting,迎上那
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.random.2,engaging,装上那
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.4, as it  ,，此时它
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.then.0.cycle.0,tries a bold attack,贸然发起进攻
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.then.0.cycle.1,swats at you miserably,凄惨地胡乱挥舞
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.else.0.random.0,rears up,直立身躯
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.else.0.random.1,turns about to lift its tail,刚转身欲翘起尾巴
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.else.0.random.2,"roars, about to attack",正咆哮着准备扑击
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.else.0.random.3,lifts its forearms,刚抬起前臂
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.6,! ,！
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.0,You plunge your ,你将
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.1.cycle.0,sword,长剑
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.1.cycle.1,blade,利刃
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.2, deep into its thick skin,深深刺入了它厚实的皮肉
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.0,Your ,你的
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.1.cycle.0,sword,剑
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.1.cycle.1,weapon,武器
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.2, cuts deep,砍出一道深可见骨的伤口
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.2.0,You feel the blade sink into ,你感到利刃没入
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.2.2, fur,的毛皮之中
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.8,.,。
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", ",，
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.0,just as,就在
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.1.cycle.1,at the same moment as,恰在
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.then.0.cycle.0,tries to crush,试图碾碎
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.then.0.cycle.1,reaches out to squash,伸手欲拍扁
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.else.0.random.0,comes for,扑向
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.else.0.random.1,charges,冲向
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.else.0.random.2,tries to rush,试图撞向
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.else.0.random.3,rears to attack,直立起身子攻击
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.6, you! ,你之时！
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.0,You cut its attack down,你瓦解了它的攻势
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.1,You cut it deep,你将它重重砍伤
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.2,You catch it exposed,你抓住了它的破绽
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.3,You sink your blade into it,你一剑刺入它的身体
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.7.cycle.4,You make it bleed,你让它血溅当场
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.8,.,。
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0,", catching ",，在
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2, a ,身上
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.0,light blow,造成不痛不痒的击打
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.cycle.1,passing cut,顺势留下一道划痕
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4,.,。
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.0,", ",，
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.1.cycle.0,slipping,趁隙递出
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.1.cycle.1,landing,顺势递入
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.2, a light ,一记轻灵的
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.0,blow,打击
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.1,jab,突刺
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.4, past ,，避开了
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.6, massive paws.,那双厚重的巨掌
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,", but ",，但
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.2, has ,已
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.then.0.cycle.0,predicted,预判
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.then.0.cycle.1,assumed,料定
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.else.0.cycle.0,read,看穿
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.else.0.cycle.1,guessed,猜到
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.4, your ,了你的
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.0,intention,意图
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.1,move,动作
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.cycle.2,attack,攻击
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.6, and ,，
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.0,drops in a crouch,伏低身形
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.1,raises its claws to protect itself,举起利爪护身
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.7.cycle.2,whips out defensively with its tail,猛甩尾巴防御
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.8,.,。
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.0,", but ",，但
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.0,knocks,猛地撞击
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.1,bats,横向挥击
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.2,pushes,发力推拒
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.4, you ,，将你震向
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.5.cycle.0,aside,一侧
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.5.cycle.1,back into the mud,泥泞深处
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.5.cycle.2,away,远处
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.6, with ,，这势头皆是出自
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.7.cycle.0,a paw,它的一只巨爪
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.7.cycle.1,its tail,它的长尾
+Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.8,.,。
+Sorcery1.skunkbear.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0.0.then,You attack the creature.,你攻击这生物。
+Sorcery1.skunkbear.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0.0.else,You risk an attack.,你冒险发动了进攻。
+Sorcery1.skunkbear.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1,The smell is getting worse.,臭气愈发浓烈了。
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.0,"For a moment, you think the creature will have your head in a single swipe!",有一瞬间，你觉得这生物一巴掌就能把你的脑袋拍下来！
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0,"You almost drop your sword. If you had, it would have meant certain death.",你差点让长剑脱手。如果掉了，那就意味着必死无疑。
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.playerLines.weak.1.0.0.sequence.0,"You struggle to regain your balance, but not until you have been badly wounded.",你勉强恢复了平衡，但这番破绽已让你身受重伤。
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.playerLines.weak.2.0.0.sequence.0,Your own attack is forgotten as you try regain your balance.,你极力想要恢复平衡，刚才的攻势早已抛诸脑后。
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You ,你
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.0,defend yourself as best you can,竭尽全力防御
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.1,dodge behind a tree and cover your nose from the stench,躲到树后，掩鼻抵御那股恶臭
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.0,"roll across the mud, away from ",在泥浆中翻滚，远离那
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2,.,。
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.0,whips out,猛挥
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.1,lashes out,猛抽
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.2,gouges out,撕抓
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.cycle.3,charges,冲锋向前，亮出
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3, with its ,它的
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0,savage claws,凶残利爪
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1,gnashing teeth,森森獠牙
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.sequence.0,", and from somewhere it issues a foul cloud of stinking gas that makes you gag and choke",，并不知从哪儿喷出一股让你窒息作呕的恶臭毒气
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7,.,。
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,charges,发起冲锋
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,rushes forward,向前猛冲
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.2,stomps towards you,向你重踏而来
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3,", and ",，随即
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.0,leaps,纵身一跃
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.1,bounds,腾空跳起
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.2,jumps,猛地一跳
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.random.3,squeals,尖叫着扑来
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5,", ",，
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.then,and you are spared by your reflexes.,亏得你反应敏捷，才幸免于难。
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.else.0,and it is on you,它已扑到了你身上
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.else.1.sequence.0,", claws and fur and teeth and terrible smell.",，利爪、毛皮、獠牙，还有那可怕的恶臭，瞬间将你淹没。
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0,scurries across the clearing,疾窜过空地
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1,rushes past you,从你身边冲过
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3,", knocking ",，
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.0,you ,把你
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.1.cycle.0,over,撞翻
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.1.cycle.1,down,撞倒
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.1,into you,猛地撞在你身上
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5,.,。
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0,A quick lash with its ,迅疾如风的一记抽击，出自它的
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.0,tail,长尾
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1.cycle.1,front paws,前爪
+Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2,.,。
+Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.0,Then you ,紧接着你
+Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.1.cycle.0,make a mistake,一时失手
+Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.1.cycle.1,mis-step,脚步踉跄
+Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2,", ",，
+Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.0,and leave yourself open,露出了破绽
+Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.1,and invite disaster,从而招致了灾祸
+Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.2.0,and ,而
+Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.2.3.then.0,is ,已
+Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.2.3.then.1.cycle.0,looming over you like a dark cloud,像乌云般压了上来
+Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.2.3.then.1.cycle.1,there,杀到近前
+Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.2.3.else,is on you,扑在你身上
+Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.4,.,。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0,"Adding insult to injury, the Skunkbear turns its back on you and lifts its terrible tail. A gushing smell of fetid sewers covers you like a cloud and it is all you can do not to vomit.",雪上加霜的是，臭鼬熊转过身去，翘起了它那可怕的尾巴。一股仿佛腐烂下水道般的恶臭如乌云般将你笼罩，你强忍着才没吐出来。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.0,The ,这只
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.random.0,smelly,浑身恶臭的
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.random.1,foul-smelling,臭气熏天的
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.1.random.2,rancid,令人作呕的
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.3.random.0,creature,生物
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.3.random.1,monster,怪物
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.3.random.2,Skunkbear,臭鼬熊
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.4, has ,已经
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.5.random.0,wounded,弄伤了
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.5.random.1,injured,击伤了
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.5.random.2,weakened,削弱了
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.6, you.,你。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0,Blood ,鲜血
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0,trickles,流淌
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.1,drips,滴落
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.2,oozes,渗出
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.0,"over the hilt of your sword, making it slippery",，流过剑柄，让那剑柄变得滑腻
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.1,into your boots,，流进你的靴子
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.2,from the cuts on your arms,，顺着你手臂上的伤口流出
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.weak.0.0.3.random.3,to the earth below,，滴落在脚下的土地上
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.weak.0.0.4,.,。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.0.random.0,A few more cuts,再挨上几记
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.0.random.1,More punishment,再遭受
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.1, like that ,这样的攻击
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.2.cycle.0.0,will ,就会
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.2.cycle.0.1.random.0,kill you,要了你的命
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.2.cycle.0.1.random.1,finish you,彻底了结你
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.2.cycle.1,and the bear will crush you,，臭鼬熊就会将你粉身碎骨
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.3,.,。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.else.0.cycle.0,You shrug off the pain.,你对疼痛置若罔闻。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.else.0.cycle.1,You keep the creature ready in your sights.,你死死盯着这只野兽。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.else.0.cycle.2,The Skunkbear growls and rears its claws!,臭鼬熊咆哮着亮出利爪！
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0.0,"For a moment, ",有一瞬间，
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0.2," is close enough that the terrible smell that hovers around it fills your nostrils. You retch, almost staggering.",离你极近，缭绕在它周围的可怕恶臭直钻你的鼻孔。你一阵干呕，险些站立不稳。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1.0,You ,你
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1.1.cycle.0,swing your arm,挥舞手臂
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1.1.cycle.1,adjust your grip,调整握姿
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1.2, and ,，
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1.3.cycle.0,refresh your stance,重整架势
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1.3.cycle.1,shift your weight,转移重心
+Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1.4,.,。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.strong.0.0.1, stomps and staggers: it can barely stand.,步履蹒跚，它快站不住了。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.strong.1.0.1, is wheezing as it breathes.,呼吸急促，喘着粗气。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.strong.2.0.0,You have cut a deep wound in ,你在
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.strong.2.0.2, side.,的侧腹砍出了一道深可见骨的伤口。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.strong.3.0.0,Blood is now coursing freely through ,鲜血正顺着
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.strong.3.0.2, fur.,的毛皮肆意流淌。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, fur is thick with blood and scratches.,的毛皮上满是血污和伤痕。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.weak.1.0.1, has lost a claw and limps as it moves.,断了一爪，走起路来一瘸一拐。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.weak.2.0.0,The tip of ,那
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.weak.2.0.2, tail is no longer attached.,的尾尖被削掉了。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.weak.3.0.1, growls in  ,发出
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.weak.3.0.2.then,dire,凄厉的
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.weak.3.0.2.else,fearsome,可怖的
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.weak.3.0.3, pain.,痛吼。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1, looks ,看起来
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.0,furious,暴跳如雷
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2.cycle.1,enraged,狂怒不已
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3,.,。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1, black-and-white fur stands up on end.,黑白相间的毛发根根竖起。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.0,grunts,咕哝着
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.cycle.1,squeaks,尖叫着
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.3, as it ,，同时
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.random.0,pushes you away,把你推开
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.random.1,paces from you,踱步远离
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.random.2,lumbers back,笨重地后退
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.5,.,。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.0,You ,你
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.0,nick,划伤了
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.1,graze,擦伤了
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.2,slash,砍中了
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.2, the creature's ,那生物的
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.3.cycle.0,hide,皮肉
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.3.cycle.1,fur,毛皮
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.4,.,。
+Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.2.0.1," is weakening, little by little.",正一点点虚弱下去。
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.then.0.cycle.0,moans and whines,呻吟哀鸣
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.then.0.cycle.1,groans and growls,低吼呻吟
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.then.0.cycle.2,snuffles and complains,哼哼唧唧
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.else.0.cycle.0,squeaks and snuffles,尖叫着哼哧作响
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.else.0.cycle.1,growls and grunts,低吼咆哮
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.else.0.cycle.2,hisses and spits,发出嘶嘶的威慑声
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.else.0.cycle.3,squeaks and growls,尖叫咆哮
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3,", ",，
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0,standing,直立
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1,rearing,站
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5, up ,了起来，
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.0,onto its hind legs!,以后肢支撑着地面！
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.1,showing its full height!,展示出它的全高！
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.cycle.2,towering over you!,居高临下地俯视着你！
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.0,beats,猛力拍打着
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.random.1,wallops,重重抽击着
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0.0,the air with its ,周遭的虚空，抡起那条
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0.1.random.0,thick,粗壮的
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0.1.random.1,furry,长满密毛的
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0.1.random.2,heavy,沉重的
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0.2, tail,尾巴
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.1.0,a nearby ,近旁的
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.1.1.random.0,tree,林木
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.1.1.random.1,trunk,树干
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.1.2, with its tail. ,，挥动长尾发力横扫。
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.1.3.sequence.0,Pine-needles rain around from above,松针如雨般从上方簌簌落下
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5,.,。
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.random.0,wraps,将尾巴层层缠绕
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.random.1,works,盘弄着尾巴
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.random.2,curls,将尾巴蜷曲起来
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.2.random.3,bunches up,将尾巴攒聚在一起
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.3, its tail ,，
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.4.random.0,tightly,紧紧地
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.5, around ,围在了
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.6.random.0,itself,它自己身上
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.6.random.1,its furry body,它那长满密毛的躯体上
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.7,.,。
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,drops to all fours,四肢着地
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,drops its weight,沉下身体
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2,lowers itself to the ground,伏在地上
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.3,drops its nose to the mud,把鼻子凑近泥土
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3, and ,，
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0,roars,发出一声狂吼
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1,growls,低吼着
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.2,grumbles,沉闷地低鸣着
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.3,grunts,闷哼一声
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.4,snuffles,喘着粗气
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.then.0.cycle.0,moodily,，显得阴郁躁动
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.then.0.cycle.1,weakly,，透着几分虚弱
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6.then.0.cycle.2,feebly,，显得软弱无力
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7,.,。
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.then.0.random.0,Clearly,显然
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.then.0.random.1,Evidently,显而易见
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.then.2.cycle.0.0,afraid ,它畏惧了
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.then.2.cycle.0.1.cycle.0,of you,你
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.then.2.cycle.1,intimidated,它受到震慑
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.then.2.cycle.2,scared,它心存恐惧
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.then.3,", ",，
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3.cycle.0,rears,昂起上身
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3.cycle.1,stumbles,身形踉跄地
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3.cycle.2,edges,小心翼翼地
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3.cycle.3,shuffles,拖着碎步
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5.cycle.0,back,向后退避
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5.cycle.1,away,拉开距离
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5.cycle.2,towards the tree-line,往林木深处退去
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.0,", claws raised",，亮出利爪
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.1,", tail whipped high",，长尾猛地高竖
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.2,", tail up",，翘起了尾巴
+Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.7,.,。

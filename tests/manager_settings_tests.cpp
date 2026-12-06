@@ -1,0 +1,167 @@
+#define WIN32_LEAN_AND_MEAN
+#include "sfh/manager_settings.h"
+#include "sfh/launcher_policy.h"
+#include "sfh/install_transaction.h"
+#include "test_framework.h"
+
+#include <filesystem>
+#include <fstream>
+#include <limits>
+
+namespace sfh::launcher {
+namespace {
+namespace fs = std::filesystem;
+
+struct SettingsGame {
+    fs::path root = fs::temp_directory_path() / (L"sfh-settings-" + std::to_wstring(GetCurrentProcessId()) +
+        L"-" + std::to_wstring(GetTickCount64()));
+    fs::path hook = root / L"SorceryFontHook";
+    fs::path player = hook / L"mods/SorceryFontHook.ini";
+    fs::path packaged = hook / L"defaults/mods/SorceryFontHook.ini";
+    fs::path legacy = hook / L"startup-language.ini";
+    ManagerSettings settings;
+    std::wstring error;
+
+    SettingsGame() { SFH_REQUIRE(fs::create_directory(root)); }
+    ~SettingsGame() { fs::remove_all(root); }
+    bool load() { return load_manager_settings(root.wstring(), settings, error); }
+    bool save() { return save_manager_settings(root.wstring(), settings, error); }
+};
+
+void put(const fs::path& path, const std::string& text) {
+    fs::create_directories(path.parent_path());
+    std::ofstream output(path, std::ios::binary);
+    SFH_REQUIRE(output.write(text.data(), text.size()).flush());
+}
+
+std::string contents(const fs::path& path) {
+    std::ifstream input(path, std::ios::binary);
+    SFH_REQUIRE(input);
+    return {std::istreambuf_iterator<char>(input), {}};
+}
+
+const std::string original = "[language]\r\nshow_selector=on\r\n; 默认按钮\r\nselector_default=original\r\nprofile=original";
+}
+
+SFH_TEST(manager_settings_package_then_installer_then_player) {
+    SettingsGame game;
+    const auto release = fs::path(__FILEW__).parent_path().parent_path() / L"config/SorceryFontHook.release.ini";
+    const auto defaults = contents(release);
+    put(game.packaged, defaults);
+    SFH_REQUIRE(game.load() && game.error.empty());
+    SFH_REQUIRE(game.settings.font_scale == 1.15f && game.settings.map_label_scale == 1.5f &&
+                game.settings.font_rendering == L"auto" && game.settings.language == L"zh-CN");
+    SFH_REQUIRE(!game.save() && !game.error.empty() && !fs::exists(game.player.parent_path()));
+    SFH_REQUIRE(contents(game.packaged) == defaults);
+
+    put(game.legacy, original);
+    SFH_REQUIRE(game.load() && game.settings.language == L"original");
+    const auto prepared = installer::prepare_user_config_artifact({game.root.wstring(), {}, game.hook.wstring(), {}});
+    SFH_REQUIRE(prepared.ok && prepared.artifact);
+    SFH_REQUIRE(installer::commit_installation_generation(game.root.wstring(), {*prepared.artifact}).ok);
+    const auto installed = contents(game.player);
+    SFH_REQUIRE(game.load() && game.settings.language == L"original");
+    SFH_REQUIRE(game.save() && contents(game.player) == installed);
+    game.settings = {0.5f, 3.0f, L"bitmap", L"zh-CN"};
+    SFH_REQUIRE(game.save() && game.load());
+    SFH_REQUIRE(game.settings.font_scale == 0.5f && game.settings.map_label_scale == 3 &&
+                game.settings.font_rendering == L"bitmap" && game.settings.language == L"zh-CN");
+    auto expected = installed;
+    for (const auto& [before, after] : std::initializer_list<std::pair<std::string, std::string>>{
+        {"font_scale=1.15", "font_scale=0.5"}, {"map_label_scale=1.5", "map_label_scale=3"},
+        {"font_rendering=auto", "font_rendering=bitmap"}, {"profile=original", "profile=zh-CN"}})
+        expected.replace(expected.find(before), before.size(), after);
+    SFH_REQUIRE(contents(game.player) == expected && contents(game.packaged) == defaults && contents(game.legacy) == original);
+}
+
+SFH_TEST(manager_settings_repair_gbk_and_invalid_owned_values) {
+    SettingsGame game;
+    const std::string tail = "[general]\r\n  font_scale \t=NaN  \r\nmap_label_scale=3.01\r\nfont_rendering=blur\r\n"
+        "[language]\r\nprofile=zh\r\nprofile=original\r\nshow_selector=on\r\nselector_default=original";
+    const std::string gbk = "; \xD6\xD0\xCE\xC4\r\n" + tail;
+    put(game.player, gbk);
+    put(game.legacy, original);
+    SFH_REQUIRE(game.load() && contents(game.player) == gbk);
+    SFH_REQUIRE(game.settings.font_scale == 1 && game.settings.map_label_scale == 1 &&
+                game.settings.font_rendering == L"auto" && game.settings.language == L"zh-CN");
+    SFH_REQUIRE(game.save());
+    const auto saved = contents(game.player);
+    SFH_REQUIRE(saved == "; 中文\r\n[general]\r\n  font_scale \t=1  \r\nmap_label_scale=1\r\nfont_rendering=auto\r\n"
+                         "[language]\r\nprofile=zh-CN\r\nshow_selector=on\r\nselector_default=original");
+    SFH_REQUIRE(ParseStartupLanguageConfig(saved, true).ok && contents(game.legacy) == original);
+}
+
+SFH_TEST(manager_settings_upgrade_fills_only_missing_map_scale) {
+    SettingsGame game;
+    put(game.packaged, "[general]\r\nfont_scale=1.15\r\nmap_label_scale=1.5\r\n");
+    put(game.player, "[general]\r\nfont_scale=0.9\r\n");
+    const auto prepared = installer::prepare_user_config_artifact({game.root.wstring(), {}, game.hook.wstring(), {}});
+    SFH_REQUIRE(prepared.ok && prepared.artifact);
+    SFH_REQUIRE(installer::commit_installation_generation(game.root.wstring(), {*prepared.artifact}).ok);
+    SFH_REQUIRE(contents(game.player) == "[general]\r\nmap_label_scale=1.5\r\nfont_scale=0.9\r\n");
+}
+
+SFH_TEST(manager_settings_recover_installed_legacy_gbk_section) {
+    SettingsGame game;
+    const auto release = fs::path(__FILEW__).parent_path().parent_path() / L"config/SorceryFontHook.release.ini";
+    const auto defaults = contents(release);
+    put(game.packaged, defaults);
+    const std::string gbk = "[language]\r\n; \xD6\xD0\xCE\xC4\r\nshow_selector=on\r\nselector_default=zh-CN\r\nprofile=original\r\n";
+    put(game.legacy, gbk);
+    const auto prepared = installer::prepare_user_config_artifact({game.root.wstring(), {}, game.hook.wstring(), {}});
+    SFH_REQUIRE(prepared.ok && prepared.artifact);
+    SFH_REQUIRE(installer::commit_installation_generation(game.root.wstring(), {*prepared.artifact}).ok);
+    const auto merged = contents(game.player);
+    SFH_REQUIRE(game.load() && game.settings.language == L"original" && game.save());
+    auto expected = merged;
+    expected.replace(expected.find("\xD6\xD0\xCE\xC4"), 4, "中文");
+    SFH_REQUIRE(contents(game.player) == expected && ParseStartupLanguageConfig(expected, true).ok);
+    SFH_REQUIRE(contents(game.packaged) == defaults && contents(game.legacy) == gbk);
+}
+
+SFH_TEST(manager_settings_legacy_owner_priority_and_bom) {
+    SettingsGame game;
+    put(game.hook / L"defaults/startup-language.ini", original);
+    SFH_REQUIRE(game.load() && game.settings.language == L"original");
+    const std::string packaged = "[general]\nfont_scale=1.8\n[language]\nprofile=zh-CN\n";
+    put(game.packaged, packaged);
+    SFH_REQUIRE(game.load() && game.settings.language == L"zh-CN" && game.settings.font_scale == 1.8f);
+    const std::string player = "\xEF\xBB\xBF[general]\r\nfont_scale=1.50\r\n[fonts]\r\nfont_scale=alias\r\n# 注释";
+    put(game.player, player);
+    put(game.legacy, original);
+    SFH_REQUIRE(game.load() && game.settings.language == L"original" && game.settings.font_scale == 1.5f);
+    game.settings.language = L"zh-CN";
+    SFH_REQUIRE(game.save());
+    const auto saved = contents(game.player);
+    SFH_REQUIRE(saved.starts_with("\xEF\xBB\xBF[general]\r\nfont_scale=1.50\r\n"));
+    SFH_REQUIRE(saved.find("[fonts]\r\nfont_scale=alias\r\n# 注释\r\n[language]") != saved.npos);
+    SFH_REQUIRE(saved.find("; 默认按钮\r\nselector_default=original") != saved.npos);
+    const auto parsed = ParseStartupLanguageConfig(saved, true);
+    SFH_REQUIRE(parsed.ok && parsed.config.profile == StartupProfileChoice::zh_cn && parsed.config.show_selector);
+    SFH_REQUIRE(contents(game.legacy) == original && contents(game.packaged) == packaged);
+    SFH_REQUIRE(game.load() && game.settings.language == L"zh-CN");
+}
+
+SFH_TEST(manager_settings_rejected_inputs_and_locked_target_preserve_files) {
+    SettingsGame game;
+    const std::string before = "[general]\nfont_scale=1\n";
+    put(game.player, before);
+    for (const auto& bad : {ManagerSettings{0.49f}, ManagerSettings{2.01f}, ManagerSettings{1, 3.01f},
+            ManagerSettings{1, std::numeric_limits<float>::infinity()}, ManagerSettings{std::numeric_limits<float>::quiet_NaN()},
+            ManagerSettings{1, 1, L"sdf"}, ManagerSettings{1, 1, L"auto", L"zh"}}) {
+        game.settings = bad;
+        SFH_REQUIRE(!game.save() && !game.error.empty() && contents(game.player) == before);
+    }
+    game.settings = {2.0f, 0.5f};
+    const HANDLE locked = CreateFileW(game.player.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
+    SFH_REQUIRE(locked != INVALID_HANDLE_VALUE);
+    SFH_REQUIRE(!game.save() && !game.error.empty());
+    CloseHandle(locked);
+    SFH_REQUIRE(contents(game.player) == before && std::distance(fs::directory_iterator(game.player.parent_path()), {}) == 1);
+    SFH_REQUIRE(game.save() && game.error.empty() && game.load() && game.settings.font_scale == 2 && game.settings.map_label_scale == 0.5f);
+    for (const auto& damaged : {std::string("\xff\xfe[\0", 4), std::string(65537, ';')}) {
+        put(game.player, damaged);
+        SFH_REQUIRE(!game.load() && !game.save() && contents(game.player) == damaged);
+    }
+}
+}

@@ -1,0 +1,469 @@
+﻿Sorcery2.temple_snake.weakeningText.enemyWeak,The Snake lashes out wildly in its agony.
+Sorcery2.temple_snake.weakeningText.playerWeak,The Snake has you backed up against the Temple wall.
+Sorcery2.temple_snake.failingText.enemyFailing,"The Snake is moving more slowly now, and is all but defeated."
+Sorcery2.temple_snake.failingText.playerFailing,Your vision is blurred and your sword feels almost too heavy to wield in your hands.
+Sorcery2.temple_snake.endText.victorious,"With a weird scream that echoes round the cold stone, the Snake dies, its head crashing to the floor."
+Sorcery2.temple_snake.endText.defeated,"You stagger and fall. The last thing you feel are two tiny teeth, biting neatly into your neck…"
+Sorcery2.temple_snake.situationContent.opening.plays.playerLines.strong.0.0,"You swing out wildly, hoping to chop it in two."
+Sorcery2.temple_snake.situationContent.opening.plays.playerLines.weak.0.0.0,You slash out at 
+Sorcery2.temple_snake.situationContent.opening.plays.playerLines.weak.0.0.2,", hoping to sever its head."
+Sorcery2.temple_snake.situationContent.opening.plays.playerLines.dodge.0.0,"You keep your guard high, stabbing out."
+Sorcery2.temple_snake.situationContent.opening.plays.playerLines.defend.0.0,"You drop into a defensive crouch, stepping well back."
+Sorcery2.temple_snake.situationContent.opening.plays.monsterLines.strong.0.0.0,", as "
+Sorcery2.temple_snake.situationContent.opening.plays.monsterLines.strong.0.0.3.then,also
+Sorcery2.temple_snake.situationContent.opening.plays.monsterLines.strong.0.0.4, shoots forward
+Sorcery2.temple_snake.situationContent.opening.plays.monsterLines.strong.0.0.5.then,", sinking its fangs into your arm"
+Sorcery2.temple_snake.situationContent.opening.plays.monsterLines.strong.0.0.6,.
+Sorcery2.temple_snake.situationContent.opening.plays.monsterLines.weak.0.0.0,", as "
+Sorcery2.temple_snake.situationContent.opening.plays.monsterLines.weak.0.0.2, darts forward with its razor-sharp fangs
+Sorcery2.temple_snake.situationContent.opening.plays.monsterLines.weak.0.0.3.then,", which sink into your leg"
+Sorcery2.temple_snake.situationContent.opening.plays.monsterLines.weak.0.0.4,.
+Sorcery2.temple_snake.situationContent.opening.plays.monsterLines.dodge.0.0.0,", as "
+Sorcery2.temple_snake.situationContent.opening.plays.monsterLines.dodge.0.0.2," curls back, lashing out with its tail."
+Sorcery2.temple_snake.situationContent.opening.plays.monsterLines.defend.0.0.0,", as "
+Sorcery2.temple_snake.situationContent.opening.plays.monsterLines.defend.0.0.2," slivers away around a pillar, out of reach."
+Sorcery2.temple_snake.situationContent.opening.formatStrings.0.0.0.1, snaps and hisses at the air between you. 
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0,strikes!
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1,whips out with its tail.
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.strong.0.0.3, You 
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0,desperately defend yourself
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1,leap out of the way
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.sequence.0.0.then,against its poison-soaked fangs
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.strong.0.0.6,. 
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0,slithers
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1,screams
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.2,dives
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.0,between the pillars
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.1,over the stones
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.cycle.2,towards you
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.5,", but you "
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.0.cycle.0,repel it
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.0.cycle.1,knock it aside
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.1, with your 
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.2.cycle.0,blade
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.2.cycle.1,sword
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.0,dodge quickly 
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.1.cycle.0,to one side
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.1.cycle.1,back
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.weak.0.0.7,.
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1, tries to 
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0,knock you over
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1,swipe
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3, you with its 
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.0,thick neck
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4.cycle.1,vicious tail
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5,", but you "
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.0,duck
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6.cycle.1,step quickly aside
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7,.
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.0,coils around
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.cycle.1,circles
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.defend.0.0.3," you, "
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0,hissing
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1,threatening you
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.defend.0.0.5, but not 
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.cycle.0,connecting
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.cycle.1,landing a blow
+Sorcery2.temple_snake.situationContent.playerDefends.plays.monsterLines.defend.0.0.7,.
+Sorcery2.temple_snake.situationContent.playerDefends.formatStrings.0.0.0.0,You 
+Sorcery2.temple_snake.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.0,drop into a crouch
+Sorcery2.temple_snake.situationContent.playerDefends.formatStrings.0.0.0.1.cycle.1,fall back
+Sorcery2.temple_snake.situationContent.playerDefends.formatStrings.0.0.0.2,.  
+Sorcery2.temple_snake.situationContent.playerDefends.formatStrings.1.0.0.0,You stay 
+Sorcery2.temple_snake.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.0,low
+Sorcery2.temple_snake.situationContent.playerDefends.formatStrings.1.0.0.1.cycle.1,crouched
+Sorcery2.temple_snake.situationContent.playerDefends.formatStrings.1.0.0.2,.  
+Sorcery2.temple_snake.situationContent.playerDefends.formatStrings.2.0.0.0,You keep up your guard.  
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.0.0.0,You 
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,cleave
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,split
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.0.0.2, the air with your 
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0,sword
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.1,blade
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.2,sword-stroke
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.0.0.4,.
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.1.0.0,You 
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.0,bring
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.1,ram
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.1.0.1.cycle.2,drive
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.1.0.2, your blade 
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.0,in heavily
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.1,forwards
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.1.0.3.cycle.2,deep
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.1.0.4.sequence.0,", drawing sparks from the stones below"
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.strong.1.0.5,.
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.0,Launching off your heels
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.weak.0.0.0.cycle.1,Risking your weight
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.weak.0.0.1,", you "
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.0,lunge for the beast's neck!
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.weak.0.0.2.cycle.1,thrust forward.
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.0,Swinging up
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.weak.1.0.0.cycle.1,Carving up
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.weak.1.0.1, from a low 
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.weak.1.0.2.cycle.0,crouch
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.weak.1.0.2.cycle.1,grip
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.weak.1.0.3,", you aim to sever "
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.weak.1.0.5, head!
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,You cut a 
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.0,side
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.cycle.1,sideways
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.0,blow
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.1,strike
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.cycle.2,swipe
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.dodge.0.0.4,.
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.dodge.1.0.0,"With the point of your blade, you aim to skewer "
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.dodge.1.0.3.sequence.0,to the very stones
+Sorcery2.temple_snake.situationContent.playerLeads.plays.playerLines.dodge.1.0.4,.
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.strong.0.0.0,", "
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.0,cutting
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.1,slicing deep
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.strong.0.0.1.cycle.2,blade slipping
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.strong.0.0.2, into the 
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.0,soft flesh
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.1,unguarded
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.strong.0.0.3.cycle.2,less scaly skin
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.strong.0.0.4, of the snake's 
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.0,exposed neck
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.1,underside
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.2,soft under-jaws
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.cycle.3,belly
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.strong.0.0.6.sequence.0,", the whole temple echoing with your battle-cry"
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.strong.0.0.7,.
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.weak.0.0.0,", catching "
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.0,unguarded
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.1,from behind
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.weak.0.0.3.cycle.2,from the side
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.weak.0.0.4,. 
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.sequence.0,The impact sends trickles of dust from the ceiling.
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.weak.1.0.0,", almost "
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.0,slicing off
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.weak.1.0.1.cycle.1,severing
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.weak.1.0.2, the viper's 
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.0,great teeth
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.1,head
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.weak.1.0.3.cycle.2,tail
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.weak.1.0.4,.
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.0,slips
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.1,slithers
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.1, away
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1,recoils
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.2,rears back
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.0,from beneath your blade
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.1,quickly
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.2,desperately
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5,.
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.defend.0.0.0,", but "
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.defend.0.0.2, recoils
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.defend.0.0.3.sequence.0,", hissing and spitting"
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.defend.0.0.4,.
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.defend.1.0.0,", but "
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.defend.1.0.2, slithers quickly away
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.sequence.0, between the columns
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.sequence.1,out of reach
+Sorcery2.temple_snake.situationContent.playerLeads.plays.monsterLines.defend.1.0.4,.
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0,You wait as
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.0.0.3," shifts, "
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.0.0.4.cycle.0,foolishly
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.0.0.5, exposing its 
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.0.0.6.cycle.0,belly
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.0.0.6.cycle.1,neck
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.0.0.7,. 
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.0.0.8.cycle.0,Then
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.0.0.9, you attack 
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.0.0.10.cycle.1,immediately
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.0.0.11,. 
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.1.0.0.cycle.0.0,You give chase
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.1.0.0.cycle.0.1.sequence.0,", as the snake winds between a group of gargoyles and loses sight of you behind a pillar"
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.1.0.0.cycle.0.2,.
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.1.0.0.cycle.1,The perfect moment to strike!
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.2.0.0.sequence.0,Your footsteps echo as your race forwards
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.2.0.0.sequence.1.0.cycle.0,Leaping to the attack
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.2.0.0.sequence.1.0.cycle.1,Suddenly
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.2.0.0.sequence.1.1,", you dive forwards"
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.0.2.0.1,. 
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.1.0.0.2.cycle.0,is retreating
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.1.0.0.2.cycle.1,turns
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.1.0.0.2.cycle.2,moves sideways
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.1.0.0.3, but you 
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.1.0.0.4.cycle.0,give chase
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.1.0.0.4.cycle.1,won't let it escape
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.1.0.0.4.cycle.2,keep on its tail
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.1.0.0.5,. 
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.1.1.0.1, is now 
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.1.1.0.2.cycle.0,afraid
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.1.1.0.2.cycle.1,wary
+Sorcery2.temple_snake.situationContent.playerLeads.formatStrings.1.1.0.3,. 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.strong.0.0.0,Your own 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.0,strong
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.strong.0.0.1.cycle.1,forceful
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.0,blow
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.1,swipe
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.strong.0.0.3.cycle.2,swing
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.strong.0.0.4, is knocked aside by a sweep of the neck
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.0,", sending you reeling"
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.1,pushing you off-balance
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.strong.0.0.6,.
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.weak.0.0.0,You 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.0,try
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.weak.0.0.1.cycle.1,aim
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.weak.0.0.2, a cut across 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.weak.0.0.4," body, but it "
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.0,catches
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.cycle.1,parries
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.weak.0.0.6, the blow with its hard tail-tip.
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0,You try a 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.0,quick
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.1,sharp
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0,stab
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1,lunge
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.2,jab
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4,", but "
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.cycle.0,moves like water
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.cycle.1,arcs
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.7.cycle.2,slithers aside
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8, and 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.sequence.0,your blade seems to pass straight through it
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.sequence.1.0,you 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.sequence.1.1.cycle.0,miss
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.sequence.1.1.cycle.1,stumble forward
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.dodge.0.0.10,.
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.0.0.0.cycle.0,Raising
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.0.0.0.cycle.1,Bringing up
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.0.0.1, your 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.cycle.0,sword
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.cycle.1,blade
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.0.0.2.cycle.2,weapon
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.0.0.3, you 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.0,defend yourself
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.1,cover your body
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.2,ready yourself
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.0.0.4.cycle.3,prepare to block
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.0.0.5,.
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.0,You 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.1.cycle.0,side-step
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.1.cycle.1,move
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.cycle.0,quickly
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.cycle.1,smartly
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.3.cycle.2,suddenly
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.4,", "
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.5.cycle.0,trying
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.5.cycle.1,hoping
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.6, to put 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.7.cycle.0,a distance
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.7.cycle.1,some space
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.8, between you and 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.9.cycle.0,your enemy
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.9.cycle.1,the Serpent
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.9.cycle.2,the viper's flashing fangs
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.playerLines.defend.1.0.10,.
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,Then 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.0,bashes
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.cycle.1,knocks
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4, you with 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0,a flick of its body
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.1,a movement of its coils
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.2,its head
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0.0,", and its "
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0.1.cycle.0,deadly teeth
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0.1.cycle.1,vicious fangs
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0.1.cycle.2,heavy coils
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0.2, come for your 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0.3.cycle.0,eyes
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0.3.cycle.1,side
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0.3.cycle.2,shoulder
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0.3.cycle.3,leg
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0.3.cycle.4,back
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0.4.sequence.0,", catching a long bloody gash down your face"
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7,. 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.0,knocks
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.1,sends
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2.cycle.2,flings
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3, you 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.0,backwards
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4.cycle.1,reeling
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.sequence.0,into the main part of the temple
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.sequence.1,into the doorway
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7,. 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8.sequence.0,Your head spins.
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.0,snatches
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0.0.cycle.1,skewers you for
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0.1, a 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.0,taste
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.1,drop
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.0.3, of your blood
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2.cycle.1,pierces your skin with its fangs
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3,. 
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.then.0.sequence.0,Poison itches your veins.
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.then.0.sequence.1,The wound burns!
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.then.0.sequence.2,The bite marks throb and burn.
+Sorcery2.temple_snake.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1, knocks you sprawling with its savage-edged coils. 
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.0,Then
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.0.0.0.0.cycle.1,Suddenly
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.0.0.0.3, is 
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.0.0.0.4.cycle.0,sliding across the flagstones
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.0.0.0.4.cycle.1,darting between the gargoyles
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.0.0.0.4.cycle.2,rushing
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.0.0.0.5, towards you 
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.0, with lethal speed
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.2,with evil intent
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.0.0.0.7,. 
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.0.0.0.8.then.0.sequence.0,Poisonous fangs are open wide.
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.0.0.0.8.then.0.sequence.1,Poison drips from its needle-like teeth.
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.1.0.0.1, stays close. 
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.1.1.0.2.sequence.0,"is driving you backwards, out of the doorway onto the steps of the temple"
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.1.1.0.2.sequence.1,hounds and baffles you
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.1.1.0.3,. 
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.2.0.0.0,You 
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.2.0.0.1.sequence.0.0,"fight your way forwards once more, but your strength does not hold out long, as "
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.2.0.0.1.sequence.0.2, attacks again
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.2.0.0.1.sequence.1.0.cycle.0,bellow in rage
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.2.0.0.1.sequence.1.0.cycle.1,howl in frustration
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.2.0.0.1.sequence.1.0.cycle.2,cry out
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.2.0.0.1.sequence.1.1, at 
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.2.0.0.1.sequence.1.3,", but it "
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.2.0.0.1.sequence.1.4.cycle.0,does no good
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.2.0.0.1.sequence.1.4.cycle.1,is not afraid of you
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.2.0.0.1.sequence.1.4.cycle.2,only attacks again
+Sorcery2.temple_snake.situationContent.monsterLeads.formatStrings.2.0.0.2,. 
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.then.0.sequence.0,You feel the prickling of the serpent's poison as it burns its way into your veins.
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.then.0.sequence.1,"You feel poison flooding your body, making you weak."
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.then.0.sequence.2,"You feel yourself stagger, and only just catch yourself from striking the stone floor."
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.else.0.sequence.0,The antidote seems to be keeping the snake's bites from hurting.
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.1.0.0.then.0,Your 
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.1.0.0.then.1.cycle.0,bites
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.1.0.0.then.1.cycle.1,wounds
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.1.0.0.then.2, are 
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.1.0.0.then.3.cycle.0,hot
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.1.0.0.then.3.cycle.1,scalding
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.1.0.0.then.3.cycle.2,burning
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.1.0.0.then.3.cycle.3,aching
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.1.0.0.then.4,", as though "
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.1.0.0.then.5.cycle.0,pressed with a branding iron
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.1.0.0.then.5.cycle.1,filled with salt
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.1.0.0.then.5.cycle.2,scoured by a whetstone
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.1.0.0.then.6,.
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.weak.0.0,"Your head is spinning, and the sweat is pouring down your face."
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.weak.1.0,"You reel and stagger, wiping the blood clear of your eyes."
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.0.0.0,You 
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.0,grunt
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.0.0.1.cycle.1,groan
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.0,. You
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.1,", but you"
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.cycle.2, - but you
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.0.0.3, have 
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.0,had
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.0.0.4.cycle.1,suffered
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.0.0.5, worse.
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.1.0.0,The 
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.0,stones below are
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.1,temple floor is
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.1.0.1.cycle.2,cracks in the flagstones are
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.cycle.0,red
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.cycle.1,thick
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.1.0.3.cycle.2,filling
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.1.0.4, with 
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.1.0.5.cycle.0,blood
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.1.0.5.cycle.1,your blood
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.1.0.6,.
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.dodge.2.0,You tighten your slippery grip on your sword.
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.defend.0.0,You fall badly as you stagger back.
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.defend.1.0,"In the tight temple, there is no room to escape."
+Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.defend.2.0.0.then,The poison in your veins from the Snake's fangs is making your head spin.
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.cycle.0,Thick snake-blood
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.cycle.1,Blood
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,oozes
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,runs
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.2,pours
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.3,rivers
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0,down the channel of
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1,along
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.2,down
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.3,across
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.strong.0.0.5, your 
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.strong.0.0.6.cycle.0,sword-blade
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.strong.0.0.6.cycle.1,blade
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.strong.0.0.6.cycle.2,sword
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.strong.0.0.7,.
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.0,head
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.weak.0.0.2.cycle.1,great neck
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.0,tumbles
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.1,falls
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.weak.0.0.4.cycle.2,collapses
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.weak.0.0.6.cycle.0,backwards
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.weak.0.0.7, onto the stone.
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.0,recoils
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.weak.1.0.2.cycle.1,slithers away
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.weak.1.0.3, in a 
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.cycle.0,wild panic
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.weak.1.0.4.cycle.1,fury
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.weak.1.0.5,.
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0,You 
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.0,scrape
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1.cycle.1,slice more
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2, scales from its 
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.0,back
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3.cycle.1,hide
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.sequence.1,", creating weak spots"
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5,.
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0,The creature 
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.0,coils and rears
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1.cycle.1,spits in pain and fury
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2,.
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.2.0.0,Thick blood 
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.2.0.1.cycle.0,leaks
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.2.0.1.cycle.1,oozes
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.2.0.3.cycle.0,from between
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.2.0.3.cycle.1,through
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.2.0.7.sequence.0,heavy
+Sorcery2.temple_snake.situationContent.damageCaused.plays.monsterLines.dodge.2.0.8, scales.
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,lifts up
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,raises itself
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3.cycle.0,", bearing"
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3.cycle.1,and displays
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4, its 
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.0,mighty fangs
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.1,vicious jaws
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5.cycle.2,terrible bite
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6.then.0.sequence.0,", dripping with poison"
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7,!
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.cycle.0,In the gloom of the temple
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.cycle.1,Rearing up
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.cycle.2,In the darkness
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1,", "
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2.cycle.0,serpent
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.1.0.4.cycle.0,seems to loom taller than you
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.1.0.4.cycle.1,stands above your head
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.1.0.4.cycle.2,fills the air in front of you
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.1.0.4.cycle.3,provides a wall of scales and rippling flesh
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.1.0.4.cycle.4,seems more like a dragon
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.strong.1.0.5,.
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,hisses
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,spits
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.0,from the darkness
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.1,in the gloom
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.2.0,as it 
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.2.1.cycle.0,moves
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4.cycle.2.1.cycle.1,writhes
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5,.
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0.0.cycle.0,disappears
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0.0.cycle.1,slithers off
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0.1, into the 
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0.2.cycle.0,shadows of the temple
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0.2.cycle.1,darkness all around
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1.0.cycle.0,slinks away
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1.0.cycle.1,winds itself away
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1.2.cycle.0,between the pillars of stone
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1.2.cycle.1,into the gloom
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3,.
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.sequence.0,"Then suddenly, the snake is not where you expect it to be. There is only dusty stone where it had been a moment before."
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.sequence.1.0.cycle.0,The next moment
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.sequence.1.0.cycle.1,A moment later
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.sequence.1.0.cycle.2,Suddenly
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.sequence.1.1,", "
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.sequence.1.3, has 
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.sequence.1.4.cycle.0,vanished from
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.sequence.1.4.cycle.1,wound away out of
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.sequence.1.6.cycle.0,sight
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.sequence.1.6.cycle.1,view
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.sequence.1.6.cycle.2,the light
+Sorcery2.temple_snake.situationContent.monstersPlan.plays.monsterLines.defend.1.0.0.sequence.1.7,.

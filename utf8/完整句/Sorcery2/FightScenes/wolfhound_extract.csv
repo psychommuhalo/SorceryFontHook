@@ -1,0 +1,323 @@
+﻿Sorcery2.wolfhound.weakeningText.enemyWeak,"As the Wolfhound grows weaker, its snarl gets madder.",猎狼犬愈是虚弱，咆哮便愈显狂暴。
+Sorcery2.wolfhound.weakeningText.playerWeak,You feel yourself weakening.,你感到自己正逐渐虚弱。
+Sorcery2.wolfhound.failingText.enemyFailing,"The Wolfhound is crawling now, its fur thick with dried blood.",猎狼犬此刻只能匍匐在地，皮毛因干涸的血迹而板结。
+Sorcery2.wolfhound.failingText.playerFailing,You feel yourself on the edge of death.,你感到自己正处于死亡边缘。
+Sorcery2.wolfhound.endText.victorious,"As the Wolfhound weakly opens its jaws to bite, you plunge your blade between its teeth, and all the way down to its heart. The Wolfhound howls, a gurgling, blood-soaked sound - and then it dies.",当猎狼犬虚弱地张嘴欲咬时，你将利刃刺入它的齿缝之间，直抵心脏。猎狼犬发出一声嚎叫，那是一种被鲜血呛住的浊响——随后它便断了气。
+Sorcery2.wolfhound.endText.defeated,The Wolfhound's jaws close around your throat and tear it free.,猎狼犬一口咬住你的喉咙，将它生生撕烂。
+Sorcery2.wolfhound.situationContent.opening.plays.playerLines.strong.0.0,It will not listen to reason. You charge headlong.,它毫无理性可言。你一头冲了上去。
+Sorcery2.wolfhound.situationContent.opening.plays.playerLines.weak.0.0,You arc your sword for its neck.,你挥剑划出一道弧线砍向它的脖子。
+Sorcery2.wolfhound.situationContent.opening.plays.playerLines.dodge.0.0,"You make a cautious stab, testing its strength.",你谨慎地刺出一剑，试探它的虚实。
+Sorcery2.wolfhound.situationContent.opening.plays.playerLines.defend.0.0,"You raise your sword to defend yourself, fearing the monster will spring!",你举剑防御，生怕这怪物扑上来！
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.strong.0.0.1, bounds forward.,向前跃出。
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.strong.0.0.2.then,", only to run itself onto your blade. It writhes and howls.",，却一头撞在了你的剑锋之上。它痛苦地翻滚嚎叫。
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.strong.0.0.3.then.0,You scurry backwards as fast as you can,你尽可能快地急退
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.strong.0.0.3.then.1.then,", escaping the worst of its bite",，避开了它那最致命的一咬
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.strong.0.0.3.then.1.else,", but you cannot move quickly enough. It takes a piece from your arm",，但你动作还是不够快。它从你手臂上撕下了一块肉
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.strong.0.0.3.then.2,.,。
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.weak.0.0.1, snarls at you.,对你咆哮。
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.weak.0.0.2.then,", but your manage to land your blow into its fur.",，但你成功击中了它的皮毛。
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.weak.0.0.3.then.0,You scurry backwards as fast as you can,你尽可能快地急退
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.weak.0.0.3.then.1.then,", escaping the worst of its bite",，避开了它那最致命的一咬
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.weak.0.0.3.then.1.else,", but you cannot move quickly enough. It gouges your side with its claws",，但你动作还是不够快。它的利爪在你的侧腹挖出深痕
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.weak.0.0.3.then.2,.,。
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.dodge.0.0.1, lashes out with hook-like claws.
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.defend.0.0.0.then.0,But 
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.defend.0.0.0.then.2," paces around you, sniffing the air"
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.defend.0.0.1.then.1, paces away
+Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.defend.0.0.2,.
+Sorcery2.wolfhound.situationContent.opening.formatStrings.0.0.0.1," creeps towards you, jaws dripping and fur shining wet. "
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.random.0,The slavering beast
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.random.2,The Wolfhound
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.0,charges
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.1,runs
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.random.2,goes
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.strong.0.0.3, for your 
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.0,throat
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.1,neck
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.random.2,blood
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.strong.0.0.5,.
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.0,lashes out
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.1,slashes at you
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.random.2,slices the air between you
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.0, with its curved claws.
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.1,", trying to rip off your hide!"
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.weak.0.0.3.cycle.2,with its dagger-like claws.
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.0,snaps 
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.1.random.0,at you
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.1.random.1,its teeth
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.0.random.0,snarls
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.0.random.1,swipes at you
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3,.
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.0,circles
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.0.cycle.0,circles
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.0.cycle.1,paces
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.2.cycle.0,around
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.1.2.cycle.1,about
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.0.0.3," you, "
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0,snapping at the air
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.1,snarling
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.0.0.5,.
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.0,holds back
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.1.0.2.cycle.1,waits
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.0,", pawing at the soil"
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.1,dribbles spittle through its fangs
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.2.0,lifts its head to howl. 
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.2.1.sequence.0,"If it is calling others, you may be done for"
+Sorcery2.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.1.0.4,.
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.0,"You wait, eyes fixed on the beast"
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.1,"You hunch low, your sword ready"
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.0," You react on instinct, dodging around a haystack for cover"
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.1,. You fling your sword up and knock the beast back
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.2,", but you duck. Fur and spittle flies past your head"
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.0.0.0.2,.
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.0,You stay 
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.1.random.0,low
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.1.random.1,crouched
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.1.random.2,poised
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.2,", and "
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.random.0,ready
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.random.1,alert
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.random.2,on the defensive
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.random.3,back behind the trees
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.3.random.4,ready to run
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.4,.
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.0,You are 
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.1.random.0,panting with exhaustion
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.1.random.1,weakening
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.2, but still 
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.3.random.0,hang back
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.3.random.1,hold your crouch
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.4.cycle.0,", afraid of the creature's snarling jaws and dripping fangs"
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.4.cycle.1,", expecting an attack"
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.5,.
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.random.0,At the last moment
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.random.1,In the nick of time
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.random.2,Without a heartbeat to spare
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.random.3,Quick as a flash
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.4.else.1,", you "
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.random.0,dive aside.
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.random.1,bring your sword around to defend yourself.
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.random.2,leap out of the way.
+Sorcery2.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.random.3,scramble aside.
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.0,You put all 
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0,your strength
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1,your power
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.2, into a 
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.0,sweep
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.3.random.1,swing
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.4, of your 
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.5.random.0,blade
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.5.random.1,sword
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.6.sequence.0,", hoping to finish the creature in a stroke"
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.7,. 
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.0,The 
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.1.random.0,blow
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.1.random.1,strike
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.1.random.2,blade
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.3.cycle.0,connects
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.3.cycle.1,sinks deep
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.3.cycle.2,cuts down into the flesh
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.4,.
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.0,You 
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.1.random.0,bring
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.1.random.1,turn
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.1.random.2,twist
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.2, your 
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.0,sword
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.1,blade
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.3.random.2,grip
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.0,about
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.5.random.1,around
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.6, for a 
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.7.random.0,wild
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.7.random.1,vicious
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.7.random.2,manic
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.0,blow
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.1,attack
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.10,. 
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.0,The 
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.1.random.0,blow
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.1.random.1,strike
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.1.random.2,blade
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.3.random.0,catches him
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.3.random.1,lands
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.3.random.2,cuts
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.4, deep.
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.dodge.0.0.0,You 
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.random.0,risk
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.dodge.0.0.1.random.1,try
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.dodge.0.0.2, a 
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.0,lunge
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.1,jab
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.2,swipe
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.dodge.0.0.3.random.3,cut
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.dodge.0.0.4,.
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.0,"Not wanting to leave yourself open, you try a gentle stinging strike."
+Sorcery2.wolfhound.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1,You lash out quickly.
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.cycle.0,charges towards you
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.strong.0.0.2.cycle.1,rushes forward
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.strong.0.0.3, with 
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.0,its jaws open
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.1,a snarl
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.strong.0.0.4.cycle.2,a roar
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.0,", ready to tear out your heart"
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.strong.0.0.5.sequence.1,the taste of your blood driving it crazy
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.strong.0.0.6,.
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.sequence.0,rears back
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.sequence.1,"stands upright for a moment, towering over you"
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.weak.0.0.2.sequence.2,rears up
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.weak.0.0.3, and 
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.sequence.0,swipes you like a bear
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.sequence.1,bashes at you with its paws
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.weak.0.0.4.sequence.2,swings its claws for your eyes
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.weak.0.0.5,.
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0,hangs
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.1,holds
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3," back, "
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.0,swiping with its hooked claws
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4.cycle.1,lashing out with its paws
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5,. 
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6.sequence.0,Its fur seems to bristle with electricity.
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.sequence.0,drops back
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.sequence.1,"runs quickly into the trees. But it has not gone for good, and a moment later creeps backs into view"
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.sequence.2,drops low and your blade misses
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.defend.0.0.3,.
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.defend.1.0.0,", but "
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.0,turns tail
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.1,races away
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.defend.1.0.3.cycle.2,escapes the blow
+Sorcery2.wolfhound.situationContent.playerLeads.plays.monsterLines.defend.1.0.4,.
+Sorcery2.wolfhound.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.1," crouches low, then springs for your throat. You dodge and roll as the creature falls deep onto the blade of your sword. The creature howls in pain."
+Sorcery2.wolfhound.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.1,"You draw back your blade for a strong blow, as the creature rushes forward, spittle flying. You wait a moment - another - and then swing, bringing all your strength to bear on the creature's hide."
+Sorcery2.wolfhound.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.0,You 
+Sorcery2.wolfhound.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.1.random.0,ready
+Sorcery2.wolfhound.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.1.random.1,steel
+Sorcery2.wolfhound.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.1.random.2,muster
+Sorcery2.wolfhound.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.3.random.0,yourself
+Sorcery2.wolfhound.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.3.random.1,your courage
+Sorcery2.wolfhound.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.3.random.2,all your strength
+Sorcery2.wolfhound.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.5.cycle.0, and set your stance
+Sorcery2.wolfhound.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.5.cycle.1, and raise your blade
+Sorcery2.wolfhound.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.6,. 
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.0,"You swing high, hoping to sever the creature's neck."
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.1.0,"You are pushed back into the mud, swinging wildly, hoping by luck to cleave "
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.1.2, in two.
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.2,You ready a wild swing.
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.3,"You charge forward, screaming in pain."
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0.0,"Setting your stance, you make ready to stab and skewer "
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0.2, in its gaping maw.
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.1,"You race back a few paces, then turn and swing."
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.2,"You scramble up onto a nearby fence, hoping the higher ground will give you the advantage."
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.3,You swing a heavy stroke.
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.sequence.0,You flick out your blade at the wolf.
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.sequence.1,"Dropping low, you try to frighten the creature off."
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0.sequence.2,You test a wary jab.
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0,But 
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2, is 
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.0,barrelling forward with all Hell's fury at its back
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.1,too fast for you
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.2,"strong and unafraid, and charges you with the force of a hurricane"
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3.sequence.3,fast and strong
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.0,", and you are knocked "
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.1.random.0,flying
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.1.random.1,backwards into a pit of burnt ashes
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.0,. It sinks teeth into your 
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.random.0,forearm
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.random.1,leg
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.random.2,side
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5,.
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0,But 
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2, is 
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.0,a whirl of claws and swiping paws
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.1,ferocious and angry
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3.cycle.2,mad with blood-lust
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4,", and "
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.0,knocks your blow
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.1,bashes you
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5.random.2,swipes you
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0,easily
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.1,carelessly
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8, aside 
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.0,as it comes for your blood
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.1,as it scrapes long claws into your face
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.9.cycle.2,as it tries to rip you apart
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10,.
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.0.1," springs, knocking you back with its weight."
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.2.cycle.0,snaps
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.2.cycle.1,lashes out
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.3, at you and 
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.4.cycle.0,snarls
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.4.cycle.1,growls
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.5,.
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.0,swipes
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2.cycle.1,slashes
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3, you with 
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.0,a paw
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4.cycle.1,its claws
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5,", "
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.0,drawing blood
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.0,cutting flesh from your 
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.1.random.0,arm
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.1.random.1,leg
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.1.random.2,side
+Sorcery2.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7,.
+Sorcery2.wolfhound.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.0.1, eyes are black and dark.
+Sorcery2.wolfhound.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.1.1, licks your blood off the ground and grins
+Sorcery2.wolfhound.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.2.1, makes a deep growling noise
+Sorcery2.wolfhound.situationContent.monsterLeads.formatStrings.1.0.0.5,.
+Sorcery2.wolfhound.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.0,Blood streams from your arm and into the soil.
+Sorcery2.wolfhound.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1,"You scream in pain. The field echoes with the sound, but this is Kharé - no help will come."
+Sorcery2.wolfhound.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.0,<br>You bring your hand up to staunch your wound. The smell of blood is in the Wolfhound's nostrils. It licks its lips with glee.
+Sorcery2.wolfhound.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1,"You howl with pain. The Wolfhound, across the clearing from you now, howls too."
+Sorcery2.wolfhound.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.0,You shake your head to clear the pain.
+Sorcery2.wolfhound.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1,"You check your wounds, but you have only been scratched."
+Sorcery2.wolfhound.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0,You are shaken but unharmed.
+Sorcery2.wolfhound.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1,But you cannot hide forever.
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0,limps back
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.1,stumbles
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.strong.0.0.3,", "
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0,bleeding heavily
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.1,dripping blood onto the soil
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.strong.0.0.5,.
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.0,howls
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.strong.1.0.2.cycle.1,moans
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.strong.1.0.3,.
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.weak.0.0.1, twists and barks at you.
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.weak.1.0.1, is limping heavily.
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.weak.2.0,The wolf's fur has been shredded at the shoulder.
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.0.1, shrugs off the scratch you have given him
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.1.1, fur is wet with blood
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1,.
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.0,twists its head to lick at its wound like a cat
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2.cycle.1,growls at you
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3,.
+Sorcery2.wolfhound.situationContent.damageCaused.plays.monsterLines.dodge.2.0.1, whines at his injuries.
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1," is tensing, "
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0,preparing
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.1,making ready
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3, to 
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.0,pounce
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.1,spring
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.cycle.2,leap
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5,.
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2.cycle.0,hind legs tense
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2.cycle.1,front leg's stiffen
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3,.
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0,drops to a crouch
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1,crouches
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.2,is tense and low
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3,.
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0,turns about on the spot
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.1,"weaves and winds, snapping its jaws"
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3,.
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0,howls
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1,moans
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3, and 
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0,whimpers
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.1,howls
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5,.
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1, scrapes 
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.0,at the ground
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.cycle.1,at the earth
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3.sequence.0,", as if digging its own grave"
+Sorcery2.wolfhound.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4,.
