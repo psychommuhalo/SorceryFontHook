@@ -16,12 +16,13 @@
 
   const styles = `
     #${ROOT_ID}{--pt-panel:#fff;--pt-ink:#242b38;--pt-muted:#536174;--pt-line:#d4dae3;--pt-accent:#2367b5;
-      box-sizing:border-box;display:flex;flex-direction:column;min-height:0;max-height:calc(100dvh - 3rem);
+      box-sizing:border-box;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%;max-height:100%;
       color:var(--pt-ink);background:var(--pt-panel);font:14px/1.5 system-ui,sans-serif}
+    #${ROOT_ID}[data-viewport-limited="true"]{max-height:calc(100dvh - 3rem)}
     #${ROOT_ID}[data-theme="dark"]{--pt-panel:#202631;--pt-ink:#edf1f9;--pt-muted:#bdc9da;--pt-line:#465269;--pt-accent:#92c6fc;color-scheme:dark}
     #${ROOT_ID} [hidden]{display:none!important}
-    #${ROOT_ID} button,#${ROOT_ID} input,#${ROOT_ID} select{font:inherit;color:inherit;background:var(--pt-panel);border:1px solid var(--pt-line);border-radius:4px;max-width:100%}
-    #${ROOT_ID} button{padding:.15rem .45rem;cursor:pointer;transition:background-color .12s,border-color .12s}
+    #${ROOT_ID} button:not(.pt-flow-control),#${ROOT_ID} input:not([data-flow-zoom]),#${ROOT_ID} select{font:inherit;color:inherit;background:var(--pt-panel);border:1px solid var(--pt-line);border-radius:4px;max-width:100%}
+    #${ROOT_ID} button:not(.pt-flow-control){padding:.15rem .45rem;cursor:pointer;transition:background-color .12s,border-color .12s}
     #${ROOT_ID} button:not(:disabled):hover,#${ROOT_ID} button:focus-visible{border-color:var(--pt-accent)}
     #${ROOT_ID} button:disabled{opacity:.48;cursor:default}
     #${ROOT_ID} .pt-head{display:flex;align-items:center;gap:.4rem;padding:.4rem .6rem;border-bottom:1px solid var(--pt-line)}
@@ -40,7 +41,8 @@
     #${ROOT_ID} [data-state="error"],#${ROOT_ID} [data-error="true"]{color:#b53832}
     #${ROOT_ID}[data-theme="dark"] [data-state="error"],#${ROOT_ID}[data-theme="dark"] [data-error="true"]{color:#ffaba6}
     #${ROOT_ID} [data-field="fallback-status"]:not(:empty){padding:.3rem .7rem;color:var(--pt-muted)}
-    #${ROOT_ID} .pt-flow-tools{display:flex;flex-wrap:wrap;gap:.4rem;padding:.35rem .6rem}
+    #${ROOT_ID} .pt-flow-tools{position:relative;z-index:6;overflow:visible;display:flex;flex:0 0 auto;flex-wrap:wrap;
+      align-items:center;justify-content:space-between;gap:.4rem;padding:.35rem .6rem;border-bottom:1px solid var(--pt-line);background:var(--pt-panel)}
     #${ROOT_ID} .pt-flow-tools>div{display:contents}
     #${ROOT_ID} .pt-writeback-dialog{position:fixed;inset:0;z-index:1050;display:grid;place-items:center;background:#0006}
     #${ROOT_ID} .pt-writeback-dialog section[role="dialog"]{width:min(42rem,92vw);max-height:85vh;overflow:auto;
@@ -62,14 +64,23 @@
     @media(prefers-reduced-motion:reduce){#${ROOT_ID} button,#${ROOT_ID} .pt-settings{transition:none}}
   `;
 
-  function themeOf(document, setting) {
+  function themeOf(document, setting, view) {
     if (setting !== 'auto') return setting;
     for (const node of [document.documentElement, document.body]) {
       const theme = node?.dataset?.theme || node?.dataset?.bsTheme;
       if (theme === 'light' || theme === 'dark') return theme;
-      if (/\b(?:theme-dark|dark)\b/.test(node?.className || '')) return 'dark';
+      const classes = String(node?.className || '').split(/\s+/);
+      if (classes.includes('theme-dark') || classes.includes('dark')) return 'dark';
+      if (classes.includes('theme-light') || classes.includes('light')) return 'light';
     }
-    return 'light';
+    const body = document.body;
+    const color = view?.getComputedStyle?.(body)?.backgroundColor || body?.style?.backgroundColor || '';
+    const rgb = color.match(/^rgba?\(\s*([\d.%]+)[,\s]+([\d.%]+)[,\s]+([\d.%]+)(?:[,\s/]+([\d.%]+))?\s*\)$/i);
+    if (!rgb) return 'light';
+    const [red, green, blue] = rgb.slice(1, 4).map(value => parseFloat(value) * (value.endsWith('%') ? 2.55 : 1));
+    const alpha = rgb[4] ? parseFloat(rgb[4]) / (rgb[4].endsWith('%') ? 100 : 1) : 1;
+    const brightness = (0.2126 * red + 0.7152 * green + 0.0722 * blue) * alpha + 255 * (1 - alpha);
+    return brightness < 128 ? 'dark' : 'light';
   }
 
   function findRow(index, query, core) {
@@ -168,7 +179,7 @@
     const host = options.host || doc.createElement('section');
     host.id = ROOT_ID;
     host.className = 'tab sorcery-review-tab';
-    host.dataset.theme = themeOf(doc, settings.theme);
+    host.dataset.theme = themeOf(doc, settings.theme, win);
     if (!doc.getElementById?.(STYLE_ID)) {
       const style = doc.createElement('style');
       style.id = STYLE_ID;
@@ -179,12 +190,14 @@
       <button type="button" data-action="manual-refresh" title="刷新当前文件" aria-label="刷新当前文件" aria-busy="false">↻</button>
       <button type="button" data-action="open-popout" aria-label="独立窗口">↗</button>
       <button type="button" data-action="settings" aria-label="设置" aria-expanded="false">⚙</button></div>
-      ${settingsApi.markup}<div class="pt-body"><div data-field="fallback-status" role="status"></div>
+      ${settingsApi.markup}
+      <div class="pt-flow-tools" data-field="flow-tools"><div data-field="flow-language-controls"></div><div data-field="flow-navigation-controls"></div></div>
+      <div class="pt-body"><div data-field="fallback-status" role="status"></div>
       <div class="pt-card" role="group" aria-label="完整句对照">
         <section data-complete-language="english"><div class="pt-label">原文</div><div class="pt-source" data-field="sentence"></div></section>
         <section data-complete-language="chinese"><div class="pt-label">译文</div><div class="pt-translation" data-field="translation"
           role="textbox" aria-label="完整中文译文" aria-multiline="true" spellcheck="false"></div>${writebackApi.markup}</section>
-      </div><div class="pt-flow-tools" data-field="flow-tools"><div data-field="flow-language-controls"></div><div data-field="flow-navigation-controls"></div></div>
+      </div>
       <div class="pt-flow" data-field="flow"></div></div>`;
     const field = name => host.querySelector(`[data-field="${name}"]`);
     const action = name => host.querySelector(`[data-action="${name}"]`);
@@ -463,7 +476,7 @@
         const element = host.querySelector(`[data-complete-language="${language}"]`);
         if (element) element.hidden = !settings[language === 'english' ? 'showEnglishSentence' : 'showChineseSentence'];
       }
-      host.dataset.theme = themeOf(doc, settings.theme);
+      host.dataset.theme = themeOf(doc, settings.theme, win);
       if (key === 'reverseMappingEnabled' || key === 'writebackSubmitMode') {
         writeback.hide();
         complete = null;
@@ -499,20 +512,23 @@
     function stopLayout() {
       layoutSession?.controller?.destroy?.();
       layoutSession?.handle.remove?.();
-      if (layoutSession?.parent?.style) layoutSession.parent.style.position = layoutSession.position;
       layoutSession = null;
     }
 
     function syncLayout() {
-      if (readOnly || !layout?.createLayoutController) return;
+      if (readOnly || !layout?.createLayoutController || !layout.isSupportedLayout) return;
       const sidebar = doc.querySelector?.('.sidebar-right');
       const native = site?.currentEditorState?.(doc);
-      const editor = native?.root?.closest?.('.sidebar-left,.editor-column,.col') || native?.root;
-      const parent = sidebar?.parentElement;
+      const parentOf = node => node?.parentElement || node?.parentNode;
+      const parent = parentOf(sidebar);
+      let editor = native?.root;
+      while (editor && editor !== parent && parentOf(editor) !== parent) editor = parentOf(editor);
       const compact = win.innerWidth > 0 && win.innerWidth < 1200;
-      if (!compact && layoutSession?.sidebar === sidebar && layoutSession?.editor === editor) return;
+      const sameColumns = layoutSession && layoutSession.sidebar === sidebar && layoutSession.editor === editor && layoutSession.parent === parent;
+      const supported = () => !compact && layout.isSupportedLayout({ document: doc, editor, sidebar, container: parent });
+      if (sameColumns && parentOf(layoutSession.handle) === parent && supported()) return;
       stopLayout();
-      if (!parent || !editor || compact) return;
+      if (!supported()) return;
       const handle = doc.createElement('div');
       handle.className = 'sorcery-layout-resize-handle';
       handle.setAttribute('data-sorcery-layout-resize', 'true');
@@ -520,12 +536,11 @@
       handle.setAttribute('aria-label', '调整编辑器与校对栏宽度');
       handle.tabIndex = 0;
       parent.insertBefore(handle, sidebar);
-      const position = parent.style.position;
-      if (!position) parent.style.position = 'relative';
       const controller = layout.createLayoutController({ document: doc, editor, sidebar, container: parent, handle, storage: settingsApi.storage,
-        onChange(width) { handle.style.setProperty('--pt-sidebar-right-width', `${width}px`); },
+        onInvalid: stopLayout,
       });
-      layoutSession = { sidebar, editor, parent, position, handle, controller };
+      if (controller) layoutSession = { sidebar, editor, parent, handle, controller };
+      else handle.remove();
     }
 
     function begin() {
@@ -643,6 +658,7 @@
       }
       if (!state.mountController) {
         if (!options.host) doc.body.appendChild(host);
+        host.dataset.viewportLimited = String(!site?.hasPanelHeight?.(host.parentElement || host.parentNode, doc));
         begin();
       }
       return state.mountController;
@@ -710,6 +726,7 @@
           });
           observer.observe(doc.documentElement, { childList: true, subtree: true, attributes: true,
             attributeFilter: ['class', 'role', 'data-theme', 'data-bs-theme'] });
+          if (doc.body) observer.observe(doc.body, { attributes: true, attributeFilter: ['style'] });
         }
         autoMount({ ...options, document: doc, window: win });
       });

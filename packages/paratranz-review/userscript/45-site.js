@@ -1028,56 +1028,39 @@
     return observeCurrent(Object.assign({}, options, { onChange: listener }));
   }
 
-  function normalizedTabLabel(node) {
-    return nodeText(node).toLowerCase().replace(/[：:]/g, '').trim();
+  function isReferenceTab(node) {
+    return [node?.textContent, nodeAttribute(node, 'aria-label'), nodeAttribute(node, 'title')].some(value => {
+      const label = text(value).toLowerCase().replace(/[：:]/g, '').trim();
+      return TAB_LABELS.has(label) || TAB_LABELS.has(label.replace(/\s*\d+$/, ''));
+    });
   }
 
-  function isReferenceTab(node) {
-    const label = normalizedTabLabel(node);
-    if (TAB_LABELS.has(label)) return true;
-    // BootstrapVue keeps counters (for example ``术语 3``) inside the
-    // same anchor.  They are still the native details tabs, not a second
-    // navigation surface.
-    for (const known of TAB_LABELS) {
-      if (label.startsWith(known)) {
-        const suffix = label.slice(known.length).trim();
-        if (!suffix || /^\d+$/.test(suffix)) return true;
-      }
-    }
-    return false;
+  function isTabList(node) {
+    return nodeAttribute(node, 'role').toLowerCase() === 'tablist';
+  }
+
+  function tabControl(node) {
+    if (!node) return null;
+    const tag = text(node.tagName).toLowerCase();
+    if (['a', 'button'].includes(tag) || nodeAttribute(node, 'role').toLowerCase() === 'tab'
+      || hasClassToken(node, 'nav-link')) return node;
+    return node.querySelector?.('.nav-link,[role="tab"],a,button') || (isReferenceTab(node) ? node : null);
   }
 
   function nativeSidebarTabCandidates(sidebar) {
     if (!sidebar) return [];
-    // The ParaTranz details tabs use a stable direct-child BootstrapVue
-    // structure.  Walking only those children is substantially cheaper than
-    // querying every anchor/button in a large sidebar subtree and remains
-    // usable by the DOM-light test fixtures.
-    const nav = elementChildren(sidebar).find((node) => {
+    const direct = elementChildren(sidebar);
+    const nav = direct.find((node) => {
       const tag = text(node.tagName).toLowerCase();
-      return (tag === 'ul' || tag === 'ol') && hasClassToken(node, 'nav')
-        && (hasClassToken(node, 'nav-pills') || hasClassToken(node, 'nav-tabs'));
+      return isTabList(node) || ((tag === 'ul' || tag === 'ol') && hasClassToken(node, 'nav')
+        && (hasClassToken(node, 'nav-pills') || hasClassToken(node, 'nav-tabs')));
     });
-    if (nav) {
-      const controls = [];
-      for (const item of elementChildren(nav)) {
-        const children = elementChildren(item);
-        const candidates = children.length ? children : [item];
-        for (const candidate of candidates) {
-          const tag = text(candidate.tagName).toLowerCase();
-          const role = nodeAttribute(candidate, 'role').toLowerCase();
-          if ((tag === 'a' || tag === 'button' || role === 'tab') && isReferenceTab(candidate)) {
-            controls.push(candidate);
-          }
-        }
-      }
+    if (nav) return elementChildren(nav).map(tabControl).filter(isReferenceTab);
+    for (const list of queryAll(sidebar, '[role="tablist"]')) {
+      const controls = elementChildren(list).map(tabControl).filter(isReferenceTab);
       if (controls.length) return controls;
     }
-    // Lightweight/legacy fixtures may expose the controls directly under the
-    // sidebar without the BootstrapVue nav wrapper.  Keep this fallback
-    // direct-only; never recurse through the full sidebar when its native nav
-    // is present but not yet populated.
-    return elementChildren(sidebar).filter(isReferenceTab);
+    return direct.filter(isReferenceTab);
   }
 
   function findTabReference(documentLike = global.document, sidebarOverride) {
@@ -1156,16 +1139,22 @@
     return documentLike.getElementById(target.replace(/^#/, ''));
   }
 
-  function findPanelParent(reference, tabParent, documentLike) {
+  function findPanelParent(reference, tabParent, documentLike, sidebar) {
+    const isTabPane = node => nodeAttribute(node, 'role').toLowerCase() === 'tabpanel'
+      || hasClassToken(node, 'tab-pane') || hasClassToken(node, 'ant-tabs-tabpane');
     const controlled = controlledPanel(reference, documentLike);
-    if (controlled) return controlled;
-    for (const ancestor of ancestors(reference)) {
-      const direct = elementChildren(ancestor).find((child) => child !== tabParent && contentLike(child));
-      if (direct) return direct;
-      const nested = descendants(ancestor).find((child) => child !== tabParent && !ancestors(child).includes(tabParent) && contentLike(child));
-      if (nested) return nested;
+    if (controlled && (!sidebar || nodeWithin(controlled, sidebar))) {
+      return isTabPane(controlled) ? parentOf(controlled) : controlled;
     }
-    return parentOf(tabParent) || tabParent;
+    for (const ancestor of ancestors(reference)) {
+      if (ancestor === tabParent || !nodeWithin(tabParent, ancestor)) continue;
+      const direct = elementChildren(ancestor).find(child => !nodeWithin(tabParent, child) && contentLike(child));
+      const content = direct || descendants(ancestor).find(child => !nodeWithin(child, tabParent)
+        && !nodeWithin(tabParent, child) && contentLike(child));
+      if (content) return isTabPane(content) ? parentOf(content) : content;
+      if (ancestor === sidebar) break;
+    }
+    return tabParent === sidebar ? sidebar : parentOf(tabParent) || tabParent;
   }
 
   function setHidden(node, hidden) {
@@ -1174,9 +1163,49 @@
     if (typeof node.setAttribute === 'function') node.setAttribute('aria-hidden', hidden ? 'true' : 'false');
   }
 
+  function saveInlineStyle(node, property) {
+    const style = node?.style;
+    const name = property.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+    const value = style?.getPropertyValue?.(name) ?? style?.[property];
+    const priority = style?.getPropertyPriority?.(name);
+    return () => {
+      if (!style) return;
+      if (typeof style.getPropertyValue !== 'function') style[property] = value ?? '';
+      else if (value) style.setProperty(name, value, priority);
+      else style.removeProperty(name);
+    };
+  }
+
+  function restoreAttribute(node, name, value) {
+    if (value == null) node.removeAttribute?.(name);
+    else node.setAttribute?.(name, value);
+  }
+
+  function hasPanelHeight(node, documentLike) {
+    const view = documentLike.defaultView || global;
+    const styleOf = element => view.getComputedStyle?.(element) || element.style;
+    for (let current = node; current && current !== documentLike.body; current = parentOf(current)) {
+      const style = styleOf(current);
+      const height = current.computedStyleMap?.().get('height')?.toString() || current.style?.height;
+      const dimensions = [height, style?.maxHeight].filter(value => value && /\d/.test(value));
+      if (dimensions.some(value => !value.includes('%'))) return true;
+      if (dimensions.length) continue;
+      const parent = parentOf(current);
+      if (!parent || parent === documentLike.body) return false;
+      const parentStyle = styleOf(parent);
+      const display = parentStyle?.display;
+      const flexColumn = /^(?:inline-)?flex$/.test(display) && /^column/.test(parentStyle.flexDirection);
+      const alignment = style?.alignSelf && style.alignSelf !== 'auto' ? style.alignSelf : parentStyle?.alignItems;
+      const stretches = /^(?:inline-)?(?:flex|grid)$/.test(display) && (!alignment || /^(?:normal|stretch)$/.test(alignment));
+      if (flexColumn ? !(Number.parseFloat(style?.flexGrow) > 0) : !stretches) return false;
+    }
+    return false;
+  }
+
   function mountPanel(options = {}) {
     const documentLike = options.document || global.document;
     if (!documentLike || !documentLike.createElement) return null;
+    const view = documentLike.defaultView || global;
     const rightSidebar = findRightSidebar(documentLike);
     // Once the right column exists, look for our marker only inside that
     // column.  The previous document-wide query ran on every lifecycle retry
@@ -1215,13 +1244,14 @@
     // older/test DOMs that expose the link directly continue to work.
     const referenceItem = parentOf(reference);
     const itemRole = nodeAttribute(referenceItem, 'role').toLowerCase();
-    const referenceIsBootstrapItem = referenceItem && (
+    const referenceHasWrapper = referenceItem && (
       text(referenceItem.tagName).toLowerCase() === 'li' ||
       itemRole === 'presentation' ||
+      (!isTabList(referenceItem) && isTabList(parentOf(referenceItem))) ||
       (nodeAttribute(reference, 'role').toLowerCase() === 'tab' && parentOf(referenceItem) &&
         text(parentOf(referenceItem).tagName).toLowerCase() === 'ul')
     );
-    const tabItem = referenceIsBootstrapItem && typeof referenceItem.cloneNode === 'function'
+    const tabItem = referenceHasWrapper && typeof referenceItem.cloneNode === 'function'
       ? referenceItem.cloneNode(true)
       : null;
     const parent = tabItem ? parentOf(referenceItem) : referenceItem;
@@ -1248,48 +1278,15 @@
     panel.setAttribute?.('aria-labelledby', `${TAB_MARKER}-button`);
     tab.setAttribute?.('aria-controls', nodeAttribute(panel, 'id') || `${TAB_MARKER}-panel`);
     if (options.content != null && !options.element) panel.textContent = text(options.content);
-    const panelParent = options.panelParent || findPanelParent(reference, parent, documentLike);
-    // Tab panes are often block-level containers with an auto height.  Give
-    // the mounted review a real containing block so its own flex column can
-    // consume the right-column space instead of collapsing to content height.
-    if (panelParent?.style) {
-      panelParent.style.minHeight = '0';
-      panelParent.style.height = '100%';
-      panelParent.style.display = panelParent.style.display || 'flex';
-      panelParent.style.flexDirection = panelParent.style.flexDirection || 'column';
-    }
+    const panelParent = options.panelParent || findPanelParent(reference, parent, documentLike, rightSidebar);
+    if (!panelParent || (rightSidebar && !nodeWithin(panelParent, rightSidebar))) return null;
     if (panel?.style) {
       panel.style.minHeight = '0';
       panel.style.height = '100%';
-      panel.style.display = 'flex';
+      panel.style.maxHeight = '100%';
       panel.style.flexDirection = 'column';
       panel.style.flex = '1 1 auto';
     }
-    const tabControl = (node) => {
-      if (!node) return null;
-      const role = nodeAttribute(node, 'role').toLowerCase();
-      if (role === 'tab' || className(node).split(/\s+/).includes('nav-link')) return node;
-      return (typeof node.querySelector === 'function' && node.querySelector('.nav-link,[role="tab"],a,button')) || null;
-    };
-    const tabUnits = elementChildren(parent).map((item) => {
-      const control = tabControl(item);
-      return control && isReferenceTab(control) ? { item, control } : null;
-    }).filter(Boolean);
-    // Keep the original reference in the native set.  The cloned tab is not
-    // in `parent` yet, so excluding by `control !== tab` is sufficient and
-    // lets show() clear the active state from the tab that was cloned.
-    const nativeTabs = tabUnits.filter(({ control }) => control !== tab);
-    const nativePanels = elementChildren(panelParent).filter((node) => node !== panel && node !== parent);
-    const savedTabs = new Map(nativeTabs.map(({ item, control }) => [control, {
-      selected: nodeAttribute(control, 'aria-selected'),
-      hidden: Boolean(control.hidden),
-      className: control.className,
-      item,
-    }]));
-    const savedPanels = new Map(nativePanels.map((node) => [node, {
-      hidden: Boolean(node.hidden),
-      display: node.style && node.style.display,
-    }]));
     const setTabControlActive = (control, active) => {
       if (!control) return;
       control.setAttribute?.('aria-selected', active ? 'true' : 'false');
@@ -1301,64 +1298,99 @@
     // Cloning a currently-active native li copies the anchor's active state;
     // the new Sorcery tab starts hidden and must not become a second active
     // control until explicitly shown.
-    setTabControlActive(tabControl(tab), false);
+    setTabControlActive(tab, false);
     setHidden(panel, true);
+    if (panel.style) panel.style.display = 'none';
     const insertionReference = tabItem ? referenceItem : reference;
     if (typeof parent.insertBefore === 'function') parent.insertBefore(tabItem || tab, insertionReference.nextSibling || null);
     else if (typeof parent.appendChild === 'function') parent.appendChild(tabItem || tab);
-    if (typeof panelParent.appendChild === 'function' && !panel.parentElement) panelParent.appendChild(panel);
+    if (typeof panelParent.appendChild === 'function' && parentOf(panel) !== panelParent) panelParent.appendChild(panel);
+    const concealment = `data-${TAB_MARKER}-concealed`;
+    const concealStyle = documentLike.createElement('style');
+    concealStyle.textContent = `[${concealment}="true"]{display:none!important}`;
+    (documentLike.head || panel).appendChild(concealStyle);
     let visible = false;
-    const markTab = (node, active) => setTabControlActive(tabControl(node) || node, active);
-    const setPanelDisplay = (node, shown) => {
-      setHidden(node, !shown);
-      if (node.style) node.style.display = shown ? '' : 'none';
+    let destroyed = false;
+    let restoreParent = [];
+    let restoreTabs = [];
+    let panelObserver;
+    const concealedPanels = new Set();
+    const nativeTabs = () => elementChildren(parent).map(tabControl).filter(control => control !== tab && isReferenceTab(control));
+    const syncNativePanels = () => {
+      if (!visible) return;
+      const nativePanels = new Set(elementChildren(panelParent).filter(node => node !== panel && node !== (tabItem || tab)
+        && !nodeWithin(parent, node) && (panelParent !== parent || !isReferenceTab(tabControl(node)))));
+      for (const node of concealedPanels) {
+        if (nativePanels.has(node)) continue;
+        node.removeAttribute?.(concealment);
+        concealedPanels.delete(node);
+      }
+      for (const node of nativePanels) {
+        if (!concealedPanels.has(node)) node.setAttribute?.(concealment, 'true');
+        concealedPanels.add(node);
+      }
     };
     const show = () => {
+      if (visible || destroyed) return controller;
       visible = true;
-      setPanelDisplay(panel, true);
-      panel.hidden = false;
-      if (panel.style) { panel.style.display = 'flex'; panel.style.visibility = 'visible'; }
+      const fitsParent = hasPanelHeight(panelParent, documentLike);
+      if (panelParent.style && panelParent !== documentLike.body) {
+        const layout = { minHeight: '0', display: 'flex', flexDirection: 'column' };
+        if (!fitsParent) layout.height = '100%';
+        restoreParent = Object.keys(layout).map(property => saveInlineStyle(panelParent, property));
+        Object.assign(panelParent.style, layout);
+      }
+      restoreTabs = nativeTabs().map(control => {
+        const selected = control.getAttribute?.('aria-selected');
+        const active = hasClassToken(control, 'active');
+        const isActive = hasClassToken(control, 'is-active');
+        setTabControlActive(control, false);
+        return () => {
+          restoreAttribute(control, 'aria-selected', selected);
+          control.classList?.toggle('active', active);
+          control.classList?.toggle('is-active', isActive);
+        };
+      });
+      syncNativePanels();
+      if (view.MutationObserver) {
+        panelObserver = new view.MutationObserver(syncNativePanels);
+        panelObserver.observe(panelParent, { childList: true });
+      }
+      setHidden(panel, false);
+      if (panel.style) {
+        panel.style.display = 'flex';
+        panel.style.maxHeight = fitsParent ? '100%' : 'calc(100dvh - 3rem)';
+      }
+      setTabControlActive(tab, true);
       options.onShow?.(panel);
-      markTab(tab, true);
-      nativeTabs.forEach(({ control }) => markTab(control, false));
-      nativePanels.forEach((node) => setPanelDisplay(node, false));
       return controller;
     };
-    const hide = () => {
+    const hide = ({ restoreNative = true } = {}) => {
+      if (!visible) return controller;
       visible = false;
-      setPanelDisplay(panel, false);
-      markTab(tab, false);
-      savedTabs.forEach((saved, control) => {
-        control.setAttribute?.('aria-selected', saved.selected);
-        if (control.classList && saved.className != null) control.className = saved.className;
-        control.hidden = saved.hidden;
-      });
-      savedPanels.forEach((saved, node) => {
-        node.hidden = saved.hidden;
-        if (node.style) node.style.display = saved.display || '';
-      });
+      setHidden(panel, true);
+      if (panel.style) panel.style.display = 'none';
+      setTabControlActive(tab, false);
+      if (restoreNative) restoreTabs.forEach(restore => restore());
+      panelObserver?.disconnect();
+      panelObserver = null;
+      concealedPanels.forEach(node => node.removeAttribute?.(concealment));
+      concealedPanels.clear();
+      restoreParent.forEach(restore => restore());
+      restoreTabs = [];
+      restoreParent = [];
       return controller;
     };
     const toggle = () => visible ? hide() : show();
     const click = (event) => {
-      if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+      event?.preventDefault?.();
+      event?.stopPropagation?.();
       show();
-      if (typeof global.setTimeout === 'function') global.setTimeout(show, 0);
     };
     tab.addEventListener?.('click', click);
     tab.addEventListener?.('mousedown', click);
     const nativeClick = (event) => {
-      if (event && ancestors(event.target).includes(tab)) return;
-      if (visible) {
-        // Let the native Vue handler own the selected tab/panel.  In simple
-        // DOM fixtures (and during the same event turn before Vue flushes),
-        // mark the clicked native control so Sorcery never remains active.
-        hide({ restoreNative: false });
-        const clicked = tabControl(rowAtTarget(event?.target)?.element || event?.target);
-        if (clicked && nativeTabs.some(({ control }) => control === clicked)) {
-          nativeTabs.forEach(({ control }) => markTab(control, control === clicked));
-        }
-      }
+      if (visible && nativeTabs().some(control => nodeWithin(event?.target, control))) hide({ restoreNative: false });
     };
     parent.addEventListener?.('click', nativeClick, true);
     const controller = {
@@ -1376,7 +1408,13 @@
       activate: show,
       deactivate: hide,
       destroy: () => {
+        hide();
+        destroyed = true;
         parent.removeEventListener?.('click', nativeClick, true);
+        tab.removeEventListener?.('click', click);
+        tab.removeEventListener?.('mousedown', click);
+        delete tab.__sorceryTabController;
+        concealStyle.remove?.();
         (tabItem || tab).remove?.();
         panel.remove?.();
       },
@@ -1504,6 +1542,7 @@
     subscribeCurrent,
     findTabReference,
     mountPanel,
+    hasPanelHeight,
     onSentenceChange,
     findCandidates,
     pageForRow,

@@ -27,6 +27,7 @@ from .core import (
     _indexed_stitch_names,
     _is_synthetic_template_key,
     _l_number,
+    _parse_json_bytes,
     _read_source_document,
     _resolve_row,
     _snapshot_digest,
@@ -353,6 +354,35 @@ def _apply_html_blocks(text: str, changes: Iterable[Change]) -> str:
     return text
 
 
+def _apply_fight_scene(
+    source_path: Path,
+    changes: Iterable[Change],
+    *,
+    layout_managed_pointers: AbstractSet[str] = frozenset(),
+    layout_managed_windows: AbstractSet[tuple[str, int, int]] = frozenset(),
+) -> bytes:
+    source = source_path.read_bytes()
+    value = _parse_json_bytes(source, str(source_path))
+    before = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    ordered = tuple(changes)
+    apply_changes(
+        value, ordered,
+        layout_managed_pointers=layout_managed_pointers,
+        layout_managed_windows=layout_managed_windows,
+    )
+    if any(
+        change.pointer in {"/name", "/possessive"}
+        and change.target_kind == "string"
+        and effective_text_stage(change.translation, change.stage) > 0
+        and change.translation.strip()
+        and change.translation != change.original
+        for change in ordered
+    ):
+        value["proper"] = True
+    after = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    return source if before == after else after.encode("utf-8")
+
+
 def _safe_tree_path(root: Path, relative: str) -> Path:
     path = PurePosixPath(relative)
     if path.is_absolute() or not path.parts or any(part in ("", ".", "..") for part in path.parts):
@@ -369,9 +399,9 @@ def _align(file, multiple: int = 16) -> None:
         file.write(b"\0" * padding)
 
 
-def _packed_data(path: Path, compressed: bool) -> tuple[bytes, int]:
+def _packed_data(path: Path, compressed: bool, *, preserve_json_bytes: bool) -> tuple[bytes, int]:
     data = path.read_bytes()
-    if path.suffix.lower() == ".json":
+    if not preserve_json_bytes and path.suffix.lower() == ".json":
         data = json.dumps(
             json.loads(data.decode("utf-8")), ensure_ascii=False, separators=(",", ":")
         ).encode("utf-8")
@@ -383,7 +413,9 @@ def _packed_data(path: Path, compressed: bool) -> tuple[bytes, int]:
     return data, original_size
 
 
-def pack_obb(tree: Path, metadata: dict[str, Any], output: Path) -> None:
+def pack_obb(
+    tree: Path, metadata: dict[str, Any], output: Path, *, preserve_json_names: AbstractSet[str] = frozenset(),
+) -> None:
     records = []
     seen = set()
     for item in metadata.get("extracted_files", []):
@@ -395,7 +427,9 @@ def pack_obb(tree: Path, metadata: dict[str, Any], output: Path) -> None:
         source = _safe_tree_path(tree, safe_name)
         if not source.is_file():
             raise ValueError(f"missing input file: {safe_name}")
-        data, original_size = _packed_data(source, bool(item.get("is_compressed")))
+        data, original_size = _packed_data(
+            source, bool(item.get("is_compressed")), preserve_json_bytes=original_name in preserve_json_names,
+        )
         records.append({
             "name": original_name,
             "name_bytes": original_name.encode("utf-8"),
@@ -492,14 +526,17 @@ def _write_json(path: Path, value: Any) -> None:
     )
 
 
-def _verify_tree(files: dict[str, bytes], tree: Path, metadata: dict[str, Any]) -> None:
+def _verify_tree(
+    files: dict[str, bytes], tree: Path, metadata: dict[str, Any], *, preserve_json_names: AbstractSet[str],
+) -> None:
     expected_names = {item["original_name"] for item in metadata["extracted_files"]}
     if set(files) != expected_names:
         raise ValueError("repacked OBB file set changed")
     for item in metadata["extracted_files"]:
         source = _safe_tree_path(tree, item["name"])
-        actual = files[item["original_name"]]
-        if source.suffix.lower() == ".json":
+        name = item["original_name"]
+        actual = files[name]
+        if name not in preserve_json_names and source.suffix.lower() == ".json":
             if json.loads(actual) != json.loads(source.read_bytes()):
                 raise ValueError(f"repacked JSON mismatch: {item['original_name']}")
         elif actual != source.read_bytes():
@@ -637,6 +674,8 @@ def run_import(
                 elif document.adapter == "html-blocks":
                     text = document_path.read_bytes().decode("utf-8")
                     document_path.write_bytes(_apply_html_blocks(text, changes).encode("utf-8"))
+                elif document.adapter == "fight-scenes":
+                    document_path.write_bytes(_apply_fight_scene(document_path, changes))
                 else:
                     value = json.loads(document_path.read_bytes())
                     apply_changes(value, changes)
@@ -645,11 +684,18 @@ def run_import(
 
             metadata_path = tree / "repack_metadata.json"
             metadata = json.loads(metadata_path.read_bytes())
+            fight_members = set()
+            if container["id"] in {"s1-data", "s2-data"}:
+                fight_members = {
+                    item["original_name"] for item in metadata["extracted_files"]
+                    if PurePosixPath(item["name"]).parent == PurePosixPath("FightScenes")
+                    and PurePosixPath(item["name"]).suffix == ".json"
+                }
             localized_name = Path(container["source_obb"]).stem + ".localized.obb"
             localized_obb = publish / localized_name
-            pack_obb(tree, metadata, localized_obb)
+            pack_obb(tree, metadata, localized_obb, preserve_json_names=fight_members)
             packed_files = read_obb(localized_obb)
-            _verify_tree(packed_files, tree, metadata)
+            _verify_tree(packed_files, tree, metadata, preserve_json_names=fight_members)
             containers_report.append({
                 "source": container["source_obb"],
                 "source_sha256": container.get("source_obb_sha256"),

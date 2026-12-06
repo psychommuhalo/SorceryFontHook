@@ -5,6 +5,7 @@
 
 #include <array>
 #include <bit>
+#include <cstddef>
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
@@ -34,14 +35,25 @@ constexpr uintptr_t string_meta_value = 12;
 constexpr uintptr_t combat_selector_value = 20;
 constexpr uintptr_t utf8_selector_value = 21;
 constexpr uintptr_t string_selector_value = 22;
+constexpr uintptr_t pronoun_selector_value = 23;
+constexpr uintptr_t dictionary_selector_value = 24;
 constexpr uintptr_t source_string_value = 30;
 constexpr uintptr_t replacement_string_value = 31;
 constexpr uintptr_t original_result_value = 32;
 constexpr uintptr_t method_base_value = 100;
+constexpr std::size_t pronoun_method_index = 4;
+constexpr std::size_t dictionary_method_index = 5;
 
-std::array<sfh::Imp, 4> method_imps{};
-std::array<const char*, 4> method_encodings{};
+struct FakeCombatGenerator {
+    sfh::ObjcId dictionary{};
+    int player_is_female{};
+};
+
+FakeCombatGenerator generator;
+std::array<sfh::Imp, 6> method_imps{};
+std::array<const char*, 6> method_encodings{};
 int original_calls{};
+int original_pronoun_calls{};
 int utf8_calls{};
 int string_calls{};
 int setter_calls{};
@@ -55,7 +67,13 @@ bool throw_string{};
 bool reenter_original{};
 bool reentering{};
 bool fail_set{};
+bool pronoun_method_present{true};
+bool player_ivar_present{true};
+bool fail_pronoun_string{};
+bool reenter_dictionary{};
 const char* result_utf8{"Hero"};
+const char* request_utf8{"he"};
+const char* gender_utf8{};
 std::string requested_utf8;
 sfh::ObjcId inner_result{};
 
@@ -65,8 +83,19 @@ sfh::ObjcClass string_meta() { return pointer_at<sfh::ObjcClass>(string_meta_val
 sfh::Selector combat_selector() { return pointer_at<sfh::Selector>(combat_selector_value); }
 sfh::Selector utf8_selector() { return pointer_at<sfh::Selector>(utf8_selector_value); }
 sfh::Selector string_selector() { return pointer_at<sfh::Selector>(string_selector_value); }
+sfh::Selector pronoun_selector() { return pointer_at<sfh::Selector>(pronoun_selector_value); }
+sfh::Selector dictionary_selector() { return pointer_at<sfh::Selector>(dictionary_selector_value); }
 sfh::ObjcId source_string() { return pointer_at<sfh::ObjcId>(source_string_value); }
 sfh::ObjcId replacement_string() { return pointer_at<sfh::ObjcId>(replacement_string_value); }
+sfh::ObjcId original_pronoun_result() { return pointer_at<sfh::ObjcId>(original_result_value); }
+sfh::ObjcId request_string() { return pointer_at<sfh::ObjcId>(33); }
+sfh::ObjcId gender_string() { return pointer_at<sfh::ObjcId>(34); }
+sfh::ObjcId gender_key() { return pointer_at<sfh::ObjcId>(35); }
+sfh::ObjcId dictionary_object() { return pointer_at<sfh::ObjcId>(36); }
+sfh::ObjcClass dictionary_class() { return pointer_at<sfh::ObjcClass>(13); }
+sfh::ObjcIvar dictionary_ivar() { return pointer_at<sfh::ObjcIvar>(40); }
+sfh::ObjcIvar player_ivar() { return pointer_at<sfh::ObjcIvar>(41); }
+sfh::ObjcId generator_object() { return reinterpret_cast<sfh::ObjcId>(&generator); }
 sfh::ObjcMethod method_at(std::size_t index) {
     return pointer_at<sfh::ObjcMethod>(method_base_value + index);
 }
@@ -85,9 +114,32 @@ sfh::ObjcId original_combat(sfh::ObjcId self, sfh::Selector command, sfh::ObjcId
     return source_string();
 }
 
+sfh::ObjcId original_pronoun(sfh::ObjcId, sfh::Selector, sfh::ObjcId) {
+    ++original_pronoun_calls;
+    return original_pronoun_result();
+}
+
+sfh::ObjcId invoke_pronoun(sfh::ObjcId value = request_string()) {
+    return std::bit_cast<CombatFn>(method_imps[pronoun_method_index])(
+        generator_object(), pronoun_selector(), value);
+}
+
+sfh::ObjcId object_for_key(sfh::ObjcId object, sfh::Selector, sfh::ObjcId key) {
+    SFH_REQUIRE(object == dictionary_object());
+    SFH_REQUIRE(key == gender_key());
+    if (reenter_dictionary && !reentering) {
+        reentering = true;
+        inner_result = invoke_pronoun();
+        reentering = false;
+    }
+    return gender_utf8 ? gender_string() : nullptr;
+}
+
 const char* utf8_string(sfh::ObjcId object, sfh::Selector) {
     ++utf8_calls;
     if (throw_utf8) throw std::runtime_error("UTF8String failed");
+    if (object == request_string()) return request_utf8;
+    if (object == gender_string()) return gender_utf8;
     if (!original_returned || fail_utf8 || object != source_string()) return nullptr;
     return result_utf8;
 }
@@ -96,6 +148,8 @@ sfh::ObjcId string_with_utf8(sfh::ObjcId, sfh::Selector, const char* value) {
     ++string_calls;
     if (throw_string) throw std::runtime_error("stringWithUTF8String failed");
     if (fail_string || !value) return nullptr;
+    if (std::string_view{value} == "gender") return gender_key();
+    if (fail_pronoun_string) return nullptr;
     requested_utf8 = value;
     return replacement_string();
 }
@@ -112,20 +166,59 @@ sfh::Selector fake_selector(const char* name) {
     }
     if (std::string_view{name} == "UTF8String") return utf8_selector();
     if (std::string_view{name} == "stringWithUTF8String:") return string_selector();
+    if (std::string_view{name} == "genderedPronoun:") return pronoun_selector();
+    if (std::string_view{name} == "objectForKey:") return dictionary_selector();
     return nullptr;
 }
 
 sfh::ObjcClass fake_object_get_class(sfh::ObjcId object) {
     if (object == reinterpret_cast<sfh::ObjcId>(string_class())) return string_meta();
-    if (object == source_string() || object == replacement_string()) return string_class();
+    if (object == source_string() || object == replacement_string() ||
+        object == request_string() || object == gender_string()) return string_class();
+    if (object == dictionary_object()) return dictionary_class();
     return nullptr;
 }
 
 sfh::ObjcMethod fake_get_instance_method(sfh::ObjcClass cls, sfh::Selector selector) {
     if (cls == combat_class() && selector == combat_selector()) return method_at(1);
+    if (cls == combat_class() && selector == pronoun_selector() && pronoun_method_present) {
+        return method_at(pronoun_method_index);
+    }
     if (cls == string_class() && selector == utf8_selector()) return method_at(2);
     if (cls == string_meta() && selector == string_selector()) return method_at(3);
+    if (cls == dictionary_class() && selector == dictionary_selector()) {
+        return method_at(dictionary_method_index);
+    }
     return nullptr;
+}
+
+sfh::ObjcIvar fake_get_ivar(sfh::ObjcClass cls, const char* name) {
+    if (cls != combat_class()) return nullptr;
+    if (std::string_view{name} == "_enemyDictionary") return dictionary_ivar();
+    if (std::string_view{name} == "_playerIsFemale" && player_ivar_present) return player_ivar();
+    return nullptr;
+}
+
+std::ptrdiff_t fake_ivar_offset(sfh::ObjcIvar ivar) {
+    if (ivar == dictionary_ivar()) return offsetof(FakeCombatGenerator, dictionary);
+    if (ivar == player_ivar()) return offsetof(FakeCombatGenerator, player_is_female);
+    return -1;
+}
+
+const char* fake_ivar_encoding(sfh::ObjcIvar ivar) {
+    if (ivar == dictionary_ivar()) return "@";
+    if (ivar == player_ivar()) return "i";
+    return nullptr;
+}
+
+std::size_t fake_instance_size(sfh::ObjcClass cls) {
+    return cls == combat_class() ? sizeof(FakeCombatGenerator) : 0;
+}
+
+sfh::ObjcId fake_object_get_ivar(sfh::ObjcId object, sfh::ObjcIvar ivar) {
+    SFH_REQUIRE(object == generator_object());
+    SFH_REQUIRE(ivar == dictionary_ivar());
+    return generator.dictionary;
 }
 
 const char* fake_get_encoding(sfh::ObjcMethod method) {
@@ -149,9 +242,13 @@ sfh::Imp fake_set_implementation(sfh::ObjcMethod method, sfh::Imp replacement) {
 }
 
 sfh::Imp fake_lookup(sfh::ObjcId receiver, sfh::Selector selector) {
-    if (receiver == source_string() && selector == utf8_selector()) return method_imps[2];
+    if ((receiver == source_string() || receiver == request_string() || receiver == gender_string()) &&
+        selector == utf8_selector()) return method_imps[2];
     if (receiver == reinterpret_cast<sfh::ObjcId>(string_class()) && selector == string_selector()) {
         return method_imps[3];
+    }
+    if (receiver == dictionary_object() && selector == dictionary_selector()) {
+        return method_imps[dictionary_method_index];
     }
     return nullptr;
 }
@@ -165,15 +262,22 @@ sfh::RuntimeApi fake_api() {
     api.method_getTypeEncoding = &fake_get_encoding;
     api.method_setImplementation = &fake_set_implementation;
     api.object_getClass = &fake_object_get_class;
+    api.class_getInstanceVariable = &fake_get_ivar;
+    api.ivar_getOffset = &fake_ivar_offset;
+    api.ivar_getTypeEncoding = &fake_ivar_encoding;
+    api.object_getIvar = &fake_object_get_ivar;
+    api.class_getInstanceSize = &fake_instance_size;
     api.objc_msg_lookup = &fake_lookup;
     return api;
 }
 
 void reset_fake() {
     method_imps = {nullptr, as_imp(&original_combat), as_imp(&utf8_string),
-                   as_imp(&string_with_utf8)};
-    method_encodings = {nullptr, "@12@0:4@8", "r*8@0:4", "@12@0:4r*8"};
+                   as_imp(&string_with_utf8), as_imp(&original_pronoun), as_imp(&object_for_key)};
+    method_encodings = {nullptr, "@12@0:4@8", "r*8@0:4", "@12@0:4r*8", "@12@0:4@8", "@12@0:4@8"};
+    generator = {dictionary_object(), 0};
     original_calls = 0;
+    original_pronoun_calls = 0;
     utf8_calls = 0;
     string_calls = 0;
     setter_calls = 0;
@@ -187,7 +291,13 @@ void reset_fake() {
     reenter_original = false;
     reentering = false;
     fail_set = false;
+    pronoun_method_present = true;
+    player_ivar_present = true;
+    fail_pronoun_string = false;
+    reenter_dictionary = false;
     result_utf8 = "Hero";
+    request_utf8 = "he";
+    gender_utf8 = nullptr;
     requested_utf8.clear();
     inner_result = nullptr;
 }
@@ -324,6 +434,9 @@ SFH_TEST(punctuation_hook_feature_flag_off_and_target_validation_fail_closed) {
     sfh::LocaleState locale({});
     sfh::PunctuationHookState disabled(api, false, &locale);
     SFH_REQUIRE(!disabled.prepare(bridge, gate));
+    sfh::PunctuationHookState static_english(api, true, false);
+    SFH_REQUIRE(!static_english.prepare(bridge, gate));
+    SFH_REQUIRE(invoke_pronoun() == original_pronoun_result());
     SFH_REQUIRE(setter_calls == 0);
 
     for (const auto failure : {0u, 1u, 2u, 3u}) {
@@ -721,4 +834,164 @@ SFH_TEST(punctuation_hook_logs_aggregate_and_stale_callback_delegates_after_roll
     SFH_REQUIRE(captured(pointer_at<sfh::ObjcId>(original_result_value), combat_selector(),
                          source_string()) == source_string());
     SFH_REQUIRE(string_calls == conversions_before);
+}
+
+SFH_TEST(punctuation_pronoun_hook_translates_all_requests_in_chinese_and_delegates_in_english) {
+    if (!enter_isolated_punctuation_case(
+            L"pronoun_matrix", L"punctuation_pronoun_hook_translates_all_requests")) return;
+    reset_fake();
+    const auto api = fake_api();
+    sfh::RuntimeBridge bridge(api);
+    sfh::HookGate gate;
+    sfh::LocaleState locale({});
+    sfh::PunctuationHookState hooks(api, true, &locale);
+    SFH_REQUIRE(hooks.prepare(bridge, gate));
+    sfh::HookTransaction transaction(api);
+    SFH_REQUIRE(hooks.stage(transaction));
+    SFH_REQUIRE(transaction.checkpoint() == 2);
+    transaction.commit();
+    gate.enable();
+
+    struct Case {
+        const char* gender;
+        int player_is_female;
+        const char* subject;
+        const char* possessive;
+    };
+    constexpr Case cases[]{
+        {"male", 0, "他", "他的"},
+        {"female", 0, "她", "她的"},
+        {"plural", 0, "它们", "它们的"},
+        {"neuter", 0, "它", "它的"},
+        {nullptr, 0, "它", "它的"},
+        {"neuterReflectPlayer", 0, "他", "他的"},
+        {"neuterReflectPlayer", 1, "她", "她的"},
+        {"neuterReflectPlayer", 0x100, "她", "她的"},
+    };
+    constexpr std::array requests{"he", "He", "his", "His"};
+    for (const auto& item : cases) {
+        gender_utf8 = item.gender;
+        generator.player_is_female = item.player_is_female;
+        for (std::size_t index = 0; index < requests.size(); ++index) {
+            request_utf8 = requests[index];
+            SFH_REQUIRE(invoke_pronoun() == replacement_string());
+            SFH_REQUIRE(requested_utf8 == (index < 2 ? item.subject : item.possessive));
+        }
+    }
+    SFH_REQUIRE(original_pronoun_calls == 0);
+
+    locale.set_mode(sfh::LocaleMode::en);
+    const auto reads_before = utf8_calls;
+    const auto writes_before = string_calls;
+    for (const auto request : requests) {
+        request_utf8 = request;
+        SFH_REQUIRE(invoke_pronoun() == original_pronoun_result());
+    }
+    SFH_REQUIRE(original_pronoun_calls == 4);
+    SFH_REQUIRE(utf8_calls == reads_before);
+    SFH_REQUIRE(string_calls == writes_before);
+    retire(hooks, transaction, gate);
+}
+
+SFH_TEST(punctuation_pronoun_hook_delegates_disabled_nil_unknown_failures_recursion_and_retirement) {
+    if (!enter_isolated_punctuation_case(
+            L"pronoun_fallbacks", L"punctuation_pronoun_hook_delegates_disabled")) return;
+    reset_fake();
+    const auto api = fake_api();
+    sfh::RuntimeBridge bridge(api);
+    CombatFn captured{};
+    {
+        sfh::HookGate gate;
+        sfh::PunctuationHookState hooks(api, true, true);
+        SFH_REQUIRE(hooks.prepare(bridge, gate));
+        sfh::HookTransaction transaction(api);
+        SFH_REQUIRE(hooks.stage(transaction));
+        transaction.commit();
+
+        SFH_REQUIRE(invoke_pronoun() == original_pronoun_result());
+        SFH_REQUIRE(utf8_calls == 0);
+        gate.enable();
+        SFH_REQUIRE(invoke_pronoun(nullptr) == original_pronoun_result());
+        SFH_REQUIRE(utf8_calls == 0);
+        request_utf8 = "him";
+        SFH_REQUIRE(invoke_pronoun() == original_pronoun_result());
+        SFH_REQUIRE(string_calls == 0);
+
+        request_utf8 = "He";
+        gender_utf8 = "female";
+        fail_pronoun_string = true;
+        SFH_REQUIRE(invoke_pronoun() == original_pronoun_result());
+        fail_pronoun_string = false;
+        fail_string = true;
+        SFH_REQUIRE(invoke_pronoun() == original_pronoun_result());
+        fail_string = false;
+
+        reenter_dictionary = true;
+        const auto original_before = original_pronoun_calls;
+        SFH_REQUIRE(invoke_pronoun() == replacement_string());
+        SFH_REQUIRE(requested_utf8 == "她");
+        SFH_REQUIRE(inner_result == original_pronoun_result());
+        SFH_REQUIRE(original_pronoun_calls == original_before + 1);
+        SFH_REQUIRE(original_calls == 0);
+
+        captured = std::bit_cast<CombatFn>(method_imps[pronoun_method_index]);
+        retire(hooks, transaction, gate);
+        SFH_REQUIRE(method_imps[pronoun_method_index] == as_imp(&original_pronoun));
+    }
+    const auto reads_before = utf8_calls;
+    SFH_REQUIRE(captured(generator_object(), pronoun_selector(), request_string()) == original_pronoun_result());
+    SFH_REQUIRE(utf8_calls == reads_before);
+}
+
+SFH_TEST(punctuation_pronoun_hook_uses_neuter_when_player_ivar_is_missing) {
+    if (!enter_isolated_punctuation_case(
+            L"pronoun_no_player", L"punctuation_pronoun_hook_uses_neuter")) return;
+    reset_fake();
+    player_ivar_present = false;
+    generator.player_is_female = 1;
+    gender_utf8 = "neuterReflectPlayer";
+    request_utf8 = "His";
+    const auto api = fake_api();
+    sfh::RuntimeBridge bridge(api);
+    sfh::HookGate gate;
+    sfh::PunctuationHookState hooks(api, true, true);
+    SFH_REQUIRE(hooks.prepare(bridge, gate));
+    sfh::HookTransaction transaction(api);
+    SFH_REQUIRE(hooks.stage(transaction));
+    transaction.commit();
+    gate.enable();
+    SFH_REQUIRE(invoke_pronoun() == replacement_string());
+    SFH_REQUIRE(requested_utf8 == "它的");
+    retire(hooks, transaction, gate);
+}
+
+SFH_TEST(punctuation_pronoun_hook_warns_once_when_method_is_missing_and_keeps_punctuation) {
+    if (!enter_isolated_punctuation_case(
+            L"pronoun_no_method", L"punctuation_pronoun_hook_warns_once")) return;
+    reset_fake();
+    pronoun_method_present = false;
+    TempDirectory temporary;
+    const auto log_path = temporary.path() / L"pronoun.log";
+    sfh::Logger logger;
+    SFH_REQUIRE(logger.open(log_path.c_str()));
+    const auto api = fake_api();
+    sfh::RuntimeBridge bridge(api);
+    sfh::HookGate gate;
+    sfh::PunctuationHookState hooks(api, true, true, &logger);
+    SFH_REQUIRE(hooks.prepare(bridge, gate));
+    sfh::HookTransaction transaction(api);
+    SFH_REQUIRE(hooks.stage(transaction));
+    SFH_REQUIRE(transaction.checkpoint() == 1);
+    transaction.commit();
+    gate.enable();
+    SFH_REQUIRE(method_imps[pronoun_method_index] == as_imp(&original_pronoun));
+    result_utf8 = "英雄，。";
+    SFH_REQUIRE(invoke() == replacement_string());
+    SFH_REQUIRE(requested_utf8 == "英雄。");
+    retire(hooks, transaction, gate);
+    logger.close();
+
+    std::ifstream input(log_path, std::ios::binary);
+    const std::string log{std::istreambuf_iterator<char>{input}, std::istreambuf_iterator<char>{}};
+    SFH_REQUIRE(occurrences(log, "combat zh pronoun hook unavailable reason=target_validation") == 1);
 }

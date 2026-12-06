@@ -14,7 +14,7 @@ builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
 
 
-EXPECTED_USERSCRIPT_VERSION = "0.4.23"
+EXPECTED_USERSCRIPT_VERSION = "0.4.24"
 EXPECTED_MODULES = (
     "15-core.js",
     "20-api.js",
@@ -72,9 +72,9 @@ class BuildUserscriptTests(unittest.TestCase):
 
     def test_repository_metadata_matches_site_entry_before_spa_project_navigation(self):
         source_dir = PACKAGE_DIR / "userscript"
-        self._assert_spa_entry_urls_match(builder.resolve_metadata(source_dir))
-        template = (source_dir / "metadata.template").read_text(encoding="utf-8")
-        self.assertEqual([line.split()[-1] for line in template.splitlines() if "@version" in line],
+        metadata = builder.resolve_metadata(source_dir)
+        self._assert_spa_entry_urls_match(metadata)
+        self.assertEqual([line.split()[-1] for line in metadata.splitlines() if "@version" in line],
                          [EXPECTED_USERSCRIPT_VERSION])
 
     def test_combines_metadata_and_modules_in_order_deterministically(self):
@@ -103,7 +103,8 @@ class BuildUserscriptTests(unittest.TestCase):
             self._modules(root)
             template = root / "my.metadata"
             template.write_text(
-                "\n \t// ==UserScript==\n// @name Custom\n// @match https://example.test/*\n// ==/UserScript==\n \t\n",
+                "\n \t// ==UserScript==\n// @name Custom\n// @match https://example.test/*\n"
+                "// @version 1.0.0\n// ==/UserScript==\n \t\n",
                 encoding="utf-8",
             )
             module = root / builder.MODULES[0]
@@ -114,6 +115,8 @@ class BuildUserscriptTests(unittest.TestCase):
             self.assertIn("// @name Custom", text)
             self.assertNotIn("@name Sorcery ParaTranz", text)
             self.assertEqual(text.count("// ==UserScript=="), 1)
+            self.assertEqual([line.split()[-1] for line in text.splitlines() if "@version" in line],
+                             [EXPECTED_USERSCRIPT_VERSION])
             self.assertNotIn("// @name Module", text)
             self.assertIn(body, text)
 

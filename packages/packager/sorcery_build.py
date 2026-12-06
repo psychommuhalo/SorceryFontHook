@@ -546,6 +546,7 @@ def _export_registry_document(
     """Render one registry document without scanning or rebuilding sibling members."""
 
     from packages.packager.apply import (
+        _apply_fight_scene,
         _apply_html_blocks,
         _published_layout_pointers,
         _published_layout_windows,
@@ -615,6 +616,13 @@ def _export_registry_document(
     elif document["adapter"] == "html-blocks":
         text = (source_base / document["relative_path"]).read_bytes().decode("utf-8")
         encoded = (_apply_html_blocks(text, changes).encode("utf-8"),)
+    elif document["adapter"] == "fight-scenes":
+        source_path = source_base.joinpath(*PurePosixPath(document["relative_path"]).parts)
+        encoded = (_apply_fight_scene(
+            source_path, changes,
+            layout_managed_pointers=layout_pointers,
+            layout_managed_windows=layout_windows,
+        ),)
     else:
         source_path = source_base.joinpath(*PurePosixPath(document["relative_path"]).parts)
         value = _parse_json_bytes(source_path.read_bytes(), str(source_path))

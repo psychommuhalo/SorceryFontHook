@@ -1149,6 +1149,15 @@
         .pt-flow-controls{position:absolute;top:4px;right:4px;display:flex;width:max-content;gap:2px;padding:2px;border:1px solid var(--pt-flow-border);border-radius:5px;background:color-mix(in srgb,var(--pt-flow-bg) 92%,transparent);box-shadow:0 1px 4px #17211d18}
         .pt-flow-control{box-sizing:border-box;min-width:27px;height:24px;padding:1px 6px;border:0;border-radius:3px;background:transparent;color:var(--pt-flow-fg);font:inherit;line-height:20px;cursor:pointer}.pt-flow-control:hover{background:color-mix(in srgb,var(--pt-flow-accent) 12%,transparent)}.pt-flow-control[aria-pressed="true"]{background:var(--pt-flow-accent);color:#fff}.pt-flow-recenter{width:24px;padding:0;font:16px/20px sans-serif}
         .pt-flow-zoom{position:absolute;left:50%;bottom:4px;display:flex;align-items:center;width:max-content;max-width:calc(100% - 8px);gap:2px;padding:3px 5px;border:1px solid transparent;border-radius:999px;background:color-mix(in srgb,var(--pt-flow-card) 92%,transparent);box-shadow:0 5px 18px #17211d18;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transform:translateX(-50%)}.pt-flow-zoom>.pt-flow-control{border-radius:999px;min-width:24px;padding:1px 4px}.pt-flow-zoom [data-flow-zoom-value]{min-width:38px;font-variant-numeric:tabular-nums}.pt-flow-zoom-selector{position:relative;display:flex;align-items:center;padding:6px;margin:-6px}.pt-flow-zoom-drawer{position:absolute;bottom:calc(100% - 6px);left:-20px;box-sizing:border-box;width:144px;padding:0 2px 8px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(4px);transition:opacity var(--pt-motion-fast,120ms) var(--pt-motion-ease,ease),transform var(--pt-motion-fast,120ms) var(--pt-motion-ease,ease),visibility 0s var(--pt-motion-fast,120ms)}.pt-flow-zoom-selector.is-open .pt-flow-zoom-drawer{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition-delay:0s}.pt-flow-zoom-selector.is-immediate-close .pt-flow-zoom-drawer{transition:none}.pt-flow-zoom [data-flow-zoom]{box-sizing:border-box;display:block;width:140px;margin:0;padding:7px;border:1px solid var(--pt-flow-border);border-radius:5px;background:var(--pt-flow-card);accent-color:var(--pt-flow-accent)}.pt-flow-control,.pt-flow-recenter{transition:background-color var(--pt-motion-fast,120ms) var(--pt-motion-ease,ease),color var(--pt-motion-fast,120ms) var(--pt-motion-ease,ease),border-color var(--pt-motion-fast,120ms) var(--pt-motion-ease,ease),opacity var(--pt-motion-fast,120ms) var(--pt-motion-ease,ease)}@media(prefers-reduced-motion:reduce){.pt-flow-zoom-drawer,.pt-flow-control,.pt-flow-recenter{transition:none}}
+        .pt-flow-controls.is-docked,.pt-flow-zoom.is-docked{
+          --pt-flow-border:var(--pt-line,#8a9690);--pt-flow-card:var(--pt-panel,#fff);--pt-flow-fg:var(--pt-ink,#17211d);--pt-flow-accent:var(--pt-accent,#167d75);
+          position:static;inset:auto;transform:none;box-sizing:border-box;max-width:100%;flex-shrink:0;
+          border-color:var(--pt-flow-border);background:var(--pt-flow-card);color:var(--pt-flow-fg);
+          box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none
+        }
+        .pt-flow-controls.is-docked .pt-flow-control[aria-pressed="true"]{color:var(--pt-flow-card)}
+        .pt-flow-zoom.is-docked .pt-flow-zoom-drawer{top:calc(100% - 4px);bottom:auto;left:50%;z-index:20;padding:8px 2px 0;transform:translate(-50%,-4px)}
+        .pt-flow-zoom.is-docked .pt-flow-zoom-selector.is-open .pt-flow-zoom-drawer{transform:translate(-50%,0)}
         .pt-flow-template-hint{position:fixed;z-index:2147483000;box-sizing:border-box;max-width:min(440px,calc(100vw - 24px));padding:6px 12px;border:1px solid var(--pt-flow-template-color,var(--pt-flow-accent,#167d75));border-radius:999px;background:color-mix(in srgb,var(--pt-flow-card,#fff) 94%,var(--pt-flow-template-color,var(--pt-flow-accent,#167d75)));color:var(--pt-flow-fg,#17211d);font:600 11px/1.25 "IBM Plex Mono","Noto Sans SC",monospace;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;pointer-events:none;opacity:0;transform:translate(-50%,-100%) scale(.92)}.pt-flow-template-hint.is-visible{animation:pt-flow-template-hint 1.45s cubic-bezier(.2,.8,.2,1) forwards}@keyframes pt-flow-template-hint{0%{opacity:0;transform:translate(-50%,-82%) scale(.9)}14%,76%{opacity:1;transform:translate(-50%,-100%) scale(1)}100%{opacity:0;transform:translate(-50%,-112%) scale(.98)}}
         .flow-graph-svg{display:block;width:var(--pt-flow-scene-width,100%);height:auto;margin:0 auto;overflow:visible}
         .flow-language-label{fill:var(--pt-flow-muted);font:600 12px "Noto Sans SC",sans-serif;letter-spacing:.08em}
@@ -2475,16 +2484,18 @@
       activeLanguageControlsHost = languageControlsHost;
       activeNavigationControlsHost = navigationControlsHost;
       const nextLanguageControls = makeControls();
-      const nextNavigationControls = [makeZoomControls(viewport)];
+      const nextNavigationControls = makeZoomControls(viewport);
+      nextLanguageControls.classList.toggle('is-docked', languageControlsHost !== overlay);
+      nextNavigationControls.classList.toggle('is-docked', navigationControlsHost !== overlay);
       if (languageControlsHost === navigationControlsHost) {
-        languageControlsHost.replaceChildren(nextLanguageControls, ...nextNavigationControls);
+        languageControlsHost.replaceChildren(nextLanguageControls, nextNavigationControls);
       }
       else {
         languageControlsHost.replaceChildren(nextLanguageControls);
-        navigationControlsHost.replaceChildren(...nextNavigationControls);
+        navigationControlsHost.replaceChildren(nextNavigationControls);
       }
       activeLanguageControls = [nextLanguageControls];
-      activeNavigationControls = nextNavigationControls;
+      activeNavigationControls = [nextNavigationControls];
       const languages = model.mode === 'bilingual'
         ? ['english', 'chinese']
         : [model.mode];

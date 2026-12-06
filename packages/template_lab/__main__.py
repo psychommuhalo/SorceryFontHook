@@ -47,9 +47,13 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m packages.template_lab")
     subparsers = parser.add_subparsers(dest="command", required=True)
     add_paratranz_commands(subparsers)
-    extras = subparsers.add_parser("extract-extras", help="extract additional OBB translations")
-    extras.add_argument("--source-root", type=Path, required=True)
-    extras.add_argument("--output-dir", type=Path, required=True)
+    for command, help_text in (
+        ("extract-extras", "extract additional OBB translations"),
+        ("extract-fight-names", "extract FightScenes names and possessives"),
+    ):
+        extract = subparsers.add_parser(command, help=help_text)
+        extract.add_argument("--source-root", type=Path, required=True)
+        extract.add_argument("--output-dir", type=Path, required=True)
     native_ui = subparsers.add_parser("extract-ui-strings", help="extract native UI strings from the game executable")
     native_ui.add_argument("--exe", type=Path, required=True)
     native_ui.add_argument("--output", type=Path, required=True)
@@ -260,13 +264,20 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if hasattr(args, "run_paratranz"):
             return args.run_paratranz(args)
-        if args.command == "extract-extras":
-            from .extras_extract import extract_extras
+        if args.command in {"extract-extras", "extract-fight-names"}:
+            from .extras_extract import extract_extras, extract_fight_names
 
-            counts = extract_extras(args.source_root, args.output_dir)
+            fight_names = args.command == "extract-fight-names"
+            extract = extract_fight_names if fight_names else extract_extras
+            counts = extract(args.source_root, args.output_dir)
             for route, count in counts.items():
                 print(f"{route}: {count}")
-            print(f"OK files={len(counts)} rows={sum(counts.values())} output={args.output_dir}")
+            if fight_names:
+                scenes = [count for route, count in counts.items() if "/FightScenes/" in route]
+                print(f"OK scenes={len(scenes)} rows={sum(scenes)} "
+                      f"summary_files={len(counts) - len(scenes)} output={args.output_dir}")
+            else:
+                print(f"OK files={len(counts)} rows={sum(counts.values())} output={args.output_dir}")
         elif args.command == "analyze-branch-trace":
             from .branch_trace_report import analyze_branch_trace
 

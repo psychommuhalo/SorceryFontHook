@@ -34,7 +34,7 @@ MODULES: tuple[str, ...] = (
 MODULE_MARKER_PREFIX = "// sorcery-paratranz-review:module="
 OUTPUT_NAME = "sorcery-paratranz-review.user.js"
 MAX_BUNDLE_BYTES = 2_000_000
-USERSCRIPT_VERSION = "0.4.23"
+USERSCRIPT_VERSION = "0.4.24"
 DEFAULT_SOURCE_DIR = Path(__file__).with_name("userscript")
 
 _DEFAULT_METADATA = """// ==UserScript==
