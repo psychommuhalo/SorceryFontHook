@@ -11,6 +11,7 @@ from typing import Any
 from packages.packager.core import (
     _EXTRA_JSON_DOCUMENTS,
     _document_for,
+    _read_json,
     _read_source_document,
     canonical_pointer,
 )
@@ -40,7 +41,7 @@ def _pointer_fields(
 
 
 def _inventory_fields(
-    source: dict[str, Any],
+    source: dict[str, Any], part: int,
 ) -> Iterator[tuple[str, Any, str]]:
     categories = source["categories"]
     entries = categories.items() if isinstance(categories, dict) else enumerate(categories)
@@ -50,9 +51,56 @@ def _inventory_fields(
         for index, item in enumerate(category.get("items", ())):
             name = item.get("name")
             button = item.get("usebutton")
+            item_path = (*prefix, "items", index)
             if isinstance(name, str) and isinstance(button, dict):
-                pointer = canonical_pointer((*prefix, "items", index, "usebutton", "label"))
+                pointer = canonical_pointer((*item_path, "usebutton", "label"))
                 yield f"{name}_useLabel", button.get("label"), pointer
+            # The order rule already has translation rows. Append the learned order.
+            if name == "Spellbook" or (
+                part == 2 and name == "The Order of the Lines" and item.get("variable") == "know_exact_order"
+            ):
+                yield name, name, canonical_pointer((*item_path, "name"))
+                if isinstance(button, dict):
+                    pointer = canonical_pointer((*item_path, "usebutton", "resultText"))
+                    yield f"{name}_resultText", button.get("resultText"), pointer
+
+
+def _write_rows(path: Path, rows: list[dict[str, Any]]) -> int:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return len(rows)
+
+
+def extract_fight_names(source_root: Path, output_dir: Path) -> dict[str, int]:
+    """Write per-scene append rows and their per-volume summaries."""
+    counts: dict[str, int] = {}
+    for part in (1, 2):
+        volume = f"Sorcery{part}"
+        all_rows: list[dict[str, Any]] = []
+        for path in sorted((source_root / f"s{part}" / "FightScenes").iterdir()):
+            if path.suffix != ".json" or not path.is_file():
+                continue
+            source = _read_json(path)
+            if not isinstance(source, dict) or not isinstance(source.get("name"), str):
+                continue
+            source_name = path.relative_to(source_root).as_posix()
+            gender = json.dumps(source.get("gender"), ensure_ascii=False)
+            proper = json.dumps(source.get("proper"), ensure_ascii=False)
+            rows = []
+            for field in ("name", "possessive"):
+                original = source.get(field)
+                if isinstance(original, str) and original.strip():
+                    rows.append({
+                        "key": f"{volume}.{path.stem}.{field}",
+                        "original": original, "translation": "", "stage": 0,
+                        "context": f"{source_name} /{field} gender={gender} proper={proper}",
+                    })
+            relative = f"{volume}/FightScenes/{path.stem}_names_append.csv.json"
+            counts[relative] = _write_rows(output_dir / relative, rows)
+            all_rows.extend(rows)
+        relative = f"{volume}/fight_names_append.csv.json"
+        counts[relative] = _write_rows(output_dir / relative, all_rows)
+    return counts
 
 
 def extract_extras(source_root: Path, output_dir: Path) -> dict[str, int]:
@@ -74,10 +122,7 @@ def extract_extras(source_root: Path, output_dir: Path) -> dict[str, int]:
                 rows[identity] = {
                     "key": key, "original": original, "translation": "", "stage": 0, "context": context,
                 }
-        output = output_dir / relative
-        output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(json.dumps(list(rows.values()), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        counts[relative] = len(rows)
+        counts[relative] = _write_rows(output_dir / relative, list(rows.values()))
 
     for route, spec in _EXTRA_JSON_DOCUMENTS.items():
         _, source = _read_source_document(source_root, spec)
@@ -104,7 +149,7 @@ def extract_extras(source_root: Path, output_dir: Path) -> dict[str, int]:
         spec = _document_for(route)
         _, source = _read_source_document(source_root, spec)
         write(route.replace(".csv.json", "_extras_append.csv.json"),
-              f"{spec.source_tree}/{spec.relative_path}", _inventory_fields(source))
+              f"{spec.source_tree}/{spec.relative_path}", _inventory_fields(source, part))
 
     return counts
 

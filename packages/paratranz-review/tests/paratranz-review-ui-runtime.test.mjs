@@ -10,6 +10,7 @@ const panelSource = fs.readFileSync(new URL('../userscript/50-ui-panel.js', impo
 const coreSource = fs.readFileSync(new URL('../userscript/15-core.js', import.meta.url), 'utf8');
 const require = createRequire(import.meta.url);
 const flow = require('../userscript/40-flow.js');
+const layout = require('../userscript/46-layout.js');
 const sentences = require('../userscript/30-sentences.js');
 const settingsSource = fs.readFileSync(new URL('../userscript/52-ui-settings.js', import.meta.url), 'utf8');
 const writebackSource = fs.readFileSync(new URL('../userscript/51-ui-writeback.js', import.meta.url), 'utf8');
@@ -64,7 +65,7 @@ function panelHarness({ getRows, settings, document = new AssignmentDocument(), 
       rebuildFile() { fullBuilds.push('sync'); return []; },
       async rebuildFileAsync() { fullBuilds.push('async'); return []; },
     },
-    flow, popout,
+    flow, layout, popout,
   };
   const panel = ui.createUI({ document, window, host, deps, settings, deferMount: true });
   const field = name => host.querySelector(`[data-field="${name}"]`);
@@ -414,6 +415,124 @@ test('panel builds one fast index, preserves the sentence and flow on slot switc
   assert.equal(harness.indexBuilds, 1);
   assert.deepEqual(fetches, [['17', false]]);
   assert.deepEqual(fullBuilds, []);
+});
+
+test('panel docks both flow groups between the header and scrolling body', async t => {
+  const row = { id: 71, fileId: 17, rowIndex: 0, stage: 2, key: 'line', original: 'Start.', translation: '开始。' };
+  const harness = panelHarness({ getRows: async () => [row], settings: { flowLanguage: 'chinese' } });
+  const { panel, host, field, document } = harness;
+  t.after(() => panel.destroy());
+  harness.show();
+  harness.select(row);
+  await harness.tick();
+
+  const head = host.querySelector('.pt-head');
+  const tools = field('flow-tools');
+  const body = host.querySelector('.pt-body');
+  const sections = host.children.filter(node => node.nodeType === 1);
+  assert.ok(tools.parentNode === host);
+  assert.ok(sections.indexOf(head) < sections.indexOf(tools));
+  assert.equal(sections.indexOf(body), sections.indexOf(tools) + 1);
+  assert.ok(body.contains(field('flow')));
+  assert.equal(tools.hidden, false);
+  assert.ok(field('flow-language-controls').querySelector('.pt-flow-controls.is-docked'));
+  assert.ok(field('flow-navigation-controls').querySelector('.pt-flow-zoom.is-docked'));
+  assert.equal(field('flow').querySelector('.pt-flow-overlay').children.length, 0);
+
+  const css = document.getElementById(`${host.id}-style`).textContent;
+  const toolbar = css.match(/\.pt-flow-tools\{([^}]+)\}/)?.[1];
+  assert.ok(toolbar);
+  for (const declaration of ['position:relative', 'z-index:6', 'overflow:visible', 'display:flex', 'flex:0 0 auto',
+    'align-items:center', 'flex-wrap:wrap', 'border-bottom:1px solid var(--pt-line)']) {
+    assert.ok(toolbar.includes(declaration), declaration);
+  }
+});
+
+test('panel resizes only visible sibling columns in a horizontal flex parent and releases its styles', t => {
+  const { panel, host, document, window, deps, show } = panelHarness({ getRows: async () => [] });
+  t.after(() => panel.destroy());
+  document.defaultView = window;
+  document.querySelector = document.body.querySelector.bind(document.body);
+  window.innerWidth = 1360;
+  window.getComputedStyle = node => node.style;
+  let onMutation;
+  const watched = new Map();
+  window.MutationObserver = class {
+    constructor(callback) { onMutation = callback; }
+    observe(node, options) { watched.set(node, options); }
+    disconnect() { watched.clear(); }
+  };
+  const parent = document.body.appendChild(document.createElement('div'));
+  Object.assign(parent.style, { display: 'flex', flexDirection: 'row' });
+  const editor = parent.appendChild(document.createElement('div'));
+  const root = editor.appendChild(document.createElement('div'));
+  const sidebar = parent.appendChild(document.createElement('aside'));
+  sidebar.className = 'sidebar-right';
+  sidebar.appendChild(host);
+  const third = parent.appendChild(document.createElement('div'));
+  third.style.display = 'none';
+  deps.site.currentEditorState = () => ({ root });
+  sidebar.style.width = '265px';
+  sidebar.style.setProperty('--pt-sidebar-right-width', '18rem');
+  editor.style.setProperty('--pt-sidebar-right-width', '24rem');
+  const handle = () => parent.querySelector('[data-sorcery-layout-resize]');
+  assert.equal(handle(), null);
+
+  show();
+  assert.ok(handle());
+  assert.deepEqual([...watched.keys()], [parent, editor, sidebar, third]);
+  assert.ok([...watched.values()].every(options => !options.subtree));
+  for (const stop of [
+    () => { parent.style.display = 'grid'; },
+    () => { parent.style.flexDirection = 'column'; },
+    () => { third.style.display = 'block'; },
+    () => { document.body.appendChild(editor); },
+  ]) {
+    const detachedHandle = handle();
+    assert.ok(detachedHandle.style.getPropertyValue('--pt-sidebar-right-width'));
+    stop();
+    panel.syncLayout();
+    assert.equal(handle(), null);
+    assert.equal(detachedHandle.style.getPropertyValue('--pt-sidebar-right-width'), '');
+    assert.equal(sidebar.style.width, '265px');
+    assert.equal(sidebar.style.getPropertyValue('--pt-sidebar-right-width'), '18rem');
+    assert.equal(editor.style.getPropertyValue('--pt-sidebar-right-width'), '24rem');
+    assert.equal(parent.style.position || '', '');
+    parent.style.display = 'flex';
+    parent.style.flexDirection = 'row';
+    third.style.display = 'none';
+    if (editor.parentNode !== parent) parent.insertBefore(editor, sidebar);
+    panel.syncLayout();
+    assert.ok(handle());
+  }
+  const added = parent.appendChild(document.createElement('div'));
+  added.hidden = true;
+  onMutation([{ type: 'childList', target: parent }]);
+  assert.ok(handle());
+  assert.ok(watched.has(added));
+  added.hidden = false;
+  onMutation([{ type: 'attributes', target: added }]);
+  assert.equal(handle(), null);
+  assert.equal(watched.size, 0);
+});
+
+test('automatic panel theme uses body background brightness after explicit site themes', t => {
+  const { panel, host, document, window } = panelHarness({ getRows: async () => [], settings: { theme: 'auto' } });
+  t.after(() => panel.destroy());
+  window.getComputedStyle = node => node.style;
+  document.body.style.backgroundColor = 'rgb(26, 32, 38)';
+  panel.syncTheme();
+  assert.equal(host.dataset.theme, 'dark');
+  document.body.dataset.bsTheme = 'light';
+  panel.syncTheme();
+  assert.equal(host.dataset.theme, 'light');
+  delete document.body.dataset.bsTheme;
+  document.body.style.backgroundColor = 'rgba(0, 0, 0, 0)';
+  panel.syncTheme();
+  assert.equal(host.dataset.theme, 'light');
+  document.body.dataset.theme = 'dark';
+  panel.syncTheme();
+  assert.equal(host.dataset.theme, 'dark');
 });
 
 test('a stale file response cannot replace the current panel or rebuild its index', async t => {

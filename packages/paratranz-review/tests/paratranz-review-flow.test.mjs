@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { Document } from './fixtures/assignment-document.mjs';
 
 const require = createRequire(import.meta.url);
 const flow = require('../userscript/40-flow.js');
@@ -144,6 +145,106 @@ class FakeDocument {
   createElement(tagName) { return new FakeElement(this, tagName); }
   getElementById(id) { return this.elements.get(id) || null; }
 }
+
+for (const docked of [true, false]) {
+  test(`flow controls work in the ${docked ? 'external hosts' : 'graph overlay'}`, t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const document = new Document();
+    const graph = document.createElement('div');
+    const languageHost = document.createElement('div');
+    const navigationHost = document.createElement('div');
+    document.body.append(languageHost, navigationHost, graph);
+    const options = docked ? { languageControlsHost: languageHost, navigationControlsHost: navigationHost } : {};
+    const controller = flow.render(graph, { mode: 'chinese', source: 'Start.', translation: '开始。', ...options });
+    t.after(() => controller.destroy());
+    const language = () => (docked ? languageHost : graph.querySelector('.pt-flow-overlay')).querySelector('.pt-flow-controls');
+    const navigation = () => (docked ? navigationHost : graph.querySelector('.pt-flow-overlay')).querySelector('.pt-flow-zoom');
+    const click = node => node.dispatchEvent({ type: 'click' });
+
+    assert.equal(language().classList.contains('is-docked'), docked);
+    assert.equal(navigation().classList.contains('is-docked'), docked);
+    assert.equal(graph.querySelectorAll('.pt-flow-overlay .pt-flow-control').length, docked ? 0 : 6);
+
+    const toggle = () => language().querySelector('[data-action="toggle-bilingual"]');
+    assert.equal(language().getAttribute('aria-label'), '流程图语言');
+    assert.equal(toggle().getAttribute('aria-label'), '双语对照');
+    assert.equal(toggle().getAttribute('aria-pressed'), 'false');
+    click(toggle());
+    assert.equal(controller.mode, 'bilingual');
+    assert.equal(toggle().getAttribute('aria-pressed'), 'true');
+    assert.equal(graph.querySelectorAll('.flow-language-tree').length, 2);
+
+    const zoom = navigation();
+    const action = name => zoom.querySelector(`[data-action="${name}"]`);
+    const selector = zoom.querySelector('.pt-flow-zoom-selector');
+    const slider = zoom.querySelector('[data-flow-zoom]');
+    const value = action('reset-zoom');
+    assert.equal(zoom.getAttribute('role'), 'group');
+    assert.equal(zoom.getAttribute('aria-label'), '流程图视图');
+    assert.equal(slider.type, 'range');
+    assert.ok(slider.getAttribute('aria-label'));
+    assert.equal(value.getAttribute('aria-expanded'), 'false');
+    assert.equal(slider.tabIndex, -1);
+    selector.dispatchEvent({ type: 'focusin' });
+    assert.equal(value.getAttribute('aria-expanded'), 'true');
+    assert.equal(slider.tabIndex, 0);
+    slider.dispatchEvent({ type: 'pointerdown', pointerId: 7 });
+    selector.dispatchEvent({ type: 'focusout', relatedTarget: null });
+    slider.value = '137';
+    slider.dispatchEvent({ type: 'input' });
+    t.mock.timers.tick(1000);
+    assert.equal(slider.hasPointerCapture(7), true);
+    assert.equal(value.getAttribute('aria-expanded'), 'true');
+    assert.equal(value.textContent, '137%');
+    assert.equal(graph.querySelector('.pt-flow-viewport').dataset.zoom, '137');
+    slider.dispatchEvent({ type: 'pointerup', pointerId: 7 });
+    assert.equal(slider.hasPointerCapture(7), false);
+    t.mock.timers.tick(1000);
+    assert.equal(value.getAttribute('aria-expanded'), 'false');
+    assert.equal(slider.tabIndex, -1);
+
+    click(value);
+    assert.equal(value.textContent, '100%');
+    click(action('zoom-out'));
+    assert.equal(value.textContent, '95%');
+    click(action('zoom-in'));
+    assert.equal(value.textContent, '100%');
+    click(action('zoom-in'));
+    const viewport = graph.querySelector('.pt-flow-viewport');
+    const svg = graph.querySelector('.flow-graph-svg');
+    const rect = svg.getBoundingClientRect();
+    svg.getBoundingClientRect = () => ({ ...rect, left: rect.left - viewport.scrollLeft, top: rect.top - viewport.scrollTop });
+    viewport.scrollLeft = 10000;
+    delete viewport.dataset.centerTarget;
+    assert.equal(action('recenter').getAttribute('aria-label'), '回到当前语言树中心');
+    click(action('recenter'));
+    assert.equal(viewport.dataset.centerTarget, 'bilingual');
+    assert.ok(viewport.scrollLeft < 10000);
+    assert.equal(value.textContent, '100%');
+    click(toggle());
+    assert.equal(controller.mode, 'chinese');
+    assert.equal(toggle().getAttribute('aria-pressed'), 'false');
+  });
+}
+
+test('rendered CSS docks external controls and keeps overlay controls floating', t => {
+  const document = new Document();
+  const graph = document.createElement('div');
+  const controller = flow.render(graph, { mode: 'chinese', source: 'Start.' });
+  t.after(() => controller.destroy());
+  const css = document.getElementById('sorcery-paratranz-flow-style').textContent;
+  const docked = css.match(/\.pt-flow-controls\.is-docked,\.pt-flow-zoom\.is-docked\{([^}]+)\}/)?.[1];
+  assert.ok(docked);
+  for (const declaration of ['position:static', 'inset:auto', 'transform:none', 'box-shadow:none', 'max-width:100%',
+    'flex-shrink:0', 'backdrop-filter:none', 'var(--pt-line,', 'var(--pt-panel,', 'var(--pt-ink,']) {
+    assert.ok(docked.includes(declaration), declaration);
+  }
+  assert.match(css, /\.pt-flow-zoom\.is-docked \.pt-flow-zoom-drawer\{top:calc\(100% - 4px\);bottom:auto;left:50%;z-index:20;padding:8px 2px 0;transform:translate\(-50%,-4px\)\}/);
+  assert.match(css, /\.pt-flow-zoom\.is-docked \.pt-flow-zoom-selector\.is-open \.pt-flow-zoom-drawer\{transform:translate\(-50%,0\)\}/);
+  assert.match(css, /\.pt-flow-controls\{position:absolute;top:4px;right:4px/);
+  assert.match(css, /\.pt-flow-zoom\{position:absolute;left:50%;bottom:4px/);
+  assert.match(css, /\.pt-flow-zoom-drawer\{position:absolute;bottom:calc\(100% - 6px\)/);
+});
 
 test('flow model is vertical and keeps path, type, raw and fork direction', () => {
   const model = flow.buildFlowModel('Before {one|two} after ⟦Token:01⟧');

@@ -31,6 +31,7 @@ public:
                          Logger* logger = nullptr, PunctuationRules rules = {}) noexcept;
     PunctuationHookState(const RuntimeApi& api, bool enabled, bool static_zh,
                          Logger* logger = nullptr, PunctuationRules rules = {}) noexcept;
+    // The combat pronoun method is optional and shares the punctuation transaction.
     bool prepare(RuntimeBridge& bridge, HookGate& gate) noexcept;
     bool stage(HookTransaction& transaction) noexcept;
     void retire_after_rollback() noexcept;

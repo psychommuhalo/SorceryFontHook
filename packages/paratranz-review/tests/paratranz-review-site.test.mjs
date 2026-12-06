@@ -29,7 +29,8 @@ class Node {
   addEventListener(type, listener) { this.listeners[type] = listener; }
   removeEventListener(type) { delete this.listeners[type]; }
   setAttribute(name, value) { this.attributes[name] = String(value); }
-  getAttribute(name) { return this.attributes[name] || ''; }
+  getAttribute(name) { return this.attributes[name] ?? null; }
+  removeAttribute(name) { delete this.attributes[name]; }
   click() { this.clicked = true; this.listeners.click?.({ target: this }); }
   querySelector(selector) {
     const matches = (node) => selector.split(',').some((part) => {
@@ -53,7 +54,11 @@ class Node {
     if (deep) this.children.forEach(child => clone.appendChild(child.cloneNode(true)));
     return clone;
   }
-  remove() { this.removed = true; }
+  remove() {
+    this.removed = true;
+    if (this.parentElement) this.parentElement.children = this.parentElement.children.filter(child => child !== this);
+    this.parentElement = null;
+  }
   get isConnected() {
     let current = this;
     while (current) {
@@ -120,7 +125,7 @@ function installTextareaControls(editor, controls) {
       return controls.filter(control => control.getAttribute('data-field') === 'translation');
     }
     if (selector === 'textarea[data-translation]') {
-      return controls.filter(control => control.getAttribute('data-translation') !== '');
+      return controls.filter(control => control.getAttribute('data-translation') != null);
     }
     if (selector === 'textarea') return controls;
     return [];
@@ -1234,28 +1239,116 @@ test('mountPanel accepts the UI host element and emits the visible row index', (
   stop();
 });
 
-test('mounted review panel establishes a flex height chain for the right column', () => {
+test('mounted review panel sizes the right column only while shown', () => {
   const document = new Document();
   const tabs = new Node(document);
   const history = new Node(document, '历史');
   history.role = 'tab';
   tabs.appendChild(history);
   const panelParent = new Node(document);
+  Object.assign(panelParent.style, { height: '480px', display: 'grid', minHeight: '24px', flexDirection: 'row' });
+  const initialStyle = { ...panelParent.style };
   const host = new Node(document);
   document.nodes = [history, host, panelParent];
   const site = load(document);
   let shown = 0;
   const controller = site.mountPanel({ document, reference: history, panelParent, element: host, onShow: () => { shown += 1; } });
   assert.ok(controller);
-  assert.equal(panelParent.style.height, '100%');
+  assert.deepEqual(panelParent.style, initialStyle);
+  controller.show();
+  assert.equal(panelParent.style.height, '480px');
   assert.equal(panelParent.style.display, 'flex');
   assert.equal(panelParent.style.minHeight, '0');
+  assert.equal(panelParent.style.flexDirection, 'column');
   assert.equal(host.style.height, '100%');
+  assert.equal(host.style.maxHeight, '100%');
+  assert.equal(host.style.minHeight, '0');
   assert.equal(host.style.display, 'flex');
   assert.equal(host.style.flex, '1 1 auto');
-  controller.show();
-  assert.equal(host.style.display, 'flex');
   assert.equal(shown, 1, 'show notifies the UI after the panel becomes measurable');
+  controller.hide();
+  assert.deepEqual(panelParent.style, initialStyle);
+  panelParent.style.display = 'block';
+  controller.show();
+  controller.destroy();
+  assert.deepEqual(panelParent.style, { ...initialStyle, display: 'block' });
+  assert.equal(host.removed, true);
+});
+
+test('mounts a modern right tablist, snapshots current siblings, and hands native clicks to Vue', () => {
+  const document = new Document();
+  const left = new Node(document);
+  left.className = 'sidebar-left';
+  const leftHistory = left.appendChild(new Node(document, '历史', 'BUTTON'));
+  const right = new Node(document);
+  right.className = 'sidebar-right';
+  const tabs = right.appendChild(new Node(document));
+  tabs.setAttribute('role', 'tablist');
+  const history = tabs.appendChild(new Node(document, '历史', 'BUTTON'));
+  history.setAttribute('aria-label', '历史');
+  history.setAttribute('aria-selected', 'true');
+  history.setAttribute('aria-controls', 'history-panel');
+  const content = right.appendChild(new Node(document));
+  content.className = 'tab-content';
+  const historyPanel = content.appendChild(new Node(document));
+  historyPanel.setAttribute('role', 'tabpanel');
+  document.nodes = [left, leftHistory, right, tabs, history, content, historyPanel];
+  document.getElementById = id => id === 'history-panel' ? historyPanel : null;
+  let refreshPanels;
+  class MutationObserver {
+    constructor(callback) { refreshPanels = callback; }
+    observe(node, options) { assert.equal(node, content); assert.deepEqual({ ...options }, { childList: true }); }
+    disconnect() { refreshPanels = null; }
+  }
+  const site = load(document, undefined, { MutationObserver });
+  const concealment = `data-${site.TAB_MARKER}-concealed`;
+  assert.equal(site.findTabReference(document), history);
+  assert.equal(site.mountPanel({ document, reference: leftHistory }), null);
+  const controller = site.mountPanel({ document });
+  assert.equal(controller.tab.parentElement, tabs);
+  assert.equal(controller.panel.parentElement, content);
+
+  const glossary = tabs.appendChild(new Node(document, '术语', 'BUTTON'));
+  glossary.setAttribute('aria-selected', 'true');
+  const glossaryPanel = content.appendChild(new Node(document));
+  glossaryPanel.style.display = 'block';
+  controller.show();
+  assert.equal(glossary.getAttribute('aria-selected'), 'false');
+  assert.equal(glossaryPanel.getAttribute(concealment), 'true');
+  assert.equal(glossaryPanel.style.display, 'block');
+  assert.equal(controller.panel.style.maxHeight, 'calc(100dvh - 3rem)');
+  controller.hide();
+  assert.equal(glossary.getAttribute('aria-selected'), 'true');
+  assert.equal(glossaryPanel.style.display, 'block');
+  assert.equal(glossaryPanel.getAttribute(concealment), null);
+  assert.equal(glossaryPanel.getAttribute('aria-hidden'), null);
+
+  controller.show();
+  historyPanel.remove();
+  const replacement = content.appendChild(new Node(document));
+  const added = content.appendChild(new Node(document));
+  refreshPanels();
+  assert.equal(historyPanel.getAttribute(concealment), null);
+  assert.equal(replacement.getAttribute(concealment), 'true');
+  assert.equal(added.getAttribute(concealment), 'true');
+  glossary.setAttribute('aria-selected', 'true');
+  glossaryPanel.style.display = 'flex';
+  replacement.hidden = true;
+  replacement.style.display = 'none';
+  replacement.setAttribute('aria-hidden', 'true');
+  tabs.listeners.click({ target: glossary });
+  assert.equal(controller.isVisible(), false);
+  assert.equal(glossary.getAttribute('aria-selected'), 'true');
+  assert.equal(history.getAttribute('aria-selected'), 'false');
+  assert.equal(glossaryPanel.style.display, 'flex');
+  assert.equal(glossaryPanel.hidden, false);
+  assert.equal(replacement.hidden, true);
+  assert.equal(replacement.style.display, 'none');
+  assert.equal(replacement.getAttribute('aria-hidden'), 'true');
+  assert.equal(replacement.getAttribute(concealment), null);
+  assert.equal(added.getAttribute(concealment), null);
+  assert.equal(refreshPanels, null);
+  assert.equal(content.style.height, '');
 });
 
 test('mounts a real fourth tab beside untyped ParaTranz tabs and switches the content pane', () => {
@@ -1289,10 +1382,11 @@ test('mounts a real fourth tab beside untyped ParaTranz tabs and switches the co
   controller.show();
   assert.equal(controller.isCurrentActive(), true);
   assert.equal(host.hidden, false);
-  assert.equal(nativePanel.hidden, true);
+  assert.equal(nativePanel.getAttribute(`data-${site.TAB_MARKER}-concealed`), 'true');
   controller.hide();
   assert.equal(host.hidden, true);
   assert.equal(nativePanel.hidden, false);
+  assert.equal(nativePanel.getAttribute(`data-${site.TAB_MARKER}-concealed`), null);
 });
 
 test('preserves the real PZAi li.nav-item and a.nav-link structure without role tab', () => {

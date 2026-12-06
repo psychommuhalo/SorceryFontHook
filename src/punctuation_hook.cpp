@@ -6,6 +6,7 @@
 #include <atomic>
 #include <bit>
 #include <cstdint>
+#include <cstring>
 #include <mutex>
 #include <string>
 #include <string_view>
@@ -19,6 +20,10 @@ struct PunctuationHookState::State {
         : api(api_value), locale_state(locale_state_value), static_zh(static_zh_value),
           logger(logger_value), rules(rules_value) {}
 
+    bool is_zh() const noexcept {
+        return locale_state ? locale_state->mode() == LocaleMode::zh : static_zh;
+    }
+
     RuntimeApi api;
     const LocaleState* locale_state{};
     bool static_zh{};
@@ -26,6 +31,12 @@ struct PunctuationHookState::State {
     const PunctuationRules rules;
     ObjcMethod method{};
     OriginalImpSlot original;
+    ObjcMethod pronoun_method{};
+    OriginalImpSlot pronoun_original;
+    ObjcIvar enemy_dictionary{};
+    Selector object_for_key{};
+    std::ptrdiff_t player_is_female_offset{-1};
+    std::size_t player_is_female_size{};
     HookGate* gate{};
     std::atomic_uint32_t repairs{};
     std::atomic_flag unavailable_logged = ATOMIC_FLAG_INIT;
@@ -81,7 +92,7 @@ namespace {
 
 constexpr std::string_view combat_encoding{"@12@0:4@8"};
 
-using PunctuationFn = ObjcId (*)(ObjcId, Selector, ObjcId);
+using CombatFn = ObjcId (*)(ObjcId, Selector, ObjcId);
 
 std::atomic<std::shared_ptr<PunctuationHookState::State>> hook_state;
 // A captured replacement IMP can be invoked after rollback.  Retain its
@@ -90,6 +101,7 @@ std::atomic<std::shared_ptr<PunctuationHookState::State>> hook_state;
 std::atomic<std::shared_ptr<PunctuationHookState::State>> retired_hook_state;
 std::mutex hook_install_mutex;
 thread_local bool punctuation_hook_active{};
+thread_local bool pronoun_hook_active{};
 
 template <typename Function>
 Function typed_imp(Imp implementation) noexcept {
@@ -294,7 +306,7 @@ ObjcId punctuation_hook(ObjcId self, Selector command, ObjcId value) noexcept {
         const auto original = state->original.wait();
         if (!original) return nullptr;
         try {
-            return typed_imp<PunctuationFn>(original)(self, command, value);
+            return typed_imp<CombatFn>(original)(self, command, value);
         } catch (...) {
             return nullptr;
         }
@@ -308,7 +320,7 @@ ObjcId punctuation_hook(ObjcId self, Selector command, ObjcId value) noexcept {
     }
     const auto delegate = [&]() noexcept -> ObjcId {
         try {
-            return typed_imp<PunctuationFn>(original)(self, command, value);
+            return typed_imp<CombatFn>(original)(self, command, value);
         } catch (...) {
             return nullptr;
         }
@@ -316,9 +328,7 @@ ObjcId punctuation_hook(ObjcId self, Selector command, ObjcId value) noexcept {
     if (punctuation_hook_active) return delegate();
     ReentrancyGuard guard{punctuation_hook_active};
     const auto original_result = delegate();
-    const bool zh_mode = state->locale_state
-        ? state->locale_state->mode() == LocaleMode::zh : state->static_zh;
-    if (!call.extension_enabled() || !original_result || !zh_mode) {
+    if (!call.extension_enabled() || !original_result || !state->is_zh()) {
         return original_result;
     }
 
@@ -348,6 +358,121 @@ ObjcId punctuation_hook(ObjcId self, Selector command, ObjcId value) noexcept {
     } catch (...) {
         log_fallback(*state, "exception");
         return original_result;
+    }
+}
+
+ObjcId chinese_pronoun(const PunctuationHookState::State& state, ObjcId self, ObjcId value) {
+    const ObjcObjects objects(state.api);
+    const auto* request_text = objects.utf8_string(value);
+    if (!request_text) return nullptr;
+    const std::string_view request{request_text};
+    const bool possessive = request == "his" || request == "His";
+    if (!possessive && request != "he" && request != "He") return nullptr;
+
+    std::string_view gender;
+    if (const auto dictionary = state.api.object_getIvar(self, state.enemy_dictionary)) {
+        const auto cls = state.api.object_getClass(dictionary);
+        const auto method = cls ? state.api.class_getInstanceMethod(cls, state.object_for_key) : nullptr;
+        if (!method || !encoding_equals(state.api.method_getTypeEncoding(method), combat_encoding)) {
+            return nullptr;
+        }
+        const auto lookup = state.api.objc_msg_lookup(dictionary, state.object_for_key);
+        const auto key = objects.string_with_utf8("gender");
+        if (!lookup || !key) return nullptr;
+        const auto gender_value = typed_imp<CombatFn>(lookup)(dictionary, state.object_for_key, key);
+        if (const auto* text = objects.utf8_string(gender_value)) gender = text;
+    }
+
+    const char* pronoun = "它";
+    if (gender == "male") pronoun = "他";
+    else if (gender == "female") pronoun = "她";
+    else if (gender == "plural") pronoun = "它们";
+    else if (gender == "neuterReflectPlayer" && state.player_is_female_offset >= 0 &&
+             state.player_is_female_size != 0) {
+        const auto* bytes = reinterpret_cast<const unsigned char*>(self);
+        bool is_female{};
+        if (state.player_is_female_size == sizeof(int)) {
+            int flag{};
+            std::memcpy(&flag, bytes + state.player_is_female_offset, sizeof(flag));
+            is_female = flag != 0;
+        } else {
+            is_female = bytes[state.player_is_female_offset] != 0;
+        }
+        pronoun = is_female ? "她" : "他";
+    }
+
+    std::string replacement{pronoun};
+    if (possessive) replacement += "的";
+    return objects.string_with_utf8(replacement.c_str());
+}
+
+ObjcId pronoun_hook(ObjcId self, Selector command, ObjcId value) noexcept {
+    const auto active_state = hook_state.load(std::memory_order_acquire);
+    const bool active = active_state && active_state->pronoun_method;
+    const auto state = active ? active_state : retired_hook_state.load(std::memory_order_acquire);
+    if (!state || !state->pronoun_method) return nullptr;
+    const auto delegate = [&]() noexcept -> ObjcId {
+        const auto original = state->pronoun_original.wait();
+        if (!original) return nullptr;
+        try {
+            return typed_imp<CombatFn>(original)(self, command, value);
+        } catch (...) {
+            return nullptr;
+        }
+    };
+    if (!active) return delegate();
+
+    auto call = state->gate->enter();
+    if (!call.extension_enabled() || !state->is_zh() || !self || !value || pronoun_hook_active) {
+        return delegate();
+    }
+    ReentrancyGuard guard{pronoun_hook_active};
+    try {
+        if (const auto replacement = chinese_pronoun(*state, self, value)) return replacement;
+    } catch (...) {
+    }
+    return delegate();
+}
+
+void prepare_pronoun(PunctuationHookState::State& state, RuntimeBridge& bridge, ObjcClass cls) noexcept {
+    const auto& api = state.api;
+    const auto selector = bridge.selector("genderedPronoun:");
+    const auto method = selector ? api.class_getInstanceMethod(cls, selector) : nullptr;
+    const auto original = method ? api.method_getImplementation(method) : nullptr;
+    if (method && original && original != callback_imp(&pronoun_hook) &&
+        encoding_equals(api.method_getTypeEncoding(method), combat_encoding) &&
+        api.object_getIvar && api.ivar_getTypeEncoding) {
+        const auto dictionary = bridge.validated_ivar(cls, "_enemyDictionary");
+        const auto* type = dictionary ? api.ivar_getTypeEncoding(dictionary) : nullptr;
+        const auto lookup = bridge.selector("objectForKey:");
+        if (lookup && type && (std::string_view{type} == "@" || std::string_view{type}.starts_with("@\""))) {
+            state.pronoun_method = method;
+            state.enemy_dictionary = dictionary;
+            state.object_for_key = lookup;
+
+            if (api.class_getInstanceVariable && api.ivar_getOffset && api.class_getInstanceSize) {
+                const auto player = api.class_getInstanceVariable(cls, "_playerIsFemale");
+                const auto* player_type = player ? api.ivar_getTypeEncoding(player) : nullptr;
+                if (player_type) {
+                    const std::string_view encoding{player_type};
+                    const std::size_t size = (encoding == "i" || encoding == "I") ? sizeof(int)
+                        : (encoding == "C" || encoding == "c" || encoding == "B") ? 1u : 0u;
+                    if (size != 0) {
+                        const auto offset = api.ivar_getOffset(player);
+                        const auto instance_size = api.class_getInstanceSize(cls);
+                        if (offset >= 0 && static_cast<std::size_t>(offset) + size <= instance_size) {
+                            state.player_is_female_offset = offset;
+                            state.player_is_female_size = size;
+                        }
+                    }
+                }
+            }
+            return;
+        }
+    }
+    if (state.logger) {
+        state.logger->write(LogSeverity::warning,
+                            "combat zh pronoun hook unavailable reason=target_validation");
     }
 }
 
@@ -409,6 +534,7 @@ bool PunctuationHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexce
 
         state_->method = target_method;
         state_->gate = &gate;
+        prepare_pronoun(*state_, bridge, target_class);
         std::shared_ptr<State> expected;
         if (!hook_state.compare_exchange_strong(expected, state_, std::memory_order_acq_rel)) {
             log_unavailable(*state_, "already_installed");
@@ -437,11 +563,19 @@ bool PunctuationHookState::stage(HookTransaction& transaction) noexcept {
         if (!staged) {
             state_->stage_started = false;
             log_unavailable(*state_, "stage_failed");
-        } else if (state_->logger) {
+            return false;
+        }
+        if (state_->pronoun_method &&
+            !transaction.stage(state_->pronoun_method, combat_encoding, callback_imp(&pronoun_hook),
+                               state_->pronoun_original) && state_->logger) {
+            state_->logger->write(LogSeverity::warning,
+                                  "combat zh pronoun hook unavailable reason=stage_failed");
+        }
+        if (state_->logger) {
             state_->logger->write(LogSeverity::info,
                                   "combat zh punctuation hook staged");
         }
-        return staged;
+        return true;
     } catch (...) {
         state_->stage_started = false;
         log_unavailable(*state_, "stage_exception");

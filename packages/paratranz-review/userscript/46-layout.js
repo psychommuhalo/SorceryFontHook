@@ -83,13 +83,23 @@
     return false;
   }
 
-  function styleValue(node, property) {
-    if (!node?.style) return undefined;
-    if (typeof node.style.getPropertyValue === 'function' && property.startsWith('--')) {
-      const value = node.style.getPropertyValue(property);
-      return value || undefined;
-    }
-    return node.style[property];
+  function isSupportedLayout({ editor, sidebar, container, handle, document = global?.document }) {
+    if (!container || !editor || !sidebar || editor === sidebar) return false;
+    const parentOf = node => node.parentElement || node.parentNode;
+    if (parentOf(editor) !== container || parentOf(sidebar) !== container
+      || (handle && parentOf(handle) !== container)) return false;
+    const view = document?.defaultView || global;
+    const styleOf = node => view?.getComputedStyle?.(node) || node.style;
+    const parentStyle = styleOf(container);
+    if ((view?.getComputedStyle || parentStyle?.display) && !['flex', 'inline-flex'].includes(parentStyle?.display)) return false;
+    if (!['row', 'row-reverse'].includes(parentStyle?.flexDirection || 'row')) return false;
+    const columns = Array.from(container.children || []).filter(node => {
+      if (node === handle || node.hidden || node.getAttribute?.('data-sorcery-layout-resize') === 'true'
+        || (node.nodeType != null && node.nodeType !== 1)) return false;
+      const style = styleOf(node);
+      return style?.display !== 'none' && !['hidden', 'collapse'].includes(style?.visibility);
+    });
+    return columns.length === 2 && columns.includes(editor) && columns.includes(sidebar);
   }
 
   function setStyle(node, property, value) {
@@ -98,12 +108,22 @@
     else node.style[property] = value;
   }
 
-  function restoreStyle(node, property, value) {
-    if (!node?.style) return;
-    if (value == null || value === '') {
-      if (property.startsWith('--') && typeof node.style.removeProperty === 'function') node.style.removeProperty(property);
-      else node.style[property] = '';
-    } else setStyle(node, property, value);
+  function saveStyles(node, properties) {
+    if (!node?.style) return () => {};
+    const { style } = node;
+    const values = properties.map(property => {
+      const name = property.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+      return { property, name, value: style.getPropertyValue?.(name) ?? style[property], priority: style.getPropertyPriority?.(name) };
+    });
+    return () => {
+      for (const { property, name, value, priority } of values) {
+        if (typeof style.getPropertyValue === 'function') {
+          if (value) style.setProperty(name, value, priority);
+          else style.removeProperty(name);
+        } else if (property.startsWith('--') && !value) style.removeProperty?.(property);
+        else setStyle(node, property, value ?? '');
+      }
+    };
   }
 
   function createLayoutController(options = {}) {
@@ -112,44 +132,65 @@
     const editor = element(options.editor, documentLike, '.editor');
     const sidebar = element(options.sidebar, documentLike, '.sidebar-right');
     const handle = element(options.handle, documentLike, '[data-sorcery-layout-resize],.sorcery-layout-resize-handle');
-    const container = element(options.container, documentLike, '.main > .row') || editor?.parentNode || null;
+    const container = element(options.container, documentLike) || editor?.parentElement || editor?.parentNode;
+    const supported = () => isSupportedLayout({ editor, sidebar, container, handle, document: documentLike });
+    if (!supported()) return null;
     const storage = options.storage || null;
     const key = options.storageKey || WIDTH_KEY;
     const settings = { ...DEFAULTS, ...options, container };
     const initial = clampSidebarWidth(options.initialWidth != null ? options.initialWidth : readStorage(storage, key, DEFAULTS.initialWidth), settings);
-    const properties = ['width', 'flexBasis', 'maxWidth', 'minWidth', 'cursor', 'touchAction', '--pt-sidebar-right-width'];
-    const saved = new Map();
-    [editor, sidebar, handle].forEach(node => {
-      if (!node) return;
-      saved.set(node, new Map(properties.map(property => [property, styleValue(node, property)])));
-    });
+    const widthProperty = '--pt-sidebar-right-width';
+    const restore = [
+      saveStyles(editor, ['width', 'flexBasis', widthProperty]),
+      saveStyles(sidebar, ['width', 'flexBasis', 'maxWidth', widthProperty]),
+      saveStyles(handle, ['cursor', 'touchAction', 'left', 'right', widthProperty]),
+    ];
+    const position = view?.getComputedStyle?.(container)?.position || container.style?.position;
+    if (handle && (!position || position === 'static')) {
+      restore.push(saveStyles(container, ['position']));
+      setStyle(container, 'position', 'relative');
+    }
     let width = initial;
     let destroyed = false;
     let activePointer = null;
     let startWidth = width;
     let startX = 0;
+    let sidebarOnLeft = false;
+    let observer;
     const change = typeof options.onChange === 'function' ? options.onChange : () => {};
 
+    function checkLayout() {
+      if (destroyed) return false;
+      if (supported()) return true;
+      destroy();
+      options.onInvalid?.();
+      return false;
+    }
+
     function apply(next, persist = false) {
-      if (destroyed) return width;
+      if (!checkLayout()) return width;
       width = clampSidebarWidth(next, settings);
       const px = `${Math.round(width)}px`;
-      // Keep both columns on the same explicit variable so a flex/grid site
-      // can consume it without relying on a guessed ancestor selector.
-      setStyle(sidebar, '--pt-sidebar-right-width', px);
-      setStyle(editor, '--pt-sidebar-right-width', px);
+      setStyle(sidebar, widthProperty, px);
+      setStyle(editor, widthProperty, px);
+      setStyle(handle, widthProperty, px);
       setStyle(sidebar, 'width', px);
       setStyle(sidebar, 'flexBasis', px);
       setStyle(sidebar, 'maxWidth', px);
       setStyle(editor, 'width', `calc(100% - ${px})`);
       setStyle(editor, 'flexBasis', `calc(100% - ${px})`);
+      if (handle) {
+        sidebarOnLeft = sidebar.getBoundingClientRect?.()?.left < editor.getBoundingClientRect?.()?.left;
+        setStyle(handle, 'left', sidebarOnLeft ? `var(${widthProperty})` : 'auto');
+        setStyle(handle, 'right', sidebarOnLeft ? 'auto' : `var(${widthProperty})`);
+      }
       change(width, { width, persisted: Boolean(persist), source: persist ? 'pointerup' : 'programmatic' });
       if (persist) writeStorage(storage, key, width);
       return width;
     }
     function pointerIdOf(event) { return event?.pointerId == null ? 1 : event.pointerId; }
     function begin(event) {
-      if (destroyed || !handle || (event?.button != null && event.button !== 0)) return;
+      if (!handle || (event?.button != null && event.button !== 0) || !checkLayout()) return;
       activePointer = pointerIdOf(event);
       startWidth = width;
       startX = finite(event?.clientX, 0);
@@ -159,12 +200,13 @@
     }
     function move(event) {
       if (activePointer == null || pointerIdOf(event) !== activePointer) return;
-      const next = startWidth + (startX - finite(event?.clientX, startX));
+      const movement = finite(event?.clientX, startX) - startX;
+      const next = startWidth + (sidebarOnLeft ? movement : -movement);
       apply(next, false);
       event?.preventDefault?.();
     }
     function finish(event, persist = true) {
-      if (activePointer == null || (event?.pointerId != null && pointerIdOf(event) !== activePointer)) return;
+      if (activePointer == null || (event?.pointerId != null && pointerIdOf(event) !== activePointer) || !checkLayout()) return;
       const pointer = activePointer;
       activePointer = null;
       try { handle.releasePointerCapture?.(pointer); } catch (_) { /* unsupported */ }
@@ -189,6 +231,41 @@
     view?.addEventListener?.('pointerup', finish, true);
     view?.addEventListener?.('pointercancel', cancelWindowHandler, true);
     view?.addEventListener?.('resize', onResize);
+    if (view?.MutationObserver) {
+      const attributes = { attributes: true, attributeFilter: ['class', 'hidden', 'style'] };
+      const watchColumns = () => {
+        observer.observe(container, { ...attributes, childList: true });
+        for (const child of container.children) {
+          if (child !== handle) observer.observe(child, attributes);
+        }
+      };
+      observer = new view.MutationObserver(records => {
+        if (checkLayout() && records.some(({ type }) => type === 'childList')) {
+          observer.disconnect();
+          watchColumns();
+        }
+      });
+      watchColumns();
+    }
+
+    function destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      observer?.disconnect();
+      if (activePointer != null) {
+        try { handle?.releasePointerCapture?.(activePointer); } catch (_) { /* unsupported */ }
+      }
+      activePointer = null;
+      handle?.removeEventListener?.('pointerdown', begin);
+      handle?.removeEventListener?.('pointermove', move);
+      handle?.removeEventListener?.('pointerup', finish);
+      handle?.removeEventListener?.('pointercancel', cancelHandler);
+      handle?.removeEventListener?.('lostpointercapture', lostCaptureHandler);
+      view?.removeEventListener?.('pointerup', finish, true);
+      view?.removeEventListener?.('pointercancel', cancelWindowHandler, true);
+      view?.removeEventListener?.('resize', onResize);
+      restore.forEach(restoreStyles => restoreStyles());
+    }
 
     return {
       getWidth: () => width,
@@ -198,26 +275,10 @@
       editor,
       sidebar,
       handle,
-      destroy() {
-        if (destroyed) return;
-        destroyed = true;
-        if (activePointer != null) {
-          try { handle?.releasePointerCapture?.(activePointer); } catch (_) { /* unsupported */ }
-        }
-        activePointer = null;
-        handle?.removeEventListener?.('pointerdown', begin);
-        handle?.removeEventListener?.('pointermove', move);
-        handle?.removeEventListener?.('pointerup', finish);
-        handle?.removeEventListener?.('pointercancel', cancelHandler);
-        handle?.removeEventListener?.('lostpointercapture', lostCaptureHandler);
-        view?.removeEventListener?.('pointerup', finish, true);
-        view?.removeEventListener?.('pointercancel', cancelWindowHandler, true);
-        view?.removeEventListener?.('resize', onResize);
-        saved.forEach((values, node) => values.forEach((value, property) => restoreStyle(node, property, value)));
-      },
+      destroy,
     };
 
   }
 
-  return { WIDTH_KEY, DEFAULTS, clampSidebarWidth, createLayoutController };
+  return { WIDTH_KEY, DEFAULTS, clampSidebarWidth, createLayoutController, isSupportedLayout };
 });
