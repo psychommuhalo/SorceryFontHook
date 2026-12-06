@@ -1,0 +1,120 @@
+name: Build portable font builder
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/build-font-builder.yml
+      - packages/packager/font_builder_cli.py
+      - packages/packager/build_font_builder_kit.py
+      - packages/packager/build_contracts.py
+      - packages/packager/release_lock.py
+      - packages/packager/__init__.py
+      - packages/packager/build_distance_fonts.py
+      - packages/packager/build_profile_fallbacks.py
+      - packages/packager/font_converter/**
+      - packages/packager/apply.py
+      - packages/packager/core.py
+      - packages/packager/primitives.py
+      - packages/packager/story_io.py
+      - config/font-build.toml
+      - config/font-profiles/**
+      - config/font-shared/**
+      - requirements-font-converter.txt
+      - tests/test_font_builder_kit.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: font-builder-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    runs-on: [self-hosted, Windows, X64, sorcery-release]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+
+      - name: Build and publish the portable kit
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tempRoot = [IO.Path]::TrimEndingDirectorySeparator((Resolve-Path -LiteralPath $env:RUNNER_TEMP).Path)
+          $job = (New-Item -ItemType Directory -Path (Join-Path $tempRoot "sfh-font-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT")).FullName
+          try {
+            $embedded = Join-Path $job 'python'
+            $download = Join-Path $job 'python.zip'
+            $output = Join-Path $job 'output'
+            $verify = Join-Path $job 'verify'
+            Invoke-WebRequest 'https://www.python.org/ftp/python/3.11.9/python-3.11.9-embed-amd64.zip' -OutFile $download
+            Expand-Archive -LiteralPath $download -DestinationPath $embedded
+            python -m venv --without-pip $verify
+            if ($LASTEXITCODE) { throw 'Creating the font builder test environment failed' }
+            $verifyPython = Join-Path $verify 'Scripts/python.exe'
+            $sitePackages = Join-Path $verify 'Lib/site-packages'
+            python -m pip install --only-binary=:all: --no-compile --target $sitePackages -r requirements-font-converter.txt
+            if ($LASTEXITCODE) { throw 'Installing font dependencies failed' }
+            & $verifyPython -m unittest tests.test_font_builder_kit tests.test_localization_import_imports tests.test_font_pipeline
+            if ($LASTEXITCODE) { throw 'Font builder tests failed' }
+            $embeddedLib = (New-Item -ItemType Directory -Path (Join-Path $embedded 'Lib')).FullName
+            Copy-Item -LiteralPath $sitePackages -Destination $embeddedLib -Recurse
+
+            $arguments = @()
+            if ($env:SFH_FONT_BUILDER_INPUTS) {
+              $arguments = @('--font-inputs', $env:SFH_FONT_BUILDER_INPUTS)
+            } elseif ($env:SFH_RELEASE_INPUTS) {
+              $inputs = Join-Path $env:SFH_RELEASE_INPUTS 'latest'
+              if (!(Test-Path -LiteralPath (Join-Path $inputs 'font-profiles'))) {
+                $inputs = (Get-ChildItem -LiteralPath $env:SFH_RELEASE_INPUTS -Directory |
+                  Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'font-profiles') } |
+                  Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName
+              }
+              if ($inputs) { $arguments = @('--font-inputs', $inputs) }
+            }
+            if (!$env:SFH_MSDF_ATLAS_GEN) { throw 'SFH_MSDF_ATLAS_GEN is required' }
+            $version = "font-builder-$env:GITHUB_RUN_NUMBER.$env:GITHUB_RUN_ATTEMPT"
+            & $verifyPython packages/packager/build_font_builder_kit.py --project-root . --embed-python-dir $embedded `
+              --msdf-atlas-gen $env:SFH_MSDF_ATLAS_GEN --output-dir $output --version $version @arguments
+            if ($LASTEXITCODE) { throw 'Building the font builder kit failed' }
+
+            $tag = 'font-builder-latest'
+            $archive = Join-Path $output 'SorceryFontHook-FontBuilder.zip'
+            $feed = Join-Path $output 'font-builder.json'
+            $extracted = Join-Path $job 'Extracted kit'
+            Expand-Archive -LiteralPath $archive -DestinationPath $extracted
+            & (Join-Path $extracted 'run-font-builder.cmd') --help
+            if ($LASTEXITCODE) { throw 'Packaged font builder failed to launch' }
+            & (Join-Path $extracted 'python/python.exe') -I -B -c 'import sys; sys.path.insert(0, sys.argv[1]); from PIL import _imaging, _imagingft; from packages.packager import build_distance_fonts, build_profile_fallbacks' (Join-Path $extracted 'app')
+            if ($LASTEXITCODE) { throw 'Packaged font modules failed to import' }
+            & (Join-Path $extracted 'tools/msdf-atlas-gen.exe') -version
+            if ($LASTEXITCODE) { throw 'Packaged msdf-atlas-gen failed to launch' }
+
+            gh release view $tag --json tagName *> $null
+            if ($LASTEXITCODE) {
+              gh release create $tag --target $env:GITHUB_SHA --title 'SorceryFontHook Font Builder' --notes $version --latest=false $archive $feed
+            } else {
+              gh release edit $tag --notes $version
+              if ($LASTEXITCODE) { throw 'Updating the font builder release notes failed' }
+              gh release upload $tag --clobber $archive $feed
+            }
+            if ($LASTEXITCODE) { throw 'Publishing the font builder kit failed' }
+          } finally {
+            $resolved = (Resolve-Path -LiteralPath $job).Path
+            if ((Split-Path -Parent $resolved) -ne $tempRoot -or (Split-Path -Leaf $resolved) -notmatch '^sfh-font-\d+-\d+$') {
+              throw "Unexpected job directory: $resolved"
+            }
+            Remove-Item -LiteralPath $resolved -Recurse -Force
+          }

@@ -63,15 +63,18 @@ std::optional<LocaleResourceRequest> normalize_locale_resource_request(
 struct ResourceHookState::State {
     State(const RuntimeApi& api_value, AtlasLoader loader_value,
           SpellbookPageLoader spellbook_loader_value, LocaleJsonLoader locale_loader_value,
-          const LocaleState* locale_state_value, Logger* logger_value) noexcept
+          const LocaleState* locale_state_value, Logger* logger_value,
+          UiTextureLoader ui_texture_loader_value) noexcept
         : api(api_value), loader(loader_value), spellbook_loader(spellbook_loader_value),
-          locale_loader(locale_loader_value), locale_state(locale_state_value),
+          locale_loader(locale_loader_value), ui_texture_loader(ui_texture_loader_value),
+          locale_state(locale_state_value),
           logger(logger_value) {}
 
     RuntimeApi api;
     AtlasLoader loader;
     SpellbookPageLoader spellbook_loader;
     LocaleJsonLoader locale_loader;
+    UiTextureLoader ui_texture_loader;
     const LocaleState* locale_state{};
     Logger* logger{};
     ObjcMethod method{};
@@ -136,6 +139,12 @@ ResourceBytes load_store_locale_json(const void* context, std::string_view resou
         resource, type, mode, container_directory);
 }
 
+ResourceBytes load_store_ui_texture(const void* context, std::string_view resource,
+                                    std::string_view type, LocaleMode mode) noexcept {
+    if (!context) return {};
+    return static_cast<const ExternalResourceStore*>(context)->load_ui_texture(resource, type, mode);
+}
+
 ObjcId resource_hook(ObjcId self, Selector command, ObjcId resource_name,
                      ObjcId resource_type) noexcept {
     const auto active_state = hook_state.load(std::memory_order_acquire);
@@ -173,6 +182,9 @@ ObjcId resource_hook(ObjcId self, Selector command, ObjcId resource_name,
         std::string type;
         const bool nil_type = resource_type == nullptr;
         std::optional<LocaleResourceRequest> locale_request;
+        const auto mode = state->locale_state ? state->locale_state->mode() : LocaleMode::zh;
+        const bool ui_textures_enabled = state->ui_texture_loader.load_texture &&
+            mode != LocaleMode::en;
         if (resource_type) {
             const auto* type_utf8 = objects.utf8_string(resource_type);
             if (!type_utf8) return delegate();
@@ -184,10 +196,18 @@ ObjcId resource_hook(ObjcId self, Selector command, ObjcId resource_name,
                 resource = locale_request->resource;
                 type = locale_request->type;
             } else {
-            constexpr std::string_view suffix{".ktx"};
-            if (resource.size() <= suffix.size() || !resource.ends_with(suffix)) return delegate();
-            resource.resize(resource.size() - suffix.size());
-            type = "ktx";
+                constexpr std::string_view ktx_suffix{".ktx"};
+                constexpr std::string_view png_suffix{".png"};
+                if (resource.size() > ktx_suffix.size() && resource.ends_with(ktx_suffix)) {
+                    resource.resize(resource.size() - ktx_suffix.size());
+                    type = "ktx";
+                } else if (ui_textures_enabled && resource.size() > png_suffix.size() &&
+                           resource.ends_with(png_suffix)) {
+                    resource.resize(resource.size() - png_suffix.size());
+                    type = "png";
+                } else {
+                    return delegate();
+                }
             }
         }
         if (locale_request) {
@@ -201,7 +221,7 @@ ObjcId resource_hook(ObjcId self, Selector command, ObjcId resource_name,
                     locale_request->canonical_resource.c_str());
             }
         }
-        if (nil_type && state->spellbook_loader.load_page) {
+        if (nil_type && type != "png" && state->spellbook_loader.load_page) {
             const auto loaded = state->spellbook_loader.load_page(
                 state->spellbook_loader.context, resource);
             if (loaded.bytes && !loaded.bytes->empty() &&
@@ -253,6 +273,16 @@ ObjcId resource_hook(ObjcId self, Selector command, ObjcId resource_name,
             }
             return original_data;
         }
+        if (ui_textures_enabled && (type == "ktx" || type == "png")) {
+            const auto loaded = state->ui_texture_loader.load_texture(
+                state->ui_texture_loader.context, resource, type, mode);
+            if (loaded.bytes && !loaded.bytes->empty() &&
+                loaded.bytes->size() <= (std::numeric_limits<uint32_t>::max)()) {
+                const auto data = objects.data_with_bytes(std::span<const std::byte>{*loaded.bytes});
+                if (data) return data;
+            }
+        }
+        if (nil_type && type == "png") return delegate();
         if (!state->loader.load_atlas) return delegate();
         const auto loaded = state->loader.load_atlas(state->loader.context, resource, type);
         if (!loaded.bytes || loaded.bytes->empty() ||
@@ -280,14 +310,18 @@ SpellbookPageLoader make_spellbook_page_loader(const ExternalResourceStore& stor
     return {&store, &load_store_spellbook_page};
 }
 
+UiTextureLoader make_ui_texture_loader(const ExternalResourceStore& store) noexcept {
+    return {&store, &load_store_ui_texture};
+}
+
 ResourceHookState::ResourceHookState(const RuntimeApi& api, AtlasLoader loader,
                                      SpellbookPageLoader spellbook_loader,
                                      LocaleJsonLoader locale_loader,
                                      const LocaleState* locale_state,
-                                     Logger* logger) noexcept {
+                                     Logger* logger, UiTextureLoader ui_texture_loader) noexcept {
     try {
         state_ = std::make_shared<State>(api, loader, spellbook_loader, locale_loader,
-                                         locale_state, logger);
+                                         locale_state, logger, ui_texture_loader);
     } catch (...) {
     }
 }

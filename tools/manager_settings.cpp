@@ -261,6 +261,20 @@ bool equals_ascii_ci(std::string_view a, std::string_view b) noexcept {
     return true;
 }
 
+std::wstring_view parse_body_italic_style(std::string_view value) noexcept {
+    if (equals_ascii_ci(value, "bold")) return L"bold";
+    if (equals_ascii_ci(value, "bold_italic")) return L"bold_italic";
+    if (equals_ascii_ci(value, "italic")) return L"italic";
+    return {};
+}
+
+std::string_view format_body_italic_style(std::wstring_view value) noexcept {
+    if (value == L"bold") return "bold";
+    if (value == L"bold_italic") return "bold_italic";
+    if (value == L"italic") return "italic";
+    return {};
+}
+
 std::optional<bool> parse_bool_opt(std::string_view value) noexcept {
     if (equals_ascii_ci(value, "on") || equals_ascii_ci(value, "true") || value == "1") return true;
     if (equals_ascii_ci(value, "off") || equals_ascii_ci(value, "false") || value == "0") return false;
@@ -284,6 +298,8 @@ void populate_settings_from_texts(std::string_view general_text, std::string_vie
     result.map_label_scale = parse_scale(get(general_text, general, "map_label_scale"), 3.0f);
     if (get(general_text, general, "font_rendering") == "bitmap") result.font_rendering = L"bitmap";
     else result.font_rendering = L"auto";
+    const auto body_style = parse_body_italic_style(get(general_text, general, "body_italic_style"));
+    result.body_italic_style = body_style.empty() ? L"bold" : body_style;
 
     const auto lang_sec = section(language_text, "[language]");
     if (get(language_text, lang_sec, "profile") == "original") result.language = L"original";
@@ -301,6 +317,13 @@ void populate_settings_from_texts(std::string_view general_text, std::string_vie
     }
     if (const auto v = parse_bool_opt(get(general_text, general, "dynamic_sentence_layout"))) {
         result.dynamic_sentence_layout = *v;
+    }
+    const auto mirror = get(general_text, section(general_text, "[update]"), "mirror_url");
+    if (!mirror.empty()) {
+        const auto size = static_cast<int>(mirror.size());
+        const auto length = MultiByteToWideChar(CP_UTF8, 0, mirror.data(), size, nullptr, 0);
+        result.update_mirror_url.resize(length);
+        MultiByteToWideChar(CP_UTF8, 0, mirror.data(), size, result.update_mirror_url.data(), length);
     }
 }
 
@@ -337,6 +360,8 @@ bool load_manager_settings(const std::wstring& game_root, ManagerSettings& setti
 
 bool save_manager_settings(const std::wstring& game_root, const ManagerSettings& settings, std::wstring& error) {
     error.clear();
+    const auto body_style = format_body_italic_style(settings.body_italic_style);
+    if (body_style.empty()) return fail(error, L"body_italic_style 仅支持 bold、bold_italic 或 italic。");
     if (!valid_scale(settings.font_scale, 2.0f) || !valid_scale(settings.map_label_scale, 3.0f) ||
         (settings.font_rendering != L"auto" && settings.font_rendering != L"bitmap") ||
         (settings.language != L"zh-CN" && settings.language != L"original"))
@@ -353,6 +378,10 @@ bool save_manager_settings(const std::wstring& game_root, const ManagerSettings&
     set_scale(text, "font_scale", settings.font_scale);
     set_scale(text, "map_label_scale", settings.map_label_scale);
     set(text, "[general]", "font_rendering", settings.font_rendering == L"auto" ? "auto" : "bitmap");
+    const auto old_body_style = get(text, section(text, "[general]"), "body_italic_style");
+    if ((!old_body_style.empty() || body_style != "bold") && !equals_ascii_ci(old_body_style, body_style)) {
+        set(text, "[general]", "body_italic_style", body_style);
+    }
     set(text, "[language]", "profile", settings.language == L"zh-CN" ? "zh-CN" : "original");
     if (settings.show_selector.has_value()) {
         set_bool_preserving(text, "[language]", "show_selector", *settings.show_selector);
@@ -366,6 +395,20 @@ bool save_manager_settings(const std::wstring& game_root, const ManagerSettings&
     if (settings.dynamic_sentence_layout.has_value()) {
         set_bool_preserving(text, "[general]", "dynamic_sentence_layout", *settings.dynamic_sentence_layout);
     }
+    const auto& mirror = settings.update_mirror_url;
+    if (mirror.size() > main_limit || mirror.find_first_of(L"\r\n\0", 0, 3) != mirror.npos)
+        return fail(error, L"镜像地址格式无效。");
+    std::string mirror_utf8;
+    if (!mirror.empty()) {
+        const auto size = static_cast<int>(mirror.size());
+        const auto length = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, mirror.data(), size, nullptr, 0, nullptr, nullptr);
+        mirror_utf8.resize(length);
+        if (!length || WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, mirror.data(), size,
+                                          mirror_utf8.data(), length, nullptr, nullptr) != length)
+            return fail(error, L"镜像地址编码无效。");
+    }
+    if (get(text, section(text, "[update]"), "mirror_url") != mirror_utf8)
+        set(text, "[update]", "mirror_url", mirror_utf8);
     for (const auto key : {"show_selector", "selector_default"}) {
         if (entries(text, section(text, "[language]"), key).empty())
             set(text, "[language]", key, std::string_view(key) == "show_selector" ? "off" : "zh-CN");
@@ -400,6 +443,7 @@ bool load_default_manager_settings(const std::wstring& game_root, ManagerSetting
             if (!result.dynamic_sentence_layout.has_value()) result.dynamic_sentence_layout = true;
         }
     }
+    result.update_mirror_url = std::move(settings.update_mirror_url);
     settings = std::move(result);
     return true;
 }
@@ -414,6 +458,7 @@ std::string format_manager_settings_snippet(const ManagerSettings& settings) {
     const char* sel = settings.show_selector.value_or(false) ? "on" : "off";
     const char* punct = settings.punctuation_cleanup.value_or(true) ? "on" : "off";
     const char* dyn = settings.dynamic_sentence_layout.value_or(true) ? "on" : "off";
+    const auto body_style = format_body_italic_style(settings.body_italic_style);
 
     std::string out;
     out.reserve(240);
@@ -423,6 +468,7 @@ std::string format_manager_settings_snippet(const ManagerSettings& settings) {
     out += "map_label_scale="; out += ms_buf; out += "\r\n";
     out += "combat_zh_punctuation_cleanup="; out += punct; out += "\r\n";
     out += "dynamic_sentence_layout="; out += dyn; out += "\r\n";
+    out += "body_italic_style="; out += body_style.empty() ? "bold" : body_style; out += "\r\n";
     out += "[language]\r\n";
     out += "profile="; out += lang; out += "\r\n";
     out += "show_selector="; out += sel;
@@ -471,6 +517,10 @@ bool parse_manager_settings_snippet(std::string_view snippet_utf8, ManagerSettin
             if (equals_ascii_ci(val, "auto") || equals_ascii_ci(val, "sdf")) parsed.font_rendering = L"auto";
             else if (equals_ascii_ci(val, "bitmap")) parsed.font_rendering = L"bitmap";
             else return fail(error, L"font_rendering 仅支持 auto 或 bitmap。");
+        } else if (equals_ascii_ci(key, "body_italic_style")) {
+            const auto body_style = parse_body_italic_style(val);
+            if (body_style.empty()) return fail(error, L"body_italic_style 仅支持 bold、bold_italic 或 italic。");
+            parsed.body_italic_style = body_style;
         } else if (equals_ascii_ci(key, "profile")) {
             if (equals_ascii_ci(val, "zh-CN") || equals_ascii_ci(val, "zh")) parsed.language = L"zh-CN";
             else if (equals_ascii_ci(val, "original") || equals_ascii_ci(val, "en")) parsed.language = L"original";

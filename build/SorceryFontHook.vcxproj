@@ -91,6 +91,7 @@
     <ClInclude Include="..\src\resource_hook.h" />
     <ClInclude Include="..\src\pak_route_hook.h" />
     <ClInclude Include="..\src\spirit_hook.h" />
+    <ClInclude Include="..\include\sfh\ui_text_hook.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\src\atlas_image.cpp" />
@@ -119,6 +120,7 @@
     <ClCompile Include="..\src\resource_hook.cpp" />
     <ClCompile Include="..\src\pak_route_hook.cpp" />
     <ClCompile Include="..\src\spirit_hook.cpp" />
+    <ClCompile Include="..\src\ui_text_hook.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />

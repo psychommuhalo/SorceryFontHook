@@ -55,7 +55,7 @@
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
-      <AdditionalDependencies>Bcrypt.lib;windowscodecs.lib;ole32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>Bcrypt.lib;windowscodecs.lib;ole32.lib;winhttp.lib;Comctl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <!-- Some installs omit OLDNAMES from the pinned SDK; ignore it only when absent. -->
       <IgnoreSpecificDefaultLibraries Condition="!Exists('$(UniversalCRTSdkDir)Lib\$(WindowsTargetPlatformVersion)\ucrt\x86\OLDNAMES.lib')">OLDNAMES.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <AdditionalOptions>/Brepro %(AdditionalOptions)</AdditionalOptions>
@@ -68,6 +68,9 @@
     <ClInclude Include="..\include\sfh\install_state_reader.h" />
     <ClInclude Include="..\include\sfh\launcher_policy.h" />
     <ClInclude Include="..\include\sfh\manager_settings.h" />
+    <ClInclude Include="..\tools\manager_locale_updater.h" />
+    <ClInclude Include="..\tools\manager_font_builder.h" />
+    <ClInclude Include="..\tools\manager_font_builder_ui.h" />
     <ClInclude Include="..\tools\manager_obb_assets.h" />
     <ClInclude Include="..\tools\manager_pack_import.h" />
     <ClInclude Include="..\tools\manager_page_curl.h" />
@@ -99,6 +102,7 @@
     <ClInclude Include="..\src\pak_route_hook.h" />
     <ClInclude Include="..\include\sfh\punctuation_hook.h" />
     <ClInclude Include="..\src\spirit_hook.h" />
+    <ClInclude Include="..\include\sfh\ui_text_hook.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\src\atlas_image.cpp" />
@@ -127,9 +131,14 @@
     <ClCompile Include="..\src\native_json.cpp" />
     <ClCompile Include="..\tools\launcher_policy.cpp" />
     <ClCompile Include="..\tools\manager_settings.cpp" />
+    <ClCompile Include="..\tools\manager_locale_updater.cpp" />
+    <ClCompile Include="..\tools\manager_font_builder.cpp" />
+    <ClCompile Include="..\tools\manager_font_builder_ui.cpp" />
     <ClCompile Include="..\tools\manager_obb_assets.cpp" />
     <ClCompile Include="..\tools\manager_pack_import.cpp" />
     <ClCompile Include="..\tests\manager_settings_tests.cpp" />
+    <ClCompile Include="..\tests\manager_locale_updater_tests.cpp" />
+    <ClCompile Include="..\tests\manager_font_builder_tests.cpp" />
     <ClCompile Include="..\tests\manager_ui_helpers_tests.cpp" />
     <ClCompile Include="..\tests\launcher_tests.cpp" />
     <ClCompile Include="..\src\obb_archive.cpp" />
@@ -138,6 +147,7 @@
     <ClCompile Include="..\src\resource_hook.cpp" />
     <ClCompile Include="..\src\pak_route_hook.cpp" />
     <ClCompile Include="..\src\spirit_hook.cpp" />
+    <ClCompile Include="..\src\ui_text_hook.cpp" />
     <ClCompile Include="..\tests\atlas_image_tests.cpp" />
     <ClCompile Include="..\tests\bootstrap_tests.cpp" />
     <ClCompile Include="..\tests\config_tests.cpp" />
@@ -159,6 +169,7 @@
     <ClCompile Include="..\tests\pak_route_hook_tests.cpp" />
     <ClCompile Include="..\tests\punctuation_hook_tests.cpp" />
     <ClCompile Include="..\tests\spirit_hook_tests.cpp" />
+    <ClCompile Include="..\tests\ui_text_hook_tests.cpp" />
     <ClCompile Include="..\tests\story_branch_hook_tests.cpp" />
     <ClCompile Include="..\tests\story_append_router_tests.cpp" />
     <ClCompile Include="..\tests\runtime_bridge_tests.cpp" />

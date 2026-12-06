@@ -69,6 +69,8 @@ struct BootstrapActions {
     bool (*stage_punctuation)(void*) noexcept{};
     bool (*prepare_dynamic_sentence)(void*) noexcept{};
     bool (*stage_dynamic_sentence)(void*) noexcept{};
+    bool (*prepare_ui_text)(void*) noexcept{};
+    bool (*stage_ui_text)(void*) noexcept{};
 };
 
 bool is_committed_zh_cn_profile(std::uint32_t schema_version, std::string_view phase,

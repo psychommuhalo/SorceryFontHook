@@ -110,6 +110,7 @@ def validate_release_localization(localization_root: Path, registry_path: Path) 
             raise ValidationError(str(exc)) from exc
     actual_routes = layered.relative_paths if layered else tuple(
         sorted(path.relative_to(root).as_posix() for path in root.rglob("*.json")))
+    actual_routes = tuple(route for route in actual_routes if route != "common/native_ui.json")
     if actual_routes != tuple(sorted(routes)):
         raise ValidationError("final Localization JSON route set differs from registry")
 
@@ -117,7 +118,8 @@ def validate_release_localization(localization_root: Path, registry_path: Path) 
     layered_documents = {route: [] for route in routes}
     if layered:
         for row in layered.rows:
-            layered_documents[row.relative_path].append(dict(key=row.key, original=row.original))
+            if row.relative_path in layered_documents:
+                layered_documents[row.relative_path].append(dict(key=row.key, original=row.original))
     for relative in routes:
         document = layered_documents[relative] if layered else _read_json(
             root.joinpath(*PurePosixPath(relative).parts), "translation JSON")

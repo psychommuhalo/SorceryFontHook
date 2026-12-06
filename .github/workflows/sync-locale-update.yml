@@ -1,0 +1,110 @@
+name: 同步译文更新包
+
+on:
+  schedule:
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+    inputs:
+      force_publish:
+        description: 即使译文指纹相同也发布
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+concurrency:
+  group: locale-update-sync
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      should_publish: ${{ steps.compare.outputs.should_publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - id: compare
+        env:
+          PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
+          FORCE: ${{ inputs.force_publish || false }}
+        run: |
+          python -m packages.template_lab paratranz-status --project-id 14173 --compare-feed https://github.com/psychommuhalo/SorceryFontHook/releases/download/locale-latest/locale-update.json --json-out status.json
+          echo "should_publish=$(jq -r '.changed or (env.FORCE == "true")' status.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: locale-status
+          path: status.json
+          retention-days: 1
+
+  publish:
+    needs: check
+    if: needs.check.outputs.should_publish == 'true'
+    runs-on: [self-hosted, Windows, X64, sorcery-release]
+    env:
+      SFH_JOB_DIR: locale-${{ github.run_id }}-${{ github.run_attempt }}
+      PYTHONUTF8: '1'
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - id: workspace
+        run: New-Item -ItemType Directory -Path $env:SFH_JOB_DIR -ErrorAction Stop | Out-Null
+      - uses: actions/checkout@v4
+        with:
+          path: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: locale-status
+          path: ${{ env.SFH_JOB_DIR }}/SorceryFontHook/.generated/sync
+      - name: 准备原版输入
+        working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
+        run: |
+          & $env:SFH_RELEASE_PYTHON -m packages.packager.release_ci prepare-locale
+          exit $LASTEXITCODE
+      - name: 拉取译文
+        working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
+        env:
+          PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
+        run: |
+          & $env:SFH_RELEASE_PYTHON -m packages.template_lab pull-paratranz --project-id 14173 --trigger-export --output-dir utf8/模版句
+          exit $LASTEXITCODE
+      - name: 编译译文包
+        working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
+        run: |
+          $version = 'locale-' + [datetime]::UtcNow.ToString('yyyyMMdd-HHmm')
+          & $env:SFH_RELEASE_PYTHON -m packages.packager.sorcery_build package-locale-update --project-root . --output-dir .generated/update --version $version --paratranz-status-json .generated/sync/status.json
+          exit $LASTEXITCODE
+      - name: 发布滚动更新
+        working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $feed = Get-Content -Raw -Encoding utf8 .generated/update/locale-update.json | ConvertFrom-Json
+          $notes = "已译 $($feed.progress.percent)% · ParaTranz 更新时间 $($feed.paratranz_updated_at)"
+          gh release view locale-latest *> $null
+          if ($LASTEXITCODE) {
+            gh release create locale-latest --target $env:GITHUB_SHA --title '译文更新' --notes $notes --latest=false
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          } else {
+            gh release edit locale-latest --notes $notes
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          gh release upload locale-latest .generated/update/SorceryFontHook-LocaleUpdate.zip --clobber
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          gh release upload locale-latest .generated/update/locale-update.json --clobber
+          exit $LASTEXITCODE
+      - name: 清理作业目录
+        if: always() && steps.workspace.outcome == 'success'
+        run: |
+          $workspace = (Resolve-Path -LiteralPath $env:GITHUB_WORKSPACE).Path
+          $job = (Resolve-Path -LiteralPath (Join-Path $workspace $env:SFH_JOB_DIR)).Path
+          if ((Split-Path -Parent $job) -ne $workspace -or (Split-Path -Leaf $job) -notmatch '^locale-\d+-\d+$') { throw '作业目录异常' }
+          Remove-Item -LiteralPath $job -Recurse -Force -ErrorAction Stop

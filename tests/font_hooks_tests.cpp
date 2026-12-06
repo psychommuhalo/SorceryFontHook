@@ -73,7 +73,7 @@ float size_argument{};
 float point_size_value{18.0f};
 float kerning_argument{};
 uint32_t length_argument{};
-std::array<sfh::Imp, 27> hook_methods{};
+std::array<sfh::Imp, 28> hook_methods{};
 float marker_factory_size{};
 bool nested_marker_style{};
 using MarkerFactoryFn = sfh::ObjcId (*)(sfh::ObjcId, sfh::Selector, sfh::ObjcId, float);
@@ -144,6 +144,7 @@ sfh::Selector object_selector(const char* name) {
     if (std::strcmp(name, "italic") == 0) return pointer_at<sfh::Selector>(24);
     if (std::strcmp(name, "bold") == 0) return pointer_at<sfh::Selector>(25);
     if (std::strcmp(name, "normal") == 0) return pointer_at<sfh::Selector>(26);
+    if (std::strcmp(name, "boldItalic") == 0) return pointer_at<sfh::Selector>(27);
     return nullptr;
 }
 
@@ -180,14 +181,16 @@ sfh::ObjcMethod object_method(sfh::ObjcClass cls, sfh::Selector selector) {
 
 std::filesystem::path make_hook_config_root(std::string_view diagnostic = {},
                                             bool multiple_fonts = false,
-                                            std::string_view font_scale = "1.0") {
+                                            std::string_view font_scale = "1.0",
+                                            std::string_view body_italic_style = "bold") {
     const auto root = std::filesystem::temp_directory_path() / L"sfh_task7_hook_config";
     std::error_code error;
     std::filesystem::remove_all(root, error);
     std::filesystem::create_directories(root / L"mods", error);
     std::filesystem::create_directories(root / L"fonts", error);
     std::ofstream output(root / L"mods" / L"SorceryFontHook.ini", std::ios::binary);
-    output << "[general]\nfont_scale=" << font_scale << "\nfont_root=fonts\nmax_resource_bytes=1048576\n"
+    output << "[general]\nfont_scale=" << font_scale << "\nbody_italic_style=" << body_italic_style
+           << "\nfont_root=fonts\nmax_resource_bytes=1048576\n"
               "[fonts]\nBaskerville=zh_Baskerville\nHelvetica=zh_Helvetica\n";
     if (multiple_fonts) {
         output << "Baskerville-BoldItalic=zh_BaskervilleBoldItalic\n"
@@ -227,7 +230,8 @@ const char* object_encoding(sfh::ObjcMethod method) {
     case 23: return "@16@0:4@8f12";
     case 24:
     case 25:
-    case 26: return "@8@0:4";
+    case 26:
+    case 27: return "@8@0:4";
     default: return nullptr;
     }
 }
@@ -451,6 +455,7 @@ sfh::Imp object_lookup(sfh::ObjcId receiver, sfh::Selector selector) {
     case 24: return hook_methods[24];
     case 25: return hook_methods[25];
     case 26: return hook_methods[26];
+    case 27: return hook_methods[27];
     default: return nullptr;
     }
 }
@@ -651,14 +656,15 @@ bool is_add_failure_child() {
 }
 
 DWORD run_hook_child_process(const wchar_t* environment_name,
-                             const wchar_t* filter = L"font_hook_success_child") {
+                             const wchar_t* filter = L"font_hook_success_child",
+                             const wchar_t* environment_value = L"1") {
     std::array<wchar_t, MAX_PATH> executable{};
     const auto length = GetModuleFileNameW(nullptr, executable.data(),
                                            static_cast<DWORD>(executable.size()));
     SFH_REQUIRE(length != 0 && length < executable.size());
     std::wstring command = L"\"" + std::wstring(executable.data(), length) +
         L"\" --filter " + filter;
-    SFH_REQUIRE(SetEnvironmentVariableW(environment_name, L"1") != 0);
+    SFH_REQUIRE(SetEnvironmentVariableW(environment_name, environment_value) != 0);
     STARTUPINFOW startup{sizeof(startup)};
     PROCESS_INFORMATION process{};
     const auto created = CreateProcessW(nullptr, command.data(), nullptr, nullptr, FALSE,
@@ -935,17 +941,25 @@ SFH_TEST(font_hook_scales_only_marker_font_creation_without_compounding) {
     hooks.retire_after_rollback();
 }
 
-SFH_TEST(font_hook_markup_italic_uses_body_bold_only_in_chinese) {
-    constexpr auto child_environment = L"SFH_MARKUP_ITALIC_CHILD";
-    if (GetEnvironmentVariableW(child_environment, nullptr, 0) == 0) {
-        SFH_REQUIRE(run_hook_child_process(
-            child_environment, L"font_hook_markup_italic_uses_body_bold_only_in_chinese") == 0);
+SFH_TEST(font_hooks_markup_italic_applies_configured_body_style_only_in_chinese) {
+    std::array<char, 16> mode{};
+    const auto mode_length = GetEnvironmentVariableA("SFH_MARKUP_ITALIC_CHILD", mode.data(),
+        static_cast<DWORD>(mode.size()));
+    if (mode_length == 0) {
+        for (const auto style : {L"bold", L"bold_italic", L"italic"}) {
+            SFH_REQUIRE(run_hook_child_process(L"SFH_MARKUP_ITALIC_CHILD",
+                L"font_hooks_markup_italic_applies_configured_body_style_only_in_chinese",
+                style) == 0);
+        }
         return;
     }
+    SFH_REQUIRE(mode_length < mode.size());
+    const std::string_view style{mode.data(), mode_length};
 
     struct MarkupFontSet {
         sfh::ObjcId italic;
         sfh::ObjcId bold;
+        sfh::ObjcId bold_italic;
         sfh::ObjcId normal;
     };
     reset_hook_fake();
@@ -958,13 +972,18 @@ SFH_TEST(font_hook_markup_italic_uses_body_bold_only_in_chinese) {
     hook_methods[26] = as_imp(+[](sfh::ObjcId self, sfh::Selector) {
         return reinterpret_cast<const MarkupFontSet*>(self)->normal;
     });
+    hook_methods[27] = as_imp(+[](sfh::ObjcId self, sfh::Selector) {
+        return reinterpret_cast<const MarkupFontSet*>(self)->bold_italic;
+    });
+    const auto original_italic = hook_methods[24];
     const auto italic_font = pointer_at<sfh::ObjcId>(402);
     const auto bold_font = pointer_at<sfh::ObjcId>(403);
     const auto journal_font = pointer_at<sfh::ObjcId>(404);
-    MarkupFontSet body{italic_font, bold_font, nullptr};
-    MarkupFontSet journal{journal_font, bold_font, nullptr};
-    MarkupFontSet title{italic_font, bold_font, italic_font};
-    const auto config = sfh::load_config(make_hook_config_root());
+    const auto bold_italic_font = pointer_at<sfh::ObjcId>(405);
+    MarkupFontSet body{italic_font, bold_font, bold_italic_font, nullptr};
+    MarkupFontSet journal{journal_font, bold_font, bold_italic_font, nullptr};
+    MarkupFontSet title{italic_font, bold_font, bold_italic_font, italic_font};
+    const auto config = sfh::load_config(make_hook_config_root({}, false, "1.0", style));
     SFH_REQUIRE(config.config.has_value());
     auto api = object_api();
     sfh::RuntimeBridge bridge(api);
@@ -976,6 +995,7 @@ SFH_TEST(font_hook_markup_italic_uses_body_bold_only_in_chinese) {
     SFH_REQUIRE(hooks.prepare(bridge, gate));
     sfh::HookTransaction transaction(api);
     SFH_REQUIRE(hooks.stage(transaction));
+    SFH_REQUIRE((hook_methods[24] == original_italic) == (style == "italic"));
     gate.enable();
 
     const auto font_for = [&](MarkupFontSet& set, const char* property) {
@@ -985,7 +1005,14 @@ SFH_TEST(font_hook_markup_italic_uses_body_bold_only_in_chinese) {
         return std::bit_cast<Getter>(api.objc_msg_lookup(receiver, selector))(receiver, selector);
     };
     utf8_value = "Baskerville-Italic";
-    SFH_REQUIRE(font_for(body, "italic") == bold_font);
+    if (style == "bold_italic") {
+        SFH_REQUIRE(font_for(body, "italic") == bold_italic_font);
+        body.bold_italic = nullptr;
+        SFH_REQUIRE(font_for(body, "italic") == bold_font);
+        body.bold_italic = bold_italic_font;
+    } else {
+        SFH_REQUIRE(font_for(body, "italic") == (style == "bold" ? bold_font : italic_font));
+    }
     locale.set_mode(sfh::LocaleMode::en);
     SFH_REQUIRE(font_for(body, "italic") == italic_font);
     locale.set_mode(sfh::LocaleMode::zh);

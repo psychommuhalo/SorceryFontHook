@@ -498,6 +498,92 @@ SFH_TEST(resource_hook_atlas_loader_preserves_store_exact_and_bounded_reads) {
     SFH_REQUIRE(!loader.load_atlas(loader.context, "zh_Baskerville", "ktx").bytes);
 }
 
+SFH_TEST(resource_hook_ui_textures_follow_locale_without_shadowing_fonts_or_spellbook) {
+    reset_fake();
+    TempDirectory temp;
+    const auto mods = temp.path() / L"mods";
+    const auto textures = mods / L"textures" / L"zh";
+    SFH_REQUIRE(std::filesystem::create_directories(textures));
+    SFH_REQUIRE(std::filesystem::create_directory(mods / L"fonts"));
+    write_file(mods / L"SorceryFontHook.ini",
+               "[general]\nfont_root=mods/fonts\nui_textures_root=mods/textures/zh\n"
+               "max_resource_bytes=1024\n[fonts]\nBaskerville=zh_Baskerville\n");
+
+    constexpr std::string_view rgba_png_header{
+        "\x89PNG\r\n\x1a\n\0\0\0\x0d" "IHDR\0\0\0\x01\0\0\0\x01\x08\x06\0\0\0"
+        "\x1f\x15\xc4\x89", 33};
+    std::string ktx{"\xABKTX 11\xBB\r\n\x1A\n\x01\x02\x03\x04"};
+    ktx.resize(64, '\0');
+    write_file(textures / L"title.png", rgba_png_header);
+    write_file(textures / L"title.ktx", ktx);
+    write_file(textures / L"settings.ktx", ktx);
+    write_file(textures / L"bad.png", "broken PNG");
+    write_file(textures / L"bad-ktx.ktx", std::string(64, 'x'));
+    write_file(textures / L"too-large.ktx", ktx + std::string(1024, 'x'));
+    write_file(textures / L"Baskerville.ktx", ktx);
+    write_file(textures / L"zh_Baskerville.ktx", ktx);
+    write_file(textures / L"spellbook-01-left.ktx", ktx);
+    write_file(textures / L"spellbook-01-custom.ktx", ktx);
+    write_file(textures.parent_path() / L"title.ktx", ktx);
+
+    const auto loaded = sfh::load_config(temp.path());
+    SFH_REQUIRE(loaded.config.has_value());
+    const sfh::ExternalResourceStore store(*loaded.config);
+    for (const auto* invalid : {"../title", "..\\title", "bad", "bad-ktx", "too-large",
+                                "Baskerville", "zh_baskerville", "spellbook-01-custom"}) {
+        SFH_REQUIRE(!store.load_ui_texture(invalid, "ktx", sfh::LocaleMode::zh).bytes);
+    }
+
+    auto api = fake_api();
+    sfh::RuntimeBridge bridge(api);
+    sfh::HookGate gate;
+    LoaderContext atlas_loader;
+    SpellbookLoaderContext spellbook_loader;
+    sfh::LocaleState locale_state({});
+    sfh::ResourceHookState hooks(api, {&atlas_loader, &fake_loader},
+        {&spellbook_loader, &fake_spellbook_loader}, {}, &locale_state, nullptr,
+        sfh::make_ui_texture_loader(store));
+    SFH_REQUIRE(hooks.prepare(bridge, gate));
+    sfh::HookTransaction transaction(api);
+    SFH_REQUIRE(hooks.stage(transaction));
+    transaction.commit();
+    gate.enable();
+
+    const auto data_result = pointer_at<sfh::ObjcId>(data_result_value);
+    const auto original_result = pointer_at<sfh::ObjcId>(original_result_value);
+    const auto received = [] {
+        return std::string_view(reinterpret_cast<const char*>(copied_data.data()), copied_data.size());
+    };
+
+    resource_name_utf8 = "title";
+    SFH_REQUIRE(invoke_class_resource() == data_result);
+    SFH_REQUIRE(received() == rgba_png_header);
+    resource_name_utf8 = "title.png";
+    SFH_REQUIRE(invoke_class_resource(resource_name_object(), nullptr) == data_result);
+    SFH_REQUIRE(received() == rgba_png_header);
+    resource_name_utf8 = "settings";
+    SFH_REQUIRE(invoke_class_resource() == data_result);
+    SFH_REQUIRE(received() == ktx);
+
+    resource_name_utf8 = "bad";
+    SFH_REQUIRE(invoke_class_resource() == original_result);
+    resource_name_utf8 = "title";
+    locale_state.set_mode(sfh::LocaleMode::en);
+    SFH_REQUIRE(invoke_class_resource() == original_result);
+    resource_name_utf8 = "title.png";
+    SFH_REQUIRE(invoke_class_resource(resource_name_object(), nullptr) == original_result);
+
+    locale_state.set_mode(sfh::LocaleMode::zh);
+    resource_name_utf8 = "zh_Baskerville";
+    SFH_REQUIRE(invoke_class_resource() == data_result);
+    SFH_REQUIRE(copied_data == *atlas_loader.bytes);
+    resource_name_utf8 = "spellbook-01-left.ktx";
+    SFH_REQUIRE(invoke_class_resource(resource_name_object(), nullptr) == data_result);
+    SFH_REQUIRE(copied_data == *spellbook_loader.bytes);
+
+    retire(hooks, transaction, gate);
+}
+
 SFH_TEST(resource_hook_prepare_validates_resource_and_object_helper_encodings) {
     for (const auto invalid_index : {1u, 2u, 3u}) {
         reset_fake();

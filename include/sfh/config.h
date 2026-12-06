@@ -17,6 +17,8 @@ enum class ConfigLoadStatus {
 
 struct ConfigLoadResult;
 
+enum class BodyItalicStyle { bold, bold_italic, italic };
+
 struct FontMapping {
     std::string original_name;
     std::string replacement_name;
@@ -64,9 +66,14 @@ public:
     const std::string* spirit_name_for(std::string_view original_name) const noexcept;
     std::span<const SpiritNameMapping> spirit_names() const noexcept;
     const std::optional<std::filesystem::path>& locale_root() const noexcept;
+    const std::optional<std::filesystem::path>& ui_textures_root() const noexcept;
     const std::optional<LocaleConfig>& locale() const noexcept;
     bool combat_zh_punctuation_cleanup_enabled() const noexcept;
     bool dynamic_sentence_layout_enabled() const noexcept;
+    bool branch_flush_record_enabled() const noexcept;
+    bool ui_text_localization_enabled() const noexcept;
+    bool ui_text_capture_enabled() const noexcept;
+    BodyItalicStyle body_italic_style() const noexcept;
     float font_scale() const noexcept;
     float map_label_scale() const noexcept;
     const PunctuationRules& developer_punctuation_rules() const noexcept;
@@ -74,10 +81,15 @@ public:
 private:
     std::filesystem::path font_root_;
     std::optional<std::filesystem::path> spellbook_root_;
+    std::optional<std::filesystem::path> ui_textures_root_;
     std::optional<std::filesystem::path> locale_root_;
     std::optional<LocaleConfig> locale_;
     bool combat_zh_punctuation_cleanup_enabled_{};
     bool dynamic_sentence_layout_enabled_{};
+    bool branch_flush_record_enabled_{};
+    bool ui_text_localization_enabled_{true};
+    bool ui_text_capture_enabled_{};
+    BodyItalicStyle body_italic_style_{BodyItalicStyle::bold};
     float font_scale_{1.0f};
     float map_label_scale_{1.0f};
     PunctuationRules developer_punctuation_rules_{};

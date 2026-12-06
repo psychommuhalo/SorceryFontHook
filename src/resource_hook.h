@@ -38,9 +38,16 @@ struct LocaleJsonLoader {
                               LocaleMode, std::string_view) noexcept{};
 };
 
+struct UiTextureLoader {
+    const void* context{};
+    ResourceBytes (*load_texture)(const void*, std::string_view, std::string_view,
+                                  LocaleMode) noexcept{};
+};
+
 AtlasLoader make_atlas_loader(const ExternalResourceStore& store) noexcept;
 SpellbookPageLoader make_spellbook_page_loader(const ExternalResourceStore& store) noexcept;
 LocaleJsonLoader make_locale_json_loader(const ExternalResourceStore& store) noexcept;
+UiTextureLoader make_ui_texture_loader(const ExternalResourceStore& store) noexcept;
 
 class ResourceHookState {
 public:
@@ -50,7 +57,8 @@ public:
                       SpellbookPageLoader spellbook_loader = {},
                       LocaleJsonLoader locale_loader = {},
                       const LocaleState* locale_state = nullptr,
-                      Logger* logger = nullptr) noexcept;
+                      Logger* logger = nullptr,
+                      UiTextureLoader ui_texture_loader = {}) noexcept;
     bool prepare(RuntimeBridge& bridge, HookGate& gate) noexcept;
     bool stage(HookTransaction& transaction) noexcept;
     void retire_after_rollback() noexcept;

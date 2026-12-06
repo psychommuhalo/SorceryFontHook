@@ -1,5 +1,6 @@
 #include "sfh/story_branch_hook.h"
 
+#include "sfh/native_json.h"
 #include "sfh/objc_objects.h"
 #include "sfh/punctuation_hook.h"
 #include "sfh/story_append_router.h"
@@ -10,6 +11,7 @@
 #include <atomic>
 #include <bit>
 #include <charconv>
+#include <fstream>
 #include <mutex>
 #include <optional>
 #include <string>
@@ -23,14 +25,18 @@ namespace sfh {
 
 struct StoryBranchHookState::State {
     State(const RuntimeApi& runtime_api, std::shared_ptr<const RuntimeLayouts> runtime_layouts,
-          Logger* runtime_logger, PunctuationRules runtime_rules) noexcept
+          Logger* runtime_logger, PunctuationRules runtime_rules,
+          std::filesystem::path runtime_trace_path) noexcept
         : api(runtime_api), layouts(std::move(runtime_layouts)), logger(runtime_logger),
-          rules(std::move(runtime_rules)) {}
+          rules(std::move(runtime_rules)), trace_path(std::move(runtime_trace_path)) {}
 
     RuntimeApi api;
     std::shared_ptr<const RuntimeLayouts> layouts;
     Logger* logger{};
     PunctuationRules rules;
+    std::filesystem::path trace_path;
+    std::mutex trace_mutex;
+    std::unordered_set<std::string> trace_entries;
     HookGate* gate{};
 
     ObjcClass array_class{};
@@ -131,6 +137,15 @@ struct GraphBinding {
     std::unordered_set<ObjcId> arrays;
 };
 
+struct BranchDirections {
+    std::array<bool, 64> then_branches;
+    std::size_t count{};
+
+    void select(bool then_branch) noexcept {
+        if (count < then_branches.size()) then_branches[count++] = then_branch;
+    }
+};
+
 struct EvaluationFrame {
     StoryBranchHookState::State* state{};
     ObjcId root{};
@@ -149,12 +164,64 @@ struct EvaluationFrame {
     std::array<ConditionEvidence, 64> condition_evidence{};
     std::size_t condition_evidence_depth{};
     bool failed{};
+    BranchDirections trace_branches;
+};
+
+struct UnregisteredBranch {
+    ObjcId chunk;
+    BranchDirections branches;
+    std::string snippet;
+};
+
+struct UnregisteredCondition {
+    UnregisteredBranch& branch;
+    ObjcId then_array;
+    ObjcId otherwise_array;
+    bool observed{};
 };
 
 thread_local EvaluationFrame* active_frame{};
+thread_local UnregisteredBranch* unregistered_branch{};
+thread_local UnregisteredCondition* unregistered_condition{};
 thread_local ObjcId active_literal{};
 thread_local std::size_t active_literal_appends{};
 thread_local bool direct_append_guard{};
+
+void write_trace(StoryBranchHookState::State& state, std::string_view event,
+                 std::string_view identity, const BranchDirections& branches,
+                 std::string_view reason = {}, std::size_t captures = 0,
+                 std::string_view snippet = {}) noexcept {
+    if (state.trace_path.empty()) return;
+    try {
+        std::string line{"{\"event\":"};
+        native_json::append_json_string(event, line);
+        line += event == "unregistered_branch" ? ",\"path\":" : ",\"layout\":";
+        native_json::append_json_string(identity, line);
+        line += ",\"branches\":[";
+        for (std::size_t index = 0; index < branches.count; ++index) {
+            if (index != 0) line += ',';
+            native_json::append_json_string(branches.then_branches[index] ? "then" : "otherwise", line);
+        }
+        line += ']';
+        if (!reason.empty()) {
+            line += ",\"reason\":";
+            native_json::append_json_string(reason, line);
+        }
+        std::lock_guard lock{state.trace_mutex};
+        if (state.trace_entries.size() >= 4000 || !state.trace_entries.insert(line).second)
+            return;
+        if (event == "flush_hit") {
+            line += ",\"captures\":" + std::to_string(captures);
+        } else if (event == "unregistered_branch") {
+            line += ",\"snippet\":";
+            native_json::append_json_string(snippet, line);
+        }
+        std::ofstream output(state.trace_path, std::ios::binary | std::ios::app);
+        output << line << "}\n";
+    } catch (...) {
+    }
+}
+
 bool is_kind_of(const RuntimeApi& api, ObjcId object, ObjcClass expected) noexcept {
     if (!object || !expected || !api.object_getClass || !api.class_getSuperclass) return false;
     std::array<ObjcClass, 64> visited{};
@@ -249,6 +316,24 @@ bool read_utf8(StoryBranchHookState::State& state, ObjcId string,
     } catch (...) {
         output.clear();
         return false;
+    }
+}
+
+void capture_unregistered_snippet(StoryBranchHookState::State& state,
+                                  UnregisteredBranch& branch, ObjcId text) noexcept {
+    try {
+        if (!branch.snippet.empty() || !is_kind_of(state.api, text, state.ns_string_class))
+            return;
+        const auto* value = ObjcObjects{state.api}.utf8_string(text);
+        if (!value) return;
+        std::size_t end{};
+        while (end < 80 && value[end] != '\0') ++end;
+        if (end == 80) {
+            while (end > 0 && (static_cast<unsigned char>(value[end]) & 0xC0) == 0x80)
+                --end;
+        }
+        branch.snippet.assign(value, end);
+    } catch (...) {
     }
 }
 
@@ -368,9 +453,7 @@ bool build_plan(const BranchFlushLayout& layout, BranchFlushPlan& plan) {
 }
 
 std::optional<GraphBinding> bind_graph(StoryBranchHookState::State& state,
-                                       ObjcId root) {
-    std::string parent_runtime_path;
-    if (!runtime_parent_path(state, root, parent_runtime_path)) return std::nullopt;
+                                       ObjcId root, std::string_view parent_runtime_path) {
     const auto storage = array_storage(state, root);
     if (!storage) return std::nullopt;
     const auto count_dynamic = state.api.objc_msg_lookup(storage, state.count_selector);
@@ -440,8 +523,12 @@ void base_append(EvaluationFrame& frame, ObjcId text) noexcept {
     direct_append_guard = false;
 }
 
-void replay(EvaluationFrame& frame) noexcept {
+void replay(EvaluationFrame& frame, std::string_view reason) noexcept {
     if (!frame.failed) {
+        if (!frame.state->trace_path.empty()) {
+            write_trace(*frame.state, "flush_replay", frame.binding.layout->layout_id,
+                        frame.trace_branches, reason);
+        }
         try {
             frame.router.apply(BranchFlushEvent::finish(false));
         } catch (...) {
@@ -462,12 +549,12 @@ bool backing_is_stable(EvaluationFrame& frame) noexcept {
 bool commit_flush(EvaluationFrame& frame, StoryAppendAction action) noexcept {
     try {
         if (action.disposition == StoryAppendDisposition::replayed) {
-            replay(frame);
+            replay(frame, "router_replayed");
             return false;
         }
         if (action.disposition != StoryAppendDisposition::flushed ||
             action.append_texts.size() != 1 || !backing_is_stable(frame)) {
-            replay(frame);
+            replay(frame, "unstable_flush");
             return false;
         }
         std::string cleaned;
@@ -477,25 +564,29 @@ bool commit_flush(EvaluationFrame& frame, StoryAppendAction action) noexcept {
         const auto string = ObjcObjects{frame.state->api}.string_with_utf8(
             changed ? cleaned.c_str() : composed.c_str());
         if (!string) {
-            replay(frame);
+            replay(frame, "string_creation_failed");
             return false;
         }
         base_append(frame, string);
+        if (!frame.state->trace_path.empty()) {
+            write_trace(*frame.state, "flush_hit", frame.binding.layout->layout_id,
+                        frame.trace_branches, {}, frame.retained.size());
+        }
         release_retained(frame);
         return true;
     } catch (...) {
-        replay(frame);
+        replay(frame, "flush_exception");
         return false;
     }
 }
 
 void fail_current_append(EvaluationFrame& frame, ObjcId text) noexcept {
     if (!retain_exact(frame, text)) {
-        replay(frame);
+        replay(frame, "append_mismatch");
         base_append(frame, text);
         return;
     }
-    replay(frame);
+    replay(frame, "append_mismatch");
 }
 
 void repair_outside_append(StoryBranchHookState::State& state, ObjcId chunk) noexcept {
@@ -541,6 +632,8 @@ void append_hook(ObjcId self, Selector command, ObjcId text) noexcept {
     try {
         auto* frame = active_frame;
         if (!frame) {
+            if (unregistered_branch && unregistered_branch->chunk == self)
+                capture_unregistered_snippet(*state, *unregistered_branch, text);
             typed_imp<VoidObjectFn>(original)(self, command, text);
             repair_outside_append(*state, self);
             return;
@@ -569,10 +662,11 @@ void append_hook(ObjcId self, Selector command, ObjcId text) noexcept {
         retained_current = true;
         const auto action = frame->router.apply(
             BranchFlushEvent::append(binding->second.id, value));
-        if (action.disposition != StoryAppendDisposition::suppressed) replay(*frame);
+        if (action.disposition != StoryAppendDisposition::suppressed)
+            replay(*frame, "router_append");
     } catch (...) {
         if (active_frame) {
-            if (retained_current) replay(*active_frame);
+            if (retained_current) replay(*active_frame, "append_exception");
             else fail_current_append(*active_frame, text);
         }
         else typed_imp<VoidObjectFn>(original)(self, command, text);
@@ -593,7 +687,7 @@ void literal_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
         return;
     }
     if (active_literal) {
-        replay(*frame);
+        replay(*frame, "nested_literal");
         typed_imp<VoidObjectFn>(original)(self, command, chunk);
         return;
     }
@@ -603,7 +697,7 @@ void literal_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
     const auto append_count = active_literal_appends;
     active_literal = nullptr;
     active_literal_appends = 0;
-    if (!frame->failed && append_count != 1) replay(*frame);
+    if (!frame->failed && append_count != 1) replay(*frame, "literal_append_count");
 }
 
 void condition_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
@@ -613,6 +707,17 @@ void condition_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
     if (!original) return;
     auto token = state->gate->enter();
     auto* frame = active_frame;
+    if (token.extension_enabled() && state->active.load(std::memory_order_acquire) &&
+        !frame && unregistered_branch && unregistered_branch->chunk == chunk) {
+        UnregisteredCondition evidence{
+            *unregistered_branch,
+            typed_imp<ObjectFn>(state->then_imp)(self, state->then_selector),
+            typed_imp<ObjectFn>(state->otherwise_imp)(self, state->otherwise_selector)};
+        auto* previous = std::exchange(unregistered_condition, &evidence);
+        typed_imp<VoidObjectFn>(original)(self, command, chunk);
+        unregistered_condition = previous;
+        return;
+    }
     if (!token.extension_enabled() || !state->active.load(std::memory_order_acquire) ||
         !frame || frame->failed) {
         typed_imp<VoidObjectFn>(original)(self, command, chunk);
@@ -621,7 +726,7 @@ void condition_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
     const auto binding = frame->binding.conditions.find(self);
     if (binding == frame->binding.conditions.end() ||
         frame->condition_evidence_depth == frame->condition_evidence.size()) {
-        replay(*frame);
+        replay(*frame, "condition_unbound");
         typed_imp<VoidObjectFn>(original)(self, command, chunk);
         return;
     }
@@ -632,10 +737,11 @@ void condition_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
     typed_imp<VoidObjectFn>(original)(self, command, chunk);
     if (!frame->failed) {
         if (!evidence.observed) {
-            replay(*frame);
+            replay(*frame, "condition_branch_missing");
         } else {
             const auto action = frame->router.apply(BranchFlushEvent::leave_read_only_condition());
-            if (action.disposition == StoryAppendDisposition::replayed) replay(*frame);
+            if (action.disposition == StoryAppendDisposition::replayed)
+                replay(*frame, "condition_leave");
         }
     }
     --frame->condition_evidence_depth;
@@ -652,13 +758,13 @@ void divert_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
         frame && !frame->failed) {
         const auto found = frame->binding.diverts.find(self);
         if (found == frame->binding.diverts.end()) {
-            replay(*frame);
+            replay(*frame, "divert_unbound");
         } else {
             const auto destination = typed_imp<ObjectFn>(state->destination_imp)(
                 self, state->destination_selector);
             std::string current;
             if (!read_utf8(*state, destination, current) || current != found->second) {
-                replay(*frame);
+                replay(*frame, "divert_mismatch");
             } else {
                 commit_flush(*frame, frame->router.apply(
                     BranchFlushEvent::tail_divert(current)));
@@ -682,33 +788,56 @@ void array_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
         if (!active_frame->failed) {
             auto& frame = *active_frame;
             if (!frame.binding.arrays.contains(self)) {
-                replay(frame);
+                replay(frame, "array_unbound");
             } else if (frame.condition_evidence_depth != 0) {
                 auto& evidence = frame.condition_evidence[frame.condition_evidence_depth - 1];
                 if (evidence.observed) {
-                    replay(frame);
+                    replay(frame, "condition_branch_repeated");
                 } else if (self == evidence.then_array || self == evidence.otherwise_array) {
                     evidence.observed = true;
+                    if (!state->trace_path.empty())
+                        frame.trace_branches.select(self == evidence.then_array);
                     const auto action = frame.router.apply(BranchFlushEvent::select_branch(
                         self == evidence.then_array
                             ? evidence.then_branch_path
                             : evidence.otherwise_branch_path));
-                    if (action.disposition == StoryAppendDisposition::replayed) replay(frame);
+                    if (action.disposition == StoryAppendDisposition::replayed)
+                        replay(frame, "condition_selection");
                 } else {
-                    replay(frame);
+                    replay(frame, "condition_branch_unbound");
                 }
             }
         }
         typed_imp<VoidObjectFn>(original)(self, command, chunk);
         return;
     }
+    if (auto* evidence = unregistered_condition;
+        evidence && !evidence->observed && evidence->branch.chunk == chunk &&
+        (self == evidence->then_array || self == evidence->otherwise_array)) {
+        evidence->observed = true;
+        evidence->branch.branches.select(self == evidence->then_array);
+    }
     EvaluationFrame frame;
     bool frame_open{};
     bool original_called{};
+    auto* previous_unregistered = unregistered_branch;
     try {
-        auto binding = bind_graph(*state, self);
+        std::string parent_path;
+        auto binding = runtime_parent_path(*state, self, parent_path)
+            ? bind_graph(*state, self, parent_path) : std::nullopt;
         if (!binding) {
             original_called = true;
+            if (!state->trace_path.empty() && !parent_path.empty()) {
+                UnregisteredBranch observation{chunk};
+                unregistered_branch = &observation;
+                typed_imp<VoidObjectFn>(original)(self, command, chunk);
+                unregistered_branch = previous_unregistered;
+                if (observation.branches.count != 0) {
+                    write_trace(*state, "unregistered_branch", parent_path,
+                                observation.branches, {}, 0, observation.snippet);
+                }
+                return;
+            }
             typed_imp<VoidObjectFn>(original)(self, command, chunk);
             return;
         }
@@ -735,12 +864,13 @@ void array_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
         active_literal_appends = 0;
         if (!frame.failed && frame.router.in_window())
             commit_flush(frame, frame.router.apply(BranchFlushEvent::finish()));
-        if (!frame.retained.empty()) replay(frame);
+        if (!frame.retained.empty()) replay(frame, "retained_after_finish");
     } catch (...) {
+        unregistered_branch = previous_unregistered;
         active_frame = nullptr;
         active_literal = nullptr;
         active_literal_appends = 0;
-        if (frame_open) replay(frame);
+        if (frame_open) replay(frame, "evaluation_exception");
         else if (!original_called) {
             typed_imp<VoidObjectFn>(original)(self, command, chunk);
         }
@@ -765,13 +895,15 @@ void log_unavailable(StoryBranchHookState::State& state, const char* reason) noe
 
 StoryBranchHookState::StoryBranchHookState(
     const RuntimeApi& api, std::shared_ptr<const RuntimeLayouts> layouts,
-    bool static_zh, Logger* logger, PunctuationRules rules) noexcept {
+    bool static_zh, Logger* logger, PunctuationRules rules,
+    std::filesystem::path trace_path) noexcept {
     if (!static_zh || !layouts) return;
     try {
         if (rules.replacements.empty()) rules = compiled_punctuation_rules();
         state_ = std::make_shared<State>(api, std::move(layouts), logger,
-                                         std::move(rules));
-        state_->branch_enabled = !state_->layouts->branch_flush_layouts().empty();
+                                         std::move(rules), std::move(trace_path));
+        state_->branch_enabled = !state_->layouts->branch_flush_layouts().empty() ||
+                                 !state_->trace_path.empty();
     } catch (...) {
     }
 }

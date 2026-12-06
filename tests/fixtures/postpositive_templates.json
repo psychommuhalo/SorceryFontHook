@@ -1,0 +1,55 @@
+{
+  "littleGirl": {
+    "content": [
+      {
+        "condition": "person",
+        "then": [
+          {
+            "tag": [
+              "a"
+            ]
+          },
+          " little girl ",
+          {
+            "condition": "met",
+            "then": [
+              "you met"
+            ],
+            "otherwise": ""
+          }
+        ],
+        "otherwise": [
+          "an old woman"
+        ]
+      },
+      "."
+    ]
+  },
+  "sourceSkeleton": "⟦A:01⟧ little girl ⟦YouMet:02⟧",
+  "translatedSkeleton": "⟦YouMet:02⟧⟦A:01⟧小女孩",
+  "personBarrier": {
+    "content": [
+      "prefix ",
+      {
+        "buildingBlock": "person",
+        "params": {}
+      },
+      " suffix"
+    ]
+  },
+  "statefulArticleBarrier": {
+    "content": [
+      "prefix ",
+      {
+        "buildingBlock": "article",
+        "params": {}
+      },
+      " little girl ",
+      {
+        "buildingBlock": "require_an",
+        "params": {}
+      },
+      " suffix"
+    ]
+  }
+}

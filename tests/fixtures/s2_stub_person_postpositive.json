@@ -1,0 +1,33 @@
+{
+  "document": "s2",
+  "buildingBlock": "person",
+  "sourcePointer": "/buildingBlocks/person/1/otherwise/0/otherwise/0/otherwise/0/otherwise/0/otherwise/0/otherwise/0/otherwise/0/then",
+  "source": [
+    " ",
+    {
+      "buildingBlock": "article",
+      "params": {}
+    },
+    " little girl ",
+    {
+      "condition": {
+        "func": "GreaterThan",
+        "params": [
+          {
+            "get": "__bbperson1"
+          },
+          2
+        ]
+      },
+      "then": [
+        "you met"
+      ],
+      "otherwise": ""
+    }
+  ],
+  "sourceSkeleton": " ⟦Article:01⟧ little girl ⟦YouMet:02⟧",
+  "reorderedSkeleton": " ⟦YouMet:02⟧⟦Article:01⟧小女孩",
+  "nullable": [
+    "YouMet"
+  ]
+}

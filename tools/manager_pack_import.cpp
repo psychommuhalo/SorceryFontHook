@@ -32,6 +32,10 @@ constexpr std::size_t kMaxZipBytes = 128U * 1024U * 1024U;
 constexpr auto kManifest = "localization/install.manifest";
 constexpr auto kLayouts = "localization/runtime-layouts.json";
 constexpr auto kCoverage = "localization/font-coverage.txt";
+constexpr auto kUiStrings = "localization/ui-strings.json";
+constexpr auto kUpdateManifest = "update.manifest.json";
+constexpr auto kInstalledUpdateManifest = "localization/update.manifest.json";
+constexpr std::string_view kTextures = "localization/textures/";
 constexpr auto kUpdatePrompt = L"请导入作者发布的权威译文更新包（LocaleUpdate.zip）";
 
 [[nodiscard]] std::uint16_t ReadLe16(const std::uint8_t* p) noexcept {
@@ -86,9 +90,12 @@ constexpr auto kUpdatePrompt = L"请导入作者发布的权威译文更新包�
 }
 
 std::string PackPath(const std::vector<std::wstring>& parts) {
+    if (parts.size() == 1 && parts.front() == L"update.manifest.json") return kUpdateManifest;
     if (parts.front() != L"localization") return {};
     const bool payload = parts.size() > 2 && parts[1] == L"payload";
-    if (parts.size() != 2 && !payload) return {};
+    const bool texture = parts.size() == 3 && parts[1] == L"textures" &&
+        (parts.back().ends_with(L".png") || parts.back().ends_with(L".ktx"));
+    if (parts.size() != 2 && !payload && !texture) return {};
     std::string relative;
     for (const auto& part : parts) {
         if (!relative.empty()) relative += '/';
@@ -97,7 +104,8 @@ std::string PackPath(const std::vector<std::wstring>& parts) {
             relative += static_cast<char>(ch);
         }
     }
-    if (relative == kManifest || relative == kLayouts || relative == kCoverage || payload) return relative;
+    if (relative == kManifest || relative == kLayouts || relative == kCoverage || relative == kUiStrings ||
+        payload || texture) return relative;
     return {};
 }
 
@@ -273,6 +281,13 @@ bool CollectFromDirectory(const fs::path& dir_path, PackFiles& out, std::wstring
     std::error_code ec;
     const auto localization = dir_path / L"localization";
     if (!fs::exists(localization)) return true;
+    const auto update_manifest = dir_path / kUpdateManifest;
+    if (fs::exists(update_manifest)) {
+        std::string content;
+        if (!ReadRegularFileBytes(update_manifest, kMaxFileBytes, content, error)) return false;
+        total_bytes = content.size();
+        out.emplace(kUpdateManifest, std::move(content));
+    }
     for (auto it = fs::recursive_directory_iterator(localization, fs::directory_options::none, ec);
          !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
         const auto st = it->symlink_status(ec);
@@ -413,20 +428,23 @@ PackImportResult ImportLocalizationPack(const std::filesystem::path& game_root,
             }
         }
         const auto payload_count = staged.artifacts.size();
-        for (const auto* relative : {kLayouts, kCoverage, kManifest}) {
-            const auto found = files.find(relative);
-            if (found == files.end()) continue;
+        for (const auto& [relative, content] : files) {
+            if (relative.starts_with("localization/payload/")) continue;
+            auto target = relative;
+            if (relative == kUpdateManifest) target = kInstalledUpdateManifest;
+            else if (relative.starts_with(kTextures)) target = "mods/textures/zh/" + relative.substr(kTextures.size());
             Sha256 hash{};
-            if (!sha256_bytes(std::as_bytes(std::span(found->second)), hash)) {
+            if (!sha256_bytes(std::as_bytes(std::span(content)), hash)) {
                 result.error = L"无法准备更新包文件：" + fs::path(relative).wstring();
                 return result;
             }
-            if (!stage(found->first, found->second, hash)) return result;
+            if (!stage(target, content, hash)) return result;
         }
 
         std::vector<std::wstring> imported_paths;
         imported_paths.reserve(staged.artifacts.size());
         for (const auto& artifact : staged.artifacts) {
+            if (artifact.relative_path == kInstalledUpdateManifest) continue;
             imported_paths.emplace_back(artifact.relative_path.begin(), artifact.relative_path.end());
         }
         const auto root = game_root.wstring();

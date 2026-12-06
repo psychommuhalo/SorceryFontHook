@@ -55,7 +55,7 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <EntryPointSymbol>wmainCRTStartup</EntryPointSymbol>
-      <AdditionalDependencies>Bcrypt.lib;User32.lib;Comctl32.lib;d2d1.lib;dwrite.lib;windowscodecs.lib;dwmapi.lib;ole32.lib;shell32.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>Bcrypt.lib;User32.lib;Comctl32.lib;d2d1.lib;dwrite.lib;windowscodecs.lib;dwmapi.lib;ole32.lib;shell32.lib;gdi32.lib;winhttp.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalManifestDependencies>type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='x86' publicKeyToken='6595b64144ccf1df' language='*';%(AdditionalManifestDependencies)</AdditionalManifestDependencies>
       <IgnoreSpecificDefaultLibraries Condition="!Exists('$(UniversalCRTSdkDir)Lib\$(WindowsTargetPlatformVersion)\ucrt\x86\OLDNAMES.lib')">OLDNAMES.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <AdditionalOptions>/Brepro %(AdditionalOptions)</AdditionalOptions>
@@ -69,6 +69,9 @@
     <ClInclude Include="..\tools\launcher_manager_ui.h" />
     <ClInclude Include="..\tools\launcher_manager_resource_ids.h" />
     <ClInclude Include="..\tools\manager_glyphs.h" />
+    <ClInclude Include="..\tools\manager_locale_updater.h" />
+    <ClInclude Include="..\tools\manager_font_builder.h" />
+    <ClInclude Include="..\tools\manager_font_builder_ui.h" />
     <ClInclude Include="..\tools\manager_obb_assets.h" />
     <ClInclude Include="..\tools\manager_pack_import.h" />
     <ClInclude Include="..\tools\manager_page_curl.h" />
@@ -91,6 +94,9 @@
     <ClCompile Include="..\tools\launcher_main.cpp" />
     <ClCompile Include="..\tools\launcher_manager_ui.cpp" />
     <ClCompile Include="..\tools\manager_glyphs.cpp" />
+    <ClCompile Include="..\tools\manager_locale_updater.cpp" />
+    <ClCompile Include="..\tools\manager_font_builder.cpp" />
+    <ClCompile Include="..\tools\manager_font_builder_ui.cpp" />
     <ClCompile Include="..\tools\manager_obb_assets.cpp" />
     <ClCompile Include="..\tools\manager_pack_import.cpp" />
     <ClCompile Include="..\src\config.cpp" />

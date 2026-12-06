@@ -1,0 +1,218 @@
+{
+  "route": "Sorcery2/Sorcery2.csv.json",
+  "liveIgnore": [
+    {
+      "id": 1079799854,
+      "key": "s2.stitches.redeyedice.stitches.ignore.content.1-6.root.__body_template__",
+      "original": "You ⟦ThankHerForHeed:01⟧ and keep moving.  ⟦YourGuideIsAlready:02⟧<br><br>",
+      "translation": "You ⟦ThankHerForHeed:01⟧ and keep moving.  ⟦YourGuideIsAlready:02⟧<br><br>",
+      "stage": 0,
+      "context": "Source owner: s2\nSource pointer: /stitches/redeyedice/stitches/ignore/content\nSource window: [1, 6]\nSource execution path: root\nSource expression: You {{thank her for|heed} her advice|ignore him} and keep moving.  {Your guide is already a few steps ahead.|∅}<br><br>\nSlots:\n⟦ThankHerForHeed:01⟧ = {{thank her for|heed} her advice|ignore him}\n⟦YourGuideIsAlready:02⟧ = {Your guide is already a few steps ahead.|∅}\nTemplate slot sources: [{\"token\": \"⟦ThankHerForHeed:01⟧\", \"source_pointer\": \"/stitches/redeyedice/stitches/ignore/content/2\"}, {\"token\": \"⟦YourGuideIsAlready:02⟧\", \"source_pointer\": \"/stitches/redeyedice/stitches/ignore/content/4\"}]\nTemplate members: [{\"key\": \"s2.stitches.redeyedice.stitches.ignore.content.2.then.0-2.root-then.__body_template__\", \"original\": \"⟦ThankHerFor:01⟧ her advice\", \"source_pointer\": \"/stitches/redeyedice/stitches/ignore/content/2/then/0\"}, {\"key\": \"redeyedice.ignore.2.else.0\", \"original\": \"ignore him\", \"source_pointer\": \"/stitches/redeyedice/stitches/ignore/content/2/otherwise/0\"}, {\"key\": \"redeyedice.ignore.4.then.0\", \"original\": \"Your guide is already a few steps ahead.\", \"source_pointer\": \"/stitches/redeyedice/stitches/ignore/content/4/then/0\"}]"
+    },
+    {
+      "id": 1079799855,
+      "key": "s2.stitches.redeyedice.stitches.ignore.content.2.then.0-2.root-then.__body_template__",
+      "original": "⟦ThankHerFor:01⟧ her advice",
+      "translation": "⟦ThankHerFor:01⟧ her advice",
+      "stage": 0,
+      "context": "Source owner: s2\nSource pointer: /stitches/redeyedice/stitches/ignore/content/2/then\nSource window: [0, 2]\nSource execution path: root/then\nSource expression: {thank her for|heed} her advice\nSlots:\n⟦ThankHerFor:01⟧ = {thank her for|heed}\nTemplate slot sources: [{\"token\": \"⟦ThankHerFor:01⟧\", \"source_pointer\": \"/stitches/redeyedice/stitches/ignore/content/2/then/0\"}]\nTemplate members: [{\"key\": \"redeyedice.ignore.2.then.0.then.0\", \"original\": \"thank her for\", \"source_pointer\": \"/stitches/redeyedice/stitches/ignore/content/2/then/0/then/0\"}, {\"key\": \"redeyedice.ignore.2.then.0.else.0\", \"original\": \"heed\", \"source_pointer\": \"/stitches/redeyedice/stitches/ignore/content/2/then/0/otherwise/0\"}]\nTemplate owners: [{\"key\": \"s2.stitches.redeyedice.stitches.ignore.content.1-6.root.__body_template__\", \"original\": \"You ⟦ThankHerForHeed:01⟧ and keep moving.  ⟦YourGuideIsAlready:02⟧<br><br>\", \"source_pointer\": \"/stitches/redeyedice/stitches/ignore/content/1\"}]\nParent template: You ⟦ThankHerForHeed:01⟧ and keep moving.  ⟦YourGuideIsAlready:02⟧<br><br>"
+    },
+    {
+      "id": 1079799856,
+      "key": "redeyedice.ignore.2.then.0.then.0",
+      "original": "thank her for",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：You 【thank her for】 her advice and keep moving.  Your guide is already a few steps ahead.<br><br>\n完整句子：You {{thank her for|heed} her advice|ignore him} and keep moving.  {Your guide is already a few steps ahead.}<br><br>\n上文：1. [Option] Ignore him\n2. [Option] Move away from him\n下文：[Map] Fireview Square\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.redeyedice.stitches.ignore.content.2.then.0-2.root-then.__body_template__::⟦ThankHerFor:01⟧ her advice\n所属槽位：⟦ThankHerFor:01⟧\nTemplate owners: [{\"key\": \"s2.stitches.redeyedice.stitches.ignore.content.2.then.0-2.root-then.__body_template__\", \"original\": \"⟦ThankHerFor:01⟧ her advice\", \"source_pointer\": \"/stitches/redeyedice/stitches/ignore/content/2/then/0\"}]\nParent template: ⟦ThankHerFor:01⟧ her advice"
+    },
+    {
+      "id": 1079799857,
+      "key": "redeyedice.ignore.2.then.0.else.0",
+      "original": "heed",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：You 【heed】 her advice and keep moving.  Your guide is already a few steps ahead.<br><br>\n完整句子：You {{thank her for|heed} her advice|ignore him} and keep moving.  {Your guide is already a few steps ahead.}<br><br>\n上文：1. [Option] Ignore him\n2. [Option] Move away from him\n下文：[Map] Fireview Square\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.redeyedice.stitches.ignore.content.2.then.0-2.root-then.__body_template__::⟦ThankHerFor:01⟧ her advice\n所属槽位：⟦ThankHerFor:01⟧\nTemplate owners: [{\"key\": \"s2.stitches.redeyedice.stitches.ignore.content.2.then.0-2.root-then.__body_template__\", \"original\": \"⟦ThankHerFor:01⟧ her advice\", \"source_pointer\": \"/stitches/redeyedice/stitches/ignore/content/2/then/0\"}]\nParent template: ⟦ThankHerFor:01⟧ her advice"
+    },
+    {
+      "id": 1079799858,
+      "key": "redeyedice.ignore.2.else.0",
+      "original": "ignore him",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：You 【ignore him】 and keep moving.  Your guide is already a few steps ahead.<br><br>\n完整句子：You {{thank her for|heed} her advice|ignore him} and keep moving.  {Your guide is already a few steps ahead.}<br><br>\n上文：1. [Option] Ignore him\n2. [Option] Move away from him\n下文：[Map] Fireview Square\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.redeyedice.stitches.ignore.content.1-6.root.__body_template__::You ⟦ThankHerForHeed:01⟧ and keep moving.  ⟦YourGuideIsAlready:02⟧<br><br>\n所属槽位：⟦ThankHerForHeed:01⟧\nTemplate owners: [{\"key\": \"s2.stitches.redeyedice.stitches.ignore.content.1-6.root.__body_template__\", \"original\": \"You ⟦ThankHerForHeed:01⟧ and keep moving.  ⟦YourGuideIsAlready:02⟧<br><br>\", \"source_pointer\": \"/stitches/redeyedice/stitches/ignore/content/1\"}]\nParent template: You ⟦ThankHerForHeed:01⟧ and keep moving.  ⟦YourGuideIsAlready:02⟧<br><br>"
+    },
+    {
+      "id": 1079799859,
+      "key": "redeyedice.ignore.4.then.0",
+      "original": "Your guide is already a few steps ahead.",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：You thank her for her advice and keep moving.  【Your guide is already a few steps ahead.】<br><br>\n完整句子：You {{thank her for|heed} her advice|ignore him} and keep moving.  {Your guide is already a few steps ahead.}<br><br>\n上文：1. [Option] Ignore him\n2. [Option] Move away from him\n下文：[Map] Fireview Square\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.redeyedice.stitches.ignore.content.1-6.root.__body_template__::You ⟦ThankHerForHeed:01⟧ and keep moving.  ⟦YourGuideIsAlready:02⟧<br><br>\n所属槽位：⟦YourGuideIsAlready:02⟧\nTemplate owners: [{\"key\": \"s2.stitches.redeyedice.stitches.ignore.content.1-6.root.__body_template__\", \"original\": \"You ⟦ThankHerForHeed:01⟧ and keep moving.  ⟦YourGuideIsAlready:02⟧<br><br>\", \"source_pointer\": \"/stitches/redeyedice/stitches/ignore/content/1\"}]\nParent template: You ⟦ThankHerForHeed:01⟧ and keep moving.  ⟦YourGuideIsAlready:02⟧<br><br>"
+    }
+  ],
+  "liveThank": [
+    {
+      "id": 1079822119,
+      "key": "s2.stitches.astrologer.stitches.ta.content.0-6.root.__body_template__",
+      "original": "You thank her for her mysterious warning, but her attention is lost once more, taken by the cracks in the flagstoned floor on which she sits.<br><br>'The streets will burn,' she murmurs. 'The Wolves must be turned around.'<br><br>⟦YouLeaveHerTo:01⟧. ",
+      "translation": "你感谢她给予的神秘警示，但她已然再次失神，注意力被身下石板地面的裂隙吸引。<br><br>“街道将燃起大火，”她喃喃道，“狼群必须调转方向。”<br><br>⟦YouLeaveHerTo:01⟧。",
+      "stage": 0,
+      "context": "Source owner: s2\nSource pointer: /stitches/astrologer/stitches/ta/content\nSource window: [0, 6]\nSource execution path: root\nSource expression: You thank her for her mysterious warning, but her attention is lost once more, taken by the cracks in the flagstoned floor on which she sits.<br><br>'The streets will burn,' she murmurs. 'The Wolves must be turned around.'<br><br>{You leave her to her dark vision|You will get no more sense from her}. \nSlots:\n⟦YouLeaveHerTo:01⟧ = {You leave her to her dark vision|You will get no more sense from her}\nTemplate slot sources: [{\"token\": \"⟦YouLeaveHerTo:01⟧\", \"source_pointer\": \"/stitches/astrologer/stitches/ta/content/4\"}]\nTemplate members: [{\"key\": \"astrologer.ta.4.then.0\", \"original\": \"You leave her to her dark vision\", \"source_pointer\": \"/stitches/astrologer/stitches/ta/content/4/then/0\"}, {\"key\": \"astrologer.ta.4.else.0\", \"original\": \"You will get no more sense from her\", \"source_pointer\": \"/stitches/astrologer/stitches/ta/content/4/otherwise/0\"}]"
+    },
+    {
+      "id": 1079822120,
+      "key": "astrologer.ta.4.then.0",
+      "original": "You leave her to her dark vision",
+      "translation": "你留她沉浸在自己的黑暗幻视中",
+      "stage": 3,
+      "context": "例句：You thank her for her mysterious warning, but her attention is lost once more, taken by the cracks in the flagstoned floor on which she sits.<br><br>'The streets will burn,' she murmurs. 'The Wolves must be turned around.'<br><br>【You leave her to her dark vision】. \n完整句子：You thank her for her mysterious warning, but her attention is lost once more, taken by the cracks in the flagstoned floor on which she sits.<br><br>'The streets will burn,' she murmurs. 'The Wolves must be turned around.'<br><br>{You leave her to her dark vision|You will get no more sense from her}. \n上文：[Option] Thank her\n下文：You step back out onto the path to continue your journey.<br><br>\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.astrologer.stitches.ta.content.0-6.root.__body_template__::You thank her for her mysterious warning, but her attention is lost once more, taken by the cracks in the flagstoned floor on which she sits.<br><br>'The streets will burn,' she murmurs. 'The Wolves must be turned around.'<br><br>⟦YouLeaveHerTo:01⟧. \n所属槽位：⟦YouLeaveHerTo:01⟧\nTemplate owners: [{\"key\": \"s2.stitches.astrologer.stitches.ta.content.0-6.root.__body_template__\", \"original\": \"You thank her for her mysterious warning, but her attention is lost once more, taken by the cracks in the flagstoned floor on which she sits.<br><br>'The streets will burn,' she murmurs. 'The Wolves must be turned around.'<br><br>⟦YouLeaveHerTo:01⟧. \", \"source_pointer\": \"/stitches/astrologer/stitches/ta/content/0\"}]\nParent template: You thank her for her mysterious warning, but her attention is lost once more, taken by the cracks in the flagstoned floor on which she sits.<br><br>'The streets will burn,' she murmurs. 'The Wolves must be turned around.'<br><br>⟦YouLeaveHerTo:01⟧. "
+    },
+    {
+      "id": 1079822121,
+      "key": "astrologer.ta.4.else.0",
+      "original": "You will get no more sense from her",
+      "translation": "看来你从她那里是听不到什么清醒的话语了",
+      "stage": 3,
+      "context": "例句：You thank her for her mysterious warning, but her attention is lost once more, taken by the cracks in the flagstoned floor on which she sits.<br><br>'The streets will burn,' she murmurs. 'The Wolves must be turned around.'<br><br>【You will get no more sense from her】. \n完整句子：You thank her for her mysterious warning, but her attention is lost once more, taken by the cracks in the flagstoned floor on which she sits.<br><br>'The streets will burn,' she murmurs. 'The Wolves must be turned around.'<br><br>{You leave her to her dark vision|You will get no more sense from her}. \n上文：[Option] Thank her\n下文：You step back out onto the path to continue your journey.<br><br>\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.astrologer.stitches.ta.content.0-6.root.__body_template__::You thank her for her mysterious warning, but her attention is lost once more, taken by the cracks in the flagstoned floor on which she sits.<br><br>'The streets will burn,' she murmurs. 'The Wolves must be turned around.'<br><br>⟦YouLeaveHerTo:01⟧. \n所属槽位：⟦YouLeaveHerTo:01⟧\nTemplate owners: [{\"key\": \"s2.stitches.astrologer.stitches.ta.content.0-6.root.__body_template__\", \"original\": \"You thank her for her mysterious warning, but her attention is lost once more, taken by the cracks in the flagstoned floor on which she sits.<br><br>'The streets will burn,' she murmurs. 'The Wolves must be turned around.'<br><br>⟦YouLeaveHerTo:01⟧. \", \"source_pointer\": \"/stitches/astrologer/stitches/ta/content/0\"}]\nParent template: You thank her for her mysterious warning, but her attention is lost once more, taken by the cracks in the flagstoned floor on which she sits.<br><br>'The streets will burn,' she murmurs. 'The Wolves must be turned around.'<br><br>⟦YouLeaveHerTo:01⟧. "
+    }
+  ],
+  "fightBranchCases": [
+    {
+      "name": "barbarian",
+      "rows": [
+        {
+          "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1",
+          "original": "Anvar pummels you with heavy fists, but you block one, dodge the next, and escape mostly unharmed.",
+          "translation": "安瓦尔抡起重拳对你一阵猛捶，但你格挡开一拳，躲过下一击，几乎毫发无损地脱身。",
+          "stage": 1,
+          "context": "例句：【Anvar pummels you with heavy fists, but you block one, dodge the next, and escape mostly unharmed.】\n完整句子：{Your suspicion is well-founded; a moment later, [the monster] stomps forward with all his weight, knocking you back across the ring.|Anvar pummels you with heavy fists, but you block one, dodge the next, and escape mostly unharmed.|You {escape|avoid|dodge} {most of|} {a|the Barbarian's} {thumping fist|heavy blow|attack}.}",
+          "__file": "Sorcery2/FightScenes/barbarian_extract.csv.json",
+          "__physicalRowIndex": 26,
+          "rowIndex": 26
+        },
+        {
+          "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.__template__",
+          "original": "You ⟦Escape:01⟧ ⟦MostOf:02⟧ ⟦A:03⟧ ⟦ThumpingFist:04⟧.",
+          "translation": "你⟦Escape:01⟧ ⟦MostOf:02⟧ ⟦A:03⟧ ⟦ThumpingFist:04⟧。",
+          "stage": 0,
+          "context": "例句：You escape most of a thumping fist.\n空值例句：You escape  a thumping fist.\n完整句子：You {escape|avoid|dodge} {most of|∅} {a|the Barbarian's} {thumping fist|heavy blow|attack}.\n包含叶子：\n⟦Escape:01⟧ = {escape|avoid|dodge}\n⟦MostOf:02⟧ = {most of|∅}\n⟦A:03⟧ = {a|the Barbarian's}\n⟦ThumpingFist:04⟧ = {thumping fist|heavy blow|attack}",
+          "__file": "Sorcery2/FightScenes/barbarian_extract.csv.json",
+          "__physicalRowIndex": 27,
+          "rowIndex": 27
+        },
+        {
+          "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.1.cycle.0",
+          "original": "escape",
+          "translation": "侥幸逃过了",
+          "stage": 1,
+          "context": "例句：You 【escape】 most of a thumping fist.\n完整句子：{Your suspicion is well-founded; a moment later, [the monster] stomps forward with all his weight, knocking you back across the ring.|Anvar pummels you with heavy fists, but you block one, dodge the next, and escape mostly unharmed.|You {escape|avoid|dodge} {most of|} {a|the Barbarian's} {thumping fist|heavy blow|attack}.}\n所属槽位：⟦Escape:01⟧",
+          "__file": "Sorcery2/FightScenes/barbarian_extract.csv.json",
+          "__physicalRowIndex": 28,
+          "rowIndex": 28
+        }
+      ]
+    },
+    {
+      "name": "armoured_wolf",
+      "rows": [
+        {
+          "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.2.__template__",
+          "original": "You ready a wild ⟦Savage:01⟧ swing.",
+          "translation": "你准备发动一记⟦Savage:01⟧胡乱挥砍。",
+          "stage": 0,
+          "context": "例句：You ready a wild savage swing.\n空值例句：You ready a wild  swing.\n完整句子：You ready a wild {savage|∅} swing.\n包含叶子：\n⟦Savage:01⟧ = {savage|∅}",
+          "__file": "Sorcery2/FightScenes/armoured_wolf_extract.csv.json",
+          "__physicalRowIndex": 226,
+          "rowIndex": 226
+        },
+        {
+          "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.2.1.then",
+          "original": "savage",
+          "translation": "野蛮的",
+          "stage": 1,
+          "context": "例句：You ready a wild 【savage】 swing.\n完整句子：{Twisting your grip on the {vicious} sword, you raise it high, intending to stab down into the creature's thick neck.|You are pushed back across the field, swinging wildly, hoping a wild stroke might pierce [the monster's] armour.|You ready a wild {savage} swing.|You charge forward, screaming in pain.}\n所属槽位：⟦Savage:01⟧",
+          "__file": "Sorcery2/FightScenes/armoured_wolf_extract.csv.json",
+          "__physicalRowIndex": 227,
+          "rowIndex": 227
+        },
+        {
+          "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.3",
+          "original": "You charge forward, screaming in pain.",
+          "translation": "你尖叫着冲上前去，痛苦万分。",
+          "stage": 1,
+          "context": "例句：【You charge forward, screaming in pain.】\n完整句子：{Twisting your grip on the {vicious} sword, you raise it high, intending to stab down into the creature's thick neck.|You are pushed back across the field, swinging wildly, hoping a wild stroke might pierce [the monster's] armour.|You ready a wild {savage} swing.|You charge forward, screaming in pain.}",
+          "__file": "Sorcery2/FightScenes/armoured_wolf_extract.csv.json",
+          "__physicalRowIndex": 228,
+          "rowIndex": 228
+        }
+      ]
+    },
+    {
+      "name": "council_guard",
+      "rows": [
+        {
+          "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.then.2.cycle.0",
+          "original": "read his intent",
+          "translation": "看穿了他的意图",
+          "stage": 1,
+          "context": "例句：Cleverly you 【read his intent】 and attack lightly, saving your energy while still wounding him. [MONSTER TEXT] [The monster] is poised to dodge behind a pillar as you come at him again.\n完整句子：{{Cleverly|Smartly|Quickly|With great skill,} you {read his intent|guess his move|read his footwork} and {attack lightly, saving your energy while still wounding him|needle him}.|{Relentlessly|With clear-minded determination|Doggedly|Furiously}, you {cut and thrust|maintain the pace|flash your sword again}, keeping the Guard {pinned|off-balance}.  [PLAYER TEXT]} [MONSTER TEXT] {[The monster] is {poised to {dodge behind a pillar|shift aside}|on his guard|ready to parry} as you {come at|charge} him {again|once more|, and so he {avoids|side-steps} your attack}.|{You send him plunging backwards across the flagstones and into the door, which booms at the impact. {Flanker|Saxsmuth} laughs with amusement.|For a moment, the Guard is distracted by the other fight across the room. An easy error to turn to your advantage: [PLAYER TEXT]|The fight has been going on too long for your liking. [PLAYER TEXT]}|Your next {strike|stroke|swing} {is a {masterclass in|example of} {fine|perfect} swordplay|puts him in his place|weakens him further|puts a seal on the encounter}. [PLAYER TEXT]}\n所属槽位：⟦ReadHisIntent:02⟧",
+          "__file": "Sorcery2/FightScenes/council_guard_extract.csv.json",
+          "__physicalRowIndex": 214,
+          "rowIndex": 214
+        },
+        {
+          "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.__template__",
+          "original": "poised to ⟦DodgeBehindAPillar:01⟧",
+          "translation": "摆好了架势⟦DodgeBehindAPillar:01⟧",
+          "stage": 1,
+          "context": "例句：poised to dodge behind a pillar\n完整句子：[The monster] is {poised to {dodge behind a pillar|shift aside}|on his guard|ready to parry} as you {come at|charge} him {again|once more|, and so he {avoids|side-steps} your attack}.\n包含叶子：\n⟦DodgeBehindAPillar:01⟧ = {dodge behind a pillar|shift aside}",
+          "__file": "Sorcery2/FightScenes/council_guard_extract.csv.json",
+          "__physicalRowIndex": 230,
+          "rowIndex": 230
+        },
+        {
+          "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.1.sequence.1",
+          "original": "shift aside",
+          "translation": "侧闪一旁",
+          "stage": 1,
+          "context": "例句：Cleverly you read his intent and attack lightly, saving your energy while still wounding him. [MONSTER TEXT] [The monster] is poised to 【shift aside】 as you come at him again.\n完整句子：{{Cleverly|Smartly|Quickly|With great skill,} you {read his intent|guess his move|read his footwork} and {attack lightly, saving your energy while still wounding him|needle him}.|{Relentlessly|With clear-minded determination|Doggedly|Furiously}, you {cut and thrust|maintain the pace|flash your sword again}, keeping the Guard {pinned|off-balance}.  [PLAYER TEXT]} [MONSTER TEXT] {[The monster] is {poised to {dodge behind a pillar|shift aside}|on his guard|ready to parry} as you {come at|charge} him {again|once more|, and so he {avoids|side-steps} your attack}.|{You send him plunging backwards across the flagstones and into the door, which booms at the impact. {Flanker|Saxsmuth} laughs with amusement.|For a moment, the Guard is distracted by the other fight across the room. An easy error to turn to your advantage: [PLAYER TEXT]|The fight has been going on too long for your liking. [PLAYER TEXT]}|Your next {strike|stroke|swing} {is a {masterclass in|example of} {fine|perfect} swordplay|puts him in his place|weakens him further|puts a seal on the encounter}. [PLAYER TEXT]}\n所属槽位：⟦PoisedToDodgeBehind:02⟧\n所属槽位：⟦DodgeBehindAPillar:01⟧",
+          "__file": "Sorcery2/FightScenes/council_guard_extract.csv.json",
+          "__physicalRowIndex": 232,
+          "rowIndex": 232
+        }
+      ]
+    }
+  ],
+  "resolvableTokenRows": [
+    {
+      "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.__template__",
+      "original": "⟦TheMonster:01⟧ ⟦Circles:02⟧ you, ⟦SnappingAtTheAir:03⟧.",
+      "translation": "⟦TheMonster:01⟧ ⟦Circles:02⟧你身侧，⟦SnappingAtTheAir:03⟧。",
+      "stage": 0,
+      "context": "例句：[The monster] circles you, snapping at the air.\n完整句子：[The monster] {circles|{circles|paces} {around|about}} you, {snapping at the air|snarling}.\n包含叶子：\n⟦TheMonster:01⟧ = [The monster]\n⟦Circles:02⟧ = {circles|{circles|paces} {around|about}}\n⟦SnappingAtTheAir:03⟧ = {snapping at the air|snarling}",
+      "__file": "Sorcery2/FightScenes/armoured_wolf_extract.csv.json",
+      "__physicalRowIndex": 59,
+      "rowIndex": 59
+    },
+    {
+      "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.2.random.0",
+      "original": "circles",
+      "translation": "盘旋绕圈，",
+      "stage": 1,
+      "context": "例句：[The monster] 【circles】 you, snapping at the air.\n完整句子：[The monster] {circles|circles|paces} {around|about} you, {snapping at the air|snarling}.\n所属槽位：⟦Circles:02⟧",
+      "__file": "Sorcery2/FightScenes/armoured_wolf_extract.csv.json",
+      "__physicalRowIndex": 60,
+      "rowIndex": 60
+    },
+    {
+      "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.4.cycle.0",
+      "original": "snapping at the air",
+      "translation": "对着空气乱咬",
+      "stage": 1,
+      "context": "例句：[The monster] circles you, 【snapping at the air】.\n完整句子：[The monster] {circles|circles|paces} {around|about} you, {snapping at the air|snarling}.\n所属槽位：⟦SnappingAtTheAir:03⟧",
+      "__file": "Sorcery2/FightScenes/armoured_wolf_extract.csv.json",
+      "__physicalRowIndex": 66,
+      "rowIndex": 66
+    }
+  ]
+}

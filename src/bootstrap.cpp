@@ -17,6 +17,7 @@
 #include "sfh/runtime_bridge.h"
 #include "sfh/runtime_layouts.h"
 #include "sfh/story_branch_hook.h"
+#include "sfh/ui_text_hook.h"
 
 #include <Windows.h>
 #include <algorithm>
@@ -120,11 +121,11 @@ BootstrapState run_bootstrap(const BootstrapActions& actions) noexcept {
     };
     const std::array optional_prepare_stages{
         actions.prepare_spirit, actions.prepare_pak, actions.prepare_punctuation,
-        actions.prepare_dynamic_sentence,
+        actions.prepare_dynamic_sentence, actions.prepare_ui_text,
     };
     const std::array optional_stage_stages{
         actions.stage_spirit, actions.stage_pak, actions.stage_punctuation,
-        actions.stage_dynamic_sentence,
+        actions.stage_dynamic_sentence, actions.stage_ui_text,
     };
     for (const auto stage : mandatory_prepare_stages) {
         if (!stage.action) return startup_failure(actions, stage.name);
@@ -199,6 +200,7 @@ struct ProductionContext {
     sfh::HookGate gate;
     std::unique_ptr<sfh::FontHookState> font_hooks;
     std::unique_ptr<sfh::SpiritHookState> spirit_hooks;
+    std::unique_ptr<sfh::UiTextHookState> ui_text_hooks;
     std::unique_ptr<sfh::ResourceHookState> resource_hooks;
     std::unique_ptr<sfh::PakRouteObserver> pak_routes;
     std::unique_ptr<sfh::PunctuationHookState> punctuation_hooks;
@@ -207,8 +209,10 @@ struct ProductionContext {
     std::unique_ptr<sfh::StoryBranchHookState> story_branch_hooks;
     bool pak_routes_prepared{};
     bool spirit_hooks_prepared{};
+    bool ui_text_static_zh_profile{true};
     bool punctuation_hooks_prepared{};
     bool punctuation_static_zh_profile{};
+    bool ui_textures_static_zh_profile{};
     bool dynamic_sentence_hooks_prepared{};
     bool story_branch_hooks_prepared{};
     std::unique_ptr<sfh::HookTransaction> transaction;
@@ -283,7 +287,9 @@ sfh::detail::BootstrapConfig production_load_config(void* value) noexcept {
                                   static_cast<unsigned>(current->locale_state->toggle_virtual_key()));
         }
         const bool needs_install_state =
+            (current->config->ui_text_localization_enabled() && !current->locale_state) ||
             (current->config->combat_zh_punctuation_cleanup_enabled() && !current->locale_state) ||
+            (current->config->ui_textures_root() && !current->locale_state) ||
             current->config->dynamic_sentence_layout_enabled();
         sfh::installer::StateResult install_state;
         if (needs_install_state) {
@@ -292,6 +298,14 @@ sfh::detail::BootstrapConfig production_load_config(void* value) noexcept {
                 ? *installation_game_root / L"backup"
                 : directory.parent_path() / L"backup";
             install_state = sfh::state_reader::read_install_state(backup_root);
+        }
+        if (install_state.ok && install_state.state.active_profile == "original") {
+            current->ui_text_static_zh_profile = false;
+        }
+        if (current->config->ui_textures_root() && !current->locale_state && install_state.ok) {
+            current->ui_textures_static_zh_profile = sfh::detail::is_committed_zh_cn_profile(
+                install_state.state.schema_version, install_state.state.phase,
+                install_state.state.active_profile);
         }
         if (current->config->combat_zh_punctuation_cleanup_enabled() && !current->locale_state) {
             current->punctuation_static_zh_profile = install_state.ok &&
@@ -417,11 +431,16 @@ bool production_register_proxy(void* value) noexcept {
         current->font_hooks = std::make_unique<sfh::FontHookState>(
             current->api, *current->config, *current->registry, current->proxy_class,
             &current->logger, current->locale_state.get());
+        sfh::UiTextureLoader ui_texture_loader;
+        if (current->config->ui_textures_root() &&
+            (current->locale_state || current->ui_textures_static_zh_profile)) {
+            ui_texture_loader = sfh::make_ui_texture_loader(*current->store);
+        }
         current->resource_hooks = std::make_unique<sfh::ResourceHookState>(
             current->api, sfh::make_atlas_loader(*current->store),
             sfh::make_spellbook_page_loader(*current->store),
             sfh::make_locale_json_loader(*current->store), current->locale_state.get(),
-            &current->logger);
+            &current->logger, ui_texture_loader);
         current->pak_routes = sfh::detail::make_pak_routes(
             current->api, *current->store, current->locale_state.get(), &current->logger);
         if (current->dynamic_layouts) {
@@ -429,10 +448,15 @@ bool production_register_proxy(void* value) noexcept {
                 current->dynamic_sentence_hooks =
                     std::make_unique<sfh::DynamicSentenceHookState>(
                         current->api, current->dynamic_layouts, true, &current->logger);
+                std::filesystem::path branch_trace_path;
+                if (current->config->branch_flush_record_enabled()) {
+                    if (const auto path = dll_path())
+                        branch_trace_path = path->parent_path() / L"branch-trace.jsonl";
+                }
                 current->story_branch_hooks =
                     std::make_unique<sfh::StoryBranchHookState>(
                         current->api, current->dynamic_layouts, true, &current->logger,
-                        current->config->developer_punctuation_rules());
+                        current->config->developer_punctuation_rules(), std::move(branch_trace_path));
             } catch (...) {
                 current->dynamic_sentence_hooks.reset();
                 current->story_branch_hooks.reset();
@@ -495,6 +519,26 @@ bool production_prepare_pak(void* value) noexcept {
     return true;
 }
 
+bool production_prepare_ui_text(void* value) noexcept {
+    auto* current = context(value);
+    if (!current || !current->config || !current->bridge ||
+        !current->config->ui_text_localization_enabled() ||
+        (!current->locale_state && !current->ui_text_static_zh_profile)) return true;
+    try {
+        const auto path = dll_path();
+        if (!path) return true;
+        auto hook = std::make_unique<sfh::UiTextHookState>(
+            current->api, path->parent_path(), current->config->ui_text_capture_enabled(),
+            current->locale_state.get());
+        if (hook->prepare(*current->bridge, current->gate)) {
+            current->ui_text_hooks = std::move(hook);
+        }
+    } catch (...) {
+        current->logger.write(sfh::LogSeverity::warning, "UI text hook unavailable");
+    }
+    return true;
+}
+
 bool production_stage_font(void* value) noexcept {
     auto* current = context(value);
     return current && current->font_hooks && current->transaction &&
@@ -525,6 +569,15 @@ bool production_stage_pak(void* value) noexcept {
     auto* current = context(value);
     if (!current || !current->pak_routes || !current->pak_routes_prepared) return true;
     current->pak_routes->stage();
+    return true;
+}
+
+bool production_stage_ui_text(void* value) noexcept {
+    auto* current = context(value);
+    if (current && current->ui_text_hooks && current->transaction &&
+        !current->ui_text_hooks->stage(*current->transaction)) {
+        current->logger.write(sfh::LogSeverity::warning, "UI text hook staging failed");
+    }
     return true;
 }
 
@@ -683,6 +736,7 @@ bool production_wait_idle(void* value, DWORD timeout_ms, bool rollback_succeeded
     if (current->pak_routes) current->pak_routes->retire_after_rollback();
     if (current->resource_hooks) current->resource_hooks->retire_after_rollback();
     if (current->spirit_hooks) current->spirit_hooks->retire_after_rollback();
+    if (current->ui_text_hooks) current->ui_text_hooks->retire_after_rollback();
     if (current->font_hooks) current->font_hooks->retire_after_rollback();
     return !current->font_hooks || current->font_hooks->release_cached_proxies_after_idle();
 }
@@ -697,7 +751,8 @@ sfh::detail::BootstrapActions production_actions(ProductionContext* current) noe
              &production_wait_idle, &production_report_terminal,
              &production_prepare_pak, &production_stage_pak,
              &production_prepare_punctuation, &production_stage_punctuation,
-             &production_prepare_dynamic_sentence, &production_stage_dynamic_sentence};
+             &production_prepare_dynamic_sentence, &production_stage_dynamic_sentence,
+             &production_prepare_ui_text, &production_stage_ui_text};
 }
 
 DWORD WINAPI bootstrap_worker(void*) noexcept {

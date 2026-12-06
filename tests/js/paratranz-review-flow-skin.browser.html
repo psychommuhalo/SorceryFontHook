@@ -1,0 +1,66 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Flow borderless skin real CSS regression</title>
+<style>body{font:14px system-ui;margin:16px;background:#eceff1}h1{font-size:18px}.themes{display:flex;gap:16px}.panel{flex:1;min-width:0}.canvas{height:580px;border-radius:10px;overflow:hidden}pre{white-space:pre-wrap;font-size:12px}button{font:inherit}</style>
+<h1>母模板底色 · 子模板色阴影 · 当前词条加深底色</h1>
+<button id="run">重新运行真实 CSS 检查</button>
+<div class="themes"><section class="panel"><h2>浅色</h2><div class="canvas" id="light"></div></section><section class="panel"><h2>深色</h2><div class="canvas" id="dark"></div></section></div>
+<pre id="results">Loading</pre>
+<script src="../../tools/paratranz_review/userscript/25-routes.js"></script>
+<script src="../../tools/paratranz_review/userscript/30-sentences.js"></script>
+<script src="../../tools/paratranz_review/userscript/40-flow.js"></script>
+<script>
+const controllers = [];
+async function run() {
+  controllers.splice(0).forEach(controller => controller.destroy());
+  const results = [];
+  const check = (name, pass, evidence) => results.push({ name, pass, ...evidence });
+  const expression = '{parent leaf|{child leaf|{deep one|deep two}}|{sibling one|sibling two}}';
+  const child = { key: 'child', original: '{child leaf|{deep one|deep two}}', __ptContext: { sourceExpression: '{child leaf|{deep one|deep two}}', tokens: ['⟦Child:01⟧'] } };
+  const deep = { key: 'deep', original: '{deep one|deep two}', __ptContext: { sourceExpression: '{deep one|deep two}', tokens: ['⟦Deep:01⟧'] } };
+  const sibling = { key: 'sibling', original: '{sibling one|sibling two}', __ptContext: { sourceExpression: '{sibling one|sibling two}', tokens: ['⟦Sibling:01⟧'] } };
+  for (const theme of ['light', 'dark']) {
+    const mount = document.getElementById(theme);
+    const controller = SorceryParaTranz.flow.render(mount, { theme, mode: 'english', source: '⟦Parent:01⟧', templateSource: '⟦Parent:01⟧',
+      context: { sourceExpression: '⟦Parent:01⟧' },
+      slotBindings: [{ token: '⟦Parent:01⟧', sourceExpression: expression, targetExpression: expression, sourceIndex: 0, childBodies: [child, deep, sibling] }],
+    });
+    controllers.push(controller);
+    const nodes = [...mount.querySelectorAll('.pt-flow-node')];
+    const ownerNodes = ['child leaf', 'deep one', 'sibling one'].map(raw => nodes.find(node => node.dataset.flowRaw === raw));
+    check(`${theme}: exact nested owners`, ownerNodes.every(Boolean) && new Set(ownerNodes.map(node => node.dataset.flowChildColor)).size === 3,
+      { owners: ownerNodes.map(node => ({ name: node?.dataset.flowChildTemplate, color: node?.dataset.flowChildColor })) });
+    for (const state of ['default', 'hover', 'current']) {
+      nodes.forEach(node => { node.classList.toggle('is-hovered', state === 'hover'); node.classList.toggle('is-current-entry', state === 'current'); });
+      // Inspect each final CSS state deterministically, even in background
+      // tabs whose animation clock is throttled. Motion has its own fixture.
+      nodes.forEach(node => { getComputedStyle(node.firstElementChild).filter; node.firstElementChild.getAnimations().forEach(animation => animation.finish()); });
+      const styles = nodes.map(node => ({ stroke: getComputedStyle(node.firstElementChild).stroke, width: getComputedStyle(node.firstElementChild).strokeWidth,
+        fill: getComputedStyle(node.firstElementChild).fill, filter: getComputedStyle(node.firstElementChild).filter, rects: node.querySelectorAll('rect').length }));
+      check(`${theme}/${state}: no frame in actual CSS`, styles.every(style => style.stroke === 'none' && style.width === '0px' && style.rects === 1), { styles });
+      const filters = ownerNodes.map(node => getComputedStyle(node.firstElementChild).filter);
+      check(`${theme}/${state}: sibling shadows differ`, new Set(filters).size === 3 && filters.every(filter => filter !== 'none'), { filters });
+      const expected = ownerNodes.map(node => {
+        const probe = document.createElement('span'); mount.append(probe);
+        const graphStyle = getComputedStyle(mount.firstElementChild);
+        const alpha = graphStyle.getPropertyValue(state === 'current' ? '--pt-current-strength' : state === 'default' ? '--pt-flow-shadow-alpha' : '--pt-flow-shadow-current').trim();
+        const radius = state === 'default' ? 6 : state === 'hover' ? 7 : 8;
+        probe.style.filter = `drop-shadow(0 ${state === 'current' ? 0 : 3}px ${radius}px color-mix(in srgb,${node.dataset.flowChildColor} ${alpha},transparent))`;
+        const filter = getComputedStyle(probe).filter; probe.remove(); return filter;
+      });
+      check(`${theme}/${state}: resolved shadow uses each child color`, filters.every((filter, index) => filter === expected[index]), { expected });
+      check(`${theme}/${state}: parent color stays shared`, new Set(styles.map(style => style.fill)).size === 1, { fill: styles[0]?.fill });
+      check(`${theme}/${state}: rounded corners remain 7px`, nodes.every(node => getComputedStyle(node.firstElementChild).rx === '7px'), {});
+    }
+    nodes.forEach(node => node.classList.remove('is-hovered', 'is-current-entry'));
+    ownerNodes[0].classList.add('is-current-entry');
+    nodes.forEach(node => { getComputedStyle(node.firstElementChild).filter; node.firstElementChild.getAnimations().forEach(animation => animation.finish()); });
+    mount.firstElementChild.classList.add('is-current-template');
+    check(`${theme}: current root has no inset frame`, getComputedStyle(mount.firstElementChild).boxShadow === 'none', { shadow: getComputedStyle(mount.firstElementChild).boxShadow });
+  }
+  document.getElementById('results').textContent = `${results.filter(result => result.pass).length}/${results.length} PASS\n` + JSON.stringify(results, null, 2);
+  document.title = `Flow skin ${results.every(result => result.pass) ? 'PASS' : 'FAIL'} ${results.length}`;
+}
+document.getElementById('run').addEventListener('click', run);
+run().catch(error => { document.getElementById('results').textContent = error.stack; document.title = 'Flow skin ERROR'; });
+</script>

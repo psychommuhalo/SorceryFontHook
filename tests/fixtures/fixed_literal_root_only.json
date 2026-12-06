@@ -1,0 +1,21 @@
+{
+  "route": "Sorcery2/Sorcery2.csv.json",
+  "root": {
+    "key": "s2.stitches.hailguard.stitches.beggarforward.content.0.then.0-2.root-then.__body_template__",
+    "original": "You hang back ⟦OnTheSlope:01⟧",
+    "translation": "你⟦OnTheSlope:01⟧",
+    "stage": 0
+  },
+  "fixed_literal": {
+    "key": "hailguard.beggarforward.0.then.0",
+    "original": "You hang back ",
+    "translation": "你",
+    "stage": 3
+  },
+  "dynamic_leaf": {
+    "key": "hailguard.beggarforward.0.then.1.then.0",
+    "original": "on the slope",
+    "translation": "在斜坡上退缩不前",
+    "stage": 3
+  }
+}

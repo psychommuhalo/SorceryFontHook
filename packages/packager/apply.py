@@ -23,6 +23,7 @@ from .core import (
     _container_record,
     _document_entry_names,
     _document_for,
+    _html_blocks,
     _indexed_stitch_names,
     _is_synthetic_template_key,
     _l_number,
@@ -337,6 +338,21 @@ def apply_changes(
         )
 
 
+def _apply_html_blocks(text: str, changes: Iterable[Change]) -> str:
+    blocks = _html_blocks(text)
+    replacements = []
+    for change in changes:
+        key, = _pointer_tokens(change.pointer)
+        span = blocks.get(key)
+        if span is None or text[span[0]:span[1]] != change.original:
+            raise ImportValidationError(f"original mismatch at {change.pointer}")
+        if effective_text_stage(change.translation, change.stage) > 0:
+            replacements.append((*span, change.translation))
+    for start, end, translated in sorted(replacements, reverse=True):
+        text = text[:start] + translated + text[end:]
+    return text
+
+
 def _safe_tree_path(root: Path, relative: str) -> Path:
     path = PurePosixPath(relative)
     if path.is_absolute() or not path.parts or any(part in ("", ".", "..") for part in path.parts):
@@ -618,6 +634,9 @@ def run_import(
                     _write_json(main_path, rebuilt_main)
                     ink_path.write_bytes(rebuilt_ink)
                     _write_json(document_path, reference)
+                elif document.adapter == "html-blocks":
+                    text = document_path.read_bytes().decode("utf-8")
+                    document_path.write_bytes(_apply_html_blocks(text, changes).encode("utf-8"))
                 else:
                     value = json.loads(document_path.read_bytes())
                     apply_changes(value, changes)

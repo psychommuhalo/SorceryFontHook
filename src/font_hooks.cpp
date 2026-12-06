@@ -67,6 +67,7 @@ struct FontHookState::State {
     Selector point_size_selector{};
     Selector dealloc_selector{};
     Selector markup_bold_selector{};
+    Selector markup_bold_italic_selector{};
     ObjcMethod init_method{};
     ObjcMethod run_method{};
     ObjcMethod shader_method{};
@@ -188,9 +189,11 @@ ObjcId markup_italic_hook(ObjcId self, Selector command) noexcept {
                 body_italic_name;
         if (!is_body_italic) return italic_font;
 
-        if (const auto bold = state->api.objc_msg_lookup(self, state->markup_bold_selector)) {
-            const auto bold_font = typed_imp<FontGetterFn>(bold)(self, state->markup_bold_selector);
-            if (bold_font) return bold_font;
+        for (const auto selector : {state->markup_bold_italic_selector, state->markup_bold_selector}) {
+            if (!selector) continue;
+            if (const auto getter = state->api.objc_msg_lookup(self, selector)) {
+                if (const auto font = typed_imp<FontGetterFn>(getter)(self, selector)) return font;
+            }
         }
     } catch (...) {
     }
@@ -462,18 +465,27 @@ bool FontHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
         state_->init_method = init_method;
         state_->run_method = run_method;
         state_->inherited_dealloc = inherited_dealloc;
-        if (const auto markup_class = api.objc_getClass("INKMarkupFontSet")) {
+        const auto body_italic_style = state_->config.body_italic_style();
+        if (const auto markup_class = body_italic_style == BodyItalicStyle::italic
+                ? nullptr : api.objc_getClass("INKMarkupFontSet")) {
             const auto italic_selector = bridge.selector("italic");
-            const auto bold_selector = bridge.selector("bold");
             const auto italic = italic_selector
                 ? api.class_getInstanceMethod(markup_class, italic_selector) : nullptr;
-            const auto bold = bold_selector
-                ? api.class_getInstanceMethod(markup_class, bold_selector) : nullptr;
-            if (italic && bold &&
-                encoding_equals(api.method_getTypeEncoding(italic), "@8@0:4") &&
-                encoding_equals(api.method_getTypeEncoding(bold), "@8@0:4")) {
-                state_->markup_italic_method = italic;
-                state_->markup_bold_selector = bold_selector;
+            if (italic && encoding_equals(api.method_getTypeEncoding(italic), "@8@0:4")) {
+                const auto font_getter = [&](const char* name) -> Selector {
+                    const auto selector = bridge.selector(name);
+                    const auto method = selector
+                        ? api.class_getInstanceMethod(markup_class, selector) : nullptr;
+                    return method && encoding_equals(api.method_getTypeEncoding(method), "@8@0:4")
+                        ? selector : nullptr;
+                };
+                state_->markup_bold_selector = font_getter("bold");
+                if (body_italic_style == BodyItalicStyle::bold_italic) {
+                    state_->markup_bold_italic_selector = font_getter("boldItalic");
+                }
+                if (state_->markup_bold_selector || state_->markup_bold_italic_selector) {
+                    state_->markup_italic_method = italic;
+                }
             }
         }
         if (state_->config.map_label_scale() != 1.0f) {

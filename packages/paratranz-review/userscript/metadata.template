@@ -1,0 +1,16 @@
+// ==UserScript==
+// @name         Sorcery ParaTranz 校对工具 (bundled)
+// @namespace    https://paratranz.cn/projects/14173
+// @version      0.4.23
+// @description  ParaTranz 在线逐句校对、完整句预览与流程分支辅助工具
+// @homepageURL  https://paratranz.cn/projects/14173/files
+// @supportURL   https://paratranz.cn/docs
+// @match        https://paratranz.cn/*
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_deleteValue
+// @grant        GM_xmlhttpRequest
+// @grant        unsafeWindow
+// @connect      paratranz.cn
+// @run-at       document-idle
+// ==/UserScript==

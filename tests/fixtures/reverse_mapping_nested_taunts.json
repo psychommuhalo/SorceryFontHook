@@ -1,0 +1,255 @@
+{
+  "provenance": "..\\Localization\\Sorcery1\\FightScenes\\innkeeper_extract.csv.json",
+  "rows": [
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.__template__",
+      "original": "⟦YouLlHaveTo:01⟧ you ⟦Growl:02⟧.",
+      "translation": "⟦YouLlHaveTo:01⟧你⟦Growl:02⟧。",
+      "stage": 1,
+      "context": "例句：'You'll have to do better,' you growl.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n包含叶子：\n⟦YouLlHaveTo:01⟧ = {'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'}\n⟦Growl:02⟧ = {growl|goad|taunt|tease}",
+      "id": 281,
+      "fileId": 77,
+      "rowIndex": 280
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.0.__template__",
+      "original": "'You'll have to ⟦DoBetter:01⟧,'",
+      "translation": "“你就⟦DoBetter:01⟧吗，”",
+      "stage": 1,
+      "context": "例句：'You'll have to do better,'\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n包含叶子：\n⟦DoBetter:01⟧ = {do better|try harder}",
+      "id": 282,
+      "fileId": 77,
+      "rowIndex": 281
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.0.1.cycle.0",
+      "original": "do better",
+      "translation": "这点能耐",
+      "stage": 1,
+      "context": "例句：'You'll have to 【do better】,' you growl.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦YouLlHaveTo:01⟧\n所属槽位：⟦DoBetter:01⟧",
+      "id": 283,
+      "fileId": 77,
+      "rowIndex": 282
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.0.1.cycle.1",
+      "original": "try harder",
+      "translation": "这点本事",
+      "stage": 1,
+      "context": "例句：'You'll have to 【try harder】,' you growl.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦YouLlHaveTo:01⟧\n所属槽位：⟦DoBetter:01⟧",
+      "id": 284,
+      "fileId": 77,
+      "rowIndex": 283
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.1.__template__",
+      "original": "'Are you hoping to ⟦TickleMe:01⟧ to death?'",
+      "translation": "“你是想⟦TickleMe:01⟧吗？”",
+      "stage": 1,
+      "context": "例句：'Are you hoping to tickle me to death?'\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n包含叶子：\n⟦TickleMe:01⟧ = {tickle me|make me laugh}",
+      "id": 285,
+      "fileId": 77,
+      "rowIndex": 284
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.1.1.cycle.0",
+      "original": "tickle me",
+      "translation": "给我挠痒痒",
+      "stage": 1,
+      "context": "例句：'Are you hoping to 【tickle me】 to death?' you growl.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦YouLlHaveTo:01⟧\n所属槽位：⟦TickleMe:01⟧",
+      "id": 286,
+      "fileId": 77,
+      "rowIndex": 285
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.1.1.cycle.1",
+      "original": "make me laugh",
+      "translation": "笑死我",
+      "stage": 1,
+      "context": "例句：'Are you hoping to 【make me laugh】 to death?' you growl.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦YouLlHaveTo:01⟧\n所属槽位：⟦TickleMe:01⟧",
+      "id": 287,
+      "fileId": 77,
+      "rowIndex": 286
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.2.__template__",
+      "original": "'Don't worry, you'll get ⟦TheHangOfIt:01⟧,'",
+      "translation": "“别急，你⟦TheHangOfIt:01⟧，”",
+      "stage": 1,
+      "context": "例句：'Don't worry, you'll get the hang of it soon,'\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n包含叶子：\n⟦TheHangOfIt:01⟧ = {the hang of it soon|smarter when you grow up}",
+      "id": 288,
+      "fileId": 77,
+      "rowIndex": 287
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.2.1.cycle.0",
+      "original": "the hang of it soon",
+      "translation": "很快就会学会的",
+      "stage": 1,
+      "context": "例句：'Don't worry, you'll get 【the hang of it soon】,' you growl.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦YouLlHaveTo:01⟧\n所属槽位：⟦TheHangOfIt:01⟧",
+      "id": 289,
+      "fileId": 77,
+      "rowIndex": 288
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.2.1.cycle.1",
+      "original": "smarter when you grow up",
+      "translation": "长大点就学乖了",
+      "stage": 1,
+      "context": "例句：'Don't worry, you'll get 【smarter when you grow up】,' you growl.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦YouLlHaveTo:01⟧\n所属槽位：⟦TheHangOfIt:01⟧",
+      "id": 290,
+      "fileId": 77,
+      "rowIndex": 289
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.3.__template__",
+      "original": "'⟦KeepEmComing:01⟧, Grandpa,'",
+      "translation": "“⟦KeepEmComing:01⟧，老头子，”",
+      "stage": 1,
+      "context": "例句：'Keep 'em coming, Grandpa,'\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n包含叶子：\n⟦KeepEmComing:01⟧ = {Keep 'em coming|Don't stop now}",
+      "id": 291,
+      "fileId": 77,
+      "rowIndex": 290
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.3.1.cycle.0",
+      "original": "Keep 'em coming",
+      "translation": "继续啊",
+      "stage": 1,
+      "context": "例句：'【Keep 'em coming】, Grandpa,' you growl.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦YouLlHaveTo:01⟧\n所属槽位：⟦KeepEmComing:01⟧",
+      "id": 292,
+      "fileId": 77,
+      "rowIndex": 291
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.3.1.cycle.1",
+      "original": "Don't stop now",
+      "translation": "别停啊",
+      "stage": 1,
+      "context": "例句：'【Don't stop now】, Grandpa,' you growl.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦YouLlHaveTo:01⟧\n所属槽位：⟦KeepEmComing:01⟧",
+      "id": 293,
+      "fileId": 77,
+      "rowIndex": 292
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.4.__template__",
+      "original": "'Put some ⟦Weight:01⟧ into the next one,'",
+      "translation": "“下一拳⟦Weight:01⟧，”",
+      "stage": 1,
+      "context": "例句：'Put some weight into the next one,'\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n包含叶子：\n⟦Weight:01⟧ = {weight|spirit}",
+      "id": 294,
+      "fileId": 77,
+      "rowIndex": 293
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.4.1.cycle.0",
+      "original": "weight",
+      "translation": "加把劲",
+      "stage": 1,
+      "context": "例句：'Put some 【weight】 into the next one,' you growl.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦YouLlHaveTo:01⟧\n所属槽位：⟦Weight:01⟧",
+      "id": 295,
+      "fileId": 77,
+      "rowIndex": 294
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.4.1.cycle.1",
+      "original": "spirit",
+      "translation": "长点心",
+      "stage": 1,
+      "context": "例句：'Put some 【spirit】 into the next one,' you growl.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦YouLlHaveTo:01⟧\n所属槽位：⟦Weight:01⟧",
+      "id": 296,
+      "fileId": 77,
+      "rowIndex": 295
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.__template__",
+      "original": "'You ⟦Fight:01⟧ like a ⟦WasherWoman:02⟧,'",
+      "translation": "“你⟦Fight:01⟧像个⟦WasherWoman:02⟧，”",
+      "stage": 1,
+      "context": "例句：'You fight like a washer-woman,'\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n包含叶子：\n⟦Fight:01⟧ = {fight|box}\n⟦WasherWoman:02⟧ = {washer-woman|goat-herd}",
+      "id": 297,
+      "fileId": 77,
+      "rowIndex": 296
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.1.cycle.0",
+      "original": "fight",
+      "translation": "打架",
+      "stage": 1,
+      "context": "例句：'You 【fight】 like a washer-woman,' you growl.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦YouLlHaveTo:01⟧\n所属槽位：⟦Fight:01⟧",
+      "id": 298,
+      "fileId": 77,
+      "rowIndex": 297
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.1.cycle.1",
+      "original": "box",
+      "translation": "出拳",
+      "stage": 1,
+      "context": "例句：'You 【box】 like a washer-woman,' you growl.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦YouLlHaveTo:01⟧\n所属槽位：⟦Fight:01⟧",
+      "id": 299,
+      "fileId": 77,
+      "rowIndex": 298
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.3.cycle.0",
+      "original": "washer-woman",
+      "translation": "洗衣妇",
+      "stage": 1,
+      "context": "例句：'You fight like a 【washer-woman】,' you growl.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦YouLlHaveTo:01⟧\n所属槽位：⟦WasherWoman:02⟧",
+      "id": 300,
+      "fileId": 77,
+      "rowIndex": 299
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.3.cycle.1",
+      "original": "goat-herd",
+      "translation": "放羊娃",
+      "stage": 1,
+      "context": "例句：'You fight like a 【goat-herd】,' you growl.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦YouLlHaveTo:01⟧\n所属槽位：⟦WasherWoman:02⟧",
+      "id": 301,
+      "fileId": 77,
+      "rowIndex": 300
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.2.cycle.0",
+      "original": "growl",
+      "translation": "咆哮道",
+      "stage": 1,
+      "context": "例句：'You'll have to do better,' you 【growl】.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦Growl:02⟧",
+      "id": 302,
+      "fileId": 77,
+      "rowIndex": 301
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.2.cycle.1",
+      "original": "goad",
+      "translation": "激将道",
+      "stage": 1,
+      "context": "例句：'You'll have to do better,' you 【goad】.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦Growl:02⟧",
+      "id": 303,
+      "fileId": 77,
+      "rowIndex": 302
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.2.cycle.2",
+      "original": "taunt",
+      "translation": "嘲弄道",
+      "stage": 1,
+      "context": "例句：'You'll have to do better,' you 【taunt】.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦Growl:02⟧",
+      "id": 304,
+      "fileId": 77,
+      "rowIndex": 303
+    },
+    {
+      "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.2.cycle.3",
+      "original": "tease",
+      "translation": "戏谑道",
+      "stage": 1,
+      "context": "例句：'You'll have to do better,' you 【tease】.\n完整句子：{'You'll have to {do better|try harder},'|'Are you hoping to {tickle me|make me laugh} to death?'|'Don't worry, you'll get {the hang of it soon|smarter when you grow up},'|'{Keep 'em coming|Don't stop now}, Grandpa,'|'Put some {weight|spirit} into the next one,'|'You {fight|box} like a {washer-woman|goat-herd},'} you {growl|goad|taunt|tease}.\n所属槽位：⟦Growl:02⟧",
+      "id": 305,
+      "fileId": 77,
+      "rowIndex": 304
+    }
+  ]
+}

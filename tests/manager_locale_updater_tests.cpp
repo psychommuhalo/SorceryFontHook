@@ -1,0 +1,241 @@
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <winsock2.h>
+
+#include "../tools/manager_locale_updater.h"
+#include "sfh/native_archive_io.h"
+#include "test_framework.h"
+
+#include <filesystem>
+#include <fstream>
+#include <map>
+#include <thread>
+#include <vector>
+
+#pragma comment(lib, "Ws2_32.lib")
+
+namespace sfh::test {
+namespace {
+
+namespace fs = std::filesystem;
+using namespace launcher;
+
+struct Response {
+    std::string body;
+    std::string location;
+};
+
+class LoopbackServer {
+public:
+    LoopbackServer() {
+        WSADATA data{};
+        SFH_REQUIRE(WSAStartup(MAKEWORD(2, 2), &data) == 0);
+        listener_ = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+        SFH_REQUIRE(listener_ != INVALID_SOCKET);
+        sockaddr_in address{};
+        address.sin_family = AF_INET;
+        address.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+        SFH_REQUIRE(bind(listener_, reinterpret_cast<sockaddr*>(&address), sizeof(address)) == 0);
+        int length = sizeof(address);
+        SFH_REQUIRE(getsockname(listener_, reinterpret_cast<sockaddr*>(&address), &length) == 0);
+        port_ = ntohs(address.sin_port);
+        SFH_REQUIRE(listen(listener_, SOMAXCONN) == 0);
+    }
+
+    ~LoopbackServer() {
+        worker_.request_stop();
+        if (worker_.joinable()) worker_.join();
+        closesocket(listener_);
+        WSACleanup();
+    }
+
+    std::wstring Url(std::wstring_view path) const {
+        return (L"http://127.0.0.1:" + std::to_wstring(port_)).append(path);
+    }
+
+    void Start(std::map<std::string, Response> responses) {
+        worker_ = std::jthread([this, responses = std::move(responses)](std::stop_token stop) {
+            while (!stop.stop_requested()) {
+                fd_set fds;
+                FD_ZERO(&fds);
+                FD_SET(listener_, &fds);
+                timeval wait{0, 50000};
+                if (select(0, &fds, nullptr, nullptr, &wait) <= 0) continue;
+                const auto client = accept(listener_, nullptr, nullptr);
+                if (client == INVALID_SOCKET) continue;
+                const DWORD timeout = 2000;
+                setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<const char*>(&timeout), sizeof(timeout));
+                setsockopt(client, SOL_SOCKET, SO_SNDTIMEO, reinterpret_cast<const char*>(&timeout), sizeof(timeout));
+                Serve(client, responses);
+                closesocket(client);
+            }
+        });
+    }
+
+private:
+    static void Send(SOCKET client, std::string_view data) {
+        while (!data.empty()) {
+            const int count = send(client, data.data(), static_cast<int>(data.size()), 0);
+            if (count <= 0) break;
+            data.remove_prefix(static_cast<std::size_t>(count));
+        }
+    }
+
+    static void Serve(SOCKET client, const std::map<std::string, Response>& responses) {
+        std::string request;
+        char buffer[1024];
+        while (request.size() < 16384 && request.find("\r\n\r\n") == request.npos) {
+            const int count = recv(client, buffer, sizeof(buffer), 0);
+            if (count <= 0) return;
+            request.append(buffer, static_cast<std::size_t>(count));
+        }
+        const auto end = request.find(' ', 4);
+        const auto found = responses.find(request.substr(4, end - 4));
+        if (found == responses.end()) {
+            Send(client, "HTTP/1.1 404 Not Found\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
+        } else if (!found->second.location.empty()) {
+            Send(client, "HTTP/1.1 302 Found\r\nConnection: close\r\nContent-Length: 0\r\nLocation: " +
+                         found->second.location + "\r\n\r\n");
+        } else {
+            Send(client, "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: " +
+                         std::to_string(found->second.body.size()) + "\r\n\r\n");
+            Send(client, found->second.body);
+        }
+    }
+
+    SOCKET listener_{INVALID_SOCKET};
+    unsigned short port_{};
+    std::jthread worker_;
+};
+
+struct TempDirectory {
+    fs::path path = fs::temp_directory_path() / (L"sfh-locale-updater-" +
+        std::to_wstring(GetCurrentProcessId()) + L"-" + std::to_wstring(GetTickCount64()));
+
+    TempDirectory() { SFH_REQUIRE(fs::create_directory(path)); }
+    ~TempDirectory() {
+        std::error_code error;
+        fs::remove_all(path, error);
+    }
+};
+
+std::string Hash(std::string_view body) {
+    installer::Sha256 digest{};
+    SFH_REQUIRE(installer::sha256_bytes(std::as_bytes(std::span(body)), digest));
+    return installer::hex_digest(digest, true);
+}
+
+std::string ReadFile(const fs::path& path) {
+    std::ifstream file(path, std::ios::binary);
+    SFH_REQUIRE(file);
+    return {std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>()};
+}
+
+}  // namespace
+
+SFH_TEST(locale_updater_resolves_official_prefix_and_complete_mirror_urls) {
+    constexpr auto feed = L"https://github.com/org/repo/releases/download/tag/locale-update.json";
+    constexpr auto asset = L"https://github.com/org/repo/releases/download/tag/update.zip";
+    SFH_REQUIRE(ResolveFeedUrl(L"", feed) == feed);
+    SFH_REQUIRE(ResolveAssetUrl(L"", feed, asset) == asset);
+    for (const auto mirror : {L"https://mirror.example", L"https://mirror.example/"}) {
+        const auto mirror_feed = ResolveFeedUrl(mirror, feed);
+        const auto mirror_asset = std::wstring(L"https://mirror.example/") + asset;
+        SFH_REQUIRE(mirror_feed == std::wstring(L"https://mirror.example/") + feed);
+        SFH_REQUIRE(ResolveAssetUrl(mirror, mirror_feed, asset) == mirror_asset);
+        SFH_REQUIRE(ResolveAssetUrl(mirror, mirror_feed, mirror_asset) == mirror_asset);
+    }
+    constexpr auto full = L"https://mirror.example/sfh/locale-update.json?key=foo";
+    SFH_REQUIRE(ResolveFeedUrl(full, feed) == full);
+    SFH_REQUIRE(ResolveAssetUrl(full, full, asset) == L"https://mirror.example/sfh/update.zip");
+    SFH_REQUIRE(ResolveAssetUrl(full, full, L"https://mirror.example/files/update.zip?sig=123") ==
+                L"https://mirror.example/files/update.zip?sig=123");
+    SFH_REQUIRE(ResolveFeedUrl(L"http://localhost:1234/locale-update.json", feed) ==
+                L"http://localhost:1234/locale-update.json");
+    for (const auto invalid : {L"file:///update.json", L"http://example.test/update.json",
+        L"http://127.0.0.1.evil.example/locale-update.json", L"https://user:pass@mirror.example/update.json",
+        L"https://mirror.example/\r\nInjected", L"https://mirror.example\\update.json"}) {
+        SFH_REQUIRE(ResolveFeedUrl(invalid, feed).empty());
+        SFH_REQUIRE(ResolveAssetUrl(L"", feed, invalid).empty());
+    }
+    SFH_REQUIRE(ResolveAssetUrl(L"", feed, L"http://127.0.0.1:1234/update.zip").empty());
+}
+
+SFH_TEST(locale_updater_loopback_checks_fingerprint_and_version_and_downloads_verified_zip) {
+    LoopbackServer server;
+    const std::string body(96 * 1024, 'z');
+    const std::string fingerprint(64, 'a');
+    const auto hash = Hash(body);
+    const auto archive = "\"archive\":{\"size\":" + std::to_string(body.size()) +
+        ",\"url\":\"https://example.test/remote/update.zip\",\"sha256\":\"" + hash + "\"}}";
+    const std::string prefix = R"({"schema":"sorcery-locale-update-feed/v1","version":"locale-preview",)";
+    const auto feed = prefix + "\"paratranz_fingerprint\":\"" + fingerprint +
+        "\",\"progress\":{\"percent\":88.5}," + archive;
+    const auto preview = prefix + R"("paratranz_fingerprint":null,"progress":null,)" + archive;
+    server.Start({{"/sfh/locale-update.json", {{}, "feed.json"}}, {"/sfh/feed.json", {feed, {}}},
+                  {"/sfh/preview.json", {preview, {}}}, {"/sfh/update.zip", {body, {}}}});
+
+    TempDirectory temp;
+    const auto mirror = server.Url(L"/sfh/locale-update.json");
+    const auto info = CheckLocaleUpdate(temp.path, mirror);
+    SFH_REQUIRE(info.status == LocaleUpdateStatus::available);
+    SFH_REQUIRE(info.version == L"locale-preview");
+    SFH_REQUIRE(info.paratranz_fingerprint == fingerprint);
+    SFH_REQUIRE(info.translated_percent == 88.5);
+    SFH_REQUIRE(info.archive_url == server.Url(L"/sfh/update.zip"));
+
+    const auto zip = temp.path / L"download.zip";
+    std::vector<double> progress;
+    std::wstring error;
+    SFH_REQUIRE(DownloadLocaleUpdate(info, zip, [&](double value) { progress.push_back(value); }, nullptr, error));
+    SFH_REQUIRE(progress.size() >= 3 && progress.front() == 0.0 && progress.back() == 1.0);
+    SFH_REQUIRE(ReadFile(zip) == body);
+
+    auto bad = info;
+    bad.archive_sha256[0] = hash[0] == '0' ? '1' : '0';
+    SFH_REQUIRE(!DownloadLocaleUpdate(bad, zip, {}, nullptr, error));
+    SFH_REQUIRE(error.find(L"SHA-256") != error.npos);
+    SFH_REQUIRE(ReadFile(zip) == body);
+    bad = info;
+    ++bad.archive_size;
+    SFH_REQUIRE(!DownloadLocaleUpdate(bad, zip, {}, nullptr, error));
+    SFH_REQUIRE(error.find(L"大小") != error.npos);
+    std::atomic_bool cancel{};
+    SFH_REQUIRE(!DownloadLocaleUpdate(info, zip, [&](double value) { if (value > 0) cancel = true; }, &cancel, error));
+    SFH_REQUIRE(cancel && !error.empty() && ReadFile(zip) == body);
+    SFH_REQUIRE(std::distance(fs::directory_iterator(temp.path), fs::directory_iterator{}) == 1);
+
+    const auto manifest = temp.path / L"SorceryFontHook" / L"localization" / L"update.manifest.json";
+    fs::create_directories(manifest.parent_path());
+    std::ofstream(manifest) << "{\"version\":\"previous\",\"paratranz_fingerprint\":\"" << fingerprint << "\"}";
+    SFH_REQUIRE(CheckLocaleUpdate(temp.path, mirror).status == LocaleUpdateStatus::up_to_date);
+    SFH_REQUIRE(CheckLocaleUpdate(temp.path, server.Url(L"/sfh/preview.json")).status == LocaleUpdateStatus::available);
+    std::ofstream(manifest) << "{\"version\":\"locale-preview\",\"paratranz_fingerprint\":\""
+                            << std::string(64, 'b') << "\"}";
+    SFH_REQUIRE(CheckLocaleUpdate(temp.path, mirror).status == LocaleUpdateStatus::available);
+    SFH_REQUIRE(CheckLocaleUpdate(temp.path, server.Url(L"/sfh/preview.json")).status == LocaleUpdateStatus::up_to_date);
+    std::ofstream(manifest) << R"({"version":"locale-preview"})";
+    SFH_REQUIRE(CheckLocaleUpdate(temp.path, mirror).status == LocaleUpdateStatus::up_to_date);
+}
+
+SFH_TEST(locale_updater_rejects_unsafe_redirects_and_limits_loopback_response) {
+    LoopbackServer server;
+    server.Start({{"/ok", {"123456789", {}}}, {"/redirect", {{}, "/ok"}},
+                  {"/scheme", {{}, "file:///unsafe"}}, {"/remote", {{}, "http://example.test/no"}},
+                  {"/chain", {{}, "/chain"}}});
+    std::string text;
+    std::wstring error;
+    SFH_REQUIRE(HttpFetchText(server.Url(L"/redirect"), 9, 3000, nullptr, text, error));
+    SFH_REQUIRE(text == "123456789" && error.empty());
+    for (const auto path : {L"/scheme", L"/remote", L"/chain"}) {
+        SFH_REQUIRE(!HttpFetchText(server.Url(path), 100, 3000, nullptr, text, error));
+        SFH_REQUIRE(text.empty() && error.find(L"重定向") != error.npos);
+    }
+    SFH_REQUIRE(!HttpFetchText(server.Url(L"/ok"), 8, 3000, nullptr, text, error));
+    SFH_REQUIRE(text.empty() && !error.empty());
+    const std::atomic_bool cancel{true};
+    SFH_REQUIRE(!HttpFetchText(server.Url(L"/ok"), 100, 3000, &cancel, text, error));
+    SFH_REQUIRE(text.empty() && error.find(L"取消") != error.npos);
+}
+
+}  // namespace sfh::test

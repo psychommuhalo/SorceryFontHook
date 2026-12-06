@@ -238,6 +238,33 @@ SFH_TEST(config_loads_strict_dll_relative_font_mappings) {
     SFH_REQUIRE(loaded.config->mappings()[0].original_name == "Baskerville");
 }
 
+SFH_TEST(config_body_italic_style_defaults_to_bold_and_accepts_mixed_case) {
+    using sfh::BodyItalicStyle;
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+
+    write_config(root, valid_ini);
+    const auto defaults = sfh::load_config(root);
+    SFH_REQUIRE(defaults.config.has_value());
+    SFH_REQUIRE(defaults.config->body_italic_style() == BodyItalicStyle::bold);
+
+    for (const auto [value, expected] : std::array{
+             std::pair{"BOLD", BodyItalicStyle::bold},
+             std::pair{"BoLd_ItAlIc", BodyItalicStyle::bold_italic},
+             std::pair{"ITALIC", BodyItalicStyle::italic},
+             std::pair{"italics", BodyItalicStyle::bold},
+             std::pair{"", BodyItalicStyle::bold},
+         }) {
+        write_config(root, std::string("[general]\nbody_italic_style=") + value +
+            "\nfont_root=mods/fonts\nmax_resource_bytes=67108864\n[fonts]\n"
+            "Baskerville=zh_Baskerville\n");
+        const auto loaded = sfh::load_config(root);
+        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
+        SFH_REQUIRE(loaded.config.has_value());
+        SFH_REQUIRE(loaded.config->body_italic_style() == expected);
+    }
+}
+
 SFH_TEST(config_combat_zh_punctuation_cleanup_is_strict_and_default_off) {
     TempDirectory temp;
     const auto root = prepare_root(temp);
@@ -823,6 +850,57 @@ SFH_TEST(config_spellbook_root_is_optional_and_dll_relative) {
     const auto page = enabled_store.load_spellbook_page("spellbook-01-left");
     SFH_REQUIRE(page.bytes != nullptr);
     SFH_REQUIRE(std::string(reinterpret_cast<const char*>(page.bytes->data()), page.bytes->size()) == expected);
+}
+
+SFH_TEST(config_branch_flush_record_defaults_off_and_accepts_explicit_on) {
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    write_config(root, valid_ini);
+    auto loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.config.has_value());
+    SFH_REQUIRE(!loaded.config->branch_flush_record_enabled());
+
+    for (const std::string_view value : {"on", "off", "invalid"}) {
+        auto ini = std::string(valid_ini);
+        ini.insert(ini.find("[general]") + sizeof("[general]") - 1,
+                   "\nbranch_flush_record=" + std::string(value));
+        write_config(root, ini);
+        loaded = sfh::load_config(root);
+        if (value == "invalid") {
+            SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid);
+        } else {
+            SFH_REQUIRE(loaded.config.has_value());
+            SFH_REQUIRE(loaded.config->branch_flush_record_enabled() == (value == "on"));
+        }
+    }
+}
+
+SFH_TEST(config_ui_textures_root_is_optional_and_rejects_unsafe_paths) {
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    write_config(root, valid_ini);
+    auto loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.config.has_value());
+    SFH_REQUIRE(!loaded.config->ui_textures_root());
+
+    const auto config_with_root = [](std::string_view value) {
+        return std::string("[general]\nui_textures_root=") + std::string(value) +
+            "\nfont_root=mods/fonts\nmax_resource_bytes=67108864\n"
+            "[fonts]\nBaskerville=zh_Baskerville\n";
+    };
+    write_config(root, config_with_root("mods/textures/zh"));
+    loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.config.has_value());
+    SFH_REQUIRE(loaded.config->ui_textures_root() ==
+                std::filesystem::weakly_canonical(root / L"mods/textures/zh"));
+    const sfh::ExternalResourceStore store(*loaded.config);
+    SFH_REQUIRE(!store.load_ui_texture("title", "ktx", sfh::LocaleMode::zh).bytes);
+
+    for (const auto* unsafe : {"../textures", "mods/../textures", "C:/textures",
+                               "C:textures", "mods/textures:stream"}) {
+        write_config(root, config_with_root(unsafe));
+        SFH_REQUIRE(sfh::load_config(root).status == sfh::ConfigLoadStatus::invalid);
+    }
 }
 
 SFH_TEST(config_rejects_unsafe_or_reparse_spellbook_roots) {

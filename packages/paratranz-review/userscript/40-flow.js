@@ -1,0 +1,2635 @@
+// sorcery-paratranz-review:module=40-flow
+
+(function installFlow(host) {
+  'use strict';
+  const { TOKEN_RE, SLOT_LINE_RE, hasCjkOutsideTokens, safeSourceExpression } =
+    host.SorceryParaTranz?.sentences || require('./30-sentences.js');
+  const { parseBraceExpr: parse, serializeBraceExpr: serialize, rowIdentity, sameRow, compositeKey } =
+    host.SorceryParaTranz?.core || require('./15-core.js');
+  let markerSerial = 0;
+  const LANGUAGE_MODE_KEY = 'sorcery-paratranz-flow-bilingual';
+  const privateGet = typeof GM_getValue !== 'undefined' ? GM_getValue : null;
+  const privateSet = typeof GM_setValue !== 'undefined' ? GM_setValue : null;
+  function loadLanguageMode() {
+    try { return privateGet?.(LANGUAGE_MODE_KEY, false) === true ? 'bilingual' : 'chinese'; }
+    catch (_) { return 'chinese'; }
+  }
+  function saveLanguageMode(mode) {
+    try { privateSet?.(LANGUAGE_MODE_KEY, mode === 'bilingual'); } catch (_) { /* private storage is optional */ }
+  }
+  const viewStateByContainer = new WeakMap();
+  const externalScrollCleanupByContainer = new WeakMap();
+  const TEMPLATE_COLORS = [
+    '#d97757', '#6a9bcc', '#788c5d', '#b08ac4', '#c49a5a',
+    '#5f9f91', '#c77784', '#8b8fc7', '#a37c65', '#6f9f70',
+  ];
+
+  /**
+   * Parse the small sentence language used by the Sorcery translation files.
+   *
+   *   {one|two}       a choice
+   *   {{one|two}}     a sentence/branch choice (kept separate for UI styling)
+   *   ⟦name⟧          a runtime token
+   *
+   * Ordinary text is deliberately retained verbatim and marked `fixed`; this
+   * means a preview can show punctuation and whitespace instead of making a
+   * skeleton out of untranslated records.
+   */
+  function asAst(value) {
+    return typeof value === 'string' ? parse(value) : value;
+  }
+
+  // The selected ParaTranz row can be newer than the sentence snapshot that
+  // was used to build the panel.  Keep that row as a small, exact overlay;
+  // never use its English text as a project-wide lookup key.  Split upload
+  // parts are transport names, so they compare by their logical route here.
+  function overlayText(value) {
+    return String(value ?? '').replace(/\r\n?/g, '\n').trim();
+  }
+
+  function overlayOriginal(row) {
+    return overlayText(rowIdentity(row).original);
+  }
+
+  function overlayTranslation(row) {
+    if (!row || typeof row !== 'object') return '';
+    if (Object.prototype.hasOwnProperty.call(row, 'translation')) return overlayText(row.translation);
+    return overlayText(row.translated);
+  }
+
+  function rowTargetValue(row) {
+    const original = overlayOriginal(row);
+    const translation = overlayTranslation(row);
+    return translation === '' ? original : translation;
+  }
+
+  function exactOverlayRow(left, right, universe = null) {
+    return sameRow(left, right, { universe, requireSource: true });
+  }
+
+  function currentRowOverlay(options = {}) {
+    const value = options.currentRowOverlay || options.currentRow || options.activeRow || options.rowOverlay;
+    return value && typeof value === 'object' ? value : null;
+  }
+
+  function textNodeRecords(ast) {
+    const result = [];
+    const visit = (node, path) => {
+      if (!node || typeof node !== 'object') return;
+      if (node.type === 'text' && !node.opaqueReference) {
+        result.push({ node, path, value: overlayText(node.value) });
+        return;
+      }
+      const children = node.type === 'sequence' ? node.children : (node.type === 'choice' || node.type === 'branch' ? node.options : []);
+      (children || []).forEach((child, index) => visit(child, `${path}/${node.type === 'sequence' ? child.type : 'option'}:${index}`));
+    };
+    visit(ast, 'root');
+    return result;
+  }
+
+  function nodeAtPath(ast, wantedPath) {
+    let found = null;
+    const visit = (node, path) => {
+      if (!node || found) return;
+      if (path === wantedPath) { found = node; return; }
+      const children = node.type === 'sequence' ? node.children : (node.type === 'choice' || node.type === 'branch' ? node.options : []);
+      (children || []).forEach((child, index) => visit(child, `${path}/${node.type === 'sequence' ? child.type : 'option'}:${index}`));
+    };
+    visit(ast, 'root');
+    return found;
+  }
+
+  // Update one target-expression leaf by the source AST path owned by the
+  // exact row.  This preserves all fixed text and choice topology while
+  // allowing a freshly selected punctuation/leaf translation to appear in a
+  // graph built from an older cached sentence.
+  function overlayBindingTarget(binding, overlay, universe = null) {
+    const identityRows = Array.isArray(binding?.__overlayRows) ? binding.__overlayRows : binding?.rows;
+    if (!overlay || !Array.isArray(identityRows) || !identityRows.some(row => exactOverlayRow(row, overlay, universe || identityRows))) {
+      return binding?.targetExpression ?? '';
+    }
+    const sourceExpression = String(binding.sourceExpression ?? binding.expression ?? '');
+    const targetExpression = String(binding.targetExpression ?? '');
+    if (!sourceExpression || !targetExpression) return targetExpression;
+    let sourceAst;
+    let targetAst;
+    try {
+      sourceAst = parse(sourceExpression);
+      targetAst = parse(targetExpression);
+    } catch (_) {
+      return targetExpression;
+    }
+    const sourceRecords = textNodeRecords(sourceAst);
+    const targetRecords = textNodeRecords(targetAst);
+    const selectedRow = identityRows.find(row => exactOverlayRow(row, overlay, universe || identityRows));
+    if (!selectedRow) return targetExpression;
+    const original = overlayOriginal(selectedRow);
+    if (!original) return targetExpression;
+
+    // A translated template is allowed to reorder alternatives.  Its AST path
+    // therefore is not the identity of a leaf: `{same|other}` may become
+    // `{另一个|相同}`.  Establish the selected occurrence on the source side
+    // only to verify that the row is represented, then bind the target leaf by
+    // the exact row's old target value.  If equal target values make that
+    // correspondence ambiguous, leave the cached expression untouched rather
+    // than painting a sibling leaf.
+    const sourceMatches = sourceRecords.filter(record => record.value === original);
+    const sourceRows = identityRows.filter(row => overlayOriginal(row) === original);
+    const sourceOccurrence = sourceRows.indexOf(selectedRow);
+    if (!sourceMatches.length || sourceOccurrence < 0 || sourceOccurrence >= sourceMatches.length) return targetExpression;
+    const oldTarget = rowTargetValue(selectedRow);
+    const targetMatches = targetRecords.filter(record => record.value === oldTarget);
+    let targetRecord = null;
+    if (targetMatches.length === 1) {
+      targetRecord = targetMatches[0];
+    } else if (targetMatches.length > 1) {
+      const targetRows = sourceRows.filter(row => rowTargetValue(row) === oldTarget);
+      const targetOccurrence = targetRows.indexOf(selectedRow);
+      if (targetRows.length === targetMatches.length && targetOccurrence >= 0) {
+        targetRecord = targetMatches[targetOccurrence];
+      }
+    }
+    if (!targetRecord || targetRecord.node.type !== 'text') return targetExpression;
+    // An empty translation is still a visible, untranslated leaf.  The target
+    // tree therefore shows its source value rather than disappearing or
+    // borrowing another equal-English row.
+    targetRecord.node.value = overlayTranslation(overlay) === '' ? original : overlayTranslation(overlay);
+    return serialize(targetAst);
+  }
+
+  function nodePath(parent, node, index) {
+    return `${parent}/${node.type}:${index}`;
+  }
+
+  function collectLeaves(ast) {
+    const leaves = [];
+    function visit(node, path) {
+      if (!node) return;
+      if (node.type === 'text' || node.type === 'token') {
+        leaves.push({
+          path,
+          type: node.type,
+          value: String(node.value ?? ''),
+          templateToken: String(node.templateToken ?? ''),
+          templateIndex: Number.isInteger(node.templateIndex) ? node.templateIndex : null,
+          templateColor: String(node.templateColor ?? ''),
+          templateRows: Array.isArray(node.templateRows) ? node.templateRows : [],
+          node,
+        });
+        return;
+      }
+      if (node.type === 'sequence') {
+        (node.children || []).forEach((child, index) => visit(child, nodePath(path, child, index)));
+        return;
+      }
+      if (node.type === 'choice' || node.type === 'branch') {
+        (node.options || []).forEach((option, index) => {
+          visit(option, `${path}/option:${index}`);
+        });
+      }
+    }
+    visit(ast, 'root');
+    return leaves;
+  }
+
+  function escape(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[character]));
+  }
+
+  function labelsFor(english, chinese, mode) {
+    const display = (leaf) => {
+      const value = leaf ? String(leaf.value ?? '') : '';
+      return leaf?.type === 'token' && value ? `⟦${value}⟧` : value;
+    };
+    const e = display(english);
+    const c = display(chinese);
+    if (mode === 'english' || mode === 'source') return e || '[空]';
+    if (mode === 'chinese' || mode === 'translation') return c || '[缺失]';
+    if (e && c) return `${e}\n${c}`;
+    return e || c || '[空]';
+  }
+
+  function synchronizedLeaves(english, chinese) {
+    const source = collectLeaves(english);
+    const target = collectLeaves(chinese);
+    // Paths are language-local layout coordinates.  Once a translator moves a
+    // slot or an alternative, equal paths point at different leaves.  The
+    // template expansion marks both trees with the same exact row object (or
+    // its stable API identity); use that binding identity and never a
+    // cross-language path/index fallback.
+    const objectIds = new WeakMap();
+    let nextObjectId = 1;
+    const rowKey = row => {
+      if (!row || typeof row !== 'object') return '';
+      const { route: file, id: identifier, index: occurrence, key, original } = rowIdentity(row);
+      // A key/source pair without an occurrence locator is not enough for an
+      // exact binding: repeated ParaTranz rows can legitimately share both.
+      // The source/target trees share the same row object, so object identity
+      // is the lossless fallback; stable API id/occurrence locators work across
+      // independently cloned row objects.
+      if (identifier) return compositeKey('id', file, identifier);
+      if (occurrence !== null) {
+        return compositeKey('occurrence', file, key, overlayText(original), occurrence);
+      }
+      if (!objectIds.has(row)) objectIds.set(row, nextObjectId++);
+      return `object:${objectIds.get(row)}`;
+    };
+    const leafKey = leaf => {
+      const rows = Array.isArray(leaf?.node?.templateRows) ? leaf.node.templateRows : [];
+      if (rows.length) return `rows:${rows.map(rowKey).join('\u0001')}`;
+      if (leaf?.type === 'token') return `token:${String(leaf.value ?? '')}`;
+      return '';
+    };
+    const targetByKey = new Map();
+    for (const leaf of target) {
+      const key = leafKey(leaf);
+      if (!key) continue;
+      if (!targetByKey.has(key)) targetByKey.set(key, []);
+      targetByKey.get(key).push(leaf);
+    }
+    const claimed = new Set();
+    return source.map((leaf, index) => ({
+      english: leaf,
+      chinese: (() => {
+        const key = leafKey(leaf);
+        if (!key) return null;
+        const candidates = targetByKey.get(key) || [];
+        const match = candidates.find(item => !claimed.has(item));
+        if (match) claimed.add(match);
+        return match || null;
+      })(),
+    })).concat(source.length ? [] : target.map((leaf) => ({ english: null, chinese: leaf })));
+  }
+
+  function templateTopology(options, ancestors = new Set()) {
+    if (options?.row && ancestors.has(options.row)) return null;
+    const nestedAncestors = new Set(ancestors);
+    if (options?.row) nestedAncestors.add(options.row);
+    const context = options?.context;
+    const overlay = currentRowOverlay(options);
+    const suppliedBindings = Array.isArray(options?.slotBindings) ? options.slotBindings : [];
+    const legacySlots = Array.isArray(context?.slots) ? context.slots : [];
+    const rawBindings = suppliedBindings.length ? suppliedBindings : legacySlots.map((slot, sourceIndex) => ({
+      token: slot.token,
+      sourceIndex,
+      sourceExpression: slot.expression,
+      targetExpression: slot.expression,
+      rows: [],
+    }));
+    // A source binding is metadata, not a translation field.  Reject a
+    // copied Chinese expression before it can be parsed into the English
+    // topology; targetExpression remains untouched because Chinese there is
+    // the intended translated value.
+    const baseBindings = rawBindings.filter(binding => {
+      const source = binding?.sourceExpression ?? binding?.expression ?? '';
+      return !hasCjkOutsideTokens(source);
+    });
+    const bindings = baseBindings.map(binding => {
+      const originalRows = Array.isArray(binding.rows) ? binding.rows : [];
+      return {
+        ...binding,
+        // Keep an unmodified identity view for overlay replacement.  The
+        // display view below intentionally carries the live translation so
+        // markTemplate can annotate the refreshed target leaf; using that
+        // clone to discover the old target value would lose the binding.
+        __overlayRows: originalRows,
+        rows: originalRows.map(row => (
+          exactOverlayRow(row, overlay, options.rows) ? { ...row, ...overlay, translation: overlayTranslation(overlay) } : row
+        )),
+      };
+    });
+    if (!bindings.length) return null;
+    const canonicalToken = value => {
+      const token = String(value || '').trim();
+      if (!token) return '';
+      return token.startsWith('⟦') ? token : `⟦${token.replace(/^⟦|⟧$/g, '')}⟧`;
+    };
+    const tokens = bindings.map(binding => canonicalToken(binding.token)).filter(Boolean);
+    const duplicateBindings = [...new Set(tokens.filter((token, index) => tokens.indexOf(token) !== index))];
+    if (duplicateBindings.length) {
+      return {
+        invalid: {
+          code: 'duplicate-slot-binding',
+          message: 'duplicate full slot token bindings are not occurrence-safe',
+          tokens: duplicateBindings,
+        },
+      };
+    }
+    const validTemplate = (value) => {
+      const text = String(value || '');
+      if (!text) return false;
+      const found = text.match(TOKEN_RE) || [];
+      return found.length === tokens.length && tokens.every((token) => found.filter((item) => item === token).length === 1);
+    };
+    const templateDuplicates = value => {
+      const found = String(value || '').match(TOKEN_RE) || [];
+      return [...new Set(found.filter((token, index) => found.indexOf(token) !== index))];
+    };
+    const sourceCandidates = [
+      context?.sourceExpression,
+      options.sourceTemplate,
+      options.row?.original,
+      options.originalTemplate,
+      options.original,
+    ].map(candidate => safeSourceExpression(candidate)).filter(Boolean);
+    const targetCandidates = [
+      overlay && exactOverlayRow(options.row, overlay, options.rows)
+        ? (overlayTranslation(overlay) === '' ? overlayOriginal(overlay) : overlayTranslation(overlay))
+        : '',
+      options.targetTemplate,
+      options.templateTranslation,
+      options.slotTemplate,
+    ];
+    const duplicateTemplateTokens = [...sourceCandidates, ...targetCandidates]
+      .flatMap(templateDuplicates)
+      .filter((token, index, values) => values.indexOf(token) === index);
+    if (duplicateTemplateTokens.length) {
+      return {
+        invalid: {
+          code: 'duplicate-template-token',
+          message: 'duplicate full template token occurrences are not occurrence-safe',
+          tokens: duplicateTemplateTokens,
+        },
+      };
+    }
+    const sourceTemplate = sourceCandidates.find(validTemplate);
+    const targetTemplate = targetCandidates.find(validTemplate);
+    const translatedTemplate = targetTemplate ? String(targetTemplate) : String(sourceTemplate || '');
+    if (!sourceTemplate) return null;
+    const slotMap = new Map();
+    bindings.forEach((binding, bindingIndex) => {
+      const token = canonicalToken(binding.token);
+      if (!token || slotMap.has(token)) return;
+      const sourceIndex = Number.isInteger(binding.sourceIndex) ? binding.sourceIndex : bindingIndex;
+      const sourceExpression = String(binding.sourceExpression ?? binding.expression ?? '');
+      const targetExpression = Object.prototype.hasOwnProperty.call(binding, 'targetExpression')
+        ? String(binding.targetExpression ?? '') : sourceExpression;
+      slotMap.set(token, {
+        token,
+        sourceExpression,
+        targetExpression: overlayBindingTarget({ ...binding, sourceExpression, targetExpression }, overlay, options.rows),
+        sourceIndex,
+        name: token.replace(/^⟦|⟧$/g, ''),
+        rows: Array.isArray(binding.rows) ? binding.rows : [],
+        childBodies: Array.isArray(binding.childBodies) ? binding.childBodies : [],
+        childBodyPaths: binding.childBodyPaths,
+        childTargetBodyPaths: binding.childTargetBodyPaths,
+        childBindings: binding.childBindings,
+      });
+    });
+
+    function rowText(row, keys) {
+      for (const key of keys) if (row?.[key] != null) return String(row[key]);
+      return '';
+    }
+
+    function markTemplate(node, slotToken, expressionField, rowCursors = new Map()) {
+      if (!node || typeof node !== 'object') return node;
+      const metadata = slotMap.get(slotToken);
+      if (!metadata) return node;
+      // A nested template has already attached its physical leaf identity.
+      // The parent supplies color/token styling, not a replacement identity.
+      let templateRows = Array.isArray(node.templateRows) ? node.templateRows : [];
+      if (node.type === 'text' && !templateRows.length) {
+        // Conditional line breaks belong to the branch, not the API literal.
+        // Keep them in the graph text while matching the already-bound row.
+        const literalValue = value => String(value ?? '').replace(/^(?:\s*<br\s*\/?>)+|(?:<br\s*\/?>\s*)+$/gi, '').trim();
+        const value = literalValue(node.value);
+        const candidates = metadata.rows.filter((row) => {
+          const source = literalValue(rowText(row, ['original', 'source']));
+          const translation = literalValue(rowText(row, ['translation', 'translated']));
+          const target = translation === '' ? source : translation;
+          return value === (expressionField === 'targetExpression' ? target : source);
+        });
+        const cursorKey = compositeKey(expressionField, value);
+        const cursor = rowCursors.get(cursorKey) || 0;
+        if (candidates[cursor]) templateRows = [candidates[cursor]];
+        rowCursors.set(cursorKey, cursor + 1);
+      }
+      const marked = {
+        ...node,
+        templateToken: metadata.name,
+        templateIndex: metadata.sourceIndex,
+        templateColor: templateColor(metadata.sourceIndex),
+        templateRows,
+      };
+      if (node.type === 'sequence') marked.children = (node.children || []).map(child => markTemplate(child, slotToken, expressionField, rowCursors));
+      if (node.type === 'choice' || node.type === 'branch') marked.options = (node.options || []).map(option => markTemplate(option, slotToken, expressionField, rowCursors));
+      return marked;
+    }
+
+    // Nested body templates are expanded into their parent's expression, so
+    // the ordinary slot marker alone cannot tell a child row from the rest of
+    // its parent slot. Preserve an identity-only owner annotation on the
+    // matching child subtree; consumers use row identity, never display text,
+    // to decide which nodes to glow.
+    const nodeShape = node => {
+      if (!node || typeof node !== 'object') return '';
+      if (node.type === 'text' || node.type === 'token') return node.type;
+      const children = node.type === 'sequence' ? node.children : node.options;
+      return `${node.type}(${(children || []).map(nodeShape).join(',')})`;
+    };
+    const expandedBodySource = row => {
+      const context = row?.__ptContext || (row?.context && typeof row.context === 'object' ? row.context : null) || (() => {
+        const raw = String(row?.context || '');
+        const sourceExpression = safeSourceExpression(
+          raw.match(/(?:^|\n)\s*Source expression\s*[:：]\s*(.*)/i)?.[1]
+            || raw.match(/(?:^|\n)\s*完整句子\s*[:：]\s*(.*)/)?.[1] || '',
+          row?.original,
+        );
+        const slots = raw.split('\n').map(line => line.trim().match(SLOT_LINE_RE)).filter(Boolean)
+          .map(match => ({ token: match[1], expression: match[2] }))
+          .filter(slot => slot.expression && !hasCjkOutsideTokens(slot.expression));
+        return { sourceExpression, fullSentence: sourceExpression || String(row?.original || ''), slots };
+      })();
+      let source = safeSourceExpression(
+        context?.sourceExpression,
+        safeSourceExpression(context?.fullSentence, row?.original),
+      );
+      const slots = Array.isArray(context?.slots) ? context.slots : [];
+      for (const slot of slots) {
+        if (!slot?.token || !slot?.expression) continue;
+        const expression = safeSourceExpression(slot.expression);
+        if (!expression) continue;
+        source = source.split(String(slot.token)).join(expression);
+      }
+      return source;
+    };
+    const childToken = row => {
+      const context = row?.__ptContext || (row?.context && typeof row.context === 'object' ? row.context : null);
+      const rawToken = String(row?.context || '').split('\n').map(line => line.trim().match(SLOT_LINE_RE)).find(Boolean)?.[1] || '';
+      return String(context?.tokens?.[0] || context?.slots?.[0]?.token || rawToken).replace(/^⟦|⟧$/g, '');
+    };
+    const ownerIdentity = row => row || null;
+    const markOwnerSubtree = (node, owner) => {
+      if (!node || !owner) return node;
+      const marked = {
+        ...node,
+        templateOwners: [...(Array.isArray(node.templateOwners) ? node.templateOwners : []), owner],
+      };
+      if (node.type === 'sequence') marked.children = (node.children || []).map(child => markOwnerSubtree(child, owner));
+      if (node.type === 'choice' || node.type === 'branch') marked.options = (node.options || []).map(option => markOwnerSubtree(option, owner));
+      return marked;
+    };
+    const annotateChildOwner = (root, child, owner) => {
+      const source = expandedBodySource(child);
+      if (!source) return root;
+      let sourceAst;
+      try { sourceAst = parse(source); } catch (_) { return root; }
+      const sourceShape = nodeShape(sourceAst);
+      let matches = 0;
+      const visit = node => {
+        if (!node || typeof node !== 'object') return;
+        if (nodeShape(node) === sourceShape && serialize(node) === source) matches += 1;
+        const children = node.type === 'sequence' ? node.children : node.options;
+        (children || []).forEach(visit);
+      };
+      visit(root);
+      let translatedMatches = 0;
+      const countShape = node => {
+        if (!node || typeof node !== 'object') return;
+        if (nodeShape(node) === sourceShape) translatedMatches += 1;
+        const children = node.type === 'sequence' ? node.children : node.options;
+        (children || []).forEach(countShape);
+      };
+      countShape(root);
+      // Source text is authoritative for the English tree. For a translated
+      // tree, shape is the stable structural identity while literal values may
+      // differ; reject ambiguous shapes rather than glowing a wrong sibling.
+      const mark = (node, translated = false) => {
+        if (!node || typeof node !== 'object') return node;
+        const exact = nodeShape(node) === sourceShape && (!translated ? serialize(node) === source : true);
+        if (exact && (translated ? translatedMatches === 1 : matches === 1)) return markOwnerSubtree(node, owner);
+        const copy = { ...node };
+        if (node.type === 'sequence') copy.children = (node.children || []).map(childNode => mark(childNode, translated));
+        if (node.type === 'choice' || node.type === 'branch') copy.options = (node.options || []).map(option => mark(option, translated));
+        return copy;
+      };
+      return mark(root, false);
+    };
+    const annotateChildren = (root, children, translated = false) => {
+      let result = root;
+      for (const child of Array.isArray(children) ? children : []) {
+        const token = childToken(child);
+        const owner = { row: ownerIdentity(child), token };
+        result = annotateChildOwner(result, child, owner);
+      }
+      return result;
+    };
+
+    function restoreChildReferences(root, metadata, expressionField) {
+      if (!metadata.childBodies.length) return root;
+      const sourceRoot = parse(metadata.sourceExpression);
+      for (const child of metadata.childBodies) {
+        const source = expandedBodySource(child).replace(/∅/g, '').trim();
+        const paths = [];
+        const locate = (node, path = []) => {
+          if (serialize(node).trim() === source) paths.push(path);
+          const field = node.type === 'sequence' ? 'children' : 'options';
+          (node[field] || []).forEach((nested, index) => locate(nested, [...path, field, index]));
+        };
+        // Exact-member bindings carry the same branch path that admitted the
+        // child in sentence reconstruction. Reuse it for both language trees.
+        if (metadata.childBodyPaths instanceof Map && metadata.childBodyPaths.has(child)) {
+          paths.push(metadata.childBodyPaths.get(child));
+        } else locate(sourceRoot);
+        if (paths.length !== 1) continue;
+        let subtree = root;
+        for (const part of paths[0]) subtree = subtree?.[part];
+        if (!subtree || subtree.type !== 'sequence') continue;
+        const context = child.__ptContext || (typeof child.context === 'object' ? child.context : null);
+        const slots = context?.slots || String(child.context || '').split('\n').map(line => line.trim().match(SLOT_LINE_RE)).filter(Boolean)
+          .map(match => ({ token: match[1], expression: match[2] }));
+        const template = expressionField === 'targetExpression' ? child.translation || child.original : child.original;
+        const references = new Map();
+        for (const token of String(template || '').match(TOKEN_RE) || []) {
+          const slot = slots.find(item => item.token === token && /^\{BuildingBlock:[^{}]+\}$/.test(item.expression.trim()));
+          if (!slot) continue;
+          const expression = slot.expression.trim();
+          if (!references.has(expression)) references.set(expression, []);
+          references.get(expression).push(token);
+        }
+        const counts = new Map();
+        const count = node => {
+          if (node.opaqueReference) counts.set(node.value, (counts.get(node.value) || 0) + 1);
+          [...(node.children || []), ...(node.options || [])].forEach(count);
+        };
+        count(subtree);
+        const cursors = new Map();
+        const restore = node => {
+          const tokens = references.get(node.value);
+          if (node.opaqueReference && tokens && counts.get(node.value) === tokens.length) {
+            const cursor = cursors.get(node.value) || 0;
+            cursors.set(node.value, cursor + 1);
+            return { type: 'token', value: tokens[cursor].slice(1, -1), raw: tokens[cursor], opaqueReference: true, templateRows: [] };
+          }
+          const copy = { ...node };
+          if (node.children) copy.children = node.children.map(restore);
+          if (node.options) copy.options = node.options.map(restore);
+          return copy;
+        };
+        const restored = markOwnerSubtree(restore(subtree), { row: ownerIdentity(child), token: childToken(child) });
+        if (!paths[0].length) root = restored;
+        else {
+          let parent = root;
+          for (const part of paths[0].slice(0, -1)) parent = parent[part];
+          parent[paths[0].at(-1)] = restored;
+        }
+      }
+      return root;
+    }
+
+    function isOpaqueBinding(binding) {
+      const source = String(binding.sourceExpression || '').trim();
+      return source === binding.token || /^\{BuildingBlock:[^{}]+\}$/.test(source);
+    }
+
+    function expandChildBindings(root, metadata, expressionField) {
+      if (!(metadata.childBindings instanceof Map)) return root;
+      const target = expressionField === 'targetExpression';
+      const paths = target && metadata.childTargetBodyPaths instanceof Map
+        ? metadata.childTargetBodyPaths : metadata.childBodyPaths;
+      if (!(paths instanceof Map)) return root;
+      const covered = [];
+      const children = [...metadata.childBindings.entries()]
+        .map(([row, sentence]) => ({ row, sentence, path: paths.get(row) }))
+        .filter(child => Array.isArray(child.path))
+        .sort((left, right) => left.path.length - right.path.length);
+      for (const child of children) {
+        // Rebuilding an ancestor includes its own nested bindings. Do not
+        // overwrite those identities with a second parent-level traversal.
+        if (covered.some(path => path.every((part, index) => child.path[index] === part))) continue;
+        let subtree = root;
+        for (const part of child.path) subtree = subtree?.[part];
+        if (!subtree) continue;
+        const topology = templateTopology({ ...child.sentence, currentRowOverlay: overlay }, nestedAncestors);
+        if (!topology || topology.invalid) continue;
+        const replacement = markOwnerSubtree(target ? topology.chinese : topology.english,
+          { row: child.row, token: childToken(child.row) });
+        if (!child.path.length) root = replacement;
+        else {
+          let parent = root;
+          for (const part of child.path.slice(0, -1)) parent = parent[part];
+          parent[child.path.at(-1)] = replacement;
+        }
+        covered.push(child.path);
+      }
+      return root;
+    }
+
+    function collapseSlotPlaceholders(node, expressionField, resolving = new Set()) {
+      if (!node || typeof node !== 'object') return node;
+      if (node.type === 'token') {
+        const token = `⟦${node.value}⟧`;
+        const nested = slotMap.get(token);
+        if (!nested) return { ...node };
+        const expression = nested[expressionField];
+        if (isOpaqueBinding(nested)) {
+          return { ...node, opaqueReference: true, templateRows: [] };
+        }
+        if (resolving.has(token) || !expression || expression.trim() === '∅') {
+          return { type: 'sequence', children: [] };
+        }
+        const next = new Set(resolving);
+        next.add(token);
+        return collapseSlotPlaceholders(parse(expression), expressionField, next);
+      }
+      if (node.type === 'sequence') {
+        return { ...node, children: (node.children || []).map(child => collapseSlotPlaceholders(child, expressionField, resolving)) };
+      }
+      if (node.type === 'choice' || node.type === 'branch') {
+        return { ...node, options: (node.options || []).map(option => collapseSlotPlaceholders(option, expressionField, resolving)) };
+      }
+      return { ...node };
+    }
+
+    function expand(node, expressionField) {
+      if (node.type === 'token' && slotMap.has(`⟦${node.value}⟧`)) {
+        const token = `⟦${node.value}⟧`;
+        const metadata = slotMap.get(token);
+        const expression = metadata[expressionField];
+        if (isOpaqueBinding(metadata)) {
+          return markTemplate({ ...node, opaqueReference: true }, token, expressionField);
+        }
+        if (!expression || expression.trim() === '∅') {
+          return markTemplate({ type: 'sequence', children: [] }, token, expressionField);
+        }
+        const restoredExpression = expandChildBindings(
+          restoreChildReferences(parse(expression), metadata, expressionField), metadata, expressionField);
+        const expandedExpression = collapseSlotPlaceholders(restoredExpression, expressionField, new Set([token]));
+        return markTemplate(expandedExpression, token, expressionField);
+      }
+      if (node.type === 'sequence') return { ...node, children: (node.children || []).map(child => expand(child, expressionField)) };
+      if (node.type === 'choice' || node.type === 'branch') return { ...node, options: (node.options || []).map(option => expand(option, expressionField)) };
+      return node;
+    }
+    // Source and target are deliberately expanded from their own template
+    // order. A valid translation may move whole slots, so structural paths
+    // are not a cross-language identity.
+    let english = expand(parse(String(sourceTemplate)), 'sourceExpression');
+    let chinese = expand(parse(translatedTemplate), 'targetExpression');
+    const children = bindings.flatMap(binding => Array.isArray(binding.childBodies) ? binding.childBodies : []);
+    // Child body rows are supplied by the sentence reconstruction layer. The
+    // identity annotations are intentionally additive and do not alter text,
+    // paths, or the established parent slot colors.
+    if (children.length) {
+      english = annotateChildren(english, children);
+      // Chinese literals are translated/reordered, so annotate only an
+      // unambiguous structural match; ambiguous matches fail closed.
+      chinese = annotateChildren(chinese, children, true);
+    }
+    return { english, chinese, template: translatedTemplate, sourceTemplate };
+  }
+
+  // Complete-text consumers share the same occurrence-aware topology without
+  // constructing layout, synchronized leaves, or interactive selection state.
+  function templateCompleteText(options = {}) {
+    const topology = templateTopology(options);
+    if (!topology || topology.invalid) return null;
+    return { english: serialize(topology.english), chinese: serialize(topology.chinese) };
+  }
+
+  const modelCache = new Map();
+
+ function buildModel(options = {}) {
+   const overlay = currentRowOverlay(options);
+   const sentence = options.sentence ?? options;
+   const version = options.version ?? sentence.version;
+   const cacheable = version != null && !overlay;
+   const cached = cacheable && modelCache.get(sentence);
+   const mode = normalizeLanguageMode(options.mode);
+   if (cached && cached.version === version) {
+     modelCache.delete(sentence);
+     modelCache.set(sentence, cached);
+     return { ...cached.model, mode, selection: createSelectionState(options.selection) };
+   }
+   const topology = templateTopology(options);
+   const englishSource = safeSourceExpression(
+     options.english ?? options.source ?? options.en ?? options.sourceTemplate ?? options.row?.original ?? '',
+   );
+   const english = topology?.english || asAst(englishSource);
+   let chineseValue = options.chinese ?? options.translation ?? options.zh ?? options.targetTemplate ?? options.row?.translation ?? '';
+   // For a non-template row the selected API value is authoritative even if
+   // the cached sentence carries an older translation.  Empty means visible
+   // untranslated source, rather than an empty graph or an unrelated value.
+   if (overlay && exactOverlayRow(options.row, overlay, options.rows)) {
+     chineseValue = overlayTranslation(overlay) === '' ? overlayOriginal(overlay) : overlayTranslation(overlay);
+   }
+   const chinese = topology?.chinese || asAst(chineseValue === '' ? englishSource : chineseValue);
+   const leaves = synchronizedLeaves(english, chinese);
+   const byPath = new Map(leaves.filter((entry) => entry.english).map((entry) => [entry.english.path, entry]));
+   const flows = { english: buildFlowModel(english), chinese: buildFlowModel(chinese) };
+   const languageLeaves = { english: collectLeaves(english), chinese: collectLeaves(chinese) };
+    const diagnostics = topology?.invalid ? [topology.invalid] : [];
+    const model = {
+      english, chinese, mode, leaves, byPath, flows, languageLeaves, flow: flows.english,
+      selection: createSelectionState(options.selection),
+      ok: diagnostics.length === 0,
+      valid: diagnostics.length === 0,
+      diagnostics,
+    };
+    if (cacheable) {
+      modelCache.delete(sentence);
+      modelCache.set(sentence, { version, model });
+      if (modelCache.size > 32) modelCache.delete(modelCache.keys().next().value);
+    }
+    return model;
+  }
+
+  function normalizeLanguageMode(mode) {
+    if (mode === 'english' || mode === 'source') return 'english';
+    if (mode === 'chinese' || mode === 'translation') return 'chinese';
+    // Chinese is the reader-facing default. Comparison remains opt-in via the
+    // explicit `bilingual` mode, keeping first paint stable during hydration.
+    return mode === 'bilingual' ? 'bilingual' : 'chinese';
+  }
+
+  function snapZoom(value) {
+    const numeric = Number(value);
+    const bounded = Number.isFinite(numeric) ? Math.max(50, Math.min(150, numeric)) : 100;
+    return Math.abs(bounded - 100) <= 3 ? 100 : Math.round(bounded);
+  }
+
+  function zoomScrollPosition(scroll, viewportSize, oldZoom, newZoom) {
+    const before = Number(oldZoom) || 100;
+    const after = Number(newZoom) || 100;
+    const center = ((Number(scroll) || 0) + (Number(viewportSize) || 0) / 2) / before;
+    return Math.max(0, center * after - (Number(viewportSize) || 0) / 2);
+  }
+
+  const flowFontSize = options => Math.max(11, Math.min(22, Number(options.nodeFontSize) || 13));
+  function flowLayoutSettings(options = {}) {
+    const bounded = (value, fallback, minimum, maximum) => {
+      const numeric = Number(value);
+      return Number.isFinite(numeric) ? Math.max(minimum, Math.min(maximum, numeric)) : fallback;
+    };
+    return {
+      nodeMaxWidth: bounded(options.nodeMaxWidth, 300, 180, 520),
+      branchLeafMaxWidth: bounded(options.branchLeafMaxWidth, 240, 140, 420),
+      branchHorizontalGap: bounded(options.branchHorizontalGap, 18, 4, 64),
+      branchVerticalGap: bounded(options.branchVerticalGap, 38, 16, 80),
+    };
+  }
+
+  function flowSceneGeometryValid(scene, width, height, padding = 0) {
+    if (!scene || !Number.isFinite(width) || !Number.isFinite(height)) return false;
+    const margin = Math.max(0, Number(padding) || 0);
+    const inside = (x, y) => Number.isFinite(x) && Number.isFinite(y)
+      && x >= margin && x <= width - margin && y >= margin && y <= height - margin;
+    const nodes = scene.nodes || [];
+    // Layout validation used to compare every pair of rectangles.  A large
+    // buildingblock with many sibling leaves therefore paid O(nodes²) before
+    // the browser even received the SVG. Keep the same strict overlap test,
+    // but only compare rectangles that share a coarse spatial bucket.
+    const bucketSize = 256;
+    const buckets = new Map();
+    const bucketRange = (start, end) => [
+      Math.floor(start / bucketSize), Math.floor(end / bucketSize),
+    ];
+    const bucketKey = (x, y) => `${x}:${y}`;
+    for (let index = 0; index < nodes.length; index += 1) {
+      const node = nodes[index];
+      const left = node.x - node.width / 2;
+      const right = node.x + node.width / 2;
+      const top = node.y - node.height / 2;
+      const bottom = node.y + node.height / 2;
+      if (!(left >= margin && right <= width - margin && top >= margin && bottom <= height - margin)) return false;
+      const [minX, maxX] = bucketRange(left, right);
+      const [minY, maxY] = bucketRange(top, bottom);
+      const candidates = new Set();
+      for (let bucketX = minX; bucketX <= maxX; bucketX += 1) {
+        for (let bucketY = minY; bucketY <= maxY; bucketY += 1) {
+          for (const other of buckets.get(bucketKey(bucketX, bucketY)) || []) candidates.add(other);
+        }
+      }
+      for (const otherIndex of candidates) {
+        const candidate = nodes[otherIndex];
+        if (Math.abs(node.x - candidate.x) < (node.width + candidate.width) / 2
+          && Math.abs(node.y - candidate.y) < (node.height + candidate.height) / 2) return false;
+      }
+      for (let bucketX = minX; bucketX <= maxX; bucketX += 1) {
+        for (let bucketY = minY; bucketY <= maxY; bucketY += 1) {
+          const key = bucketKey(bucketX, bucketY);
+          const bucket = buckets.get(key);
+          if (bucket) bucket.push(index);
+          else buckets.set(key, [index]);
+        }
+      }
+    }
+    for (const junction of scene.junctions || []) if (!inside(junction.x, junction.y)) return false;
+    for (const edge of scene.edges || []) {
+      if (!inside(edge.from?.x, edge.from?.y) || !inside(edge.to?.x, edge.to?.y)) return false;
+      if (edge.viaX !== undefined && (!Number.isFinite(edge.viaX) || edge.viaX < margin || edge.viaX > width - margin)) return false;
+    }
+    return true;
+  }
+
+  function tokenHue(token) {
+    let value = 0;
+    for (const character of String(token ?? '')) value = (value + character.charCodeAt(0) * 17) % 360;
+    return value;
+  }
+
+  function tokenColor(token) {
+    const hue = tokenHue(token);
+    return { hue, css: 'hsl(' + hue + ' 68% 48%)' };
+  }
+
+  function templateColor(index) {
+    const normalized = Number.isInteger(index) ? Math.max(0, index) : 0;
+    return TEMPLATE_COLORS[normalized % TEMPLATE_COLORS.length];
+  }
+
+  // Annotate the tree once, carrying each child serialization upward. Calling
+  // serialize(node) for every node walks each descendant repeatedly and turns
+  // a deeply nested or very wide buildingblock into quadratic work. Raw text
+  // is part of the flow node contract, so compute it without dropping it.
+  function annotateFlow(node, path = 'root') {
+    if (!node || typeof node !== 'object') return null;
+    const copy = { ...node, path };
+    if (node.type === 'sequence') {
+      copy.children = (node.children || []).map((child, index) => annotateFlow(child, nodePath(path, child, index)));
+      copy.raw = copy.children.map(child => child.raw).join('');
+    } else if (node.type === 'choice' || node.type === 'branch') {
+      copy.options = (node.options || []).map((option, index) => annotateFlow(option, path + '/option:' + index));
+      const open = node.type === 'branch' ? '{{' : '{';
+      const close = node.type === 'branch' ? '}}' : '}';
+      copy.raw = open + copy.options.map(option => option.raw).join('|') + close;
+    } else if (node.type === 'token') {
+      copy.raw = `⟦${String(node.value ?? '')}⟧`;
+    } else if (node.type === 'text') {
+      copy.raw = String(node.value ?? '');
+    } else {
+      copy.raw = serialize(node);
+    }
+    return copy;
+  }
+
+  function buildFlowModel(value) {
+    const root = annotateFlow(asAst(value));
+    const nodes = [];
+    const edges = [];
+    const byPath = new Map();
+    const definition = ['flowchart TB',
+      'classDef textNode fill:#FFFFFF,stroke:#8A9690,color:#17211D,stroke-width:1.25px;',
+      'classDef junction fill:#17211D,stroke:#17211D,color:#17211D,stroke-width:1px;'];
+    let mermaidNode = 0;
+    let junction = 0;
+    const mermaidIds = new Map();
+    const mermaidLabel = (record) => escape(record?.node?.type === 'token' ? `⟦${record.node.value}⟧` : record?.node?.value || '[空]').replace(/\r?\n/g, '<br/>');
+    function emit(node) {
+      if (!node) return null;
+      if (node.type === 'text' || node.type === 'token') {
+        const id = `text_${mermaidNode++}`;
+        mermaidIds.set(node.path, id);
+        definition.push(`${id}["${mermaidLabel(node)}"]:::textNode`);
+        return id;
+      }
+      if (node.type === 'sequence') {
+        let previous = null;
+        (node.children || []).forEach((child) => {
+          const id = emit(child); if (previous && id) definition.push(`${previous} --> ${id}`); previous = id || previous;
+        });
+        return previous;
+      }
+      if (node.type === 'choice' || node.type === 'branch') {
+        const fork = `junction_${junction++}`, merge = `junction_${junction++}`;
+        definition.push(`${fork}((" ")):::junction`, `${merge}((" ")):::junction`);
+        (node.options || []).forEach((option) => { const child = emit(option); if (child) definition.push(`${fork} --> ${child}`, `${child} --> ${merge}`); else definition.push(`${fork} --> ${merge}`); });
+        return merge;
+      }
+      return null;
+    }
+    emit(root);
+    function visit(node, depth, lane) {
+      if (!node) return;
+      const record = {
+        node,
+        path: node.path,
+        type: node.type,
+        raw: node.raw,
+        depth,
+        lane,
+        templateToken: String(node.templateToken ?? ''),
+        templateIndex: Number.isInteger(node.templateIndex) ? node.templateIndex : null,
+        templateColor: String(node.templateColor ?? ''),
+          templateRows: Array.isArray(node.templateRows) ? node.templateRows : [],
+          templateOwners: Array.isArray(node.templateOwners) ? node.templateOwners : [],
+      };
+      if (node.type === 'token') record.color = tokenColor(node.value);
+      nodes.push(record);
+      byPath.set(record.path, record);
+      const children = node.type === 'sequence' ? node.children : (node.type === 'choice' || node.type === 'branch' ? node.options : []);
+      (children || []).forEach((child) => {
+        edges.push({ from: node.path, to: child.path, direction: node.type === 'choice' || node.type === 'branch' ? 'fork' : 'down' });
+        visit(child, depth + 1, node.type === 'choice' || node.type === 'branch' ? lane + 1 : lane);
+      });
+    }
+    visit(root, 0, 0);
+    return { root, nodes, edges, byPath, orientation: 'vertical', forkDirection: 'horizontal', definition: definition.join('\n') };
+  }
+
+  function createSelectionState(initial = {}) {
+    const input = initial && typeof initial === 'object' ? (initial.selections || initial.choices || initial) : {};
+    const selections = {};
+    Object.keys(input || {}).forEach((path) => {
+      const index = Number(input[path]);
+      if (Number.isInteger(index) && index >= 0) selections[path] = index;
+    });
+    return { selections };
+  }
+
+  function selectOption(state, path, index) {
+    if (!state || typeof state !== 'object') throw new TypeError('selection state is required');
+    const number = Number(index);
+    if (!Number.isInteger(number) || number < 0) throw new TypeError('selection index must be non-negative');
+    if (!state.selections || typeof state.selections !== 'object') state.selections = {};
+    state.selections[String(path)] = number;
+    return state;
+  }
+
+  function serializeSelection(state) {
+    return JSON.stringify({ selections: { ...((state && state.selections) || {}) } });
+  }
+
+  function deserializeSelection(value) {
+    if (typeof value !== 'string') return createSelectionState(value);
+    try { return createSelectionState(JSON.parse(value)); } catch (_) { return createSelectionState(); }
+  }
+
+  function resolveSelection(astOrSource, state = {}) {
+    const ast = asAst(astOrSource);
+    const selections = state.selections || state.choices || state;
+    function visit(node, path) {
+      if (!node) return '';
+      if (node.type === 'text') return String(node.value ?? '');
+      if (node.type === 'token') return serialize(node);
+      if (node.type === 'sequence') return (node.children || []).map((child, index) => visit(child, nodePath(path, child, index))).join('');
+      if (node.type === 'choice' || node.type === 'branch') {
+        const rawIndex = Number(selections && selections[path]);
+        const index = Number.isInteger(rawIndex) && rawIndex >= 0 && rawIndex < node.options.length ? rawIndex : 0;
+        return visit(node.options[index], path + '/option:' + index);
+      }
+      return '';
+    }
+    return visit(ast, 'root');
+  }
+
+  function sentenceOptions(sentence, extra = {}) {
+    if (typeof sentence === 'string') {
+      return { ...extra, source: sentence };
+    }
+    if (!sentence || typeof sentence !== 'object') return { ...extra };
+    const source = sentence.source ?? sentence.full ?? sentence.fullSentence
+      ?? sentence.original ?? sentence.english ?? sentence.text ?? '';
+    const translation = sentence.translation ?? sentence.translated
+      ?? sentence.chinese ?? sentence.target ?? '';
+    return { ...sentence, ...extra, source, translation };
+  }
+
+  function createGraph(container, sentenceOrOptions = {}, extraOptions = {}) {
+    if (!container || typeof container.replaceChildren !== 'function') {
+      throw new TypeError('flow container must be a DOM element');
+    }
+    externalScrollCleanupByContainer.get(container)?.();
+    const requestedOptions = arguments.length > 2
+      ? sentenceOptions(sentenceOrOptions, extraOptions)
+      : sentenceOptions(sentenceOrOptions);
+    const rememberedViewState = viewStateByContainer.get(container) || {};
+    const initialOptions = { mode: loadLanguageMode(), ...rememberedViewState, ...requestedOptions };
+    // The container's owner document is the visible page realm. In a
+    // userscript, host.document may point at a sandbox/alternate realm.
+    const documentLike = container.ownerDocument || host.document;
+    // A review pop-out is rendered into an about:blank document while this
+    // module itself was loaded in the parent userscript realm. Allow callers
+    // to provide the owning Window so sizing/timers/ResizeObserver use the
+    // child viewport rather than the parent page viewport.
+    const viewportHost = initialOptions.window || documentLike?.defaultView || host;
+    let model = null;
+    let selectedPath = null;
+    let selectedPaths = [];
+    let currentEntryPaths = [];
+    // Rendered nodes are indexed by their language-local flow path. Current
+    // row changes then update only the previous and next leaf classes instead
+    // of scanning the entire SVG tree for every highlight.
+    let pathNodeIndex = new Map();
+    let currentEntryNodes = new Set();
+    let currentEntryRootNodes = new Set();
+    let destroyed = false;
+    let panCleanup = () => {};
+    let panSuppressedTarget = null;
+    let activeRoot = null;
+    let activeOverlay = null;
+    let activeLanguageControlsHost = null;
+    let activeNavigationControlsHost = null;
+    let activeLanguageControls = [];
+    let activeNavigationControls = [];
+    let activeGraph = null;
+    let activeTemplateHint = null;
+    let templateHintTimer = null;
+    let templateHoverTimer = null;
+    let hoveredTemplateNode = null;
+    let activeZoomSlider = null;
+    let zoomControlsCleanup = () => {};
+    let cameraFrame = null;
+    let cameraAnimation = null;
+    let pendingCameraPaint = null;
+    let activeZoomOutput = null;
+    let currentOptions = { ...initialOptions };
+    let currentZoom = initialOptions.initialized === true && Number.isFinite(Number(initialOptions.zoom))
+      ? Math.max(50, Math.min(150, Number(initialOptions.zoom))) : snapZoom(initialOptions.zoom ?? 100);
+    let viewInitialized = initialOptions.initialized === true;
+    let userMoved = initialOptions.userMoved === true;
+    let sceneIdentity = rememberedViewState.sceneIdentity ?? null;
+    // A resize fit is keyed to the actual viewport width.  Keeping the last
+    // width here prevents ResizeObserver feedback (fit changes SVG dimensions,
+    // which must not schedule another fit at the same width).
+    let lastMeasuredWidth = Number.isFinite(Number(initialOptions.lastMeasuredWidth))
+      ? Number(initialOptions.lastMeasuredWidth) : 0;
+    let resizeObserver = null;
+    let storedScrollLeft = Number.isFinite(Number(initialOptions.scrollLeft)) ? Number(initialOptions.scrollLeft) : 0;
+    let storedScrollTop = Number.isFinite(Number(initialOptions.scrollTop)) ? Number(initialOptions.scrollTop) : 0;
+    let verticalSceneOffset = Number.isFinite(Number(initialOptions.sceneOffsetY)) ? Number(initialOptions.sceneOffsetY) : null;
+    let storedExternalScrollTop = Number.isFinite(Number(initialOptions.externalScrollTop)) ? Number(initialOptions.externalScrollTop) : 0;
+    let lastLanguage = initialOptions.targetLanguage === 'chinese'
+      ? 'chinese'
+      : (normalizeLanguageMode(initialOptions.mode) === 'chinese' ? 'chinese' : 'english');
+    const onSelect = typeof initialOptions.onSelect === 'function'
+      ? initialOptions.onSelect
+      : (typeof initialOptions.onSelectNode === 'function' ? initialOptions.onSelectNode : () => {});
+
+    const cameraNow = () => viewportHost.performance?.now?.() ?? Date.now();
+    const reducedCameraMotion = () => documentLike.hidden === true
+      || currentOptions.motionDuration === 0
+      || viewportHost.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
+    const easeCamera = t => 1 - Math.pow(1 - t, 3);
+
+    function cancelCamera() {
+      if (cameraFrame !== null) viewportHost.cancelAnimationFrame?.(cameraFrame);
+      cameraFrame = null;
+      pendingCameraPaint = null;
+      const interrupted = cameraAnimation;
+      cameraAnimation = null;
+      interrupted?.finish?.(false);
+    }
+
+    function paintCameraFrame(timestamp) {
+      cameraFrame = null;
+      if (destroyed || documentLike.hidden === true) { cancelCamera(); return; }
+      const pending = pendingCameraPaint;
+      pendingCameraPaint = null;
+      if (pending) pending();
+      const animation = cameraAnimation;
+      if (!animation) return;
+      const elapsed = Math.max(0, (Number.isFinite(timestamp) ? timestamp : cameraNow()) - animation.started);
+      const progress = Math.min(1, elapsed / animation.duration);
+      animation.paint(progress);
+      if (cameraAnimation !== animation) return;
+      if (progress >= 1) {
+        cameraAnimation = null;
+        animation.finish?.(true);
+      } else cameraFrame = viewportHost.requestAnimationFrame(paintCameraFrame);
+    }
+
+    function queueCameraPaint(paint) {
+      pendingCameraPaint = paint;
+      if (cameraFrame !== null) return;
+      if (typeof viewportHost.requestAnimationFrame === 'function' && documentLike.hidden !== true) {
+        cameraFrame = viewportHost.requestAnimationFrame(paintCameraFrame);
+      } else { pendingCameraPaint = null; paint(); }
+    }
+
+    function flushCameraPaint() {
+      if (cameraFrame !== null) viewportHost.cancelAnimationFrame?.(cameraFrame);
+      cameraFrame = null;
+      const pending = pendingCameraPaint;
+      pendingCameraPaint = null;
+      pending?.();
+    }
+
+    function animateCamera(duration, paint, finish) {
+      cancelCamera();
+      if (Number.isFinite(currentOptions.motionDuration)) duration = currentOptions.motionDuration;
+      if (reducedCameraMotion() || typeof viewportHost.requestAnimationFrame !== 'function') {
+        paint(1); finish?.(true); return;
+      }
+      cameraAnimation = { duration, paint, finish, started: cameraNow() };
+      cameraFrame = viewportHost.requestAnimationFrame(paintCameraFrame);
+    }
+
+    const onCameraVisibility = () => { if (documentLike.hidden === true) cancelCamera(); };
+    documentLike.addEventListener?.('visibilitychange', onCameraVisibility);
+
+    const removeOwnedNode = (parent, node) => {
+      if (!parent || node?.parentNode !== parent) return;
+      if (typeof node.remove === 'function') node.remove();
+      else if (Array.isArray(parent.children)) parent.replaceChildren(...parent.children.filter(child => child !== node));
+    };
+
+    if (documentLike && !documentLike.getElementById?.('sorcery-paratranz-flow-style')) {
+      const style = documentLike.createElement('style');
+      style.id = 'sorcery-paratranz-flow-style';
+      style.textContent = `
+        .pt-flow-graph{--pt-flow-bg:#f7f9f8;--pt-flow-fg:#17211d;--pt-flow-muted:#66736d;--pt-flow-border:#8a9690;--pt-flow-card:#fff;--pt-flow-accent:#167d75;--pt-flow-junction:#17211d;box-sizing:border-box;overflow:hidden;position:relative;width:100%;height:100%;min-height:180px;background:var(--pt-flow-bg);color:var(--pt-flow-fg);font:13px/1.35 "IBM Plex Mono","Noto Sans SC","Consolas",monospace;color-scheme:light}
+        .pt-flow-graph[data-theme="dark"]{--pt-flow-bg:#101722;--pt-flow-fg:#e8edf5;--pt-flow-muted:#9eafd0;--pt-flow-border:#4b5c78;--pt-flow-card:#182237;--pt-flow-accent:#65c7bd;--pt-flow-junction:#e8edf5;color-scheme:dark}
+        .pt-flow-graph[data-theme="auto"]{color-scheme:light}@media(prefers-color-scheme:dark){.pt-flow-graph[data-theme="auto"]{--pt-flow-bg:#101722;--pt-flow-fg:#e8edf5;--pt-flow-muted:#9eafd0;--pt-flow-border:#4b5c78;--pt-flow-card:#182237;--pt-flow-accent:#65c7bd;color-scheme:dark}}
+        .pt-flow-graph{transition:background-color var(--pt-motion-fast,90ms) ease-out,box-shadow var(--pt-motion-fast,90ms) ease-out}.pt-flow-graph.is-panning{background-color:color-mix(in srgb,var(--pt-flow-bg) 97%,var(--pt-flow-accent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pt-flow-accent) 18%,transparent)}@media(prefers-reduced-motion:reduce){.pt-flow-graph{transition:none}}
+        .pt-flow-node{cursor:default}
+        .pt-flow-graph{--pt-flow-node-base:84%;--pt-flow-node-hover:77%;--pt-flow-node-current:64%;--pt-flow-shadow-alpha:44%;--pt-flow-shadow-current:58%}
+        .pt-flow-graph[data-theme="dark"]{--pt-flow-node-base:76%;--pt-flow-node-hover:68%;--pt-flow-node-current:54%;--pt-flow-shadow-alpha:60%;--pt-flow-shadow-current:72%}
+        @media(prefers-color-scheme:dark){.pt-flow-graph[data-theme="auto"]{--pt-flow-node-base:76%;--pt-flow-node-hover:68%;--pt-flow-node-current:54%;--pt-flow-shadow-alpha:60%;--pt-flow-shadow-current:72%}}
+        .flow-language-tree.is-current-template>.flow-language-label{fill:var(--pt-flow-accent);font-weight:700;text-decoration:underline}
+        .flow-language-tree.is-current-entry-root>.flow-language-label{fill:var(--pt-flow-accent);font-weight:700}
+        .pt-flow-empty{color:var(--pt-flow-muted);padding:20px}
+        .pt-flow-viewport{position:absolute;inset:0;box-sizing:border-box;overflow:auto;min-height:180px;padding:12px;cursor:grab;user-select:none;-webkit-user-select:none}
+        .pt-flow-overlay{position:absolute;z-index:4;inset:0;pointer-events:none}.pt-flow-overlay>*{pointer-events:auto}
+        .pt-flow-graph[data-external-vertical-scroll="true"]{min-height:var(--pt-flow-scene-height,0px);overflow:visible}.pt-flow-graph[data-external-vertical-scroll="true"] .pt-flow-viewport{position:relative;inset:auto;height:100%;min-height:0;overflow-x:auto;overflow-y:visible;padding-top:0;padding-bottom:0}
+        .pt-flow-controls{position:absolute;top:4px;right:4px;display:flex;width:max-content;gap:2px;padding:2px;border:1px solid var(--pt-flow-border);border-radius:5px;background:color-mix(in srgb,var(--pt-flow-bg) 92%,transparent);box-shadow:0 1px 4px #17211d18}
+        .pt-flow-control{box-sizing:border-box;min-width:27px;height:24px;padding:1px 6px;border:0;border-radius:3px;background:transparent;color:var(--pt-flow-fg);font:inherit;line-height:20px;cursor:pointer}.pt-flow-control:hover{background:color-mix(in srgb,var(--pt-flow-accent) 12%,transparent)}.pt-flow-control[aria-pressed="true"]{background:var(--pt-flow-accent);color:#fff}.pt-flow-recenter{width:24px;padding:0;font:16px/20px sans-serif}
+        .pt-flow-zoom{position:absolute;left:50%;bottom:4px;display:flex;align-items:center;width:max-content;max-width:calc(100% - 8px);gap:2px;padding:3px 5px;border:1px solid transparent;border-radius:999px;background:color-mix(in srgb,var(--pt-flow-card) 92%,transparent);box-shadow:0 5px 18px #17211d18;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transform:translateX(-50%)}.pt-flow-zoom>.pt-flow-control{border-radius:999px;min-width:24px;padding:1px 4px}.pt-flow-zoom [data-flow-zoom-value]{min-width:38px;font-variant-numeric:tabular-nums}.pt-flow-zoom-selector{position:relative;display:flex;align-items:center;padding:6px;margin:-6px}.pt-flow-zoom-drawer{position:absolute;bottom:calc(100% - 6px);left:-20px;box-sizing:border-box;width:144px;padding:0 2px 8px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(4px);transition:opacity var(--pt-motion-fast,120ms) var(--pt-motion-ease,ease),transform var(--pt-motion-fast,120ms) var(--pt-motion-ease,ease),visibility 0s var(--pt-motion-fast,120ms)}.pt-flow-zoom-selector.is-open .pt-flow-zoom-drawer{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition-delay:0s}.pt-flow-zoom-selector.is-immediate-close .pt-flow-zoom-drawer{transition:none}.pt-flow-zoom [data-flow-zoom]{box-sizing:border-box;display:block;width:140px;margin:0;padding:7px;border:1px solid var(--pt-flow-border);border-radius:5px;background:var(--pt-flow-card);accent-color:var(--pt-flow-accent)}.pt-flow-control,.pt-flow-recenter{transition:background-color var(--pt-motion-fast,120ms) var(--pt-motion-ease,ease),color var(--pt-motion-fast,120ms) var(--pt-motion-ease,ease),border-color var(--pt-motion-fast,120ms) var(--pt-motion-ease,ease),opacity var(--pt-motion-fast,120ms) var(--pt-motion-ease,ease)}@media(prefers-reduced-motion:reduce){.pt-flow-zoom-drawer,.pt-flow-control,.pt-flow-recenter{transition:none}}
+        .pt-flow-template-hint{position:fixed;z-index:2147483000;box-sizing:border-box;max-width:min(440px,calc(100vw - 24px));padding:6px 12px;border:1px solid var(--pt-flow-template-color,var(--pt-flow-accent,#167d75));border-radius:999px;background:color-mix(in srgb,var(--pt-flow-card,#fff) 94%,var(--pt-flow-template-color,var(--pt-flow-accent,#167d75)));color:var(--pt-flow-fg,#17211d);font:600 11px/1.25 "IBM Plex Mono","Noto Sans SC",monospace;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;pointer-events:none;opacity:0;transform:translate(-50%,-100%) scale(.92)}.pt-flow-template-hint.is-visible{animation:pt-flow-template-hint 1.45s cubic-bezier(.2,.8,.2,1) forwards}@keyframes pt-flow-template-hint{0%{opacity:0;transform:translate(-50%,-82%) scale(.9)}14%,76%{opacity:1;transform:translate(-50%,-100%) scale(1)}100%{opacity:0;transform:translate(-50%,-112%) scale(.98)}}
+        .flow-graph-svg{display:block;width:var(--pt-flow-scene-width,100%);height:auto;margin:0 auto;overflow:visible}
+        .flow-language-label{fill:var(--pt-flow-muted);font:600 12px "Noto Sans SC",sans-serif;letter-spacing:.08em}
+        .flow-graph-svg .edgePath{fill:none;stroke:var(--pt-flow-border);stroke-width:1.1;opacity:.55;stroke-linecap:round;stroke-linejoin:round;shape-rendering:geometricPrecision}
+        .flow-graph-svg .node rect{fill:var(--pt-flow-card);stroke:none;stroke-width:0;rx:7}
+        .flow-graph-svg .node{--pt-flow-node-shadow-color:var(--pt-flow-template-color,var(--pt-flow-accent))}
+        .flow-graph-svg .node[data-flow-child-template]{--pt-flow-node-shadow-color:var(--pt-flow-child-color)}
+        .flow-graph-svg .node>rect:first-child{filter:drop-shadow(0 2px 3px #17211d0d);transition:fill var(--pt-motion-fast,140ms) ease-out,filter var(--pt-motion-fast,140ms) ease-out}
+        .flow-graph-svg .node[data-flow-template]>rect:first-child{fill:color-mix(in srgb,var(--pt-flow-card) var(--pt-flow-node-base),var(--pt-flow-template-color));filter:drop-shadow(0 3px 6px color-mix(in srgb,var(--pt-flow-node-shadow-color) var(--pt-flow-shadow-alpha),transparent))}
+        .flow-graph-svg .node.is-hovered:not(.is-current-entry)>rect:first-child{fill:color-mix(in srgb,var(--pt-flow-card) var(--pt-flow-node-hover),var(--pt-flow-template-color,var(--pt-flow-accent)));filter:drop-shadow(0 3px 7px color-mix(in srgb,var(--pt-flow-node-shadow-color) var(--pt-flow-shadow-current),transparent))}
+        .flow-graph-svg .node.is-current-entry>rect:first-child{fill:color-mix(in srgb,var(--pt-flow-card) var(--pt-flow-node-current),var(--pt-flow-template-color,var(--pt-flow-accent)));filter:var(--pt-current-glow,drop-shadow(0 0 8px color-mix(in srgb,var(--pt-flow-node-shadow-color) var(--pt-current-strength,58%),transparent)))}
+        .flow-graph-svg .node.is-current-entry .nodeLabel{font-weight:var(--pt-current-weight,700)}
+        .flow-empty-branch{fill:var(--pt-flow-muted);font:12px sans-serif;pointer-events:none}
+        .flow-slot-number{fill:var(--pt-flow-muted);font:10px sans-serif;pointer-events:none}
+        .flow-graph-svg .nodeLabel{fill:var(--pt-flow-fg);font:var(--pt-flow-font,13px) "IBM Plex Mono","Noto Sans SC","Consolas",monospace;pointer-events:none}
+        .flow-graph-svg .edgePaths{pointer-events:none}
+        .flow-graph-svg .junction{fill:var(--pt-flow-border);stroke:none;opacity:.3;pointer-events:none;transition:opacity var(--pt-motion-fast,140ms) ease-out;vector-effect:non-scaling-stroke}
+        .flow-graph-svg .junction.is-emphasized{opacity:.85}
+        @media(prefers-reduced-motion:reduce){.flow-graph-svg .node>rect:first-child,.flow-graph-svg .junction{transition:none}}
+      `;
+      documentLike.head?.append(style);
+    }
+
+    function findPathNode(path) {
+      const value = String(path);
+      const match = /^(english|chinese):(.*)$/.exec(value);
+      const language = match?.[1] || '';
+      const rawPath = match?.[2] || value;
+      const indexed = pathNodeIndex.get(language ? `${language}:${rawPath}` : value);
+      if (indexed) return indexed;
+      if (rawPath === 'root') {
+        if (!language) return activeGraph || container.querySelector('.pt-flow-graph');
+        return pathNodeIndex.get(`${language}:root`) || activeGraph || container.querySelector('.pt-flow-graph');
+      }
+      // Keep a DOM fallback for callers that provide legacy paths or for a
+      // partially rendered test/document implementation.
+      return Array.from(container.querySelectorAll('.pt-flow-node')).find(node => (
+        (!language || node.dataset?.flowLanguage === language)
+        && (node.dataset?.flowPath === rawPath || node.dataset?.chinesePath === rawPath)
+      )) || null;
+    }
+
+    function applyHighlights(paths, options = {}) {
+      // Observation has no persistent selection layer. The ParaTranz entry is
+      // the only strong highlight; explicit callers may still request focus.
+      const targets = (Array.isArray(paths) ? paths : [paths]).filter(Boolean).map(findPathNode).filter(Boolean);
+      if (options.focus === true && targets.length === 1) targets[0].scrollIntoView?.({ block: 'center', inline: 'center' });
+      return targets;
+    }
+
+    function applyCurrentEntry(paths) {
+      currentEntryNodes.forEach(node => node.classList.remove('is-current-entry'));
+      currentEntryRootNodes.forEach(node => node.classList.remove('is-current-entry-root'));
+      currentEntryNodes.clear();
+      currentEntryRootNodes.clear();
+      currentEntryPaths = [...new Set((Array.isArray(paths) ? paths : [paths]).filter(Boolean))];
+      const matches = currentEntryPaths.map(path => ({ path, target: findPathNode(path) })).filter(item => item.target);
+      matches.forEach(({ path, target }) => {
+        if (String(path).replace(/^(?:english|chinese):/, '') === 'root') {
+          target.classList.add('is-current-entry-root');
+          currentEntryRootNodes.add(target);
+        } else {
+          target.classList.add('is-current-entry');
+          currentEntryNodes.add(target);
+        }
+      });
+      return matches.map(item => item.target);
+    }
+
+    function select(path, target, options = {}) {
+      if (!path) return;
+      const language = options.language;
+      if (language === 'english' || language === 'chinese') lastLanguage = language;
+      applyHighlights([path], { focus: options.focus === true });
+      
+      const english = language === 'chinese' ? null : model?.languageLeaves?.english.find((item) => item.path === path);
+      const chinese = language === 'english' ? null : model?.languageLeaves?.chinese.find((item) => item.path === path);
+      const entry = english || chinese ? { english: english || null, chinese: chinese || null, language: language || lastLanguage } : null;
+      rememberViewState();
+      if (options.notify !== false) onSelect(path, entry || null);
+    }
+
+    function consumePanSuppressedClick(target) {
+      if (!panSuppressedTarget) return false;
+      const suppressed = panSuppressedTarget === target;
+      panSuppressedTarget = null;
+      return suppressed;
+    }
+
+    function closestFlowNode(target) {
+      if (!target) return null;
+      const closest = target.closest?.('.pt-flow-node');
+      if (closest) return closest;
+      let current = target;
+      while (current) {
+        if (current.classList?.contains?.('pt-flow-node')) return current;
+        current = current.parentNode || null;
+      }
+      return null;
+    }
+
+    function flowBounds(language) {
+      if (!activeRoot) return null;
+      const prefix = language === 'chinese' ? 'chinese' : 'english';
+      const bounds = {
+        left: Number(activeRoot.dataset[`${prefix}Left`]),
+        right: Number(activeRoot.dataset[`${prefix}Right`]),
+        top: Number(activeRoot.dataset[`${prefix}Top`]),
+        bottom: Number(activeRoot.dataset[`${prefix}Bottom`]),
+      };
+      return Object.values(bounds).every(Number.isFinite) ? bounds : null;
+    }
+
+    function centerLanguage(language = lastLanguage, userInitiated = false, allowFit = false) {
+      if (!activeRoot) return null;
+      const mode = model?.mode || normalizeLanguageMode(currentOptions.mode);
+      const target = mode === 'bilingual' ? 'bilingual' : mode;
+      const bounds = target === 'bilingual'
+        ? (() => {
+          const english = flowBounds('english');
+          const chinese = flowBounds('chinese');
+          return english && chinese ? {
+            left: Math.min(english.left, chinese.left),
+            right: Math.max(english.right, chinese.right),
+            top: Math.min(english.top, chinese.top),
+            bottom: Math.max(english.bottom, chinese.bottom),
+          } : null;
+        })()
+        : flowBounds(target);
+      if (!bounds) return null;
+      cancelCamera();
+      if (userInitiated) {
+        const anchor = captureCameraAnchor();
+        if (anchor) {
+          const startZoom = currentZoom;
+          const targetX = (bounds.left + bounds.right) / 2;
+          const targetY = (bounds.top + bounds.bottom) / 2;
+          const distance = Math.hypot(targetX - anchor.worldX, targetY - anchor.worldY)
+            * (Number(activeRoot.dataset.flowScale) || startZoom / 100) * Math.max(1, 100 / startZoom);
+          if (target !== 'bilingual') lastLanguage = target;
+          activeRoot.dataset.centerTarget = target;
+          viewInitialized = true;
+          userMoved = true;
+          animateCamera(300, progress => {
+            const u = progress - 1;
+            // A restrained back ease: at most 1.5 screen pixels past center.
+            const flight = Math.min(1 + 1.5 / Math.max(1, distance), 1 + 1.3 * u * u * u + .3 * u * u);
+            applyZoom(startZoom + (100 - startZoom) * easeCamera(progress), activeRoot, true, true, false, {
+              continuous: true,
+              anchor: { x: anchor.x, y: anchor.y, worldX: anchor.worldX + (targetX - anchor.worldX) * flight, worldY: anchor.worldY + (targetY - anchor.worldY) * flight },
+            });
+          });
+          return { language: target, zoom: 100, x: activeRoot.scrollLeft, y: activeRoot.scrollTop };
+        }
+        applyZoom(100, activeRoot, true, true);
+      }
+      if (allowFit) fitToViewport({ onlyIfUnmoved: false, bounds, target });
+      const scale = Number(activeRoot.dataset.flowScale) || currentZoom / 100;
+      const x = (bounds.left + bounds.right) / 2 * scale;
+      const y = (bounds.top + bounds.bottom) / 2 * scale;
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+      if (target !== 'bilingual') lastLanguage = target;
+      activeRoot.dataset.centerTarget = target;
+      activeRoot.scrollLeft = Math.max(0, x - (Number(activeRoot.clientWidth) || 0) / 2);
+      activeRoot.scrollTop = currentOptions.externalVerticalScroll === true
+        ? 0 : Math.max(0, y - (Number(activeRoot.clientHeight) || 0) / 2);
+      viewInitialized = true;
+      // An explicit recenter is still a user-owned viewport decision. Keep
+      // that interaction marker so later resize/rerender work cannot treat the
+      // view as untouched and silently apply another auto-fit.
+      userMoved = userInitiated === true;
+      rememberViewState(activeRoot);
+      return { language: target, x: activeRoot.scrollLeft, y: activeRoot.scrollTop };
+    }
+
+    /**
+     * Fit width while preserving the horizontal world center and scroll Y.
+     *
+     * `flowSceneWidth` includes the intentionally large panning margins around
+     * the tree.  The fit target is therefore the actual node bounds, converted
+     * through the SVG/base scene scale, rather than the SVG document width.
+     * Automatic zoom is clamped to 75..100%.
+     * With external vertical scrolling the body remains the sole vertical
+     * scroll owner; only horizontal centering is applied here.
+     */
+    function fitToViewport(options = {}) {
+      if (!activeRoot || destroyed) return null;
+      if (options.onlyIfUnmoved === true && userMoved) return null;
+      cancelCamera();
+      const mode = model?.mode || normalizeLanguageMode(currentOptions.mode);
+      const target = options.target || (mode === 'bilingual' ? 'bilingual' : mode);
+      const bounds = options.bounds || (target === 'bilingual'
+        ? (() => {
+          const english = flowBounds('english');
+          const chinese = flowBounds('chinese');
+          return english && chinese ? {
+            left: Math.min(english.left, chinese.left),
+            right: Math.max(english.right, chinese.right),
+            top: Math.min(english.top, chinese.top),
+            bottom: Math.max(english.bottom, chinese.bottom),
+          } : null;
+        })()
+        : flowBounds(target));
+      const viewportWidth = Number(activeRoot.clientWidth) || 0;
+      const boundsWidth = Number(bounds?.right) - Number(bounds?.left);
+      const svg = activeRoot.querySelector?.('.flow-graph-svg');
+      const sceneWidth = Number(svg?.dataset?.flowSceneWidth);
+      if (!bounds || !(viewportWidth > 0) || !(boundsWidth > 0) || !(sceneWidth > 0) || !svg) return null;
+
+      // Recompute the base width for this viewport.  A compact scene may have
+      // been first rendered while hidden (clientWidth=0); retaining that old
+      // base would make the later visible fit use the wrong coordinate scale.
+      const baseWidth = Math.max(sceneWidth, viewportWidth);
+      const worldScaleAt100 = baseWidth / sceneWidth;
+      const rawZoom = viewportWidth / (boundsWidth * worldScaleAt100) * 100;
+      const minimumZoom = options.minimumZoom === 50 ? 50 : 75;
+      const fittedZoom = Math.max(minimumZoom, Math.min(100, Math.floor(rawZoom)));
+      viewInitialized = true;
+      // Auto-fit is not a user interaction.  Preserve a caller's interaction
+      // marker when fitToViewport is explicitly asked to be conservative.
+      if (options.preserveUserMoved !== true) userMoved = options.userInitiated === true;
+      lastMeasuredWidth = viewportWidth;
+      if (options.userInitiated === true) {
+        const startZoom = currentZoom;
+        const startBaseWidth = Number(svg.dataset.flowBaseWidth) || sceneWidth;
+        const anchor = captureCameraAnchor();
+        // Fit keeps the vertical scene baseline in place, while its horizontal
+        // anchor remains the current visible world center. It is not recenter.
+        if (anchor) { anchor.worldY = 0; anchor.y = svg.getBoundingClientRect().top; }
+        const paintFit = progress => {
+          const eased = easeCamera(progress);
+          svg.dataset.flowBaseWidth = String(startBaseWidth + (baseWidth - startBaseWidth) * eased);
+          applyZoom(startZoom + (fittedZoom - startZoom) * eased, activeRoot, false, true, true, { anchor, continuous: true });
+        };
+        if (startZoom !== fittedZoom || startBaseWidth !== baseWidth) animateCamera(240, paintFit);
+        else paintFit(1);
+      } else {
+        svg.dataset.flowBaseWidth = String(baseWidth);
+        applyZoom(fittedZoom, activeRoot, false, true, true);
+      }
+      rememberViewState(activeRoot);
+      return { language: target, zoom: fittedZoom, x: activeRoot.scrollLeft, y: activeRoot.scrollTop };
+    }
+
+    function followCurrent(paths, options = {}) {
+      if (!activeRoot || destroyed) return false;
+      const targets = [...new Set((paths || []).map(findPathNode).filter(Boolean))];
+      if (!targets.length) return false;
+      cancelCamera();
+      if (options.adjustZoom === true) fitToViewport({ minimumZoom: 50 });
+      const scroll = currentOptions.externalScrollElement;
+      let frame = cameraViewportRect(activeRoot);
+      if (!frame) return false;
+      // If the whole graph is outside the visible browser/scroll-owner frame,
+      // bring it back before measuring the target. This handles both directions
+      // and avoids using document.body's content-sized rect as the camera.
+      if (scroll) {
+        const graph = activeRoot.getBoundingClientRect?.();
+        if (graph) {
+          if (graph.bottom <= frame.top) scroll.scrollTop += graph.bottom - frame.bottom;
+          else if (graph.top >= frame.bottom) scroll.scrollTop += graph.top - frame.top;
+          frame = cameraViewportRect(activeRoot);
+        }
+      }
+      const svg = activeRoot.querySelector('.flow-graph-svg');
+      const svgRect = svg?.getBoundingClientRect?.();
+      const boxes = targets.map(node => node.getBoundingClientRect?.()).filter(Boolean);
+      const scale = Number(activeRoot.dataset.flowScale) || currentZoom / 100;
+      if (!frame || !svgRect || !(frame.bottom > frame.top) || boxes.length !== targets.length || !(scale > 0)) return false;
+      const x = (frame.left + frame.right) / 2;
+      const y = (frame.top + frame.bottom) / 2;
+      const worldX = ((Math.min(...boxes.map(b => b.left)) + Math.max(...boxes.map(b => b.right))) / 2 - svgRect.left) / scale;
+      const worldY = ((Math.min(...boxes.map(b => b.top)) + Math.max(...boxes.map(b => b.bottom))) / 2 - svgRect.top) / scale;
+      const startX = (x - svgRect.left) / scale;
+      const startY = (y - svgRect.top) / scale;
+      const zoom = currentZoom;
+      const paint = progress => applyZoom(zoom, activeRoot, false, true, false, { continuous: true, anchor: {
+        x, y, worldX: startX + (worldX - startX) * easeCamera(progress),
+        worldY: startY + (worldY - startY) * easeCamera(progress),
+      } });
+      if (options.duration > 0) animateCamera(options.duration, paint);
+      else paint(1);
+      userMoved = true;
+      return true;
+    }
+
+    function getState() {
+      const state = {
+        mode: model?.mode || normalizeLanguageMode(currentOptions.mode),
+        zoom: currentZoom,
+        targetLanguage: lastLanguage,
+        initialized: viewInitialized,
+        userMoved,
+      };
+      if (currentOptions.externalVerticalScroll === true || currentOptions.externalScrollElement) {
+        const left = Number(activeRoot?.scrollLeft);
+        const externalTop = Number(currentOptions.externalScrollElement?.scrollTop);
+        state.scrollLeft = Number.isFinite(left) ? left : storedScrollLeft;
+        state.externalScrollTop = Number.isFinite(externalTop) ? externalTop : storedExternalScrollTop;
+        if (verticalSceneOffset !== null) state.sceneOffsetY = verticalSceneOffset;
+      }
+      return state;
+    }
+
+    function rememberViewState(root = activeRoot) {
+      if (root) {
+        const left = Number(root.scrollLeft);
+        const top = Number(root.scrollTop);
+        if (Number.isFinite(left)) storedScrollLeft = left;
+        if (Number.isFinite(top)) storedScrollTop = top;
+      }
+      const externalTop = Number(currentOptions.externalScrollElement?.scrollTop);
+      if (Number.isFinite(externalTop)) storedExternalScrollTop = externalTop;
+      viewStateByContainer.set(container, {
+        ...getState(), scrollLeft: storedScrollLeft, scrollTop: storedScrollTop,
+        externalScrollTop: storedExternalScrollTop, sceneIdentity,
+        lastMeasuredWidth,
+      });
+    }
+
+    function setState(state = {}) {
+      cancelCamera();
+      if (Number.isFinite(Number(state.sceneOffsetY))) verticalSceneOffset = Number(state.sceneOffsetY);
+      if (state.mode !== undefined) currentOptions.mode = normalizeLanguageMode(state.mode);
+      if (state.targetLanguage === 'english' || state.targetLanguage === 'chinese') lastLanguage = state.targetLanguage;
+      if (state.zoom !== undefined) currentZoom = Number.isFinite(Number(state.zoom))
+        ? Math.max(50, Math.min(150, Number(state.zoom))) : 100;
+      if (state.initialized !== undefined) viewInitialized = state.initialized === true;
+      if (state.userMoved !== undefined) userMoved = state.userMoved === true;
+      if (Number.isFinite(Number(state.scrollLeft))) {
+        storedScrollLeft = Number(state.scrollLeft);
+        if (activeRoot) activeRoot.scrollLeft = storedScrollLeft;
+      }
+      if (Number.isFinite(Number(state.scrollTop))) {
+        storedScrollTop = Number(state.scrollTop);
+        if (activeRoot && currentOptions.externalVerticalScroll !== true) activeRoot.scrollTop = storedScrollTop;
+      }
+      if (Number.isFinite(Number(state.externalScrollTop))) {
+        storedExternalScrollTop = Number(state.externalScrollTop);
+        if (currentOptions.externalScrollElement) currentOptions.externalScrollElement.scrollTop = storedExternalScrollTop;
+      }
+      render(currentOptions);
+      return getState();
+    }
+
+    function setMode(mode) {
+      cancelCamera();
+      const normalized = normalizeLanguageMode(mode);
+      const changed = normalized !== currentOptions.mode;
+      if (normalized !== 'bilingual') lastLanguage = normalized;
+      currentOptions = { ...currentOptions, mode: normalized };
+      saveLanguageMode(normalized);
+      render(currentOptions);
+      currentOptions.onModeChange?.(normalized, controller);
+      if (changed && !viewportHost.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
+        activeRoot?.querySelector?.('.flow-graph-svg')?.animate?.(
+          [{ opacity: .65 }, { opacity: 1 }],
+          { duration: 120, easing: 'cubic-bezier(.2,.8,.2,1)' },
+        );
+      }
+      return normalized;
+    }
+
+  function rootIdentity(options = {}) {
+    const explicit = options.rootIdentity ?? options.sentenceRootIdentity;
+    if (explicit != null && explicit !== '') return String(explicit);
+    const root = options.row || options.root || options.sentenceRoot;
+    const { physical, key, index, id } = rowIdentity(root && typeof root === 'object' ? root : options);
+    return physical || key || index !== null || id ? compositeKey(physical, key, index, id) : '';
+  }
+
+  // Identity deliberately excludes the translated Chinese text. Translation
+  // hydration must update highlights/content in place, not reset the user's
+  // viewport. The English/source serialization is canonical for the scene;
+  // the exact root row identity separates duplicate English sentences.
+  function modelSceneIdentity(value, options = {}) {
+    const explicit = options.sentenceIdentity;
+    const english = value?.english ? serialize(value.english) : '';
+    const root = explicit == null || explicit === '' ? rootIdentity(options) : String(explicit);
+    // Keep a useful discriminator even for synthetic callers that omit row
+    // metadata; the canonical English text remains the primary identity.
+    return compositeKey(root || String(options.kind || ''), english);
+  }
+
+  // A rebuilt sentence owns the viewport.  Row identity belongs to the
+  // highlight layer and must not make an otherwise unchanged sentence look
+  // like a new scene.  Callers that have a stronger sentence key (for
+  // example a registry/layout identity) may provide it explicitly.
+  function sentenceSceneIdentity(model, options = {}) {
+    // `sceneIdentity` is an internal persisted snapshot used to compare the
+    // previous render; treating it as an input override would make every
+    // subsequent sentence inherit the old identity.  Only an explicit caller
+    // sentence key may override the reconstructed model identity.
+    const explicit = options.sentenceIdentity;
+    return explicit == null || explicit === ''
+      ? modelSceneIdentity(model, options)
+      : String(explicit);
+  }
+
+    function resetView() {
+      viewInitialized = false;
+      userMoved = false;
+      render({ ...currentOptions, resetView: false });
+      return getState();
+    }
+
+    function makeControls() {
+      const controls = documentLike.createElement('div');
+      controls.className = 'pt-flow-controls'; controls.setAttribute('role', 'group'); controls.setAttribute('aria-label', '流程图语言');
+      const button = documentLike.createElement('button');
+      button.type = 'button'; button.className = 'pt-flow-control'; button.dataset.action = 'toggle-bilingual';
+      button.dataset.languageMode = model.mode === 'bilingual' ? 'chinese' : 'bilingual';
+      button.textContent = '⇄'; button.setAttribute('aria-label', '双语对照'); button.title = '双语对照';
+      button.setAttribute('aria-pressed', String(model.mode === 'bilingual'));
+      button.addEventListener('click', (event) => { event.stopPropagation?.(); setMode(button.dataset.languageMode); });
+      controls.append(button);
+      return controls;
+    }
+
+    function makeRecenterButton() {
+      const button = documentLike.createElement('button');
+      button.type = 'button'; button.className = 'pt-flow-control pt-flow-recenter'; button.dataset.action = 'recenter'; button.title = '回到当前语言树中心';
+      button.setAttribute('aria-label', '回到当前语言树中心'); button.textContent = '⌾';
+      button.addEventListener('click', (event) => { event.stopPropagation?.(); centerLanguage(lastLanguage, true); });
+      return button;
+    }
+
+    // Return the part of the graph that is actually visible on screen.  The
+    // external scroll owner is often document.body; its border box describes
+    // the whole document and can be much taller than the browser viewport.
+    // Treating that box as the camera frame makes auto-follow aim at the
+    // document's content center instead of the visible graph center.
+    function cameraViewportRect(root = activeRoot) {
+      const viewportRect = root?.getBoundingClientRect?.();
+      if (!viewportRect) return null;
+      const externalRect = currentOptions.externalScrollElement?.getBoundingClientRect?.() || viewportRect;
+      const browserViewport = viewportHost.visualViewport;
+      const browserLeft = Number.isFinite(Number(browserViewport?.offsetLeft))
+        ? Number(browserViewport.offsetLeft) : 0;
+      const browserTop = Number.isFinite(Number(browserViewport?.offsetTop))
+        ? Number(browserViewport.offsetTop) : 0;
+      const browserWidth = Number(browserViewport?.width) || Number(viewportHost.innerWidth) || Infinity;
+      const browserHeight = Number(browserViewport?.height) || Number(viewportHost.innerHeight) || Infinity;
+      const left = Math.max(Number(viewportRect.left), Number(externalRect.left), browserLeft);
+      const right = Math.min(Number(viewportRect.right), Number(externalRect.right), browserLeft + browserWidth);
+      const top = Math.max(Number(viewportRect.top), Number(externalRect.top), browserTop);
+      const bottom = Math.min(Number(viewportRect.bottom), Number(externalRect.bottom), browserTop + browserHeight);
+      return right > left && bottom > top ? { left, right, top, bottom } : null;
+    }
+
+    function captureCameraAnchor(point, root = activeRoot) {
+      const svg = root?.querySelector?.('.flow-graph-svg');
+      const clippingRect = cameraViewportRect(root);
+      const svgRect = svg?.getBoundingClientRect?.();
+      const scale = Number(root?.dataset.flowScale) || currentZoom / 100;
+      if (!clippingRect || !svgRect || !(scale > 0)) return null;
+      const { left, right, top, bottom } = clippingRect;
+      const x = Number.isFinite(point?.x) ? Math.max(left, Math.min(right, point.x)) : (left + right) / 2;
+      const y = Number.isFinite(point?.y) ? Math.max(top, Math.min(bottom, point.y)) : (top + bottom) / 2;
+      return { x, y, worldX: (x - svgRect.left) / scale, worldY: (y - svgRect.top) / scale };
+    }
+
+    function changeZoom(value, options = {}) {
+      cancelCamera();
+      const target = snapZoom(value);
+      const anchor = captureCameraAnchor(options.point);
+      const start = currentZoom;
+      if (options.animate === true && target !== start) {
+        animateCamera(240, progress => applyZoom(start + (target - start) * easeCamera(progress), activeRoot, true, true, false, { anchor, continuous: true }));
+        if (cameraAnimation) cameraAnimation.zoomTarget = target;
+      } else applyZoom(target, activeRoot, true, true, false, { anchor });
+      return target;
+    }
+
+    function applyZoom(value, root = activeRoot, markUserMoved = false, exact = false, preserveVertical = false, cameraOptions = {}) {
+      const numericZoom = Number(value);
+      const nextZoom = exact && Number.isFinite(numericZoom)
+        ? Math.max(50, Math.min(150, cameraOptions.continuous ? numericZoom : Math.round(numericZoom)))
+        : snapZoom(value);
+      if (markUserMoved) {
+        viewInitialized = true;
+        userMoved = true;
+      }
+      if (!root) { currentZoom = nextZoom; return nextZoom; }
+      const svg = root.querySelector?.('.flow-graph-svg');
+      const oldZoom = currentZoom;
+      const visibleAnchor = cameraOptions.anchor || (markUserMoved && !preserveVertical && nextZoom !== oldZoom ? captureCameraAnchor(null, root) : null);
+      const nextLeft = nextZoom === oldZoom
+        ? (Number(root.scrollLeft) || 0)
+        : zoomScrollPosition(root.scrollLeft, root.clientWidth, oldZoom, nextZoom);
+      const nextTop = preserveVertical || nextZoom === oldZoom ? (Number(root.scrollTop) || 0)
+        : zoomScrollPosition(root.scrollTop, root.clientHeight, oldZoom, nextZoom);
+      currentZoom = nextZoom;
+      root.dataset.zoom = String(nextZoom);
+      const sceneWidth = Number(svg?.dataset?.flowSceneWidth);
+      if (svg && Number.isFinite(sceneWidth)) {
+        let baseWidth = Number(svg.dataset.flowBaseWidth);
+        if (!Number.isFinite(baseWidth)) {
+          baseWidth = Math.max(sceneWidth, Number(root.clientWidth) || 0);
+          svg.dataset.flowBaseWidth = String(baseWidth);
+        }
+        svg.style?.setProperty('--pt-flow-scene-width', `${baseWidth * nextZoom / 100}px`);
+        root.dataset.flowScale = String((baseWidth / sceneWidth) * nextZoom / 100);
+      }
+      const graph = root.parentNode;
+      const sceneHeight = Number(svg?.dataset?.flowSceneHeight);
+      const flowScale = Number(root.dataset.flowScale);
+      let scaledSceneHeight = Number.isFinite(sceneHeight) && Number.isFinite(flowScale)
+        ? sceneHeight * flowScale : 0;
+      if (currentOptions.externalVerticalScroll === true && svg) {
+        // Start the tree immediately below the complete sentence. The upper
+        // canvas margin remains available through drag offset, not visible whitespace.
+        if (verticalSceneOffset === null) verticalSceneOffset = -Number(svg.dataset.flowMarginY || 0);
+        const offset = verticalSceneOffset * flowScale;
+        svg.style.transform = `translateY(${offset}px)`;
+        scaledSceneHeight = Math.max(0, scaledSceneHeight + offset);
+      }
+      if (currentOptions.externalVerticalScroll === true && graph) {
+        graph.style?.setProperty?.('--pt-flow-scene-height', `${scaledSceneHeight}px`);
+      }
+      if (typeof currentOptions.onSceneHeight === 'function') currentOptions.onSceneHeight(scaledSceneHeight);
+      root.scrollLeft = nextLeft;
+      root.scrollTop = nextTop;
+      if (visibleAnchor && flowScale > 0) {
+        // Measure after layout and scene-height callbacks: the body can clamp
+        // its scrollTop as the scaled scene shrinks. Correct in screen space.
+        for (let pass = 0; pass < 2; pass += 1) {
+          const rect = svg.getBoundingClientRect?.();
+          if (!rect) break;
+          const dx = rect.left + visibleAnchor.worldX * flowScale - visibleAnchor.x;
+          const dy = rect.top + visibleAnchor.worldY * flowScale - visibleAnchor.y;
+          root.scrollLeft += dx;
+          if (Math.abs(dy) < .01) break;
+          if (currentOptions.externalVerticalScroll === true) {
+            verticalSceneOffset -= dy / flowScale;
+            svg.style.transform = `translateY(${verticalSceneOffset * flowScale}px)`;
+            scaledSceneHeight = Math.max(0, (sceneHeight + verticalSceneOffset) * flowScale);
+            graph?.style?.setProperty?.('--pt-flow-scene-height', `${scaledSceneHeight}px`);
+            if (typeof currentOptions.onSceneHeight === 'function') currentOptions.onSceneHeight(scaledSceneHeight);
+          } else root.scrollTop += dy;
+        }
+      }
+      const zoomControls = root.querySelector?.('.pt-flow-zoom');
+      const slider = root.querySelector?.('[data-flow-zoom]') || zoomControls?.querySelector?.('input') || activeZoomSlider;
+      const output = root.querySelector?.('[data-flow-zoom-value]') || zoomControls?.querySelector?.('output') || activeZoomOutput;
+      if (slider) slider.value = String(nextZoom);
+      if (output) output.textContent = `${Math.round(nextZoom)}%`;
+      rememberViewState();
+      return nextZoom;
+    }
+
+    function makeZoomControls(root) {
+      zoomControlsCleanup();
+      const controls = documentLike.createElement('div');
+      controls.className = 'pt-flow-zoom';
+      controls.setAttribute('role', 'group'); controls.setAttribute('aria-label', '流程图视图');
+      const button = (action, label, title, handler) => {
+        const element = documentLike.createElement('button');
+        element.type = 'button'; element.className = 'pt-flow-control'; element.dataset.action = action;
+        element.textContent = label; element.title = title; element.setAttribute('aria-label', title);
+        element.addEventListener('click', event => { event.stopPropagation?.(); handler(); });
+        return element;
+      };
+      const output = button('reset-zoom', `${currentZoom}%`, '恢复 100%（Alt＋滚轮缩放）', () => changeZoom(100, { animate: true }));
+      output.dataset.flowZoomValue = 'true';
+      const slider = documentLike.createElement('input');
+      slider.type = 'range'; slider.min = '50'; slider.max = '150'; slider.step = '1'; slider.value = String(currentZoom);
+      slider.dataset.flowZoom = 'true'; slider.title = '拖动调整缩放（50–150%）'; slider.setAttribute('aria-label', slider.title);
+      slider.addEventListener('input', event => { event.stopPropagation?.(); changeZoom(Number(event.target.value)); });
+      const selector = documentLike.createElement('div');
+      selector.className = 'pt-flow-zoom-selector';
+      const drawer = documentLike.createElement('div');
+      drawer.className = 'pt-flow-zoom-drawer';
+      drawer.append(slider);
+      selector.append(output, drawer);
+      let hideTimer = null;
+      let idleTimer = null;
+      let operationSession = false;
+      let hovered = false;
+      let focused = false;
+      let dragPointerId = null;
+      const cancelHide = () => {
+        if (hideTimer !== null) (viewportHost.clearTimeout || clearTimeout)(hideTimer);
+        hideTimer = null;
+      };
+      const cancelIdle = () => {
+        if (idleTimer !== null) (viewportHost.clearTimeout || clearTimeout)(idleTimer);
+        idleTimer = null;
+      };
+      const setOpen = (open, immediate = false) => {
+        cancelHide();
+        if (!open) cancelIdle();
+        selector.classList[immediate ? 'add' : 'remove']('is-immediate-close');
+        selector.classList[open ? 'add' : 'remove']('is-open');
+        output.setAttribute('aria-expanded', String(open));
+        slider.tabIndex = open ? 0 : -1;
+      };
+      const scheduleIdle = () => {
+        cancelIdle();
+        if (!operationSession || dragPointerId !== null) return;
+        idleTimer = (viewportHost.setTimeout || setTimeout)(() => {
+          idleTimer = null;
+          // A completed pointer operation may expire even while the range
+          // still owns focus or the stationary pointer remains over it.
+          if (dragPointerId === null) setOpen(false);
+        }, 1000);
+      };
+      const scheduleHide = () => {
+        cancelHide();
+        if (hovered || focused || dragPointerId !== null) return;
+        hideTimer = (viewportHost.setTimeout || setTimeout)(() => {
+          hideTimer = null;
+          if (!hovered && !focused && dragPointerId === null) setOpen(false);
+        }, 240);
+      };
+      selector.addEventListener('pointerenter', () => { hovered = true; setOpen(true); scheduleIdle(); });
+      selector.addEventListener('pointerleave', () => { hovered = false; scheduleHide(); });
+      selector.addEventListener('focusin', () => { focused = true; setOpen(true); });
+      selector.addEventListener('focusout', event => {
+        focused = Boolean(selector.contains?.(event.relatedTarget));
+        scheduleHide();
+      });
+      slider.addEventListener('pointerdown', event => {
+        cancelCamera();
+        operationSession = true;
+        cancelIdle();
+        dragPointerId = event.pointerId ?? 1;
+        setOpen(true);
+        slider.setPointerCapture?.(dragPointerId);
+      });
+      const finishDrag = event => {
+        if (dragPointerId === null || (event.pointerId !== undefined && event.pointerId !== dragPointerId)) return;
+        const pointerId = dragPointerId;
+        dragPointerId = null;
+        if (event.type !== 'lostpointercapture' && slider.hasPointerCapture?.(pointerId)) slider.releasePointerCapture?.(pointerId);
+        scheduleHide();
+        scheduleIdle();
+      };
+      slider.addEventListener('pointermove', scheduleIdle);
+      slider.addEventListener('input', () => { operationSession = true; setOpen(true); scheduleIdle(); });
+      slider.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'].includes(event.key)) return;
+        operationSession = true;
+        setOpen(true);
+        scheduleIdle();
+      });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => slider.addEventListener(type, finishDrag));
+      selector.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        event.preventDefault?.(); event.stopPropagation?.();
+        if (dragPointerId !== null) finishDrag({ pointerId: dragPointerId });
+        if (documentLike.activeElement === slider) output.focus?.();
+        setOpen(false, true);
+      });
+      setOpen(false);
+      zoomControlsCleanup = () => { cancelHide(); cancelIdle(); };
+      activeZoomSlider = slider;
+      activeZoomOutput = output;
+      controls.append(button('zoom-out', '−', '缩小（Alt＋滚轮缩放）', () => changeZoom((cameraAnimation?.zoomTarget ?? currentZoom) - (currentOptions.zoomStep || 5), { animate: true })), selector,
+        button('zoom-in', '+', '放大（Alt＋滚轮缩放）', () => changeZoom((cameraAnimation?.zoomTarget ?? currentZoom) + (currentOptions.zoomStep || 5), { animate: true })),
+        button('fit-width', '⛶', '适应宽度', () => fitToViewport({ userInitiated: true })), makeRecenterButton());
+      return controls;
+    }
+
+    function removeTemplateHint() {
+      if (templateHintTimer !== null) {
+        (viewportHost.clearTimeout || clearTimeout)(templateHintTimer);
+        templateHintTimer = null;
+      }
+      activeTemplateHint?.remove?.();
+      activeTemplateHint = null;
+    }
+
+    function cancelTemplateHover() {
+      if (templateHoverTimer !== null) {
+        (viewportHost.clearTimeout || clearTimeout)(templateHoverTimer);
+        templateHoverTimer = null;
+      }
+      hoveredTemplateNode = null;
+      container.querySelectorAll('.pt-flow-node.is-hovered').forEach(node => node.classList.remove('is-hovered'));
+    }
+
+    function showTemplateHint(templateName, color, event, anchor) {
+      if (currentOptions.showTemplateHints === false) return;
+      if (!templateName) return;
+      const portal = documentLike.body && typeof documentLike.body.append === 'function'
+        ? documentLike.body : activeOverlay;
+      if (!portal) return;
+      removeTemplateHint();
+      const hint = documentLike.createElement('div');
+      hint.className = 'pt-flow-template-hint';
+      portal.append(hint);
+      activeTemplateHint = hint;
+      hint.textContent = templateName;
+      hint.style.position = 'fixed';
+      hint.style.pointerEvents = 'none';
+      hint.style.opacity = '1';
+      hint.style?.setProperty?.('--pt-flow-template-color', color || 'var(--pt-flow-accent)');
+      const graphStyle = viewportHost.getComputedStyle?.(container.querySelector?.('.pt-flow-graph'));
+      ['--pt-flow-card', '--pt-flow-fg', '--pt-flow-accent'].forEach((property) => {
+        const value = graphStyle?.getPropertyValue?.(property)?.trim();
+        if (value) hint.style?.setProperty?.(property, value);
+      });
+      positionTemplateHint(hint, event, anchor, portal);
+      hint.classList.add('is-visible');
+      if (reducedCameraMotion()) hint.style.animation = 'none';
+      hint.addEventListener?.('animationend', () => {
+        if (activeTemplateHint === hint) removeTemplateHint();
+      }, { once: true });
+      templateHintTimer = (viewportHost.setTimeout || setTimeout)(() => {
+        if (activeTemplateHint === hint) removeTemplateHint();
+      }, 1550);
+      templateHintTimer?.unref?.();
+    }
+
+    function positionTemplateHint(hint, event, anchor, portal = hint.parentNode) {
+      if (!hint || !portal) return;
+      const bounds = portal === documentLike.body ? null : portal.getBoundingClientRect?.();
+      const viewportWidth = Number(viewportHost.innerWidth) || Number(documentLike.body?.clientWidth) || 0;
+      const viewportHeight = Number(viewportHost.innerHeight) || Number(documentLike.body?.clientHeight) || 0;
+      const eventLeft = Number(event?.clientX);
+      const eventTop = Number(event?.clientY);
+      const anchorBounds = anchor?.getBoundingClientRect?.();
+      const anchorLeft = Number(anchorBounds?.left) + Number(anchorBounds?.width || 0) / 2;
+      const anchorTop = Number(anchorBounds?.top) - 8;
+      const left = Number.isFinite(eventLeft) ? eventLeft - Number(bounds?.left || 0)
+        : (Number.isFinite(anchorLeft) ? anchorLeft - Number(bounds?.left || 0) : (viewportWidth ? viewportWidth / 2 : 50));
+      const top = Number.isFinite(eventTop) ? eventTop - Number(bounds?.top || 0) - 8
+        : (Number.isFinite(anchorTop) ? anchorTop - Number(bounds?.top || 0) : (viewportHeight ? viewportHeight / 2 : 50));
+      const width = bounds ? Number(bounds.width) : viewportWidth;
+      hint.style.left = width ? `${Math.max(8, Math.min(width - 8, left))}px` : '50%';
+      hint.style.top = `${Math.max(28, top)}px`;
+    }
+
+    function scheduleTemplateHint(templateName, color, event, anchor) {
+      if (!templateName || destroyed) return;
+      cancelTemplateHover();
+      hoveredTemplateNode = anchor;
+      const pair = model.leaves.find(entry => entry[anchor?.dataset.flowLanguage]?.path === anchor?.dataset.flowPath);
+      container.querySelectorAll('.pt-flow-node').forEach(node => {
+        const counterpart = pair?.[node.dataset.flowLanguage];
+        if (node === anchor || (counterpart && counterpart.path === node.dataset.flowPath)) node.classList.add('is-hovered');
+      });
+      removeTemplateHint();
+      templateHoverTimer = (viewportHost.setTimeout || setTimeout)(() => {
+        templateHoverTimer = null;
+        if (!destroyed && hoveredTemplateNode === anchor && anchor?.parentNode) {
+          showTemplateHint(templateName, color, event, anchor);
+        }
+      }, currentOptions.tooltipDelay ?? 250);
+      templateHoverTimer?.unref?.();
+    }
+
+    function renderSvgScene(root, languageFlows) {
+      if (!languageFlows.length || !documentLike?.createElement) return null;
+      const childColors = new Map();
+      languageFlows.forEach(({ flow }) => (flow.nodes || []).forEach(record => {
+        const parent = record.templateToken;
+        if (!childColors.has(parent)) childColors.set(parent, new Map());
+        const colors = childColors.get(parent);
+        (record.templateOwners || []).forEach(owner => {
+          const identity = owner?.row || owner?.token;
+          if (owner?.token && (owner.row || owner.token !== parent) && !colors.has(identity)) {
+            const index = colors.size;
+            const color = index < TEMPLATE_COLORS.length - 1
+              ? templateColor((record.templateIndex ?? 0) + index + 1)
+              : `hsl(${((index * 137.508 + (record.templateIndex ?? 0) * 31) % 360).toFixed(2)} 42% 61%)`;
+            colors.set(identity, color);
+          }
+        });
+      }));
+      const svgElement = (name) => documentLike.createElementNS
+        ? documentLike.createElementNS('http://www.w3.org/2000/svg', name)
+        : documentLike.createElement(name);
+      const layoutOptions = flowLayoutSettings(currentOptions);
+      // Keep a full curve reach and a readable lane even for one-line nodes.
+      const NODE_GAP = layoutOptions.branchVerticalGap;
+      const BRANCH_GAP = layoutOptions.branchHorizontalGap;
+      const FORK_GAP = NODE_GAP + 4;
+      // Respect explicit layout widths. Fitting the camera handles narrow
+      // panels; a second hidden cap made the settings appear unresponsive.
+      const NODE_MAX_WIDTH = layoutOptions.nodeMaxWidth;
+      const BRANCH_LEAF_MAX_WIDTH = layoutOptions.branchLeafMaxWidth;
+      const EMPTY_WIDTH = 56;
+      const NODE_MIN_WIDTH = 44;
+      const NODE_HORIZONTAL_PADDING = 24;
+      const FONT_SIZE = flowFontSize(currentOptions);
+      const LINE_HEIGHT = FONT_SIZE + 5;
+      const LABEL_FONT = `${FONT_SIZE}px "IBM Plex Mono","Noto Sans SC","Consolas",monospace`;
+      const measurementCanvas = documentLike.createElement('canvas');
+      const measurementContext = measurementCanvas.getContext?.('2d') || null;
+      if (measurementContext) measurementContext.font = LABEL_FONT;
+
+      function measuredTextWidth(value) {
+        const text = String(value ?? '');
+        if (measurementContext) return measurementContext.measureText(text).width;
+        return Array.from(text).reduce((width, character) => {
+          if (/[^\u0000-\u00ff]/u.test(character)) return width + FONT_SIZE;
+          if (character === '\t') return width + FONT_SIZE * 2.4;
+          return width + FONT_SIZE * .6;
+        }, 0);
+      }
+
+      function labelLines(record, maxWidth) {
+        const label = record.type === 'token' ? `⟦${record.node.value}⟧` : String(record.node.value || '[空]');
+        const contentMaxWidth = Math.max(1, maxWidth - NODE_HORIZONTAL_PADDING);
+        const lines = [];
+        String(label).split(/\r?\n/).forEach((line) => {
+          if (!line) { lines.push(''); return; }
+          let current = '';
+          Array.from(line).forEach((character) => {
+            const candidate = current + character;
+            if (current && measuredTextWidth(candidate) > contentMaxWidth) {
+              lines.push(current);
+              current = character;
+            } else current = candidate;
+          });
+          lines.push(current);
+        });
+        const normalized = lines.length ? lines : [''];
+        const naturalWidth = Math.max(0, ...String(label).split(/\r?\n/).map(measuredTextWidth));
+        return {
+          lines: normalized,
+          width: Math.max(NODE_MIN_WIDTH, Math.min(maxWidth, naturalWidth + NODE_HORIZONTAL_PADDING)),
+        };
+      }
+
+      function shifted(block, dx, dy) {
+        block.nodes.forEach((item) => { item.x += dx; item.y += dy; });
+        block.junctions.forEach((item) => { item.x += dx; item.y += dy; });
+        block.edges.forEach((item) => {
+          item.from.x += dx; item.from.y += dy; item.to.x += dx; item.to.y += dy;
+          if (item.viaX !== undefined) item.viaX += dx;
+        });
+        if (block.entry) { block.entry.x += dx; block.entry.y += dy; }
+        if (block.exit) { block.exit.x += dx; block.exit.y += dy; }
+        return block;
+      }
+
+      function layout(record, flow) {
+        if (!record) return { width: EMPTY_WIDTH, height: 0, nodes: [], junctions: [], edges: [], entry: null, exit: null };
+        const node = record.node;
+        if (node.type === 'text' && !String(node.value ?? '').trim()) {
+          return { width: 0, height: 0, nodes: [], junctions: [], edges: [], entry: null, exit: null };
+        }
+        if (node.type === 'text' || node.type === 'token') {
+          const maxWidth = record.path.includes('/option:') ? BRANCH_LEAF_MAX_WIDTH : NODE_MAX_WIDTH;
+          const measured = labelLines(record, maxWidth);
+          const lines = measured.lines;
+          const width = measured.width;
+          const height = Math.max(46, lines.length * LINE_HEIGHT + 20);
+          return {
+            width, height,
+            nodes: [{ record, lines, x: width / 2, y: height / 2, width, height }],
+            junctions: [], edges: [],
+            entry: { x: width / 2, y: 0 }, exit: { x: width / 2, y: height },
+          };
+        }
+        if (node.type === 'sequence') {
+          const children = (node.children || []).map((child) => layout(flow.byPath.get(child.path), flow))
+            .filter((child) => child.entry);
+          if (!children.length) return { width: EMPTY_WIDTH, height: 0, nodes: [], junctions: [], edges: [], entry: null, exit: null };
+          const width = Math.max(...children.map((child) => child.width));
+          const result = { width, height: 0, nodes: [], junctions: [], edges: [], entry: null, exit: null };
+          let previous = null;
+          children.forEach((child, index) => {
+            const spacing = index
+              ? Math.max(NODE_GAP, Math.ceil(Math.max(previous?.height || 0, child.height) * 0.12))
+              : 0;
+            const y = result.height + spacing;
+            shifted(child, (width - child.width) / 2, y);
+            result.nodes.push(...child.nodes); result.junctions.push(...child.junctions); result.edges.push(...child.edges);
+            if (previous) result.edges.push({ from: { ...previous }, to: { ...child.entry } });
+            result.entry ||= { ...child.entry };
+            result.exit = { ...child.exit };
+            result.height = y + child.height;
+            previous = child.exit;
+          });
+          return result;
+        }
+
+        const options = (node.options || []).map((option) => layout(flow.byPath.get(option.path), flow));
+        if (!options.length) options.push(layout(null, flow));
+        const contentWidth = options.reduce((sum, option) => sum + Math.max(EMPTY_WIDTH, option.width), 0)
+          + BRANCH_GAP * Math.max(0, options.length - 1);
+        const maxHeight = Math.max(0, ...options.map((option) => option.height));
+        const fork = { x: contentWidth / 2, y: 5, kind: 'fork' };
+        const merge = { x: contentWidth / 2, y: FORK_GAP + maxHeight + FORK_GAP, kind: 'merge' };
+        const result = {
+          width: contentWidth, height: merge.y + 5,
+          nodes: [], junctions: [fork, merge], edges: [],
+          entry: { x: fork.x, y: 0 }, exit: null,
+        };
+        let x = 0;
+        options.forEach((option) => {
+          const laneWidth = Math.max(EMPTY_WIDTH, option.width);
+          const laneX = x + laneWidth / 2;
+          if (option.entry) {
+            shifted(option, x + (laneWidth - option.width) / 2, FORK_GAP);
+            result.nodes.push(...option.nodes); result.junctions.push(...option.junctions); result.edges.push(...option.edges);
+            result.edges.push({ from: { x: fork.x, y: fork.y + 5 }, to: { ...option.entry } });
+            result.edges.push({ from: { ...option.exit }, to: { x: merge.x, y: merge.y - 5 } });
+          } else {
+            result.edges.push({ from: { x: fork.x, y: fork.y + 5 }, to: { x: merge.x, y: merge.y - 5 }, viaX: laneX });
+          }
+          x += laneWidth + BRANCH_GAP;
+        });
+        result.exit = { x: merge.x, y: result.height };
+        return result;
+      }
+
+      const viewportWidth = Number(container.clientWidth) || Number(root.clientWidth) || 0;
+      const viewportHeight = Number(currentOptions.externalScrollElement?.clientHeight)
+        || Number(container.clientHeight) || Number(root.clientHeight) || 0;
+      // At minimum manual zoom, every edge still has half a visible viewport
+      // beyond it so that dragging can bring that edge to the viewport center.
+      const canvasMarginX = Math.max(320, Math.ceil(viewportWidth));
+      const canvasMarginY = Math.max(260, Math.ceil(viewportHeight));
+      const labelHeight = 24;
+      const treeGap = 56;
+      const stacked = languageFlows.length > 1 && viewportWidth > 0 && viewportWidth < 760;
+      const layouts = languageFlows.map(({ language, flow }) => ({ language, scene: layout(flow.byPath.get('root'), flow) }));
+      const widest = Math.max(1, ...layouts.map(item => item.scene.width));
+      let nextX = canvasMarginX;
+      let nextY = canvasMarginY;
+      const scenes = layouts.map(({ language, scene }) => {
+        const x = stacked ? canvasMarginX + (widest - scene.width) / 2 : nextX;
+        const y = stacked ? nextY : canvasMarginY;
+        shifted(scene, x, y + labelHeight);
+        const item = { language, scene, centerX: x + scene.width / 2, labelY: y + 12, centerY: y + labelHeight + scene.height / 2 };
+        nextX += scene.width + treeGap;
+        nextY += scene.height + labelHeight + treeGap;
+        return item;
+      });
+      const contentWidth = stacked ? widest + canvasMarginX * 2 : Math.max(1, nextX - treeGap + canvasMarginX);
+      const contentHeight = stacked ? nextY - treeGap + canvasMarginY
+        : Math.max(...scenes.map(item => item.scene.height), 1) + canvasMarginY * 2 + labelHeight;
+      if (scenes.some((item) => !flowSceneGeometryValid(item.scene, contentWidth, contentHeight, 0))) {
+        throw new Error('flow scene geometry invariant violated');
+      }
+      const svg = svgElement('svg');
+      svg.classList?.add('flow-graph-svg');
+      if (!svg.classList) svg.setAttribute('class', 'flow-graph-svg');
+      svg.setAttribute('viewBox', `0 0 ${Math.ceil(contentWidth)} ${Math.ceil(contentHeight)}`);
+      svg.setAttribute('width', String(Math.ceil(contentWidth)));
+      svg.setAttribute('height', String(Math.ceil(contentHeight)));
+      svg.dataset.flowSceneWidth = String(Math.ceil(contentWidth));
+      svg.dataset.flowSceneHeight = String(Math.ceil(contentHeight));
+      svg.dataset.flowMarginY = String(canvasMarginY);
+      svg.style?.setProperty?.('--pt-flow-scene-width', `${Math.ceil(contentWidth)}px`);
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', model.mode === 'bilingual' ? 'Ink 中英对照分支结构图' : `Ink ${model.mode === 'chinese' ? '中文' : '英文'}分支结构图`);
+      svg.dataset.flowDirection = 'top-to-bottom';
+      svg.dataset.flowLanes = stacked ? 'stacked' : 'side-by-side';
+
+      scenes.forEach(({ language, scene }) => {
+        const prefix = language === 'chinese' ? 'chinese' : 'english';
+        const nodes = scene.nodes || [];
+        if (!nodes.length) return;
+        root.dataset[`${prefix}Left`] = String(Math.min(...nodes.map(point => point.x - point.width / 2)));
+        root.dataset[`${prefix}Right`] = String(Math.max(...nodes.map(point => point.x + point.width / 2)));
+        root.dataset[`${prefix}Top`] = String(Math.min(...nodes.map(point => point.y - point.height / 2)));
+        root.dataset[`${prefix}Bottom`] = String(Math.max(...nodes.map(point => point.y + point.height / 2)));
+      });
+
+      const defs = svgElement('defs');
+      const marker = svgElement('marker');
+      const markerId = `pt-flow-arrow-${++markerSerial}`;
+      marker.setAttribute('id', markerId); marker.setAttribute('markerWidth', '7'); marker.setAttribute('markerHeight', '7');
+      marker.setAttribute('markerUnits', 'userSpaceOnUse');
+      marker.setAttribute('refX', '6'); marker.setAttribute('refY', '3.5'); marker.setAttribute('orient', 'auto');
+      const arrow = svgElement('path'); arrow.setAttribute('d', 'M0,0 L7,3.5 L0,7 z'); arrow.setAttribute('fill', 'context-stroke');
+      marker.append(arrow); defs.append(marker); svg.append(defs);
+      scenes.forEach(({ language, scene, centerX, centerY, labelY }) => {
+       const treeLayer = svgElement('g'); treeLayer.classList?.add('flow-language-tree'); treeLayer.dataset.flowLanguage = language;
+       pathNodeIndex.set(`${language}:root`, treeLayer);
+       const label = svgElement('text'); label.classList?.add('flow-language-label'); label.dataset.flowLanguage = language;
+       label.setAttribute('x', String(centerX)); label.setAttribute('y', String(labelY)); label.setAttribute('text-anchor', 'middle');
+       label.textContent = language === 'chinese' ? '中文' : 'ENGLISH';
+       const edgeLayer = svgElement('g'); edgeLayer.classList?.add('edgePaths');
+       const nodeLayer = svgElement('g'); nodeLayer.classList?.add('nodes');
+       treeLayer.append(label, edgeLayer, nodeLayer); svg.append(treeLayer);
+       root.dataset[language === 'chinese' ? 'chineseCenterX' : 'englishCenterX'] = String(centerX);
+       root.dataset[language === 'chinese' ? 'chineseCenterY' : 'englishCenterY'] = String(centerY);
+       const curveReach = (startY, endY) => Math.max(6, Math.min(36, (endY - startY) * 0.45));
+       const smoothEdgePath = (from, to, viaX) => {
+        if (viaX === undefined) {
+          const reach = curveReach(from.y, to.y);
+          return `M ${from.x} ${from.y} C ${from.x} ${from.y + reach}, ${to.x} ${to.y - reach}, ${to.x} ${to.y}`;
+        }
+        const middleY = (from.y + to.y) / 2;
+        const upperReach = curveReach(from.y, middleY);
+        const lowerReach = curveReach(middleY, to.y);
+        return `M ${from.x} ${from.y} C ${from.x} ${from.y + upperReach}, ${viaX} ${middleY - upperReach}, ${viaX} ${middleY} C ${viaX} ${middleY + lowerReach}, ${to.x} ${to.y - lowerReach}, ${to.x} ${to.y}`;
+       };
+       scene.edges.forEach(({ from, to, viaX }) => {
+       const path = svgElement('path'); path.classList?.add('edgePath');
+       path.setAttribute('marker-end', `url(#${markerId})`);
+        path.setAttribute('d', smoothEdgePath(from, to, viaX));
+        edgeLayer.append(path);
+        if (viaX !== undefined) {
+          const empty = svgElement('text'); empty.classList?.add('flow-empty-branch');
+          empty.textContent = '∅'; empty.setAttribute('x', String(viaX + 8));
+          empty.setAttribute('y', String((from.y + to.y) / 2));
+          nodeLayer.append(empty);
+        }
+       });
+       const pointKey = point => `${Math.round(point.x * 100)}:${Math.round(point.y * 100)}`;
+       const anchors = new Map();
+       scene.junctions.forEach((point) => {
+        const circle = svgElement('circle'); circle.classList?.add('junction');
+        if (point.kind === 'fork') circle.classList?.add('fork');
+        if (point.kind === 'merge') circle.classList?.add('merge');
+        circle.dataset.flowJunction = point.kind;
+        circle.setAttribute('cx', String(point.x)); circle.setAttribute('cy', String(point.y)); circle.setAttribute('r', '2.5');
+        anchors.set(pointKey(point), circle);
+        // Layout ports sit 5px above/below the junction center. Their
+        // coordinates remain stable even though the visual dot is smaller.
+        anchors.set(pointKey({ x: point.x, y: point.y - 5 }), circle);
+        anchors.set(pointKey({ x: point.x, y: point.y + 5 }), circle);
+        nodeLayer.append(circle);
+       });
+       // Index node endpoints once. The old per-node edge scan made SVG
+       // construction O(nodes * edges), which dominates large leaf graphs.
+       const nearbyAnchorsByEndpoint = new Map();
+       const addNearbyAnchor = (endpoint, anchor) => {
+         const key = pointKey(endpoint);
+         const nearby = nearbyAnchorsByEndpoint.get(key);
+         if (nearby) nearby.add(anchor);
+         else nearbyAnchorsByEndpoint.set(key, new Set([anchor]));
+       };
+       scene.edges.forEach(edge => {
+         const fromAnchor = anchors.get(pointKey(edge.from));
+         const toAnchor = anchors.get(pointKey(edge.to));
+         // Only one endpoint is usually a junction: node ↔ junction. Keep
+         // either direction when present, matching the previous edge scan.
+         if (toAnchor) addNearbyAnchor(edge.from, toAnchor);
+         if (fromAnchor) addNearbyAnchor(edge.to, fromAnchor);
+       });
+       scene.nodes.forEach((point) => {
+        const group = svgElement('g'); group.classList?.add('pt-flow-node', 'node', 'graph-text-node');
+        group.dataset.flowPath = point.record.path; group.dataset.nodePath = point.record.path; group.dataset.flowType = point.record.type; group.dataset.flowLanguage = language;
+        pathNodeIndex.set(`${language}:${point.record.path}`, group);
+        group.dataset.flowRaw = point.record.raw; group.setAttribute('role', 'treeitem');
+        if (point.record.type === 'token') {
+          group.dataset.flowToken = point.record.node.value;
+          group.style?.setProperty('--pt-flow-token-color', tokenColor(point.record.node.value).css);
+        }
+        if (point.record.templateToken) {
+          group.dataset.flowTemplate = point.record.templateToken;
+          group.dataset.flowTemplateNumber = String((point.record.templateIndex ?? 0) + 1);
+          group.dataset.flowTemplateColor = point.record.templateColor || templateColor(point.record.templateIndex);
+          group.style?.setProperty('--pt-flow-template-color', group.dataset.flowTemplateColor);
+        }
+        const rect = svgElement('rect');
+        rect.setAttribute('x', String(point.x - point.width / 2)); rect.setAttribute('y', String(point.y - point.height / 2));
+        rect.setAttribute('width', String(point.width)); rect.setAttribute('height', String(point.height));
+        rect.setAttribute('rx', '7');
+        group.append(rect);
+        const ends = new Set([
+          pointKey({ x: point.x, y: point.y - point.height / 2 }),
+          pointKey({ x: point.x, y: point.y + point.height / 2 }),
+        ]);
+        const nearbyAnchors = new Set();
+        ends.forEach(endpoint => {
+          for (const anchor of nearbyAnchorsByEndpoint.get(endpoint) || []) nearbyAnchors.add(anchor);
+        });
+        const owners = Array.isArray(point.record.templateOwners) ? point.record.templateOwners : [];
+        const childOwners = owners.filter((owner, index) => owner?.token && (owner.row || owner.token !== point.record.templateToken)
+          && owners.findIndex(candidate => (candidate?.row || candidate?.token) === (owner.row || owner.token)) === index);
+        const childOwner = childOwners.at(-1);
+        if (childOwner) {
+          group.dataset.flowChildTemplate = childOwner.token;
+          group.dataset.flowChildColor = childColors.get(point.record.templateToken).get(childOwner.row || childOwner.token);
+          group.style?.setProperty('--pt-flow-child-color', group.dataset.flowChildColor);
+        }
+        if (point.record.templateToken) {
+          group.setAttribute('aria-label', `模板 ${group.dataset.flowTemplateNumber}：${point.record.templateToken}${childOwner ? ` / 子模板：${childOwner.token}` : ''}`);
+          const badge = svgElement('text'); badge.classList?.add('flow-slot-number');
+          badge.textContent = group.dataset.flowTemplateNumber;
+          badge.setAttribute('x', String(point.x - point.width / 2 + 5));
+          badge.setAttribute('y', String(point.y - point.height / 2 + 11));
+          group.append(badge);
+        }
+        const text = svgElement('text'); text.classList?.add('nodeLabel'); text.setAttribute('x', String(point.x));
+        text.setAttribute('y', String(point.y - ((point.lines.length - 1) * LINE_HEIGHT / 2))); text.setAttribute('text-anchor', 'middle');
+        point.lines.forEach((line, index) => {
+          const span = svgElement('tspan'); span.setAttribute('x', String(point.x)); span.setAttribute('dy', index ? String(LINE_HEIGHT) : '0'); span.textContent = line; text.append(span);
+        });
+        group.append(text);
+        group.addEventListener('click', (event) => {
+          if (consumePanSuppressedClick(group)) return;
+          event.stopPropagation();
+          if (point.record.templateToken) showTemplateHint(`${childOwner ? "母模板：" : ""}${point.record.templateToken}${childOwner ? `\n子模板：${childOwner.token}` : ""}`, group.dataset.flowTemplateColor, event, group);
+        });
+        if (point.record.templateToken) {
+          group.addEventListener('pointerenter', (event) => {
+            nearbyAnchors.forEach(anchor => anchor.classList.add('is-emphasized'));
+            scheduleTemplateHint(`${childOwner ? "母模板：" : ""}${point.record.templateToken}${childOwner ? `\n子模板：${childOwner.token}` : ""}`, group.dataset.flowTemplateColor, event, group);
+          });
+          group.addEventListener('pointermove', (event) => {
+            if (hoveredTemplateNode !== group) return;
+            if (activeTemplateHint) positionTemplateHint(activeTemplateHint, event, group);
+          });
+          group.addEventListener('pointerleave', () => {
+            nearbyAnchors.forEach(anchor => anchor.classList.remove('is-emphasized'));
+            if (hoveredTemplateNode !== group) return;
+            cancelTemplateHover();
+            removeTemplateHint();
+          });
+        } else {
+          group.addEventListener('pointerenter', () => nearbyAnchors.forEach(anchor => anchor.classList.add('is-emphasized')));
+          group.addEventListener('pointerleave', () => nearbyAnchors.forEach(anchor => anchor.classList.remove('is-emphasized')));
+        }
+        nodeLayer.append(group);
+       });
+      });
+      root.append(svg);
+      return svg;
+    }
+    function render(nextOptions = {}) {
+      if (destroyed) return controller;
+      cancelCamera();
+      cancelTemplateHover();
+      if (activeRoot) rememberViewState(activeRoot);
+      panCleanup();
+      currentOptions = { ...currentOptions, ...nextOptions };
+      pathNodeIndex = new Map();
+      currentEntryNodes.clear();
+      currentEntryRootNodes.clear();
+      if (currentOptions.resetView === true) {
+        viewInitialized = false;
+        userMoved = false;
+        currentOptions.resetView = false;
+      }
+      model = buildModel(currentOptions);
+      const nextSceneIdentity = modelSceneIdentity(model, currentOptions);
+      // Sentence transitions and translation refreshes retain the same view.
+      // Only first paint or explicit reset may initialize the camera.
+      const shouldInitializeView = !viewInitialized;
+      sceneIdentity = nextSceneIdentity;
+      const root = documentLike.createElement('div');
+      root.className = 'pt-flow-graph';
+      root.setAttribute('role', 'tree');
+      root.dataset.mode = model.mode;
+      root.dataset.theme = currentOptions.theme || initialOptions.theme || 'light';
+      root.style?.setProperty?.('--pt-flow-font',`${flowFontSize(currentOptions)}px`);
+      if (Number.isFinite(currentOptions.motionDuration)) root.style?.setProperty?.('--pt-motion-fast',`${currentOptions.motionDuration}ms`);
+      root.style?.setProperty?.('--pt-current-weight',currentOptions.highlightBold === false ? '400' : '700');
+      const strength = Math.max(0,Math.min(100,currentOptions.highlightStrength ?? 58));
+      root.style?.setProperty?.('--pt-current-strength',`${strength}%`);
+      if (strength === 0) root.style?.setProperty?.('--pt-current-glow','none');
+      if (currentOptions.externalVerticalScroll === true) root.dataset.externalVerticalScroll = 'true';
+      root.style.cursor = 'grab';
+      const viewport = documentLike.createElement('div');
+      viewport.className = 'pt-flow-viewport';
+      viewport.style.cursor = 'grab';
+      const overlay = documentLike.createElement('div');
+      overlay.className = 'pt-flow-overlay';
+      activeOverlay = overlay;
+      const layoutOptions = flowLayoutSettings(currentOptions);
+      root.style?.setProperty?.('--pt-flow-node-max-width', `${layoutOptions.nodeMaxWidth}px`);
+      root.style?.setProperty?.('--pt-flow-leaf-max-width', `${layoutOptions.branchLeafMaxWidth}px`);
+      root.style?.setProperty?.('--pt-flow-branch-horizontal-gap', `${layoutOptions.branchHorizontalGap}px`);
+      root.style?.setProperty?.('--pt-flow-branch-vertical-gap', `${layoutOptions.branchVerticalGap}px`);
+      const externalScrollElement = currentOptions.externalScrollElement;
+      const pan = { pointerId: null, startX: 0, startY: 0, scrollLeft: 0, scrollTop: 0, externalScrollTop: 0, sceneOffsetY: 0, dragging: false, target: null };
+      let pendingPan = null;
+      const paintPan = () => {
+        if (!pendingPan) return;
+        const { dx, dy } = pendingPan;
+        pendingPan = null;
+        viewport.scrollLeft = pan.scrollLeft - dx;
+        if (currentOptions.externalVerticalScroll === true) {
+          verticalSceneOffset = pan.sceneOffsetY + dy / pan.scale;
+          if (pan.svg) pan.svg.style.transform = `translateY(${verticalSceneOffset * pan.scale}px)`;
+          pan.sceneHeight = Math.max(0, pan.baseSceneHeight + verticalSceneOffset * pan.scale);
+          root.style?.setProperty?.('--pt-flow-scene-height', `${pan.sceneHeight}px`);
+        } else viewport.scrollTop = pan.scrollTop - dy;
+        rememberViewState(viewport);
+      };
+      let spacePressed = false;
+      const onKeyDown = event => {
+        if ((event.code === 'Space' || event.key === ' ') && !event.target?.closest?.('input,textarea,select,[contenteditable="true"]')) {
+          spacePressed = true;
+          if (event.target === viewport || event.target?.closest?.('.pt-flow-graph')) event.preventDefault?.();
+        }
+      };
+      const onKeyUp = event => { if (event.code === 'Space' || event.key === ' ') spacePressed = false; };
+      const onPointerDown = (event) => {
+        if (event.button !== undefined && event.button !== 0 && event.button !== 1) return;
+        if (event.target?.closest?.('.pt-flow-controls,.pt-flow-recenter,.pt-flow-zoom')) return;
+        cancelCamera();
+        pendingPan = null;
+        event.preventDefault?.();
+        documentLike.getSelection?.()?.removeAllRanges?.();
+        cancelTemplateHover();
+        removeTemplateHint();
+        pan.pointerId = event.pointerId ?? 1;
+        pan.startX = Number(event.clientX) || 0;
+        pan.startY = Number(event.clientY) || 0;
+        pan.scrollLeft = Number(viewport.scrollLeft) || 0;
+        pan.scrollTop = Number(viewport.scrollTop) || 0;
+        pan.externalScrollTop = Number(externalScrollElement?.scrollTop) || 0;
+        pan.sceneOffsetY = verticalSceneOffset || 0;
+        pan.svg = viewport.querySelector?.('.flow-graph-svg');
+        pan.scale = Number(viewport.dataset.flowScale) || currentZoom / 100;
+        pan.baseSceneHeight = Number(pan.svg?.dataset.flowSceneHeight || 0) * pan.scale;
+        pan.dragging = false;
+        pan.target = closestFlowNode(event.target);
+        viewport.setPointerCapture?.(pan.pointerId);
+      };
+      const onPointerMove = (event) => {
+        if (pan.pointerId === null || (event.pointerId !== undefined && event.pointerId !== pan.pointerId)) return;
+        const dx = (Number(event.clientX) || 0) - pan.startX;
+        const dy = (Number(event.clientY) || 0) - pan.startY;
+        if (!pan.dragging && Math.hypot(dx, dy) < 4) return;
+        pan.dragging = true;
+        viewInitialized = true;
+        userMoved = true;
+        viewport.style.cursor = 'grabbing';
+        root.classList.add('is-panning');
+        pendingPan = { dx, dy };
+        queueCameraPaint(paintPan);
+        event.preventDefault?.();
+      };
+      const onScroll = () => {
+        const left = Number(viewport.scrollLeft);
+        const top = Number(viewport.scrollTop);
+        if ((Number.isFinite(left) && left !== storedScrollLeft)
+          || (currentOptions.externalVerticalScroll !== true && Number.isFinite(top) && top !== storedScrollTop)) {
+          viewInitialized = true;
+          userMoved = true;
+        }
+        rememberViewState(viewport);
+      };
+      const onExternalScroll = () => {
+        const top = Number(externalScrollElement?.scrollTop);
+        if (Number.isFinite(top) && top !== storedExternalScrollTop) {
+          viewInitialized = true;
+          userMoved = true;
+        }
+        rememberViewState(viewport);
+      };
+      const cleanupExternalScroll = () => {
+        externalScrollElement?.removeEventListener?.('scroll', onExternalScroll);
+        if (externalScrollCleanupByContainer.get(container) === cleanupExternalScroll) {
+          externalScrollCleanupByContainer.delete(container);
+        }
+      };
+      const publishPanHeight = () => {
+        const anchor = captureCameraAnchor();
+        if (currentOptions.externalVerticalScroll === true && Number.isFinite(pan.sceneHeight)) currentOptions.onSceneHeight?.(pan.sceneHeight);
+        if (anchor && currentOptions.externalVerticalScroll === true) applyZoom(currentZoom, viewport, false, true, false, { anchor, continuous: true });
+        rememberViewState(viewport);
+      };
+      const finishPan = (event) => {
+        if (pan.pointerId === null || (event?.pointerId !== undefined && event.pointerId !== pan.pointerId)) return;
+        if (pan.dragging && Number.isFinite(event?.clientX) && Number.isFinite(event?.clientY)) onPointerMove(event);
+        flushCameraPaint();
+        const wasDragging = pan.dragging;
+        if (wasDragging && pan.target) panSuppressedTarget = pan.target;
+        const releasedPointerId = pan.pointerId;
+        pan.pointerId = null;
+        pan.dragging = false;
+        pan.target = null;
+        if (event?.type !== 'lostpointercapture') viewport.releasePointerCapture?.(releasedPointerId);
+        viewport.style.cursor = 'grab';
+        root.classList.remove('is-panning');
+        if (wasDragging) publishPanHeight();
+      };
+      const onWheel = event => {
+        cancelCamera();
+        if (!event.altKey || event.ctrlKey || event.metaKey) return;
+        event.preventDefault?.();
+        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? (viewport.clientHeight || 200) : 1;
+        const delta = Math.max(-120, Math.min(120, Number(event.deltaY || 0) * unit));
+        changeZoom(currentZoom * Math.exp(-delta * .0015 * (currentOptions.wheelZoomSensitivity || 100) / 100), { point: { x: Number(event.clientX), y: Number(event.clientY) } });
+      };
+      viewport.addEventListener('pointerdown', onPointerDown);
+      const preventNativeDrag = event => event.preventDefault?.();
+      viewport.addEventListener('dragstart', preventNativeDrag);
+      viewport.addEventListener('pointermove', onPointerMove);
+      viewport.addEventListener('pointerup', finishPan);
+      viewport.addEventListener('pointercancel', finishPan);
+      viewport.addEventListener('lostpointercapture', finishPan);
+      const pointerupTarget = documentLike.defaultView || documentLike;
+      pointerupTarget?.addEventListener?.('pointerup', finishPan);
+      pointerupTarget?.addEventListener?.('keydown', onKeyDown);
+      pointerupTarget?.addEventListener?.('keyup', onKeyUp);
+      viewport.addEventListener('scroll', onScroll);
+      viewport.addEventListener('wheel', onWheel, { passive: false });
+      externalScrollElement?.addEventListener?.('scroll', onExternalScroll);
+      if (externalScrollElement) externalScrollCleanupByContainer.set(container, cleanupExternalScroll);
+      panCleanup = () => {
+        root.classList.remove('is-panning');
+        cancelCamera();
+        pendingPan = null;
+        viewport.removeEventListener?.('pointerdown', onPointerDown);
+        viewport.removeEventListener?.('dragstart', preventNativeDrag);
+        viewport.removeEventListener?.('pointermove', onPointerMove);
+        viewport.removeEventListener?.('pointerup', finishPan);
+        viewport.removeEventListener?.('pointercancel', finishPan);
+        viewport.removeEventListener?.('lostpointercapture', finishPan);
+        pointerupTarget?.removeEventListener?.('pointerup', finishPan);
+        pointerupTarget?.removeEventListener?.('keydown', onKeyDown);
+        pointerupTarget?.removeEventListener?.('keyup', onKeyUp);
+        viewport.removeEventListener?.('scroll', onScroll);
+        viewport.removeEventListener?.('wheel', onWheel);
+        cleanupExternalScroll();
+        pan.pointerId = null;
+      };
+      const validControlsHost = value => value && typeof value.replaceChildren === 'function';
+      const standaloneControlsHost = validControlsHost(currentOptions.controlsHost) ? currentOptions.controlsHost : null;
+      const languageControlsHost = validControlsHost(currentOptions.languageControlsHost)
+        ? currentOptions.languageControlsHost : (standaloneControlsHost || overlay);
+      const navigationControlsHost = validControlsHost(currentOptions.navigationControlsHost)
+        ? currentOptions.navigationControlsHost : (standaloneControlsHost || overlay);
+      const removeOwnedControls = (hostElement, controls) => {
+        controls.forEach(control => removeOwnedNode(hostElement, control));
+      };
+      removeOwnedControls(activeLanguageControlsHost, activeLanguageControls);
+      removeOwnedControls(activeNavigationControlsHost, activeNavigationControls);
+      activeLanguageControlsHost = languageControlsHost;
+      activeNavigationControlsHost = navigationControlsHost;
+      const nextLanguageControls = makeControls();
+      const nextNavigationControls = [makeZoomControls(viewport)];
+      if (languageControlsHost === navigationControlsHost) {
+        languageControlsHost.replaceChildren(nextLanguageControls, ...nextNavigationControls);
+      }
+      else {
+        languageControlsHost.replaceChildren(nextLanguageControls);
+        navigationControlsHost.replaceChildren(...nextNavigationControls);
+      }
+      activeLanguageControls = [nextLanguageControls];
+      activeNavigationControls = nextNavigationControls;
+      const languages = model.mode === 'bilingual'
+        ? ['english', 'chinese']
+        : [model.mode];
+      const languageFlows = languages.map(language => ({ language, flow: model.flows?.[language] })).filter(item => item.flow);
+      if (!languageFlows.some(item => item.flow.nodes?.some(node => node.type === 'text' || node.type === 'token'))) {
+        const empty = documentLike.createElement('span');
+        empty.className = 'pt-flow-empty';
+        empty.textContent = '等待句子数据';
+        viewport.append(empty);
+      } else {
+        renderSvgScene(viewport, languageFlows);
+      }
+      root.append(viewport, overlay);
+      container.replaceChildren(root);
+      activeGraph = root;
+      activeRoot = viewport;
+      viewport.scrollLeft = storedScrollLeft;
+      viewport.scrollTop = currentOptions.externalVerticalScroll === true ? 0 : storedScrollTop;
+      if (externalScrollElement && Number.isFinite(storedExternalScrollTop)) externalScrollElement.scrollTop = storedExternalScrollTop;
+      applyZoom(currentZoom, viewport, false, true, false, { continuous: true });
+      if (shouldInitializeView && viewport.querySelector?.('.flow-graph-svg')) {
+        fitToViewport({ onlyIfUnmoved: false, userInitiated: false });
+        centerLanguage(lastLanguage, false);
+      }
+      const requested = currentOptions.activePaths || currentOptions.highlightPaths || selectedPaths;
+      if ((Array.isArray(requested) && requested.length) || (requested && !Array.isArray(requested))) {
+        applyHighlights(requested, { focus: currentOptions.focusActive === true });
+      }
+      if (currentEntryPaths.length) applyCurrentEntry(currentEntryPaths);
+      return controller;
+    }
+
+    function highlight(paths, options = {}) {
+      applyHighlights(paths, { focus: options.focus === true });
+      return paths;
+    }
+
+    function highlightCurrent(paths) {
+      applyCurrentEntry(paths);
+      return paths;
+    }
+
+    function clear() {
+      selectedPath = null;
+      selectedPaths = [];
+      container.querySelectorAll('.pt-flow-node.is-selected').forEach((node) => node.classList.remove('is-selected'));
+      container.querySelector('.pt-flow-graph')?.classList.remove('is-current-template');
+      container.querySelectorAll('.flow-language-tree').forEach((node) => node.classList.remove('is-current-template'));
+    }
+
+    function clearCurrentEntry() {
+      currentEntryPaths = [];
+      currentEntryNodes.forEach(node => node.classList.remove('is-current-entry'));
+      currentEntryRootNodes.forEach(node => node.classList.remove('is-current-entry-root'));
+      currentEntryNodes.clear();
+      currentEntryRootNodes.clear();
+    }
+
+    function destroy() {
+      cancelCamera();
+      documentLike.removeEventListener?.('visibilitychange', onCameraVisibility);
+      zoomControlsCleanup();
+      destroyed = true;
+      resizeObserver?.disconnect?.();
+      resizeObserver = null;
+      cancelTemplateHover();
+      if (activeRoot) rememberViewState(activeRoot);
+      panCleanup();
+      panCleanup = () => {};
+      removeTemplateHint();
+      activeRoot = null;
+      activeOverlay = null;
+      activeLanguageControls.forEach(control => removeOwnedNode(activeLanguageControlsHost, control));
+      activeNavigationControls.forEach(control => removeOwnedNode(activeNavigationControlsHost, control));
+      activeLanguageControlsHost = null;
+      activeNavigationControlsHost = null;
+      activeLanguageControls = [];
+      activeNavigationControls = [];
+      activeZoomSlider = null;
+      activeZoomOutput = null;
+      removeOwnedNode(container, activeGraph);
+      activeGraph = null;
+    }
+
+   const controller = {
+    render, highlight, highlightCurrent, select: highlight, clearSelection: clear,
+    clearCurrentEntry, clear, destroy, setMode,
+    setZoom(value, options = {}) { return changeZoom(value, options); },
+    cancelCamera,
+    get cameraAnimating() { return cameraAnimation !== null; },
+    followCurrent,
+    fit(options) { return fitToViewport(options || {}); },
+    fitToViewport(options) { return fitToViewport(options || {}); },
+    getState, setState, resetView,
+    center(language) { return centerLanguage(language, true); },
+    recenter(language) { return centerLanguage(language, true); },
+    get zoom() { return currentZoom; }, get mode() { return model?.mode; },
+    get targetLanguage() { return lastLanguage; }, get model() { return model; },
+   };
+    controller.serializeSelection = () => serializeSelection(model?.selection || {});
+    controller.selectedText = () => model ? resolveSelection(model.english, model.selection) : '';
+   const rendered = render(initialOptions);
+   const ResizeObserverCtor = viewportHost.ResizeObserver || documentLike.defaultView?.ResizeObserver;
+   if (typeof ResizeObserverCtor === 'function') {
+     resizeObserver = new ResizeObserverCtor((entries) => {
+       if (destroyed || !activeRoot) return;
+       const entryWidth = Number(entries?.[0]?.contentRect?.width);
+       const width = Number(activeRoot.clientWidth) || (Number.isFinite(entryWidth) ? entryWidth : 0);
+       if (!(width > 0) || width === lastMeasuredWidth) return;
+       const svg = activeRoot.querySelector?.('.flow-graph-svg');
+       const lanes = width < 760 ? 'stacked' : 'side-by-side';
+       if (model?.mode === 'bilingual' && svg?.dataset.flowLanes !== lanes) render({});
+       // A real user pan/zoom/scroll owns the viewport.  Record the width so
+       // the same resize notification cannot refit repeatedly, but leave all
+       // view coordinates untouched.
+       if (userMoved || currentOptions.autoFitOnResize === false) { lastMeasuredWidth = width; rememberViewState(activeRoot); return; }
+       fitToViewport({ onlyIfUnmoved: true });
+     });
+     resizeObserver.observe(container);
+   }
+   return rendered;
+  }
+
+  const api = {
+    parse,
+    serialize,
+    collectLeaves,
+    templateCompleteText,
+    buildModel,
+    render: createGraph,
+    buildFlowModel,
+    tokenHue,
+    tokenColor,
+    templateColor,
+    snapZoom,
+    zoomScrollPosition,
+    flowLayoutSettings,
+    flowSceneGeometryValid,
+    createSelectionState,
+    selectOption,
+    resolveSelection,
+    serializeSelection,
+    deserializeSelection,
+  };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  const namespace = host.SorceryParaTranz || (host.SorceryParaTranz = {});
+  namespace.flow = api;
+})(typeof unsafeWindow !== 'undefined' ? unsafeWindow : (typeof window !== 'undefined' ? window : globalThis));

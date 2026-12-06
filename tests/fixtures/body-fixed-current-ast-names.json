@@ -1,0 +1,652 @@
+[
+  {
+    "root_key": "s2.stitches.at_gate.stitches.hub.content.2.sequence.1.0-4.root-sequence-1.__body_template__",
+    "root_original": "<br><br>⟦WhatNowHissesCan:01⟧<br><br>Perhaps a DOP spell would be the best, after all.",
+    "root_translation": "<br><br>⟦WhatNowHissesCan:01⟧<br><br>Perhaps a DOP spell would be the best, after all.",
+    "root_stage": 0,
+    "pointer": "/stitches/at_gate/stitches/hub/content/2/sequence/1",
+    "window": [
+      0,
+      4
+    ],
+    "execution": "root/sequence/1",
+    "source_list": [
+      "<br><br>",
+      {
+        "condition": {
+          "func": "HasRead",
+          "params": [
+            ":with_beggar"
+          ]
+        },
+        "then": [
+          "'What now?' hisses ",
+          {
+            "buildingBlock": "tomas",
+            "params": {}
+          },
+          ". ",
+          {
+            "condition": {
+              "func": "FlagIsSet",
+              "params": [
+                "tomas_saw_magic"
+              ]
+            },
+            "then": [
+              "'Can you do some magic to open the door?'"
+            ]
+          }
+        ]
+      },
+      "<br><br>",
+      "Perhaps a DOP spell would be the best, after all."
+    ],
+    "fixed_leaves": [
+      {
+        "key": "at_gate.hub.2.seq.1.3",
+        "original": "Perhaps a DOP spell would be the best, after all.",
+        "translation": "或许 DOP 法术是最好的选择。",
+        "stage": 3,
+        "pointer": "/stitches/at_gate/stitches/hub/content/2/sequence/1/3"
+      }
+    ]
+  },
+  {
+    "root_key": "s2.stitches.play_a_turn.stitches.lose.content.2-14.root.__body_template__",
+    "root_original": "⟦CursingFuriousAngrilyDefeated:01⟧, you ⟦HandOver:02⟧ ⟦PrintNum:03⟧ chips to ⟦ListPlayers:04⟧. You ⟦AreDownToJust:05⟧ ⟦PlentyALotEnough:06⟧.",
+    "root_translation": "⟦CursingFuriousAngrilyDefeated:01⟧, you ⟦HandOver:02⟧ ⟦PrintNum:03⟧ chips to ⟦ListPlayers:04⟧. You ⟦AreDownToJust:05⟧ ⟦PlentyALotEnough:06⟧.",
+    "root_stage": 0,
+    "pointer": "/stitches/play_a_turn/stitches/lose/content",
+    "window": [
+      2,
+      14
+    ],
+    "execution": "root",
+    "source_list": [
+      "",
+      "",
+      {
+        "condition": {
+          "buildingBlock": "down",
+          "params": {
+            "__bbdown0": {
+              "get": "honour"
+            }
+          }
+        },
+        "then": [
+          {
+            "cycle": [
+              [
+                "Cursing"
+              ],
+              [
+                "Furious"
+              ],
+              [
+                "Angrily"
+              ],
+              [
+                "Defeated"
+              ]
+            ]
+          }
+        ],
+        "otherwise": [
+          {
+            "cycle": [
+              [
+                "Shrugging"
+              ],
+              [
+                "Smiling"
+              ],
+              [
+                "With a sigh"
+              ]
+            ]
+          }
+        ]
+      },
+      ", you ",
+      {
+        "cycle": [
+          [
+            "hand over"
+          ],
+          [
+            "give"
+          ],
+          [
+            "pay"
+          ]
+        ]
+      },
+      " ",
+      {
+        "buildingBlock": "print_num",
+        "params": {
+          "__bbprint_num0": {
+            "get": "price"
+          }
+        }
+      },
+      " chips to ",
+      {
+        "buildingBlock": "list_players",
+        "params": {
+          "__bblist_players0": {
+            "get": "player_at"
+          },
+          "__bblist_players1": 3,
+          "__bblist_players2": true,
+          "__bblist_players3": 0
+        }
+      },
+      ". You ",
+      {
+        "condition": {
+          "func": "LessThan",
+          "params": [
+            {
+              "get": "gambling_chips"
+            },
+            10
+          ]
+        },
+        "then": [
+          "are down to ",
+          {
+            "cycle": [
+              [
+                "just"
+              ],
+              [
+                "only"
+              ]
+            ]
+          }
+        ],
+        "otherwise": [
+          {
+            "cycle": [
+              [
+                "still"
+              ],
+              [
+                ""
+              ]
+            ]
+          },
+          " have"
+        ]
+      },
+      " ",
+      {
+        "condition": {
+          "func": "GreaterThan",
+          "params": [
+            {
+              "get": "gambling_chips"
+            },
+            25
+          ]
+        },
+        "then": [
+          {
+            "cycle": [
+              [
+                "plenty"
+              ],
+              [
+                "a lot"
+              ],
+              [
+                "enough"
+              ]
+            ]
+          },
+          ", though"
+        ],
+        "otherwise": [
+          {
+            "buildingBlock": "print_num",
+            "params": {
+              "__bbprint_num0": {
+                "get": "gambling_chips"
+              }
+            }
+          },
+          " chips"
+        ]
+      },
+      "."
+    ],
+    "fixed_leaves": [
+      {
+        "key": "play_a_turn.lose.3",
+        "original": ", you ",
+        "translation": "",
+        "stage": 0,
+        "pointer": "/stitches/play_a_turn/stitches/lose/content/3"
+      },
+      {
+        "key": "play_a_turn.lose.7",
+        "original": " chips to ",
+        "translation": "",
+        "stage": 0,
+        "pointer": "/stitches/play_a_turn/stitches/lose/content/7"
+      },
+      {
+        "key": "play_a_turn.lose.9",
+        "original": ". You ",
+        "translation": "",
+        "stage": 0,
+        "pointer": "/stitches/play_a_turn/stitches/lose/content/9"
+      },
+      {
+        "key": "play_a_turn.lose.13",
+        "original": ".",
+        "translation": "",
+        "stage": 0,
+        "pointer": "/stitches/play_a_turn/stitches/lose/content/13"
+      }
+    ]
+  },
+  {
+    "root_key": "s2.stitches.play_a_turn.stitches.endgame.content.4.then.0-6.root-then.__body_template__",
+    "root_original": " ⟦OppCHe:01⟧ ⟦GetsUp:02⟧ and⟦MovesShiftsOverTo:03⟧",
+    "root_translation": " ⟦OppCHe:01⟧ ⟦GetsUp:02⟧ and⟦MovesShiftsOverTo:03⟧",
+    "root_stage": 0,
+    "pointer": "/stitches/play_a_turn/stitches/endgame/content/4/then",
+    "window": [
+      0,
+      6
+    ],
+    "execution": "root/then",
+    "source_list": [
+      " ",
+      {
+        "buildingBlock": "opp_c_he",
+        "params": {}
+      },
+      " ",
+      {
+        "cycle": [
+          [
+            "gets ",
+            {
+              "cycle": [
+                [
+                  "up"
+                ],
+                [
+                  "to ",
+                  {
+                    "buildingBlock": "opp_his",
+                    "params": {}
+                  },
+                  " feet"
+                ],
+                [
+                  "up from the table"
+                ]
+              ]
+            }
+          ],
+          [
+            "bids you farewell"
+          ],
+          [
+            "nods ",
+            {
+              "cycle": [
+                [
+                  "once"
+                ],
+                [
+                  "to you"
+                ]
+              ]
+            }
+          ],
+          [
+            "stands"
+          ],
+          [
+            "rises"
+          ]
+        ]
+      },
+      " and",
+      {
+        "condition": {
+          "func": "Equals",
+          "params": [
+            {
+              "get": "table_calculated"
+            },
+            0
+          ]
+        },
+        "then": [
+          {
+            "condition": {
+              "func": "GreaterThanOrEqualTo",
+              "params": [
+                {
+                  "get": "adjusted_fund"
+                },
+                35
+              ]
+            },
+            "then": [
+              " ",
+              {
+                "buildingBlock": "cashes_out",
+                "params": {
+                  "__bbcashes_out0": {
+                    "get": "player_at"
+                  }
+                }
+              },
+              "."
+            ],
+            "otherwise": [
+              " ",
+              {
+                "buildingBlock": "quits_the_hall",
+                "params": {
+                  "__bbquits_the_hall0": {
+                    "get": "player_at"
+                  }
+                }
+              },
+              "."
+            ]
+          }
+        ],
+        "otherwise": [
+          " ",
+          {
+            "cycle": [
+              [
+                "moves"
+              ],
+              [
+                "shifts"
+              ]
+            ]
+          },
+          " ",
+          {
+            "cycle": [
+              [
+                "over to"
+              ],
+              [
+                "to"
+              ]
+            ]
+          },
+          " ",
+          {
+            "cycle": [
+              [
+                "a ",
+                {
+                  "condition": {
+                    "buildingBlock": "moving_up",
+                    "params": {
+                      "__bbmoving_up0": {
+                        "get": "player_at"
+                      }
+                    }
+                  },
+                  "then": [
+                    "higher"
+                  ],
+                  "otherwise": [
+                    "lower"
+                  ]
+                },
+                "-stake table"
+              ],
+              [
+                {
+                  "buildingBlock": "the_table",
+                  "params": {
+                    "__bbthe_table0": {
+                      "buildingBlock": "money_for_table",
+                      "params": {
+                        "__bbmoney_for_table0": {
+                          "get": "table_calculated"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            ]
+          },
+          "."
+        ]
+      }
+    ],
+    "fixed_leaves": [
+      {
+        "key": "play_a_turn.endgame.4.then.4",
+        "original": " and",
+        "translation": "",
+        "stage": 0,
+        "pointer": "/stitches/play_a_turn/stitches/endgame/content/4/then/4"
+      }
+    ]
+  },
+  {
+    "root_key": "s2.stitches.resolve_computer_vs_computer_play.stitches.describe.content.3-7.root.__body_template__",
+    "root_original": "⟦NearbyOverOn:01⟧ ⟦HaveJustFinishedA:02⟧.",
+    "root_translation": "⟦NearbyOverOn:01⟧ ⟦HaveJustFinishedA:02⟧.",
+    "root_stage": 0,
+    "pointer": "/stitches/resolve_computer_vs_computer_play/stitches/describe/content",
+    "window": [
+      3,
+      7
+    ],
+    "execution": "root",
+    "source_list": [
+      "",
+      "",
+      "",
+      {
+        "condition": {
+          "func": "And",
+          "params": [
+            {
+              "buildingBlock": "testflag",
+              "params": {
+                "__bbtestflag0": {
+                  "get": "vlada_hub_switches"
+                },
+                "__bbtestflag1": 1
+              }
+            },
+            {
+              "func": "Not",
+              "params": [
+                {
+                  "buildingBlock": "testflag",
+                  "params": {
+                    "__bbtestflag0": {
+                      "get": "vlada_hub_switches"
+                    },
+                    "__bbtestflag1": 8
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "buildingBlock": "list_players",
+            "params": {
+              "__bblist_players0": {
+                "get": "price"
+              },
+              "__bblist_players1": 4,
+              "__bblist_players2": false,
+              "__bblist_players3": 0
+            }
+          }
+        ],
+        "otherwise": [
+          "<br><br>",
+          {
+            "cycle": [
+              [
+                "Nearby,"
+              ],
+              [
+                "Over"
+              ]
+            ]
+          },
+          " on ",
+          {
+            "buildingBlock": "the_table",
+            "params": {
+              "__bbthe_table0": {
+                "get": "price"
+              }
+            }
+          },
+          ", ",
+          {
+            "buildingBlock": "list_players",
+            "params": {
+              "__bblist_players0": {
+                "get": "price"
+              },
+              "__bblist_players1": 3,
+              "__bblist_players2": false,
+              "__bblist_players3": 0
+            }
+          }
+        ]
+      },
+      " ",
+      {
+        "cycle": [
+          [
+            "have just finished a game"
+          ],
+          [
+            "finish a ",
+            {
+              "cycle": [
+                [
+                  "tense"
+                ],
+                [
+                  "close"
+                ]
+              ]
+            },
+            " game"
+          ],
+          [
+            "have played each other"
+          ]
+        ]
+      },
+      "."
+    ],
+    "fixed_leaves": [
+      {
+        "key": "resolve_computer_vs_computer_play.describe.6",
+        "original": ".",
+        "translation": "",
+        "stage": 0,
+        "pointer": "/stitches/resolve_computer_vs_computer_play/stitches/describe/content/6"
+      }
+    ]
+  },
+  {
+    "root_key": "s2.stitches.vlada_game_hub.stitches.tables.content.5.then.0-4.root-then.__body_template__",
+    "root_original": "⟦PlacesAtTheThe:01⟧ ⟦ListPlayers:02⟧. ",
+    "root_translation": "⟦PlacesAtTheThe:01⟧ ⟦ListPlayers:02⟧. ",
+    "root_stage": 0,
+    "pointer": "/stitches/vlada_game_hub/stitches/tables/content/5/then",
+    "window": [
+      0,
+      4
+    ],
+    "execution": "root/then",
+    "source_list": [
+      {
+        "condition": {
+          "buildingBlock": "both_tables_busy",
+          "params": {
+            "__bbboth_tables_busy0": 5
+          }
+        },
+        "then": [
+          {
+            "cycle": [
+              [
+                "Places at the"
+              ],
+              [
+                "The"
+              ]
+            ]
+          },
+          " five Gold Piece tables are ",
+          {
+            "cycle": [
+              [
+                "occupied"
+              ],
+              [
+                "taken"
+              ]
+            ]
+          },
+          " by "
+        ],
+        "otherwise": [
+          "At ",
+          {
+            "buildingBlock": "the_table",
+            "params": {
+              "__bbthe_table0": 5
+            }
+          },
+          " is"
+        ]
+      },
+      " ",
+      {
+        "buildingBlock": "list_players",
+        "params": {
+          "__bblist_players0": 5,
+          "__bblist_players1": 3,
+          "__bblist_players2": false,
+          "__bblist_players3": 0
+        }
+      },
+      ". "
+    ],
+    "fixed_leaves": [
+      {
+        "key": "vlada_game_hub.tables.5.then.3",
+        "original": ". ",
+        "translation": "",
+        "stage": 0,
+        "pointer": "/stitches/vlada_game_hub/stitches/tables/content/5/then/3"
+      }
+    ]
+  }
+]

@@ -18,6 +18,8 @@ public:
     ResourceBytes load_atlas_raw(std::string_view resource) const noexcept;
     ResourceBytes load_font(std::string_view replacement) const noexcept;
     ResourceBytes load_spellbook_page(std::string_view resource) const noexcept;
+    ResourceBytes load_ui_texture(std::string_view resource, std::string_view type,
+                                  LocaleMode mode) const noexcept;
     ResourceBytes load_locale_json(std::string_view resource, std::string_view type,
                                    LocaleMode mode,
                                    std::string_view container_directory) const noexcept;

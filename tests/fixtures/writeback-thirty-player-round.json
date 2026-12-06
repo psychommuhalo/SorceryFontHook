@@ -1,0 +1,204 @@
+{
+  "rootId": 1092741457,
+  "editedId": 1092741459,
+  "rows": [
+    {
+      "context": "上文：\n下文：\n包含槽位：\n⟦Opponent:01⟧ = {BuildingBlock:opponent}\n⟦SighsAnd:02⟧ = {{sighs|curses}, and|∅}\n⟦Puts:03⟧ = {puts|tosses|flicks|pushes}\n⟦OneOfOpHis:04⟧ = {one of {BuildingBlock:op_his} dice|a die}\n⟦OverTheTable:05⟧ = {{over|across|into the {middle|centre} of} the table|out of {BuildingBlock:op_his} hand|onto the floor}",
+      "id": 1092741457,
+      "key": "s2.buildingBlocks.player_wins_round.0-10.root.__body_template__",
+      "original": "⟦Opponent:01⟧ ⟦SighsAnd:02⟧ ⟦Puts:03⟧ ⟦OneOfOpHis:04⟧ ⟦OverTheTable:05⟧.",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13149
+    },
+    {
+      "context": "上文：\n下文：\n包含槽位：\n⟦Sighs:01⟧ = {sighs|curses}",
+      "id": 1092741458,
+      "key": "Sorcery2.Sorcery2.buildingBlocks.player_wins_round.2.cycle.0.__template__",
+      "original": "⟦Sighs:01⟧, and",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13150
+    },
+    {
+      "context": "例句：sighs\n完整句子：{sighs|curses}, and\n上文：\n下文：\n所属模板：⟦Sighs:01⟧, and\n所属槽位：⟦Sighs:01⟧",
+      "id": 1092741459,
+      "key": "BB.player_wins_round.2.cyc.0.0.cyc.0.0",
+      "original": "sighs",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13151
+    },
+    {
+      "context": "例句：curses\n完整句子：{sighs|curses}, and\n上文：\n下文：\n所属模板：⟦Sighs:01⟧, and\n所属槽位：⟦Sighs:01⟧",
+      "id": 1092741460,
+      "key": "BB.player_wins_round.2.cyc.0.0.cyc.1.0",
+      "original": "curses",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13152
+    },
+    {
+      "context": "例句：puts\n完整句子：{BuildingBlock:opponent} {{sighs|curses}, and|∅} {puts|tosses|flicks|pushes} {one of {BuildingBlock:op_his} dice|a die} {{over|across|into the {middle|centre} of} the table|out of {BuildingBlock:op_his} hand|onto the floor}.\n上文：\n下文：\n所属模板：⟦Opponent:01⟧ ⟦SighsAnd:02⟧ ⟦Puts:03⟧ ⟦OneOfOpHis:04⟧ ⟦OverTheTable:05⟧.\n所属槽位：⟦Puts:03⟧",
+      "id": 1092741461,
+      "key": "BB.player_wins_round.4.cyc.0.0",
+      "original": "puts",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13153
+    },
+    {
+      "context": "例句：tosses\n完整句子：{BuildingBlock:opponent} {{sighs|curses}, and|∅} {puts|tosses|flicks|pushes} {one of {BuildingBlock:op_his} dice|a die} {{over|across|into the {middle|centre} of} the table|out of {BuildingBlock:op_his} hand|onto the floor}.\n上文：\n下文：\n所属模板：⟦Opponent:01⟧ ⟦SighsAnd:02⟧ ⟦Puts:03⟧ ⟦OneOfOpHis:04⟧ ⟦OverTheTable:05⟧.\n所属槽位：⟦Puts:03⟧",
+      "id": 1092741462,
+      "key": "BB.player_wins_round.4.cyc.1.0",
+      "original": "tosses",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13154
+    },
+    {
+      "context": "例句：flicks\n完整句子：{BuildingBlock:opponent} {{sighs|curses}, and|∅} {puts|tosses|flicks|pushes} {one of {BuildingBlock:op_his} dice|a die} {{over|across|into the {middle|centre} of} the table|out of {BuildingBlock:op_his} hand|onto the floor}.\n上文：\n下文：\n所属模板：⟦Opponent:01⟧ ⟦SighsAnd:02⟧ ⟦Puts:03⟧ ⟦OneOfOpHis:04⟧ ⟦OverTheTable:05⟧.\n所属槽位：⟦Puts:03⟧",
+      "id": 1092741463,
+      "key": "BB.player_wins_round.4.cyc.2.0",
+      "original": "flicks",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13155
+    },
+    {
+      "context": "例句：pushes\n完整句子：{BuildingBlock:opponent} {{sighs|curses}, and|∅} {puts|tosses|flicks|pushes} {one of {BuildingBlock:op_his} dice|a die} {{over|across|into the {middle|centre} of} the table|out of {BuildingBlock:op_his} hand|onto the floor}.\n上文：\n下文：\n所属模板：⟦Opponent:01⟧ ⟦SighsAnd:02⟧ ⟦Puts:03⟧ ⟦OneOfOpHis:04⟧ ⟦OverTheTable:05⟧.\n所属槽位：⟦Puts:03⟧",
+      "id": 1092741464,
+      "key": "BB.player_wins_round.4.cyc.3.0",
+      "original": "pushes",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13156
+    },
+    {
+      "context": "上文：\n下文：\n包含槽位：\n⟦OpHis:01⟧ = {BuildingBlock:op_his}",
+      "id": 1092741465,
+      "key": "s2.buildingBlocks.player_wins_round.6.cycle.0.0-3.root-cycle-0.__body_template__",
+      "original": "one of ⟦OpHis:01⟧ dice",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13157
+    },
+    {
+      "context": "例句：a die\n完整句子：{BuildingBlock:opponent} {{sighs|curses}, and|∅} {puts|tosses|flicks|pushes} {one of {BuildingBlock:op_his} dice|a die} {{over|across|into the {middle|centre} of} the table|out of {BuildingBlock:op_his} hand|onto the floor}.\n上文：\n下文：\n所属模板：⟦Opponent:01⟧ ⟦SighsAnd:02⟧ ⟦Puts:03⟧ ⟦OneOfOpHis:04⟧ ⟦OverTheTable:05⟧.\n所属槽位：⟦OneOfOpHis:04⟧",
+      "id": 1092741468,
+      "key": "BB.player_wins_round.6.cyc.1.0",
+      "original": "a die",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13160
+    },
+    {
+      "context": "上文：\n下文：\n包含槽位：\n⟦Over:01⟧ = {over|across|into the {middle|centre} of}",
+      "id": 1092741469,
+      "key": "s2.buildingBlocks.player_wins_round.8.cycle.0.0-2.root-cycle-0.__body_template__",
+      "original": "⟦Over:01⟧ the table",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13161
+    },
+    {
+      "context": "例句：over\n完整句子：{over|across|into the {middle|centre} of} the table\n上文：\n下文：\n所属模板：⟦Over:01⟧ the table\n所属槽位：⟦Over:01⟧",
+      "id": 1092741470,
+      "key": "BB.player_wins_round.8.cyc.0.0.cyc.0.0",
+      "original": "over",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13162
+    },
+    {
+      "context": "例句：across\n完整句子：{over|across|into the {middle|centre} of} the table\n上文：\n下文：\n所属模板：⟦Over:01⟧ the table\n所属槽位：⟦Over:01⟧",
+      "id": 1092741471,
+      "key": "BB.player_wins_round.8.cyc.0.0.cyc.1.0",
+      "original": "across",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13163
+    },
+    {
+      "context": "上文：\n下文：\n包含槽位：\n⟦Middle:01⟧ = {middle|centre}",
+      "id": 1092741472,
+      "key": "s2.buildingBlocks.player_wins_round.8.cycle.0.0.cycle.2.0-3.root-cycle-0-cycle-2.__body_template__",
+      "original": "into the ⟦Middle:01⟧ of",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13164
+    },
+    {
+      "context": "例句：middle\n完整句子：into the {middle|centre} of\n上文：\n下文：\n所属模板：into the ⟦Middle:01⟧ of\n所属槽位：⟦Middle:01⟧",
+      "id": 1092741473,
+      "key": "BB.player_wins_round.8.cyc.0.0.cyc.2.1.seq.0.0",
+      "original": "middle",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13165
+    },
+    {
+      "context": "例句：centre\n完整句子：into the {middle|centre} of\n上文：\n下文：\n所属模板：into the ⟦Middle:01⟧ of\n所属槽位：⟦Middle:01⟧",
+      "id": 1092741474,
+      "key": "BB.player_wins_round.8.cyc.0.0.cyc.2.1.seq.1.0",
+      "original": "centre",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13166
+    },
+    {
+      "context": "上文：\n下文：\n包含槽位：\n⟦OpHis:01⟧ = {BuildingBlock:op_his}",
+      "id": 1092741475,
+      "key": "s2.buildingBlocks.player_wins_round.8.cycle.1.0-3.root-cycle-1.__body_template__",
+      "original": "out of ⟦OpHis:01⟧ hand",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13167
+    },
+    {
+      "context": "例句：onto the floor\n完整句子：{BuildingBlock:opponent} {{sighs|curses}, and|∅} {puts|tosses|flicks|pushes} {one of {BuildingBlock:op_his} dice|a die} {{over|across|into the {middle|centre} of} the table|out of {BuildingBlock:op_his} hand|onto the floor}.\n上文：\n下文：\n所属模板：⟦Opponent:01⟧ ⟦SighsAnd:02⟧ ⟦Puts:03⟧ ⟦OneOfOpHis:04⟧ ⟦OverTheTable:05⟧.\n所属槽位：⟦OverTheTable:05⟧",
+      "id": 1092741476,
+      "key": "BB.player_wins_round.8.cyc.2.0",
+      "original": "onto the floor",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13168
+    }
+  ]
+}

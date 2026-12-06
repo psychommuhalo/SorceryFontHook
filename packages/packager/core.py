@@ -6,6 +6,7 @@ import re
 import struct
 import zlib
 from dataclasses import dataclass
+from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from typing import Any, Sequence
 
@@ -339,8 +340,30 @@ def load_translation_snapshot(
     )
 
 
+_DICE_OPPONENTS = ("beggarGirl", "creature", "flanker", "innkeeper", "oldMan", "redEye", "sailor")
+_EXTRA_JSON_DOCUMENTS = {
+    "common/dice_help.csv.json": _DocumentSpec(
+        "common-dice-help", "common", "common", "diceHelpText.json", "json-pointer"
+    ),
+    "common/dice_monk.csv.json": _DocumentSpec(
+        "common-dice-monk", "common", "common", "monk.json", "json-pointer"
+    ),
+    **{
+        f"Sorcery2/DiceOpponents/{name}.csv.json": _DocumentSpec(
+            f"s2-dice-{name}", "s2-story", "s2_stub", f"{name}.json", "json-pointer"
+        )
+        for name in _DICE_OPPONENTS
+    },
+    "Sorcery2/savesummary.csv.json": _DocumentSpec(
+        "s2-savesummary", "s2-story", "s2_stub", "savesummary.json", "json-pointer"
+    ),
+    "Sorcery2/time_rewind.csv.json": _DocumentSpec(
+        "s2-time-rewind", "s2-story", "s2_stub", "timeRewind.json", "json-pointer"
+    ),
+}
+
+
 def _document_for(relative: str) -> _DocumentSpec:
-    parts = PurePosixPath(relative).parts
     if relative == "common/spellbook.csv.json":
         return _DocumentSpec("common-spellbook", "common", "common", "spellBook.json", "spellbook")
     if relative == "common/spirits.csv.json":
@@ -355,6 +378,12 @@ def _document_for(relative: str) -> _DocumentSpec:
     if inventory:
         part = inventory.group(1)
         return _DocumentSpec(f"s{part}-inventory", f"s{part}-story", f"s{part}_stub", "inventory.json", "keyed-catalog")
+    if relative in _EXTRA_JSON_DOCUMENTS:
+        return _EXTRA_JSON_DOCUMENTS[relative]
+    credits = re.fullmatch(r"Sorcery([12])/credits\.csv\.json", relative)
+    if credits:
+        part = credits.group(1)
+        return _DocumentSpec(f"s{part}-credits", f"s{part}-data", f"s{part}", "credits.html", "html-blocks")
     story = re.fullmatch(r"Sorcery([12])/.+\.json", relative)
     if story:
         part = story.group(1)
@@ -370,8 +399,48 @@ def _document_for(relative: str) -> _DocumentSpec:
     raise ImportValidationError(f"unsupported translation file: {relative}")
 
 
+class _HtmlBlockParser(HTMLParser):
+    def __init__(self, text: str) -> None:
+        super().__init__(convert_charrefs=False)
+        self.text = text
+        self.line_offsets = [0, *(match.end() for match in re.finditer("\n", text))]
+        self.open_block: tuple[str, int] | None = None
+        self.blocks: dict[str, tuple[int, int]] = {}
+
+    def text_offset(self) -> int:
+        line, column = self.getpos()
+        return self.line_offsets[line - 1] + column
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in ("h2", "h3", "p"):
+            self.open_block = tag, self.text_offset() + len(self.get_starttag_text())
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        pass
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.open_block is None or self.open_block[0] != tag:
+            return
+        _, start = self.open_block
+        end = self.text_offset()
+        if self.text[start:end].strip():
+            self.blocks[f"block.{len(self.blocks):03d}"] = (start, end)
+        self.open_block = None
+
+
+def _html_blocks(text: str) -> dict[str, tuple[int, int]]:
+    parser = _HtmlBlockParser(text)
+    parser.feed(text)
+    parser.close()
+    return parser.blocks
+
+
 def _read_source_document(source_root: Path, spec: _DocumentSpec) -> tuple[bytes, Any]:
     fallback = source_root / spec.source_tree / PurePosixPath(spec.relative_path)
+    if spec.adapter == "html-blocks":
+        data = fallback.read_bytes()
+        text = data.decode("utf-8")
+        return data, {key: text[start:end] for key, (start, end) in _html_blocks(text).items()}
     if spec.adapter != "story-reference" or not spec.derived_main or not spec.derived_inkcontent:
         data = fallback.read_bytes()
         return data, _parse_json_bytes(data, str(fallback))
@@ -576,6 +645,8 @@ def _resolve_spellbook(document: dict[str, Any], key: str) -> tuple[str | int, .
         name, field = "preface", "bodyText"
     elif key.endswith("_requirements"):
         name, field = key[: -len("_requirements")], "requirements"
+    elif key.endswith("_summary"):
+        name, field = key[: -len("_summary")], "summary"
     else:
         name, field = key, "description"
     if name not in names or field not in pages[names[name]]:
@@ -596,7 +667,18 @@ def _resolve_catalog(
     categories = document.get("categories")
     if not isinstance(categories, (dict, list)):
         raise ImportValidationError("inventory categories is not an object or array")
-    suffixes = (("_resultText", ("usebutton", "resultText")), ("_plural", ("plural",)), ("", ("name",)))
+    if key.startswith("_category_"):
+        path = ("categories", key.removeprefix("_category_"), "name")
+        pointer = canonical_pointer(path)
+        if resolve_pointer(document, pointer) != row.original:
+            raise ImportValidationError(f"original mismatch at {pointer}: row={row.original!r}")
+        return path
+    suffixes = (
+        ("_resultText", ("usebutton", "resultText")),
+        ("_useLabel", ("usebutton", "label")),
+        ("_plural", ("plural",)),
+        ("", ("name",)),
+    )
     base = key
     tail: tuple[str, ...] = ()
     for suffix, candidate_tail in suffixes:
@@ -624,7 +706,7 @@ def _resolve_catalog(
         return resolved[0]
     if len(resolved) > 1 and catalog_rows:
         # The catalog exchange key has an explicit field grammar: K is the
-        # name, K_plural and K_resultText are fields of that same source item.
+        # name, K_plural, K_resultText and K_useLabel are fields of that same source item.
         # An exact companion field can distinguish two items sharing K, but
         # its translation/stage/English similarity never supplies authority.
         # Require every supplied same-route companion to agree on the exact
@@ -675,6 +757,15 @@ def _resolve_row(
         return _resolve_spellbook(document, row.key)
     if spec.adapter == "keyed-catalog":
         return _resolve_catalog(document, row, spec, catalog_rows=catalog_rows)
+    if spec.adapter in ("json-pointer", "html-blocks"):
+        pointer = canonical_pointer((row.key,)) if spec.adapter == "html-blocks" else row.key
+        path = _pointer_tokens(pointer)
+        if not path:
+            raise ImportValidationError("the document root cannot be replaced")
+        original = resolve_pointer(document, pointer)
+        if not isinstance(original, str) or original != row.original:
+            raise ImportValidationError(f"original mismatch at {pointer}: source={original!r}, row={row.original!r}")
+        return path
     raise ImportValidationError(f"unsupported adapter: {spec.adapter}")
 
 

@@ -1,0 +1,155 @@
+{
+  "provenance": "Localization/Sorcery1/FightScenes/skunkbear_extract.csv.json; isolated numeric identities",
+  "rows": [
+    {
+      "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.__template__",
+      "original": "You ⟦Edge:01⟧ ⟦Left:02⟧ around ⟦TheMonster:03⟧, keeping your ⟦Guard:04⟧ ⟦Up:05⟧. ⟦MONSTERTEXT:06⟧",
+      "translation": "你⟦Edge:01⟧ ⟦Left:02⟧绕过⟦TheMonster:03⟧，同时让自己的⟦Guard:04⟧ ⟦Up:05⟧。⟦MONSTERTEXT:06⟧",
+      "stage": 0,
+      "context": "例句：You edge left around [the monster], keeping your guard up. [MONSTER TEXT]\n完整句子：You {edge|circle|ease} {left|right} around {[the monster]|the creature|the foul beast}, keeping your {guard|sword|blade|defences|readiness} {up|high}. [MONSTER TEXT]\n包含叶子：\n⟦Edge:01⟧ = {edge|circle|ease}\n⟦Left:02⟧ = {left|right}\n⟦TheMonster:03⟧ = {[the monster]|the creature|the foul beast}\n⟦Guard:04⟧ = {guard|sword|blade|defences|readiness}\n⟦Up:05⟧ = {up|high}\n⟦MONSTERTEXT:06⟧ = [MONSTER TEXT]",
+      "id": 700,
+      "fileId": 77,
+      "rowIndex": 0
+    },
+    {
+      "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0",
+      "original": "edge",
+      "translation": "侧步挪向",
+      "stage": 1,
+      "context": "例句：You 【edge】 left around [the monster], keeping your guard up. [MONSTER TEXT]\n完整句子：You {edge|circle|ease} {left|right} around {[the monster]|the creature|the foul beast}, keeping your {guard|sword|blade|defences|readiness} {up|high}. [MONSTER TEXT]\n所属槽位：⟦Edge:01⟧",
+      "id": 701,
+      "fileId": 77,
+      "rowIndex": 1
+    },
+    {
+      "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.1",
+      "original": "circle",
+      "translation": "环绕着",
+      "stage": 1,
+      "context": "例句：You 【circle】 left around [the monster], keeping your guard up. [MONSTER TEXT]\n完整句子：You {edge|circle|ease} {left|right} around {[the monster]|the creature|the foul beast}, keeping your {guard|sword|blade|defences|readiness} {up|high}. [MONSTER TEXT]\n所属槽位：⟦Edge:01⟧",
+      "id": 702,
+      "fileId": 77,
+      "rowIndex": 2
+    },
+    {
+      "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.2",
+      "original": "ease",
+      "translation": "缓步移向",
+      "stage": 1,
+      "context": "例句：You 【ease】 left around [the monster], keeping your guard up. [MONSTER TEXT]\n完整句子：You {edge|circle|ease} {left|right} around {[the monster]|the creature|the foul beast}, keeping your {guard|sword|blade|defences|readiness} {up|high}. [MONSTER TEXT]\n所属槽位：⟦Edge:01⟧",
+      "id": 703,
+      "fileId": 77,
+      "rowIndex": 3
+    },
+    {
+      "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0",
+      "original": "left",
+      "translation": "左侧",
+      "stage": 1,
+      "context": "例句：You edge 【left】 around [the monster], keeping your guard up. [MONSTER TEXT]\n完整句子：You {edge|circle|ease} {left|right} around {[the monster]|the creature|the foul beast}, keeping your {guard|sword|blade|defences|readiness} {up|high}. [MONSTER TEXT]\n所属槽位：⟦Left:02⟧",
+      "id": 704,
+      "fileId": 77,
+      "rowIndex": 4
+    },
+    {
+      "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.1",
+      "original": "right",
+      "translation": "右侧",
+      "stage": 1,
+      "context": "例句：You edge 【right】 around [the monster], keeping your guard up. [MONSTER TEXT]\n完整句子：You {edge|circle|ease} {left|right} around {[the monster]|the creature|the foul beast}, keeping your {guard|sword|blade|defences|readiness} {up|high}. [MONSTER TEXT]\n所属槽位：⟦Left:02⟧",
+      "id": 705,
+      "fileId": 77,
+      "rowIndex": 5
+    },
+    {
+      "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.1",
+      "original": "the creature",
+      "translation": "这头怪物",
+      "stage": 1,
+      "context": "例句：You edge left around 【the creature】, keeping your guard up. [MONSTER TEXT]\n完整句子：You {edge|circle|ease} {left|right} around {[the monster]|the creature|the foul beast}, keeping your {guard|sword|blade|defences|readiness} {up|high}. [MONSTER TEXT]\n所属槽位：⟦TheMonster:03⟧",
+      "id": 706,
+      "fileId": 77,
+      "rowIndex": 6
+    },
+    {
+      "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.5.cycle.2",
+      "original": "the foul beast",
+      "translation": "这头恶兽",
+      "stage": 1,
+      "context": "例句：You edge left around 【the foul beast】, keeping your guard up. [MONSTER TEXT]\n完整句子：You {edge|circle|ease} {left|right} around {[the monster]|the creature|the foul beast}, keeping your {guard|sword|blade|defences|readiness} {up|high}. [MONSTER TEXT]\n所属槽位：⟦TheMonster:03⟧",
+      "id": 707,
+      "fileId": 77,
+      "rowIndex": 7
+    },
+    {
+      "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.0",
+      "original": "guard",
+      "translation": "守势",
+      "stage": 1,
+      "context": "例句：You edge left around [the monster], keeping your 【guard】 up. [MONSTER TEXT]\n完整句子：You {edge|circle|ease} {left|right} around {[the monster]|the creature|the foul beast}, keeping your {guard|sword|blade|defences|readiness} {up|high}. [MONSTER TEXT]\n所属槽位：⟦Guard:04⟧",
+      "id": 708,
+      "fileId": 77,
+      "rowIndex": 8
+    },
+    {
+      "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.1",
+      "original": "sword",
+      "translation": "长剑",
+      "stage": 1,
+      "context": "例句：You edge left around [the monster], keeping your 【sword】 up. [MONSTER TEXT]\n完整句子：You {edge|circle|ease} {left|right} around {[the monster]|the creature|the foul beast}, keeping your {guard|sword|blade|defences|readiness} {up|high}. [MONSTER TEXT]\n所属槽位：⟦Guard:04⟧",
+      "id": 709,
+      "fileId": 77,
+      "rowIndex": 9
+    },
+    {
+      "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.2",
+      "original": "blade",
+      "translation": "利刃",
+      "stage": 1,
+      "context": "例句：You edge left around [the monster], keeping your 【blade】 up. [MONSTER TEXT]\n完整句子：You {edge|circle|ease} {left|right} around {[the monster]|the creature|the foul beast}, keeping your {guard|sword|blade|defences|readiness} {up|high}. [MONSTER TEXT]\n所属槽位：⟦Guard:04⟧",
+      "id": 710,
+      "fileId": 77,
+      "rowIndex": 10
+    },
+    {
+      "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.3",
+      "original": "defences",
+      "translation": "防御",
+      "stage": 1,
+      "context": "例句：You edge left around [the monster], keeping your 【defences】 up. [MONSTER TEXT]\n完整句子：You {edge|circle|ease} {left|right} around {[the monster]|the creature|the foul beast}, keeping your {guard|sword|blade|defences|readiness} {up|high}. [MONSTER TEXT]\n所属槽位：⟦Guard:04⟧",
+      "id": 711,
+      "fileId": 77,
+      "rowIndex": 11
+    },
+    {
+      "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.7.cycle.4",
+      "original": "readiness",
+      "translation": "戒备",
+      "stage": 1,
+      "context": "例句：You edge left around [the monster], keeping your 【readiness】 up. [MONSTER TEXT]\n完整句子：You {edge|circle|ease} {left|right} around {[the monster]|the creature|the foul beast}, keeping your {guard|sword|blade|defences|readiness} {up|high}. [MONSTER TEXT]\n所属槽位：⟦Guard:04⟧",
+      "id": 712,
+      "fileId": 77,
+      "rowIndex": 12
+    },
+    {
+      "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.9.cycle.0",
+      "original": "up",
+      "translation": "提至最高",
+      "stage": 1,
+      "context": "例句：You edge left around [the monster], keeping your guard 【up】. [MONSTER TEXT]\n完整句子：You {edge|circle|ease} {left|right} around {[the monster]|the creature|the foul beast}, keeping your {guard|sword|blade|defences|readiness} {up|high}. [MONSTER TEXT]\n所属槽位：⟦Up:05⟧",
+      "id": 713,
+      "fileId": 77,
+      "rowIndex": 13
+    },
+    {
+      "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.9.cycle.1",
+      "original": "high",
+      "translation": "保持高位",
+      "stage": 1,
+      "context": "例句：You edge left around [the monster], keeping your guard 【high】. [MONSTER TEXT]\n完整句子：You {edge|circle|ease} {left|right} around {[the monster]|the creature|the foul beast}, keeping your {guard|sword|blade|defences|readiness} {up|high}. [MONSTER TEXT]\n所属槽位：⟦Up:05⟧",
+      "id": 714,
+      "fileId": 77,
+      "rowIndex": 14
+    }
+  ]
+}

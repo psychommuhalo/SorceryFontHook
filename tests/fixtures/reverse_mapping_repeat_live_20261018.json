@@ -1,0 +1,238 @@
+{
+  "provenance": "Read-only ParaTranz project 14173 file 3505418 capture on 2026-10-18; exact repeat family with original physical row indices, ids, context, translation and stage",
+  "rootId": 1092719685,
+  "childId": 1092719690,
+  "rows": [
+    {
+      "context": "上文：[Option] Train again\n下文：[Option] Win\n包含槽位：\n⟦YouNod:01⟧ = {You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}\n⟦ReadyYourGuard:02⟧ = {Ready your guard.|Engage me.|Show me what you can do.|I am ready.}",
+      "id": 1092719685,
+      "key": "s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__",
+      "original": "⟦YouNod:01⟧<br><br>'⟦ReadyYourGuard:02⟧'<br><br>",
+      "stage": 1,
+      "translation": "⟦YouNod:01⟧<br><br>“⟦ReadyYourGuard:02⟧”<br><br>",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 12
+    },
+    {
+      "context": "例句：【You nod.】<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属槽位：⟦YouNod:01⟧",
+      "id": 1092719686,
+      "key": "L5_repeat_0_cycle_0_0",
+      "original": "You nod.",
+      "stage": 1,
+      "translation": "你点点头。",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 13
+    },
+    {
+      "context": "上文：[Option] Train again\n下文：[Option] Win\n包含槽位：\n⟦Another:01⟧ = {Another|Let's try another}",
+      "id": 1092719687,
+      "key": "Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.1.__template__",
+      "original": "'⟦Another:01⟧ round.'",
+      "stage": 1,
+      "translation": "“⟦Another:01⟧一个回合。”",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 14
+    },
+    {
+      "context": "例句：'【Another】 round.'<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.1.__template__",
+      "id": 1092719688,
+      "key": "L5_repeat_0_cycle_1_1_sequence_0_0",
+      "original": "Another",
+      "stage": 1,
+      "translation": "再来",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 15
+    },
+    {
+      "context": "例句：'【Let's try another】 round.'<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.1.__template__",
+      "id": 1092719689,
+      "key": "L5_repeat_0_cycle_1_1_sequence_1_0",
+      "original": "Let's try another",
+      "stage": 1,
+      "translation": "我们再来",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 16
+    },
+    {
+      "context": "上文：[Option] Train again\n下文：[Option] Win\n包含槽位：\n⟦Indicate:01⟧ = {indicate|motion|gesture|wave}\n⟦TakeHis:02⟧ = {take his|move into|get back into}\n⟦Place:03⟧ = {place|position}",
+      "id": 1092719690,
+      "key": "Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.2.__template__",
+      "original": "You ⟦Indicate:01⟧ for him to ⟦TakeHis:02⟧ ⟦Place:03⟧.",
+      "stage": 1,
+      "translation": "你⟦Indicate:01⟧他⟦TakeHis:02⟧⟦Place:03⟧。",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 17
+    },
+    {
+      "context": "例句：You 【indicate】 for him to take his place.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.2.__template__",
+      "id": 1092719691,
+      "key": "L5_repeat_0_cycle_2_1_sequence_0_0",
+      "original": "indicate",
+      "stage": 1,
+      "translation": "示意",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 18
+    },
+    {
+      "context": "例句：You 【motion】 for him to take his place.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.2.__template__",
+      "id": 1092719692,
+      "key": "L5_repeat_0_cycle_2_1_sequence_1_0",
+      "original": "motion",
+      "stage": 1,
+      "translation": "打手势让",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 19
+    },
+    {
+      "context": "例句：You 【gesture】 for him to take his place.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.2.__template__",
+      "id": 1092719693,
+      "key": "L5_repeat_0_cycle_2_1_sequence_2_0",
+      "original": "gesture",
+      "stage": 1,
+      "translation": "比划着让",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 20
+    },
+    {
+      "context": "例句：You 【wave】 for him to take his place.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.2.__template__",
+      "id": 1092719694,
+      "key": "L5_repeat_0_cycle_2_1_sequence_3_0",
+      "original": "wave",
+      "stage": 1,
+      "translation": "挥手让",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 21
+    },
+    {
+      "context": "例句：You indicate for him to 【take his】 place.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.2.__template__",
+      "id": 1092719695,
+      "key": "L5_repeat_0_cycle_2_3_sequence_0_0",
+      "original": "take his",
+      "stage": 1,
+      "translation": "站好",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 22
+    },
+    {
+      "context": "例句：You indicate for him to 【move into】 place.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.2.__template__",
+      "id": 1092719696,
+      "key": "L5_repeat_0_cycle_2_3_sequence_1_0",
+      "original": "move into",
+      "stage": 1,
+      "translation": "进入",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 23
+    },
+    {
+      "context": "例句：You indicate for him to 【get back into】 place.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.2.__template__",
+      "id": 1092719697,
+      "key": "L5_repeat_0_cycle_2_3_sequence_2_0",
+      "original": "get back into",
+      "stage": 1,
+      "translation": "退回",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 24
+    },
+    {
+      "context": "例句：You indicate for him to take his 【place】.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.2.__template__",
+      "id": 1092719698,
+      "key": "L5_repeat_0_cycle_2_5_sequence_0_0",
+      "original": "place",
+      "stage": 1,
+      "translation": "位置",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 25
+    },
+    {
+      "context": "例句：You indicate for him to take his 【position】.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.2.__template__",
+      "id": 1092719699,
+      "key": "L5_repeat_0_cycle_2_5_sequence_1_0",
+      "original": "position",
+      "stage": 1,
+      "translation": "站位",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 26
+    },
+    {
+      "context": "例句：You nod.<br><br>'【Ready your guard.】'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属槽位：⟦ReadyYourGuard:02⟧",
+      "id": 1092719700,
+      "key": "L5_repeat_3_cycle_0_0",
+      "original": "Ready your guard.",
+      "stage": 1,
+      "translation": "摆好防御架势。",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 27
+    },
+    {
+      "context": "例句：You nod.<br><br>'【Engage me.】'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属槽位：⟦ReadyYourGuard:02⟧",
+      "id": 1092719701,
+      "key": "L5_repeat_3_cycle_1_0",
+      "original": "Engage me.",
+      "stage": 1,
+      "translation": "出招吧。",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 28
+    },
+    {
+      "context": "例句：You nod.<br><br>'【Show me what you can do.】'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属槽位：⟦ReadyYourGuard:02⟧",
+      "id": 1092719702,
+      "key": "L5_repeat_3_cycle_2_0",
+      "original": "Show me what you can do.",
+      "stage": 1,
+      "translation": "让我看看你的能耐。",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 29
+    },
+    {
+      "context": "例句：You nod.<br><br>'【I am ready.】'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\n所属槽位：⟦ReadyYourGuard:02⟧",
+      "id": 1092719703,
+      "key": "L5_repeat_3_cycle_3_0",
+      "original": "I am ready.",
+      "stage": 1,
+      "translation": "我准备好了。",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 30
+    },
+    {
+      "context": "上文：1. You follow the passage to the right.\n下文：1. [Option] Try the door\n包含槽位：\n⟦Another:01⟧ = {another|sealed wooden}",
+      "id": 1092721199,
+      "key": "s1.stitches.par149.stitches.intro.content.0-3.root.__body_template__",
+      "original": "It twists around, deeper into the hillside, and ends in a ⟦Another:01⟧ door.",
+      "stage": 1,
+      "translation": "它蜿蜒曲折，通向山体的深处，最终你来到了⟦Another:01⟧门前。",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 1526
+    },
+    {
+      "context": "上文：1. [Option] Rest\n下文：{For a while, you stay awake, wondering if the Goblin attack the villagers feared will come. But it seems the land is quiet tonight: eventually, you drift off to sleep.|<br><br>For a while, you keep one eye open, in case the Hill Dwellers come back for your blood. But the night is quiet and peaceful, and eventually you drift off to sleep.}<br><br>\n包含槽位：\n⟦Another:01⟧ = {another|∅}",
+      "id": 1092723352,
+      "key": "s1.stitches.par134_on.stitches.rest.content.1-4.root.__body_template__",
+      "original": "You pay ⟦Another:01⟧ three Gold Pieces and the man shows you to a mattress in one corner of the room. ",
+      "stage": 1,
+      "translation": "你⟦Another:01⟧付了三枚金币，随后男人便把你领到房间角落的一张床垫旁。",
+      "__fileId": 3505418,
+      "__file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 3679
+    }
+  ]
+}

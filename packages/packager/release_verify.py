@@ -15,13 +15,13 @@ from zipfile import BadZipFile, ZipFile
 
 from packages.packager import build_obb_install_payload, release_lock
 from packages.packager.build_contracts import _sha256_file, safe_relative
-from packages.packager.font_converter.converter import _input_paths
-from packages.packager.font_converter.profile_config import INI_NAME, _load_profile
 from packages.packager.incremental_tasks import LocalizationIdentity
 
 
 PLAYER_ARCHIVE = "SorceryFontHook.zip"
 UPDATE_ARCHIVE = "SorceryFontHook-LocaleUpdate.zip"
+LOCALE_FEED = "locale-update.json"
+_LOCALE_ARCHIVE_BASE = "https://github.com/psychommuhalo/SorceryFontHook/releases/download/locale-latest"
 BITMAP_ARCHIVE = "SorceryFontHook-BitmapFonts.zip"
 FONT_KIT_ARCHIVE = "SorceryFontHook-FontModKit.zip"
 ATTESTATION = "SorceryFontHook.attestation.json"
@@ -128,8 +128,9 @@ def _localization_members(root: Path) -> tuple[str, ...]:
             payload.append(path.relative_to("localization/payload").as_posix())
     if not payload:
         raise ValueError("install manifest has no payload entries")
+    optional = ("ui-strings.json",) if (root / "ui-strings.json").is_file() else ()
     return tuple(f"localization/{name}" for name in (
-        *LOCALIZATION_FILES, *(f"payload/{name}" for name in payload),
+        *LOCALIZATION_FILES, *optional, *(f"payload/{name}" for name in payload),
     ))
 
 
@@ -145,12 +146,13 @@ def _font_files(font_output: Path, font_names: tuple[str, ...], *, distance: boo
 def _write_player(
     root: Path, staged: Path, player: Path, localization: Path, native: Path,
     font_output: Path, font_names: tuple[str, ...], *,
-    identity: LocalizationIdentity, ci_evidence: bool,
+    identity: LocalizationIdentity, ci_evidence: bool, textures: tuple[Path, ...] = (),
 ) -> None:
     assets = {
         "SorceryFontHook.dll": native / "SorceryFontHook.dll",
         "defaults/mods/SorceryFontHook.ini": root / "config/SorceryFontHook.release.ini",
         **_font_files(font_output, font_names, distance=True),
+        **{f"mods/textures/zh/{path.name}": path for path in textures},
     }
     package_root = player / PLAYER_DIR
     _copy_files(package_root, assets)
@@ -181,25 +183,96 @@ def _write_player(
     package_root.replace(staged / PLAYER_DIR)
 
 
-def _write_locale_update(staged: Path, update: Path, localization: Path, version: str) -> None:
-    paths = sorted(_localization_members(localization))
+def _publication_time() -> datetime:
     epoch = os.environ.get("SOURCE_DATE_EPOCH")
-    generated = datetime.fromtimestamp(int(epoch), timezone.utc) if epoch else datetime.now(timezone.utc)
-    release_lock.write_canonical_json(update / "update.manifest.json", {
+    return datetime.fromtimestamp(int(epoch), timezone.utc) if epoch else datetime.now(timezone.utc)
+
+
+def _write_locale_update(staged: Path, update: Path, localization: Path, version: str,
+                         textures: tuple[Path, ...] = (), *, paratranz_meta: dict | None = None,
+                         generated: datetime | None = None) -> None:
+    texture_files = {f"localization/textures/{path.name}": path for path in textures}
+    paths = sorted((*_localization_members(localization), *texture_files))
+    manifest = {
         "version": version,
-        "generated_at": generated.isoformat(timespec="seconds"),
+        "generated_at": (generated or _publication_time()).isoformat(timespec="seconds"),
         "file_count": len(paths),
         "paths": paths,
-    })
+    }
+    if paratranz_meta is not None:
+        for key in ("paratranz_fingerprint", "paratranz_updated_at"):
+            manifest[key] = paratranz_meta[key]
+    release_lock.write_canonical_json(update / "update.manifest.json", manifest)
     shutil.move(localization, update / "localization")
+    _copy_files(update, texture_files)
     archive = staged / UPDATE_ARCHIVE
     release_lock.write_deterministic_zip(update, archive)
     _verify_zip(archive, {"update.manifest.json", *paths})
 
 
+def _locale_textures(root: Path) -> tuple[Path, ...]:
+    return tuple(sorted(path for path in (root / "mods/textures/zh").glob("*")
+                        if path.is_file() and path.suffix in {".png", ".ktx"}))
+
+
+def _stage_install_payload(game_root: Path, localization_output: Path, payload: Path, *,
+                           no_cache: bool) -> dict[str, object]:
+    report = build_obb_install_payload.build_payload(
+        game_root, localization_output / "locale/zh", payload, no_cache=no_cache,
+    )
+    _copy_files(payload / "localization", {
+        "runtime-layouts.json": localization_output / "runtime-layouts.json",
+        "font-coverage.txt": localization_output / "characters.txt",
+        "ui-strings.json": localization_output / "ui-strings.json",
+    })
+    return report
+
+
+def stage_locale_update(
+    root: Path, game_root: Path, staged: Path, localization_output: Path, *,
+    version: str | None, no_cache: bool = False, paratranz_meta: dict | None = None,
+    archive_base_url: str | None = None,
+) -> dict[str, object]:
+    """Stage the standalone localization ZIP and its rolling-release feed."""
+    generated = _publication_time()
+    published_at = generated.isoformat(timespec="seconds").replace("+00:00", "Z")
+    version = version or generated.strftime("locale-%Y%m%d-%H%M")
+    # The payload builder guards its original game tree against output overlap.
+    with tempfile.TemporaryDirectory(prefix="sfh-release-payload-") as temporary:
+        work = Path(temporary)
+        payload = work / "payload"
+        report = _stage_install_payload(game_root, localization_output, payload, no_cache=no_cache)
+        _write_locale_update(staged, work / "update", payload / "localization", version,
+                             _locale_textures(root), paratranz_meta=paratranz_meta, generated=generated)
+    archive = staged / UPDATE_ARCHIVE
+    digest = _sha256_file(archive)
+    meta = paratranz_meta or {}
+    feed = {
+        "schema": "sorcery-locale-update-feed/v1",
+        "version": version,
+        "published_at": published_at,
+        "paratranz_project_id": meta.get("paratranz_project_id"),
+        "paratranz_fingerprint": meta.get("paratranz_fingerprint"),
+        "paratranz_updated_at": meta.get("paratranz_updated_at"),
+        "progress": meta.get("progress"),
+        "archive": {
+            "filename": UPDATE_ARCHIVE,
+            "url": f"{(archive_base_url or _LOCALE_ARCHIVE_BASE).rstrip('/')}/{UPDATE_ARCHIVE}",
+            "size": archive.stat().st_size,
+            "sha256": digest.upper(),
+        },
+        "notes": "ParaTranz 自动同步更新" if paratranz_meta else "本地译文构建",
+    }
+    release_lock.write_canonical_json(staged / LOCALE_FEED, feed)
+    return report
+
+
 def _write_font_kit(
     root: Path, kit: Path, archive: Path, profiles: tuple, characters: Path,
 ) -> None:
+    from packages.packager.font_converter.converter import _input_paths
+    from packages.packager.font_converter.profile_config import INI_NAME
+
     _copy_files(kit, {
         path.relative_to(root).as_posix(): path
         for profile in profiles for path in (*_input_paths(profile), profile.directory / INI_NAME)
@@ -226,29 +299,26 @@ def stage_release(
     no_cache: bool = False, ci_evidence: bool = False,
     emit_bitmap_pack: bool = False, emit_font_kit: bool = False,
 ) -> dict[str, object]:
+    from packages.packager.font_converter.profile_config import _load_profile
+
     native = build_native(root, game_root)
     profiles = tuple(_load_profile(profile_root / name) for name in release_profiles)
     font_names = tuple(profile.output_name for profile in profiles)
     characters = localization_output / "characters.txt"
+    textures = _locale_textures(root)
     # The payload builder guards its original game tree against output overlap.
     with tempfile.TemporaryDirectory(prefix="sfh-release-payload-") as temporary:
         payload = Path(temporary) / "payload"
-        report = build_obb_install_payload.build_payload(
-            game_root, localization_output / "locale/zh", payload, no_cache=no_cache,
-        )
+        report = _stage_install_payload(game_root, localization_output, payload, no_cache=no_cache)
         localization = payload / "localization"
-        _copy_files(localization, {
-            "runtime-layouts.json": localization_output / "runtime-layouts.json",
-            "font-coverage.txt": characters,
-        })
         with tempfile.TemporaryDirectory(prefix=".release-", dir=staged) as workspace:
             work = Path(workspace)
             _write_player(root, staged, work / "player", localization, native, font_output,
-                          font_names, identity=identity, ci_evidence=ci_evidence)
+                          font_names, identity=identity, ci_evidence=ci_evidence, textures=textures)
             version = os.environ.get("GITHUB_REF_NAME") or subprocess.check_output(
                 ["git", "describe", "--tags", "--always"], cwd=root, text=True
             ).strip()
-            _write_locale_update(staged, work / "update", localization, version)
+            _write_locale_update(staged, work / "update", localization, version, textures)
             if emit_bitmap_pack:
                 bitmap = work / "bitmap"
                 files = {f"{PLAYER_DIR}/{name}": path for name, path in

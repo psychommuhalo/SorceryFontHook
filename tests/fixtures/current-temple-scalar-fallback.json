@@ -1,0 +1,179 @@
+{
+  "route": "Sorcery2/FightScenes/temple_snake_extract.csv.json",
+  "raw": [
+    {
+      "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__",
+      "original": "⟦YouFeelThePrickling:01⟧",
+      "translation": "⟦YouFeelThePrickling:01⟧",
+      "stage": 0,
+      "context": "例句：You feel the prickling of the serpent's poison as it burns its way into your veins.\n空值例句：\n完整句子：{{You feel the prickling of the serpent's poison as it burns its way into your veins.|You feel poison flooding your body, making you weak.|You feel yourself stagger, and only just catch yourself from striking the stone floor.|∅}|{The antidote seems to be keeping the snake's bites from hurting.|∅}}\nSource fingerprint: fe4a6aff9774f828950cd1b2a68ea2d5726e1303b5a141234845934504b398fb\nSource owner: s2-fight-temple_snake\nSource pointer: /situationContent/damageCaused/plays/playerLines/strong/0/0\nSource window: [0, 1]\nSource execution path: root\nTemplate members: [{\"key\": \"Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.then.__template__\", \"original\": \"⟦YouFeelThePrickling:01⟧\", \"source_pointer\": \"/situationContent/damageCaused/plays/playerLines/strong/0/0/0/then\"}, {\"key\": \"Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.else.__template__\", \"original\": \"⟦TheAntidoteSeemsTo:01⟧\", \"source_pointer\": \"/situationContent/damageCaused/plays/playerLines/strong/0/0/0/otherwise\"}]\nTemplate slot sources: [{\"token\": \"⟦YouFeelThePrickling:01⟧\", \"source_pointer\": \"/situationContent/damageCaused/plays/playerLines/strong/0/0/0\"}]\nSlots:\n⟦YouFeelThePrickling:01⟧ = {{You feel the prickling of the serpent's poison as it burns its way into your veins.|You feel poison flooding your body, making you weak.|You feel yourself stagger, and only just catch yourself from striking the stone floor.|∅}|{The antidote seems to be keeping the snake's bites from hurting.|∅}}"
+    },
+    {
+      "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.then.__template__",
+      "original": "⟦YouFeelThePrickling:01⟧",
+      "translation": "⟦YouFeelThePrickling:01⟧",
+      "stage": 0,
+      "context": "例句：You feel the prickling of the serpent's poison as it burns its way into your veins.\n空值例句：\n完整句子：{{You feel the prickling of the serpent's poison as it burns its way into your veins.|You feel poison flooding your body, making you weak.|You feel yourself stagger, and only just catch yourself from striking the stone floor.|∅}|{The antidote seems to be keeping the snake's bites from hurting.|∅}}\nSource fingerprint: 133592c06b5cb0694e70d6aa3c912578931c2f0afc1ce3ce465ee57e6279910f\nParent template: ⟦YouFeelThePrickling:01⟧\nSource owner: s2-fight-temple_snake\nSource pointer: /situationContent/damageCaused/plays/playerLines/strong/0/0/0/then\nSource window: [0, 1]\nSource execution path: root/then\nTemplate owners: [{\"key\": \"Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\", \"original\": \"⟦YouFeelThePrickling:01⟧\"}]\nTemplate slot sources: [{\"token\": \"⟦YouFeelThePrickling:01⟧\", \"source_pointer\": \"/situationContent/damageCaused/plays/playerLines/strong/0/0/0/then/0\"}]\nSlots:\n⟦YouFeelThePrickling:01⟧ = {You feel the prickling of the serpent's poison as it burns its way into your veins.|You feel poison flooding your body, making you weak.|You feel yourself stagger, and only just catch yourself from striking the stone floor.|∅}"
+    },
+    {
+      "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.else.__template__",
+      "original": "⟦TheAntidoteSeemsTo:01⟧",
+      "translation": "⟦TheAntidoteSeemsTo:01⟧",
+      "stage": 0,
+      "context": "例句：The antidote seems to be keeping the snake's bites from hurting.\n空值例句：\n完整句子：{{You feel the prickling of the serpent's poison as it burns its way into your veins.|You feel poison flooding your body, making you weak.|You feel yourself stagger, and only just catch yourself from striking the stone floor.|∅}|{The antidote seems to be keeping the snake's bites from hurting.|∅}}\nSource fingerprint: 486993a8b7e5f3a84ed0b5fff43b4321da0459c261c4cfe7b3dc61e07cb178d5\nParent template: ⟦YouFeelThePrickling:01⟧\nSource owner: s2-fight-temple_snake\nSource pointer: /situationContent/damageCaused/plays/playerLines/strong/0/0/0/otherwise\nSource window: [0, 1]\nSource execution path: root/otherwise\nTemplate owners: [{\"key\": \"Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__\", \"original\": \"⟦YouFeelThePrickling:01⟧\"}]\nTemplate slot sources: [{\"token\": \"⟦TheAntidoteSeemsTo:01⟧\", \"source_pointer\": \"/situationContent/damageCaused/plays/playerLines/strong/0/0/0/otherwise/0\"}]\nSlots:\n⟦TheAntidoteSeemsTo:01⟧ = {The antidote seems to be keeping the snake's bites from hurting.|∅}"
+    },
+    {
+      "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.then.0.sequence.0",
+      "original": "You feel the prickling of the serpent's poison as it burns its way into your veins.",
+      "translation": "随着毒蛇的毒液灼烧着渗入静脉，你感到阵阵刺痛。|你感觉毒液涌入全身，让你虚弱无力。",
+      "stage": 1,
+      "context": "例句：【You feel the prickling of the serpent's poison as it burns its way into your veins.】\n完整句子：{{You feel the prickling of the serpent's poison as it burns its way into your veins.|You feel poison flooding your body, making you weak.|You feel yourself stagger, and only just catch yourself from striking the stone floor.|∅}|The antidote seems to be keeping the snake's bites from hurting.|∅}\nSource pointer: /situationContent/damageCaused/plays/playerLines/strong/0/0/0/then/0/sequence/0"
+    },
+    {
+      "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.then.0.sequence.1",
+      "original": "You feel poison flooding your body, making you weak.",
+      "translation": "你感觉毒液涌入全身，让你虚弱无力",
+      "stage": 1,
+      "context": "例句：【You feel poison flooding your body, making you weak.】\n完整句子：{{You feel the prickling of the serpent's poison as it burns its way into your veins.|You feel poison flooding your body, making you weak.|You feel yourself stagger, and only just catch yourself from striking the stone floor.|∅}|The antidote seems to be keeping the snake's bites from hurting.|∅}\nSource pointer: /situationContent/damageCaused/plays/playerLines/strong/0/0/0/then/0/sequence/1"
+    },
+    {
+      "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.then.0.sequence.2",
+      "original": "You feel yourself stagger, and only just catch yourself from striking the stone floor.",
+      "translation": "你感觉自己踉跄了一下，勉强才稳住身形，没让自己摔在石头地板上。",
+      "stage": 1,
+      "context": "例句：【You feel yourself stagger, and only just catch yourself from striking the stone floor.】\n完整句子：{{You feel the prickling of the serpent's poison as it burns its way into your veins.|You feel poison flooding your body, making you weak.|You feel yourself stagger, and only just catch yourself from striking the stone floor.|∅}|The antidote seems to be keeping the snake's bites from hurting.|∅}\nSource pointer: /situationContent/damageCaused/plays/playerLines/strong/0/0/0/then/0/sequence/2"
+    },
+    {
+      "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.else.0.sequence.0",
+      "original": "The antidote seems to be keeping the snake's bites from hurting.",
+      "translation": "解毒剂似乎起了作用，让你免受蛇咬的痛楚。",
+      "stage": 1,
+      "context": "例句：【The antidote seems to be keeping the snake's bites from hurting.】\n完整句子：{{You feel the prickling of the serpent's poison as it burns its way into your veins.|You feel poison flooding your body, making you weak.|You feel yourself stagger, and only just catch yourself from striking the stone floor.|∅}|The antidote seems to be keeping the snake's bites from hurting.|∅}\nSource pointer: /situationContent/damageCaused/plays/playerLines/strong/0/0/0/otherwise/0/sequence/0"
+    }
+  ],
+  "review_index": {
+    "schema": "sorcery-review-index/v1",
+    "rows": [
+      {
+        "relative_path": "Sorcery2/FightScenes/temple_snake_extract.csv.json",
+        "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__",
+        "original": "⟦YouFeelThePrickling:01⟧",
+        "source_owner": "s2-fight-temple_snake",
+        "source_pointer": "/situationContent/damageCaused/plays/playerLines/strong/0/0",
+        "source_window": [
+          0,
+          1
+        ],
+        "execution_path": "root",
+        "slot_sources": [
+          {
+            "token": "⟦YouFeelThePrickling:01⟧",
+            "source_pointer": "/situationContent/damageCaused/plays/playerLines/strong/0/0/0"
+          }
+        ],
+        "members": [
+          {
+            "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.then.__template__",
+            "original": "⟦YouFeelThePrickling:01⟧",
+            "source_pointer": "/situationContent/damageCaused/plays/playerLines/strong/0/0/0/then"
+          },
+          {
+            "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.else.__template__",
+            "original": "⟦TheAntidoteSeemsTo:01⟧",
+            "source_pointer": "/situationContent/damageCaused/plays/playerLines/strong/0/0/0/otherwise"
+          }
+        ],
+        "slots": [
+          {
+            "token": "⟦YouFeelThePrickling:01⟧",
+            "expression": "{{You feel the prickling of the serpent's poison as it burns its way into your veins.|You feel poison flooding your body, making you weak.|You feel yourself stagger, and only just catch yourself from striking the stone floor.|∅}|{The antidote seems to be keeping the snake's bites from hurting.|∅}}"
+          }
+        ]
+      },
+      {
+        "relative_path": "Sorcery2/FightScenes/temple_snake_extract.csv.json",
+        "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.then.__template__",
+        "original": "⟦YouFeelThePrickling:01⟧",
+        "source_owner": "s2-fight-temple_snake",
+        "source_pointer": "/situationContent/damageCaused/plays/playerLines/strong/0/0/0/then",
+        "source_window": [
+          0,
+          1
+        ],
+        "execution_path": "root/then",
+        "slot_sources": [
+          {
+            "token": "⟦YouFeelThePrickling:01⟧",
+            "source_pointer": "/situationContent/damageCaused/plays/playerLines/strong/0/0/0/then/0"
+          }
+        ],
+        "slots": [
+          {
+            "token": "⟦YouFeelThePrickling:01⟧",
+            "expression": "{You feel the prickling of the serpent's poison as it burns its way into your veins.|You feel poison flooding your body, making you weak.|You feel yourself stagger, and only just catch yourself from striking the stone floor.|∅}"
+          }
+        ],
+        "owners": [
+          {
+            "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__",
+            "original": "⟦YouFeelThePrickling:01⟧"
+          }
+        ]
+      },
+      {
+        "relative_path": "Sorcery2/FightScenes/temple_snake_extract.csv.json",
+        "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.else.__template__",
+        "original": "⟦TheAntidoteSeemsTo:01⟧",
+        "source_owner": "s2-fight-temple_snake",
+        "source_pointer": "/situationContent/damageCaused/plays/playerLines/strong/0/0/0/otherwise",
+        "source_window": [
+          0,
+          1
+        ],
+        "execution_path": "root/otherwise",
+        "slot_sources": [
+          {
+            "token": "⟦TheAntidoteSeemsTo:01⟧",
+            "source_pointer": "/situationContent/damageCaused/plays/playerLines/strong/0/0/0/otherwise/0"
+          }
+        ],
+        "slots": [
+          {
+            "token": "⟦TheAntidoteSeemsTo:01⟧",
+            "expression": "{The antidote seems to be keeping the snake's bites from hurting.|∅}"
+          }
+        ],
+        "owners": [
+          {
+            "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.__template__",
+            "original": "⟦YouFeelThePrickling:01⟧"
+          }
+        ]
+      },
+      {
+        "relative_path": "Sorcery2/FightScenes/temple_snake_extract.csv.json",
+        "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.then.0.sequence.0",
+        "original": "You feel the prickling of the serpent's poison as it burns its way into your veins.",
+        "source_pointer": "/situationContent/damageCaused/plays/playerLines/strong/0/0/0/then/0/sequence/0"
+      },
+      {
+        "relative_path": "Sorcery2/FightScenes/temple_snake_extract.csv.json",
+        "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.then.0.sequence.1",
+        "original": "You feel poison flooding your body, making you weak.",
+        "source_pointer": "/situationContent/damageCaused/plays/playerLines/strong/0/0/0/then/0/sequence/1"
+      },
+      {
+        "relative_path": "Sorcery2/FightScenes/temple_snake_extract.csv.json",
+        "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.then.0.sequence.2",
+        "original": "You feel yourself stagger, and only just catch yourself from striking the stone floor.",
+        "source_pointer": "/situationContent/damageCaused/plays/playerLines/strong/0/0/0/then/0/sequence/2"
+      },
+      {
+        "relative_path": "Sorcery2/FightScenes/temple_snake_extract.csv.json",
+        "key": "Sorcery2.temple_snake.situationContent.damageCaused.plays.playerLines.strong.0.0.0.else.0.sequence.0",
+        "original": "The antidote seems to be keeping the snake's bites from hurting.",
+        "source_pointer": "/situationContent/damageCaused/plays/playerLines/strong/0/0/0/otherwise/0/sequence/0"
+      }
+    ]
+  }
+}

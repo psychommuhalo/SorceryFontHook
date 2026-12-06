@@ -1,0 +1,155 @@
+{
+  "rootId": 1092725614,
+  "editedId": 1092725615,
+  "rows": [
+    {
+      "context": "上文：[Map] Carry on to Kharé\n下文：[Option] Time to go\n包含槽位：\n⟦ApologeticallyIMustGo:01⟧ = {, apologetically. 'I must go.'|, firmly. 'I travel alone.'}\n⟦WithAFinalWave:02⟧ = { With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and {BuildingBlock:curses_and_plagues} are lifted away.|∅}\n⟦FinalExchange:03⟧ = final_exchange()",
+      "id": 1092725614,
+      "key": "s1.stitches.go_alone.0-15.root.__body_template__",
+      "original": "'No.' You shake your head⟦ApologeticallyIMustGo:01⟧<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.⟦WithAFinalWave:02⟧<br><br>⟦FinalExchange:03⟧<br><br>",
+      "stage": 1,
+      "translation": "“不。”你摇了摇头⟦ApologeticallyIMustGo:01⟧<br><br>普罗修斯理解地点了点头。“那就让我在此答谢你吧。”他递给你一只装有十枚金币的小袋，又从袍中取出一把钥匙。“卡雷城门的钥匙，”他说，“我知道你正往那里去。”<br><br>你点点头。<br><br>他单臂搂紧女儿，冷峻地点头道别。⟦WithAFinalWave:02⟧<br><br>⟦FinalExchange:03⟧<br><br>",
+      "__fileId": 3505418,
+      "__file": "模版句/Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 5941,
+      "__ptContext": {
+        "templateMembers": null,
+        "templateOwners": null,
+        "templateSlotSources": [],
+        "sourcePointer": "",
+        "sourceWindow": null,
+        "templateMetadataVersion": 1,
+        "reviewIndexGeneration": 1,
+        "reviewIndexIdentity": "[\"模版句/Sorcery1/Sorcery1_Localization.csv.json\",\"s1.stitches.go_alone.0-15.root.__body_template__\",\"'No.' You shake your head⟦ApologeticallyIMustGo:01⟧<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.⟦WithAFinalWave:02⟧<br><br>⟦FinalExchange:03⟧<br><br>\"]",
+        "requiresReviewIndex": false,
+        "raw": "上文：[Map] Carry on to Kharé\n下文：[Option] Time to go\n包含槽位：\n⟦ApologeticallyIMustGo:01⟧ = {, apologetically. 'I must go.'|, firmly. 'I travel alone.'}\n⟦WithAFinalWave:02⟧ = { With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and {BuildingBlock:curses_and_plagues} are lifted away.|∅}\n⟦FinalExchange:03⟧ = final_exchange()",
+        "example": "",
+        "emptyExample": "",
+        "fullSentence": "'No.' You shake your head⟦ApologeticallyIMustGo:01⟧<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.⟦WithAFinalWave:02⟧<br><br>⟦FinalExchange:03⟧<br><br>",
+        "rawFullSentence": "'No.' You shake your head⟦ApologeticallyIMustGo:01⟧<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.⟦WithAFinalWave:02⟧<br><br>⟦FinalExchange:03⟧<br><br>",
+        "sourceExpression": "",
+        "source": "'No.' You shake your head⟦ApologeticallyIMustGo:01⟧<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.⟦WithAFinalWave:02⟧<br><br>⟦FinalExchange:03⟧<br><br>",
+        "sentence": "'No.' You shake your head⟦ApologeticallyIMustGo:01⟧<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.⟦WithAFinalWave:02⟧<br><br>⟦FinalExchange:03⟧<br><br>",
+        "slots": [
+          {
+            "token": "⟦ApologeticallyIMustGo:01⟧",
+            "expression": "{, apologetically. 'I must go.'|, firmly. 'I travel alone.'}"
+          },
+          {
+            "token": "⟦WithAFinalWave:02⟧",
+            "expression": "{ With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and {BuildingBlock:curses_and_plagues} are lifted away.|}"
+          },
+          {
+            "token": "⟦FinalExchange:03⟧",
+            "expression": "final_exchange()"
+          }
+        ],
+        "ownerTokens": [],
+        "slotMap": {
+          "⟦ApologeticallyIMustGo:01⟧": "{, apologetically. 'I must go.'|, firmly. 'I travel alone.'}",
+          "⟦WithAFinalWave:02⟧": "{ With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and {BuildingBlock:curses_and_plagues} are lifted away.|}",
+          "⟦FinalExchange:03⟧": "final_exchange()"
+        },
+        "suppliedSourceSlots": [
+          {
+            "token": "⟦ApologeticallyIMustGo:01⟧",
+            "expression": "{, apologetically. 'I must go.'|, firmly. 'I travel alone.'}"
+          },
+          {
+            "token": "⟦WithAFinalWave:02⟧",
+            "expression": "{ With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and {BuildingBlock:curses_and_plagues} are lifted away.|}"
+          },
+          {
+            "token": "⟦FinalExchange:03⟧",
+            "expression": "final_exchange()"
+          }
+        ],
+        "tokens": [
+          "⟦ApologeticallyIMustGo:01⟧",
+          "⟦WithAFinalWave:02⟧",
+          "⟦FinalExchange:03⟧"
+        ],
+        "targetSlots": [],
+        "isBodyTemplate": true
+      }
+    },
+    {
+      "context": "例句：'No.' You shake your head【, apologetically. 'I must go.'】<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye. With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.<br><br>[final_exchange]<br><br>\n完整句子：'No.' You shake your head{, apologetically. 'I must go.'|, firmly. 'I travel alone.'}<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.{ With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.}<br><br>[final_exchange]<br><br>\n上文：[Map] Carry on to Kharé\n下文：[Option] Time to go\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.go_alone.0-15.root.__body_template__\n所属槽位：⟦ApologeticallyIMustGo:01⟧",
+      "id": 1092725615,
+      "key": "L751_1_then_0",
+      "original": ", apologetically. 'I must go.'",
+      "stage": 1,
+      "translation": "，略带歉意地说：“我必须继续赶路。”",
+      "__fileId": 3505418,
+      "__file": "模版句/Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 5942,
+      "__ptContext": {
+        "templateMembers": null,
+        "templateOwners": null,
+        "templateSlotSources": [],
+        "sourcePointer": "",
+        "sourceWindow": null,
+        "templateMetadataVersion": 1,
+        "reviewIndexGeneration": 1,
+        "reviewIndexIdentity": "[\"模版句/Sorcery1/Sorcery1_Localization.csv.json\",\"L751_1_then_0\",\", apologetically. 'I must go.'\"]",
+        "requiresReviewIndex": false,
+        "raw": "例句：'No.' You shake your head【, apologetically. 'I must go.'】<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye. With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.<br><br>[final_exchange]<br><br>\n完整句子：'No.' You shake your head{, apologetically. 'I must go.'|, firmly. 'I travel alone.'}<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.{ With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.}<br><br>[final_exchange]<br><br>\n上文：[Map] Carry on to Kharé\n下文：[Option] Time to go\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.go_alone.0-15.root.__body_template__\n所属槽位：⟦ApologeticallyIMustGo:01⟧",
+        "example": "'No.' You shake your head【, apologetically. 'I must go.'】<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye. With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.<br><br>[final_exchange]<br><br>",
+        "emptyExample": "",
+        "fullSentence": "'No.' You shake your head{, apologetically. 'I must go.'|, firmly. 'I travel alone.'}<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.{ With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.}<br><br>[final_exchange]<br><br>",
+        "rawFullSentence": "'No.' You shake your head{, apologetically. 'I must go.'|, firmly. 'I travel alone.'}<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.{ With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.}<br><br>[final_exchange]<br><br>",
+        "sourceExpression": "",
+        "source": "'No.' You shake your head{, apologetically. 'I must go.'|, firmly. 'I travel alone.'}<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.{ With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.}<br><br>[final_exchange]<br><br>",
+        "sentence": "'No.' You shake your head{, apologetically. 'I must go.'|, firmly. 'I travel alone.'}<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.{ With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.}<br><br>[final_exchange]<br><br>",
+        "slots": [],
+        "ownerTokens": [
+          "⟦ApologeticallyIMustGo:01⟧"
+        ],
+        "slotMap": {},
+        "suppliedSourceSlots": [],
+        "tokens": [],
+        "targetSlots": [],
+        "isBodyTemplate": false
+      }
+    },
+    {
+      "context": "例句：'No.' You shake your head【, firmly. 'I travel alone.'】<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye. With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.<br><br>[final_exchange]<br><br>\n完整句子：'No.' You shake your head{, apologetically. 'I must go.'|, firmly. 'I travel alone.'}<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.{ With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.}<br><br>[final_exchange]<br><br>\n上文：[Map] Carry on to Kharé\n下文：[Option] Time to go\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.go_alone.0-15.root.__body_template__\n所属槽位：⟦ApologeticallyIMustGo:01⟧",
+      "id": 1092725616,
+      "key": "L751_1_else_0",
+      "original": ", firmly. 'I travel alone.'",
+      "stage": 1,
+      "translation": "，态度坚决：“我习惯独行。”",
+      "__fileId": 3505418,
+      "__file": "模版句/Sorcery1/Sorcery1_Localization.csv.json",
+      "__rowIndex": 5943,
+      "__ptContext": {
+        "templateMembers": null,
+        "templateOwners": null,
+        "templateSlotSources": [],
+        "sourcePointer": "",
+        "sourceWindow": null,
+        "templateMetadataVersion": 1,
+        "reviewIndexGeneration": 1,
+        "reviewIndexIdentity": "[\"模版句/Sorcery1/Sorcery1_Localization.csv.json\",\"L751_1_else_0\",\", firmly. 'I travel alone.'\"]",
+        "requiresReviewIndex": false,
+        "raw": "例句：'No.' You shake your head【, firmly. 'I travel alone.'】<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye. With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.<br><br>[final_exchange]<br><br>\n完整句子：'No.' You shake your head{, apologetically. 'I must go.'|, firmly. 'I travel alone.'}<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.{ With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.}<br><br>[final_exchange]<br><br>\n上文：[Map] Carry on to Kharé\n下文：[Option] Time to go\n所属模板：Sorcery1/Sorcery1_Localization.csv.json::s1.stitches.go_alone.0-15.root.__body_template__\n所属槽位：⟦ApologeticallyIMustGo:01⟧",
+        "example": "'No.' You shake your head【, firmly. 'I travel alone.'】<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye. With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.<br><br>[final_exchange]<br><br>",
+        "emptyExample": "",
+        "fullSentence": "'No.' You shake your head{, apologetically. 'I must go.'|, firmly. 'I travel alone.'}<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.{ With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.}<br><br>[final_exchange]<br><br>",
+        "rawFullSentence": "'No.' You shake your head{, apologetically. 'I must go.'|, firmly. 'I travel alone.'}<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.{ With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.}<br><br>[final_exchange]<br><br>",
+        "sourceExpression": "",
+        "source": "'No.' You shake your head{, apologetically. 'I must go.'|, firmly. 'I travel alone.'}<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.{ With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.}<br><br>[final_exchange]<br><br>",
+        "sentence": "'No.' You shake your head{, apologetically. 'I must go.'|, firmly. 'I travel alone.'}<br><br>Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'<br><br>You nod.<br><br>He grips his daughter with an arm and nods a single, cold-mouthed goodbye.{ With a final wave, he summons one of the Svinns, a healing priest, who utters an enchantment. You feel your long sufferings disappear as you are made well, inside and out, and [curses_and_plagues] are lifted away.}<br><br>[final_exchange]<br><br>",
+        "slots": [],
+        "ownerTokens": [
+          "⟦ApologeticallyIMustGo:01⟧"
+        ],
+        "slotMap": {},
+        "suppliedSourceSlots": [],
+        "tokens": [],
+        "targetSlots": [],
+        "isBodyTemplate": false
+      }
+    }
+  ]
+}

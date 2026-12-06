@@ -14,12 +14,13 @@ import sys
 import tempfile
 import time
 import uuid
+from datetime import datetime
 from pathlib import Path, PurePosixPath
-from packages.packager.build_distance_fonts import build_distance_fonts
 from types import SimpleNamespace
 from typing import Any, Iterable, Mapping, Sequence
 
 from packages.packager import release_verify
+from packages.packager.ui_strings import compile_ui_strings
 from packages.packager.build_contracts import (
     _sha256_file,
     canonical_json_bytes,
@@ -43,6 +44,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 _FONT_CONFIG = Path("config/font-build.toml")
 _LOCALIZATION_CONFIG = Path("config/localization-build.toml")
 _LOCALIZATION_SOURCE = Path("localization/source")
+_NATIVE_UI = "common/native_ui.json"
 _BRANCH_FLUSH_INVENTORY = "body-branch-flush-v1-inventory.json"
 _COVERAGE_REPORT = "coverage"
 _CACHE_ROOT = Path(".generated/cache/localization-toolchain")
@@ -460,7 +462,7 @@ def _snapshot_for_auto_incremental(
     return snapshot
 
 
-def _load_modules() -> SimpleNamespace:
+def _load_modules(*, include_fonts: bool = True) -> SimpleNamespace:
     """Import implementation modules lazily so doctor can report dependency errors."""
     from packages.packager.build_localization_charset import collect_translation_characters
     from packages.packager.build_obb_install_payload import (
@@ -470,7 +472,6 @@ def _load_modules() -> SimpleNamespace:
         verify_payload_source,
         write_payload_manifest,
     )
-    from packages.packager.font_pipeline import build_font_batch, run_font_doctor
     from packages.packager.core import load_manifest, load_translation_snapshot, load_translation_rows
     from packages.packager.branch_flush import load_story_documents
     from packages.packager.template_compiler import (
@@ -482,7 +483,7 @@ def _load_modules() -> SimpleNamespace:
     )
     from packages.packager.registry_v3 import rebuild_registry_v3_for_snapshot
 
-    return SimpleNamespace(
+    modules = SimpleNamespace(
         load_manifest=load_manifest,
         load_translation_rows=load_translation_rows,
         build_coverage_report=build_coverage_report,
@@ -490,8 +491,6 @@ def _load_modules() -> SimpleNamespace:
         build_translation_diff=build_translation_diff,
         write_report_pair=write_report_pair,
         collect_translation_characters=collect_translation_characters,
-        run_font_doctor=run_font_doctor,
-        build_font_batch=build_font_batch,
         prepare_payload=prepare_payload,
         payload_member_inputs=payload_member_inputs,
         encode_payload_member=encode_payload_member,
@@ -504,6 +503,12 @@ def _load_modules() -> SimpleNamespace:
         export_registry_document=_export_registry_document,
         compile_template_artifacts=_compile_template_artifacts,
     )
+    if include_fonts:
+        from packages.packager.font_pipeline import build_font_batch, run_font_doctor
+
+        modules.build_font_batch = build_font_batch
+        modules.run_font_doctor = run_font_doctor
+    return modules
 
 
 def _registry_document_outputs(registry: dict, document_id: str) -> tuple[str, ...]:
@@ -541,6 +546,7 @@ def _export_registry_document(
     """Render one registry document without scanning or rebuilding sibling members."""
 
     from packages.packager.apply import (
+        _apply_html_blocks,
         _published_layout_pointers,
         _published_layout_windows,
         apply_changes,
@@ -606,6 +612,9 @@ def _export_registry_document(
             json.dumps(rebuilt_main, ensure_ascii=False, separators=(",", ":")).encode("utf-8"),
             rebuilt_ink,
         )
+    elif document["adapter"] == "html-blocks":
+        text = (source_base / document["relative_path"]).read_bytes().decode("utf-8")
+        encoded = (_apply_html_blocks(text, changes).encode("utf-8"),)
     else:
         source_path = source_base.joinpath(*PurePosixPath(document["relative_path"]).parts)
         value = _parse_json_bytes(source_path.read_bytes(), str(source_path))
@@ -734,6 +743,28 @@ def _branch_flush_export_options(
     }
 
 
+def _obb_translation_snapshot(snapshot):
+    from packages.packager.release_inputs import _snapshot
+
+    if _NATIVE_UI not in snapshot.relative_paths:
+        return snapshot
+    return _snapshot((row for row in snapshot.rows if row.relative_path != _NATIVE_UI),
+                     (path for path in snapshot.relative_paths if path != _NATIVE_UI))
+
+
+def _native_ui_dictionary(root, localization, preview_templates):
+    if Path(localization.paratranz_root) == Path("utf8"):
+        directories = (root / "utf8/模版句", root / "utf8/完整句")
+    else:
+        directories = (developer_workspace_root(root) / "Localization",)
+    rows = next((json.loads(path.read_bytes()) for directory in directories
+                 if (path := directory / _NATIVE_UI).is_file()), [])
+    dictionary, rejected = compile_ui_strings(rows, preview_templates=preview_templates)
+    for item in rejected:
+        print(f"{_NATIVE_UI}: {item}", file=sys.stderr)
+    return dictionary
+
+
 def _translations(
     project_root: Path, localization: object
 ) -> tuple[Path, LocalizationIdentity]:
@@ -744,7 +775,7 @@ def _translations(
         inputs = load_release_inputs(project_root / configured, registry=registry)
         digest = hashlib.sha256((inputs.templates.canonical_sha256 + inputs.fallback.canonical_sha256).encode()).hexdigest()
         prepared = project_root / ".generated" / "release-inputs" / digest
-        write_snapshot(inputs.effective, prepared / "effective")
+        write_snapshot(_obb_translation_snapshot(inputs.effective), prepared / "effective")
         write_snapshot(inputs.templates, prepared / "Localization" / "模版句")
         write_snapshot(inputs.fallback, prepared / "Localization" / "完整句")
         identity = localization_identity(prepared / "effective")
@@ -752,6 +783,14 @@ def _translations(
     if configured != Path("Localization"):
         raise ValueError("localization_build.paratranz_root must be Localization or utf8")
     identity = resolve_authoritative_localization(project_root, mode="developer")
+    if _NATIVE_UI in identity.paths:
+        from packages.packager.core import load_translation_snapshot
+        from packages.packager.release_inputs import write_snapshot
+
+        snapshot = load_translation_snapshot(identity.root, allowlist=identity.paths)
+        prepared = project_root / ".generated/release-inputs" / identity.digest / "effective"
+        write_snapshot(_obb_translation_snapshot(snapshot), prepared)
+        identity = localization_identity(prepared)
     return identity.root, identity
 
 
@@ -1086,6 +1125,15 @@ def _fallback_font(path: Path | None) -> Path | None:
     return resolved
 
 
+def _localization_source_snapshot(root: Path) -> dict[str, Any]:
+    source = _source_root(root)
+    inventory = source.parent / _BRANCH_FLUSH_INVENTORY
+    return {
+        "localization_source": sha256_tree(source),
+        "branch_flush_inventory": _sha256_file(inventory) if inventory.is_file() else None,
+    }
+
+
 def _snapshot(
     root: Path,
     font: object,
@@ -1098,19 +1146,13 @@ def _snapshot(
     profile_root = _resolve(root, font.profile_root)
     if localization_source is None:
         _, localization_source = _translations(root, localization)
-    source = _source_root(root)
     snapshot = {
         "font_build_config": _sha256_file(root / _FONT_CONFIG),
         "localization_build_config": _sha256_file(root / _LOCALIZATION_CONFIG),
         "profiles": _font_profile_snapshot(profile_root, font.release_profiles),
         "authoritative_localization": localization_source.manifest(include_root=True),
         "registry": _sha256_file(_resolve(root, localization.registry_path)),
-        "localization_source": sha256_tree(source),
-        "branch_flush_inventory": (
-            _sha256_file(source.parent / _BRANCH_FLUSH_INVENTORY)
-            if (source.parent / _BRANCH_FLUSH_INVENTORY).is_file()
-            else None
-        ),
+        **_localization_source_snapshot(root),
     }
     if fallback_font is not None:
         snapshot["fallback_font"] = _sha256_file(fallback_font)
@@ -1185,11 +1227,13 @@ def _final_template_artifacts(
     }
 
 
-def _translation_character_bytes(translations: Path, modules: SimpleNamespace) -> bytes:
-    characters = "".join(
-        sorted(set(modules.collect_translation_characters(translations)))
-    )
-    return (characters + "\n").encode("utf-8")
+def _translation_character_bytes(translations: Path, modules: SimpleNamespace, ui_dictionary: dict) -> bytes:
+    characters = set(modules.collect_translation_characters(translations))
+    for table in (ui_dictionary["exact"], ui_dictionary["format"]):
+        for text in table.values():
+            characters.update(text)
+    characters.difference_update("\r\n\t")
+    return ("".join(sorted(characters)) + "\n").encode("utf-8")
 
 
 def _doctor(
@@ -1207,7 +1251,7 @@ def _doctor(
     with tempfile.TemporaryDirectory(prefix=".sorcery-doctor-") as temporary:
         character_source = Path(temporary) / "characters.txt"
         character_source.write_bytes(
-            _translation_character_bytes(translations, modules)
+            _translation_character_bytes(translations, modules, _native_ui_dictionary(root, localization, preview_templates))
         )
         font_report = modules.run_font_doctor(
             _resolve(root, font.profile_root),
@@ -1453,6 +1497,7 @@ def _build(
     graph, document_tasks, document_outputs, report_task_name = _configure_localization_tasks(
         root, modules, snapshot, translations, localization_source, registry, registry_bytes,
         translation_snapshot, export_inputs, cache, no_cache=no_cache,
+        ui_dictionary=_native_ui_dictionary(root, localization, preview_templates),
     )
     return _execute_build_tasks(
         root, font, modules, snapshot, localization_source, registry, registry_bytes,
@@ -1605,7 +1650,7 @@ def _prepare_localization_inputs(
 
 def _configure_localization_tasks(
     root, modules, snapshot, translations, localization_source, registry, registry_bytes,
-    translation_snapshot, export_inputs, cache, *, no_cache,
+    translation_snapshot, export_inputs, cache, *, no_cache, ui_dictionary,
 ):
     export_snapshot_sha256 = _snapshot_canonical_sha256(
         translation_snapshot,
@@ -1634,10 +1679,12 @@ def _configure_localization_tasks(
     def export_snapshot(output: Path, _dependencies: dict) -> None:
         _write_export_snapshot(output, translation_snapshot)
         (output / "paratranz-registry.json").write_bytes(registry_bytes)
+        (output / "ui-strings.json").write_bytes(canonical_json_bytes(ui_dictionary))
 
     graph.add(
         "translation-export",
         {
+            "native_ui": ui_dictionary,
             "registry_sha256": registry_digest,
             "frozen_branch_inventory_sha256": snapshot.get("branch_flush_inventory"),
             "export_input_snapshot_sha256": export_input_snapshot_sha256,
@@ -1804,16 +1851,14 @@ def _configure_localization_tasks(
             dependencies=("translation-export", "template-artifacts"),
         )
 
-    required_characters = "".join(
-        sorted(set(modules.collect_translation_characters(translations)))
-    )
-    character_bytes = (required_characters + "\n").encode("utf-8")
+    character_bytes = _translation_character_bytes(translations, modules, ui_dictionary)
+    character_count = len(character_bytes.decode("utf-8")) - 1
 
     def write_characters(output: Path, _dependencies: dict) -> None:
         characters = output / "characters.txt"
         characters.write_bytes(character_bytes)
         (output / ".character-count.json").write_bytes(
-            canonical_json_bytes({"count": len(required_characters)})
+            canonical_json_bytes({"count": character_count})
         )
 
     graph.add(
@@ -2559,6 +2604,7 @@ def _build_distance_fonts_cached(
     em_size: int = 60,
 ) -> dict[str, Any]:
     """Build or reuse content-addressed RGB distance fonts per profile."""
+    from packages.packager.build_distance_fonts import build_distance_fonts
     from packages.packager.build_profile_fallbacks import build_profile_fallbacks
 
     specs = _distance_font_profile_inputs(
@@ -2739,10 +2785,96 @@ def package(
     return result
 
 
+def _read_paratranz_status(path: Path) -> dict:
+    status = json.loads(path.read_bytes())
+    if not isinstance(status, dict):
+        raise ValueError(f"expected a ParaTranz status object: {path}")
+    project_id = status.get("paratranz_project_id")
+    if type(project_id) is not int or project_id <= 0:
+        raise ValueError(f"invalid paratranz_project_id: {path}")
+    fingerprint = status.get("paratranz_fingerprint")
+    if not isinstance(fingerprint, str) or len(fingerprint) != 64 or any(
+        char not in "0123456789abcdef" for char in fingerprint
+    ):
+        raise ValueError(f"invalid paratranz_fingerprint: {path}")
+    if "paratranz_updated_at" not in status:
+        raise ValueError(f"missing paratranz_updated_at: {path}")
+    updated = status["paratranz_updated_at"]
+    if updated is not None:
+        try:
+            parsed = datetime.fromisoformat(updated)
+        except (TypeError, ValueError):
+            raise ValueError(f"invalid paratranz_updated_at: {path}") from None
+        if parsed.tzinfo is None:
+            raise ValueError(f"missing timezone in paratranz_updated_at: {path}")
+    progress = status.get("progress")
+    if not isinstance(progress, dict):
+        raise ValueError(f"invalid ParaTranz progress: {path}")
+    counts = ("total", "translated", "reviewed") + (("disputed",) if "disputed" in progress else ())
+    for name in counts:
+        count = progress.get(name)
+        if type(count) is not int or count < 0 or count > progress["total"]:
+            raise ValueError(f"invalid ParaTranz progress.{name}: {path}")
+    percent = progress.get("percent")
+    if type(percent) not in (int, float) or not 0 <= percent <= 100:
+        raise ValueError(f"invalid ParaTranz progress.percent: {path}")
+    return status
+
+
+def package_locale_update(
+    project_root: Path,
+    output_dir: Path,
+    *,
+    version: str | None = None,
+    paratranz_status_json: Path | None = None,
+    archive_base_url: str | None = None,
+    preview_templates: bool = False,
+    no_cache: bool = False,
+) -> dict:
+    """Compile the release localization and publish only the update ZIP and feed."""
+    root = Path(project_root).resolve(strict=True)
+    output = Path(output_dir).resolve()
+    paratranz_meta = _read_paratranz_status(paratranz_status_json) if paratranz_status_json is not None else None
+
+    localization = load_localization_build_config(root / _LOCALIZATION_CONFIG)
+    modules = _load_modules(include_fonts=False)
+    snapshot = _localization_source_snapshot(root)
+    translations, identity, registry, registry_bytes, rows, export_inputs, _, _ = _prepare_localization_inputs(
+        root, None, localization, modules, snapshot, None, None, None, None,
+        auto_incremental=False, preview_templates=preview_templates,
+    )
+    cache = ContentAddressedCache(_resolve(root, _CACHE_ROOT), f"v{localization.schema_version}")
+    graph, _, _, _ = _configure_localization_tasks(
+        root, modules, snapshot, translations, identity, registry, registry_bytes,
+        rows, export_inputs, cache, no_cache=no_cache,
+        ui_dictionary=_native_ui_dictionary(root, localization, preview_templates),
+    )
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=f".{output.name}.stage-", dir=output.parent) as temporary:
+        workspace = Path(temporary)
+        localization_output = workspace / "localization"
+        for task in graph.run_all().values():
+            materialize_task(task, localization_output)
+        staged = workspace / "publish"
+        staged.mkdir()
+        payload = release_verify.stage_locale_update(
+            root, _game_root(root), staged, localization_output, version=version,
+            no_cache=no_cache, paratranz_meta=paratranz_meta, archive_base_url=archive_base_url,
+        )
+        _replace_directory(staged, output)
+    return {
+        "status": "ok",
+        "output_dir": str(output),
+        "locale_update": str(output / release_verify.UPDATE_ARCHIVE),
+        "feed": str(output / release_verify.LOCALE_FEED),
+        "payload": payload,
+    }
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Build SorceryFontHook developer artifacts")
     subcommands = parser.add_subparsers(dest="command", required=True)
-    for name in ("doctor", "build", "package"):
+    for name in ("doctor", "build", "package", "package-locale-update"):
         command = subcommands.add_parser(name)
         command.add_argument("--project-root", type=Path, default=Path.cwd())
         if name == "build":
@@ -2758,13 +2890,19 @@ def _parser() -> argparse.ArgumentParser:
                 action="store_true",
                 help="maintenance/bootstrap mode: execute the complete staged build",
             )
-        if name in ("build", "package"):
+        if name in ("build", "package", "package-locale-update"):
             command.add_argument("--preview-templates", action="store_true",
                 help="enable structurally validated FightScenes layouts and translated stage-zero templates")
-            command.add_argument("--fallback-font", type=Path)
             command.add_argument("--no-cache", action="store_true")
-        if name == "package":
+        if name in ("build", "package"):
+            command.add_argument("--fallback-font", type=Path)
+        if name in ("package", "package-locale-update"):
             command.add_argument("--output-dir", type=Path, required=True)
+        if name == "package-locale-update":
+            command.add_argument("--version")
+            command.add_argument("--paratranz-status-json", type=Path)
+            command.add_argument("--archive-base-url")
+        if name == "package":
             command.add_argument("--distance-font-tool",type=Path,
                 help="official msdf-atlas-gen executable: build RGB SDF companions for all release fonts")
             command.add_argument("--emit-bitmap-pack", action="store_true")
@@ -2815,6 +2953,13 @@ def main(argv: list[str] | None = None) -> int:
             if options.no_cache:
                 build_options["no_cache"] = True
             result = build(root, **build_options)
+        elif options.command == "package-locale-update":
+            result = package_locale_update(
+                root, options.output_dir, version=options.version,
+                paratranz_status_json=options.paratranz_status_json,
+                archive_base_url=options.archive_base_url,
+                preview_templates=options.preview_templates, no_cache=options.no_cache,
+            )
         else:
             package_options = {
                 "fallback_font": fallback_font,

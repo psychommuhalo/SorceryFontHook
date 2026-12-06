@@ -1,0 +1,72 @@
+{
+  "rootId": 1092747635,
+  "editedId": 1092747636,
+  "rows": [
+    {
+      "context": "上文：[Map] On deck\n下文：1. [Option] Follow him\n包含槽位：\n⟦ThankHim:01⟧ = {thank him|nod to him}",
+      "id": 1092747635,
+      "key": "s2.stitches.meet_vik_on_deck_actual.stitches.__default_paragraph_0.content.0-3.root.__body_template__",
+      "original": "You reach the top, Vik himself offering his hand to help you onto the deck. You dust yourself down, and ⟦ThankHim:01⟧.",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 19327
+    },
+    {
+      "context": "例句：You reach the top, Vik himself offering his hand to help you onto the deck. You dust yourself down, and 【thank him】.<br><br>Vik is looking you over. 'So this is what Glandragor sends me. You smell like a dirty rat.' Then he laughs heartily. 'Still, I want to hear how the old badger is. Come, we'll talk at the wheel.'\n完整句子：You reach the top, Vik himself offering his hand to help you onto the deck. You dust yourself down, and {thank him|nod to him}.<br><br>Vik is looking you over. 'So this is what Glandragor sends me.{ You smell like a dirty rat.'| You look ragged.'} Then he laughs heartily. 'Still, I want to hear how the old badger is. Come, we'll talk at the wheel.'\n上文：[Map] On deck\n下文：1. [Option] Follow him\n2. [Option] 'I must be going.'\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.meet_vik_on_deck_actual.stitches.__default_paragraph_0.content.0-3.root.__body_template__\n所属槽位：⟦ThankHim:01⟧",
+      "id": 1092747636,
+      "key": "meet_vik_on_deck_actual.__default_paragraph_0.1.then.0",
+      "original": "thank him",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 19328
+    },
+    {
+      "context": "例句：You reach the top, Vik himself offering his hand to help you onto the deck. You dust yourself down, and 【nod to him】.<br><br>Vik is looking you over. 'So this is what Glandragor sends me. You smell like a dirty rat.' Then he laughs heartily. 'Still, I want to hear how the old badger is. Come, we'll talk at the wheel.'\n完整句子：You reach the top, Vik himself offering his hand to help you onto the deck. You dust yourself down, and {thank him|nod to him}.<br><br>Vik is looking you over. 'So this is what Glandragor sends me.{ You smell like a dirty rat.'| You look ragged.'} Then he laughs heartily. 'Still, I want to hear how the old badger is. Come, we'll talk at the wheel.'\n上文：[Map] On deck\n下文：1. [Option] Follow him\n2. [Option] 'I must be going.'\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.meet_vik_on_deck_actual.stitches.__default_paragraph_0.content.0-3.root.__body_template__\n所属槽位：⟦ThankHim:01⟧",
+      "id": 1092747637,
+      "key": "meet_vik_on_deck_actual.__default_paragraph_0.1.else.0",
+      "original": "nod to him",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 19329
+    },
+    {
+      "context": "上文：[Map] On deck\n下文：1. [Option] Follow him\n包含槽位：\n⟦YouSmellLikeA:01⟧ = { You smell like a dirty rat.'| You look ragged.'}",
+      "id": 1092747639,
+      "key": "s2.stitches.meet_vik_on_deck_actual.stitches.__default_paragraph_0.content.5-9.root.__body_template__",
+      "original": "<br><br>Vik is looking you over. 'So this is what Glandragor sends me.⟦YouSmellLikeA:01⟧ Then he laughs heartily. 'Still, I want to hear how the old badger is. Come, we'll talk at the wheel.'",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 19331
+    },
+    {
+      "context": "例句：You reach the top, Vik himself offering his hand to help you onto the deck. You dust yourself down, and thank him.<br><br>Vik is looking you over. 'So this is what Glandragor sends me.【 You smell like a dirty rat.'】 Then he laughs heartily. 'Still, I want to hear how the old badger is. Come, we'll talk at the wheel.'\n完整句子：You reach the top, Vik himself offering his hand to help you onto the deck. You dust yourself down, and {thank him|nod to him}.<br><br>Vik is looking you over. 'So this is what Glandragor sends me.{ You smell like a dirty rat.'| You look ragged.'} Then he laughs heartily. 'Still, I want to hear how the old badger is. Come, we'll talk at the wheel.'\n上文：[Map] On deck\n下文：1. [Option] Follow him\n2. [Option] 'I must be going.'\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.meet_vik_on_deck_actual.stitches.__default_paragraph_0.content.5-9.root.__body_template__\n所属槽位：⟦YouSmellLikeA:01⟧",
+      "id": 1092747640,
+      "key": "meet_vik_on_deck_actual.__default_paragraph_0.7.then.0",
+      "original": " You smell like a dirty rat.'",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 19332
+    },
+    {
+      "context": "例句：You reach the top, Vik himself offering his hand to help you onto the deck. You dust yourself down, and thank him.<br><br>Vik is looking you over. 'So this is what Glandragor sends me.【 You look ragged.'】 Then he laughs heartily. 'Still, I want to hear how the old badger is. Come, we'll talk at the wheel.'\n完整句子：You reach the top, Vik himself offering his hand to help you onto the deck. You dust yourself down, and {thank him|nod to him}.<br><br>Vik is looking you over. 'So this is what Glandragor sends me.{ You smell like a dirty rat.'| You look ragged.'} Then he laughs heartily. 'Still, I want to hear how the old badger is. Come, we'll talk at the wheel.'\n上文：[Map] On deck\n下文：1. [Option] Follow him\n2. [Option] 'I must be going.'\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.meet_vik_on_deck_actual.stitches.__default_paragraph_0.content.5-9.root.__body_template__\n所属槽位：⟦YouSmellLikeA:01⟧",
+      "id": 1092747641,
+      "key": "meet_vik_on_deck_actual.__default_paragraph_0.7.else.0",
+      "original": " You look ragged.'",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 19333
+    }
+  ]
+}
