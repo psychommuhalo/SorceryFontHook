@@ -335,6 +335,73 @@ SFH_TEST(manager_page_curl_riffle_skips_intermediate_spreads) {
     SFH_REQUIRE(spread == 1);
 }
 
+SFH_TEST(manager_page_curl_fine_flip_preserves_fractional_chain_start) {
+    constexpr double start = 1000.25;
+    CurlController ctrl;
+    int spread = 0;
+    ctrl.StartFlipFine(spread, 2, start);
+    SFH_REQUIRE(ctrl.TickFine(start + 290.0, false, spread));
+    const float first_x = ctrl.ax;
+    SFH_REQUIRE(ctrl.TickFine(start + 290.25, false, spread));
+    SFH_REQUIRE(ctrl.ax < first_x && spread == 0);
+
+    SFH_REQUIRE(ctrl.TickFine(start + 580.0, false, spread));
+    SFH_REQUIRE(spread == 1 && ctrl.pair == 1);
+    SFH_REQUIRE(ctrl.TickFine(start + 1159.75, false, spread));
+    SFH_REQUIRE(spread == 1);
+    SFH_REQUIRE(!ctrl.TickFine(start + 1160.0, false, spread));
+    SFH_REQUIRE(spread == 2);
+}
+
+SFH_TEST(manager_page_curl_fine_riffle_eases_and_tracks_elapsed_pages) {
+    constexpr double start = 1000.25;
+    constexpr double page_ms = CurlController::kRifflePageMs;
+    constexpr double elapsed = 32.25;
+    for (const bool forward : {true, false}) {
+        const int from = forward ? 0 : 2;
+        const int to = forward ? 2 : 0;
+        int spread = from;
+        CurlController ctrl;
+        ctrl.StartRiffleFine(from, to, 5, forward, start);
+        SFH_REQUIRE(ctrl.TickFine(start + elapsed, false, spread));
+        const Vec2 first{ctrl.ax, ctrl.ay};
+        const double u = elapsed / page_ms;
+        const double eased = 0.55 * u + 0.45 * (0.5 - 0.5 * std::cos(kPi * u));
+        const Vec2 expected = CurlArcPointForT(static_cast<float>(forward ? eased : 1.0 - eased));
+        SFH_REQUIRE(std::hypot(first.x - expected.x, first.y - expected.y) < 0.001f);
+
+        SFH_REQUIRE(ctrl.TickFine(start + elapsed + 0.25, false, spread));
+        SFH_REQUIRE(forward ? ctrl.ax < first.x : ctrl.ax > first.x);
+        SFH_REQUIRE(ctrl.TickFine(start + 3.0 * page_ms + elapsed, false, spread));
+        SFH_REQUIRE(ctrl.riffle_step == 3 && spread == from);
+        SFH_REQUIRE(std::hypot(ctrl.ax - first.x, ctrl.ay - first.y) < 0.001f);
+        SFH_REQUIRE(ctrl.TickFine(start + 5.0 * page_ms - 0.25, false, spread));
+        SFH_REQUIRE(ctrl.riffle_step == 4 && spread == from);
+        SFH_REQUIRE(!ctrl.TickFine(start + 5.0 * page_ms, false, spread));
+        SFH_REQUIRE(ctrl.riffle_step == 5 && spread == to);
+    }
+}
+
+SFH_TEST(manager_page_curl_fine_hover_matches_at_60_and_120_hz) {
+    const auto position_after = [](int frames) {
+        CurlController ctrl;
+        ctrl.active = ctrl.hover_peel = true;
+        ctrl.target_ax = kSpineX;
+        ctrl.target_ay = kLeafY1 - 100.0f;
+        int spread = 0;
+        SFH_REQUIRE(ctrl.TickFine(0.0, false, spread));
+        for (int frame = 1; frame <= frames; ++frame) {
+            SFH_REQUIRE(ctrl.TickFine(100.0 * frame / frames, false, spread));
+        }
+        return Vec2{ctrl.ax, ctrl.ay};
+    };
+    const Vec2 at_60_hz = position_after(6);
+    const Vec2 at_120_hz = position_after(12);
+    const double expected_x = kSpineX + (kLeafX1 - kSpineX) * std::exp(-(16.0 + 100.0) / 48.0);
+    SFH_REQUIRE(std::abs(at_60_hz.x - expected_x) < 0.001);
+    SFH_REQUIRE(std::hypot(at_60_hz.x - at_120_hz.x, at_60_hz.y - at_120_hz.y) < 0.001f);
+}
+
 SFH_TEST(manager_obb_soft_alpha_shadow_falls_off_and_preserves_artwork) {
     DecodedImage straight;
     straight.width = straight.height = straight.display_width = straight.display_height = 9;
@@ -389,6 +456,10 @@ SFH_TEST(manager_obb_assets_decode_local_game_if_present) {
     for (const auto& [image, width, height] : textures) {
         SFH_REQUIRE(image.valid() && image.premultiplied && image.width == width && image.height == height);
     }
+    for (const auto& spell_page : bundle.spellbook_pages) {
+        SFH_REQUIRE(spell_page.valid() && spell_page.premultiplied &&
+                    spell_page.width == 512 && spell_page.height == 1024);
+    }
     SFH_REQUIRE(bundle.linen_scrap.valid() && bundle.separator.valid());
     const auto& linen = bundle.linen_scrap;
     SFH_REQUIRE(linen.premultiplied && linen.width == 536 && linen.height == 280);
@@ -421,6 +492,25 @@ SFH_TEST(manager_obb_assets_decode_local_game_if_present) {
     DecodedImage page;
     SFH_REQUIRE(ComposeLinearBurnMonsterPage(leaf, monster, false, page));
     SFH_REQUIRE(page.valid() && page.width == 683 && page.height == 1024 && page.premultiplied);
+
+    for (const bool is_left : {true, false}) {
+        const auto& spell_page = bundle.spellbook_pages[is_left ? 0 : 1];
+        SFH_REQUIRE(ComposeSpellbookLeafPage(leaf, spell_page, is_left, page));
+        SFH_REQUIRE(page.valid() && page.width == 683 && page.height == 1024 && page.premultiplied);
+        bool artwork_visible = false;
+        for (std::uint32_t y = 0; y < page.height; ++y) {
+            const size_t row = static_cast<size_t>(y) * page.width;
+            for (std::uint32_t x = 0; x < page.width; ++x) {
+                const auto* pixel = &page.pixels[(row + x) * 4];
+                const auto leaf_x = is_left ? page.width - 1 - x : x;
+                const auto* paper = &leaf.pixels[(row + leaf_x) * 4];
+                const auto alpha = paper[3];
+                SFH_REQUIRE(pixel[3] == alpha && pixel[0] <= alpha && pixel[1] <= alpha && pixel[2] <= alpha);
+                artwork_visible = artwork_visible || (alpha == 255 && !std::equal(pixel, pixel + 3, paper));
+            }
+        }
+        SFH_REQUIRE(artwork_visible);
+    }
     if (SUCCEEDED(hr)) CoUninitialize();
 }
 

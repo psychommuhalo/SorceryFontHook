@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <cstdint>
 #include <span>
 #include <string>
@@ -48,6 +49,7 @@ struct ObbAssetBundle {
     DecodedImage red_seal;
     DecodedImage red_seal_hi;
     DecodedImage separator;       // common.obb/settings-menu-item-separator.png (PBGRA)
+    std::array<DecodedImage, 6> spellbook_pages;  // common.obb pages 04L, 05R, 06L, 07R, 11L, 13R (PBGRA)
     DecodedImage feathered_map;   // s1.obb/S1_map.crn inked + Gaussian-blurred radial feather (PBGRA)
     std::vector<MonsterRef> monsters;  // All numeric illustrations in s1.obb & s2.obb
 };
@@ -80,5 +82,9 @@ bool LoadMonsterImage(const MonsterRef& ref, const std::wstring& game_root, Deco
 // Render a 683x1024 premultiplied BGRA page with the book leaf + Linear-Burn un-squashed monster.
 bool ComposeLinearBurnMonsterPage(const DecodedImage& leaf_right_straight, const DecodedImage& monster,
                                   bool is_left_page, DecodedImage& out_premultiplied);
+
+// Fit upright spellbook artwork to the parchment and preserve the leaf alpha mask.
+bool ComposeSpellbookLeafPage(const DecodedImage& leaf_right_straight, const DecodedImage& spell_page,
+                              bool is_left_page, DecodedImage& out_premultiplied);
 
 }  // namespace sfh::launcher
