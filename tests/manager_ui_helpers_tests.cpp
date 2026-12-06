@@ -3,6 +3,7 @@
 #include "sfh/manager_settings.h"
 #include "sfh/native_archive_io.h"
 #include "../tools/manager_obb_assets.h"
+#include "../tools/manager_font_builder_ui.h"
 #include "../tools/manager_pack_import.h"
 #include "../tools/manager_page_curl.h"
 #include "test_framework.h"
@@ -11,6 +12,7 @@
 #include <windows.h>
 #include <objbase.h>
 
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <filesystem>
@@ -247,6 +249,25 @@ SFH_TEST(manager_pack_import_authoritative_zip_and_directory) {
     SFH_REQUIRE(!fs::exists(dir.path / L"escape"));
 }
 
+SFH_TEST(manager_custom_font_presets_keep_individual_assignments) {
+    CustomFontViewState view;
+    SFH_REQUIRE(view.Assignments().empty());
+    view.FillPreset(2, L"all.ttf");
+    view.FillPreset(1, L"choices.otf");
+    view.FillPreset(0, L"story.ttf");
+    view.sources[1] = L"hand-picked.otf";
+    view.sources[4].clear();
+
+    const auto assignments = view.Assignments();
+    SFH_REQUIRE(assignments.size() == 8);
+    SFH_REQUIRE(assignments[0].profile == L"Baskerville" && assignments[0].source_font == L"story.ttf");
+    SFH_REQUIRE(assignments[1].profile == L"Baskerville-Bold" && assignments[1].source_font == L"hand-picked.otf");
+    SFH_REQUIRE(assignments[2].source_font == L"story.ttf");
+    SFH_REQUIRE(assignments[3].profile == L"Baskerville-Italic" && assignments[3].source_font == L"choices.otf");
+    SFH_REQUIRE(assignments[4].profile == L"Helvetica-Bold" && assignments[4].source_font == L"all.ttf");
+    SFH_REQUIRE(assignments.back().profile == L"ShangriLaNF" && assignments.back().source_font == L"all.ttf");
+}
+
 SFH_TEST(manager_page_curl_geometry_and_chained_flips) {
     // At rest corner (dist < 2), geometry requests opaque flat front page (zero underlying flash!)
     const CurlGeometry rest = ComputeCurlGeometry(kLeafX1, kLeafY1);
@@ -273,6 +294,75 @@ SFH_TEST(manager_page_curl_geometry_and_chained_flips) {
     SFH_REQUIRE(spread == 2 && !ctrl.active);
 }
 
+SFH_TEST(manager_page_curl_riffle_skips_intermediate_spreads) {
+    constexpr std::uint64_t start = 1000;
+    for (const bool forward : {true, false}) {
+        const int from = forward ? 0 : 2;
+        const int to = forward ? 2 : 0;
+        int spread = from;
+        CurlController ctrl;
+        ctrl.StartRiffle(from, to, 5, forward, start);
+        SFH_REQUIRE(ctrl.active && ctrl.animating && ctrl.riffle_active);
+        SFH_REQUIRE(ctrl.riffle_from == from && ctrl.riffle_to == to && ctrl.riffle_total == 5);
+        SFH_REQUIRE(ctrl.riffle_forward == forward && ctrl.riffle_step == 0);
+        for (std::uint64_t step = 0; step < 5; ++step) {
+            const std::uint64_t sheet_start = start + step * 135;
+            SFH_REQUIRE(ctrl.Tick(sheet_start, false, spread));
+            const float first_x = ctrl.ax;
+            SFH_REQUIRE(ctrl.Tick(sheet_start + 134, false, spread));
+            SFH_REQUIRE(ctrl.riffle_active && ctrl.riffle_step == static_cast<int>(step) && spread == from);
+            SFH_REQUIRE(forward ? ctrl.ax < first_x : ctrl.ax > first_x);
+        }
+        SFH_REQUIRE(!ctrl.Tick(start + 675, false, spread));
+        SFH_REQUIRE(spread == to && ctrl.riffle_step == 5 && !ctrl.riffle_active && !ctrl.active && !ctrl.animating);
+
+        spread = from;
+        ctrl.StartRiffle(from, to, 5, forward, start);
+        SFH_REQUIRE(!ctrl.Tick(start, true, spread));
+        SFH_REQUIRE(spread == to && !ctrl.riffle_active && !ctrl.active);
+    }
+
+    CurlController ctrl;
+    int spread = 0;
+    ctrl.StartRiffle(0, 2, 1, true, start);
+    SFH_REQUIRE(ctrl.riffle_total == 2);
+    ctrl.StartRiffle(0, 2, 9, true, start);
+    SFH_REQUIRE(ctrl.riffle_total == 8);
+    SFH_REQUIRE(ctrl.Tick(start + 180, false, spread));
+    ctrl.StartFlip(spread, 1, start + 180);
+    SFH_REQUIRE(!ctrl.riffle_active && ctrl.riffle_total == 0 && ctrl.pair == 0 && ctrl.active);
+    SFH_REQUIRE(!ctrl.Tick(start + 180, true, spread));
+    SFH_REQUIRE(spread == 1);
+}
+
+SFH_TEST(manager_obb_soft_alpha_shadow_falls_off_and_preserves_artwork) {
+    DecodedImage straight;
+    straight.width = straight.height = straight.display_width = straight.display_height = 9;
+    straight.pixels.assign(9 * 9 * 4, 255);
+    straight.pixels[(4 * 9 + 4) * 4 + 3] = 128;
+    DecodedImage premultiplied = straight;
+    PremultiplyBgraInPlace(premultiplied);
+    BakeSoftAlphaShadow(straight, 10, 2, 1, 2, 0.75f);
+    BakeSoftAlphaShadow(premultiplied, 10, 2, 1, 2, 0.75f);
+
+    SFH_REQUIRE(straight.valid() && straight.premultiplied && straight.width == 29 && straight.height == 29);
+    SFH_REQUIRE(straight.display_width == 9 && straight.display_height == 9);
+    SFH_REQUIRE(premultiplied.premultiplied && straight.pixels == premultiplied.pixels);
+    const auto pixel = [&](std::uint32_t x, std::uint32_t y) {
+        return &straight.pixels[(static_cast<size_t>(y) * straight.width + x) * 4];
+    };
+    const auto* opaque = pixel(14, 18);
+    SFH_REQUIRE(opaque[0] == 255 && opaque[1] == 255 && opaque[2] == 255 && opaque[3] == 255);
+    SFH_REQUIRE(pixel(14, 14)[3] > 128 && pixel(14, 14)[3] < 255);
+    const auto* shadow = pixel(14, 19);
+    SFH_REQUIRE(shadow[2] > shadow[1] && shadow[1] > shadow[0] && shadow[0] > 0);
+    SFH_REQUIRE(shadow[3] > pixel(14, 9)[3]);
+    for (std::uint32_t y = 19; y < 23; ++y) {
+        SFH_REQUIRE(pixel(14, y)[3] > pixel(14, y + 1)[3]);
+    }
+    SFH_REQUIRE(pixel(14, 23)[3] > 0 && pixel(14, 28)[3] == 0);
+}
+
 SFH_TEST(manager_obb_assets_decode_local_game_if_present) {
     const fs::path game_root = fs::path(__FILEW__).parent_path().parent_path().parent_path();
     if (!fs::is_regular_file(game_root / L"common.obb") || !fs::is_regular_file(game_root / L"s1.obb")) {
@@ -282,7 +372,40 @@ SFH_TEST(manager_obb_assets_decode_local_game_if_present) {
     ObbAssetBundle bundle;
     LoadObbAssetBundle(game_root.wstring(), bundle);
     SFH_REQUIRE(bundle.flag_left.valid() && bundle.flag_right.valid());
+    SFH_REQUIRE(bundle.flag_left.display_width == 399 && bundle.flag_left.display_height == 276);
+    SFH_REQUIRE(bundle.flag_right.display_width == 468 && bundle.flag_right.display_height == 274);
+    struct ExpectedAsset {
+        const DecodedImage& image;
+        std::uint32_t width;
+        std::uint32_t height;
+    };
+    const ExpectedAsset textures[] = {
+        {bundle.canvas_highlight, 512, 256}, {bundle.stitches, 1024, 64},
+        {bundle.toggle_track, 512, 128},     {bundle.gem_blue, 128, 128},
+        {bundle.gem_red, 128, 128},          {bundle.gem_off, 64, 64},
+        {bundle.brass_ring, 256, 256},       {bundle.gold_medallion, 32, 32},
+        {bundle.red_seal, 128, 128},         {bundle.red_seal_hi, 128, 128},
+    };
+    for (const auto& [image, width, height] : textures) {
+        SFH_REQUIRE(image.valid() && image.premultiplied && image.width == width && image.height == height);
+    }
     SFH_REQUIRE(bundle.linen_scrap.valid() && bundle.separator.valid());
+    const auto& linen = bundle.linen_scrap;
+    SFH_REQUIRE(linen.premultiplied && linen.width == 536 && linen.height == 280);
+    SFH_REQUIRE(bundle.linen_scrap_pad_x_ratio == 12.0f / 512.0f);
+    SFH_REQUIRE(bundle.linen_scrap_pad_y_ratio == 12.0f / 256.0f);
+    std::uint8_t rim_alpha = 0;
+    std::uint8_t peak_alpha = 0;
+    for (std::uint32_t y = 0; y < linen.height; ++y) {
+        for (std::uint32_t x = 0; x < linen.width; ++x) {
+            const auto a = linen.pixels[(static_cast<size_t>(y) * linen.width + x) * 4 + 3];
+            peak_alpha = std::max(peak_alpha, a);
+            if (x == 0 || x + 1 == linen.width || y == 0 || y + 1 == linen.height) {
+                rim_alpha = std::max(rim_alpha, a);
+            }
+        }
+    }
+    SFH_REQUIRE(rim_alpha <= 1 && peak_alpha > 100);
     SFH_REQUIRE(bundle.feathered_map.valid() && bundle.feathered_map.width == 320 && bundle.feathered_map.height == 320);
     SFH_REQUIRE(bundle.monsters.size() >= 60);
 

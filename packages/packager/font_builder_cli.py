@@ -20,6 +20,7 @@ DEFAULT_FALLBACK = "ChillDuanHeiSongPro_Regular.otf"
 SYMBOL_FONT = "SorceryFallbackSymbols.ttf"
 FALLBACK_SUBSET = "FallbackBaskervilleRegular.otf"
 CHARACTER_FILES = ("characters.txt", "7000+symbols.txt", "template-characters.txt")
+FONT_EXTENSIONS = {".ttf", ".otf"}
 
 
 def read_profile(path: Path) -> configparser.ConfigParser:
@@ -30,7 +31,7 @@ def read_profile(path: Path) -> configparser.ConfigParser:
 
 
 def _static_font(path: Path) -> Path:
-    if path.suffix.lower() not in {".ttf", ".otf"} or not path.is_file():
+    if path.suffix.lower() not in FONT_EXTENSIONS or not path.is_file():
         raise ValueError(f"expected a static .ttf or .otf font file: {path}")
     path = path.resolve()
     from packages.packager.font_converter.source_font import SourceFont
@@ -38,6 +39,13 @@ def _static_font(path: Path) -> Path:
     with SourceFont.open(path):
         pass
     return path
+
+
+def _distinct_profile_sources(items):
+    sources = dict(items)
+    if len(sources) != len(items):
+        raise ValueError("--profile-sources contains a duplicate profile name")
+    return sources
 
 
 def build_fonts(args: argparse.Namespace, progress) -> None:
@@ -50,18 +58,37 @@ def build_fonts(args: argparse.Namespace, progress) -> None:
     from packages.packager.font_converter.profile_config import discover_profiles, resolve_profile_input
     from packages.packager.font_converter.publication import PublicationArtifact, publish_artifacts
 
-    source_font = _static_font(args.source_font)
+    validated_fonts = {}
+
+    def static_font(path: Path) -> Path:
+        resolved = path.resolve()
+        if resolved not in validated_fonts or path.suffix.lower() not in FONT_EXTENSIONS:
+            validated_fonts[resolved] = _static_font(path)
+        return validated_fonts[resolved]
+
+    source_font = static_font(args.source_font) if args.source_font else None
     kit_profiles = args.builder_root / "profiles"
     kit_shared = kit_profiles / "font-shared"
     kit_templates = kit_profiles / "font-profiles"
-    fallback_font = _static_font(args.fallback_font or kit_shared / DEFAULT_FALLBACK)
     available = {
         item.name for item in kit_templates.iterdir()
         if (item / "font-converter.ini").is_file()
     }
-    names = sorted(available) if args.profiles == "all" else [name.strip() for name in args.profiles.split(",")]
-    if not names or len(names) != len(set(names)) or set(names) - available:
-        raise ValueError("--profiles must be all or a list of distinct profile names from the kit")
+    if args.profile_sources:
+        with args.profile_sources.open(encoding="utf-8") as stream:
+            mapping = json.load(stream, object_pairs_hook=_distinct_profile_sources)
+        if not isinstance(mapping, dict) or not mapping or mapping.keys() - available or any(
+            not isinstance(value, str) or not value.strip() for value in mapping.values()
+        ):
+            raise ValueError("--profile-sources must map one or more profile names from the kit to font paths")
+        sources = {name: static_font(Path(mapping[name])) for name in sorted(mapping)}
+    else:
+        names = sorted(available) if args.profiles == "all" else [name.strip() for name in args.profiles.split(",")]
+        if not names or len(names) != len(set(names)) or set(names) - available:
+            raise ValueError("--profiles must be all or a list of distinct profile names from the kit")
+        sources = dict.fromkeys(sorted(names), source_font)
+    names = list(sources)
+    fallback_font = static_font(args.fallback_font or kit_shared / DEFAULT_FALLBACK)
     obb = args.game_root / "backup/common.obb"
     if not obb.is_file():
         obb = args.game_root / "common.obb"
@@ -82,7 +109,7 @@ def build_fonts(args: argparse.Namespace, progress) -> None:
         shared.mkdir()
         for name in (*CHARACTER_FILES, SYMBOL_FONT):
             shutil.copyfile(kit_shared / name, shared / name)
-        for name in names:
+        for name, source_font in sources.items():
             template = kit_templates / name
             config = read_profile(template / "font-converter.ini")
             section = config["profile"]
@@ -132,12 +159,16 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--builder-root", type=Path, required=True)
     parser.add_argument("--game-root", type=Path, required=True)
-    parser.add_argument("--source-font", type=Path, required=True)
-    parser.add_argument("--profiles", required=True, help="all or comma-separated profile names")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--source-font", type=Path)
+    source.add_argument("--profile-sources", type=Path, help="UTF-8 JSON file mapping profile names to font paths")
+    parser.add_argument("--profiles", help="all or comma-separated profile names for --source-font")
     parser.add_argument("--mode", choices=("sdf", "bitmap"), default="sdf")
     parser.add_argument("--fallback-font", type=Path)
     parser.add_argument("--progress-json", action="store_true")
     args = parser.parse_args(argv)
+    if args.source_font and args.profiles is None:
+        parser.error("--source-font requires --profiles")
 
     def progress(phase, profile, done, total, percent, message):
         if args.progress_json:

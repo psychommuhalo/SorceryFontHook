@@ -144,7 +144,38 @@ struct CurlController {
     std::uint64_t anim_start_ms{};
     float anim_duration_ms{580.0f};
 
+    static constexpr std::uint64_t kRifflePageMs = 135;
+    bool riffle_active{};
+    int riffle_from{};
+    int riffle_to{};
+    int riffle_step{};   // Zero-based sheet index; equals riffle_total on settle.
+    int riffle_total{};
+    bool riffle_forward{};
+
+    void StartRiffle(int from, int to, int total, bool forward, std::uint64_t now_ms) noexcept {
+        riffle_active = true;
+        riffle_from = from;
+        riffle_to = to;
+        riffle_step = 0;
+        riffle_total = std::clamp(total, 2, 8);
+        riffle_forward = forward;
+        active = animating = true;
+        hover_peel = dragging = false;
+        chain_to = -1;
+        pair = forward ? std::clamp(from, 0, 1) : std::clamp(from, 1, 2) - 1;
+        from_t = forward ? 0.0f : 1.0f;
+        to_t = forward ? 1.0f : 0.0f;
+        anim_start_ms = now_ms;
+        anim_duration_ms = static_cast<float>(kRifflePageMs);
+        const Vec2 pt = CurlArcPointForT(from_t);
+        ax = pt.x;
+        ay = pt.y;
+    }
+
     void StartFlip(int current_spread, int target_spread, std::uint64_t now_ms) noexcept {
+        if (riffle_active) active = animating = false;
+        riffle_active = riffle_forward = false;
+        riffle_from = riffle_to = riffle_step = riffle_total = 0;
         target_spread = std::clamp(target_spread, 0, 2);
         if (!active && current_spread == target_spread) return;
         hover_peel = false;
@@ -183,6 +214,21 @@ struct CurlController {
     // Advance one frame. Returns true if still running animation/curl; updates current_spread on settle.
     bool Tick(std::uint64_t now_ms, bool reduced_motion, int& current_spread) noexcept {
         if (!active) return false;
+        if (riffle_active) {
+            const std::uint64_t elapsed = now_ms >= anim_start_ms ? now_ms - anim_start_ms : 0;
+            const std::uint64_t step = elapsed / kRifflePageMs;
+            const bool settled = reduced_motion || step >= static_cast<std::uint64_t>(riffle_total);
+            riffle_step = settled ? riffle_total : static_cast<int>(step);
+            const float progress = settled ? 1.0f : static_cast<float>(elapsed % kRifflePageMs) / anim_duration_ms;
+            const Vec2 pt = CurlArcPointForT(from_t + (to_t - from_t) * progress);
+            ax = pt.x;
+            ay = pt.y;
+            if (settled) {
+                current_spread = riffle_to;
+                riffle_active = active = animating = false;
+            }
+            return !settled;
+        }
         if (animating) {
             const float elapsed = (now_ms >= anim_start_ms) ? static_cast<float>(now_ms - anim_start_ms) : 0.0f;
             const float dt = reduced_motion ? 1.0f : std::clamp(elapsed / anim_duration_ms, 0.0f, 1.0f);

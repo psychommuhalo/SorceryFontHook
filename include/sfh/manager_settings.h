@@ -20,6 +20,8 @@ struct ManagerSettings {
 
 bool load_manager_settings(const std::wstring& game_root, ManagerSettings& settings, std::wstring& error);
 bool save_manager_settings(const std::wstring& game_root, const ManagerSettings& settings, std::wstring& error);
+bool materialize_and_save_manager_settings(const std::wstring& game_root, const ManagerSettings& settings,
+                                           std::wstring& error);
 bool load_default_manager_settings(const std::wstring& game_root, ManagerSettings& settings, std::wstring& error);
 
 std::string format_manager_settings_snippet(const ManagerSettings& settings);

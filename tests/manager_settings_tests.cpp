@@ -74,6 +74,71 @@ SFH_TEST(manager_settings_package_then_installer_then_player) {
     SFH_REQUIRE(contents(game.player) == expected && contents(game.packaged) == defaults && contents(game.legacy) == original);
 }
 
+SFH_TEST(manager_settings_materialize_and_save_recovers_missing_player_ini) {
+    SettingsGame game;
+    const std::string defaults = "[general]\r\nfont_scale=1.15\r\nmap_label_scale=1.5\r\n"
+        "dynamic_sentence_layout=on\r\n[language]\r\nprofile=zh-CN\r\nselector_default=zh-CN\r\n"
+        "[punctuation]\r\nenabled=on\r\n";
+    put(game.packaged, defaults);
+    put(game.legacy, original);
+    const ManagerSettings requested{
+        .font_scale = 1.25f,
+        .map_label_scale = 2.5f,
+        .font_rendering = L"bitmap",
+        .language = L"zh-CN",
+        .show_selector = false,
+        .punctuation_cleanup = false,
+        .dynamic_sentence_layout = false,
+        .update_mirror_url = L"https://mirror.example/译文/locale-update.json",
+        .body_italic_style = L"bold_italic",
+    };
+
+    SFH_REQUIRE(!save_manager_settings(game.root.wstring(), requested, game.error));
+    SFH_REQUIRE(!fs::exists(game.player));
+    SFH_REQUIRE(materialize_and_save_manager_settings(game.root.wstring(), requested, game.error));
+    SFH_REQUIRE(game.error.empty() && game.load());
+    SFH_REQUIRE(game.settings.font_scale == requested.font_scale);
+    SFH_REQUIRE(game.settings.map_label_scale == requested.map_label_scale);
+    SFH_REQUIRE(game.settings.font_rendering == requested.font_rendering);
+    SFH_REQUIRE(game.settings.language == requested.language);
+    SFH_REQUIRE(game.settings.show_selector == requested.show_selector);
+    SFH_REQUIRE(game.settings.punctuation_cleanup == requested.punctuation_cleanup);
+    SFH_REQUIRE(game.settings.dynamic_sentence_layout == requested.dynamic_sentence_layout);
+    SFH_REQUIRE(game.settings.update_mirror_url == requested.update_mirror_url);
+    SFH_REQUIRE(game.settings.body_italic_style == requested.body_italic_style);
+    const auto saved = contents(game.player);
+    SFH_REQUIRE(saved.find("; 默认按钮\r\nselector_default=original") != saved.npos);
+    SFH_REQUIRE(saved.find("[punctuation]\r\nenabled=off") != saved.npos);
+    SFH_REQUIRE(contents(game.packaged) == defaults && contents(game.legacy) == original);
+    SFH_REQUIRE(materialize_and_save_manager_settings(game.root.wstring(), requested, game.error));
+    SFH_REQUIRE(contents(game.player) == saved);
+}
+
+SFH_TEST(manager_settings_materialize_and_save_normalizes_game_root) {
+    SettingsGame game;
+    SFH_REQUIRE(!materialize_and_save_manager_settings(game.root.wstring(), game.settings, game.error));
+    SFH_REQUIRE(!game.error.empty() && !fs::exists(game.player));
+    put(game.packaged, "[general]\nfont_scale=1.15\n");
+
+    struct RestoreCurrentPath {
+        fs::path previous = fs::current_path();
+        ~RestoreCurrentPath() {
+            std::error_code ec;
+            fs::current_path(previous, ec);
+        }
+    } restore;
+    fs::current_path(game.root.parent_path());
+    game.settings.font_scale = 1.25f;
+    const auto relative = fs::path(L".") / game.root.filename();
+    SFH_REQUIRE(materialize_and_save_manager_settings(relative.wstring(), game.settings, game.error));
+    SFH_REQUIRE(game.load() && game.settings.font_scale == 1.25f);
+
+    game.settings.font_scale = 1.5f;
+    const auto dotted = game.root / L".";
+    SFH_REQUIRE(materialize_and_save_manager_settings(dotted.wstring(), game.settings, game.error));
+    SFH_REQUIRE(game.load() && game.settings.font_scale == 1.5f);
+}
+
 SFH_TEST(manager_settings_repair_gbk_and_invalid_owned_values) {
     SettingsGame game;
     const std::string tail = "[general]\r\n  font_scale \t=NaN  \r\nmap_label_scale=3.01\r\nfont_rendering=blur\r\n"
