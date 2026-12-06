@@ -1033,3 +1033,46 @@ SFH_TEST(config_distance_font_pair_and_bitmap_override) {
     SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
     SFH_REQUIRE(loaded.config->mapping_for("Baskerville")->font_path.parent_path() != distance);
 }
+
+SFH_TEST(config_accepts_update_section_and_shipped_ini_templates) {
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    const auto distance = root / L"mods" / L"fonts" / L"distance";
+    std::filesystem::create_directory(distance);
+    write_file(distance / L"zh_Baskerville.font", "distance-font");
+    write_file(distance / L"zh_Baskerville.ktx", "distance-atlas");
+
+    const std::string with_update = std::string(valid_ini) +
+        "\n[update]\n; mirror\nmirror_url=\n";
+    write_config(root, with_update);
+    auto loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
+    SFH_REQUIRE(loaded.config.has_value());
+    SFH_REQUIRE(loaded.config->mapping_for("Baskerville")->font_path.parent_path() == distance);
+
+    const std::string with_mirror = std::string(valid_ini) +
+        "\n[update]\nmirror_url=https://mirror.example/locale-update.json\n";
+    write_config(root, with_mirror);
+    loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
+    SFH_REQUIRE(loaded.config.has_value());
+
+    const auto repo_config = std::filesystem::path(__FILE__).parent_path().parent_path() / L"config";
+    for (const auto* filename : {L"SorceryFontHook.release.ini", L"SorceryFontHook.example.ini"}) {
+        std::ifstream input(repo_config / filename, std::ios::binary);
+        SFH_REQUIRE(input.good());
+        const std::string contents((std::istreambuf_iterator<char>(input)),
+                                   std::istreambuf_iterator<char>());
+        SFH_REQUIRE(!contents.empty());
+        write_config(root, contents);
+        loaded = sfh::load_config(root);
+        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
+        SFH_REQUIRE(loaded.config.has_value());
+        if (std::wstring_view(filename) == L"SorceryFontHook.release.ini") {
+            const auto* baskerville = loaded.config->mapping_for("Baskerville");
+            SFH_REQUIRE(baskerville != nullptr);
+            SFH_REQUIRE(baskerville->font_path.parent_path() == distance);
+            SFH_REQUIRE(baskerville->atlas_path.parent_path() == distance);
+        }
+    }
+}

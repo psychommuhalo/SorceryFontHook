@@ -645,8 +645,8 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                 saw_spirit_names = true;
                 continue;
             }
-            if (content == "[language]" || content == "[punctuation]" ||
-                content == "[punctuation_replace]") {
+            if (content == "[language]" || content == "[update]" ||
+                content == "[punctuation]" || content == "[punctuation_replace]") {
                 section = Section::other_consumer;
                 continue;
             }
