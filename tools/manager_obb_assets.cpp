@@ -182,7 +182,7 @@ bool IsNumericStem(std::string_view name, std::string_view ext) {
     return true;
 }
 
-// Fast bilinear resize of straight BGRA32 image.
+// Bilinear resize of BGRA32, preserving the alpha representation.
 DecodedImage ResizeBgra(const DecodedImage& src, std::uint32_t dst_w, std::uint32_t dst_h) {
     DecodedImage dst;
     dst.width = dst_w;
@@ -605,6 +605,14 @@ void LoadObbAssetBundle(const std::wstring& game_root, ObbAssetBundle& bundle) {
         load_ui("red-button.ktx", 0, bundle.red_seal);
         load_ui("red-button-highlight.ktx", 0, bundle.red_seal_hi);
         load_ui("settings-menu-item-separator.png", 0, bundle.separator);
+        constexpr std::array spellbook_entries{
+            "spellbook-04-left.ktx", "spellbook-05-right.ktx",
+            "spellbook-06-left.ktx", "spellbook-07-right.ktx",
+            "spellbook-11-left.ktx", "spellbook-13-right.ktx",
+        };
+        for (size_t i = 0; i < spellbook_entries.size(); ++i) {
+            load_ui(spellbook_entries[i], 1, bundle.spellbook_pages[i]);
+        }
     }
 
     // 2. s1.obb map + monster catalog & s2.obb monster catalog
@@ -727,6 +735,53 @@ bool ComposeLinearBurnMonsterPage(const DecodedImage& leaf_right_straight, const
     }
 
     PremultiplyBgraInPlace(page);
+    out_premultiplied = std::move(page);
+    return true;
+}
+
+bool ComposeSpellbookLeafPage(const DecodedImage& leaf_right_straight, const DecodedImage& spell_page,
+                              bool is_left_page, DecodedImage& out_premultiplied) {
+    constexpr int width = 683, height = 1024;
+    constexpr int art_width = 644, art_height = 997, art_top = 14;
+    if (!leaf_right_straight.valid() || leaf_right_straight.width != width ||
+        leaf_right_straight.height != height || !spell_page.valid()) return false;
+
+    DecodedImage premultiplied_art;
+    if (!spell_page.premultiplied) {
+        premultiplied_art = spell_page;
+        PremultiplyBgraInPlace(premultiplied_art);
+    }
+    const DecodedImage fitted = ResizeBgra(spell_page.premultiplied ? spell_page : premultiplied_art,
+                                           art_width, art_height);
+    const int art_left = is_left_page ? width - art_width : 0;
+    DecodedImage page;
+    page.width = page.display_width = width;
+    page.height = page.display_height = height;
+    page.premultiplied = true;
+    page.pixels.resize(static_cast<size_t>(width) * height * 4);
+
+    constexpr std::uint8_t transparent[4]{};
+    for (int y = 0; y < height; ++y) {
+        const size_t row = static_cast<size_t>(y) * width;
+        const int art_y = y - art_top;
+        for (int x = 0; x < width; ++x) {
+            const int leaf_x = is_left_page ? width - 1 - x : x;
+            const auto* leaf = &leaf_right_straight.pixels[(row + leaf_x) * 4];
+            const int art_x = x - art_left;
+            const auto* art = transparent;
+            if (art_x >= 0 && art_x < art_width && art_y >= 0 && art_y < art_height) {
+                art = &fitted.pixels[(static_cast<size_t>(art_y) * art_width + art_x) * 4];
+            }
+
+            auto* dst = &page.pixels[(row + x) * 4];
+            dst[3] = leaf[3];
+            // Composite the artwork over the paper before applying the leaf's coverage.
+            for (int c = 0; c < 3; ++c) {
+                const int color = art[c] + (leaf[c] * (255 - art[3]) + 127) / 255;
+                dst[c] = static_cast<std::uint8_t>((color * leaf[3] + 127) / 255);
+            }
+        }
+    }
     out_premultiplied = std::move(page);
     return true;
 }
