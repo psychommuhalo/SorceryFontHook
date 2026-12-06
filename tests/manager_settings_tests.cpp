@@ -91,6 +91,58 @@ SFH_TEST(manager_settings_repair_gbk_and_invalid_owned_values) {
     SFH_REQUIRE(ParseStartupLanguageConfig(saved, true).ok && contents(game.legacy) == original);
 }
 
+SFH_TEST(manager_settings_preserves_and_updates_mirror_url) {
+    SettingsGame game;
+    const std::string original_url = "https://mirror.example/译文/locale-update.json?project=14173";
+    const std::string replacement_url = "https://other.example/github/";
+    const std::string settings = "\xEF\xBB\xBF[general]\r\nfont_scale=1.15\r\nmap_label_scale=1.5\r\n"
+        "font_rendering=auto\r\n[language]\r\nprofile=zh-CN\r\nshow_selector=off\r\nselector_default=zh-CN\r\n"
+        "[update]\r\n; 保留镜像注释\r\n  mirror_url \t= " + original_url + "  \r\nother=value\r\n";
+    put(game.player, settings);
+    SFH_REQUIRE(game.load() && game.settings.update_mirror_url ==
+        L"https://mirror.example/译文/locale-update.json?project=14173");
+    SFH_REQUIRE(game.save() && contents(game.player) == settings);
+
+    game.settings.update_mirror_url = L"https://other.example/github/";
+    SFH_REQUIRE(game.save() && game.load() && game.settings.update_mirror_url == L"https://other.example/github/");
+    auto expected = settings;
+    const auto offset = expected.find(original_url);
+    expected.replace(offset, original_url.size(), replacement_url);
+    SFH_REQUIRE(contents(game.player) == expected);
+
+    game.settings.update_mirror_url.clear();
+    SFH_REQUIRE(game.save() && game.load() && game.settings.update_mirror_url.empty());
+    expected.erase(offset, replacement_url.size());
+    SFH_REQUIRE(contents(game.player) == expected);
+}
+
+SFH_TEST(manager_settings_body_italic_style_round_trip_and_snippet) {
+    SettingsGame game;
+    const std::string ini = "[general]\r\nfont_scale=1.15\r\nmap_label_scale=1.5\r\n"
+        "font_rendering=auto\r\nbody_italic_style=bold_italic\r\n[language]\r\nprofile=zh-CN\r\n"
+        "[update]\r\n; 保留镜像注释\r\nmirror_url=https://mirror.example/locale-update.json\r\n";
+    put(game.player, ini);
+    SFH_REQUIRE(game.load() && game.settings.body_italic_style == L"bold_italic" &&
+                game.settings.update_mirror_url == L"https://mirror.example/locale-update.json");
+
+    const auto snippet = format_manager_settings_snippet(game.settings);
+    ManagerSettings parsed = game.settings;
+    SFH_REQUIRE(parse_manager_settings_snippet(snippet, parsed, game.error));
+    SFH_REQUIRE(parsed.body_italic_style == L"bold_italic" &&
+                parsed.update_mirror_url == game.settings.update_mirror_url);
+
+    parsed.body_italic_style = L"italic";
+    SFH_REQUIRE(save_manager_settings(game.root.wstring(), parsed, game.error) && game.load());
+    SFH_REQUIRE(game.settings.body_italic_style == L"italic" &&
+                game.settings.update_mirror_url == L"https://mirror.example/locale-update.json");
+    const auto saved = contents(game.player);
+    SFH_REQUIRE(saved.find("body_italic_style=italic") != saved.npos &&
+                saved.find("mirror_url=https://mirror.example/locale-update.json") != saved.npos);
+
+    parsed.body_italic_style = L"invalid";
+    SFH_REQUIRE(!save_manager_settings(game.root.wstring(), parsed, game.error) && !game.error.empty());
+}
+
 SFH_TEST(manager_settings_upgrade_fills_only_missing_map_scale) {
     SettingsGame game;
     put(game.packaged, "[general]\r\nfont_scale=1.15\r\nmap_label_scale=1.5\r\n");

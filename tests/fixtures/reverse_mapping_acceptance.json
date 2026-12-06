@@ -1,0 +1,288 @@
+{
+  "base": {
+    "templateRowId": 100,
+    "sourceExpression": "Before ⟦Optional:01⟧ after ⟦Action:02⟧.",
+    "rows": [
+      {
+        "id": 100,
+        "key": "line.__template__",
+        "fileId": 7,
+        "rowIndex": 0,
+        "original": "Before ⟦Optional:01⟧ after ⟦Action:02⟧.",
+        "translation": "先⟦Action:02⟧，再⟦Optional:01⟧。"
+      },
+      {
+        "id": 101,
+        "key": "line.optional.0",
+        "fileId": 7,
+        "rowIndex": 1,
+        "original": "quietly",
+        "translation": "悄悄地"
+      },
+      {
+        "id": 102,
+        "key": "line.optional.1",
+        "fileId": 7,
+        "rowIndex": 2,
+        "original": "quietly",
+        "translation": "轻声地"
+      },
+      {
+        "id": 103,
+        "key": "line.action.0",
+        "fileId": 7,
+        "rowIndex": 3,
+        "original": "turns",
+        "translation": "转身"
+      },
+      {
+        "id": 104,
+        "key": "line.action.1",
+        "fileId": 7,
+        "rowIndex": 4,
+        "original": "waits",
+        "translation": "等待"
+      }
+    ],
+    "slots": [
+      {
+        "token": "⟦Optional:01⟧",
+        "expression": "{quietly|}",
+        "targetExpression": "{悄悄地|}",
+        "rowIds": [101, 102]
+      },
+      {
+        "token": "⟦Action:02⟧",
+        "expression": "{turns|waits}",
+        "targetExpression": "{转身|等待}",
+        "rowIds": [103, 104]
+      }
+    ]
+  },
+  "duplicateSource": {
+    "templateRowId": 200,
+    "sourceExpression": "⟦Left:01⟧ and ⟦Right:02⟧.",
+    "rows": [
+      {
+        "id": 200,
+        "key": "duplicate.__template__",
+        "fileId": 8,
+        "rowIndex": 0,
+        "original": "⟦Left:01⟧ and ⟦Right:02⟧.",
+        "translation": "先⟦Left:01⟧再⟦Right:02⟧。"
+      },
+      {
+        "id": 201,
+        "key": "duplicate.left",
+        "fileId": 8,
+        "rowIndex": 1,
+        "original": "same",
+        "translation": "甲"
+      },
+      {
+        "id": 202,
+        "key": "duplicate.right",
+        "fileId": 8,
+        "rowIndex": 2,
+        "original": "same",
+        "translation": "乙"
+      }
+    ],
+    "slots": [
+      {
+        "token": "⟦Left:01⟧",
+        "expression": "{same}",
+        "targetExpression": "{甲}",
+        "rowIds": [201]
+      },
+      {
+        "token": "⟦Right:02⟧",
+        "expression": "{same}",
+        "targetExpression": "{乙}",
+        "rowIds": [202]
+      }
+    ]
+  },
+  "nestedTemplate": {
+    "templateRowId": 300,
+    "sourceExpression": "A ⟦Outer:01⟧.",
+    "rows": [
+      {
+        "id": 300,
+        "key": "parent.__body_template__",
+        "fileId": 9,
+        "rowIndex": 0,
+        "original": "A ⟦Outer:01⟧.",
+        "translation": "甲⟦Outer:01⟧。"
+      },
+      {
+        "id": 301,
+        "key": "child.__body_template__",
+        "fileId": 9,
+        "rowIndex": 1,
+        "original": "B ⟦Inner:01⟧",
+        "translation": "乙⟦Inner:01⟧"
+      },
+      {
+        "id": 302,
+        "key": "child.x",
+        "fileId": 9,
+        "rowIndex": 2,
+        "original": "x",
+        "translation": "艾"
+      },
+      {
+        "id": 303,
+        "key": "child.y",
+        "fileId": 9,
+        "rowIndex": 3,
+        "original": "y",
+        "translation": "伊"
+      }
+    ],
+    "slots": [
+      {
+        "token": "⟦Outer:01⟧",
+        "expression": "{B {x|y}|C}",
+        "targetExpression": "{乙{艾|伊}|C}",
+        "rowIds": []
+      }
+    ]
+  },
+  "assassinNested": {
+    "templateRowId": 400,
+    "sourceExpression": ", as he ⟦CatchesYouWith:01⟧ ⟦APassing:02⟧ ⟦Slice:03⟧ across your cheek. ⟦HeIsToyingWith:04⟧",
+    "rows": [
+      {
+        "id": 400,
+        "key": "assassin.dodge.__template__",
+        "fileId": 11,
+        "rowIndex": 0,
+        "original": ", as he ⟦CatchesYouWith:01⟧ ⟦APassing:02⟧ ⟦Slice:03⟧ across your cheek. ⟦HeIsToyingWith:04⟧",
+        "translation": "，他⟦CatchesYouWith:01⟧ ⟦APassing:02⟧ ⟦Slice:03⟧。⟦HeIsToyingWith:04⟧"
+      },
+      { "id": 401, "key": "assassin.dodge.catches.0", "fileId": 11, "rowIndex": 1, "original": "catches you with", "translation": "在你脸颊上" },
+      { "id": 402, "key": "assassin.dodge.catches.1", "fileId": 11, "rowIndex": 2, "original": "lands", "translation": "留下" },
+      { "id": 403, "key": "assassin.dodge.catches.2", "fileId": 11, "rowIndex": 3, "original": "manages", "translation": "割开" },
+      { "id": 404, "key": "assassin.dodge.passing.0", "fileId": 11, "rowIndex": 4, "original": "a passing", "translation": "一道" },
+      { "id": 405, "key": "assassin.dodge.passing.1", "fileId": 11, "rowIndex": 5, "original": "a cutting gash", "translation": "深长的" },
+      { "id": 406, "key": "assassin.dodge.passing.2", "fileId": 11, "rowIndex": 6, "original": "a light", "translation": "轻微的" },
+      { "id": 407, "key": "assassin.dodge.slice.0", "fileId": 11, "rowIndex": 7, "original": "slice", "translation": "血痕" },
+      { "id": 408, "key": "assassin.dodge.slice.1", "fileId": 11, "rowIndex": 8, "original": "cut", "translation": "伤口" },
+      { "id": 409, "key": "assassin.dodge.he_is_toying.0", "fileId": 11, "rowIndex": 9, "original": "He is toying with you, like a mouse with his play.", "translation": "他在戏弄你，如同猫戏老鼠。" },
+      { "id": 410, "key": "assassin.dodge.he_is_toying.1", "fileId": 11, "rowIndex": 10, "original": "He is whittling you down, like a carpenter carving wood.", "translation": "他在一点点削弱你，就像木匠在精雕细琢。" }
+    ],
+    "slots": [
+      { "token": "⟦CatchesYouWith:01⟧", "expression": "{catches you with|lands|manages}", "targetExpression": "{在你脸颊上|留下|割开}", "rowIds": [401, 402, 403] },
+      { "token": "⟦APassing:02⟧", "expression": "{a passing|a cutting gash|a light}", "targetExpression": "{一道|深长的|轻微的}", "rowIds": [404, 405, 406] },
+      { "token": "⟦Slice:03⟧", "expression": "{slice|cut}", "targetExpression": "{血痕|伤口}", "rowIds": [407, 408] },
+      { "token": "⟦HeIsToyingWith:04⟧", "expression": "{{He is toying with you, like a mouse with his play.|He is whittling you down, like a carpenter carving wood.|∅}|∅}", "targetExpression": "{{他在戏弄你，如同猫戏老鼠。|他在一点点削弱你，就像木匠在精雕细琢。|}|}", "rowIds": [409, 410] }
+    ]
+  },
+  "userChineseFourSlot": {
+    "templateRowId": 500,
+    "sourceExpression": "⟦First:01⟧ ⟦Second:02⟧ ⟦Third:03⟧ ⟦Nested:04⟧.",
+    "rows": [
+      { "id": 500, "key": "user.four.__template__", "fileId": 12, "rowIndex": 0, "original": "⟦First:01⟧ ⟦Second:02⟧ ⟦Third:03⟧ ⟦Nested:04⟧.", "translation": "她⟦First:01⟧⟦Second:02⟧⟦Third:03⟧⟦Nested:04⟧。" },
+      { "id": 501, "key": "user.four.first.0", "fileId": 12, "rowIndex": 1, "original": "first one", "translation": "轻轻地" },
+      { "id": 502, "key": "user.four.first.1", "fileId": 12, "rowIndex": 2, "original": "first two", "translation": "慢慢地" },
+      { "id": 503, "key": "user.four.second.0", "fileId": 12, "rowIndex": 3, "original": "second one", "translation": "推开" },
+      { "id": 504, "key": "user.four.second.1", "fileId": 12, "rowIndex": 4, "original": "second two", "translation": "关上" },
+      { "id": 505, "key": "user.four.third.0", "fileId": 12, "rowIndex": 5, "original": "third one", "translation": "木门" },
+      { "id": 506, "key": "user.four.third.1", "fileId": 12, "rowIndex": 6, "original": "third two", "translation": "石门" },
+      { "id": 507, "key": "user.four.nested.__template__", "fileId": 12, "rowIndex": 7, "original": "⟦Inside:01⟧", "translation": "⟦Inside:01⟧" },
+      { "id": 508, "key": "user.four.nested.inside.0", "fileId": 12, "rowIndex": 8, "original": "inside one", "translation": "房间" },
+      { "id": 509, "key": "user.four.nested.inside.1", "fileId": 12, "rowIndex": 9, "original": "inside two", "translation": "庭院" }
+    ],
+    "slots": [
+      { "token": "⟦First:01⟧", "expression": "{first one|first two}", "targetExpression": "{轻轻地|慢慢地}", "rowIds": [501, 502] },
+      { "token": "⟦Second:02⟧", "expression": "{second one|second two}", "targetExpression": "{推开|关上}", "rowIds": [503, 504] },
+      { "token": "⟦Third:03⟧", "expression": "{third one|third two}", "targetExpression": "{木门|石门}", "rowIds": [505, 506] },
+      { "token": "⟦Nested:04⟧", "expression": "{{inside one|inside two}|∅}", "targetExpression": "{{房间|庭院}|}", "rowIds": [], "childBodyIds": [507] }
+    ],
+    "childModels": [
+      { "rowId": 507, "context": "Source expression: ⟦Inside:01⟧\n完整句子：inside one\n包含叶子：\n⟦Inside:01⟧ = {inside one|inside two}", "slotBindings": [
+        { "token": "⟦Inside:01⟧", "sourceIndex": 0, "targetExpression": "{房间|庭院}", "rows": [508, 509] }
+      ] }
+    ],
+    "completeInput": "她{石门|木门}{慢慢地|轻轻地}{关上|推开}{{庭院|房间}|}。"
+  },
+  "complexSevenSlot": {
+    "templateRowId": 700,
+    "sourceExpression": "⟦BellowingWithRage:01⟧ ⟦TheMonster:02⟧ ⟦Charges:03⟧ ⟦Forward:04⟧ ⟦ThroughTheGloom:05⟧⟦FightingAgainstItsEnchantment:06⟧⟦ButYouKeepYourself:07⟧.",
+    "rootSkeleton": "⟦BellowingWithRage:01⟧ ⟦TheMonster:02⟧ ⟦Charges:03⟧ ⟦Forward:04⟧ ⟦ThroughTheGloom:05⟧⟦FightingAgainstItsEnchantment:06⟧⟦ButYouKeepYourself:07⟧。",
+    "completeInput": "{它怒吼着，那|它猛冲向前，那|在岩石上飞奔，那|} 那只怪物 {冲锋|猛冲|疾冲} {向前|朝着你 {和你的 {幻象|分身|五个幻象}|} } {穿过幽暗|}{{，对抗其魔咒|}|}{，但你保持戒备|。你 {{和|以及} 你的 {幻象|分身}|} 注视并 {静待力场发挥作用|竭力格挡}|}。",
+    "logicalDrafts": {
+      "root": "Bellowing with rage, [the monster] charges forward through the gloom, fighting against its enchantment, but you keep yourself guarded.",
+      "forward": "towards you and your copies",
+      "but": ". You and your copies watch and let the forcefield do its work"
+    },
+    "rows": [
+      { "id": 700, "key": "complex.__template__", "fileId": 17, "rowIndex": 0, "original": "⟦BellowingWithRage:01⟧ ⟦TheMonster:02⟧ ⟦Charges:03⟧ ⟦Forward:04⟧ ⟦ThroughTheGloom:05⟧⟦FightingAgainstItsEnchantment:06⟧⟦ButYouKeepYourself:07⟧.", "translation": "⟦BellowingWithRage:01⟧ ⟦TheMonster:02⟧ ⟦Charges:03⟧ ⟦Forward:04⟧ ⟦ThroughTheGloom:05⟧⟦FightingAgainstItsEnchantment:06⟧⟦ButYouKeepYourself:07⟧。" },
+      { "id": 701, "key": "complex.bellowing.0", "fileId": 17, "rowIndex": 1, "original": "Bellowing with rage,", "translation": "它怒吼着，那" },
+      { "id": 702, "key": "complex.bellowing.1", "fileId": 17, "rowIndex": 2, "original": "Rushing forward,", "translation": "它猛冲向前，那" },
+      { "id": 703, "key": "complex.bellowing.2", "fileId": 17, "rowIndex": 3, "original": "Dashing across the stone,", "translation": "在岩石上飞奔，那" },
+      { "id": 704, "key": "complex.charges.0", "fileId": 17, "rowIndex": 4, "original": "charges", "translation": "冲锋" },
+      { "id": 705, "key": "complex.charges.1", "fileId": 17, "rowIndex": 5, "original": "rushes", "translation": "猛冲" },
+      { "id": 706, "key": "complex.charges.2", "fileId": 17, "rowIndex": 6, "original": "dashes", "translation": "疾冲" },
+      { "id": 707, "key": "complex.forward.0", "fileId": 17, "rowIndex": 7, "original": "forward", "translation": "向前" },
+      { "id": 708, "key": "complex.forward.__template__", "fileId": 17, "rowIndex": 8, "original": "towards you ⟦AndYourCopies:01⟧ ", "translation": "朝着你⟦AndYourCopies:01⟧ " },
+      { "id": 709, "key": "complex.forward.and.__template__", "fileId": 17, "rowIndex": 9, "original": "and your ⟦Copies:01⟧", "translation": "和你的⟦Copies:01⟧ " },
+      { "id": 710, "key": "complex.forward.and.copies.0", "fileId": 17, "rowIndex": 10, "original": "copies", "translation": "幻象" },
+      { "id": 711, "key": "complex.forward.and.copies.1", "fileId": 17, "rowIndex": 11, "original": "clones", "translation": "分身" },
+      { "id": 712, "key": "complex.forward.and.copies.2", "fileId": 17, "rowIndex": 12, "original": "five copies", "translation": "五个幻象" },
+      { "id": 713, "key": "complex.gloom.0", "fileId": 17, "rowIndex": 13, "original": "through the gloom", "translation": "穿过幽暗" },
+      { "id": 714, "key": "complex.fighting.0", "fileId": 17, "rowIndex": 14, "original": ", fighting against its enchantment", "translation": "，对抗其魔咒" },
+      { "id": 715, "key": "complex.but.0", "fileId": 17, "rowIndex": 15, "original": ", but you keep yourself guarded", "translation": "，但你保持戒备" },
+      { "id": 716, "key": "complex.but.__template__", "fileId": 17, "rowIndex": 16, "original": ". You ⟦AndYourCopies:01⟧ watch and ⟦LetTheForcefieldDo:02⟧", "translation": "。你⟦AndYourCopies:01⟧注视并⟦LetTheForcefieldDo:02⟧" },
+      { "id": 717, "key": "complex.but.and.__template__", "fileId": 17, "rowIndex": 17, "original": "⟦And:01⟧ your ⟦Copies:02⟧", "translation": "⟦And:01⟧ 你的⟦Copies:02⟧" },
+      { "id": 718, "key": "complex.but.and.copies.0", "fileId": 17, "rowIndex": 18, "original": "copies", "translation": "幻象" },
+      { "id": 719, "key": "complex.but.and.copies.1", "fileId": 17, "rowIndex": 19, "original": "clones", "translation": "分身" },
+      { "id": 720, "key": "complex.but.and.0", "fileId": 17, "rowIndex": 20, "original": "and", "translation": "和" },
+      { "id": 721, "key": "complex.but.and.1", "fileId": 17, "rowIndex": 21, "original": "along with", "translation": "以及" },
+      { "id": 722, "key": "complex.but.forcefield.0", "fileId": 17, "rowIndex": 22, "original": "let the forcefield do its work", "translation": "静待力场发挥作用" },
+      { "id": 723, "key": "complex.but.forcefield.1", "fileId": 17, "rowIndex": 23, "original": "parry", "translation": "竭力格挡" }
+    ],
+    "slots": [
+      { "token": "⟦BellowingWithRage:01⟧", "expression": "{Bellowing with rage,|Rushing forward,|Dashing across the stone,|∅}", "targetExpression": "{它怒吼着，那|它猛冲向前，那|在岩石上飞奔，那|}", "rowIds": [701, 702, 703] },
+      { "token": "⟦TheMonster:02⟧", "expression": "[the monster]", "targetExpression": "怪物", "rowIds": [] },
+      { "token": "⟦Charges:03⟧", "expression": "{charges|rushes|dashes}", "targetExpression": "{冲锋|猛冲|疾冲}", "rowIds": [704, 705, 706] },
+      { "token": "⟦Forward:04⟧", "expression": "{forward|towards you {and your {copies|clones|five copies}|∅} }", "targetExpression": "{向前|朝着你 {和你的 {幻象|分身|五个幻象}|} }", "rowIds": [707], "childBodyIds": [708] },
+      { "token": "⟦ThroughTheGloom:05⟧", "expression": "{through the gloom|∅}", "targetExpression": "{穿过幽暗|}", "rowIds": [713] },
+      { "token": "⟦FightingAgainstItsEnchantment:06⟧", "expression": "{{, fighting against its enchantment|∅}|∅}", "targetExpression": "{{，对抗其魔咒|}|}", "rowIds": [714] },
+      { "token": "⟦ButYouKeepYourself:07⟧", "expression": "{, but you keep yourself guarded|. You {{and|along with} your {copies|clones}|∅} watch and {let the forcefield do its work|parry}|∅}", "targetExpression": "{，但你保持戒备|。你 {{和|以及} 你的 {幻象|分身}|} 注视并 {静待力场发挥作用|竭力格挡}|}", "rowIds": [715], "childBodyIds": [716] }
+    ],
+    "childModels": [
+      {
+        "rowId": 708,
+        "context": "Source expression: towards you ⟦AndYourCopies:01⟧ \n完整句子：towards you and your copies\n包含叶子：\n⟦AndYourCopies:01⟧ = {and your {copies|clones|five copies}|∅}",
+        "slotBindings": [
+          { "token": "⟦AndYourCopies:01⟧", "targetExpression": "{和你的 {幻象|分身|五个幻象}|}", "childBodies": [709] }
+        ]
+      },
+      {
+        "rowId": 709,
+        "context": "Source expression: and your ⟦Copies:01⟧\n完整句子：and your {copies|clones|five copies}\n包含叶子：\n⟦Copies:01⟧ = {copies|clones|five copies}",
+        "slotBindings": [
+          { "token": "⟦Copies:01⟧", "targetExpression": "{幻象|分身|五个幻象}", "rows": [710, 711, 712] }
+        ]
+      },
+      {
+        "rowId": 716,
+        "context": "Source expression: . You ⟦AndYourCopies:01⟧ watch and ⟦LetTheForcefieldDo:02⟧\n完整句子：. You and your copies watch and let the forcefield do its work\n包含叶子：\n⟦AndYourCopies:01⟧ = {{and|along with} your {copies|clones}|∅}\n⟦LetTheForcefieldDo:02⟧ = {let the forcefield do its work|parry}",
+        "slotBindings": [
+          { "token": "⟦AndYourCopies:01⟧", "targetExpression": "{{和|以及} 你的 {幻象|分身}|}", "childBodies": [717] },
+          { "token": "⟦LetTheForcefieldDo:02⟧", "targetExpression": "{静待力场发挥作用|竭力格挡}", "rows": [722, 723] }
+        ]
+      },
+      {
+        "rowId": 717,
+        "context": "Source expression: ⟦And:01⟧ your ⟦Copies:02⟧\n完整句子：{and|along with} your {copies|clones}\n包含叶子：\n⟦And:01⟧ = {and|along with}\n⟦Copies:02⟧ = {copies|clones}",
+        "slotBindings": [
+          { "token": "⟦And:01⟧", "targetExpression": "{和|以及}", "rows": [720, 721] },
+          { "token": "⟦Copies:02⟧", "targetExpression": "{幻象|分身}", "rows": [718, 719] }
+        ]
+      }
+    ]
+  }
+}

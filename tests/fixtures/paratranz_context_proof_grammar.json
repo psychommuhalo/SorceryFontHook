@@ -1,0 +1,216 @@
+{
+  "schema": "sorcery-context-proof-grammar-regressions/v1",
+  "provenance": {
+    "freeze_sha256": "50130666b8ee7c30960e3c2dc6a02a420b15c813bde4227363222380d922e456",
+    "raw_canonical_sha256": "2e156ff727803dbc5e9111db0d4456e8e768502826b42db6876730e71db377ff",
+    "review_index_sha256": "a56d062c2ccb4807bc9be40cf07b908f9a2139e2e602cba22b2c3a1d8ccf385d",
+    "selection": "Exact unedited V8 physical rows, author fields, complete raw context, genuine typed projection/index; recursive exact members/owners closure. Not a recreated proof or a historical paragraph."
+  },
+  "datasets": [
+    {
+      "route": "Sorcery1/Sorcery1_Localization.csv.json",
+      "physical_indexes": [
+        1477
+      ],
+      "selected_physical_index": 1477,
+      "raw_rows": [
+        {
+          "key": "s1.stitches.choose_a_goblin_to_fight.stitches.decide.content.0-1.root.__body_template__",
+          "original": "⟦Punctuation:01⟧",
+          "translation": "⟦Punctuation:01⟧",
+          "stage": 0,
+          "context": "Source owner: s1\nSource pointer: /stitches/choose_a_goblin_to_fight/stitches/decide/content\nSource window: [0, 1]\nSource execution path: root\nSource expression: {∅|<br><br>}\nSource slots: [{\"token\": \"⟦Punctuation:01⟧\", \"source_pointer\": \"/stitches/choose_a_goblin_to_fight/stitches/decide/content/0\", \"source_owner\": \"s1\", \"source_fingerprint\": \"60777f09e01f0d7b51c043dbc3ae9f74d19b7fbe9581938baceac9626d150c0f\", \"source_node\": {\"condition\": {\"func\": \"HasRead\", \"params\": [\":par217:fight_first\"]}, \"then\": [{\"divert\": \":par217:fight_second\"}], \"otherwise\": [\"<br><br>\", {\"divert\": \":par217:fight_first\"}]}}]\nTemplate slot sources: [{\"token\": \"⟦Punctuation:01⟧\", \"source_pointer\": \"/stitches/choose_a_goblin_to_fight/stitches/decide/content/0\"}]\nSlots:\n⟦Punctuation:01⟧ = {∅|<br><br>}"
+        }
+      ],
+      "typed_rows": [
+        {
+          "key": "s1.stitches.choose_a_goblin_to_fight.stitches.decide.content.0-1.root.__body_template__",
+          "original": "⟦Punctuation:01⟧",
+          "translation": "⟦Punctuation:01⟧",
+          "stage": 0,
+          "context": "例句：<br><br>\n完整句子：{∅|<br><br>}\n上文：\n下文：\n包含叶子：\n⟦Punctuation:01⟧ = {∅|<br><br>}"
+        }
+      ],
+      "review_index": {
+        "schema": "sorcery-review-index/v1",
+        "rows": [
+          {
+            "relative_path": "Sorcery1/Sorcery1_Localization.csv.json",
+            "key": "s1.stitches.choose_a_goblin_to_fight.stitches.decide.content.0-1.root.__body_template__",
+            "original": "⟦Punctuation:01⟧",
+            "source_owner": "s1",
+            "source_pointer": "/stitches/choose_a_goblin_to_fight/stitches/decide/content",
+            "source_window": [
+              0,
+              1
+            ],
+            "execution_path": "root",
+            "source_expression": "{∅|<br><br>}",
+            "slot_sources": [
+              {
+                "token": "⟦Punctuation:01⟧",
+                "source_pointer": "/stitches/choose_a_goblin_to_fight/stitches/decide/content/0"
+              }
+            ],
+            "slots": [
+              {
+                "token": "⟦Punctuation:01⟧",
+                "expression": "{∅|<br><br>}"
+              }
+            ],
+            "source_slots": [
+              {
+                "token": "⟦Punctuation:01⟧",
+                "source_pointer": "/stitches/choose_a_goblin_to_fight/stitches/decide/content/0",
+                "source_owner": "s1",
+                "source_fingerprint": "60777f09e01f0d7b51c043dbc3ae9f74d19b7fbe9581938baceac9626d150c0f",
+                "source_node": {
+                  "condition": {
+                    "func": "HasRead",
+                    "params": [
+                      ":par217:fight_first"
+                    ]
+                  },
+                  "then": [
+                    {
+                      "divert": ":par217:fight_second"
+                    }
+                  ],
+                  "otherwise": [
+                    "<br><br>",
+                    {
+                      "divert": ":par217:fight_first"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "Sorcery2/Sorcery2.csv.json",
+      "physical_indexes": [
+        14037
+      ],
+      "selected_physical_index": 14037,
+      "raw_rows": [
+        {
+          "key": "s2.stitches.how_to_play_dice.stitches.__default_paragraph_1.content.0-4.root.__body_template__",
+          "original": "'The game is simple,'  ⟦Opponent:01⟧ explains. 'We roll, and bet on what's come up. So for instance, I might start, and bet that between us we've rolled at least...'<br><br>",
+          "translation": "'The game is simple,'  ⟦Opponent:01⟧ explains. 'We roll, and bet on what's come up. So for instance, I might start, and bet that between us we've rolled at least...'<br><br>",
+          "stage": 0,
+          "context": "Source owner: s2\nSource pointer: /stitches/how_to_play_dice/stitches/__default_paragraph_1/content\nSource window: [0, 4]\nSource execution path: root\nSource expression: 'The game is simple,'  {\"buildingBlock\":\"opponent\",\"params\":{\"__bbopponent0\":3}} explains. 'We roll, and bet on what's come up. So for instance, I might start, and bet that between us we've rolled at least...'<br><br>\nSource slots: [{\"token\": \"⟦Opponent:01⟧\", \"source_pointer\": \"/stitches/how_to_play_dice/stitches/__default_paragraph_1/content/1\", \"source_owner\": \"s2\", \"source_fingerprint\": \"0ec9ada0224d5e1c51698469179306a6e4b637a68c2e29d1e1732984e12555e1\", \"source_node\": {\"buildingBlock\": \"opponent\", \"params\": {\"__bbopponent0\": 3}}}]\nTemplate slot sources: [{\"token\": \"⟦Opponent:01⟧\", \"source_pointer\": \"/stitches/how_to_play_dice/stitches/__default_paragraph_1/content/1\"}]\nSlots:\n⟦Opponent:01⟧ = {\"buildingBlock\":\"opponent\",\"params\":{\"__bbopponent0\":3}}"
+        }
+      ],
+      "typed_rows": [
+        {
+          "key": "s2.stitches.how_to_play_dice.stitches.__default_paragraph_1.content.0-4.root.__body_template__",
+          "original": "'The game is simple,'  ⟦Opponent:01⟧ explains. 'We roll, and bet on what's come up. So for instance, I might start, and bet that between us we've rolled at least...'<br><br>",
+          "translation": "'The game is simple,'  ⟦Opponent:01⟧ explains. 'We roll, and bet on what's come up. So for instance, I might start, and bet that between us we've rolled at least...'<br><br>",
+          "stage": 0,
+          "context": "例句：'The game is simple,'  {\"buildingBlock\":\"opponent\",\"params\":{\"__bbopponent0\":3}} explains. 'We roll, and bet on what's come up. So for instance, I might start, and bet that between us we've rolled at least...'<br><br>\n完整句子：'The game is simple,'  {\"buildingBlock\":\"opponent\",\"params\":{\"__bbopponent0\":3}} explains. 'We roll, and bet on what's come up. So for instance, I might start, and bet that between us we've rolled at least...'<br><br>\n上文：\n下文：\n包含叶子：\n⟦Opponent:01⟧ = {\"buildingBlock\":\"opponent\",\"params\":{\"__bbopponent0\":3}}"
+        }
+      ],
+      "review_index": {
+        "schema": "sorcery-review-index/v1",
+        "rows": [
+          {
+            "relative_path": "Sorcery2/Sorcery2.csv.json",
+            "key": "s2.stitches.how_to_play_dice.stitches.__default_paragraph_1.content.0-4.root.__body_template__",
+            "original": "'The game is simple,'  ⟦Opponent:01⟧ explains. 'We roll, and bet on what's come up. So for instance, I might start, and bet that between us we've rolled at least...'<br><br>",
+            "source_owner": "s2",
+            "source_pointer": "/stitches/how_to_play_dice/stitches/__default_paragraph_1/content",
+            "source_window": [
+              0,
+              4
+            ],
+            "execution_path": "root",
+            "source_expression": "'The game is simple,'  {\"buildingBlock\":\"opponent\",\"params\":{\"__bbopponent0\":3}} explains. 'We roll, and bet on what's come up. So for instance, I might start, and bet that between us we've rolled at least...'<br><br>",
+            "slot_sources": [
+              {
+                "token": "⟦Opponent:01⟧",
+                "source_pointer": "/stitches/how_to_play_dice/stitches/__default_paragraph_1/content/1"
+              }
+            ],
+            "slots": [
+              {
+                "token": "⟦Opponent:01⟧",
+                "expression": "{\"buildingBlock\":\"opponent\",\"params\":{\"__bbopponent0\":3}}"
+              }
+            ],
+            "source_slots": [
+              {
+                "token": "⟦Opponent:01⟧",
+                "source_pointer": "/stitches/how_to_play_dice/stitches/__default_paragraph_1/content/1",
+                "source_owner": "s2",
+                "source_fingerprint": "0ec9ada0224d5e1c51698469179306a6e4b637a68c2e29d1e1732984e12555e1",
+                "source_node": {
+                  "buildingBlock": "opponent",
+                  "params": {
+                    "__bbopponent0": 3
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "Sorcery1/FightScenes/assassin_extract.csv.json",
+      "physical_indexes": [
+        8
+      ],
+      "selected_physical_index": 8,
+      "raw_rows": [
+        {
+          "key": "Sorcery1.assassin.situationContent.opening.plays.playerLines.dodge.0.0.__template__",
+          "original": "You begin with a quick stab, expecting ⟦TheMonster:01⟧ to be cautious at first.",
+          "translation": "你起手便是一记迅捷的突刺，料想⟦TheMonster:01⟧起初会谨慎应对。",
+          "stage": 3,
+          "context": "例句：You begin with a quick stab, expecting [the monster] to be cautious at first.\n完整句子：You begin with a quick stab, expecting [the monster] to be cautious at first.\nSource fingerprint: e57e9712d80b0e71fcae6130fc2aa24f28d77246b53c98ab6434db20ce528037\nSource owner: s1-fight-assassin\nSource pointer: /situationContent/opening/plays/playerLines/dodge/0/0\nSource window: [0, 3]\nSource execution path: root\nTemplate slot sources: [{\"token\": \"⟦TheMonster:01⟧\", \"source_pointer\": \"/situationContent/opening/plays/playerLines/dodge/0/0/1\"}]\nSlots:\n⟦TheMonster:01⟧ = [the monster]"
+        }
+      ],
+      "typed_rows": [
+        {
+          "key": "Sorcery1.assassin.situationContent.opening.plays.playerLines.dodge.0.0.__template__",
+          "original": "You begin with a quick stab, expecting ⟦TheMonster:01⟧ to be cautious at first.",
+          "translation": "你起手便是一记迅捷的突刺，料想⟦TheMonster:01⟧起初会谨慎应对。",
+          "stage": 3,
+          "context": "例句：You begin with a quick stab, expecting [the monster] to be cautious at first.\n完整句子：You begin with a quick stab, expecting [the monster] to be cautious at first.\n上文：\n下文：\n包含叶子：\n⟦TheMonster:01⟧ = [the monster]"
+        }
+      ],
+      "review_index": {
+        "schema": "sorcery-review-index/v1",
+        "rows": [
+          {
+            "relative_path": "Sorcery1/FightScenes/assassin_extract.csv.json",
+            "key": "Sorcery1.assassin.situationContent.opening.plays.playerLines.dodge.0.0.__template__",
+            "original": "You begin with a quick stab, expecting ⟦TheMonster:01⟧ to be cautious at first.",
+            "source_owner": "s1-fight-assassin",
+            "source_pointer": "/situationContent/opening/plays/playerLines/dodge/0/0",
+            "source_window": [
+              0,
+              3
+            ],
+            "execution_path": "root",
+            "slot_sources": [
+              {
+                "token": "⟦TheMonster:01⟧",
+                "source_pointer": "/situationContent/opening/plays/playerLines/dodge/0/0/1"
+              }
+            ],
+            "slots": [
+              {
+                "token": "⟦TheMonster:01⟧",
+                "expression": "[the monster]"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

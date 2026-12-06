@@ -1,0 +1,55 @@
+{
+  "relative": "Sorcery1/FightScenes/assassin_extract.csv.json",
+  "document": {
+    "situationContent": {
+      "opening": {
+        "plays": {
+          "playerLines": {
+            "defend": [
+              [
+                [
+                  "You drop into a defensive crouch ",
+                  {
+                    "condition": "Shield",
+                    "then": "behind your shield",
+                    "otherwise": "immediately"
+                  },
+                  ". ",
+                  {
+                    "tag": [
+                      "The monster"
+                    ]
+                  },
+                  " is perhaps the most fearsome opponent you have so far encountered."
+                ]
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "key": "Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.__template__",
+      "original": "You drop into a defensive crouch ⟦BehindYourShield:01⟧. ⟦TheMonster:02⟧ is perhaps the most fearsome opponent you have so far encountered.",
+      "translation": "你⟦BehindYourShield:01⟧蹲下身形，摆出防御姿态。⟦TheMonster:02⟧恐怕是你迄今为止遇到的最可怕的对手。",
+      "stage": 3,
+      "context": "例句：You drop into a defensive crouch behind your shield. [The monster] is perhaps the most fearsome opponent you have so far encountered.\n完整句子：You drop into a defensive crouch {behind your shield|immediately}. [The monster] is perhaps the most fearsome opponent you have so far encountered.\n包含叶子：\n⟦BehindYourShield:01⟧ = {behind your shield|immediately}\n⟦TheMonster:02⟧ = [The monster]\nSource owner: s1-fight-assassin\nSource pointer: /situationContent/opening/plays/playerLines/defend/0/0\nSource window: [0, 5]\nSource execution path: root\nSource fingerprint: 7d6645af7aaff596ac67579cdaa5cd9237aedc0ee94db622f13c8cf7ad53bb1e\nTemplate slot sources: [{\"token\": \"⟦BehindYourShield:01⟧\", \"source_pointer\": \"/situationContent/opening/plays/playerLines/defend/0/0/1\"}, {\"token\": \"⟦TheMonster:02⟧\", \"source_pointer\": \"/situationContent/opening/plays/playerLines/defend/0/0/3\"}]\nTemplate members: [{\"key\": \"Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.1.then\", \"original\": \"behind your shield\", \"source_pointer\": \"/situationContent/opening/plays/playerLines/defend/0/0/1/then\"}, {\"key\": \"Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.1.else\", \"original\": \"immediately\", \"source_pointer\": \"/situationContent/opening/plays/playerLines/defend/0/0/1/otherwise\"}]"
+    },
+    {
+      "key": "Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.1.then",
+      "original": "behind your shield",
+      "translation": "躲在盾后",
+      "stage": 3,
+      "context": "例句：You drop into a defensive crouch 【behind your shield】. [The monster] is perhaps the most fearsome opponent you have so far encountered.\n完整句子：You drop into a defensive crouch {behind your shield|immediately}. [The monster] is perhaps the most fearsome opponent you have so far encountered.\nSorcery1/FightScenes/assassin_extract.csv.json::Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.__template__::You drop into a defensive crouch ⟦BehindYourShield:01⟧. ⟦TheMonster:02⟧ is perhaps the most fearsome opponent you have so far encountered.\n所属模板：Sorcery1/FightScenes/assassin_extract.csv.json::Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.__template__::You drop into a defensive crouch ⟦BehindYourShield:01⟧. ⟦TheMonster:02⟧ is perhaps the most fearsome opponent you have so far encountered.\n所属槽位：⟦BehindYourShield:01⟧\nTemplate owners: [{\"key\": \"Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.__template__\", \"original\": \"You drop into a defensive crouch ⟦BehindYourShield:01⟧. ⟦TheMonster:02⟧ is perhaps the most fearsome opponent you have so far encountered.\", \"source_pointer\": \"/situationContent/opening/plays/playerLines/defend/0/0/0\"}]\nParent template: You drop into a defensive crouch ⟦BehindYourShield:01⟧. ⟦TheMonster:02⟧ is perhaps the most fearsome opponent you have so far encountered."
+    },
+    {
+      "key": "Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.1.else",
+      "original": "immediately",
+      "translation": "立刻",
+      "stage": 3,
+      "context": "例句：You drop into a defensive crouch 【immediately】. [The monster] is perhaps the most fearsome opponent you have so far encountered.\n完整句子：You drop into a defensive crouch {behind your shield|immediately}. [The monster] is perhaps the most fearsome opponent you have so far encountered.\nSorcery1/FightScenes/assassin_extract.csv.json::Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.__template__::You drop into a defensive crouch ⟦BehindYourShield:01⟧. ⟦TheMonster:02⟧ is perhaps the most fearsome opponent you have so far encountered.\n所属模板：Sorcery1/FightScenes/assassin_extract.csv.json::Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.__template__::You drop into a defensive crouch ⟦BehindYourShield:01⟧. ⟦TheMonster:02⟧ is perhaps the most fearsome opponent you have so far encountered.\n所属槽位：⟦BehindYourShield:01⟧\nTemplate owners: [{\"key\": \"Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.__template__\", \"original\": \"You drop into a defensive crouch ⟦BehindYourShield:01⟧. ⟦TheMonster:02⟧ is perhaps the most fearsome opponent you have so far encountered.\", \"source_pointer\": \"/situationContent/opening/plays/playerLines/defend/0/0/0\"}]\nParent template: You drop into a defensive crouch ⟦BehindYourShield:01⟧. ⟦TheMonster:02⟧ is perhaps the most fearsome opponent you have so far encountered."
+    }
+  ]
+}

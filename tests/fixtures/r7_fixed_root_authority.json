@@ -1,0 +1,127 @@
+{
+  "route": "Sorcery1/Sorcery1_Localization.csv.json",
+  "rows": [
+    {
+      "key": "s1.stitches.toTutorialFight.0-3.root.__body_template__",
+      "original": "You ⟦Hurry:01⟧ with the Sergeant to the training ground, and he wraps the base of his staff in leather.",
+      "translation": "你随士长⟦Hurry:01⟧训练场，他用皮革把木杖底端包裹起来。",
+      "stage": 0,
+      "context": "Source owner: s1\nSource pointer: /stitches/toTutorialFight\nSource window: [0, 3]\nSource execution path: root\nSource expression: You {hurry|walk} with the Sergeant to the training ground, and he wraps the base of his staff in leather.\nSlots:\n⟦Hurry:01⟧ = {hurry|walk}\nTemplate slot sources: [{\"token\": \"⟦Hurry:01⟧\", \"source_pointer\": \"/stitches/toTutorialFight/1\"}]\nTemplate members: [{\"key\": \"L4_0\", \"original\": \"You \", \"source_pointer\": \"/stitches/toTutorialFight/0\"}, {\"key\": \"toTutorialFight.0\", \"original\": \"You \", \"source_pointer\": \"/stitches/toTutorialFight/0\"}, {\"key\": \"L4_1_then_0\", \"original\": \"hurry\", \"source_pointer\": \"/stitches/toTutorialFight/1/then/0\"}, {\"key\": \"L4_1_else_0\", \"original\": \"walk\", \"source_pointer\": \"/stitches/toTutorialFight/1/otherwise/0\"}, {\"key\": \"L4_2\", \"original\": \" with the Sergeant to the training ground, and he wraps the base of his staff in leather.\", \"source_pointer\": \"/stitches/toTutorialFight/2\"}]"
+    },
+    {
+      "key": "L4_0",
+      "original": "You ",
+      "translation": "你跟随士长",
+      "stage": 3,
+      "context": "例句：【You 】hurry with the Sergeant to the training ground, and he wraps the base of his staff in leather.\n完整句子：You {hurry|walk} with the Sergeant to the training ground, and he wraps the base of his staff in leather.\n\n[Option] Ready my sword\nTemplate owners: [{\"key\": \"s1.stitches.toTutorialFight.0-3.root.__body_template__\", \"original\": \"You ⟦Hurry:01⟧ with the Sergeant to the training ground, and he wraps the base of his staff in leather.\", \"source_pointer\": \"/stitches/toTutorialFight\"}]\nParent template: You ⟦Hurry:01⟧ with the Sergeant to the training ground, and he wraps the base of his staff in leather."
+    },
+    {
+      "key": "toTutorialFight.0",
+      "original": "You ",
+      "translation": "你随士长",
+      "stage": 3,
+      "context": "例句：【You 】hurry with the Sergeant to the training ground, and he wraps the base of his staff in leather.\n完整句子：You {hurry|walk} with the Sergeant to the training ground, and he wraps the base of his staff in leather.\n[Map] The Training Ground\n[Option] Ready my sword\nTemplate owners: [{\"key\": \"s1.stitches.toTutorialFight.0-3.root.__body_template__\", \"original\": \"You ⟦Hurry:01⟧ with the Sergeant to the training ground, and he wraps the base of his staff in leather.\", \"source_pointer\": \"/stitches/toTutorialFight\"}]\nParent template: You ⟦Hurry:01⟧ with the Sergeant to the training ground, and he wraps the base of his staff in leather."
+    },
+    {
+      "key": "L4_1_then_0",
+      "original": "hurry",
+      "translation": "快步赶往",
+      "stage": 3,
+      "context": "例句：You 【hurry】 with the Sergeant to the training ground, and he wraps the base of his staff in leather.\n完整句子：You {hurry|walk} with the Sergeant to the training ground, and he wraps the base of his staff in leather.\n[Map] The Training Ground\n[Option] Ready my sword\nTemplate owners: [{\"key\": \"s1.stitches.toTutorialFight.0-3.root.__body_template__\", \"original\": \"You ⟦Hurry:01⟧ with the Sergeant to the training ground, and he wraps the base of his staff in leather.\", \"source_pointer\": \"/stitches/toTutorialFight\"}]\nParent template: You ⟦Hurry:01⟧ with the Sergeant to the training ground, and he wraps the base of his staff in leather."
+    },
+    {
+      "key": "L4_1_else_0",
+      "original": "walk",
+      "translation": "步行至",
+      "stage": 3,
+      "context": "例句：You 【walk】 with the Sergeant to the training ground, and he wraps the base of his staff in leather.\n完整句子：You {hurry|walk} with the Sergeant to the training ground, and he wraps the base of his staff in leather.\n[Map] The Training Ground\n[Option] Ready my sword\nTemplate owners: [{\"key\": \"s1.stitches.toTutorialFight.0-3.root.__body_template__\", \"original\": \"You ⟦Hurry:01⟧ with the Sergeant to the training ground, and he wraps the base of his staff in leather.\", \"source_pointer\": \"/stitches/toTutorialFight\"}]\nParent template: You ⟦Hurry:01⟧ with the Sergeant to the training ground, and he wraps the base of his staff in leather."
+    },
+    {
+      "key": "L4_2",
+      "original": " with the Sergeant to the training ground, and he wraps the base of his staff in leather.",
+      "translation": "训练场。抵达目的地后，他用皮革将手杖的底端仔细包裹起来。",
+      "stage": 3,
+      "context": "例句：You hurry【 with the Sergeant to the training ground, and he wraps the base of his staff in leather.】\n完整句子：You {hurry|walk} with the Sergeant to the training ground, and he wraps the base of his staff in leather.\n[Map] The Training Ground\n[Option] Ready my sword\nTemplate owners: [{\"key\": \"s1.stitches.toTutorialFight.0-3.root.__body_template__\", \"original\": \"You ⟦Hurry:01⟧ with the Sergeant to the training ground, and he wraps the base of his staff in leather.\", \"source_pointer\": \"/stitches/toTutorialFight\"}]\nParent template: You ⟦Hurry:01⟧ with the Sergeant to the training ground, and he wraps the base of his staff in leather."
+    }
+  ],
+  "members": [
+    {
+      "key": "L4_0",
+      "original": "You ",
+      "source_pointer": "/stitches/toTutorialFight/0"
+    },
+    {
+      "key": "toTutorialFight.0",
+      "original": "You ",
+      "source_pointer": "/stitches/toTutorialFight/0"
+    },
+    {
+      "key": "L4_1_then_0",
+      "original": "hurry",
+      "source_pointer": "/stitches/toTutorialFight/1/then/0"
+    },
+    {
+      "key": "L4_1_else_0",
+      "original": "walk",
+      "source_pointer": "/stitches/toTutorialFight/1/otherwise/0"
+    },
+    {
+      "key": "L4_2",
+      "original": " with the Sergeant to the training ground, and he wraps the base of his staff in leather.",
+      "source_pointer": "/stitches/toTutorialFight/2"
+    }
+  ],
+  "fixed_pointers": [
+    "/stitches/toTutorialFight/0",
+    "/stitches/toTutorialFight/2"
+  ],
+  "source_documents": {
+    "s1": {
+      "stitches": {
+        "toTutorialFight": [
+          "You ",
+          {
+            "condition": {
+              "func": "HasRead",
+              "params": [
+                ":par1hub:leave"
+              ]
+            },
+            "then": [
+              "hurry"
+            ],
+            "otherwise": [
+              "walk"
+            ]
+          },
+          " with the Sergeant to the training ground, and he wraps the base of his staff in leather.",
+          {
+            "option": "Ready my sword",
+            "linkPath": ":tutorial_fight"
+          }
+        ]
+      }
+    }
+  },
+  "formal_r6_claim": {
+    "template": {
+      "translation_file": "Sorcery1/Sorcery1_Localization.csv.json",
+      "key": "s1.stitches.toTutorialFight.0-3.root.__body_template__",
+      "original": "You ⟦Hurry:01⟧ with the Sergeant to the training ground, and he wraps the base of his staff in leather."
+    },
+    "source_pointer": "/stitches/toTutorialFight",
+    "segments": [
+      {
+        "identity": {
+          "translation_file": "Sorcery1/Sorcery1_Localization.csv.json",
+          "key": "L4_2",
+          "original": " with the Sergeant to the training ground, and he wraps the base of his staff in leather."
+        },
+        "source_pointer": "/stitches/toTutorialFight/2",
+        "segment_order": 2
+      }
+    ],
+    "disposition": "ambiguous",
+    "reason": "carrier-duplicate:/stitches/toTutorialFight/0"
+  }
+}

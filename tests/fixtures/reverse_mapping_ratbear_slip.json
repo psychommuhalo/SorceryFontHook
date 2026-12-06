@@ -1,0 +1,84 @@
+{
+  "rows": [
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.__template__",
+      "original": "⟦ThenYouSlipOn:01⟧ ⟦MONSTERTEXT:02⟧ ⟦PLAYERTEXT:03⟧",
+      "translation": "⟦ThenYouSlipOn:01⟧ ⟦MONSTERTEXT:02⟧ ⟦PLAYERTEXT:03⟧",
+      "stage": 0,
+      "context": "例句：Then you slip on the filth underfoot, and leave yourself open. [MONSTER TEXT] [PLAYER TEXT]\n空值例句： [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Then you {slip on the filth underfoot|make a mistake|mis-step}, {and leave yourself open|and can't turn fast enough|and [the monster] is on you}.|∅} [MONSTER TEXT] [PLAYER TEXT]\n包含叶子：\n⟦ThenYouSlipOn:01⟧ = {Then you {slip on the filth underfoot|make a mistake|mis-step}, {and leave yourself open|and can't turn fast enough|and [the monster] is on you}.|∅}\n⟦MONSTERTEXT:02⟧ = [MONSTER TEXT]\n⟦PLAYERTEXT:03⟧ = [PLAYER TEXT]",
+      "id": 1000,
+      "fileId": 79,
+      "rowIndex": 0
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.__template__",
+      "original": "Then you ⟦SlipOnTheFilth:01⟧, ⟦AndLeaveYourselfOpen:02⟧.",
+      "translation": "Then you ⟦SlipOnTheFilth:01⟧, ⟦AndLeaveYourselfOpen:02⟧.",
+      "stage": 0,
+      "context": "例句：Then you slip on the filth underfoot, and leave yourself open.\n完整句子：{Then you {slip on the filth underfoot|make a mistake|mis-step}, {and leave yourself open|and can't turn fast enough|and [the monster] is on you}.|∅} [MONSTER TEXT] [PLAYER TEXT]\n包含叶子：\n⟦SlipOnTheFilth:01⟧ = {slip on the filth underfoot|make a mistake|mis-step}\n⟦AndLeaveYourselfOpen:02⟧ = {and leave yourself open|and can't turn fast enough|and [the monster] is on you}",
+      "id": 1001,
+      "fileId": 79,
+      "rowIndex": 1
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.1.cycle.0",
+      "original": "slip on the filth underfoot",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：Then you 【slip on the filth underfoot】, and leave yourself open. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Then you {slip on the filth underfoot|make a mistake|mis-step}, {and leave yourself open|and can't turn fast enough|and [the monster] is on you}.} [MONSTER TEXT] [PLAYER TEXT]\n所属槽位：⟦SlipOnTheFilth:01⟧",
+      "id": 1002,
+      "fileId": 79,
+      "rowIndex": 2
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.1.cycle.1",
+      "original": "make a mistake",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：Then you 【make a mistake】, and leave yourself open. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Then you {slip on the filth underfoot|make a mistake|mis-step}, {and leave yourself open|and can't turn fast enough|and [the monster] is on you}.} [MONSTER TEXT] [PLAYER TEXT]\n所属槽位：⟦SlipOnTheFilth:01⟧",
+      "id": 1003,
+      "fileId": 79,
+      "rowIndex": 3
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.1.cycle.2",
+      "original": "mis-step",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：Then you 【mis-step】, and leave yourself open. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Then you {slip on the filth underfoot|make a mistake|mis-step}, {and leave yourself open|and can't turn fast enough|and [the monster] is on you}.} [MONSTER TEXT] [PLAYER TEXT]\n所属槽位：⟦SlipOnTheFilth:01⟧",
+      "id": 1004,
+      "fileId": 79,
+      "rowIndex": 4
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.0",
+      "original": "and leave yourself open",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：Then you slip on the filth underfoot, 【and leave yourself open】. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Then you {slip on the filth underfoot|make a mistake|mis-step}, {and leave yourself open|and can't turn fast enough|and [the monster] is on you}.} [MONSTER TEXT] [PLAYER TEXT]\n所属槽位：⟦AndLeaveYourselfOpen:02⟧",
+      "id": 1005,
+      "fileId": 79,
+      "rowIndex": 5
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.1",
+      "original": "and can't turn fast enough",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：Then you slip on the filth underfoot, 【and can't turn fast enough】. [MONSTER TEXT] [PLAYER TEXT]\n完整句子：{Then you {slip on the filth underfoot|make a mistake|mis-step}, {and leave yourself open|and can't turn fast enough|and [the monster] is on you}.} [MONSTER TEXT] [PLAYER TEXT]\n所属槽位：⟦AndLeaveYourselfOpen:02⟧",
+      "id": 1006,
+      "fileId": 79,
+      "rowIndex": 6
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.2.__template__",
+      "original": "and ⟦TheMonster:01⟧ is on you",
+      "translation": "and ⟦TheMonster:01⟧ is on you",
+      "stage": 0,
+      "context": "例句：and [the monster] is on you\n完整句子：{Then you {slip on the filth underfoot|make a mistake|mis-step}, {and leave yourself open|and can't turn fast enough|and [the monster] is on you}.|∅} [MONSTER TEXT] [PLAYER TEXT]\n包含叶子：\n⟦TheMonster:01⟧ = [the monster]",
+      "id": 1007,
+      "fileId": 79,
+      "rowIndex": 7
+    }
+  ]
+}

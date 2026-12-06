@@ -1,0 +1,332 @@
+[
+  {
+    "root_key": "s2.stitches.par217.stitches.intro.content.4.sequence.3.0.cycle.0.0-14.root-sequence-3-cycle-0.__body_template__",
+    "root_original": "<br><br><i>⟦JustOneMore:01⟧ ⟦Coin:02⟧, ⟦ThatsAllIAsk:03⟧,</i><br><br><i>I'll ⟦GiveYouHelp:04⟧ with any ⟦Task:05⟧.</i>",
+    "root_translation": "<br><br><i>⟦JustOneMore:01⟧ ⟦Coin:02⟧, ⟦ThatsAllIAsk:03⟧,</i><br><br><i>I'll ⟦GiveYouHelp:04⟧ with any ⟦Task:05⟧.</i>",
+    "root_stage": 0,
+    "pointer": "/stitches/par217/stitches/intro/content/4/sequence/3/0/cycle/0",
+    "window": [
+      0,
+      14
+    ],
+    "execution": "root/sequence/3/cycle/0",
+    "source_list": [
+      "<br><br>",
+      "<i>",
+      {
+        "cycle": [
+          [
+            "Just one more"
+          ],
+          [
+            "With one last"
+          ],
+          [
+            "And with one"
+          ]
+        ]
+      },
+      " ",
+      {
+        "cycle": [
+          [
+            "coin"
+          ],
+          [
+            "piece"
+          ]
+        ]
+      },
+      ", ",
+      {
+        "cycle": [
+          [
+            "that's all I ask"
+          ],
+          [
+            "it's not too much"
+          ],
+          [
+            "that's all, kind dear"
+          ]
+        ]
+      },
+      ",</i>",
+      "<br><br>",
+      "<i>I'll ",
+      {
+        "cycle": [
+          [
+            "give you help"
+          ],
+          [
+            "aid your way"
+          ],
+          [
+            "be your friend"
+          ]
+        ]
+      },
+      " with any ",
+      {
+        "cycle": [
+          [
+            "task"
+          ],
+          [
+            "such"
+          ],
+          [
+            "fear"
+          ]
+        ]
+      },
+      ".</i>"
+    ],
+    "fixed_leaves": [
+      {
+        "key": "par217.intro.4.seq.3.0.cyc.0.1",
+        "original": "<i>",
+        "translation": "",
+        "stage": -1,
+        "pointer": "/stitches/par217/stitches/intro/content/4/sequence/3/0/cycle/0/1"
+      },
+      {
+        "key": "par217.intro.4.seq.3.0.cyc.0.5",
+        "original": ", ",
+        "translation": "",
+        "stage": 0,
+        "pointer": "/stitches/par217/stitches/intro/content/4/sequence/3/0/cycle/0/5"
+      },
+      {
+        "key": "par217.intro.4.seq.3.0.cyc.0.7",
+        "original": ",</i>",
+        "translation": "",
+        "stage": 0,
+        "pointer": "/stitches/par217/stitches/intro/content/4/sequence/3/0/cycle/0/7"
+      },
+      {
+        "key": "par217.intro.4.seq.3.0.cyc.0.9",
+        "original": "<i>I'll ",
+        "translation": "",
+        "stage": 0,
+        "pointer": "/stitches/par217/stitches/intro/content/4/sequence/3/0/cycle/0/9"
+      },
+      {
+        "key": "par217.intro.4.seq.3.0.cyc.0.11",
+        "original": " with any ",
+        "translation": "",
+        "stage": 0,
+        "pointer": "/stitches/par217/stitches/intro/content/4/sequence/3/0/cycle/0/11"
+      },
+      {
+        "key": "par217.intro.4.seq.3.0.cyc.0.13",
+        "original": ".</i>",
+        "translation": "",
+        "stage": 0,
+        "pointer": "/stitches/par217/stitches/intro/content/4/sequence/3/0/cycle/0/13"
+      }
+    ]
+  },
+  {
+    "root_key": "s2.stitches.par217.stitches.intro.content.4.sequence.3.0.cycle.1.0-22.root-sequence-3-cycle-1.__body_template__",
+    "root_original": "<br><br><i>⟦Drop:01⟧ ⟦Here:02⟧ ⟦SomeMoreGold:03⟧ ⟦ForMe:04⟧,</i><br><br><i>⟦Three:05⟧ ⟦Wishes:06⟧ ⟦Will:07⟧ I ⟦GrantFor:08⟧ ⟦Thee:09⟧.</i>",
+    "root_translation": "<br><br><i>⟦Drop:01⟧ ⟦Here:02⟧ ⟦SomeMoreGold:03⟧ ⟦ForMe:04⟧,</i><br><br><i>⟦Three:05⟧ ⟦Wishes:06⟧ ⟦Will:07⟧ I ⟦GrantFor:08⟧ ⟦Thee:09⟧.</i>",
+    "root_stage": 0,
+    "pointer": "/stitches/par217/stitches/intro/content/4/sequence/3/0/cycle/1",
+    "window": [
+      0,
+      22
+    ],
+    "execution": "root/sequence/3/cycle/1",
+    "source_list": [
+      "<br><br>",
+      "<i>",
+      {
+        "cycle": [
+          [
+            "Drop"
+          ],
+          [
+            "Toss"
+          ],
+          [
+            "Thrown"
+          ]
+        ]
+      },
+      " ",
+      {
+        "cycle": [
+          [
+            "here"
+          ],
+          [
+            "down"
+          ],
+          [
+            "in"
+          ]
+        ]
+      },
+      " ",
+      {
+        "cycle": [
+          [
+            "some more Gold"
+          ],
+          [
+            "one ",
+            {
+              "cycle": [
+                [
+                  "last"
+                ],
+                [
+                  "more"
+                ]
+              ]
+            },
+            " coin"
+          ]
+        ]
+      },
+      " ",
+      {
+        "cycle": [
+          [
+            "for me"
+          ],
+          [
+            ", tis true"
+          ],
+          [
+            "right now"
+          ]
+        ]
+      },
+      ",</i>",
+      "<br><br>",
+      "<i>",
+      {
+        "sequence": [
+          [
+            "Three"
+          ],
+          [
+            "Four"
+          ],
+          [
+            "Five"
+          ],
+          [
+            "Six"
+          ],
+          [
+            "Seven"
+          ],
+          [
+            "Many"
+          ]
+        ]
+      },
+      " ",
+      {
+        "cycle": [
+          [
+            "wishes"
+          ],
+          [
+            "dreams"
+          ],
+          [
+            "favours"
+          ]
+        ]
+      },
+      " ",
+      {
+        "cycle": [
+          [
+            "will"
+          ],
+          [
+            "shall"
+          ]
+        ]
+      },
+      " I ",
+      {
+        "cycle": [
+          [
+            "grant for"
+          ],
+          [
+            "give to"
+          ],
+          [
+            "bring to"
+          ],
+          [
+            "benefit"
+          ],
+          [
+            "credit"
+          ]
+        ]
+      },
+      " ",
+      {
+        "cycle": [
+          [
+            "thee"
+          ],
+          [
+            "you"
+          ],
+          [
+            "thou"
+          ]
+        ]
+      },
+      ".</i>"
+    ],
+    "fixed_leaves": [
+      {
+        "key": "par217.intro.4.seq.3.0.cyc.1.1",
+        "original": "<i>",
+        "translation": "",
+        "stage": -1,
+        "pointer": "/stitches/par217/stitches/intro/content/4/sequence/3/0/cycle/1/1"
+      },
+      {
+        "key": "par217.intro.4.seq.3.0.cyc.1.9",
+        "original": ",</i>",
+        "translation": "",
+        "stage": 0,
+        "pointer": "/stitches/par217/stitches/intro/content/4/sequence/3/0/cycle/1/9"
+      },
+      {
+        "key": "par217.intro.4.seq.3.0.cyc.1.11",
+        "original": "<i>",
+        "translation": "",
+        "stage": -1,
+        "pointer": "/stitches/par217/stitches/intro/content/4/sequence/3/0/cycle/1/11"
+      },
+      {
+        "key": "par217.intro.4.seq.3.0.cyc.1.17",
+        "original": " I ",
+        "translation": "",
+        "stage": 0,
+        "pointer": "/stitches/par217/stitches/intro/content/4/sequence/3/0/cycle/1/17"
+      },
+      {
+        "key": "par217.intro.4.seq.3.0.cyc.1.21",
+        "original": ".</i>",
+        "translation": "",
+        "stage": 0,
+        "pointer": "/stitches/par217/stitches/intro/content/4/sequence/3/0/cycle/1/21"
+      }
+    ]
+  }
+]

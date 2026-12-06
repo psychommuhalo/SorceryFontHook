@@ -1,0 +1,46 @@
+name: Fast checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Markdown parser
+        run: python -m pip install --disable-pip-version-check -r .github/requirements-checks.txt
+      - name: Tracked Markdown links
+        run: |
+          python -m unittest tests.test_check_markdown_links
+          python tools/check_markdown_links.py
+      - name: Packager contracts and import boundaries
+        if: ${{ !cancelled() }}
+        run: >-
+          python -m unittest tests.test_localization_import_imports
+          tests.test_build_contracts tests.test_localization_import
+          tests.test_source_order tests.test_release_inputs tests.test_template_compiler
+      - name: Template lab merge, review and exchange
+        if: ${{ !cancelled() }}
+        run: >-
+          python -m unittest tests.test_utf8_merge
+          tests.test_paratranz_exchange tests.test_review_context
+      - name: Independent userscript build and byte comparison
+        if: ${{ !cancelled() }}
+        run: |
+          git ls-files --error-unmatch packages/paratranz-review/userscript/sorcery-paratranz-review.user.js
+          python -m unittest tests.test_paratranz_review_build_userscript
+      - name: Userscript tests from the checkout
+        if: ${{ !cancelled() }}
+        run: >-
+          find packages/paratranz-review/tests -maxdepth 1 -type f
+          -name '*.test.mjs' ! -name '*-installed.test.mjs' -exec node --test {} +

@@ -1,0 +1,250 @@
+[
+  {
+    "name": "buildingBlocks.close_day_start_next.0.then.1.then.__template__",
+    "rootKey": "Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__",
+    "rows": [
+      {
+        "key": "Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__",
+        "original": "⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.",
+        "translation": "⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧。",
+        "stage": 0,
+        "context": "例句：The aching in your empty belly gnaws at you with glee.\n完整句子：{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {{gnaws|chews} at you{ with glee|∅}|makes you {suffer|hurt}|is {dreadful|dire}}.\n包含叶子：\n⟦TheAchingInYour:01⟧ = {The {aching|gnawing|rumbling} in your|Your}\n⟦Empty:02⟧ = {empty|starved|hungry}\n⟦Belly:03⟧ = {belly|stomach}\n⟦GnawsAtYouWith:04⟧ = {{gnaws|chews} at you{ with glee|∅}|makes you {suffer|hurt}|is {dreadful|dire}}\nTemplate slot sources: [{\"token\": \"⟦TheAchingInYour:01⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0\"}, {\"token\": \"⟦Empty:02⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/2\"}, {\"token\": \"⟦Belly:03⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/4\"}, {\"token\": \"⟦GnawsAtYouWith:04⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6\"}]\nTemplate members: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.0.cycle.0.__template__\", \"original\": \"The ⟦Aching:01⟧ in your\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0/cycle/0/0\"}, {\"key\": \"BB.close_day_start_next.0.then.1.then.0.cyc.1.0\", \"original\": \"Your\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0/cycle/1/0\"}, {\"key\": \"BB.close_day_start_next.0.then.1.then.2.cyc.0.0\", \"original\": \"empty\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/2/cycle/0/0\"}, {\"key\": \"BB.close_day_start_next.0.then.1.then.2.cyc.1.0\", \"original\": \"starved\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/2/cycle/1/0\"}, {\"key\": \"BB.close_day_start_next.0.then.1.then.2.cyc.2.0\", \"original\": \"hungry\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/2/cycle/2/0\"}, {\"key\": \"BB.close_day_start_next.0.then.1.then.4.cyc.0.0\", \"original\": \"belly\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/4/cycle/0/0\"}, {\"key\": \"BB.close_day_start_next.0.then.1.then.4.cyc.1.0\", \"original\": \"stomach\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/4/cycle/1/0\"}, {\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.0.__template__\", \"original\": \"⟦Gnaws:01⟧ at you⟦WithGlee:02⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/0/0\"}, {\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.1.__template__\", \"original\": \"makes you ⟦Suffer:01⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/1/0\"}, {\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.2.__template__\", \"original\": \"is ⟦Dreadful:01⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/2/0\"}]"
+      },
+      {
+        "key": "Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.0.cycle.0.__template__",
+        "original": "The ⟦Aching:01⟧ in your",
+        "translation": "你⟦Aching:01⟧又",
+        "stage": 1,
+        "context": "例句：The aching in your\n完整句子：{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {{gnaws|chews} at you{ with glee|∅}|makes you {suffer|hurt}|is {dreadful|dire}}.\n包含叶子：\n⟦Aching:01⟧ = {aching|gnawing|rumbling}\nTemplate slot sources: [{\"token\": \"⟦Aching:01⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0/cycle/0/1\"}]\nTemplate members: [{\"key\": \"BB.close_day_start_next.0.then.1.then.0.cyc.0.1.cyc.0.0\", \"original\": \"aching\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0/cycle/0/1/cycle/0/0\"}, {\"key\": \"BB.close_day_start_next.0.then.1.then.0.cyc.0.1.cyc.1.0\", \"original\": \"gnawing\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0/cycle/0/1/cycle/1/0\"}, {\"key\": \"BB.close_day_start_next.0.then.1.then.0.cyc.0.1.cyc.2.0\", \"original\": \"rumbling\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0/cycle/0/1/cycle/2/0\"}]\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__\", \"original\": \"⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0\"}]\nParent template: ⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧."
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.0.cyc.0.1.cyc.0.0",
+        "original": "aching",
+        "translation": "隐隐作痛",
+        "stage": 1,
+        "context": "例句：The 【aching】 in your empty belly gnaws at you with glee.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.0.cycle.0.__template__::The ⟦Aching:01⟧ in your\n所属槽位：⟦Aching:01⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.0.cycle.0.__template__\", \"original\": \"The ⟦Aching:01⟧ in your\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0/cycle/0/0\"}]\nParent template: The ⟦Aching:01⟧ in your"
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.0.cyc.0.1.cyc.1.0",
+        "original": "gnawing",
+        "translation": "不住翻搅",
+        "stage": 1,
+        "context": "例句：The 【gnawing】 in your empty belly gnaws at you with glee.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.0.cycle.0.__template__::The ⟦Aching:01⟧ in your\n所属槽位：⟦Aching:01⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.0.cycle.0.__template__\", \"original\": \"The ⟦Aching:01⟧ in your\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0/cycle/0/0\"}]\nParent template: The ⟦Aching:01⟧ in your"
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.0.cyc.0.1.cyc.2.0",
+        "original": "rumbling",
+        "translation": "咕咕直叫",
+        "stage": 1,
+        "context": "例句：The 【rumbling】 in your empty belly gnaws at you with glee.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.0.cycle.0.__template__::The ⟦Aching:01⟧ in your\n所属槽位：⟦Aching:01⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.0.cycle.0.__template__\", \"original\": \"The ⟦Aching:01⟧ in your\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0/cycle/0/0\"}]\nParent template: The ⟦Aching:01⟧ in your"
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.0.cyc.1.0",
+        "original": "Your",
+        "translation": "你那",
+        "stage": 1,
+        "context": "例句：【Your】 empty belly gnaws at you with glee.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__::⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\n所属槽位：⟦TheAchingInYour:01⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__\", \"original\": \"⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0\"}]\nParent template: ⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧."
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.2.cyc.0.0",
+        "original": "empty",
+        "translation": "空空如也的",
+        "stage": 1,
+        "context": "例句：The aching in your 【empty】 belly gnaws at you with glee.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__::⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\n所属槽位：⟦Empty:02⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__\", \"original\": \"⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0\"}]\nParent template: ⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧."
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.2.cyc.1.0",
+        "original": "starved",
+        "translation": "饿得发慌的",
+        "stage": 1,
+        "context": "例句：The aching in your 【starved】 belly gnaws at you with glee.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__::⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\n所属槽位：⟦Empty:02⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__\", \"original\": \"⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0\"}]\nParent template: ⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧."
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.2.cyc.2.0",
+        "original": "hungry",
+        "translation": "饥肠辘辘的",
+        "stage": 1,
+        "context": "例句：The aching in your 【hungry】 belly gnaws at you with glee.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__::⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\n所属槽位：⟦Empty:02⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__\", \"original\": \"⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0\"}]\nParent template: ⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧."
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.4.cyc.0.0",
+        "original": "belly",
+        "translation": "肚子",
+        "stage": 1,
+        "context": "例句：The aching in your empty 【belly】 gnaws at you with glee.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__::⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\n所属槽位：⟦Belly:03⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__\", \"original\": \"⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0\"}]\nParent template: ⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧."
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.4.cyc.1.0",
+        "original": "stomach",
+        "translation": "肠胃",
+        "stage": 1,
+        "context": "例句：The aching in your empty 【stomach】 gnaws at you with glee.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__::⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\n所属槽位：⟦Belly:03⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__\", \"original\": \"⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0\"}]\nParent template: ⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧."
+      },
+      {
+        "key": "Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.0.__template__",
+        "original": "⟦Gnaws:01⟧ at you⟦WithGlee:02⟧",
+        "translation": "⟦Gnaws:01⟧着你⟦WithGlee:02⟧",
+        "stage": 0,
+        "context": "例句：gnaws at you with glee\n空值例句：gnaws at you\n完整句子：{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {{gnaws|chews} at you{ with glee|∅}|makes you {suffer|hurt}|is {dreadful|dire}}.\n包含叶子：\n⟦Gnaws:01⟧ = {gnaws|chews}\n⟦WithGlee:02⟧ = { with glee|∅}\nTemplate slot sources: [{\"token\": \"⟦Gnaws:01⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/0/0\"}, {\"token\": \"⟦WithGlee:02⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/0/2\"}]\nTemplate members: [{\"key\": \"BB.close_day_start_next.0.then.1.then.6.cyc.0.0.cyc.0.0\", \"original\": \"gnaws\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/0/0/cycle/0/0\"}, {\"key\": \"BB.close_day_start_next.0.then.1.then.6.cyc.0.0.cyc.1.0\", \"original\": \"chews\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/0/0/cycle/1/0\"}, {\"key\": \"BB.close_day_start_next.0.then.1.then.6.cyc.0.2.cyc.0.0\", \"original\": \" with glee\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/0/2/cycle/0/0\"}]\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__\", \"original\": \"⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0\"}]\nParent template: ⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧."
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.6.cyc.0.0.cyc.0.0",
+        "original": "gnaws",
+        "translation": "正啮咬",
+        "stage": 1,
+        "context": "例句：The aching in your empty belly 【gnaws】 at you with glee.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.0.__template__::⟦Gnaws:01⟧ at you⟦WithGlee:02⟧\n所属槽位：⟦Gnaws:01⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.0.__template__\", \"original\": \"⟦Gnaws:01⟧ at you⟦WithGlee:02⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/0/0\"}]\nParent template: ⟦Gnaws:01⟧ at you⟦WithGlee:02⟧"
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.6.cyc.0.0.cyc.1.0",
+        "original": "chews",
+        "translation": "正啃噬",
+        "stage": 1,
+        "context": "例句：The aching in your empty belly 【chews】 at you with glee.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.0.__template__::⟦Gnaws:01⟧ at you⟦WithGlee:02⟧\n所属槽位：⟦Gnaws:01⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.0.__template__\", \"original\": \"⟦Gnaws:01⟧ at you⟦WithGlee:02⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/0/0\"}]\nParent template: ⟦Gnaws:01⟧ at you⟦WithGlee:02⟧"
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.6.cyc.0.2.cyc.0.0",
+        "original": " with glee",
+        "translation": "，得意洋洋",
+        "stage": 1,
+        "context": "例句：The aching in your empty belly gnaws at you【 with glee】.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.0.__template__::⟦Gnaws:01⟧ at you⟦WithGlee:02⟧\n所属槽位：⟦WithGlee:02⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.0.__template__\", \"original\": \"⟦Gnaws:01⟧ at you⟦WithGlee:02⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/0/0\"}]\nParent template: ⟦Gnaws:01⟧ at you⟦WithGlee:02⟧"
+      },
+      {
+        "key": "Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.1.__template__",
+        "original": "makes you ⟦Suffer:01⟧",
+        "translation": "让你⟦Suffer:01⟧",
+        "stage": 1,
+        "context": "例句：makes you suffer\n完整句子：{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {{gnaws|chews} at you{ with glee|∅}|makes you {suffer|hurt}|is {dreadful|dire}}.\n包含叶子：\n⟦Suffer:01⟧ = {suffer|hurt}\nTemplate slot sources: [{\"token\": \"⟦Suffer:01⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/1/1\"}]\nTemplate members: [{\"key\": \"BB.close_day_start_next.0.then.1.then.6.cyc.1.1.cyc.0.0\", \"original\": \"suffer\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/1/1/cycle/0/0\"}, {\"key\": \"BB.close_day_start_next.0.then.1.then.6.cyc.1.1.cyc.1.0\", \"original\": \"hurt\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/1/1/cycle/1/0\"}]\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__\", \"original\": \"⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0\"}]\nParent template: ⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧."
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.6.cyc.1.1.cyc.0.0",
+        "original": "suffer",
+        "translation": "备受煎熬",
+        "stage": 1,
+        "context": "例句：The aching in your empty belly makes you 【suffer】.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.1.__template__::makes you ⟦Suffer:01⟧\n所属槽位：⟦Suffer:01⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.1.__template__\", \"original\": \"makes you ⟦Suffer:01⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/1/0\"}]\nParent template: makes you ⟦Suffer:01⟧"
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.6.cyc.1.1.cyc.1.0",
+        "original": "hurt",
+        "translation": "痛苦不堪",
+        "stage": 1,
+        "context": "例句：The aching in your empty belly makes you 【hurt】.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.1.__template__::makes you ⟦Suffer:01⟧\n所属槽位：⟦Suffer:01⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.1.__template__\", \"original\": \"makes you ⟦Suffer:01⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/1/0\"}]\nParent template: makes you ⟦Suffer:01⟧"
+      },
+      {
+        "key": "Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.2.__template__",
+        "original": "is ⟦Dreadful:01⟧",
+        "translation": "让你感觉⟦Dreadful:01⟧",
+        "stage": 1,
+        "context": "例句：is dreadful\n完整句子：{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {{gnaws|chews} at you{ with glee|∅}|makes you {suffer|hurt}|is {dreadful|dire}}.\n包含叶子：\n⟦Dreadful:01⟧ = {dreadful|dire}\nTemplate slot sources: [{\"token\": \"⟦Dreadful:01⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/2/1\"}]\nTemplate members: [{\"key\": \"BB.close_day_start_next.0.then.1.then.6.cyc.2.1.cyc.0.0\", \"original\": \"dreadful\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/2/1/cycle/0/0\"}, {\"key\": \"BB.close_day_start_next.0.then.1.then.6.cyc.2.1.cyc.1.0\", \"original\": \"dire\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/2/1/cycle/1/0\"}]\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.__template__\", \"original\": \"⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧.\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/0\"}]\nParent template: ⟦TheAchingInYour:01⟧ ⟦Empty:02⟧ ⟦Belly:03⟧ ⟦GnawsAtYouWith:04⟧."
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.6.cyc.2.1.cyc.0.0",
+        "original": "dreadful",
+        "translation": "糟糕透顶",
+        "stage": 1,
+        "context": "例句：The aching in your empty belly is 【dreadful】.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.2.__template__::is ⟦Dreadful:01⟧\n所属槽位：⟦Dreadful:01⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.2.__template__\", \"original\": \"is ⟦Dreadful:01⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/2/0\"}]\nParent template: is ⟦Dreadful:01⟧"
+      },
+      {
+        "key": "BB.close_day_start_next.0.then.1.then.6.cyc.2.1.cyc.1.0",
+        "original": "dire",
+        "translation": "难熬得要命",
+        "stage": 1,
+        "context": "例句：The aching in your empty belly is 【dire】.<br><br>\n完整句子：{{{The {aching|gnawing|rumbling} in your|Your} {empty|starved|hungry} {belly|stomach} {gnaws|chews} at you{ with glee|∅|makes you {suffer|hurt}|is {dreadful|dire}}.}}{<br><br>}\n上文：\n下文：Physically, you are exhausted. When the sun next rises, you are too weak to rise with it.\n所属模板：Sorcery2/Sorcery2.csv.json::Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.2.__template__::is ⟦Dreadful:01⟧\n所属槽位：⟦Dreadful:01⟧\nTemplate owners: [{\"key\": \"Sorcery2.Sorcery2.buildingBlocks.close_day_start_next.0.then.1.then.6.cycle.2.__template__\", \"original\": \"is ⟦Dreadful:01⟧\", \"source_pointer\": \"/buildingBlocks/close_day_start_next/0/then/1/then/6/cycle/2/0\"}]\nParent template: is ⟦Dreadful:01⟧"
+      }
+    ]
+  },
+  {
+    "name": "par191.stitches.intended.content.0.sequence.0.0-5",
+    "rootKey": "s2.stitches.par191.stitches.intended.content.0.sequence.0.0-5.root-sequence-0.__body_template__",
+    "rows": [
+      {
+        "key": "s2.stitches.par191.stitches.intended.content.0.sequence.0.0-5.root-sequence-0.__body_template__",
+        "original": "perhaps intended for visitors to the market ⟦BuildingOnYourLeft:01⟧ to tie up their horses, but if any have, then it would seem their horses have been stolen⟦ByTheLikesOf:02⟧.",
+        "translation": "也许原本是供来市场⟦BuildingOnYourLeft:01⟧的客人拴马用的，可若真有人把马系在这儿，只怕早已被⟦ByTheLikesOf:02⟧牵走了。",
+        "stage": 0,
+        "context": "Source owner: s2\nSource pointer: /stitches/par191/stitches/intended/content/0/sequence/0\nSource window: [0, 5]\nSource execution path: root/sequence/0\nSource expression: perhaps intended for visitors to the market {building on your left|∅} to tie up their horses, but if any have, then it would seem their horses have been stolen{ by the likes of you|∅}.\nSlots:\n⟦BuildingOnYourLeft:01⟧ = {building on your left|∅}\n⟦ByTheLikesOf:02⟧ = { by the likes of you|∅}\nTemplate slot sources: [{\"token\": \"⟦BuildingOnYourLeft:01⟧\", \"source_pointer\": \"/stitches/par191/stitches/intended/content/0/sequence/0/1\"}, {\"token\": \"⟦ByTheLikesOf:02⟧\", \"source_pointer\": \"/stitches/par191/stitches/intended/content/0/sequence/0/3\"}]\nTemplate members: [{\"key\": \"par191.intended.0.seq.0.1.then.0\", \"original\": \"building on your left\", \"source_pointer\": \"/stitches/par191/stitches/intended/content/0/sequence/0/1/then/0\"}, {\"key\": \"par191.intended.0.seq.0.3.then.0\", \"original\": \" by the likes of you\", \"source_pointer\": \"/stitches/par191/stitches/intended/content/0/sequence/0/3/then/0\"}]"
+      },
+      {
+        "key": "par191.intended.0.seq.0.1.then.0",
+        "original": "building on your left",
+        "translation": "——就在你左侧的那座建筑——",
+        "stage": 1,
+        "context": "例句：perhaps intended for visitors to the market 【building on your left】 to tie up their horses, but if any have, then it would seem their horses have been stolen by the likes of you.<br><br>Around you, the slums are still standing, intact, no trace of fire or destruction about them. The wizard was right - time has been reversed. But not for long.<br><br>Thick smoke billows from the market building. Time to get out of here.<br><br>The main road continues between the slums, heading up a low rise, and a side alley leads left.<br><br>\n完整句子：{perhaps intended for visitors to the market {building on your left} to tie up their horses, but if any have, then it would seem their horses have been stolen{ by the likes of you}.|intended for visitors to the market.}<br><br>{Around you, the slums are still standing, intact, no trace of fire or destruction about them. The wizard was right - time has been reversed. But not for long.|All around, the slum houses rise tall, squats piled on squats, emanating a thick and terrible smell. There are not many creatures about.}<br><br>{Thick smoke billows from the market building. Time to get out of here.}<br><br>The main road continues between the slums, heading up a low rise, and a side alley leads left.<br><br>\n上文：1. After turning this way and that, you emerge into a small plaza \n2. This is a paved clearing, \n下文：{You are feeling very, very weak.|∅|<br><br>|∅|<br><br>The figure that knocked you down disappears from view around a corner.}\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.par191.stitches.intended.content.0.sequence.0.0-5.root-sequence-0.__body_template__::perhaps intended for visitors to the market ⟦BuildingOnYourLeft:01⟧ to tie up their horses, but if any have, then it would seem their horses have been stolen⟦ByTheLikesOf:02⟧.\n所属槽位：⟦BuildingOnYourLeft:01⟧\nTemplate owners: [{\"key\": \"s2.stitches.par191.stitches.intended.content.0.sequence.0.0-5.root-sequence-0.__body_template__\", \"original\": \"perhaps intended for visitors to the market ⟦BuildingOnYourLeft:01⟧ to tie up their horses, but if any have, then it would seem their horses have been stolen⟦ByTheLikesOf:02⟧.\", \"source_pointer\": \"/stitches/par191/stitches/intended/content/0/sequence/0/0\"}]\nParent template: perhaps intended for visitors to the market ⟦BuildingOnYourLeft:01⟧ to tie up their horses, but if any have, then it would seem their horses have been stolen⟦ByTheLikesOf:02⟧."
+      },
+      {
+        "key": "par191.intended.0.seq.0.3.then.0",
+        "original": " by the likes of you",
+        "translation": "像你这样的人",
+        "stage": 1,
+        "context": "例句：perhaps intended for visitors to the market building on your left to tie up their horses, but if any have, then it would seem their horses have been stolen【 by the likes of you】.<br><br>Around you, the slums are still standing, intact, no trace of fire or destruction about them. The wizard was right - time has been reversed. But not for long.<br><br>Thick smoke billows from the market building. Time to get out of here.<br><br>The main road continues between the slums, heading up a low rise, and a side alley leads left.<br><br>\n完整句子：{perhaps intended for visitors to the market {building on your left} to tie up their horses, but if any have, then it would seem their horses have been stolen{ by the likes of you}.|intended for visitors to the market.}<br><br>{Around you, the slums are still standing, intact, no trace of fire or destruction about them. The wizard was right - time has been reversed. But not for long.|All around, the slum houses rise tall, squats piled on squats, emanating a thick and terrible smell. There are not many creatures about.}<br><br>{Thick smoke billows from the market building. Time to get out of here.}<br><br>The main road continues between the slums, heading up a low rise, and a side alley leads left.<br><br>\n上文：1. After turning this way and that, you emerge into a small plaza \n2. This is a paved clearing, \n下文：{You are feeling very, very weak.|∅|<br><br>|∅|<br><br>The figure that knocked you down disappears from view around a corner.}\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.par191.stitches.intended.content.0.sequence.0.0-5.root-sequence-0.__body_template__::perhaps intended for visitors to the market ⟦BuildingOnYourLeft:01⟧ to tie up their horses, but if any have, then it would seem their horses have been stolen⟦ByTheLikesOf:02⟧.\n所属槽位：⟦ByTheLikesOf:02⟧\nTemplate owners: [{\"key\": \"s2.stitches.par191.stitches.intended.content.0.sequence.0.0-5.root-sequence-0.__body_template__\", \"original\": \"perhaps intended for visitors to the market ⟦BuildingOnYourLeft:01⟧ to tie up their horses, but if any have, then it would seem their horses have been stolen⟦ByTheLikesOf:02⟧.\", \"source_pointer\": \"/stitches/par191/stitches/intended/content/0/sequence/0/0\"}]\nParent template: perhaps intended for visitors to the market ⟦BuildingOnYourLeft:01⟧ to tie up their horses, but if any have, then it would seem their horses have been stolen⟦ByTheLikesOf:02⟧."
+      }
+    ]
+  },
+  {
+    "name": "describe_book_one.0-",
+    "rootKey": "s2.buildingBlocks.describe_book_one.0-13.root.__body_template__",
+    "rows": [
+      {
+        "key": "s2.buildingBlocks.describe_book_one.0-13.root.__body_template__",
+        "original": "From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧.",
+        "translation": "From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧.",
+        "stage": 0,
+        "context": "Source owner: s2\nSource pointer: /buildingBlocks/describe_book_one\nSource window: [0, 13]\nSource execution path: root\nSource expression: From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you {BuildingBlock:list_events}.<br><br>You faced {starvation,|∅} {poverty,|∅} {cruel twists of Fate|∅} and {disease|deadly traps}.\nSlots:\n⟦ListEvents:01⟧ = {BuildingBlock:list_events}\n⟦Starvation:02⟧ = {starvation,|∅}\n⟦Poverty:03⟧ = {poverty,|∅}\n⟦CruelTwistsOfFate:04⟧ = {cruel twists of Fate|∅}\n⟦Disease:05⟧ = {disease|deadly traps}\nTemplate slot sources: [{\"token\": \"⟦ListEvents:01⟧\", \"source_pointer\": \"/buildingBlocks/describe_book_one/1\"}, {\"token\": \"⟦Starvation:02⟧\", \"source_pointer\": \"/buildingBlocks/describe_book_one/5\"}, {\"token\": \"⟦Poverty:03⟧\", \"source_pointer\": \"/buildingBlocks/describe_book_one/7\"}, {\"token\": \"⟦CruelTwistsOfFate:04⟧\", \"source_pointer\": \"/buildingBlocks/describe_book_one/9\"}, {\"token\": \"⟦Disease:05⟧\", \"source_pointer\": \"/buildingBlocks/describe_book_one/11\"}]\nTemplate members: [{\"key\": \"BB.describe_book_one.5.then.0\", \"original\": \"starvation,\", \"source_pointer\": \"/buildingBlocks/describe_book_one/5/then/0\"}, {\"key\": \"BB.describe_book_one.7.then.0\", \"original\": \"poverty,\", \"source_pointer\": \"/buildingBlocks/describe_book_one/7/then/0\"}, {\"key\": \"BB.describe_book_one.9.then.0\", \"original\": \"cruel twists of Fate\", \"source_pointer\": \"/buildingBlocks/describe_book_one/9/then/0\"}, {\"key\": \"BB.describe_book_one.11.then.0\", \"original\": \"disease\", \"source_pointer\": \"/buildingBlocks/describe_book_one/11/then/0\"}, {\"key\": \"BB.describe_book_one.11.else.0\", \"original\": \"deadly traps\", \"source_pointer\": \"/buildingBlocks/describe_book_one/11/otherwise/0\"}]"
+      },
+      {
+        "key": "BB.describe_book_one.5.then.0",
+        "original": "starvation,",
+        "translation": "",
+        "stage": 0,
+        "context": "例句：From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you [list_events].<br><br>You faced 【starvation,】 poverty, cruel twists of Fate and disease.\n完整句子：From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you [list_events].<br><br>You faced {starvation,} {poverty,} {cruel twists of Fate} and {disease|deadly traps}.\n上文：\n下文：\n所属模板：Sorcery2/Sorcery2.csv.json::s2.buildingBlocks.describe_book_one.0-13.root.__body_template__::From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧.\n所属槽位：⟦Starvation:02⟧\nTemplate owners: [{\"key\": \"s2.buildingBlocks.describe_book_one.0-13.root.__body_template__\", \"original\": \"From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧.\", \"source_pointer\": \"/buildingBlocks/describe_book_one/0\"}]\nParent template: From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧."
+      },
+      {
+        "key": "BB.describe_book_one.7.then.0",
+        "original": "poverty,",
+        "translation": "",
+        "stage": 0,
+        "context": "例句：From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you [list_events].<br><br>You faced starvation, 【poverty,】 cruel twists of Fate and disease.\n完整句子：From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you [list_events].<br><br>You faced {starvation,} {poverty,} {cruel twists of Fate} and {disease|deadly traps}.\n上文：\n下文：\n所属模板：Sorcery2/Sorcery2.csv.json::s2.buildingBlocks.describe_book_one.0-13.root.__body_template__::From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧.\n所属槽位：⟦Poverty:03⟧\nTemplate owners: [{\"key\": \"s2.buildingBlocks.describe_book_one.0-13.root.__body_template__\", \"original\": \"From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧.\", \"source_pointer\": \"/buildingBlocks/describe_book_one/0\"}]\nParent template: From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧."
+      },
+      {
+        "key": "BB.describe_book_one.9.then.0",
+        "original": "cruel twists of Fate",
+        "translation": "",
+        "stage": 0,
+        "context": "例句：From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you [list_events].<br><br>You faced starvation, poverty, 【cruel twists of Fate】 and disease.\n完整句子：From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you [list_events].<br><br>You faced {starvation,} {poverty,} {cruel twists of Fate} and {disease|deadly traps}.\n上文：\n下文：\n所属模板：Sorcery2/Sorcery2.csv.json::s2.buildingBlocks.describe_book_one.0-13.root.__body_template__::From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧.\n所属槽位：⟦CruelTwistsOfFate:04⟧\nTemplate owners: [{\"key\": \"s2.buildingBlocks.describe_book_one.0-13.root.__body_template__\", \"original\": \"From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧.\", \"source_pointer\": \"/buildingBlocks/describe_book_one/0\"}]\nParent template: From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧."
+      },
+      {
+        "key": "BB.describe_book_one.11.then.0",
+        "original": "disease",
+        "translation": "",
+        "stage": 0,
+        "context": "例句：From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you [list_events].<br><br>You faced starvation, poverty, cruel twists of Fate and 【disease】.\n完整句子：From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you [list_events].<br><br>You faced {starvation,} {poverty,} {cruel twists of Fate} and {disease|deadly traps}.\n上文：\n下文：\n所属模板：Sorcery2/Sorcery2.csv.json::s2.buildingBlocks.describe_book_one.0-13.root.__body_template__::From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧.\n所属槽位：⟦Disease:05⟧\nTemplate owners: [{\"key\": \"s2.buildingBlocks.describe_book_one.0-13.root.__body_template__\", \"original\": \"From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧.\", \"source_pointer\": \"/buildingBlocks/describe_book_one/0\"}]\nParent template: From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧."
+      },
+      {
+        "key": "BB.describe_book_one.11.else.0",
+        "original": "deadly traps",
+        "translation": "",
+        "stage": 0,
+        "context": "例句：From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you [list_events].<br><br>You faced starvation, poverty, cruel twists of Fate and 【deadly traps】.\n完整句子：From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you [list_events].<br><br>You faced {starvation,} {poverty,} {cruel twists of Fate} and {disease|deadly traps}.\n上文：\n下文：\n所属模板：Sorcery2/Sorcery2.csv.json::s2.buildingBlocks.describe_book_one.0-13.root.__body_template__::From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧.\n所属槽位：⟦Disease:05⟧\nTemplate owners: [{\"key\": \"s2.buildingBlocks.describe_book_one.0-13.root.__body_template__\", \"original\": \"From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧.\", \"source_pointer\": \"/buildingBlocks/describe_book_one/0\"}]\nParent template: From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ⟦ListEvents:01⟧.<br><br>You faced ⟦Starvation:02⟧ ⟦Poverty:03⟧ ⟦CruelTwistsOfFate:04⟧ and ⟦Disease:05⟧."
+      }
+    ]
+  },
+  {
+    "name": "hurryon.content.2.then.0-",
+    "rootKey": "s2.stitches.inside_the_gate.stitches.hurryon.content.2.then.0-8.root-then.__body_template__",
+    "rows": [
+      {
+        "key": "s2.stitches.inside_the_gate.stitches.hurryon.content.2.then.0-8.root-then.__body_template__",
+        "original": "<br><br>'Leave them to me,' ⟦Tomas:01⟧ hisses, ⟦RushingInThroughThe:02⟧ pushing you back behind the building.<br><br>He begins hollering crazily. ",
+        "translation": "<br><br>“交给我，”⟦Tomas:01⟧嘶声说道，⟦RushingInThroughThe:02⟧将你推回建筑后方。<br><br>他开始发疯似地狂吼乱叫。",
+        "stage": 0,
+        "context": "Source owner: s2\nSource pointer: /stitches/inside_the_gate/stitches/hurryon/content/2/then\nSource window: [0, 8]\nSource execution path: root/then\nSource expression: <br><br>'Leave them to me,' ⟦Tomas:01⟧ hisses, {rushing in through the Gate and|∅} pushing you back behind the building.<br><br>He begins hollering crazily. \nSlots:\n⟦Tomas:01⟧ = \n⟦RushingInThroughThe:02⟧ = {rushing in through the Gate and|∅}\nTemplate slot sources: [{\"token\": \"⟦Tomas:01⟧\", \"source_pointer\": \"/stitches/inside_the_gate/stitches/hurryon/content/2/then/2\"}, {\"token\": \"⟦RushingInThroughThe:02⟧\", \"source_pointer\": \"/stitches/inside_the_gate/stitches/hurryon/content/2/then/4\"}]\nTemplate members: [{\"key\": \"inside_the_gate.hurryon.2.then.4.then.0\", \"original\": \"rushing in through the Gate and\", \"source_pointer\": \"/stitches/inside_the_gate/stitches/hurryon/content/2/then/4/then/0\"}]"
+      },
+      {
+        "key": "inside_the_gate.hurryon.2.then.4.then.0",
+        "original": "rushing in through the Gate and",
+        "translation": "冲进城门内并",
+        "stage": 3,
+        "context": "例句：You stride quickly away from the Gate - but you are only halfway to the road when two soldiers come around the corner from the left!<br><br>'Leave them to me,' [tomas] hisses, 【rushing in through the Gate and】 pushing you back behind the building.<br><br>He begins hollering crazily. \n完整句子：You stride quickly away from the Gate - but you are only halfway to the road when two soldiers come around the corner from the left!{<br><br>'Leave them to me,' [tomas] hisses, {rushing in through the Gate and} pushing you back behind the building.<br><br>He begins hollering crazily. |<br><br>}\n上文：[Option] Hurry out of the yard\n下文：1. The soldiers see him immediately, and rush him. He weaves this way and that across the yard, manages to slip between them, and disappears with a whoop down a road to the left.<br><br>The yard falls suddenly quiet once more.<br><br>\n2. Strong, expert hands grab your wrists. You are dragged, pulled and forced {around the corner and  }{ into the low building| into a low stone building just by the gate}.\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.inside_the_gate.stitches.hurryon.content.2.then.0-8.root-then.__body_template__::<br><br>'Leave them to me,' ⟦Tomas:01⟧ hisses, ⟦RushingInThroughThe:02⟧ pushing you back behind the building.<br><br>He begins hollering crazily. \n所属槽位：⟦RushingInThroughThe:02⟧\nTemplate owners: [{\"key\": \"s2.stitches.inside_the_gate.stitches.hurryon.content.2.then.0-8.root-then.__body_template__\", \"original\": \"<br><br>'Leave them to me,' ⟦Tomas:01⟧ hisses, ⟦RushingInThroughThe:02⟧ pushing you back behind the building.<br><br>He begins hollering crazily. \", \"source_pointer\": \"/stitches/inside_the_gate/stitches/hurryon/content/2/then/0\"}]\nParent template: <br><br>'Leave them to me,' ⟦Tomas:01⟧ hisses, ⟦RushingInThroughThe:02⟧ pushing you back behind the building.<br><br>He begins hollering crazily. "
+      }
+    ]
+  }
+]

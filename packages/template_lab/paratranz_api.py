@@ -1,0 +1,541 @@
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import tempfile
+import time
+from datetime import datetime, timezone
+from http.client import HTTPException
+from io import BytesIO
+from pathlib import Path, PurePosixPath, PureWindowsPath
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, build_opener
+from uuid import uuid4
+from zipfile import BadZipFile, ZipFile
+
+from packages.packager.story_io import _shard_info
+
+from .paratranz_exchange import _load_array, _path_under, _safe_relative, restore_paratranz_shards
+
+
+API_ROOT = "https://paratranz.cn/api"
+_RETRY_STATUS = {429, 502, 503, 504}
+_COUNTS = ("total", "translated", "reviewed", "disputed")
+
+
+class ParaTranzError(ValueError):
+    pass
+
+
+class ParaTranzClient:
+    def __init__(self, *, token_env="PARATRANZ_TOKEN", opener=None, api_root=API_ROOT,
+                 timeout=15, retries=3, sleep=time.sleep):
+        if api_root != API_ROOT and opener is None:
+            raise ValueError("a custom API root requires an injected opener")
+        token = os.environ.get(token_env, "").strip()
+        if token[:7].lower() == "bearer ":
+            token = token[7:].strip()
+        if not token or not token.isascii() or any(ord(char) <= 32 or ord(char) == 127 for char in token):
+            raise ParaTranzError("missing or invalid ParaTranz token in the selected environment variable")
+        self._authorization = f"Bearer {token}"
+        self._opener = opener if opener is not None else build_opener()
+        self._api_root = api_root.rstrip("/")
+        self._timeout = timeout
+        self._retries = retries
+        self._sleep = sleep
+
+    def _read(self, request: Request, label: str, *, missing=False, deadline=None) -> bytes | None:
+        for attempt in range(self._retries + 1):
+            timeout = self._timeout if deadline is None else min(self._timeout, deadline - time.monotonic())
+            if timeout <= 0:
+                raise ParaTranzError(f"{label}: timed out")
+            try:
+                with self._opener.open(request, timeout=timeout) as response:
+                    return response.read()
+            except HTTPError as exc:
+                status = exc.code
+                exc.close()
+                if status == 404 and missing:
+                    return None
+                if status not in _RETRY_STATUS or attempt == self._retries:
+                    raise ParaTranzError(f"{label}: HTTP {status}") from None
+            except (URLError, OSError, HTTPException):
+                raise ParaTranzError(f"{label}: network request failed") from None
+            delay = 2 ** attempt
+            if deadline is not None:
+                delay = min(delay, max(0, deadline - time.monotonic()))
+            self._sleep(delay)
+
+    def request(self, path, *, method="GET", body=None, content_type=None, missing=False, deadline=None):
+        if (not path.startswith("/") or path.startswith("//")
+                or any(char in path for char in "\\#\r\n\t")):
+            raise ParaTranzError("invalid ParaTranz API path")
+        request = Request(self._api_root + path, data=body, method=method)
+        # urllib does not forward unredirected headers to the download host.
+        request.add_unredirected_header("Authorization", self._authorization)
+        if content_type:
+            request.add_header("Content-Type", content_type)
+        return self._read(request, f"{method} {path}", missing=missing, deadline=deadline)
+
+    def get(self, path, *, missing=False, deadline=None):
+        data = self.request(path, missing=missing, deadline=deadline)
+        return _decode_json(data, f"GET {path}") if data is not None else None
+
+    def feed(self, location: str):
+        if location.startswith(("https://", "http://")):
+            data = self._read(Request(location), "locale update feed", missing=True)
+        else:
+            try:
+                data = Path(location).read_bytes()
+            except FileNotFoundError:
+                data = None
+        return _decode_json(data, "locale update feed") if data is not None else None
+
+
+def _decode_json(data: bytes, label: str):
+    try:
+        return json.loads(data.decode("utf-8-sig"))
+    except (UnicodeError, ValueError):
+        raise ParaTranzError(f"{label}: invalid UTF-8 JSON") from None
+
+
+def _json_bytes(value) -> bytes:
+    return (json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+
+
+def _route(name: str) -> PurePosixPath:
+    # Reject Windows device names, alternate streams and names that alias a different path.
+    if not isinstance(name, str) or any(ord(char) < 32 or char in ':*?"<>|' for char in name):
+        raise ParaTranzError("unsafe ParaTranz path")
+    path = _safe_relative(name, "ParaTranz path")
+    if any(PureWindowsPath(part).is_reserved() for part in path.parts) or not path.parts:
+        raise ParaTranzError("unsafe ParaTranz path")
+    return path
+
+
+def _project(project_id: int) -> str:
+    if type(project_id) is not int or project_id <= 0:
+        raise ParaTranzError("project ID must be a positive integer")
+    return f"/projects/{project_id}"
+
+
+def _files(client: ParaTranzClient, project: str) -> list[dict]:
+    files = client.get(f"{project}/files")
+    if not isinstance(files, list) or any(
+        not isinstance(file, dict) or not isinstance(file.get("name"), str)
+        or type(file.get("id")) is not int or file["id"] <= 0 for file in files
+    ):
+        raise ParaTranzError("invalid ParaTranz file list")
+    if len({file["id"] for file in files}) != len(files):
+        raise ParaTranzError("duplicate ID in ParaTranz file list")
+    return files
+
+
+def _timestamp(value) -> str:
+    if value is None or value == "":
+        return ""
+    try:
+        parsed = datetime.fromisoformat(value)
+        return parsed.replace(tzinfo=parsed.tzinfo or timezone.utc).astimezone(timezone.utc).isoformat(
+            timespec="microseconds"
+        ).replace("+00:00", "Z")
+    except (TypeError, ValueError, OverflowError):
+        raise ParaTranzError("invalid ParaTranz timestamp") from None
+
+
+def _modified(file: dict) -> str:
+    return max(_timestamp(file.get("modifiedAt")), _timestamp(file.get("updatedAt")))
+
+
+def paratranz_status(client: ParaTranzClient, project_id: int, *, compare_feed=None) -> dict:
+    project = _project(project_id)
+    info = client.get(project)
+    if not isinstance(info, dict) or info.get("id") != project_id:
+        raise ParaTranzError("invalid ParaTranz project response")
+    records = []
+    for file in _files(client, project):
+        counts = {name: file.get(name) for name in _COUNTS}
+        if any(type(value) is not int or value < 0 for value in counts.values()):
+            raise ParaTranzError("invalid ParaTranz file counters")
+        records.append({"name": file["name"], "id": file["id"], "updated_at": _modified(file), **counts})
+    records.sort(key=lambda file: (file["name"], file["id"]))
+    progress = {key: sum(file[key] for file in records) for key in _COUNTS}
+    progress["percent"] = round(100 * progress["translated"] / progress["total"], 1) if progress["total"] else 0.0
+    result = {
+        "paratranz_project_id": project_id,
+        "paratranz_fingerprint": hashlib.sha256(_json_bytes(records)).hexdigest(),
+        "paratranz_updated_at": max((file["updated_at"] for file in records), default="") or None,
+        "progress": progress,
+    }
+    if compare_feed is not None:
+        feed = client.feed(compare_feed)
+        if feed is not None and not isinstance(feed, dict):
+            raise ParaTranzError("invalid locale update feed")
+        result["changed"] = feed is None or feed.get("paratranz_fingerprint") != result["paratranz_fingerprint"]
+    return result
+
+
+def _artifact(client: ParaTranzClient, project: str, *, deadline=None) -> str:
+    path = f"{project}/artifacts"
+    response = client.get(path, missing=True, deadline=deadline)
+    if response is None or response == {}:
+        return ""
+    latest = ""
+    page = 1
+    last_page = None
+    while True:
+        if isinstance(response, dict) and "results" in response:
+            entries = response["results"]
+            page_count = response.get("pageCount", 1)
+            if (type(page_count) is not int or page_count < 0 or response.get("page", page) != page
+                    or (page_count < page and (page != 1 or entries))):
+                raise ParaTranzError("invalid ParaTranz export pagination")
+        elif page == 1:
+            entries = [response] if isinstance(response, dict) else response
+            page_count = 1
+        else:
+            raise ParaTranzError("invalid ParaTranz export page")
+        if not isinstance(entries, list) or any(
+            not isinstance(item, dict) or not item.get("createdAt") for item in entries
+        ):
+            raise ParaTranzError("invalid ParaTranz export result")
+        latest = max(latest, max((_timestamp(item["createdAt"]) for item in entries), default=""))
+        if last_page is None:
+            last_page = page_count
+        if page >= last_page:
+            return latest
+        page += 1
+        response = client.get(f"{path}?page={page}", deadline=deadline)
+
+
+def _download_artifact(client, project, trigger_export, poll_interval, poll_timeout):
+    previous = _artifact(client, project)
+    if trigger_export:
+        latest_file = max((_modified(file) for file in _files(client, project)), default="")
+        if not previous or previous < latest_file:
+            client.request(f"{project}/artifacts", method="POST")
+            deadline = time.monotonic() + poll_timeout
+            while True:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise ParaTranzError("timed out waiting for a new ParaTranz export")
+                current = _artifact(client, project, deadline=deadline)
+                if current > previous and current >= latest_file:
+                    previous = current
+                    break
+                client._sleep(min(poll_interval, max(0, deadline - time.monotonic())))
+    if not previous:
+        raise ParaTranzError("no ParaTranz export available; use --trigger-export or --mode files")
+    return client.request(f"{project}/artifacts/download")
+
+
+def _stage_rows(staged, name, data):
+    path = staged / _route(name)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+
+
+def _stage_archive(staged: Path, data: bytes) -> dict[str, tuple]:
+    dates = {}
+    seen = set()
+    try:
+        with ZipFile(BytesIO(data)) as archive:
+            for entry in archive.infolist():
+                path = _route(entry.orig_filename.removesuffix("/"))
+                if entry.is_dir() or path.parts[0] != "utf8" or len(path.parts) < 2 or path.suffix != ".json":
+                    continue
+                name = _archive_name(path.relative_to("utf8").as_posix())
+                if name.casefold() in seen:
+                    raise ParaTranzError(f"duplicate ParaTranz ZIP route: {name}")
+                seen.add(name.casefold())
+                dates[name] = entry.date_time
+                _stage_rows(staged, name, archive.read(entry))
+    except (BadZipFile, RuntimeError, NotImplementedError):
+        raise ParaTranzError("invalid ParaTranz ZIP archive") from None
+    return dates
+
+
+def _archive_name(name):
+    # The API appends .json to the source filename, including uploaded exchange parts.
+    if name.endswith(".json.json") and _shard_info(name.removesuffix(".json")):
+        return name.removesuffix(".json")
+    return name
+
+
+def _translation_name(name):
+    return _archive_name(_route(name).as_posix() + ".json")
+
+
+def _stage_files(client, project, staged):
+    dates = {}
+    seen = set()
+    for file in _files(client, project):
+        name = _translation_name(file["name"])
+        if name.casefold() in seen:
+            raise ParaTranzError(f"duplicate ParaTranz file route: {name}")
+        seen.add(name.casefold())
+        dates[name] = _modified(file)
+        rows = client.get(f"{project}/files/{file['id']}/translation")
+        if isinstance(rows, dict):
+            rows = rows.get("translation", rows.get("strings"))
+        _stage_rows(staged, name, _json_bytes(rows))
+    return dates
+
+
+def _logical_route(name):
+    shard = _shard_info(_archive_name(name))
+    return shard[0] + ".json" if shard else name
+
+
+def _complete_sets(dates: dict, file_dates=None) -> dict[str, list[str]]:
+    groups = {}
+    spellings = {}
+    for name, date in dates.items():
+        shard = _shard_info(name)
+        total, part = (shard[2], shard[1]) if shard else (1, 1)
+        if not 1 <= part <= total:
+            raise ParaTranzError(f"invalid ParaTranz shard index: {name}")
+        route = _logical_route(name)
+        if spellings.setdefault(route.casefold(), route) != route:
+            raise ParaTranzError(f"duplicate ParaTranz route spelling: {route}")
+        generations = groups.setdefault(route, {})
+        parts = generations.setdefault(total if shard else None, {})
+        if part in parts:
+            raise ParaTranzError(f"duplicate ParaTranz shard index: {name}")
+        parts[part] = name, date
+    selected = {}
+    metadata = None
+    for route, generations in sorted(groups.items()):
+        complete = [parts for total, parts in generations.items() if len(parts) == (total or 1)]
+        if not complete:
+            raise ParaTranzError(f"no complete ParaTranz shard set: {route}")
+        newest = max(min(date for _, date in parts.values()) for parts in complete)
+        candidates = [parts for parts in complete if min(date for _, date in parts.values()) == newest]
+        if len(candidates) > 1 and file_dates is not None:
+            if metadata is None:
+                metadata = file_dates()
+            ranked = [(min(metadata.get(name, "") for name, _ in parts.values()), parts)
+                      for parts in candidates]
+            if all(date for date, _ in ranked):
+                newest_modified = max(date for date, _ in ranked)
+                candidates = [parts for date, parts in ranked if date == newest_modified]
+        if len(candidates) > 1:
+            raise ParaTranzError(f"ambiguous latest ParaTranz shard set: {route}")
+        parts = candidates[0]
+        selected[route] = [parts[part][0] for part in sorted(parts)]
+    return selected
+
+
+def _prepare_routes(staged, payload, selected, *, restore_shards):
+    for route, names in selected.items():
+        identities = set()
+        combined = []
+        for name in names:
+            rows = _load_array(staged / name, name, normalize_unknown=True)
+            for row in rows:
+                identity = row["key"], row["original"]
+                if identity in identities:
+                    raise ParaTranzError(f"duplicate ParaTranz row identity: {route}")
+                identities.add(identity)
+            if restore_shards:
+                combined.extend(rows)
+            else:
+                _stage_rows(payload, name, _json_bytes(rows))
+        if restore_shards:
+            _stage_rows(payload, route, _json_bytes(combined))
+
+
+def _publish_routes(payload: Path, output_dir: Path) -> int:
+    transaction = output_dir.parent / f".{output_dir.name}.paratranz-publish"
+    previous = transaction / "previous"
+    try:
+        transaction.mkdir()
+    except FileExistsError:
+        raise ParaTranzError(f"ParaTranz output has an active or interrupted publication: {transaction}") from None
+    try:
+        if output_dir.is_symlink() or (output_dir.exists() and not output_dir.is_dir()):
+            raise ParaTranzError("ParaTranz output must be a directory")
+        if not output_dir.exists():
+            payload.replace(output_dir)
+            return 0
+
+        next_output = payload.parent / "next"
+        shutil.copytree(output_dir, next_output, symlinks=True)
+        incoming = {p.relative_to(payload).as_posix(): p for p in payload.rglob("*.json") if p.is_file()}
+        routes = {_logical_route(name).casefold() for name in incoming}
+        stale = 0
+        for old in next_output.rglob("*.json"):
+            name = old.relative_to(next_output).as_posix()
+            if ((old.is_file() or old.is_symlink()) and name not in incoming
+                    and _logical_route(name).casefold() in routes):
+                old.unlink()
+                stale += 1
+        for name, source in incoming.items():
+            target = _path_under(next_output, name, "ParaTranz output path")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            source.replace(target)
+
+        # Publishing the complete tree avoids exposing a mixture of shard generations.
+        output_dir.replace(previous)
+        try:
+            next_output.replace(output_dir)
+        except BaseException:
+            previous.replace(output_dir)
+            raise
+        shutil.rmtree(previous)
+        return stale
+    finally:
+        if not previous.exists():
+            transaction.rmdir()
+
+
+def pull_paratranz(client: ParaTranzClient, project_id: int, output_dir: Path, *,
+                  mode="artifacts", trigger_export=False, restore_shards=False,
+                  manifest=None, baseline_root=None, poll_interval=3, poll_timeout=180) -> dict:
+    project = _project(project_id)
+    if mode not in {"artifacts", "files"} or (mode == "files" and trigger_export):
+        raise ParaTranzError("--trigger-export requires --mode artifacts")
+    if (manifest is None) != (baseline_root is None) or (manifest is not None and not restore_shards):
+        raise ParaTranzError("--manifest and --baseline-root must be used together with --restore-shards")
+    if baseline_root is not None and (
+        output_dir.resolve().is_relative_to(baseline_root.resolve())
+        or baseline_root.resolve().is_relative_to(output_dir.resolve())
+    ):
+        raise ParaTranzError("ParaTranz output overlaps the restoration baseline")
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="paratranz-pull-", dir=output_dir.parent) as directory:
+        temporary = Path(directory)
+        downloaded = temporary / "download"
+        if mode == "files":
+            dates = _stage_files(client, project, downloaded)
+        else:
+            data = _download_artifact(client, project, trigger_export, poll_interval, poll_timeout)
+            dates = _stage_archive(downloaded, data)
+        if not dates:
+            raise ParaTranzError("ParaTranz download has no UTF-8 translation JSON files")
+        def file_dates():
+            return {_translation_name(file["name"]): _modified(file) for file in _files(client, project)}
+
+        selected = _complete_sets(dates, file_dates if mode == "artifacts" else None)
+        payload = temporary / "payload"
+        if manifest is not None:
+            parts = temporary / "parts"
+            _prepare_routes(downloaded, parts, selected, restore_shards=False)
+            restore_paratranz_shards(parts, manifest, baseline_root, payload, lossless=True)
+        else:
+            _prepare_routes(downloaded, payload, selected, restore_shards=restore_shards)
+        stale = _publish_routes(payload, output_dir)
+    return {"mode": mode, "routes": len(selected), "removed_stale_files": stale}
+
+
+def _multipart(path: PurePosixPath, data: bytes, *, new_file: bool) -> tuple[bytes, str]:
+    boundary = uuid4().hex
+    delimiter = f"--{boundary}\r\n"
+    prefix = ""
+    if new_file and path.parent.parts:
+        prefix = f'{delimiter}Content-Disposition: form-data; name="path"\r\n\r\n{path.parent}/\r\n'
+    header = f'{delimiter}Content-Disposition: form-data; name="file"; filename="{path.name}"\r\n'
+    content = (prefix + header + "Content-Type: application/octet-stream\r\n\r\n").encode("utf-8")
+    return content + data + f"\r\n--{boundary}--\r\n".encode("ascii"), f"multipart/form-data; boundary={boundary}"
+
+
+def push_paratranz(client: ParaTranzClient, project_id: int, input_dir: Path, *,
+                  mode="source", apply=False) -> dict:
+    if mode not in {"source", "translation"}:
+        raise ParaTranzError("invalid ParaTranz upload mode")
+    if not input_dir.is_dir():
+        raise ParaTranzError("missing ParaTranz upload input directory")
+    project = _project(project_id)
+    existing = {}
+    for file in _files(client, project):
+        name = _route(file["name"]).as_posix()
+        if name in existing:
+            raise ParaTranzError(f"ambiguous ParaTranz upload route: {name}")
+        existing[name] = file["id"]
+    plan = []
+    for source in sorted(input_dir.rglob("*")):
+        if not source.is_file() or source.suffix.lower() not in {".json", ".csv"}:
+            continue
+        path = _route(source.relative_to(input_dir).as_posix())
+        _path_under(input_dir, path.as_posix(), "ParaTranz upload path")
+        file_id = existing.get(path.as_posix())
+        if file_id is None and path.suffix == ".json":
+            file_id = existing.get(path.with_suffix("").as_posix())
+        endpoint = f"{project}/files"
+        if file_id is not None:
+            endpoint += f"/{file_id}"
+            if mode == "translation":
+                endpoint += "/translation"
+        plan.append({"file": path.as_posix(), "operation": "create" if file_id is None else "update",
+                     "method": "POST", "endpoint": endpoint})
+    if not plan:
+        raise ParaTranzError("no ParaTranz upload files found")
+    if apply:
+        for item in plan:
+            path = PurePosixPath(item["file"])
+            try:
+                data = (input_dir / path).read_bytes()
+                body, content_type = _multipart(path, data, new_file=item["operation"] == "create")
+                response = client.request(item["endpoint"], method="POST", body=body, content_type=content_type)
+                if not response:
+                    raise ParaTranzError("ParaTranz upload returned no result")
+                result = _decode_json(response, "ParaTranz upload")
+                if not isinstance(result, dict):
+                    raise ParaTranzError("invalid ParaTranz upload result")
+                remote = result.get("file")
+                if not (isinstance(remote, dict) and type(remote.get("id")) is int and remote["id"] > 0):
+                    allowed = ("hashMatched", "unchanged") if item["operation"] == "update" else ()
+                    if result.get("status") not in allowed:
+                        raise ParaTranzError("ParaTranz upload did not create or update a file")
+                item["ok"] = True
+            except (OSError, ParaTranzError) as exc:
+                item["ok"] = False
+                item["error"] = str(exc)
+    return {"applied": apply, "mode": mode, "files": plan}
+
+
+def add_paratranz_commands(subparsers) -> None:
+    status = subparsers.add_parser("paratranz-status", help="report the ParaTranz project fingerprint and progress")
+    status.add_argument("--compare-feed", help="existing locale-update.json URL or local path")
+    status.add_argument("--json-out", type=Path)
+    pull = subparsers.add_parser("pull-paratranz", help="download and stage ParaTranz translations")
+    pull.add_argument("--output-dir", type=Path, required=True)
+    pull.add_argument("--mode", choices=("artifacts", "files"), default="artifacts")
+    pull.add_argument("--trigger-export", action="store_true")
+    pull.add_argument("--restore-shards", action="store_true")
+    pull.add_argument("--manifest", type=Path, help="exchange manifest for baseline-backed shard restoration")
+    pull.add_argument("--baseline-root", type=Path, help="canonical baseline for exchange manifest restoration")
+    pull.add_argument("--report-out", type=Path)
+    push = subparsers.add_parser("push-paratranz", help="plan or apply a ParaTranz file upload")
+    push.add_argument("--input-dir", type=Path, required=True)
+    push.add_argument("--mode", choices=("source", "translation"), default="source")
+    push.add_argument("--apply", action="store_true", help="upload files; default prints the plan only")
+    for parser in (status, pull, push):
+        parser.add_argument("--project-id", required=True, type=int)
+        parser.add_argument("--token-env", default="PARATRANZ_TOKEN", help="name of the token environment variable")
+        parser.set_defaults(run_paratranz=_run_paratranz)
+
+
+def _run_paratranz(args: argparse.Namespace) -> int:
+    client = ParaTranzClient(token_env=args.token_env)
+    output = None
+    if args.command == "paratranz-status":
+        result = paratranz_status(client, args.project_id, compare_feed=args.compare_feed)
+        output = args.json_out
+    elif args.command == "pull-paratranz":
+        result = pull_paratranz(client, args.project_id, args.output_dir, mode=args.mode,
+                               trigger_export=args.trigger_export, restore_shards=args.restore_shards,
+                               manifest=args.manifest, baseline_root=args.baseline_root)
+        output = args.report_out
+    else:
+        result = push_paratranz(client, args.project_id, args.input_dir, mode=args.mode, apply=args.apply)
+    if output is not None:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(_json_bytes(result))
+    print(json.dumps(result, ensure_ascii=True, indent=2))
+    return 1 if args.command == "push-paratranz" and any(
+        item.get("ok") is False for item in result["files"]
+    ) else 0

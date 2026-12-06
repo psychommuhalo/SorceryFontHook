@@ -1,0 +1,299 @@
+// sorcery-paratranz-review:module=51-ui-writeback
+(function (root) {
+  'use strict';
+  const namespace = root.SorceryParaTranz || (root.SorceryParaTranz = {});
+  const DRAFTS_KEY = 'sorcery-paratranz-writeback-drafts';
+  const markup = `<div data-writeback-actions hidden>
+    <button type="button" data-action="writeback-preview" disabled>预览写回</button>
+  </div><div class="pt-writeback-dialog" data-field="writeback-dialog" hidden>
+    <section role="dialog" aria-modal="true" aria-label="写回确认">
+      <header>确认写回 <button type="button" data-action="writeback-close" aria-label="关闭">×</button></header>
+      <div data-field="writeback-status" role="status"></div>
+      <div data-field="writeback-assignments" hidden></div>
+      <div data-field="writeback-preview"></div>
+      <button type="button" data-action="writeback-apply" disabled>确认</button>
+    </section>
+  </div>`;
+
+  const modeFor = sentence => sentence?.kind === 'template' ? 'template' : 'complete';
+  const translationOf = row => String(row?.translation ?? row?.translated ?? '');
+  const targetOf = update => String(update?.translation ?? update?.value ?? '');
+  const idOf = update => Number(namespace.core.rowIdentity(update?.row).id || update?.id);
+
+  async function writebackUpdates(api, updates, session, onSaved) {
+    const ids = updates.map(idOf);
+    if (ids.some(id => !Number.isSafeInteger(id) || id <= 0) || new Set(ids).size !== ids.length) {
+      throw new Error('写回需要唯一的有效词条 ID');
+    }
+    if (updates.some(update => Number(update.row?.stage) === 5)) throw new Error('词条已审核，未提交译文。');
+    const outcomes = [];
+    for (let start = 0; start < updates.length; start += 3) {
+      const batch = updates.slice(start, start + 3);
+      const results = await Promise.allSettled(batch.map(async (update, offset) => {
+        const id = ids[start + offset];
+        const baseline = update.baseline ?? translationOf(update.row);
+        const result = await api.saveStringAsCurrentUser({ id, baseline }, targetOf(update), session);
+        if (!result?.writebackReceipt?.accountName) {
+          throw Object.assign(new Error('服务器未确认修改账号，请刷新核对结果。'), { uncertain: true });
+        }
+        return result;
+      }));
+      for (const [offset, result] of results.entries()) {
+        const update = batch[offset];
+        outcomes.push({ update, ...result });
+        if (result.status === 'fulfilled') onSaved?.(update, result.value);
+      }
+      if (results.some(result => result.status === 'rejected')) {
+        for (const update of updates.slice(start + batch.length)) outcomes.push({ update, status: 'skipped' });
+        break;
+      }
+    }
+    return outcomes;
+  }
+
+  function fillTargetMatches(target, editor, core = namespace.core) {
+    if (!target || !editor) return false;
+    if (target === editor) return true;
+    const a = core.rowIdentity(target);
+    const b = core.rowIdentity(editor);
+    const file = row => String(row.fileId ?? row.file_id ?? row.__fileId ?? row.file?.id ?? '');
+    if (a.id && b.id && a.id !== b.id) return false;
+    if (a.key && b.key && a.key !== b.key) return false;
+    if (a.original && b.original && a.original.trim() !== b.original.trim()) return false;
+    if (file(target) && file(editor) && file(target) !== file(editor)) return false;
+    if (a.index !== null && b.index !== null && a.index !== b.index) return false;
+    if (a.id && b.id) return true;
+    return Boolean(a.key && b.key && a.original && b.original
+      && (a.index === null || b.index !== null || file(target) && file(target) === file(editor)));
+  }
+
+  function mount({ host, window: win, document: doc, deps, settings, readOnly,
+    currentRow, resolveUpdateRow, baselineForRow, onSaved, afterSave, onEditorMode }) {
+    const { core, sentences, site, api, writeback, owner, assignmentUi } = deps;
+    const field = name => host.querySelector(`[data-field="${name}"]`);
+    const action = name => host.querySelector(`[data-action="${name}"]`);
+    const editor = field('translation');
+    const actions = host.querySelector('[data-writeback-actions]');
+    const preview = action('writeback-preview');
+    const apply = action('writeback-apply');
+    const dialog = field('writeback-dialog');
+    const details = field('writeback-preview');
+    const assignmentHost = field('writeback-assignments');
+    const status = field('writeback-status');
+    const project = '14173';
+    const storage = namespace.uiSettings.storage;
+    let sentence = null;
+    let complete = '';
+    let draft = null;
+    let plan = null;
+    let cards = null;
+    let confirmed = [];
+    let composing = false;
+    let submitting = false;
+    let editable = false;
+    let destroyed = false;
+    let applied = null;
+    let draftTimer = null;
+
+    const setStatus = (message, state = '') => {
+      if (status) { status.textContent = message; status.dataset.state = state; }
+    };
+    const hide = () => {
+      if (dialog) dialog.hidden = true;
+      cards?.destroy();
+      cards = null;
+      confirmed = [];
+      plan = null;
+    };
+    const destroy = () => { destroyed = true; win.clearTimeout?.(draftTimer); hide(); };
+    const scopedDrafts = () => storage.get(DRAFTS_KEY, {}) || {};
+    const identity = row => {
+      const { route, index, key, id, original } = core.rowIdentity(row);
+      return core.compositeKey(route, index, key, /^\d+$/.test(id) ? id : '', original.replace(/\r\n?/g, '\n').trim());
+    };
+
+    function applyDraft(retry = true) {
+      if (destroyed || readOnly || !settings.reverseMappingEnabled || settings.writebackSubmitMode !== 'draft') return;
+      const row = currentRow();
+      if (!row || Number(row.stage) === 5 || applied === row) return;
+      const entry = scopedDrafts()[project]?.[identity(row)];
+      if (typeof entry?.translation !== 'string') return;
+      const native = site.currentEditorRow?.(doc) || site.currentEditorState?.(doc);
+      if (!native?.control || !fillTargetMatches(row, native, core) || resolveUpdateRow(native) !== row) {
+        if (retry && draftTimer === null) draftTimer = win.setTimeout?.(() => {
+          draftTimer = null;
+          applyDraft(false);
+        }, 40) ?? null;
+        return;
+      }
+      if (translationOf(native) !== entry.translation && translationOf(native) !== entry.current) return;
+      applied = row;
+      if (translationOf(native) === entry.translation) return;
+      native.control.value = entry.translation;
+      native.control.dispatchEvent(new win.Event('input', { bubbles: true }));
+    }
+
+    function show(nextSentence, chinese) {
+      const previous = sentence;
+      if (previous !== nextSentence || complete !== chinese) {
+        const sameOwner = previous && nextSentence && core.sameRow(previous.row, nextSentence.row);
+        if (!sameOwner || !composing) { draft = null; composing = false; }
+        sentence = nextSentence;
+        complete = chinese;
+        if (!submitting) hide();
+      }
+      const enabled = Boolean(!readOnly && settings.reverseMappingEnabled && sentence && sentence.kind !== 'fallback');
+      const rows = sentence?.rows || [];
+      editable = Boolean(enabled && (sentence.kind !== 'template' || !owner?.rootTemplate
+        || owner.rootTemplate(sentence, rows).available || writeback?.exactLeafGroupAvailable?.(sentence, rows)));
+      if (actions) actions.hidden = !editable;
+      if (editor) {
+        editor.dataset.writebackEditor = String(editable);
+        editor.setAttribute('contenteditable', String(editable));
+        editor.setAttribute('aria-readonly', String(!editable));
+        if (editable && !composing && editor.textContent !== (draft ?? complete)) editor.textContent = draft ?? complete;
+      }
+      if (preview) preview.disabled = !editable || composing || !(draft ?? complete).trim();
+      onEditorMode?.(editable);
+    }
+
+    function readInput() {
+      return String(editor?.innerText ?? editor?.textContent ?? '').replace(/\r\n?/g, '\n');
+    }
+
+    function compute(assignments = []) {
+      const rows = sentence?.rows || [];
+      const result = writeback.reverseMapInput(sentence, rows, draft ?? complete, modeFor(sentence), {
+        assignmentMode: 'compatible', ...(assignments.length ? { assignments } : {}),
+      });
+      const pending = (result?.updates || []).filter(update => translationOf(update.row) !== targetOf(update));
+      const updates = pending.map(update => {
+        const row = resolveUpdateRow(update.row);
+        return row ? { ...update, row, baseline: baselineForRow(row) } : null;
+      });
+      return { result, updates: updates.filter(Boolean), missing: updates.includes(null) };
+    }
+
+    function refreshPlan() {
+      const assignments = cards?.valid ? cards.getAssignments() : [];
+      const scopes = new Set(assignments.map(item => item.parentPath || ''));
+      const accepted = [...confirmed.filter(item => !scopes.has(item.parentPath || '')), ...assignments];
+      try {
+        plan = compute(accepted);
+      } catch (error) {
+        if (apply) apply.disabled = true;
+        setStatus(error?.message || '无法生成写回计划', 'error');
+        return;
+      }
+      const { result, updates, missing } = plan;
+      const blocked = missing || updates.some(update => Number(update.row.stage) === 5);
+      const diagnostics = result?.diagnostics || [];
+      const choices = result?.assignmentChoices || [];
+      if (apply) apply.disabled = submitting || !result?.ok || !updates.length || blocked || diagnostics.length > 0;
+      details?.replaceChildren();
+      const display = writeback.previewPlan?.({ updates }) || [];
+      for (const item of display) {
+        if (!item.changed) continue;
+        const card = doc.createElement('article');
+        card.textContent = `${item.source}\n${item.current} → ${item.next}`;
+        details?.appendChild(card);
+      }
+      const diagnostic = diagnostics.map((item, index) => item.summary || writeback.templateDiagnostic?.(item, index)).filter(Boolean).join('；');
+      setStatus(blocked ? (missing ? '词条身份已变化，请重新预览。' : '词条已审核')
+        : diagnostic || (updates.length ? '' : '没有需要写回的修改。'), blocked || diagnostics.length ? 'error' : '');
+      if (!result?.ok && choices.length && !blocked && assignmentUi?.mountPreselectionCards) {
+        const key = core.compositeKey(...choices.map(item => `${item.parentPath || ''}:${item.groupIndex ?? ''}`));
+        if (assignments.length && cards?.choiceKey !== key) confirmed = accepted;
+        if (!cards || cards.choiceKey !== key) {
+          cards?.destroy();
+          if (assignmentHost) assignmentHost.hidden = false;
+          cards = assignmentUi.mountPreselectionCards(assignmentHost, choices, { document: doc, onChange: refreshPlan });
+          cards.choiceKey = key;
+        }
+      } else if (result?.ok && assignments.length) confirmed = accepted;
+    }
+
+    function editorChanged() {
+      if (composing || !editable || destroyed) return;
+      draft = readInput();
+      hide();
+      preview.disabled = !draft.trim();
+    }
+
+    editor?.addEventListener('compositionstart', () => {
+      if (!editable) return;
+      composing = true;
+      hide();
+      if (preview) preview.disabled = true;
+    });
+    editor?.addEventListener('compositionend', () => { composing = false; editorChanged(); });
+    editor?.addEventListener('input', event => { if (!event.isComposing) editorChanged(); });
+    preview?.addEventListener('click', () => {
+      if (!editable || composing || submitting || destroyed) return;
+      hide();
+      dialog.hidden = false;
+      if (assignmentHost) assignmentHost.hidden = true;
+      refreshPlan();
+      apply?.focus?.();
+    });
+    action('writeback-close')?.addEventListener('click', hide);
+    dialog?.addEventListener('keydown', event => { if (event.key === 'Escape') hide(); });
+    apply?.addEventListener('click', async () => {
+      if (!editable || !plan || apply.disabled || submitting || destroyed) return;
+      refreshPlan();
+      if (!plan || apply.disabled) return;
+      const updates = plan.updates;
+      if (settings.writebackSubmitMode === 'draft') {
+        const store = scopedDrafts();
+        const entries = { ...store[project] };
+        for (const { row, ...update } of updates) {
+          const key = identity(row);
+          entries[key] = { identity: key, current: translationOf(row), translation: targetOf(update), savedAt: Date.now() };
+        }
+        storage.set(DRAFTS_KEY, { ...store, [project]: entries });
+        hide();
+        applied = null;
+        applyDraft();
+        return;
+      }
+      submitting = true;
+      apply.disabled = true;
+      setStatus('正在提交译文…');
+      const account = site.currentUserIdentity?.(doc);
+      const session = {
+        requestAsCurrentUser: site.requestAsCurrentUser,
+        currentUserIdentity() {
+          const current = site.currentUserIdentity?.(doc);
+          return account?.id != null && String(current?.id) === String(account.id) ? current : null;
+        },
+      };
+      try {
+        const outcomes = await writebackUpdates(api, updates, session, onSaved);
+        if (destroyed) return;
+        afterSave();
+        const failures = outcomes.filter(item => item.status !== 'fulfilled');
+        details?.replaceChildren();
+        for (const [index, item] of outcomes.entries()) {
+          const line = doc.createElement('p');
+          const label = item.status === 'fulfilled' ? `已由 ${item.value.writebackReceipt.accountName} 更新`
+            : item.status === 'skipped' ? '未提交' : item.reason?.message || '提交失败';
+          line.textContent = `词条 ${index + 1}：${label}`;
+          details?.appendChild(line);
+        }
+        setStatus(failures.length ? '部分词条尚未提交，请检查结果。' : '译文已更新。', failures.length ? 'error' : 'done');
+      } catch (error) {
+        if (!destroyed) setStatus(error?.message || '写回失败。', 'error');
+      } finally {
+        submitting = false;
+        plan = null;
+      }
+    });
+
+    return { show, hide, destroy, applyDraft, get editable() { return editable; },
+      selectionChanged() { applied = null; if (!submitting) hide(); applyDraft(); } };
+  }
+
+  const api = { DRAFTS_KEY, markup, mount, fillTargetMatches, writebackUpdates };
+  namespace.uiWriteback = api;
+  if (typeof module === 'object' && module.exports) module.exports = api;
+})(typeof unsafeWindow !== 'undefined' ? unsafeWindow : (typeof window !== 'undefined' ? window : globalThis));

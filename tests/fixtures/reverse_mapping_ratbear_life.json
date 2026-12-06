@@ -1,0 +1,305 @@
+{
+  "provenance": "Localization/Sorcery2/FightScenes/ratbear_extract.csv.json; isolated numeric identities",
+  "rows": [
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.__template__",
+      "original": "⟦TheMonster:01⟧ ⟦IsFightingForIts:02⟧ ⟦Charges:03⟧, and ⟦Leaps:04⟧, ⟦AndYouScrambleTo:05⟧",
+      "translation": "⟦TheMonster:01⟧ ⟦IsFightingForIts:02⟧ ⟦Charges:03⟧, and ⟦Leaps:04⟧, ⟦AndYouScrambleTo:05⟧",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and leaps, and you scramble to avoid the blow.\n空值例句：[The monster]  charges, and leaps, and you scramble to avoid the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it|∅} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {∅|gnashing} teeth and {slashing|∅} claws and {lashing|whipping|slicing|∅} tail!|∅}}\n包含叶子：\n⟦TheMonster:01⟧ = [The monster]\n⟦IsFightingForIts:02⟧ = {is {fighting for its life|desperate}{ -|:} it|∅}\n⟦Charges:03⟧ = {charges|rushes forward}\n⟦Leaps:04⟧ = {leaps|bounds|jumps|squeals}\n⟦AndYouScrambleTo:05⟧ = {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {∅|gnashing} teeth and {slashing|∅} claws and {lashing|whipping|slicing|∅} tail!|∅}}",
+      "id": 900,
+      "fileId": 78,
+      "rowIndex": 0
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.__template__",
+      "original": "is ⟦FightingForItsLife:01⟧⟦Value:02⟧ it",
+      "translation": "is ⟦FightingForItsLife:01⟧⟦Value:02⟧ it",
+      "stage": 0,
+      "context": "例句：is fighting for its life - it\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it|∅} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {∅|gnashing} teeth and {slashing|∅} claws and {lashing|whipping|slicing|∅} tail!|∅}}\n包含叶子：\n⟦FightingForItsLife:01⟧ = {fighting for its life|desperate}\n⟦Value:02⟧ = { -|:}",
+      "id": 901,
+      "fileId": 78,
+      "rowIndex": 1
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.1.cycle.0",
+      "original": "fighting for its life",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is 【fighting for its life】 - it charges, and leaps, and you scramble to avoid the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦FightingForItsLife:01⟧",
+      "id": 902,
+      "fileId": 78,
+      "rowIndex": 2
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.1.cycle.1",
+      "original": "desperate",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is 【desperate】 - it charges, and leaps, and you scramble to avoid the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦FightingForItsLife:01⟧",
+      "id": 903,
+      "fileId": 78,
+      "rowIndex": 3
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.2.cycle.0",
+      "original": " -",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life【 -】 it charges, and leaps, and you scramble to avoid the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦Value:02⟧",
+      "id": 904,
+      "fileId": 78,
+      "rowIndex": 4
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.then.2.cycle.1",
+      "original": ":",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life【:】 it charges, and leaps, and you scramble to avoid the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦Value:02⟧",
+      "id": 905,
+      "fileId": 78,
+      "rowIndex": 5
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0",
+      "original": "charges",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it 【charges】, and leaps, and you scramble to avoid the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦Charges:03⟧",
+      "id": 906,
+      "fileId": 78,
+      "rowIndex": 6
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.1",
+      "original": "rushes forward",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it 【rushes forward】, and leaps, and you scramble to avoid the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦Charges:03⟧",
+      "id": 907,
+      "fileId": 78,
+      "rowIndex": 7
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.0",
+      "original": "leaps",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and 【leaps】, and you scramble to avoid the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦Leaps:04⟧",
+      "id": 908,
+      "fileId": 78,
+      "rowIndex": 8
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.1",
+      "original": "bounds",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and 【bounds】, and you scramble to avoid the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦Leaps:04⟧",
+      "id": 909,
+      "fileId": 78,
+      "rowIndex": 9
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.2",
+      "original": "jumps",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and 【jumps】, and you scramble to avoid the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦Leaps:04⟧",
+      "id": 910,
+      "fileId": 78,
+      "rowIndex": 10
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.cycle.3",
+      "original": "squeals",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and 【squeals】, and you scramble to avoid the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦Leaps:04⟧",
+      "id": 911,
+      "fileId": 78,
+      "rowIndex": 11
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.__template__",
+      "original": "⟦AndYouScrambleTo:01⟧.",
+      "translation": "⟦AndYouScrambleTo:01⟧.",
+      "stage": 0,
+      "context": "例句：and you scramble to avoid the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it|∅} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {∅|gnashing} teeth and {slashing|∅} claws and {lashing|whipping|slicing|∅} tail!|∅}}\n包含叶子：\n⟦AndYouScrambleTo:01⟧ = {and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}",
+      "id": 912,
+      "fileId": 78,
+      "rowIndex": 12
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.__template__",
+      "original": "and you ⟦Scramble:01⟧ to ⟦Avoid:02⟧ the blow",
+      "translation": "and you ⟦Scramble:01⟧ to ⟦Avoid:02⟧ the blow",
+      "stage": 0,
+      "context": "例句：and you scramble to avoid the blow\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it|∅} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {∅|gnashing} teeth and {slashing|∅} claws and {lashing|whipping|slicing|∅} tail!|∅}}\n包含叶子：\n⟦Scramble:01⟧ = {scramble|rush}\n⟦Avoid:02⟧ = {avoid|escape}",
+      "id": 913,
+      "fileId": 78,
+      "rowIndex": 13
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.1.cycle.0",
+      "original": "scramble",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and leaps, and you 【scramble】 to avoid the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦Scramble:01⟧",
+      "id": 914,
+      "fileId": 78,
+      "rowIndex": 14
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.1.cycle.1",
+      "original": "rush",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and leaps, and you 【rush】 to avoid the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦Scramble:01⟧",
+      "id": 915,
+      "fileId": 78,
+      "rowIndex": 15
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.3.cycle.0",
+      "original": "avoid",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and leaps, and you scramble to 【avoid】 the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦Avoid:02⟧",
+      "id": 916,
+      "fileId": 78,
+      "rowIndex": 16
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.then.3.cycle.1",
+      "original": "escape",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and leaps, and you scramble to 【escape】 the blow.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦Avoid:02⟧",
+      "id": 917,
+      "fileId": 78,
+      "rowIndex": 17
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.__template__",
+      "original": "and you are only ⟦Saved:01⟧ by ⟦QuickThinking:02⟧",
+      "translation": "and you are only ⟦Saved:01⟧ by ⟦QuickThinking:02⟧",
+      "stage": 0,
+      "context": "例句：and you are only saved by quick thinking\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it|∅} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {∅|gnashing} teeth and {slashing|∅} claws and {lashing|whipping|slicing|∅} tail!|∅}}\n包含叶子：\n⟦Saved:01⟧ = {saved|spared}\n⟦QuickThinking:02⟧ = {quick thinking|a fast reaction}",
+      "id": 918,
+      "fileId": 78,
+      "rowIndex": 18
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.1.cycle.0",
+      "original": "saved",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and leaps, and you are only 【saved】 by quick thinking.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦Saved:01⟧",
+      "id": 919,
+      "fileId": 78,
+      "rowIndex": 19
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.1.cycle.1",
+      "original": "spared",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and leaps, and you are only 【spared】 by quick thinking.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦Saved:01⟧",
+      "id": 920,
+      "fileId": 78,
+      "rowIndex": 20
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.3.cycle.0",
+      "original": "quick thinking",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and leaps, and you are only saved by 【quick thinking】.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦QuickThinking:02⟧",
+      "id": 921,
+      "fileId": 78,
+      "rowIndex": 21
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.then.0.else.3.cycle.1",
+      "original": "a fast reaction",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and leaps, and you are only saved by 【a fast reaction】.\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦QuickThinking:02⟧",
+      "id": 922,
+      "fileId": 78,
+      "rowIndex": 22
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.__template__",
+      "original": "and it is on you⟦GnashingTeethAndSlashing:01⟧",
+      "translation": "and it is on you⟦GnashingTeethAndSlashing:01⟧",
+      "stage": 0,
+      "context": "例句：and it is on you, gnashing teeth and slashing claws and lashing tail!\n空值例句：and it is on you\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it|∅} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {∅|gnashing} teeth and {slashing|∅} claws and {lashing|whipping|slicing|∅} tail!|∅}}\n包含叶子：\n⟦GnashingTeethAndSlashing:01⟧ = {, {∅|gnashing} teeth and {slashing|∅} claws and {lashing|whipping|slicing|∅} tail!|∅}",
+      "id": 923,
+      "fileId": 78,
+      "rowIndex": 23
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.__template__",
+      "original": ", ⟦Gnashing:01⟧ teeth and ⟦Slashing:02⟧ claws and ⟦Lashing:03⟧ tail!",
+      "translation": ", ⟦Gnashing:01⟧ teeth and ⟦Slashing:02⟧ claws and ⟦Lashing:03⟧ tail!",
+      "stage": 0,
+      "context": "例句：, gnashing teeth and slashing claws and lashing tail!\n空值例句：,  teeth and  claws and  tail!\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it|∅} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {∅|gnashing} teeth and {slashing|∅} claws and {lashing|whipping|slicing|∅} tail!|∅}}\n包含叶子：\n⟦Gnashing:01⟧ = {∅|gnashing}\n⟦Slashing:02⟧ = {slashing|∅}\n⟦Lashing:03⟧ = {lashing|whipping|slicing|∅}",
+      "id": 924,
+      "fileId": 78,
+      "rowIndex": 24
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.1.cycle.1",
+      "original": "gnashing",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and leaps, and it is on you, 【gnashing】 teeth and slashing claws and lashing tail!\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦GnashingTeethAndSlashing:01⟧\n所属槽位：⟦Gnashing:01⟧",
+      "id": 925,
+      "fileId": 78,
+      "rowIndex": 25
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.3.cycle.0",
+      "original": "slashing",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and leaps, and it is on you, gnashing teeth and 【slashing】 claws and lashing tail!\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦GnashingTeethAndSlashing:01⟧\n所属槽位：⟦Slashing:02⟧",
+      "id": 926,
+      "fileId": 78,
+      "rowIndex": 26
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.5.cycle.0",
+      "original": "lashing",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and leaps, and it is on you, gnashing teeth and slashing claws and 【lashing】 tail!\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦GnashingTeethAndSlashing:01⟧\n所属槽位：⟦Lashing:03⟧",
+      "id": 927,
+      "fileId": 78,
+      "rowIndex": 27
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.5.cycle.1",
+      "original": "whipping",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and leaps, and it is on you, gnashing teeth and slashing claws and 【whipping】 tail!\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦GnashingTeethAndSlashing:01⟧\n所属槽位：⟦Lashing:03⟧",
+      "id": 928,
+      "fileId": 78,
+      "rowIndex": 28
+    },
+    {
+      "key": "Sorcery2.ratbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8.else.1.cycle.0.5.cycle.2",
+      "original": "slicing",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] is fighting for its life - it charges, and leaps, and it is on you, gnashing teeth and slashing claws and 【slicing】 tail!\n完整句子：[The monster] {is {fighting for its life|desperate}{ -|:} it} {charges|rushes forward}, and {leaps|bounds|jumps|squeals}, {{and you {scramble|rush} to {avoid|escape} the blow|and you are only {saved|spared} by {quick thinking|a fast reaction}}.|and it is on you{, {|gnashing} teeth and {slashing|} claws and {lashing|whipping|slicing|} tail!|}}\n所属槽位：⟦GnashingTeethAndSlashing:01⟧\n所属槽位：⟦Lashing:03⟧",
+      "id": 929,
+      "fileId": 78,
+      "rowIndex": 29
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 #include <Windows.h>
 #include <algorithm>
 #include <cstdint>
+#include <cstring>
 #include <filesystem>
 #include <limits>
 
@@ -50,6 +51,21 @@ bool is_spellbook_page_name(std::string_view resource) noexcept {
         suffix == "left-unavailable" || suffix == "right-unavailable" ||
         suffix == "left-counter" || suffix == "right-counter" ||
         suffix == "left-unavailable-counter" || suffix == "right-unavailable-counter";
+}
+
+bool is_ui_texture_name(std::string_view name) noexcept {
+    constexpr std::string_view characters{
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.-"};
+    if (name.empty() || name.ends_with('.') || name.find("..") != std::string_view::npos ||
+        name.find_first_not_of(characters) != std::string_view::npos) {
+        return false;
+    }
+    constexpr std::string_view prefix{"spellbook-"};
+    return name.size() < prefix.size() + 3 ||
+        _strnicmp(name.data(), prefix.data(), prefix.size()) != 0 ||
+        name[prefix.size()] < '0' || name[prefix.size()] > '9' ||
+        name[prefix.size() + 1] < '0' || name[prefix.size() + 1] > '9' ||
+        name[prefix.size() + 2] != '-';
 }
 
 bool is_locale_json_name(std::string_view resource) noexcept {
@@ -182,60 +198,109 @@ ResourceBytes ExternalResourceStore::load_font(std::string_view replacement) con
     return load_mapping_file(replacement, false);
 }
 
+namespace {
+ResourceBytes read_external_texture(const std::filesystem::path& root,
+                                    const std::filesystem::path& filename,
+                                    std::uint64_t max_resource_bytes) {
+    const auto path = root / filename;
+    const DWORD attributes = GetFileAttributesW(path.c_str());
+    if (attributes == INVALID_FILE_ATTRIBUTES ||
+        (attributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) != 0) {
+        return {};
+    }
+
+    std::error_code error;
+    const auto resolved_path = std::filesystem::weakly_canonical(path, error);
+    if (error || !is_contained(root, resolved_path)) return {};
+
+    UniqueHandle file(CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr,
+        OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL | FILE_FLAG_SEQUENTIAL_SCAN |
+            FILE_FLAG_OPEN_REPARSE_POINT,
+        nullptr));
+    if (file.get() == INVALID_HANDLE_VALUE) return {};
+
+    FILE_ATTRIBUTE_TAG_INFO opened_attributes{};
+    if (!GetFileInformationByHandleEx(file.get(), FileAttributeTagInfo, &opened_attributes,
+                                      sizeof(opened_attributes)) ||
+        (opened_attributes.FileAttributes &
+         (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) != 0) {
+        return {};
+    }
+
+    LARGE_INTEGER file_size{};
+    if (!GetFileSizeEx(file.get(), &file_size) || file_size.QuadPart <= 0 ||
+        static_cast<std::uint64_t>(file_size.QuadPart) > max_resource_bytes) {
+        return {};
+    }
+    const auto size = static_cast<std::size_t>(file_size.QuadPart);
+    auto bytes = std::make_shared<std::vector<std::byte>>(size);
+    std::size_t offset = 0;
+    while (offset < size) {
+        const auto remaining = size - offset;
+        const auto chunk = static_cast<DWORD>((std::min)(remaining,
+            static_cast<std::size_t>((std::numeric_limits<DWORD>::max)())));
+        DWORD bytes_read = 0;
+        if (!ReadFile(file.get(), bytes->data() + offset, chunk, &bytes_read, nullptr) ||
+            bytes_read == 0) {
+            return {};
+        }
+        offset += bytes_read;
+    }
+
+    return {std::move(bytes)};
+}
+}
+
 ResourceBytes ExternalResourceStore::load_spellbook_page(std::string_view resource) const noexcept {
     try {
         if (!config_.spellbook_root_ || !is_spellbook_page_name(resource)) return {};
 
-        const auto path = *config_.spellbook_root_ /
-            std::filesystem::path(std::string(resource) + ".ktx");
-        const DWORD attributes = GetFileAttributesW(path.c_str());
-        if (attributes == INVALID_FILE_ATTRIBUTES ||
-            (attributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) != 0) {
+        auto page = read_external_texture(*config_.spellbook_root_,
+            std::string(resource) + ".ktx", config_.max_resource_bytes_);
+        if (!page.bytes || !is_strict_spellbook_png(*page.bytes)) {
             return {};
         }
+        return page;
+    } catch (...) {
+        return {};
+    }
+}
 
-        std::error_code error;
-        const auto resolved_path = std::filesystem::weakly_canonical(path, error);
-        if (error || !is_contained(*config_.spellbook_root_, resolved_path)) return {};
+ResourceBytes ExternalResourceStore::load_ui_texture(std::string_view resource,
+                                                      std::string_view type,
+                                                      LocaleMode mode) const noexcept {
+    if (mode == LocaleMode::en || !config_.ui_textures_root_ ||
+        (type != "ktx" && type != "png") || !is_ui_texture_name(resource)) return {};
 
-        UniqueHandle file(CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr,
-            OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL | FILE_FLAG_SEQUENTIAL_SCAN |
-                FILE_FLAG_OPEN_REPARSE_POINT,
-            nullptr));
-        if (file.get() == INVALID_HANDLE_VALUE) return {};
-
-        FILE_ATTRIBUTE_TAG_INFO opened_attributes{};
-        if (!GetFileInformationByHandleEx(file.get(), FileAttributeTagInfo, &opened_attributes,
-                                          sizeof(opened_attributes)) ||
-            (opened_attributes.FileAttributes &
-             (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) != 0) {
-            return {};
-        }
-
-        LARGE_INTEGER file_size{};
-        if (!GetFileSizeEx(file.get(), &file_size) || file_size.QuadPart <= 0 ||
-            static_cast<std::uint64_t>(file_size.QuadPart) > config_.max_resource_bytes_) {
-            return {};
-        }
-        const auto size = static_cast<std::size_t>(file_size.QuadPart);
-        auto bytes = std::make_shared<std::vector<std::byte>>(size);
-        std::size_t offset = 0;
-        while (offset < size) {
-            const auto remaining = size - offset;
-            const auto chunk = static_cast<DWORD>((std::min)(remaining,
-                static_cast<std::size_t>((std::numeric_limits<DWORD>::max)())));
-            DWORD bytes_read = 0;
-            if (!ReadFile(file.get(), bytes->data() + offset, chunk, &bytes_read, nullptr) ||
-                bytes_read == 0) {
+    try {
+        const auto matches_resource = [resource](const std::string& name) {
+            return name.size() == resource.size() &&
+                _strnicmp(name.data(), resource.data(), resource.size()) == 0;
+        };
+        for (const auto& mapping : config_.mappings_) {
+            if (matches_resource(mapping.original_name) || matches_resource(mapping.replacement_name)) {
                 return {};
             }
-            offset += bytes_read;
         }
 
-        if (!is_strict_spellbook_png(std::span<const std::byte>{*bytes})) {
+        const auto& root = *config_.ui_textures_root_;
+        auto png = read_external_texture(root, std::string(resource) + ".png",
+                                         config_.max_resource_bytes_);
+        if (png.bytes) {
+            const auto header = decode_png_atlas_header(*png.bytes);
+            if (header && header->bit_depth == 8 &&
+                (header->color_type == 2 || header->color_type == 6)) return png;
             return {};
         }
-        return {std::move(bytes)};
+
+        auto ktx = read_external_texture(root, std::string(resource) + ".ktx",
+                                         config_.max_resource_bytes_);
+        constexpr std::string_view ktx1_magic{"\xABKTX 11\xBB\r\n\x1A\n"};
+        if (ktx.bytes && ktx.bytes->size() >= 64 &&
+            std::memcmp(ktx.bytes->data(), ktx1_magic.data(), ktx1_magic.size()) == 0) {
+            return ktx;
+        }
+        return {};
     } catch (...) {
         return {};
     }

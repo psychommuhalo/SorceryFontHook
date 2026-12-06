@@ -1,0 +1,203 @@
+{
+  "file": "Sorcery1/FightScenes/sightmaster-tutorial_extract.csv.json",
+  "templateAcceptance": {
+    "source": "[The monster] rushes you{ in return|∅}.{, only to skewer itself {deeply|∅} on your blade. It twists and writhes.|∅}{You scramble back as fast as possible{, bringing your shield up fast|∅}{, but you do not escape unscathed!|.}|∅}",
+    "normalizedSource": "[The monster] rushes you{ in return|}.{, only to skewer itself {deeply|} on your blade. It twists and writhes.|}{You scramble back as fast as possible{, bringing your shield up fast|}{, but you do not escape unscathed!|.}|}",
+    "templateTranslation": "⟦TheMonster:01⟧向你猛扑过来⟦InReturn:02⟧。⟦YouScrambleBackAs:04⟧⟦OnlyToSkewerItself:03⟧",
+    "translation": "怪物向你猛扑过来{也向你反击|}。{你以最快的速度向后退去{，迅速举起盾牌|}{，却还是受了伤！|。}|}{，却只让它自己{深深地|}刺在了你的剑上。它扭动着，挣扎着。|}",
+    "rows": [
+      {
+        "id": 91901,
+        "key": "monster-rush.__body_template__",
+        "original": "⟦TheMonster:01⟧ rushes you⟦InReturn:02⟧.⟦OnlyToSkewerItself:03⟧⟦YouScrambleBackAs:04⟧",
+        "translation": "⟦TheMonster:01⟧向你猛扑过来⟦InReturn:02⟧。⟦YouScrambleBackAs:04⟧⟦OnlyToSkewerItself:03⟧",
+        "stage": 3,
+        "context": "例句：[The monster] rushes you in return., only to skewer itself deeply on your blade. It twists and writhes.You scramble back as fast as possible, bringing your shield up fast, but you do not escape unscathed!\n空值例句：[The monster] rushes you.\n完整句子：[The monster] rushes you{ in return|∅}.{, only to skewer itself {deeply|∅} on your blade. It twists and writhes.|∅}{You scramble back as fast as possible{, bringing your shield up fast|∅}{, but you do not escape unscathed!|.}|∅}\n包含叶子：\n⟦TheMonster:01⟧ = [The monster]\n⟦InReturn:02⟧ = { in return|∅}\n⟦OnlyToSkewerItself:03⟧ = {, only to skewer itself {deeply|∅} on your blade. It twists and writhes.|∅}\n⟦YouScrambleBackAs:04⟧ = {You scramble back as fast as possible{, bringing your shield up fast|∅}{, but you do not escape unscathed!|.}|∅}"
+      },
+      { "id": 91902, "key": "monster-rush.0", "original": "⟦TheMonster:01⟧", "translation": "怪物", "stage": 3 },
+      { "id": 91903, "key": "monster-rush.1", "original": "⟦InReturn:02⟧", "translation": "{也向你反击|}", "stage": 3 },
+      { "id": 91904, "key": "monster-rush.2", "original": "⟦OnlyToSkewerItself:03⟧", "translation": "{，却只让它自己{深深地|}刺在了你的剑上。它扭动着，挣扎着。|}", "stage": 3 },
+      { "id": 91905, "key": "monster-rush.3", "original": "⟦YouScrambleBackAs:04⟧", "translation": "{你以最快的速度向后退去{，迅速举起盾牌|}{，却还是受了伤！|。}|}", "stage": 3 }
+    ]
+  },
+  "rows": [
+    {
+      "id": 91001,
+      "key": "sightmaster.hurry.__body_template__",
+      "original": "You ⟦Hurry:01⟧ with the Sergeant to the training ground, and he wraps the base of his staff in leather.",
+      "translation": "你与士长{快步赶往|步行至}训练场，他用皮革把木杖底端包裹起来。",
+      "stage": 0,
+      "context": "完整句子：You {hurry|walk} with the Sergeant to the training ground, and he wraps the base of his staff in leather."
+    },
+    {
+      "id": 91002,
+      "key": "sightmaster.hurry.0",
+      "original": "hurry",
+      "translation": "快步赶往",
+      "stage": 3,
+      "context": "完整句子：You {hurry|walk} with the Sergeant to the training ground, and he wraps the base of his staff in leather."
+    },
+    {
+      "id": 91003,
+      "key": "sightmaster.hurry.1",
+      "original": "walk",
+      "translation": "步行至",
+      "stage": 3,
+      "context": "完整句子：You {hurry|walk} with the Sergeant to the training ground, and he wraps the base of his staff in leather."
+    },
+    {
+      "id": 91004,
+      "key": "sightmaster.hurry.legacy_fixed",
+      "original": "with the Sergeant to the training ground, and he wraps the base of his staff in leather.",
+      "translation": "与士长一起前往训练场，他用皮革包裹木杖底端。",
+      "stage": 3,
+      "context": "完整句子：You {hurry|walk} with the Sergeant to the training ground, and he wraps the base of his staff in leather."
+    },
+
+    {
+      "id": 91011,
+      "key": "sightmaster.indicate.__body_template__",
+      "original": "You ⟦Indicate:01⟧ for him to ⟦TakeHis:02⟧ ⟦Place:03⟧.",
+      "translation": "你{示意|打手势让|比划着让|挥手让}他{站到指定|进入指定|回到指定}{位置|阵地}。",
+      "stage": 3,
+      "context": "完整句子：You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}."
+    },
+    {
+      "id": 91012,
+      "key": "sightmaster.indicate.0",
+      "original": "indicate",
+      "translation": "示意",
+      "stage": 3,
+      "context": "完整句子：You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}."
+    },
+    {
+      "id": 91013,
+      "key": "sightmaster.indicate.1",
+      "original": "motion",
+      "translation": "打手势让",
+      "stage": 3,
+      "context": "完整句子：You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}."
+    },
+    {
+      "id": 91014,
+      "key": "sightmaster.indicate.2",
+      "original": "gesture",
+      "translation": "比划着让",
+      "stage": 3,
+      "context": "完整句子：You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}."
+    },
+    {
+      "id": 91015,
+      "key": "sightmaster.indicate.3",
+      "original": "wave",
+      "translation": "挥手让",
+      "stage": 3,
+      "context": "完整句子：You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}."
+    },
+    {
+      "id": 91016,
+      "key": "sightmaster.indicate.4",
+      "original": "take his",
+      "translation": "站到指定",
+      "stage": 3,
+      "context": "完整句子：You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}."
+    },
+    {
+      "id": 91017,
+      "key": "sightmaster.indicate.5",
+      "original": "move into",
+      "translation": "进入指定",
+      "stage": 3,
+      "context": "完整句子：You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}."
+    },
+    {
+      "id": 91018,
+      "key": "sightmaster.indicate.6",
+      "original": "get back into",
+      "translation": "回到指定",
+      "stage": 3,
+      "context": "完整句子：You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}."
+    },
+    {
+      "id": 91019,
+      "key": "sightmaster.indicate.7",
+      "original": "place",
+      "translation": "位置",
+      "stage": 3,
+      "context": "完整句子：You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}."
+    },
+    {
+      "id": 91020,
+      "key": "sightmaster.indicate.8",
+      "original": "position",
+      "translation": "阵地",
+      "stage": 3,
+      "context": "完整句子：You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}."
+    },
+
+    {
+      "id": 91031,
+      "key": "sightmaster.remember.__body_template__",
+      "original": "'⟦YouSeemToRemember:01⟧,' the Sergeant says⟦Breathlessly:02⟧. '⟦Good:03⟧! Another round?'",
+      "translation": "'{看来你还记得基本功|很好，很好|你看起来犹豫不决}，'士长{气喘吁吁地说道|面带微笑|}。'{很好|太棒了|}'再来一回合？",
+      "stage": 0,
+      "context": "完整句子：'{You seem to remember the basics|Good, good|You seem uncertain},' the Sergeant says{, breathlessly| with a smile|}. '{Good|Excellent|}'! Another round?"
+    },
+    {
+      "id": 91032,
+      "key": "sightmaster.remember.0",
+      "original": "You seem to remember the basics",
+      "translation": "看来你还记得基本功",
+      "stage": 3,
+      "context": "完整句子：'{You seem to remember the basics|Good, good|You seem uncertain},' the Sergeant says{, breathlessly| with a smile|}. '{Good|Excellent|}'! Another round?"
+    },
+    {
+      "id": 91033,
+      "key": "sightmaster.remember.1",
+      "original": "Good, good",
+      "translation": "很好，很好",
+      "stage": 3,
+      "context": "完整句子：'{You seem to remember the basics|Good, good|You seem uncertain},' the Sergeant says{, breathlessly| with a smile|}. '{Good|Excellent|}'! Another round?"
+    },
+    {
+      "id": 91034,
+      "key": "sightmaster.remember.2",
+      "original": "You seem uncertain",
+      "translation": "你看起来犹豫不决",
+      "stage": 3,
+      "context": "完整句子：'{You seem to remember the basics|Good, good|You seem uncertain},' the Sergeant says{, breathlessly| with a smile|}. '{Good|Excellent|}'! Another round?"
+    },
+    {
+      "id": 91035,
+      "key": "sightmaster.remember.3",
+      "original": "breathlessly",
+      "translation": "气喘吁吁地说道",
+      "stage": 3,
+      "context": "完整句子：'{You seem to remember the basics|Good, good|You seem uncertain},' the Sergeant says{, breathlessly| with a smile|}. '{Good|Excellent|}'! Another round?"
+    },
+    {
+      "id": 91036,
+      "key": "sightmaster.remember.4",
+      "original": "with a smile",
+      "translation": "面带微笑",
+      "stage": 3,
+      "context": "完整句子：'{You seem to remember the basics|Good, good|You seem uncertain},' the Sergeant says{, breathlessly| with a smile|}. '{Good|Excellent|}'! Another round?"
+    },
+    {
+      "id": 91037,
+      "key": "sightmaster.remember.5",
+      "original": "Good",
+      "translation": "很好",
+      "stage": 3,
+      "context": "完整句子：'{You seem to remember the basics|Good, good|You seem uncertain},' the Sergeant says{, breathlessly| with a smile|}. '{Good|Excellent|}'! Another round?"
+    },
+    {
+      "id": 91038,
+      "key": "sightmaster.remember.legacy_fixed",
+      "original": "Another round?",
+      "translation": "再来一回合？",
+      "stage": 3,
+      "context": "完整句子：'{You seem to remember the basics|Good, good|You seem uncertain},' the Sergeant says{, breathlessly| with a smile|}. '{Good|Excellent|}'! Another round?"
+    }
+  ]
+}

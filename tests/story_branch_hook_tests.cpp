@@ -1,4 +1,5 @@
 #include "sfh/story_branch_hook.h"
+#include "sfh/native_json.h"
 #include "sfh/runtime_layouts.h"
 #include "test_framework.h"
 
@@ -388,8 +389,9 @@ struct Scene {
 };
 
 struct Installed {
-    Installed(std::shared_ptr<const sfh::RuntimeLayouts> layouts) : api(fake_api()), bridge(api),
-        transaction(api), hook(api, std::move(layouts), true) {
+    Installed(std::shared_ptr<const sfh::RuntimeLayouts> layouts,
+              std::filesystem::path trace_path = {}) : api(fake_api()), bridge(api),
+        transaction(api), hook(api, std::move(layouts), true, nullptr, {}, std::move(trace_path)) {
         prepared = hook.prepare(bridge, gate);
         staged = prepared && hook.stage(transaction);
         if (staged) gate.enable();
@@ -403,6 +405,73 @@ struct Installed {
 void run(Scene& scene) { invoke_evaluate(&scene.root, &scene.chunk); }
 
 } // namespace
+
+SFH_TEST(story_branch_hook_records_execution_and_deduplicates_branch_trace) {
+    reset_runtime();
+    TempDirectory temp;
+    const auto trace_path = temp.path_ / L"branch-trace.jsonl";
+    Scene scene;
+    const auto layouts = load_layouts();
+    {
+        Installed installed{layouts};
+        SFH_REQUIRE(installed.staged);
+        run(scene);
+        SFH_REQUIRE(scene.backing.text == "B。A");
+        SFH_REQUIRE(!std::filesystem::exists(trace_path));
+    }
+
+    Installed installed{layouts, trace_path};
+    SFH_REQUIRE(installed.staged);
+    scene.backing.text.clear();
+    run(scene);
+    SFH_REQUIRE(scene.backing.text == "B。A");
+    run(scene);
+
+    Object wrong{&ns_string, Kind::string, "WRONG"};
+    objects.push_back(&wrong);
+    scene.literal_b.emitted = &wrong;
+    scene.backing.text.clear();
+    run(scene);
+    SFH_REQUIRE(scene.backing.text == "AWRONG");
+    run(scene);
+
+    scene.parent_path.text = "s2/stitches/other/content";
+    scene.condition.choose_then = false;
+    scene.a.text = std::string(79, 'a') + "文";
+    scene.backing.text.clear();
+    run(scene);
+    SFH_REQUIRE(scene.backing.text == scene.a.text + "C");
+    run(scene);
+
+    std::ifstream input(trace_path, std::ios::binary);
+    SFH_REQUIRE(input.is_open());
+    const auto read_event = [&](std::string_view name, std::string_view direction) {
+        std::string line;
+        SFH_REQUIRE(static_cast<bool>(std::getline(input, line)));
+        std::wstring error;
+        auto entry = sfh::native_json::parse_json(line, error);
+        SFH_REQUIRE(entry.has_value());
+        const auto* event = entry->member("event");
+        const auto* branches = entry->member("branches");
+        SFH_REQUIRE(event && event->string_value == name);
+        SFH_REQUIRE(branches && branches->array_value.size() == 1);
+        SFH_REQUIRE(branches->array_value.front().string_value == direction);
+        return *entry;
+    };
+    const auto hit = read_event("flush_hit", "then");
+    SFH_REQUIRE(hit.member("layout") && hit.member("layout")->string_value == "body");
+    SFH_REQUIRE(hit.member("captures") && hit.member("captures")->number_value == "2");
+    const auto replay = read_event("flush_replay", "then");
+    SFH_REQUIRE(replay.member("layout") && replay.member("layout")->string_value == "body");
+    SFH_REQUIRE(replay.member("reason") && replay.member("reason")->string_value == "append_mismatch");
+    const auto unregistered = read_event("unregistered_branch", "otherwise");
+    SFH_REQUIRE(unregistered.member("path") &&
+                unregistered.member("path")->string_value == scene.parent_path.text);
+    SFH_REQUIRE(unregistered.member("snippet") &&
+                unregistered.member("snippet")->string_value == std::string(79, 'a'));
+    std::string extra;
+    SFH_REQUIRE(!std::getline(input, extra));
+}
 
 SFH_TEST(story_branch_hook_flushes_nested_selected_branch_before_tail_divert_once) {
     reset_runtime();

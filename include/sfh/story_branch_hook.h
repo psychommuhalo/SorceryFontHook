@@ -6,6 +6,7 @@
 #include "sfh/runtime_bridge.h"
 #include "sfh/runtime_layouts.h"
 
+#include <filesystem>
 #include <memory>
 
 namespace sfh {
@@ -20,7 +21,8 @@ public:
     StoryBranchHookState(const RuntimeApi& api,
                          std::shared_ptr<const RuntimeLayouts> layouts,
                          bool static_zh, Logger* logger = nullptr,
-                         PunctuationRules rules = {}) noexcept;
+                         PunctuationRules rules = {},
+                         std::filesystem::path trace_path = {}) noexcept;
     bool prepare(RuntimeBridge& bridge, HookGate& gate) noexcept;
     bool stage(HookTransaction& transaction) noexcept;
     void retire_after_rollback() noexcept;

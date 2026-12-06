@@ -14,6 +14,8 @@ struct ManagerSettings {
     std::optional<bool> show_selector;
     std::optional<bool> punctuation_cleanup;
     std::optional<bool> dynamic_sentence_layout;
+    std::wstring update_mirror_url;
+    std::wstring body_italic_style = L"bold";
 };
 
 bool load_manager_settings(const std::wstring& game_root, ManagerSettings& settings, std::wstring& error);

@@ -1,0 +1,68 @@
+[
+  {
+    "route": "Sorcery1/Sorcery1_Localization.csv.json",
+    "rows": [
+      {
+        "key": "s1.stitches.cantopani_magic_ZAP.5-10.root.__body_template__",
+        "original": "<br><br>You weave your spell, creating electricity in your fingertips. For a moment, the villager looks at you with intense horror in his eyes - then a moment later, you have vaporised him to so much dust.⟦TheSkullcapIsVaporised:01⟧<br><br>The street falls as silent as the grave. ",
+        "translation": "<br><br>你编织着法咒，指尖跃动着电光。有那么一瞬间，村民眼中闪过极致的恐惧——但未及惊呼，那人已在你手中化为尘埃。⟦TheSkullcapIsVaporised:01⟧<br><br>街道陷入死一般的沉寂。",
+        "stage": 0,
+        "context": "Slots:\n⟦TheSkullcapIsVaporised:01⟧ = {<br><br>就连他头上的那顶圆顶帽也一并蒸发了。|}",
+        "sourceRowIndex": 79
+      },
+      {
+        "key": "L23_7_then_1",
+        "original": "The skullcap is vaporised as well.",
+        "translation": "就连他头上的那顶圆顶帽也一并蒸发了。",
+        "stage": 3,
+        "context": "例句：[spell_cost]<br><br>You weave your spell, creating electricity in your fingertips. For a moment, the villager looks at you with intense horror in his eyes - then a moment later, you have vaporised him to so much dust.<br><br>【The skullcap is vaporised as well.】<br><br>The street falls as silent as the grave. \n完整句子：[spell_cost]<br><br>You weave your spell, creating electricity in your fingertips. For a moment, the villager looks at you with intense horror in his eyes - then a moment later, you have vaporised him to so much dust.{<br><br>The skullcap is vaporised as well.}<br><br>The street falls as silent as the grave. \n上文：[Magic] ZAP Of course, {if you cannot handle|if you were scared of} a town like {Cantopani|this}, then you could not hope to survive in Kakhabad proper. You follow the path down into town.{<br><br>Most of the houses here have been destroyed. It is as though a whirlwind has passed through. Those that still stand are filled with huddling figures, crouching below what little protection they can find.|<br><br>The round huts are made of a hard-baked, bright clay, and the roofs are thinly thatched. As you pass, eyes appear at dark doorways, tracking your every move.}{ You keep up your stride, eager to be quit of this hamlet as fast as possible.| For a moment you think they will allow you to pass unchallenged.| For a moment, it seems like this will be all you see of the town's inhabitants.}<br><br>But then, a villager appears from one of the dwellings and blocks your path. {He is shaking violently.}\n下文：You stride on into the very centre of the {destroyed} village.{<br><br>Perhaps there was once a building here, but now there is nothing. A few broken bits of tile blow this way and that across the dirt.|<br><br>There are a few larger houses here - even Cantopani has its nobility, it seems. But the only spot of interest is a small inn offering food for sale.}",
+        "sourceRowIndex": 80
+      }
+    ]
+  },
+  {
+    "route": "Sorcery2/Sorcery2.csv.json",
+    "rows": [
+      {
+        "key": "s2.stitches.fence_hub.stitches.climb.content.0-3.root.__body_template__",
+        "original": "You clamber up the first few rungs of the fence, until you reach the top. From here you have a good view of the Fair to the north and east, and the lower parts of Kharé in the other direction, towards the wall. But looking down into the field, you ⟦CanStillSeeNothing:01⟧.",
+        "translation": "You clamber up the first few rungs of the fence, until you reach the top. From here you have a good view of the Fair to the north and east, and the lower parts of Kharé in the other direction, towards the wall. But looking down into the field, you ⟦CanStillSeeNothing:01⟧.",
+        "stage": 0,
+        "context": "Slots:\n⟦CanStillSeeNothing:01⟧ = {can still see nothing but long grass|see nothing of interest}",
+        "sourceRowIndex": 4922
+      },
+      {
+        "key": "fence_hub.climb.1.then.0",
+        "original": "can still see nothing but long grass",
+        "translation": "",
+        "stage": 0,
+        "context": "例句：You clamber up the first few rungs of the fence, until you reach the top. From here you have a good view of the Fair to the north and east, and the lower parts of Kharé in the other direction, towards the wall. But looking down into the field, you 【can still see nothing but long grass】.\n完整句子：You clamber up the first few rungs of the fence, until you reach the top. From here you have a good view of the Fair to the north and east, and the lower parts of Kharé in the other direction, towards the wall. But looking down into the field, you {can still see nothing but long grass|see nothing of interest}.\n上文：[Option] Climb over\n下文：1. [Option] Drop down into the field\n2. [Option] Climb back down",
+        "sourceRowIndex": 4923
+      },
+      {
+        "key": "fence_hub.climb.1.else.0",
+        "original": "see nothing of interest",
+        "translation": "",
+        "stage": 0,
+        "context": "例句：You clamber up the first few rungs of the fence, until you reach the top. From here you have a good view of the Fair to the north and east, and the lower parts of Kharé in the other direction, towards the wall. But looking down into the field, you 【see nothing of interest】.\n完整句子：You clamber up the first few rungs of the fence, until you reach the top. From here you have a good view of the Fair to the north and east, and the lower parts of Kharé in the other direction, towards the wall. But looking down into the field, you {can still see nothing but long grass|see nothing of interest}.\n上文：[Option] Climb over\n下文：1. [Option] Drop down into the field\n2. [Option] Climb back down",
+        "sourceRowIndex": 4924
+      },
+      {
+        "key": "fence_hub.climb.0",
+        "original": "You clamber up the first few rungs of the fence, until you reach the top. From here you have a good view of the Fair to the north and east, and the lower parts of Kharé in the other direction, towards the wall. But looking down into the field, you ",
+        "translation": "",
+        "stage": 0,
+        "context": "例句：【You clamber up the first few rungs of the fence, until you reach the top. From here you have a good view of the Fair to the north and east, and the lower parts of Kharé in the other direction, towards the wall. But looking down into the field, you 】can still see nothing but long grass.\n完整句子：You clamber up the first few rungs of the fence, until you reach the top. From here you have a good view of the Fair to the north and east, and the lower parts of Kharé in the other direction, towards the wall. But looking down into the field, you {can still see nothing but long grass|see nothing of interest}.\n上文：[Option] Climb over\n下文：1. [Option] Drop down into the field\n2. [Option] Climb back down",
+        "sourceRowIndex": 20473
+      },
+      {
+        "key": "fence_hub.climb.2",
+        "original": ".",
+        "translation": "",
+        "stage": 0,
+        "context": "例句：You clamber up the first few rungs of the fence, until you reach the top. From here you have a good view of the Fair to the north and east, and the lower parts of Kharé in the other direction, towards the wall. But looking down into the field, you can still see nothing but long grass【.】\n完整句子：You clamber up the first few rungs of the fence, until you reach the top. From here you have a good view of the Fair to the north and east, and the lower parts of Kharé in the other direction, towards the wall. But looking down into the field, you {can still see nothing but long grass|see nothing of interest}.\n上文：[Option] Climb over\n下文：1. [Option] Drop down into the field\n2. [Option] Climb back down",
+        "sourceRowIndex": 20474
+      }
+    ]
+  }
+]

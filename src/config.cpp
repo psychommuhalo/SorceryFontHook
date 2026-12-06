@@ -4,6 +4,7 @@
 #include <array>
 #include <charconv>
 #include <cmath>
+#include <cstring>
 #include <fstream>
 #include <sstream>
 #include <system_error>
@@ -478,6 +479,10 @@ const std::optional<std::filesystem::path>& Config::locale_root() const noexcept
     return locale_root_;
 }
 
+const std::optional<std::filesystem::path>& Config::ui_textures_root() const noexcept {
+    return ui_textures_root_;
+}
+
 const std::optional<LocaleConfig>& Config::locale() const noexcept {
     return locale_;
 }
@@ -488,6 +493,22 @@ bool Config::combat_zh_punctuation_cleanup_enabled() const noexcept {
 
 bool Config::dynamic_sentence_layout_enabled() const noexcept {
     return dynamic_sentence_layout_enabled_;
+}
+
+bool Config::branch_flush_record_enabled() const noexcept {
+    return branch_flush_record_enabled_;
+}
+
+bool Config::ui_text_localization_enabled() const noexcept {
+    return ui_text_localization_enabled_;
+}
+
+bool Config::ui_text_capture_enabled() const noexcept {
+    return ui_text_capture_enabled_;
+}
+
+BodyItalicStyle Config::body_italic_style() const noexcept {
+    return body_italic_style_;
 }
 
 float Config::font_scale() const noexcept {
@@ -576,7 +597,11 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         bool saw_locale_toggle = false;
         bool saw_combat_zh_punctuation_cleanup = false;
         bool saw_dynamic_sentence_layout = false;
+        bool saw_branch_flush_record = false;
+        bool saw_ui_text_localization = false;
+        bool saw_ui_text_capture = false;
         bool saw_font_scale = false;
+        bool saw_body_italic_style = false;
         bool saw_map_label_scale = false;
         bool saw_font_rendering = false;
         bool prefer_distance_fonts = true;
@@ -584,6 +609,7 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         bool saw_diagnostic_entry = false;
         std::filesystem::path relative_font_root;
         std::filesystem::path relative_spellbook_root;
+        std::filesystem::path relative_ui_textures_root;
         std::filesystem::path relative_locale_root;
         LocaleConfig locale_config;
         Config config;
@@ -635,7 +661,8 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
             }
             const auto key = trim(content.substr(0, equals));
             const auto value = trim(content.substr(equals + 1));
-            if (key.empty() || value.empty()) {
+            if (key.empty() || (value.empty() &&
+                !(section == Section::general && key == "body_italic_style"))) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
 
@@ -652,6 +679,12 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                         return {ConfigLoadStatus::invalid, std::nullopt};
                     }
                     saw_spellbook_root = true;
+                } else if (key == "ui_textures_root" && relative_ui_textures_root.empty()) {
+                    relative_ui_textures_root = std::filesystem::path(value);
+                    if (!is_strict_safe_relative_path(relative_ui_textures_root) ||
+                        value.find(':') != std::string_view::npos) {
+                        return {ConfigLoadStatus::invalid, std::nullopt};
+                    }
                 } else if (key == "locale_root" && !saw_locale_root) {
                     relative_locale_root = std::filesystem::path(value);
                     if (!is_strict_safe_relative_path(relative_locale_root)) {
@@ -688,11 +721,35 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                         return {ConfigLoadStatus::invalid, std::nullopt};
                     }
                     saw_dynamic_sentence_layout = true;
+                } else if (key == "branch_flush_record" && !saw_branch_flush_record) {
+                    if (value != "on" && value != "off")
+                        return {ConfigLoadStatus::invalid, std::nullopt};
+                    config.branch_flush_record_enabled_ = value == "on";
+                    saw_branch_flush_record = true;
+                } else if (key == "ui_text_localization" && !saw_ui_text_localization) {
+                    if (value != "on" && value != "off")
+                        return {ConfigLoadStatus::invalid, std::nullopt};
+                    config.ui_text_localization_enabled_ = value == "on";
+                    saw_ui_text_localization = true;
+                } else if (key == "ui_text_capture" && !saw_ui_text_capture) {
+                    if (value != "on" && value != "off")
+                        return {ConfigLoadStatus::invalid, std::nullopt};
+                    config.ui_text_capture_enabled_ = value == "on";
+                    saw_ui_text_capture = true;
                 } else if (key == "font_rendering" && !saw_font_rendering) {
                     if (value != "auto" && value != "bitmap")
                         return {ConfigLoadStatus::invalid, std::nullopt};
                     prefer_distance_fonts = value == "auto";
                     saw_font_rendering = true;
+                } else if (key == "body_italic_style" && !saw_body_italic_style) {
+                    if (value.size() == sizeof("bold_italic") - 1 &&
+                        _strnicmp(value.data(), "bold_italic", value.size()) == 0) {
+                        config.body_italic_style_ = BodyItalicStyle::bold_italic;
+                    } else if (value.size() == sizeof("italic") - 1 &&
+                               _strnicmp(value.data(), "italic", value.size()) == 0) {
+                        config.body_italic_style_ = BodyItalicStyle::italic;
+                    }
+                    saw_body_italic_style = true;
                 } else if (key == "font_scale" && !saw_font_scale) {
                     float scale{};
                     const auto parsed = std::from_chars(value.data(), value.data() + value.size(), scale);
@@ -801,6 +858,18 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
             config.spellbook_root_ = spellbook_root;
+        }
+        if (!relative_ui_textures_root.empty()) {
+            if (!is_non_reparse_directory_path(canonical_dll_directory,
+                                               relative_ui_textures_root)) {
+                return {ConfigLoadStatus::invalid, std::nullopt};
+            }
+            const auto ui_textures_root = std::filesystem::weakly_canonical(
+                canonical_dll_directory / relative_ui_textures_root, error);
+            if (error || !is_contained(canonical_dll_directory, ui_textures_root)) {
+                return {ConfigLoadStatus::invalid, std::nullopt};
+            }
+            config.ui_textures_root_ = ui_textures_root;
         }
         if (saw_locale_root) {
             const auto locale_root = std::filesystem::weakly_canonical(

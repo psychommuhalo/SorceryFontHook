@@ -1,0 +1,184 @@
+{
+  "rows": [
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.__template__",
+      "original": "⟦TheMonster:01⟧ ⟦Dashes:02⟧ ⟦Forwards:03⟧, ⟦ButYouTurnThe:04⟧.",
+      "translation": "⟦TheMonster:01⟧ ⟦Dashes:02⟧ ⟦Forwards:03⟧, ⟦ButYouTurnThe:04⟧.",
+      "stage": 0,
+      "context": "例句：[The monster] dashes forwards, but you turn the force of the blow.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|{wasting|throwing} his energy {against your {defence|raised blade}|∅}}.\n包含叶子：\n⟦TheMonster:01⟧ = [The monster]\n⟦Dashes:02⟧ = {dashes|rushes|charges}\n⟦Forwards:03⟧ = {forwards|towards you}\n⟦ButYouTurnThe:04⟧ = {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|{wasting|throwing} his energy {against your {defence|raised blade}|∅}}",
+      "id": 4122,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.0",
+      "original": "dashes",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] 【dashes】 forwards, but you turn the force of the blow.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦Dashes:02⟧",
+      "id": 4123,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.1",
+      "original": "rushes",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] 【rushes】 forwards, but you turn the force of the blow.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦Dashes:02⟧",
+      "id": 4124,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.2.cycle.2",
+      "original": "charges",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] 【charges】 forwards, but you turn the force of the blow.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦Dashes:02⟧",
+      "id": 4125,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.0",
+      "original": "forwards",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] dashes 【forwards】, but you turn the force of the blow.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦Forwards:03⟧",
+      "id": 4126,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.cycle.1",
+      "original": "towards you",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] dashes 【towards you】, but you turn the force of the blow.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦Forwards:03⟧",
+      "id": 4127,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.__template__",
+      "original": "but you ⟦Turn:01⟧ the ⟦Force:02⟧ of the ⟦Blow:03⟧",
+      "translation": "but you ⟦Turn:01⟧ the ⟦Force:02⟧ of the ⟦Blow:03⟧",
+      "stage": 0,
+      "context": "例句：but you turn the force of the blow\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|{wasting|throwing} his energy {against your {defence|raised blade}|∅}}.\n包含叶子：\n⟦Turn:01⟧ = {turn|deflect|push back}\n⟦Force:02⟧ = {force|impact}\n⟦Blow:03⟧ = {blow|attack}",
+      "id": 4128,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.1.cycle.0",
+      "original": "turn",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] dashes forwards, but you 【turn】 the force of the blow.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦ButYouTurnThe:04⟧\n所属槽位：⟦Turn:01⟧",
+      "id": 4129,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.1.cycle.1",
+      "original": "deflect",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] dashes forwards, but you 【deflect】 the force of the blow.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦ButYouTurnThe:04⟧\n所属槽位：⟦Turn:01⟧",
+      "id": 4130,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.1.cycle.2",
+      "original": "push back",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] dashes forwards, but you 【push back】 the force of the blow.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦ButYouTurnThe:04⟧\n所属槽位：⟦Turn:01⟧",
+      "id": 4131,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.3.cycle.0",
+      "original": "force",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] dashes forwards, but you turn the 【force】 of the blow.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦ButYouTurnThe:04⟧\n所属槽位：⟦Force:02⟧",
+      "id": 4132,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.3.cycle.1",
+      "original": "impact",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] dashes forwards, but you turn the 【impact】 of the blow.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦ButYouTurnThe:04⟧\n所属槽位：⟦Force:02⟧",
+      "id": 4133,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.5.cycle.0",
+      "original": "blow",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] dashes forwards, but you turn the force of the 【blow】.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦ButYouTurnThe:04⟧\n所属槽位：⟦Blow:03⟧",
+      "id": 4134,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.5.cycle.1",
+      "original": "attack",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] dashes forwards, but you turn the force of the 【attack】.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦ButYouTurnThe:04⟧\n所属槽位：⟦Blow:03⟧",
+      "id": 4135,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.__template__",
+      "original": "⟦Wasting:01⟧ his energy ⟦AgainstYourDefence:02⟧",
+      "translation": "⟦Wasting:01⟧ his energy ⟦AgainstYourDefence:02⟧",
+      "stage": 0,
+      "context": "例句：wasting his energy against your defence\n空值例句：wasting his energy \n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|{wasting|throwing} his energy {against your {defence|raised blade}|∅}}.\n包含叶子：\n⟦Wasting:01⟧ = {wasting|throwing}\n⟦AgainstYourDefence:02⟧ = {against your {defence|raised blade}|∅}",
+      "id": 4136,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.0.cycle.0",
+      "original": "wasting",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] dashes forwards, 【wasting】 his energy against your defence.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦ButYouTurnThe:04⟧\n所属槽位：⟦Wasting:01⟧",
+      "id": 4137,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.0.cycle.1",
+      "original": "throwing",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] dashes forwards, 【throwing】 his energy against your defence.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦ButYouTurnThe:04⟧\n所属槽位：⟦Wasting:01⟧",
+      "id": 4138,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.2.sequence.0.__template__",
+      "original": "against your ⟦Defence:01⟧",
+      "translation": "against your ⟦Defence:01⟧",
+      "stage": 0,
+      "context": "例句：against your defence\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|{wasting|throwing} his energy {against your {defence|raised blade}|∅}}.\n包含叶子：\n⟦Defence:01⟧ = {defence|raised blade}",
+      "id": 4139,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.2.sequence.0.1.cycle.0",
+      "original": "defence",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] dashes forwards, wasting his energy against your 【defence】.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦ButYouTurnThe:04⟧\n所属槽位：⟦Defence:01⟧",
+      "id": 4140,
+      "file": 3268875
+    },
+    {
+      "key": "Sorcery2.second_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.2.sequence.0.1.cycle.1",
+      "original": "raised blade",
+      "translation": "",
+      "stage": 0,
+      "context": "例句：[The monster] dashes forwards, wasting his energy against your 【raised blade】.\n完整句子：[The monster] {dashes|rushes|charges} {forwards|towards you}, {but you {turn|deflect|push back} the {force|impact} of the {blow|attack}|wasting|throwing} his energy {against your {defence|raised blade}|}.\n所属槽位：⟦ButYouTurnThe:04⟧\n所属槽位：⟦Defence:01⟧",
+      "id": 4141,
+      "file": 3268875
+    }
+  ]
+}

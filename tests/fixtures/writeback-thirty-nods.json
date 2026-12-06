@@ -1,0 +1,83 @@
+{
+  "rootId": 1092741860,
+  "editedId": 1092741863,
+  "rows": [
+    {
+      "context": "上文：1. [Dice-AI] [Dice] defaultLines.AI {{[joined_by]|You sit down opposite the old man { from the prison. He leers at you, but does not appear to recognise your face}.|[start_game_with]}|<br><br>{[joined_by]|You join the swarthy sailor at the table. He tips his hat to you and puffs his pipe. 'Yoi ain goid?' he asks. You merely nod in reply.|[start_game_with]}|<br><br>{[joined_by]|You take a seat across from the innkeeper, who you do not recognise from your travels through the city. 'Let's make this quick,' he says, his nervous eyes giving the lie to his weary smile.|[start_game_with]}|<br><br>{[joined_by]|You sit down across the table from a rough-looking girl. {She nods a greeting, and you recognise her from yesterday.|She looks back at you defiantly.}|[start_game_with]}|<br><br>{[joined_by]|You join the monk at his table. He bows his cowled head in greeting.|[start_game_with]}|<br><br>{[joined_by]|You sit down opposite the Red-Eye{, nervously}. 'Do not worry,' he intones, in a voice like Death itself. 'I will not scour you to your bones.'|[start_game_with]}}\n下文：1. [Dice-player] {'{Try this|How about..}.'|'I bid...'|'Let me {see|think}.'|'I'll {play|bid}...'|'My turn, then.'}<br><br>\n包含槽位：\n⟦Opponent:01⟧ = opponent(…)\n⟦Nods:02⟧ = {nods|doesn't smile|nods|points a finger upwards}\n⟦IllRaiseThat:03⟧ = {I'll raise that|Well, then}",
+      "id": 1092741860,
+      "key": "s2.stitches.default_dice_play.stitches.__default_paragraph_5.content.0-7.root.__body_template__",
+      "original": "⟦Opponent:01⟧ ⟦Nods:02⟧. '⟦IllRaiseThat:03⟧.'<br><br>",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13552
+    },
+    {
+      "context": "例句：[opponent] 【nods】. 'I'll raise that.'<br><br>\n完整句子：[opponent] {nods|doesn't smile|nods|points a finger upwards}. '{I'll raise that|Well, then}.'<br><br>\n上文：1. [Dice-AI] [Dice] defaultLines.AI {{[joined_by]|You sit down opposite the old man { from the prison. He leers at you, but does not appear to recognise your face}.|[start_game_with]}|<br><br>{[joined_by]|You join the swarthy sailor at the table. He tips his hat to you and puffs his pipe. 'Yoi ain goid?' he asks. You merely nod in reply.|[start_game_with]}|<br><br>{[joined_by]|You take a seat across from the innkeeper, who you do not recognise from your travels through the city. 'Let's make this quick,' he says, his nervous eyes giving the lie to his weary smile.|[start_game_with]}|<br><br>{[joined_by]|You sit d…〔展示节选〕\n下文：1. [Dice-player] {'{Try this|How about..}.'|'I bid...'|'Let me {see|think}.'|'I'll {play|bid}...'|'My turn, then.'}<br><br>\n2. [Dice-player] You {quickly|∅|don't {stop|need} to} {check|look at|glance at|consider} your {dice|hand|nod|smile}. '{I'll raise that|Very well. Let's {try|go} higher}.'<br><br>\n3. [Dice-call] {You {shake your head|check your dice, but you're quite certain}.|'{You've gone too high|I think you're wrong|That doesn't seem likely|I don't think so|Let's see about that}.'}<br><br>\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.default_dice_play.stitches.__default_paragraph_5.content.0-7.root.__body_template__\n所属槽位：⟦Nods:02⟧",
+      "id": 1092741861,
+      "key": "default_dice_play.__default_paragraph_5.2.cyc.0.0",
+      "original": "nods",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13553
+    },
+    {
+      "context": "例句：[opponent] 【doesn't smile】. 'I'll raise that.'<br><br>\n完整句子：[opponent] {nods|doesn't smile|nods|points a finger upwards}. '{I'll raise that|Well, then}.'<br><br>\n上文：1. [Dice-AI] [Dice] defaultLines.AI {{[joined_by]|You sit down opposite the old man { from the prison. He leers at you, but does not appear to recognise your face}.|[start_game_with]}|<br><br>{[joined_by]|You join the swarthy sailor at the table. He tips his hat to you and puffs his pipe. 'Yoi ain goid?' he asks. You merely nod in reply.|[start_game_with]}|<br><br>{[joined_by]|You take a seat across from the innkeeper, who you do not recognise from your travels through the city. 'Let's make this quick,' he says, his nervous eyes giving the lie to his weary smile.|[start_game_with]}|<br><br>{[joined_by]|You sit d…〔展示节选〕\n下文：1. [Dice-player] {'{Try this|How about..}.'|'I bid...'|'Let me {see|think}.'|'I'll {play|bid}...'|'My turn, then.'}<br><br>\n2. [Dice-player] You {quickly|∅|don't {stop|need} to} {check|look at|glance at|consider} your {dice|hand|nod|smile}. '{I'll raise that|Very well. Let's {try|go} higher}.'<br><br>\n3. [Dice-call] {You {shake your head|check your dice, but you're quite certain}.|'{You've gone too high|I think you're wrong|That doesn't seem likely|I don't think so|Let's see about that}.'}<br><br>\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.default_dice_play.stitches.__default_paragraph_5.content.0-7.root.__body_template__\n所属槽位：⟦Nods:02⟧",
+      "id": 1092741862,
+      "key": "default_dice_play.__default_paragraph_5.2.cyc.1.0",
+      "original": "doesn't smile",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13554
+    },
+    {
+      "context": "例句：[opponent] 【nods】. 'I'll raise that.'<br><br>\n完整句子：[opponent] {nods|doesn't smile|nods|points a finger upwards}. '{I'll raise that|Well, then}.'<br><br>\n上文：1. [Dice-AI] [Dice] defaultLines.AI {{[joined_by]|You sit down opposite the old man { from the prison. He leers at you, but does not appear to recognise your face}.|[start_game_with]}|<br><br>{[joined_by]|You join the swarthy sailor at the table. He tips his hat to you and puffs his pipe. 'Yoi ain goid?' he asks. You merely nod in reply.|[start_game_with]}|<br><br>{[joined_by]|You take a seat across from the innkeeper, who you do not recognise from your travels through the city. 'Let's make this quick,' he says, his nervous eyes giving the lie to his weary smile.|[start_game_with]}|<br><br>{[joined_by]|You sit d…〔展示节选〕\n下文：1. [Dice-player] {'{Try this|How about..}.'|'I bid...'|'Let me {see|think}.'|'I'll {play|bid}...'|'My turn, then.'}<br><br>\n2. [Dice-player] You {quickly|∅|don't {stop|need} to} {check|look at|glance at|consider} your {dice|hand|nod|smile}. '{I'll raise that|Very well. Let's {try|go} higher}.'<br><br>\n3. [Dice-call] {You {shake your head|check your dice, but you're quite certain}.|'{You've gone too high|I think you're wrong|That doesn't seem likely|I don't think so|Let's see about that}.'}<br><br>\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.default_dice_play.stitches.__default_paragraph_5.content.0-7.root.__body_template__\n所属槽位：⟦Nods:02⟧",
+      "id": 1092741863,
+      "key": "default_dice_play.__default_paragraph_5.2.cyc.2.0",
+      "original": "nods",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13555
+    },
+    {
+      "context": "例句：[opponent] 【points a finger upwards】. 'I'll raise that.'<br><br>\n完整句子：[opponent] {nods|doesn't smile|nods|points a finger upwards}. '{I'll raise that|Well, then}.'<br><br>\n上文：1. [Dice-AI] [Dice] defaultLines.AI {{[joined_by]|You sit down opposite the old man { from the prison. He leers at you, but does not appear to recognise your face}.|[start_game_with]}|<br><br>{[joined_by]|You join the swarthy sailor at the table. He tips his hat to you and puffs his pipe. 'Yoi ain goid?' he asks. You merely nod in reply.|[start_game_with]}|<br><br>{[joined_by]|You take a seat across from the innkeeper, who you do not recognise from your travels through the city. 'Let's make this quick,' he says, his nervous eyes giving the lie to his weary smile.|[start_game_with]}|<br><br>{[joined_by]|You sit d…〔展示节选〕\n下文：1. [Dice-player] {'{Try this|How about..}.'|'I bid...'|'Let me {see|think}.'|'I'll {play|bid}...'|'My turn, then.'}<br><br>\n2. [Dice-player] You {quickly|∅|don't {stop|need} to} {check|look at|glance at|consider} your {dice|hand|nod|smile}. '{I'll raise that|Very well. Let's {try|go} higher}.'<br><br>\n3. [Dice-call] {You {shake your head|check your dice, but you're quite certain}.|'{You've gone too high|I think you're wrong|That doesn't seem likely|I don't think so|Let's see about that}.'}<br><br>\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.default_dice_play.stitches.__default_paragraph_5.content.0-7.root.__body_template__\n所属槽位：⟦Nods:02⟧",
+      "id": 1092741864,
+      "key": "default_dice_play.__default_paragraph_5.2.cyc.3.0",
+      "original": "points a finger upwards",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13556
+    },
+    {
+      "context": "例句：[opponent] nods. '【I'll raise that】.'<br><br>\n完整句子：[opponent] {nods|doesn't smile|nods|points a finger upwards}. '{I'll raise that|Well, then}.'<br><br>\n上文：1. [Dice-AI] [Dice] defaultLines.AI {{[joined_by]|You sit down opposite the old man { from the prison. He leers at you, but does not appear to recognise your face}.|[start_game_with]}|<br><br>{[joined_by]|You join the swarthy sailor at the table. He tips his hat to you and puffs his pipe. 'Yoi ain goid?' he asks. You merely nod in reply.|[start_game_with]}|<br><br>{[joined_by]|You take a seat across from the innkeeper, who you do not recognise from your travels through the city. 'Let's make this quick,' he says, his nervous eyes giving the lie to his weary smile.|[start_game_with]}|<br><br>{[joined_by]|You sit d…〔展示节选〕\n下文：1. [Dice-player] {'{Try this|How about..}.'|'I bid...'|'Let me {see|think}.'|'I'll {play|bid}...'|'My turn, then.'}<br><br>\n2. [Dice-player] You {quickly|∅|don't {stop|need} to} {check|look at|glance at|consider} your {dice|hand|nod|smile}. '{I'll raise that|Very well. Let's {try|go} higher}.'<br><br>\n3. [Dice-call] {You {shake your head|check your dice, but you're quite certain}.|'{You've gone too high|I think you're wrong|That doesn't seem likely|I don't think so|Let's see about that}.'}<br><br>\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.default_dice_play.stitches.__default_paragraph_5.content.0-7.root.__body_template__\n所属槽位：⟦IllRaiseThat:03⟧",
+      "id": 1092741865,
+      "key": "default_dice_play.__default_paragraph_5.4.cyc.0.0",
+      "original": "I'll raise that",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13557
+    },
+    {
+      "context": "例句：[opponent] nods. '【Well, then】.'<br><br>\n完整句子：[opponent] {nods|doesn't smile|nods|points a finger upwards}. '{I'll raise that|Well, then}.'<br><br>\n上文：1. [Dice-AI] [Dice] defaultLines.AI {{[joined_by]|You sit down opposite the old man { from the prison. He leers at you, but does not appear to recognise your face}.|[start_game_with]}|<br><br>{[joined_by]|You join the swarthy sailor at the table. He tips his hat to you and puffs his pipe. 'Yoi ain goid?' he asks. You merely nod in reply.|[start_game_with]}|<br><br>{[joined_by]|You take a seat across from the innkeeper, who you do not recognise from your travels through the city. 'Let's make this quick,' he says, his nervous eyes giving the lie to his weary smile.|[start_game_with]}|<br><br>{[joined_by]|You sit d…〔展示节选〕\n下文：1. [Dice-player] {'{Try this|How about..}.'|'I bid...'|'Let me {see|think}.'|'I'll {play|bid}...'|'My turn, then.'}<br><br>\n2. [Dice-player] You {quickly|∅|don't {stop|need} to} {check|look at|glance at|consider} your {dice|hand|nod|smile}. '{I'll raise that|Very well. Let's {try|go} higher}.'<br><br>\n3. [Dice-call] {You {shake your head|check your dice, but you're quite certain}.|'{You've gone too high|I think you're wrong|That doesn't seem likely|I don't think so|Let's see about that}.'}<br><br>\n所属模板：Sorcery2/Sorcery2.csv.json::s2.stitches.default_dice_play.stitches.__default_paragraph_5.content.0-7.root.__body_template__\n所属槽位：⟦IllRaiseThat:03⟧",
+      "id": 1092741866,
+      "key": "default_dice_play.__default_paragraph_5.4.cyc.1.0",
+      "original": "Well, then",
+      "stage": 0,
+      "translation": "",
+      "__fileId": 3505420,
+      "__file": "模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json",
+      "__rowIndex": 13558
+    }
+  ]
+}

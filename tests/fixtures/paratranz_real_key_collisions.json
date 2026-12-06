@@ -1,0 +1,126 @@
+{
+  "source": "../Localization",
+  "punctuationCollision": [
+    {
+      "id": 100003,
+      "fileId": 45,
+      "rowIndex": 3,
+      "key": "s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__",
+      "original": "⟦YouNod:01⟧<br><br>'⟦ReadyYourGuard:02⟧'<br><br>",
+      "translation": "⟦YouNod:01⟧<br><br>“⟦ReadyYourGuard:02⟧”<br><br>",
+      "stage": 0,
+      "context": "Slots:\n⟦YouNod:01⟧ = {你点点头。|'{再来|试着再来} round.'|You {示意|打手势让|比划着让|挥手让} for him to {站到指定|进入指定|回到指定} {位置|阵地}.}\n⟦ReadyYourGuard:02⟧ = {做好防御准备。|向我进攻。|让我看看你的能耐。|我准备好了。}",
+      "provenance": "Sorcery1/Sorcery1_Localization.csv.json#3"
+    },
+    {
+      "id": 100058,
+      "fileId": 45,
+      "rowIndex": 58,
+      "key": "L19_describe_2_else_2",
+      "original": ".",
+      "translation": "。",
+      "stage": 3,
+      "context": "例句：From this distance, it's hard to make out much about the town, except that it must be desperately poor【.】 The fields on either side are brown with caked mud.\n完整句子：{Even from this distance, it's clear that the town is a wreck.|From this distance, {it's hard to make out much about the town, except that it must be desperately poor|all you see of the town is its poverty}.} The fields on either side are brown with caked mud.",
+      "provenance": "Sorcery1/Sorcery1_Localization.csv.json#58"
+    },
+    {
+      "id": 102718,
+      "fileId": 45,
+      "rowIndex": 2718,
+      "key": "L56_intro_9",
+      "original": ". ",
+      "translation": "",
+      "stage": 3,
+      "context": "例句：Once finished, you thank the woman, and leave the inn.【. 】\n完整句子：Once finished, {you thank the woman, and leave the inn.|you leave without another word}. ",
+      "provenance": "Sorcery1/Sorcery1_Localization.csv.json#2718"
+    },
+    {
+      "id": 103221,
+      "fileId": 45,
+      "rowIndex": 3221,
+      "key": "L159_eat_4",
+      "original": ".",
+      "translation": "大口吃了起来。",
+      "stage": 5,
+      "context": "例句：You take food and eat it gratefully【.】<br><br>\n完整句子：You take food and eat it {gratefully}.<br><br>",
+      "provenance": "Sorcery1/Sorcery1_Localization.csv.json#3221"
+    }
+  ],
+  "nestedLeafCollision": [
+    {
+      "id": 100005,
+      "fileId": 45,
+      "rowIndex": 5,
+      "key": "Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.1.__template__",
+      "original": "'⟦Another:01⟧ round.'",
+      "translation": "“⟦Another:01⟧一个回合。”",
+      "stage": 3,
+      "context": "例句：'Another round.'\n完整句子：'{Another|Let's try another} round.'\n包含叶子：\n⟦Another:01⟧ = {Another|Let's try another}",
+      "provenance": "Sorcery1/Sorcery1_Localization.csv.json#5"
+    },
+    {
+      "id": 100006,
+      "fileId": 45,
+      "rowIndex": 6,
+      "key": "L5_repeat_0_cycle_1_1_sequence_0_0",
+      "original": "Another",
+      "translation": "再来",
+      "stage": 3,
+      "context": "所属槽位：⟦Another:01⟧",
+      "provenance": "Sorcery1/Sorcery1_Localization.csv.json#6"
+    },
+    {
+      "id": 100007,
+      "fileId": 45,
+      "rowIndex": 7,
+      "key": "L5_repeat_0_cycle_1_1_sequence_1_0",
+      "original": "Let's try another",
+      "translation": "试着再来",
+      "stage": 3,
+      "context": "所属槽位：⟦Another:01⟧",
+      "provenance": "Sorcery1/Sorcery1_Localization.csv.json#7"
+    },
+    {
+      "id": 200155,
+      "fileId": 87,
+      "rowIndex": 155,
+      "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.1",
+      "original": "Another",
+      "translation": "又是一记",
+      "stage": 3,
+      "provenance": "Sorcery1/FightScenes/roach-pig_extract.csv.json#155"
+    },
+    {
+      "id": 300191,
+      "fileId": 112,
+      "rowIndex": 191,
+      "key": "Sorcery2.sprite_pixie.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.1",
+      "original": "Another",
+      "translation": "",
+      "stage": 0,
+      "provenance": "Sorcery2/FightScenes/sprite_pixie_extract.csv.json#191"
+    }
+  ],
+  "sameKeyAcrossFiles": [
+    {
+      "id": 400001,
+      "fileId": 11,
+      "rowIndex": 0,
+      "key": "A Giant's Tooth",
+      "original": "A Giant's Tooth",
+      "translation": "一颗巨人牙齿",
+      "stage": 3,
+      "provenance": "Sorcery1/inventory_s1.csv.json#0"
+    },
+    {
+      "id": 500003,
+      "fileId": 12,
+      "rowIndex": 2,
+      "key": "A Giant's Tooth",
+      "original": "A Giant's Tooth",
+      "translation": "一颗巨人牙齿",
+      "stage": 3,
+      "provenance": "Sorcery2/inventory_s2.csv.json#2"
+    }
+  ]
+}
