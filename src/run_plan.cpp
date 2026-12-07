@@ -63,10 +63,6 @@ RunPosition line_break_position(uint32_t codepoint, const Glyph& space) noexcept
     return position;
 }
 
-PlanResult failure(PlanError error) noexcept {
-    return {std::nullopt, error};
-}
-
 }
 
 BreakToken classify_break(char16_t ch) noexcept {
@@ -75,27 +71,29 @@ BreakToken classify_break(char16_t ch) noexcept {
     return BreakToken::ordinary;
 }
 
-PlanResult build_run_plan(const MasterFont& master, std::span<const char16_t> input) noexcept {
-    if (input.size() > max_run_length) {
-        return failure(PlanError::too_long);
-    }
+template<typename CodeUnit>
+PlanError build_into(const MasterFont& master, std::span<const CodeUnit> input,
+                     RunPlan& plan) noexcept {
+    plan.positions.clear();
+    plan.tokens.clear();
+    if (input.size() > max_run_length) return PlanError::too_long;
 
     try {
-        RunPlan plan;
         plan.positions.reserve(input.empty() ? 0 : input.size() * 2 - 1);
         plan.tokens.reserve(input.empty() ? 0 : input.size() * 2 - 1);
+        const auto* space = master.glyph_for(uint32_t(u' '));
+        const auto glyphs = master.glyphs();
 
         size_t space_run_end = 0;
         bool protect_space_run = false;
         for (size_t index = 0; index < input.size(); ++index) {
-            const auto ch = input[index];
+            const auto ch = static_cast<char16_t>(input[index]);
             if (ch >= char16_t(0xD800) && ch <= char16_t(0xDFFF)) {
-                return failure(PlanError::surrogate);
+                return PlanError::surrogate;
             }
 
             if (is_line_separator(ch)) {
-                const auto* space = master.glyph_for(uint32_t(u' '));
-                if (!space) return failure(PlanError::missing_glyph);
+                if (!space) return PlanError::missing_glyph;
                 const auto token = ch == u'\r' && index + 1 < input.size() &&
                         input[index + 1] == u'\n'
                     ? BreakToken::ordinary
@@ -117,21 +115,14 @@ PlanResult build_run_plan(const MasterFont& master, std::span<const char16_t> in
                 const auto* ligature = master.ligature_for(plan.positions.back().codepoint,codepoint);
                 if (ligature) {
                     const auto target = master.index_for(ligature->result);
-                    if (!target) return failure(PlanError::missing_glyph);
-                    plan.positions.back() = {ligature->result,*target,master.glyphs()[*target]};
+                    if (!target) return PlanError::missing_glyph;
+                    plan.positions.back() = {ligature->result, *target, glyphs[*target]};
                     continue;
                 }
             }
             const auto glyph_index = master.index_for(codepoint);
-            if (!glyph_index) {
-                return failure(PlanError::missing_glyph);
-            }
-            const auto* glyph = master.glyph_for(codepoint);
-            if (glyph == nullptr) {
-                return failure(PlanError::missing_glyph);
-            }
-
-            plan.positions.push_back({codepoint, *glyph_index, *glyph});
+            if (!glyph_index) return PlanError::missing_glyph;
+            plan.positions.push_back({codepoint, *glyph_index, glyphs[*glyph_index]});
             auto token = classify_break(ch);
             if (token == BreakToken::word) {
                 if (index >= space_run_end) {
@@ -147,10 +138,27 @@ PlanResult build_run_plan(const MasterFont& master, std::span<const char16_t> in
             plan.tokens.push_back(static_cast<uint8_t>(token));
         }
 
-        return {std::move(plan), PlanError::none};
+        return PlanError::none;
     } catch (...) {
-        return failure(PlanError::allocation_failure);
+        return PlanError::allocation_failure;
     }
+}
+
+PlanError build_run_plan_into(const MasterFont& master, std::span<const uint16_t> input,
+                              RunPlan& plan) noexcept {
+    return build_into(master, input, plan);
+}
+
+PlanError build_run_plan_into(const MasterFont& master, std::span<const char16_t> input,
+                              RunPlan& plan) noexcept {
+    return build_into(master, input, plan);
+}
+
+PlanResult build_run_plan(const MasterFont& master, std::span<const char16_t> input) noexcept {
+    RunPlan plan;
+    const auto error = build_run_plan_into(master, input, plan);
+    if (error != PlanError::none) return {std::nullopt, error};
+    return {std::move(plan), PlanError::none};
 }
 
 }

@@ -8,6 +8,7 @@ from dataclasses import dataclass, replace
 import json
 from pathlib import Path
 import re
+import stat
 
 from .core import (TranslationRow, TranslationSnapshot, _document_for, effective_text_stage,
                    _read_source_document, _snapshot_digest, normalize_translation)
@@ -41,9 +42,10 @@ def _selected_files(root: Path):
         raise ValueError(f"translation directory is missing: {root}")
     routes = {}
     for path in sorted(root.rglob('*')):
-        if path.is_symlink() or (path.stat().st_file_attributes & 0x400 if hasattr(path.stat(), 'st_file_attributes') else False):
+        metadata = path.lstat()
+        if stat.S_ISLNK(metadata.st_mode) or getattr(metadata, 'st_file_attributes', 0) & 0x400:
             raise ValueError(f"translation input is a reparse point: {path}")
-        if not path.is_file() or path.suffix.lower() not in ('.csv', '.json'):
+        if not stat.S_ISREG(metadata.st_mode) or path.suffix.lower() not in ('.csv', '.json'):
             continue
         relative = path.relative_to(root).as_posix()
         shard = _shard_info(relative)
@@ -77,7 +79,7 @@ def _selected_files(root: Path):
             yield route, parts[index]
 
 
-def _read_tree(root: Path) -> TranslationSnapshot:
+def _read_tree(root: Path) -> tuple[dict, set[str]]:
     rows = {}
     routes = set()
     for route, path in _selected_files(root):
@@ -90,7 +92,7 @@ def _read_tree(root: Path) -> TranslationSnapshot:
             if row.exact_identity in rows:
                 raise ValueError(f"duplicate translation identity: {route}::{row.key}")
             rows[row.exact_identity] = row
-    return _snapshot(rows.values(), routes)
+    return rows, routes
 
 
 def usable(row: TranslationRow) -> bool:
@@ -105,7 +107,10 @@ def runtime_row(row: TranslationRow) -> TranslationRow:
     stage = row.stage
     if stage == 0 and not row.key.endswith('.__template__') and usable(row):
         stage = 1
-    return replace(row, translation=normalize_translation(text, stage), stage=stage)
+    normalized = normalize_translation(text, stage)
+    if stage == row.stage and normalized == text:
+        return row
+    return replace(row, translation=normalized, stage=stage)
 
 
 def _missing_runtime_templates(registry, present, source_root):
@@ -223,9 +228,8 @@ def _matches_window_slots(row, document, window, tokens):
     return True
 
 
-def _restore_body_context(snapshot, source_root, documents):
-    replacements = {}
-    for row in snapshot.rows:
+def _restore_body_context(rows, source_root, documents):
+    for identity, row in rows.items():
         if not row.key.endswith(_BODY_ROOT_SUFFIXES):
             continue
         context = row.context or ''
@@ -256,40 +260,55 @@ def _restore_body_context(snapshot, source_root, documents):
             continue
         sources = [dict(token=token, source_pointer=path) for token, path in zip(tokens, paths)]
         line = 'Template slot sources: ' + json.dumps(sources, ensure_ascii=False)
-        replacements[row.exact_identity] = replace(row, context=context + ('\n' if context else '') + line)
-    if not replacements:
-        return snapshot
-    return _snapshot((replacements.get(row.exact_identity, row) for row in snapshot.rows), snapshot.relative_paths)
+        rows[identity] = replace(row, context=context + ('\n' if context else '') + line)
 
 
-def load_release_inputs(root: Path, *, registry=None) -> ReleaseInputs:
+def _load_release_layers(root: Path, registry):
     root = Path(root)
-    templates = _read_tree(root / TEMPLATE_DIRECTORY)
-    fallback = _read_tree(root / FALLBACK_DIRECTORY)
-    route_map = {route: (route + '.json' if route + '.json' in templates.relative_paths else route)
-                 for route in fallback.relative_paths}
-    fallback = _snapshot((replace(row, relative_path=route_map[row.relative_path]) for row in fallback.rows),
-                         route_map.values())
+    template_rows, template_routes = _read_tree(root / TEMPLATE_DIRECTORY)
+    fallback_rows, fallback_routes = _read_tree(root / FALLBACK_DIRECTORY)
+    route_map = {route: (route + '.json' if route + '.json' in template_routes else route)
+                 for route in fallback_routes}
+    if any(source != target for source, target in route_map.items()):
+        remapped = (replace(row, relative_path=route_map[row.relative_path])
+                    for row in sorted(fallback_rows.values(), key=lambda row: row.exact_identity))
+        fallback_rows = {row.exact_identity: row for row in remapped}
+    fallback_routes = set(route_map.values())
     source_root = root.parent / 'localization' / 'source'
     if registry is not None:
         documents = {}
-        templates = _restore_body_context(templates, source_root, documents)
-        fallback = _restore_body_context(fallback, source_root, documents)
-    rows = {row.exact_identity: row for row in fallback.rows}
-    for row in templates.rows:
-        old = rows.get(row.exact_identity)
+        _restore_body_context(template_rows, source_root, documents)
+        _restore_body_context(fallback_rows, source_root, documents)
+    rows = dict(fallback_rows)
+    for identity, row in template_rows.items():
+        old = rows.get(identity)
         if usable(row) or old is None or not usable(old):
-            rows[row.exact_identity] = row
+            rows[identity] = row
     if registry is not None:
         missing = tuple(_missing_runtime_templates(registry, rows, source_root))
         if missing:
             missing_routes = {row.relative_path for row in missing}
-            if missing_routes - set(templates.relative_paths) - set(fallback.relative_paths):
+            if missing_routes - template_routes - fallback_routes:
                 raise ValueError('registered template is missing its translation route')
-            templates = _snapshot((*templates.rows, *missing), missing_routes.union(templates.relative_paths))
-            rows.update((row.exact_identity, row) for row in missing)
+            missing_rows = {row.exact_identity: row for row in missing}
+            template_rows.update(missing_rows)
+            template_routes.update(missing_routes)
+            rows.update(missing_rows)
+    return template_rows, template_routes, fallback_rows, fallback_routes, rows
+
+
+def load_release_snapshot(root: Path, *, registry, excluded_route: str) -> TranslationSnapshot:
+    _, template_routes, _, fallback_routes, rows = _load_release_layers(root, registry)
+    return _snapshot((runtime_row(row) for row in rows.values() if row.relative_path != excluded_route),
+                     (template_routes | fallback_routes) - {excluded_route})
+
+
+def load_release_inputs(root: Path, *, registry=None) -> ReleaseInputs:
+    template_rows, template_routes, fallback_rows, fallback_routes, rows = _load_release_layers(root, registry)
+    templates = _snapshot(template_rows.values(), template_routes)
+    fallback = _snapshot(fallback_rows.values(), fallback_routes)
     effective = _snapshot((runtime_row(row) for row in rows.values()),
-                          set(templates.relative_paths) | set(fallback.relative_paths))
+                          template_routes | fallback_routes)
     review = release_review_only_rows(effective, registry) if registry is not None else ()
     return ReleaseInputs(templates, fallback, effective, review)
 

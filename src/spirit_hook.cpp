@@ -6,17 +6,34 @@
 #include <bit>
 #include <cstdint>
 #include <mutex>
-#include <vector>
+#include <unordered_map>
 
 namespace sfh {
 
 struct SpiritHookState::State {
+    struct NameHash {
+        using is_transparent = void;
+        std::size_t operator()(std::string_view name) const noexcept {
+            return std::hash<std::string_view>{}(name);
+        }
+    };
+    struct Translation {
+        explicit Translation(std::string_view value) : display_name(value) {}
+        std::string display_name;
+        std::atomic<ObjcId> retained{};
+    };
+
     State(const RuntimeApi& api_value, const Config& config, Logger* logger_value)
-        : api(api_value), mappings(config.spirit_names().begin(), config.spirit_names().end()),
-          logger(logger_value) {}
+        : api(api_value), logger(logger_value) {
+        mappings.reserve(config.spirit_names().size());
+        for (const auto& mapping : config.spirit_names()) {
+            mappings.try_emplace(mapping.original_name, mapping.display_name);
+        }
+    }
 
     RuntimeApi api;
-    std::vector<SpiritNameMapping> mappings;
+    ObjcObjects objects{api, ObjcObjects::Lookup::cached};
+    std::unordered_map<std::string, Translation, NameHash, std::equal_to<>> mappings;
     Logger* logger{};
     ObjcMethod method{};
     OriginalImpSlot original;
@@ -35,7 +52,7 @@ constexpr std::string_view spirit_encoding =
 using SpiritFn = ObjcId (*)(ObjcId, Selector, SpiritFrame, ObjcId, ObjcId,
                             std::int32_t, std::int32_t, std::int32_t);
 
-std::atomic<std::shared_ptr<SpiritHookState::State>> hook_state;
+HookStateSlot<SpiritHookState::State> hook_state;
 std::mutex hook_install_mutex;
 
 template <typename Function>
@@ -50,18 +67,10 @@ Imp callback_imp(Function callback) noexcept {
     return std::bit_cast<Imp>(callback);
 }
 
-const SpiritNameMapping* mapping_for(const SpiritHookState::State& state,
-                                     std::string_view original) noexcept {
-    for (const auto& mapping : state.mappings) {
-        if (mapping.original_name == original) return &mapping;
-    }
-    return nullptr;
-}
-
 ObjcId spirit_hook(ObjcId self, Selector command, SpiritFrame frame,
                    ObjcId name, ObjcId description, std::int32_t is_spirit,
                    std::int32_t no_spirit, std::int32_t is_female) noexcept {
-    const auto state = hook_state.load(std::memory_order_acquire);
+    const auto state = hook_state.acquire();
     if (!state || !state->gate) return nullptr;
     auto call = state->gate->enter();
     const auto original = state->original.wait();
@@ -77,16 +86,30 @@ ObjcId spirit_hook(ObjcId self, Selector command, SpiritFrame frame,
     if (!call.extension_enabled() || !name) return delegate(name);
 
     try {
-        const ObjcObjects objects(state->api);
+        const auto& objects = state->objects;
         const auto* original_utf8 = objects.utf8_string(name);
         if (!original_utf8) return delegate(name);
-        const auto* mapping = mapping_for(*state, original_utf8);
-        if (!mapping) return delegate(name);
-        const auto replacement = objects.string_with_utf8(mapping->display_name.c_str());
-        if (!replacement) return delegate(name);
+        const auto mapping = state->mappings.find(std::string_view{original_utf8});
+        if (mapping == state->mappings.end()) return delegate(name);
+        auto& translation = mapping->second;
+        auto replacement = translation.retained.load(std::memory_order_acquire);
+        if (!replacement) {
+            replacement = objects.string_with_utf8(translation.display_name.c_str());
+            if (!replacement) return delegate(name);
+            if (const auto retained = objects.retain(replacement)) {
+                ObjcId existing{};
+                if (translation.retained.compare_exchange_strong(existing, retained,
+                                                                  std::memory_order_acq_rel)) {
+                    replacement = retained;
+                } else {
+                    objects.release(retained);
+                    replacement = existing;
+                }
+            }
+        }
         if (state->logger && !state->mapping_logged.test_and_set(std::memory_order_relaxed)) {
             state->logger->write(LogSeverity::info, "spirit name mapped %s -> %s",
-                                 mapping->original_name.c_str(), mapping->display_name.c_str());
+                                 mapping->first.c_str(), translation.display_name.c_str());
         }
         return delegate(replacement);
     } catch (...) {
@@ -137,15 +160,13 @@ bool SpiritHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
         state_->method = spirit_method;
         state_->gate = &gate;
         gate.disable();
-        std::shared_ptr<State> expected;
-        if (!hook_state.compare_exchange_strong(expected, state_, std::memory_order_acq_rel)) {
+        if (!hook_state.install(state_)) {
             return false;
         }
         state_->prepared = true;
         return true;
     } catch (...) {
-        auto installed = state_;
-        hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+        hook_state.clear(state_.get());
         return false;
     }
 }
@@ -176,9 +197,16 @@ void SpiritHookState::retire_after_rollback() noexcept {
         if (!state_->prepared || state_->retired) return;
         state_->retired = true;
         state_->prepared = false;
-        if (state_->stage_started) return;
-        auto installed = state_;
-        hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+        if (state_->stage_started) {
+            for (auto& [name, translation] : state_->mappings) {
+                if (const auto retained =
+                        translation.retained.exchange(nullptr, std::memory_order_acq_rel)) {
+                    state_->objects.release(retained);
+                }
+            }
+            return;
+        }
+        hook_state.clear(state_.get());
     } catch (...) {
     }
 }

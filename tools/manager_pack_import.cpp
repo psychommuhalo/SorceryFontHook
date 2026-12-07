@@ -327,7 +327,7 @@ bool WriteStagedFile(const fs::path& target, std::string_view content, std::wstr
 
     DWORD written{};
     const bool ok = WriteFile(file, content.data(), static_cast<DWORD>(content.size()), &written, nullptr) &&
-        written == content.size() && FlushFileBuffers(file);
+        written == content.size();
     CloseHandle(file);
     if (!ok) {
         DeleteFileW(target.c_str());
@@ -338,19 +338,12 @@ bool WriteStagedFile(const fs::path& target, std::string_view content, std::wstr
 }
 
 struct StagedPack {
-    fs::path manifest_root;
     std::vector<GenerationArtifact> artifacts;
     bool keep_artifacts{};
 
     ~StagedPack() {
         if (!keep_artifacts) {
             for (const auto& artifact : artifacts) DeleteFileW(artifact.staged_path.c_str());
-        }
-        if (!manifest_root.empty()) {
-            std::error_code ec;
-            fs::remove(manifest_root / kManifest, ec);
-            fs::remove(manifest_root / L"localization", ec);
-            fs::remove(manifest_root, ec);
         }
     }
 };
@@ -388,29 +381,20 @@ PackImportResult ImportLocalizationPack(const std::filesystem::path& game_root,
             return result;
         }
 
-        const auto prefix = game_root / (L".sfh-import-" + std::to_wstring(GetCurrentProcessId()) + L"-" +
-            std::to_wstring(GetCurrentThreadId()) + L"-" + std::to_wstring(GetTickCount64()));
-        StagedPack staged;
-        if (!fs::create_directory(prefix, ec)) {
-            result.error = L"无法创建更新包临时目录。";
-            return result;
-        }
-        staged.manifest_root = prefix;
-        if (!fs::create_directory(prefix / L"localization", ec)) {
-            result.error = L"无法创建更新包临时目录。";
-            return result;
-        }
-        if (!WriteStagedFile(prefix / kManifest, files.at(kManifest), result.error)) return result;
-        const auto loaded = load_install_manifest(prefix.wstring());
+        const auto loaded = parse_install_manifest(files.at(kManifest));
         if (!loaded.ok) {
             result.error = L"权威译文更新包的安装清单有误：" + loaded.error;
             return result;
         }
 
+        const auto prefix = game_root / (L".sfh-import-" + std::to_wstring(GetCurrentProcessId()) + L"-" +
+            std::to_wstring(GetCurrentThreadId()) + L"-" + std::to_wstring(GetTickCount64()));
+        StagedPack staged;
         staged.artifacts.reserve(files.size());
         const auto stage = [&](const std::string& relative, std::string_view content, const Sha256& hash) {
             const auto path = prefix.wstring() + L"-" + std::to_wstring(staged.artifacts.size()) + L".staged";
             GenerationArtifact artifact{relative, path, hash, GenerationDestination::resource_root};
+            artifact.reuse_identical_destination = true;
             if (!WriteStagedFile(path, content, result.error)) return false;
             staged.artifacts.push_back(std::move(artifact));
             return true;

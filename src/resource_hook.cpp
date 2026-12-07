@@ -71,6 +71,7 @@ struct ResourceHookState::State {
           logger(logger_value) {}
 
     RuntimeApi api;
+    ObjcObjects objects{api, ObjcObjects::Lookup::cached};
     AtlasLoader loader;
     SpellbookPageLoader spellbook_loader;
     LocaleJsonLoader locale_loader;
@@ -89,7 +90,7 @@ namespace {
 
 using ResourceFn = ObjcId (*)(ObjcId, Selector, ObjcId, ObjcId);
 
-std::atomic<std::shared_ptr<ResourceHookState::State>> hook_state;
+HookStateSlot<ResourceHookState::State> hook_state;
 // Keep the most recently retired callback state reachable for callers which
 // captured the replacement IMP before rollback.  The callback is a single
 // process-wide function pointer, so it cannot carry its state in the IMP
@@ -147,9 +148,9 @@ ResourceBytes load_store_ui_texture(const void* context, std::string_view resour
 
 ObjcId resource_hook(ObjcId self, Selector command, ObjcId resource_name,
                      ObjcId resource_type) noexcept {
-    const auto active_state = hook_state.load(std::memory_order_acquire);
-    const auto state = active_state
-        ? active_state : retired_hook_state.load(std::memory_order_acquire);
+    const auto active_state = hook_state.acquire();
+    const auto retired = active_state ? nullptr : retired_hook_state.load(std::memory_order_acquire);
+    auto* const state = active_state ? active_state.get() : retired.get();
     if (!state) return nullptr;
     if (!active_state) {
         const auto original = state->original.wait();
@@ -175,7 +176,7 @@ ObjcId resource_hook(ObjcId self, Selector command, ObjcId resource_name,
     ReentrancyGuard guard{resource_hook_active};
 
     try {
-        const ObjcObjects objects(state->api);
+        const auto& objects = state->objects;
         const auto* resource_utf8 = objects.utf8_string(resource_name);
         if (!resource_utf8) return delegate();
         std::string resource{resource_utf8};
@@ -235,14 +236,6 @@ ObjcId resource_hook(ObjcId self, Selector command, ObjcId resource_name,
             const auto original_data = delegate();
             const auto container_directory = lookup.container_directory();
             if (!original_data || container_directory.empty()) {
-                if (state->logger) {
-                    state->logger->write(
-                        LogSeverity::warning,
-                        "locale fallback canonical=%s original=%p container=%s",
-                        locale_request->canonical_resource.c_str(), original_data,
-                        container_directory.empty() ? "<unmapped>" :
-                            std::string(container_directory).c_str());
-                }
                 return original_data;
             }
             const auto loaded = state->locale_loader.load_json(
@@ -258,18 +251,11 @@ ObjcId resource_hook(ObjcId self, Selector command, ObjcId resource_name,
                             LogSeverity::info,
                             "locale override canonical=%s container=%s bytes=%u",
                             locale_request->canonical_resource.c_str(),
-                            std::string(container_directory).c_str(),
+                            container_directory.data(),
                             static_cast<unsigned>(loaded.bytes->size()));
                     }
                     return data;
                 }
-            }
-            if (state->logger) {
-                state->logger->write(
-                    LogSeverity::warning,
-                    "locale fallback canonical=%s container=%s reason=external_unavailable",
-                    locale_request->canonical_resource.c_str(),
-                    std::string(container_directory).c_str());
             }
             return original_data;
         }
@@ -285,6 +271,21 @@ ObjcId resource_hook(ObjcId self, Selector command, ObjcId resource_name,
         if (nil_type && type == "png") return delegate();
         if (!state->loader.load_atlas) return delegate();
         const auto loaded = state->loader.load_atlas(state->loader.context, resource, type);
+        if (loaded.prepared_data) {
+            const auto data = static_cast<ObjcId>(loaded.prepared_data.get());
+            const auto retain = state->api.sel_registerName("retain");
+            const auto method = state->api.class_getInstanceMethod(state->api.object_getClass(data), retain);
+            if (!method || !encoding_equals(state->api.method_getTypeEncoding(method), "@8@0:4")) {
+                return delegate();
+            }
+            using RetainFn = ObjcId (*)(ObjcId, Selector);
+            const auto imp = state->api.objc_msg_lookup(data, retain);
+            if (!imp) return delegate();
+            const auto retained = typed_imp<RetainFn>(imp)(data, retain);
+            if (const auto result = objects.autorelease(retained)) return result;
+            objects.release(retained);
+            return delegate();
+        }
         if (!loaded.bytes || loaded.bytes->empty() ||
             loaded.bytes->size() > (std::numeric_limits<uint32_t>::max)()) {
             return delegate();
@@ -362,15 +363,13 @@ bool ResourceHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept 
         state_->method = resource_method;
         state_->gate = &gate;
         gate.disable();
-        std::shared_ptr<State> expected;
-        if (!hook_state.compare_exchange_strong(expected, state_, std::memory_order_acq_rel)) {
+        if (!hook_state.install(state_)) {
             return false;
         }
         state_->prepared = true;
         return true;
     } catch (...) {
-        auto installed = state_;
-        hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+        hook_state.clear(state_.get());
         return false;
     }
 }
@@ -400,8 +399,7 @@ void ResourceHookState::retire_after_rollback() noexcept {
         state_->prepared = false;
         state_->stage_started = false;
         retired_hook_state.store(state_, std::memory_order_release);
-        auto installed = state_;
-        hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+        hook_state.clear(state_.get());
     } catch (...) {
     }
 }

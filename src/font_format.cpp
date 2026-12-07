@@ -1,5 +1,6 @@
 #include "sfh/font_format.h"
 
+#include <algorithm>
 #include <cstring>
 #include <cmath>
 #include <limits>
@@ -7,6 +8,8 @@
 
 namespace sfh {
 namespace {
+
+constexpr uint16_t absent_glyph = 0xFFFF;
 
 bool checked_mul(size_t left, size_t right, size_t& result) noexcept {
     if (left != 0 && right > std::numeric_limits<size_t>::max() / left) {
@@ -35,11 +38,13 @@ ParseResult failure(ParseError error) noexcept {
 }
 
 std::optional<uint32_t> MasterFont::index_for(uint32_t codepoint) const noexcept {
-    const auto found = glyph_index_.find(codepoint);
-    if (found == glyph_index_.end()) {
-        return std::nullopt;
+    if (codepoint < bmp_index_.size()) {
+        const auto index = bmp_index_[codepoint];
+        return index == absent_glyph ? std::nullopt : std::optional<uint32_t>{index};
     }
-    return found->second;
+    const auto found = supplementary_index_.find(codepoint);
+    return found == supplementary_index_.end() ? std::nullopt :
+        std::optional<uint32_t>{found->second};
 }
 
 const Glyph* MasterFont::glyph_for(uint32_t codepoint) const noexcept {
@@ -51,13 +56,20 @@ const Glyph* MasterFont::glyph_for(uint32_t codepoint) const noexcept {
 }
 
 const Ligature* MasterFont::ligature_for(uint32_t left, uint32_t right) const noexcept {
-    const auto found = ligature_index_.find(pair_key(left, right));
-    return found == ligature_index_.end() ? nullptr : &ligatures_[found->second];
+    for (auto ligature = ligatures_.rbegin(); ligature != ligatures_.rend(); ++ligature) {
+        if (ligature->left == left && ligature->right == right) return &*ligature;
+    }
+    return nullptr;
 }
 
 const Kerning* MasterFont::kerning_for(uint32_t left, uint32_t right) const noexcept {
-    const auto found = kerning_index_.find(pair_key(left, right));
-    return found == kerning_index_.end() ? nullptr : &kernings_[found->second];
+    if (left > max_kerning_codepoint_ || right > max_kerning_codepoint_) return nullptr;
+    const auto key = pair_key(left, right);
+    const auto found = std::upper_bound(kerning_index_.begin(), kerning_index_.end(), key,
+        [](uint64_t value, const auto& entry) { return value < entry.first; });
+    if (found == kerning_index_.begin()) return nullptr;
+    const auto& match = *(found - 1);
+    return match.first == key ? &kernings_[match.second] : nullptr;
 }
 
 ParseResult parse_font(std::span<const std::byte> bytes, AtlasSize atlas) noexcept {
@@ -97,8 +109,7 @@ ParseResult parse_font(std::span<const std::byte> bytes, AtlasSize atlas) noexce
         font->glyphs_.reserve(header.glyph_count);
         font->ligatures_.reserve(header.ligature_count);
         font->kernings_.reserve(header.kerning_count);
-        font->glyph_index_.reserve(header.glyph_count);
-        font->ligature_index_.reserve(header.ligature_count);
+        font->bmp_index_.fill(absent_glyph);
         font->kerning_index_.reserve(header.kerning_count);
 
         size_t offset = sizeof(DiskHeader);
@@ -127,7 +138,12 @@ ParseResult parse_font(std::span<const std::byte> bytes, AtlasSize atlas) noexce
                 uint64_t(glyph.texture_y) + height > atlas.height) {
                 return failure(ParseError::rectangle_outside_atlas);
             }
-            if (!font->glyph_index_.emplace(glyph.codepoint, index).second) {
+            const auto glyph_index = static_cast<uint16_t>(index);
+            if (glyph.codepoint < font->bmp_index_.size()) {
+                auto& target = font->bmp_index_[glyph.codepoint];
+                if (target != absent_glyph) return failure(ParseError::duplicate_glyph);
+                target = glyph_index;
+            } else if (!font->supplementary_index_.emplace(glyph.codepoint, glyph_index).second) {
                 return failure(ParseError::duplicate_glyph);
             }
             font->glyphs_.push_back(glyph);
@@ -140,7 +156,6 @@ ParseResult parse_font(std::span<const std::byte> bytes, AtlasSize atlas) noexce
             Ligature ligature{};
             std::memcpy(&ligature, &disk_ligature, sizeof(ligature));
             font->ligatures_.push_back(ligature);
-            font->ligature_index_[pair_key(ligature.left, ligature.right)] = index;
         }
 
         for (uint32_t index = 0; index < header.kerning_count; ++index) {
@@ -150,8 +165,12 @@ ParseResult parse_font(std::span<const std::byte> bytes, AtlasSize atlas) noexce
             Kerning kerning{};
             std::memcpy(&kerning, &disk_kerning, sizeof(kerning));
             font->kernings_.push_back(kerning);
-            font->kerning_index_[pair_key(kerning.left, kerning.right)] = index;
+            font->kerning_index_.emplace_back(pair_key(kerning.left, kerning.right),
+                                               static_cast<uint16_t>(index));
+            font->max_kerning_codepoint_ = (std::max)({font->max_kerning_codepoint_,
+                                                     kerning.left, kerning.right});
         }
+        std::sort(font->kerning_index_.begin(), font->kerning_index_.end());
 
         if (const auto replacement = font->index_for(0xFFFDu)) {
             font->missing_index_ = replacement;

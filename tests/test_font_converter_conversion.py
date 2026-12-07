@@ -623,11 +623,11 @@ class ConversionTests(unittest.TestCase):
         ) as validate_manifest:
             convert_profiles((config,), self.generated, deploy)
 
-        self.assertEqual(font_validations, 4)
+        self.assertEqual(font_validations, 2)
         atlas_validations = sum(len(call.args) == 2 for call in validate_png.call_args_list)
         preview_validations = sum(len(call.args) == 1 for call in validate_png.call_args_list)
-        self.assertEqual((atlas_validations, preview_validations), (4, 2))
-        self.assertEqual(validate_manifest.call_count, 3)
+        self.assertEqual((atlas_validations, preview_validations), (2, 1))
+        self.assertEqual(validate_manifest.call_count, 2)
 
     def test_ini_changed_after_discovery_fails_before_preparation(self):
         config = self._profile()

@@ -13,6 +13,7 @@
 #include <cmath>
 #include <cstring>
 #include <filesystem>
+#include <future>
 #include <limits>
 #include <unordered_map>
 
@@ -99,12 +100,12 @@ void DecodeBc3AlphaBlock(const std::uint8_t* block, std::uint8_t out_a[16]) noex
 }
 
 void DecodeDxtBlocksToBgra(const std::uint8_t* blocks, std::uint32_t width, std::uint32_t height,
-                           std::uint32_t blocks_x, std::uint32_t blocks_y, bool is_dxt5,
+                           std::uint32_t blocks_x, bool is_dxt5, std::uint32_t x0, std::uint32_t y0,
                            std::vector<std::uint8_t>& bgra) {
     bgra.assign(static_cast<size_t>(width) * height * 4, 0);
     const std::uint32_t stride = is_dxt5 ? 16u : 8u;
-    for (std::uint32_t by = 0; by < blocks_y; ++by) {
-        for (std::uint32_t bx = 0; bx < blocks_x; ++bx) {
+    for (std::uint32_t by = y0 / 4; by * 4 < y0 + height; ++by) {
+        for (std::uint32_t bx = x0 / 4; bx * 4 < x0 + width; ++bx) {
             const std::uint8_t* ptr = blocks + (static_cast<size_t>(by) * blocks_x + bx) * stride;
             std::uint8_t rgba[16][4]{};
             std::uint8_t alpha[16]{};
@@ -117,21 +118,29 @@ void DecodeDxtBlocksToBgra(const std::uint8_t* blocks, std::uint32_t width, std:
             }
             for (int py = 0; py < 4; ++py) {
                 const std::uint32_t y = by * 4 + py;
-                if (y >= height) continue;
+                if (y < y0 || y - y0 >= height) continue;
                 for (int px = 0; px < 4; ++px) {
                     const std::uint32_t x = bx * 4 + px;
-                    if (x >= width) continue;
-                    std::memcpy(&bgra[(static_cast<size_t>(y) * width + x) * 4], rgba[py * 4 + px], 4);
+                    if (x < x0 || x - x0 >= width) continue;
+                    std::memcpy(&bgra[(static_cast<size_t>(y - y0) * width + x - x0) * 4], rgba[py * 4 + px], 4);
                 }
             }
         }
     }
 }
 
-bool ReadFileRange(const std::wstring& path, std::uint32_t offset, std::uint32_t size,
+struct ObbFile {
+    HANDLE handle;
+    explicit ObbFile(const std::wstring& path)
+        : handle(CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE,
+                             nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr)) {}
+    ~ObbFile() { if (handle != INVALID_HANDLE_VALUE) CloseHandle(handle); }
+    ObbFile(const ObbFile&) = delete;
+    ObbFile& operator=(const ObbFile&) = delete;
+};
+
+bool ReadFileRange(HANDLE file, std::uint32_t offset, std::uint32_t size,
                    std::vector<std::uint8_t>& out) {
-    HANDLE file = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE,
-                              nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
     if (file == INVALID_HANDLE_VALUE) return false;
     LARGE_INTEGER pos{};
     pos.QuadPart = offset;
@@ -141,14 +150,13 @@ bool ReadFileRange(const std::wstring& path, std::uint32_t offset, std::uint32_t
         DWORD read{};
         ok = (size == 0) || (ReadFile(file, out.data(), size, &read, nullptr) != FALSE && read == size);
     }
-    CloseHandle(file);
     return ok;
 }
 
-bool ReadObbEntryBytes(const std::wstring& obb_path, const installer::ObbEntry& entry,
+bool ReadObbEntryBytes(HANDLE file, const installer::ObbEntry& entry,
                        const installer::ZlibApi* zlib, std::vector<std::uint8_t>& out) {
     std::vector<std::uint8_t> packed;
-    if (!ReadFileRange(obb_path, entry.data_offset, entry.packed_size, packed)) return false;
+    if (!ReadFileRange(file, entry.data_offset, entry.packed_size, packed)) return false;
     if (entry.original_size != 0 && entry.original_size != entry.packed_size && zlib) {
         std::vector<std::byte> decoded;
         if (zlib->decompress(std::as_bytes(std::span(packed)), entry.original_size, decoded)) {
@@ -161,12 +169,12 @@ bool ReadObbEntryBytes(const std::wstring& obb_path, const installer::ObbEntry& 
     return true;
 }
 
-void ReadImgDisplaySize(const std::wstring& obb_path, const installer::ObbEntry& entry,
+void ReadImgDisplaySize(HANDLE file, const installer::ObbEntry& entry,
                         const installer::ZlibApi* zlib, int min_dimension,
                         std::uint32_t& width, std::uint32_t& height) {
     std::vector<std::uint8_t> bytes;
     std::int32_t vals[5]{};
-    if (!ReadObbEntryBytes(obb_path, entry, zlib, bytes) || bytes.size() < sizeof(vals)) return;
+    if (!ReadObbEntryBytes(file, entry, zlib, bytes) || bytes.size() < sizeof(vals)) return;
     std::memcpy(vals, bytes.data(), sizeof(vals));
     if (vals[3] < min_dimension || vals[4] < min_dimension) return;
     width = static_cast<std::uint32_t>(vals[3]);
@@ -195,25 +203,32 @@ DecodedImage ResizeBgra(const DecodedImage& src, std::uint32_t dst_w, std::uint3
 
     const float sx = static_cast<float>(src.width) / static_cast<float>(dst_w);
     const float sy = static_cast<float>(src.height) / static_cast<float>(dst_h);
+    constexpr std::uint32_t unit = 1U << 12;
+    struct Column { std::uint32_t first, second, weight; };
+    std::vector<Column> columns;
+    columns.reserve(dst_w);
+    for (std::uint32_t x = 0; x < dst_w; ++x) {
+        const float fx = std::max(0.0f, (static_cast<float>(x) + 0.5f) * sx - 0.5f);
+        const auto x0 = std::min(src.width - 1, static_cast<std::uint32_t>(fx));
+        columns.push_back({x0, std::min(src.width - 1, x0 + 1),
+                           static_cast<std::uint32_t>((fx - static_cast<float>(x0)) * unit + 0.5f)});
+    }
     for (std::uint32_t y = 0; y < dst_h; ++y) {
         const float fy = std::max(0.0f, (static_cast<float>(y) + 0.5f) * sy - 0.5f);
         const std::uint32_t y0 = std::min(src.height - 1, static_cast<std::uint32_t>(fy));
         const std::uint32_t y1 = std::min(src.height - 1, y0 + 1);
-        const float wy = fy - static_cast<float>(y0);
+        const auto wy = static_cast<std::uint32_t>((fy - static_cast<float>(y0)) * unit + 0.5f);
         for (std::uint32_t x = 0; x < dst_w; ++x) {
-            const float fx = std::max(0.0f, (static_cast<float>(x) + 0.5f) * sx - 0.5f);
-            const std::uint32_t x0 = std::min(src.width - 1, static_cast<std::uint32_t>(fx));
-            const std::uint32_t x1 = std::min(src.width - 1, x0 + 1);
-            const float wx = fx - static_cast<float>(x0);
+            const auto [x0, x1, wx] = columns[x];
             const std::uint8_t* p00 = &src.pixels[(static_cast<size_t>(y0) * src.width + x0) * 4];
             const std::uint8_t* p10 = &src.pixels[(static_cast<size_t>(y0) * src.width + x1) * 4];
             const std::uint8_t* p01 = &src.pixels[(static_cast<size_t>(y1) * src.width + x0) * 4];
             const std::uint8_t* p11 = &src.pixels[(static_cast<size_t>(y1) * src.width + x1) * 4];
             std::uint8_t* out = &dst.pixels[(static_cast<size_t>(y) * dst_w + x) * 4];
             for (int c = 0; c < 4; ++c) {
-                const float top = p00[c] * (1.0f - wx) + p10[c] * wx;
-                const float bot = p01[c] * (1.0f - wx) + p11[c] * wx;
-                out[c] = ClampByte(static_cast<int>(std::lround(top * (1.0f - wy) + bot * wy)));
+                const auto top = p00[c] * (unit - wx) + p10[c] * wx;
+                const auto bot = p01[c] * (unit - wx) + p11[c] * wx;
+                out[c] = static_cast<std::uint8_t>((top * (unit - wy) + bot * wy + unit * unit / 2) >> 24);
             }
         }
     }
@@ -306,36 +321,23 @@ float SmoothStep(float edge0, float edge1, float x) noexcept {
     return t * t * (3.0f - 2.0f * t);
 }
 
+bool DecodeCrunchRegion(std::span<const std::uint8_t> crn_bytes, std::uint32_t preferred_level,
+                        bool map_region, DecodedImage& out);
+
 // Build the 320x320 dark-inked, Gaussian-blurred, radial-feathered circular map bitmap from S1_map.crn.
 bool BuildFeatheredMapFromCrn(std::span<const std::uint8_t> crn_bytes, DecodedImage& out) {
-    // Decode mip level 1 (2048x2048 from 4096x4096) for crisp detail & fast load (~15ms).
-    DecodedImage mip;
-    if (!DecodeCrunchToBgra(crn_bytes, 1, mip) || mip.width < 1024 || mip.height < 1024) return false;
-
-    // Crop the wooden bridge / river bend / crossroads patch (1520..1980, 2060..2520 in 4096 space).
-    const float scale = static_cast<float>(mip.width) / 4096.0f;
-    const int cx0 = std::clamp(static_cast<int>(std::lround(1520.0f * scale)), 0, static_cast<int>(mip.width) - 4);
-    const int cy0 = std::clamp(static_cast<int>(std::lround(2060.0f * scale)), 0, static_cast<int>(mip.height) - 4);
-    const int cw = std::clamp(static_cast<int>(std::lround(460.0f * scale)), 4, static_cast<int>(mip.width) - cx0);
-    const int ch = std::clamp(static_cast<int>(std::lround(460.0f * scale)), 4, static_cast<int>(mip.height) - cy0);
-
     DecodedImage cropped;
-    cropped.width = static_cast<std::uint32_t>(cw);
-    cropped.height = static_cast<std::uint32_t>(ch);
-    cropped.pixels.resize(static_cast<size_t>(cw) * ch * 4);
+    if (!DecodeCrunchRegion(crn_bytes, 1, true, cropped)) return false;
 
     // Composite RGBA over woodblock dark ink (R=18, G=14, B=10) matching Sorcery!'s map shader!
-    for (int y = 0; y < ch; ++y) {
-        for (int x = 0; x < cw; ++x) {
-            const auto* s = &mip.pixels[(static_cast<size_t>(cy0 + y) * mip.width + (cx0 + x)) * 4];
-            auto* d = &cropped.pixels[(static_cast<size_t>(y) * cw + x) * 4];
-            const int a = s[3];
+    for (std::size_t offset = 0; offset < cropped.pixels.size(); offset += 4) {
+            auto* d = cropped.pixels.data() + offset;
+            const int a = d[3];
             const int inv = 255 - a;
-            d[0] = static_cast<std::uint8_t>((s[0] * a + 10 * inv) / 255);  // B
-            d[1] = static_cast<std::uint8_t>((s[1] * a + 14 * inv) / 255);  // G
-            d[2] = static_cast<std::uint8_t>((s[2] * a + 18 * inv) / 255);  // R
+            d[0] = static_cast<std::uint8_t>((d[0] * a + 10 * inv) / 255);  // B
+            d[1] = static_cast<std::uint8_t>((d[1] * a + 14 * inv) / 255);  // G
+            d[2] = static_cast<std::uint8_t>((d[2] * a + 18 * inv) / 255);  // R
             d[3] = 255;
-        }
     }
 
     constexpr int S = 320;
@@ -379,12 +381,14 @@ bool BuildFeatheredMapFromCrn(std::span<const std::uint8_t> crn_bytes, DecodedIm
 
 }  // namespace
 
-bool DecodeWicImage(std::span<const std::uint8_t> encoded, bool premultiply, DecodedImage& out) {
+bool DecodeWicImage(std::span<const std::uint8_t> encoded, bool premultiply, DecodedImage& out,
+                    IWICImagingFactory* factory) {
     if (encoded.empty()) return false;
-    ComPtr<IWICImagingFactory> factory;
-    if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER,
-                                IID_PPV_ARGS(&factory)))) {
-        return false;
+    ComPtr<IWICImagingFactory> local_factory;
+    if (!factory) {
+        if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER,
+                                    IID_PPV_ARGS(&local_factory)))) return false;
+        factory = local_factory.Get();
     }
     ComPtr<IWICStream> stream;
     if (FAILED(factory->CreateStream(&stream))) return false;
@@ -438,11 +442,12 @@ bool LoadModuleRcData(unsigned int resource_id, std::span<const std::uint8_t>& o
     return true;
 }
 
-bool DecodeCrunchToBgra(std::span<const std::uint8_t> crn_bytes, std::uint32_t preferred_level,
-                        DecodedImage& out) {
+namespace {
+bool DecodeCrunchRegion(std::span<const std::uint8_t> crn_bytes, std::uint32_t preferred_level,
+                        bool map_region, DecodedImage& out) {
     if (crn_bytes.size() < 20) return false;
     if (crn_bytes[0] != 'H' || crn_bytes[1] != 'x') {
-        return DecodeWicImage(crn_bytes, false, out);
+        return !map_region && DecodeWicImage(crn_bytes, false, out);
     }
 
     crnd::crn_texture_info tex_info{};
@@ -474,14 +479,30 @@ bool DecodeCrunchToBgra(std::span<const std::uint8_t> crn_bytes, std::uint32_t p
     crnd::crnd_unpack_end(ctx);
     if (!unpacked) return false;
 
+    std::uint32_t x0{}, y0{};
     out.width = lvl_info.m_width;
     out.height = lvl_info.m_height;
-    out.display_width = lvl_info.m_width;
-    out.display_height = lvl_info.m_height;
+    if (map_region) {
+        if (out.width < 1024 || out.height < 1024) return false;
+        // Crop around the bridge and the river bend in 4096 px source coordinates.
+        const auto scale = [&](std::uint32_t n) { return (n * lvl_info.m_width + 2048) / 4096; };
+        x0 = (std::min)(scale(1520), out.width - 4);
+        y0 = (std::min)(scale(2060), out.height - 4);
+        out.width = std::clamp(scale(460), 4U, out.width - x0);
+        out.height = std::clamp(scale(460), 4U, out.height - y0);
+    }
+    out.display_width = out.width;
+    out.display_height = out.height;
     out.premultiplied = false;
-    DecodeDxtBlocksToBgra(dxt_blocks.data(), lvl_info.m_width, lvl_info.m_height,
-                          lvl_info.m_blocks_x, lvl_info.m_blocks_y, is_dxt5, out.pixels);
+    DecodeDxtBlocksToBgra(dxt_blocks.data(), out.width, out.height,
+                          lvl_info.m_blocks_x, is_dxt5, x0, y0, out.pixels);
     return true;
+}
+}
+
+bool DecodeCrunchToBgra(std::span<const std::uint8_t> crn_bytes, std::uint32_t preferred_level,
+                        DecodedImage& out) {
+    return DecodeCrunchRegion(crn_bytes, preferred_level, false, out);
 }
 
 void PremultiplyBgraInPlace(DecodedImage& img) {
@@ -562,10 +583,39 @@ void LoadObbAssetBundle(const std::wstring& game_root, ObbAssetBundle& bundle) {
     std::wstring zlib_err;
     const bool has_zlib = zlib.load(root / L"zlib1.dll", false, zlib_err);
     const installer::ZlibApi* zlib_ptr = has_zlib ? &zlib : nullptr;
+    const auto load_monsters = [&](const wchar_t* archive, DecodedImage* map) {
+        std::vector<MonsterRef> monsters;
+        const std::wstring path = (root / archive).wstring();
+        const auto inspected = installer::inspect_obb(path);
+        if (!inspected.ok) return monsters;
+        const ObbFile file(path);
+        std::unordered_map<std::string_view, const installer::ObbEntry*> by_name;
+        by_name.reserve(inspected.entries.size());
+        for (const auto& entry : inspected.entries) by_name.emplace(entry.name, &entry);
+        if (map) {
+            const auto found = by_name.find("S1_map.crn");
+            std::vector<std::uint8_t> bytes;
+            if (found != by_name.end() && ReadObbEntryBytes(file.handle, *found->second, zlib_ptr, bytes))
+                BuildFeatheredMapFromCrn(bytes, *map);
+        }
+        for (const auto& entry : inspected.entries) {
+            if (!IsNumericStem(entry.name, ".ktx")) continue;
+            const auto metadata = by_name.find(entry.name.substr(0, entry.name.size() - 4) + ".img");
+            std::uint32_t width = 700, height = 1180;
+            if (metadata != by_name.end() && metadata->second->packed_size >= 20)
+                ReadImgDisplaySize(file.handle, *metadata->second, zlib_ptr, 65, width, height);
+            monsters.push_back({path, entry.name, entry.data_offset, entry.packed_size,
+                                entry.original_size, width, height});
+        }
+        return monsters;
+    };
+    auto s1 = std::async(std::launch::async, load_monsters, L"s1.obb", &bundle.feathered_map);
+    auto s2 = std::async(std::launch::async, load_monsters, L"s2.obb", nullptr);
 
     // 1. common.obb UI assets
     const std::wstring common_path = (root / L"common.obb").wstring();
     if (const auto common = installer::inspect_obb(common_path); common.ok) {
+        const ObbFile file(common_path);
         std::unordered_map<std::string, const installer::ObbEntry*> by_name;
         by_name.reserve(common.entries.size());
         for (const auto& e : common.entries) by_name.emplace(e.name, &e);
@@ -574,14 +624,14 @@ void LoadObbAssetBundle(const std::wstring& game_root, ObbAssetBundle& bundle) {
             const auto it = by_name.find(name);
             if (it == by_name.end()) return;
             std::vector<std::uint8_t> bytes;
-            if (!ReadObbEntryBytes(common_path, *it->second, zlib_ptr, bytes)) return;
+            if (!ReadObbEntryBytes(file.handle, *it->second, zlib_ptr, bytes)) return;
             if (DecodeCrunchToBgra(bytes, mip_lvl, dst)) PremultiplyBgraInPlace(dst);
         };
         auto load_flag = [&](const char* texture, const char* metadata, DecodedImage& flag) {
             load_ui(texture, 1, flag);
             const auto it = by_name.find(metadata);
             if (flag.valid() && it != by_name.end()) {
-                ReadImgDisplaySize(common_path, *it->second, zlib_ptr, 1,
+                ReadImgDisplaySize(file.handle, *it->second, zlib_ptr, 1,
                                    flag.display_width, flag.display_height);
             }
         };
@@ -610,44 +660,19 @@ void LoadObbAssetBundle(const std::wstring& game_root, ObbAssetBundle& bundle) {
             "spellbook-06-left.ktx", "spellbook-07-right.ktx",
             "spellbook-11-left.ktx", "spellbook-13-right.ktx",
         };
+        std::array<std::future<void>, spellbook_entries.size()> decode;
         for (size_t i = 0; i < spellbook_entries.size(); ++i) {
-            load_ui(spellbook_entries[i], 1, bundle.spellbook_pages[i]);
-        }
-    }
-
-    // 2. s1.obb map + monster catalog & s2.obb monster catalog
-    for (const wchar_t* obb_name : {L"s1.obb", L"s2.obb"}) {
-        const std::wstring obb_path = (root / obb_name).wstring();
-        const auto inspected = installer::inspect_obb(obb_path);
-        if (!inspected.ok) continue;
-
-        std::unordered_map<std::string, const installer::ObbEntry*> by_name;
-        by_name.reserve(inspected.entries.size());
-        for (const auto& e : inspected.entries) by_name.emplace(e.name, &e);
-
-        if (std::wstring_view(obb_name) == L"s1.obb") {
-            const auto map_it = by_name.find("S1_map.crn");
-            if (map_it != by_name.end()) {
-                std::vector<std::uint8_t> map_bytes;
-                if (ReadObbEntryBytes(obb_path, *map_it->second, zlib_ptr, map_bytes)) {
-                    BuildFeatheredMapFromCrn(map_bytes, bundle.feathered_map);
-                }
-            }
-        }
-
-        for (const auto& e : inspected.entries) {
-            if (!IsNumericStem(e.name, ".ktx")) continue;
-            const std::string img_name = e.name.substr(0, e.name.size() - 4) + ".img";
-            std::uint32_t dw = 700, dh = 1180;
-            const auto img_it = by_name.find(img_name);
-            if (img_it != by_name.end() && img_it->second->packed_size >= 20) {
-                ReadImgDisplaySize(obb_path, *img_it->second, zlib_ptr, 65, dw, dh);
-            }
-            bundle.monsters.push_back(MonsterRef{
-                obb_path, e.name, e.data_offset, e.packed_size, e.original_size, dw, dh
+            const auto it = by_name.find(spellbook_entries[i]);
+            std::vector<std::uint8_t> bytes;
+            if (it == by_name.end() || !ReadObbEntryBytes(file.handle, *it->second, zlib_ptr, bytes)) continue;
+            decode[i] = std::async(std::launch::async, [bytes = std::move(bytes), &page = bundle.spellbook_pages[i]] {
+                if (DecodeCrunchToBgra(bytes, 1, page)) PremultiplyBgraInPlace(page);
             });
         }
+        for (auto& job : decode) if (job.valid()) job.get();
     }
+    bundle.monsters = s1.get();
+    for (auto& monster : s2.get()) bundle.monsters.push_back(std::move(monster));
 }
 
 bool LoadMonsterImage(const MonsterRef& ref, const std::wstring& game_root, DecodedImage& out) {
@@ -661,7 +686,8 @@ bool LoadMonsterImage(const MonsterRef& ref, const std::wstring& game_root, Deco
     entry.original_size = ref.ktx_original_size;
 
     std::vector<std::uint8_t> bytes;
-    if (!ReadObbEntryBytes(ref.obb_path, entry, has_zlib ? &zlib : nullptr, bytes)) return false;
+    const ObbFile file(ref.obb_path);
+    if (!ReadObbEntryBytes(file.handle, entry, has_zlib ? &zlib : nullptr, bytes)) return false;
     // Decode mip 1 (512x512 or 512x1024) — super fast (<5ms) & matches our 683x1024 page!
     if (!DecodeCrunchToBgra(bytes, 1, out)) return false;
     out.display_width = ref.display_width ? ref.display_width : out.width;
@@ -716,19 +742,18 @@ bool ComposeLinearBurnMonsterPage(const DecodedImage& leaf_right_straight, const
         for (int y = 0; y < dh; ++y) {
             const int py = dy + y;
             if (py < 0 || py >= static_cast<int>(H)) continue;
-            const float fy = std::min({1.0f, y / 4.0f, (dh - 1 - y) / 4.0f});
+            const int fy = std::min({4, y, dh - 1 - y});
             for (int x = 0; x < dw; ++x) {
                 const int px = dx + x;
                 if (px < 0 || px >= static_cast<int>(W)) continue;
-                const float fx = std::min({1.0f, x / 4.0f, (dw - 1 - x) / 4.0f});
-                const float alpha = fx * fy;
+                const int alpha = std::min({4, x, dw - 1 - x}) * fy;
                 const auto* ms = &fitted.pixels[(static_cast<size_t>(y) * dw + x) * 4];
                 auto* bd = &page.pixels[(static_cast<size_t>(py) * W + px) * 4];
                 // Exact Linear Burn with subtle paper-white lift (1.07x) matching prototype v8!
                 for (int c = 0; c < 3; ++c) {
-                    const int lifted = std::min(255, static_cast<int>(std::lround(ms[c] * 1.07f)));
+                    const int lifted = std::min(255, (ms[c] * 107 + 50) / 100);
                     const int burned = std::max(0, static_cast<int>(bd[c]) + lifted - 255);
-                    bd[c] = ClampByte(static_cast<int>(std::lround(bd[c] * (1.0f - alpha) + burned * alpha)));
+                    bd[c] = static_cast<std::uint8_t>((bd[c] * (16 - alpha) + burned * alpha + 8) / 16);
                 }
             }
         }

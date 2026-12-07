@@ -20,51 +20,56 @@ HookGate::CallToken::~CallToken() {
 }
 
 HookGate::CallToken HookGate::enter() noexcept {
-    AcquireSRWLockExclusive(&lock_);
-    ++in_flight_;
-    const auto extension_enabled = enabled_;
-    ReleaseSRWLockExclusive(&lock_);
-    return CallToken{*this, extension_enabled};
+    const auto previous = state_.fetch_add(call_increment, std::memory_order_acquire);
+    return CallToken{*this, (previous & enabled_bit) != 0};
 }
 
 void HookGate::enable() noexcept {
-    AcquireSRWLockExclusive(&lock_);
-    enabled_ = true;
-    ReleaseSRWLockExclusive(&lock_);
+    state_.fetch_or(enabled_bit, std::memory_order_release);
 }
 
 void HookGate::disable() noexcept {
-    AcquireSRWLockExclusive(&lock_);
-    enabled_ = false;
-    ReleaseSRWLockExclusive(&lock_);
+    state_.fetch_and(~enabled_bit, std::memory_order_release);
 }
 
 bool HookGate::wait_idle(DWORD timeout_ms) noexcept {
     AcquireSRWLockExclusive(&lock_);
+    ++waiters_;
+    state_.fetch_or(waiter_bit, std::memory_order_acq_rel);
     const auto started = GetTickCount64();
-    while (in_flight_ != 0) {
+    bool idle = true;
+    while ((state_.load(std::memory_order_acquire) & call_mask) != 0) {
         DWORD remaining = timeout_ms;
         if (timeout_ms != INFINITE) {
             const auto elapsed = GetTickCount64() - started;
             if (elapsed >= timeout_ms) {
-                ReleaseSRWLockExclusive(&lock_);
-                return false;
+                idle = false;
+                break;
             }
             remaining = timeout_ms - static_cast<DWORD>(elapsed);
         }
         if (!SleepConditionVariableSRW(&idle_condition_, &lock_, remaining, 0)) {
-            ReleaseSRWLockExclusive(&lock_);
-            return false;
+            idle = false;
+            break;
         }
     }
+    if (--waiters_ == 0) state_.fetch_and(~waiter_bit, std::memory_order_relaxed);
     ReleaseSRWLockExclusive(&lock_);
-    return true;
+    return idle;
 }
 
 void HookGate::leave() noexcept {
-    AcquireSRWLockExclusive(&lock_);
-    --in_flight_;
-    if (in_flight_ == 0) WakeAllConditionVariable(&idle_condition_);
-    ReleaseSRWLockExclusive(&lock_);
+    auto previous = state_.load(std::memory_order_relaxed);
+    do {
+        if ((previous & (call_mask | waiter_bit)) == (call_increment | waiter_bit)) {
+            AcquireSRWLockExclusive(&lock_);
+            const auto last = state_.fetch_sub(call_increment, std::memory_order_release);
+            if ((last & call_mask) == call_increment) WakeAllConditionVariable(&idle_condition_);
+            ReleaseSRWLockExclusive(&lock_);
+            return;
+        }
+    } while (!state_.compare_exchange_weak(previous, previous - call_increment,
+                                           std::memory_order_release,
+                                           std::memory_order_relaxed));
 }
 }

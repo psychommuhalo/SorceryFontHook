@@ -6,6 +6,8 @@
 #include <string>
 #include <vector>
 
+struct IWICImagingFactory;
+
 namespace sfh::launcher {
 
 // Decoded 32-bit BGRA image (straight alpha unless premultiplied == true).
@@ -55,7 +57,8 @@ struct ObbAssetBundle {
 };
 
 // Decode PNG/JPEG bytes via Windows WIC into premultiplied or straight BGRA32.
-bool DecodeWicImage(std::span<const std::uint8_t> encoded, bool premultiply, DecodedImage& out);
+bool DecodeWicImage(std::span<const std::uint8_t> encoded, bool premultiply, DecodedImage& out,
+                    IWICImagingFactory* factory = nullptr);
 
 // Load an RCDATA resource from the current module into raw bytes.
 bool LoadModuleRcData(unsigned int resource_id, std::span<const std::uint8_t>& out);

@@ -647,6 +647,32 @@ SFH_TEST(bootstrap_dynamic_sentence_generation_loads_readable_layouts_without_ge
     SFH_REQUIRE(sfh::detail::load_dynamic_sentence_generation(temp.path(), dll_path) == nullptr);
 }
 
+SFH_TEST(bootstrap_dynamic_sentence_generation_prefers_installed_dll_localization_path) {
+    GenerationTempDirectory temp;
+    const auto game_root = temp.path();
+    const auto install_dir = game_root / L"SorceryFontHook";
+    const auto dll_path = install_dir / L"SorceryFontHook.dll";
+    const auto installed_layouts = install_dir / L"localization" / L"runtime-layouts.json";
+    const auto flat_layouts = game_root / L"runtime-layouts.json";
+    const std::string registry_hash(64, '3');
+    const std::string valid_layouts =
+        "{\"schema_version\":3,\"registry_sha256\":\"" + registry_hash +
+        "\",\"layouts\":[]}";
+    const std::string invalid_layouts =
+        "{\"schema_version\":2,\"registry_sha256\":\"" + registry_hash +
+        "\",\"layouts\":[]}";
+
+    std::filesystem::create_directories(installed_layouts.parent_path());
+    write_generation_file(dll_path, "installed-hook");
+    write_generation_file(installed_layouts, valid_layouts);
+    SFH_REQUIRE(sfh::detail::load_dynamic_sentence_generation(game_root, dll_path) != nullptr);
+
+    // Installed path takes priority and fails closed when damaged even if a flat fallback exists.
+    write_generation_file(flat_layouts, valid_layouts);
+    write_generation_file(installed_layouts, invalid_layouts);
+    SFH_REQUIRE(sfh::detail::load_dynamic_sentence_generation(game_root, dll_path) == nullptr);
+}
+
 SFH_TEST(bootstrap_profile_reader_rejects_incomplete_or_corrupt_committed_state) {
     GenerationTempDirectory temp;
     const auto path = temp.path() / L"install.state";

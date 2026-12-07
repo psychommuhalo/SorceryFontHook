@@ -2,6 +2,8 @@
 
 #include "sfh/runtime_bridge.h"
 
+#include <array>
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <span>
@@ -10,7 +12,9 @@ namespace sfh {
 
 class ObjcObjects {
 public:
-    explicit ObjcObjects(const RuntimeApi& api) noexcept : api_(api) {}
+    enum class Lookup { dynamic, cached };
+    explicit ObjcObjects(const RuntimeApi& api, Lookup lookup = Lookup::dynamic) noexcept
+        : api_(api), lookup_(lookup) {}
 
     ObjcId string_with_utf8(const char* value) const noexcept;
     ObjcId data_with_bytes(std::span<const std::byte> bytes) const noexcept;
@@ -20,13 +24,33 @@ public:
                          std::span<const uint8_t> glyphs) const noexcept;
     ObjcId autorelease(ObjcId object) const noexcept;
     bool release(ObjcId object) const noexcept;
+    ObjcId retain(ObjcId object) const noexcept;
     const char* utf8_string(ObjcId string) const noexcept;
+    bool set_string(ObjcId string, ObjcId value) const noexcept;
 
 private:
-    Imp validated_imp(ObjcId receiver, const char* selector_name,
-                      const char* encoding) const noexcept;
+    enum class Method : std::size_t {
+        string, data, alloc, font_data, font_run, autorelease, release, retain,
+        utf8, set_string, count
+    };
+
+    struct Cache {
+        std::atomic<Selector> selector{};
+        struct Slot {
+            std::atomic<ObjcClass> owner{};
+            Imp implementation{};
+        };
+        std::array<Slot, 8> slots;
+    };
+
+    Imp validated_imp(ObjcId receiver, Method method, Selector& selector) const noexcept;
+    ObjcId class_receiver(const char* name, std::atomic<ObjcId>& cached) const;
 
     RuntimeApi api_;
+    Lookup lookup_;
+    mutable std::array<Cache, static_cast<std::size_t>(Method::count)> methods_{};
+    mutable std::atomic<ObjcId> string_class_{};
+    mutable std::atomic<ObjcId> data_class_{};
 };
 
 }

@@ -63,6 +63,7 @@ struct CompiledLayout {
     std::vector<LayoutCapture> captures;
     std::vector<LayoutOperation> operations;
     std::vector<std::string> dependencies;
+    bool prevalidated{};
 };
 
 enum class BranchFlushCaptureKind : std::uint8_t {

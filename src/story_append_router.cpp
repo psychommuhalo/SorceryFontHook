@@ -1,6 +1,7 @@
 #include "sfh/story_append_router.h"
 
 #include <algorithm>
+#include <bit>
 #include <new>
 
 namespace sfh {
@@ -58,18 +59,44 @@ BranchFlushEvent BranchFlushEvent::tail_divert(
 }
 
 bool StoryAppendRouter::open(const BranchFlushPlan& plan) noexcept {
+    if (is_valid_plan(plan)) return open_prevalidated(plan);
     close();
-    if (!is_valid_plan(plan)) return false;
+    return false;
+}
+
+bool StoryAppendRouter::prepare(BranchFlushPlan& plan) {
+    const StoryAppendRouter router;
+    if (!router.is_valid_plan(plan)) return false;
+    plan.slot_branches.clear();
+    plan.path_branches.clear();
+    if (plan.branches.size() > 64) return true;
+    for (std::size_t index{}; index < plan.branches.size(); ++index) {
+        const auto mask = std::uint64_t{1} << index;
+        const auto& branch = plan.branches[index];
+        for (const auto& slot : branch.slots) plan.slot_branches[slot] |= mask;
+        const std::string_view id(branch.id);
+        for (auto slash = id.find('/'); slash != id.npos; slash = id.find('/', slash + 1)) {
+            if (slash != 0) plan.path_branches[std::string(id.substr(0, slash))] |= mask;
+        }
+        plan.path_branches[branch.id] |= mask;
+    }
+    return true;
+}
+
+bool StoryAppendRouter::open_prevalidated(const BranchFlushPlan& plan) noexcept {
+    close();
     try {
-        candidate_branches_.reserve(plan.branches.size());
         std::size_t maximum_captures = plan.common_slots.size();
         for (const auto& branch : plan.branches) {
             maximum_captures = (std::max)(
                 maximum_captures, plan.common_slots.size() + branch.slots.size());
         }
         captured_.reserve(maximum_captures);
-        for (const auto& branch : plan.branches) {
-            candidate_branches_.push_back(&branch);
+        if (!plan.slot_branches.empty()) {
+            candidate_mask_ = ~std::uint64_t{0} >> (64 - plan.branches.size());
+        } else {
+            candidate_branches_.reserve(plan.branches.size());
+            for (const auto& branch : plan.branches) candidate_branches_.push_back(&branch);
         }
         plan_ = &plan;
         return true;
@@ -117,6 +144,7 @@ std::size_t StoryAppendRouter::read_only_condition_depth() const noexcept {
 
 void StoryAppendRouter::close() noexcept {
     plan_ = nullptr;
+    candidate_mask_ = 0;
     candidate_branches_.clear();
     captured_.clear();
     condition_depth_ = 0;
@@ -169,7 +197,13 @@ bool StoryAppendRouter::is_valid_plan(const BranchFlushPlan& plan) const noexcep
 
 StoryAppendAction StoryAppendRouter::handle_append(const BranchFlushEvent& event) {
     const auto is_common = contains(plan_->common_slots, event.slot);
-    if (!is_common) {
+    const auto indexed = !plan_->slot_branches.empty();
+    if (!is_common && indexed) {
+        const auto eligible = plan_->slot_branches.find(event.slot);
+        if (eligible == plan_->slot_branches.end() || !(candidate_mask_ & eligible->second))
+            return replay(event.text);
+        candidate_mask_ &= eligible->second;
+    } else if (!is_common) {
         bool available{};
         for (const auto* branch : candidate_branches_) {
             if (contains(branch->slots, event.slot)) {
@@ -187,7 +221,7 @@ StoryAppendAction StoryAppendRouter::handle_append(const BranchFlushEvent& event
     } catch (const std::bad_alloc&) {
         return replay(event.text);
     }
-    if (!is_common) {
+    if (!is_common && !indexed) {
         candidate_branches_.erase(
             std::remove_if(
                 candidate_branches_.begin(), candidate_branches_.end(),
@@ -201,6 +235,12 @@ StoryAppendAction StoryAppendRouter::handle_append(const BranchFlushEvent& event
 
 StoryAppendAction StoryAppendRouter::handle_branch_selection(std::string_view branch_path) {
     if (branch_path.empty()) return replay();
+    if (!plan_->slot_branches.empty()) {
+        const auto match = plan_->path_branches.find(branch_path);
+        if (match == plan_->path_branches.end() || !(candidate_mask_ & match->second)) return replay();
+        candidate_mask_ &= match->second;
+        return {};
+    }
     candidate_branches_.erase(
         std::remove_if(candidate_branches_.begin(), candidate_branches_.end(),
             [branch_path](const BranchFlushBranch* candidate) {
@@ -218,36 +258,39 @@ StoryAppendAction StoryAppendRouter::flush(
     bool output_ready,
     std::optional<std::string_view> tail_destination) {
     if (!output_ready) return replay();
-    candidate_branches_.erase(
-        std::remove_if(
-            candidate_branches_.begin(), candidate_branches_.end(),
-            [tail_destination](const BranchFlushBranch* branch) {
-                if (tail_destination.has_value()) {
-                    return !contains(branch->tail_diverts, *tail_destination);
-                }
-                return !branch->tail_diverts.empty();
-            }),
-        candidate_branches_.end());
-    const BranchFlushBranch* selected_branch{};
-    for (const auto* branch : candidate_branches_) {
-        bool complete = true;
+    const auto complete = [&](const BranchFlushBranch& branch) {
+        if (tail_destination ? !contains(branch.tail_diverts, *tail_destination)
+                             : !branch.tail_diverts.empty()) return false;
         for (const auto& slot : plan_->common_slots) {
             bool found{};
             for (const auto& captured : captured_) {
                 if (captured.slot == slot) found = true;
             }
-            if (!found) complete = false;
+            if (!found) return false;
         }
-        for (const auto& slot : branch->slots) {
+        for (const auto& slot : branch.slots) {
             bool found{};
             for (const auto& captured : captured_) {
                 if (captured.slot == slot) found = true;
             }
-            if (!found) complete = false;
+            if (!found) return false;
         }
-        if (!complete) continue;
-        if (selected_branch != nullptr) return replay();
-        selected_branch = branch;
+        return true;
+    };
+    const BranchFlushBranch* selected_branch{};
+    if (!plan_->slot_branches.empty()) {
+        for (auto mask = candidate_mask_; mask != 0; mask &= mask - 1) {
+            const auto& branch = plan_->branches[std::countr_zero(mask)];
+            if (!complete(branch)) continue;
+            if (selected_branch) return replay();
+            selected_branch = &branch;
+        }
+    } else {
+        for (const auto* branch : candidate_branches_) {
+            if (!complete(*branch)) continue;
+            if (selected_branch) return replay();
+            selected_branch = branch;
+        }
     }
     if (selected_branch == nullptr) return replay();
 

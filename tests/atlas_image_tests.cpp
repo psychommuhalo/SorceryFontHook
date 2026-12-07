@@ -1,6 +1,7 @@
 #include "sfh/atlas_image.h"
 #include "test_framework.h"
 
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <cstdlib>
@@ -97,6 +98,33 @@ SFH_TEST(rgb8_ktx_atlas_preserves_row_padding_and_rejects_lossy_or_malformed_dat
     SFH_REQUIRE(!sfh::decode_rgb8_ktx_atlas_header(extra));
 }
 
+SFH_TEST(atlas_header_prefix_uses_actual_file_size_and_preserves_format) {
+    const auto ktx = rgb8_ktx(3, 2);
+    const auto prefix = std::span{ktx}.first(68);
+    const auto distance = sfh::decode_atlas_header(prefix, ktx.size());
+    SFH_REQUIRE(distance && distance->distance_field);
+    SFH_REQUIRE(distance->size.width == 3 && distance->size.height == 2);
+    SFH_REQUIRE(!sfh::decode_atlas_header(prefix.first(67), ktx.size()));
+    SFH_REQUIRE(!sfh::decode_atlas_header(prefix, ktx.size() - 1));
+    SFH_REQUIRE(!sfh::decode_atlas_header(prefix, ktx.size() + 1));
+
+    auto bad_ktx = ktx;
+    bad_ktx[64] ^= std::byte{1};
+    SFH_REQUIRE(!sfh::decode_atlas_header(std::span{bad_ktx}.first(68), bad_ktx.size()));
+
+    const auto bitmap = sfh::decode_atlas_header(grayscale_4096_header, 24'000'000);
+    SFH_REQUIRE(bitmap && !bitmap->distance_field);
+    SFH_REQUIRE(bitmap->size.width == 4096 && bitmap->size.height == 4096);
+    auto rgb = grayscale_4096_header;
+    rgb[25] = std::byte{2};
+    const auto rgb_header = sfh::decode_atlas_header(rgb, 16'000'000);
+    SFH_REQUIRE(rgb_header && rgb_header->distance_field);
+    SFH_REQUIRE(rgb_header->size.width == 4096 && rgb_header->size.height == 4096);
+    SFH_REQUIRE(!sfh::decode_atlas_header(rgb, rgb.size()));
+    rgb[28] = std::byte{1};
+    SFH_REQUIRE(!sfh::decode_atlas_header(rgb, 16'000'000));
+}
+
 SFH_TEST(font_atlas_pair_requires_lossless_ktx_for_distance_and_png_for_bitmap) {
     sfh::DiskHeader header{};
     std::memcpy(header.magic, "sfhsdf01", 8);
@@ -112,6 +140,11 @@ SFH_TEST(font_atlas_pair_requires_lossless_ktx_for_distance_and_png_for_bitmap) 
     std::memcpy(font.data() + sizeof(header), &glyph, sizeof(glyph));
     const auto ktx = rgb8_ktx(4096, 4096);
     SFH_REQUIRE(sfh::parse_font_with_atlas(font, ktx).ok());
+    const auto distance = sfh::decode_atlas_header(std::span{ktx}.first(68), ktx.size());
+    const auto bitmap = sfh::decode_atlas_header(grayscale_4096_header, grayscale_4096_header.size());
+    SFH_REQUIRE(distance && bitmap);
+    SFH_REQUIRE(sfh::parse_font_with_atlas_size(font, *distance).ok());
+    SFH_REQUIRE(sfh::parse_font_with_atlas_size(font, *bitmap).error == sfh::ParseError::atlas_mismatch);
     auto png = grayscale_4096_header;
     png[25] = std::byte{2};
     SFH_REQUIRE(!sfh::parse_font_with_atlas(font, png).ok());
@@ -119,11 +152,14 @@ SFH_TEST(font_atlas_pair_requires_lossless_ktx_for_distance_and_png_for_bitmap) 
     std::memcpy(font.data(), "fontex02", 8);
     SFH_REQUIRE(!sfh::parse_font_with_atlas(font, ktx).ok());
     SFH_REQUIRE(sfh::parse_font_with_atlas(font, grayscale_4096_header).ok());
+    SFH_REQUIRE(sfh::parse_font_with_atlas_size(font, *bitmap).ok());
+    SFH_REQUIRE(sfh::parse_font_with_atlas_size(font, *distance).error == sfh::ParseError::atlas_mismatch);
 }
 
 namespace {
 std::vector<std::byte> build_test_rgb8_png(std::uint32_t width, std::uint32_t height,
-                                           const std::vector<unsigned char>& raw_scanlines) {
+                                           const std::vector<unsigned char>& raw_scanlines,
+                                           std::size_t idat_size = 65536) {
     auto push_be32 = [](std::vector<std::byte>& out, std::uint32_t v) {
         out.push_back(static_cast<std::byte>((v >> 24) & 0xffu));
         out.push_back(static_cast<std::byte>((v >> 16) & 0xffu));
@@ -131,7 +167,7 @@ std::vector<std::byte> build_test_rgb8_png(std::uint32_t width, std::uint32_t he
         out.push_back(static_cast<std::byte>(v & 0xffu));
     };
     auto push_chunk = [&](std::vector<std::byte>& out, const char (&type)[5],
-                          const std::vector<unsigned char>& payload) {
+                          std::span<const unsigned char> payload) {
         push_be32(out, static_cast<std::uint32_t>(payload.size()));
         for (int i = 0; i < 4; ++i) out.push_back(static_cast<std::byte>(type[i]));
         for (unsigned char b : payload) out.push_back(static_cast<std::byte>(b));
@@ -177,7 +213,10 @@ std::vector<std::byte> build_test_rgb8_png(std::uint32_t width, std::uint32_t he
     ihdr[8] = 8;  // bit_depth
     ihdr[9] = 2;  // color_type = RGB
     push_chunk(png, "IHDR", ihdr);
-    push_chunk(png, "IDAT", zlib_stream);
+    for (std::size_t offset = 0; offset < zlib_stream.size(); offset += idat_size) {
+        const auto length = (std::min)(idat_size, zlib_stream.size() - offset);
+        push_chunk(png, "IDAT", std::span{zlib_stream}.subspan(offset, length));
+    }
     push_chunk(png, "IEND", {});
     return png;
 }
@@ -253,4 +292,61 @@ SFH_TEST(rgb8_png_distance_atlas_decodes_all_filters_to_padded_ktx) {
             SFH_REQUIRE(std::to_integer<unsigned char>((*ktx)[68 + y * 12 + pad]) == 0);
         }
     }
+}
+
+SFH_TEST(rgb8_png_sse2_filters_match_scalar_at_row_and_idat_boundaries) {
+    const auto paeth = [](int left, int up, int corner) {
+        const int prediction = left + up - corner;
+        const int a = std::abs(prediction - left);
+        const int b = std::abs(prediction - up);
+        const int c = std::abs(prediction - corner);
+        return a <= b && a <= c ? left : b <= c ? up : corner;
+    };
+    for (const unsigned width : {1u, 5u, 6u, 11u, 16u, 23u, 4095u}) {
+        const auto row_bytes = width * 3u;
+        const auto stride = (row_bytes + 3u) & ~3u;
+        constexpr unsigned height = 5;
+        std::vector<std::byte> expected(height * stride);
+        std::uint32_t random = 0x5a345678u;
+        for (unsigned y = 0; y < height; ++y) {
+            for (unsigned x = 0; x < row_bytes; ++x) {
+                random = random * 1664525u + 1013904223u;
+                expected[y * stride + x] = static_cast<std::byte>(random >> 24);
+            }
+        }
+        for (unsigned starting_filter = 0; starting_filter < 5; ++starting_filter) {
+            std::vector<unsigned char> scanlines;
+            for (unsigned y = 0; y < height; ++y) {
+                const unsigned filter = (starting_filter + y) % 5;
+                scanlines.push_back(static_cast<unsigned char>(filter));
+                for (unsigned x = 0; x < row_bytes; ++x) {
+                    const unsigned pos = y * stride + x;
+                    const int left = x >= 3 ? std::to_integer<int>(expected[pos - 3]) : 0;
+                    const int up = y ? std::to_integer<int>(expected[pos - stride]) : 0;
+                    const int corner = x >= 3 && y ? std::to_integer<int>(expected[pos - stride - 3]) : 0;
+                    const std::array predictors{0, left, up, (left + up) / 2, paeth(left, up, corner)};
+                    scanlines.push_back(static_cast<unsigned char>(
+                        std::to_integer<int>(expected[pos]) - predictors[filter]));
+                }
+            }
+            const auto png = build_test_rgb8_png(width, height, scanlines, width < 24 ? 1 : 127);
+            const auto ktx = sfh::decode_rgb8_png_to_ktx(png);
+            SFH_REQUIRE(ktx && ktx->size() == 68 + expected.size());
+            SFH_REQUIRE(std::equal(expected.begin(), expected.end(), ktx->begin() + 68));
+        }
+    }
+}
+
+SFH_TEST(rgb8_png_stream_rejects_bad_framing_and_wrong_pixel_count) {
+    const std::vector<unsigned char> valid{0, 1, 2, 3};
+    auto png = build_test_rgb8_png(1, 1, valid, 2);
+    SFH_REQUIRE(sfh::decode_rgb8_png_to_ktx(png));
+    png.pop_back();
+    SFH_REQUIRE(!sfh::decode_rgb8_png_to_ktx(png));
+    png = build_test_rgb8_png(1, 1, valid);
+    png[48] ^= std::byte{1};  // Corrupt the Adler-32 in this stored zlib stream.
+    SFH_REQUIRE(!sfh::decode_rgb8_png_to_ktx(png));
+    SFH_REQUIRE(!sfh::decode_rgb8_png_to_ktx(build_test_rgb8_png(1, 2, valid)));
+    SFH_REQUIRE(!sfh::decode_rgb8_png_to_ktx(build_test_rgb8_png(1, 1, {0, 1, 2, 3, 4})));
+    SFH_REQUIRE(!sfh::decode_rgb8_png_to_ktx(build_test_rgb8_png(1, 1, {5, 1, 2, 3})));
 }

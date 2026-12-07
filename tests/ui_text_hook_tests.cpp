@@ -4,10 +4,13 @@
 
 #include <array>
 #include <bit>
+#include <chrono>
 #include <cstdarg>
 #include <cstdint>
+#include <cstdio>
 #include <fstream>
 #include <iterator>
+#include <set>
 #include <string>
 #include <string_view>
 
@@ -26,18 +29,23 @@ sfh::Imp imp(Function function) {
 }
 
 const std::string_view classes[]{
-    "GSPlaceholderString", "NSString", "NSStringMeta", "AP_Label", "AP_Button", "AP_AlertView"};
+    "GSPlaceholderString", "NSString", "NSStringMeta", "AP_Label", "AP_Button", "AP_AlertView",
+    "NXConstantString"};
 const std::string_view selectors[]{
     "UTF8String", "stringWithUTF8String:", "initWithFormat:locale:arguments:", "setText:",
-    "setTitle:forState:", "setTitle:", "setMessage:"};
+    "setTitle:forState:", "setTitle:", "setMessage:", "retain", "release"};
 
-std::array<Method, 8> methods{};
+std::array<Method, 11> methods{};
 sfh::ObjcId seen_text{};
 sfh::ObjcId seen_locale{};
 int seen_number{};
 int utf8_calls{};
 bool fail_message_stage{};
 std::string replacement;
+std::set<std::string> retained_strings;
+alignas(8) char constant_hit[] = "DAY %d";
+alignas(8) char constant_miss[] = "TRY %d";
+bool constant_fixture{};
 
 const char* utf8_string(sfh::ObjcId self, sfh::Selector) {
     ++utf8_calls;
@@ -45,9 +53,16 @@ const char* utf8_string(sfh::ObjcId self, sfh::Selector) {
 }
 
 sfh::ObjcId string_with_utf8(sfh::ObjcId, sfh::Selector, const char* text) {
+    if (constant_fixture) {
+        const auto& stored = *retained_strings.emplace(text).first;
+        return reinterpret_cast<sfh::ObjcId>(const_cast<char*>(stored.c_str()));
+    }
     replacement = text;
     return reinterpret_cast<sfh::ObjcId>(replacement.data());
 }
+
+sfh::ObjcId retain(sfh::ObjcId self, sfh::Selector) { return self; }
+void release(sfh::ObjcId, sfh::Selector) {}
 
 sfh::ObjcId original_format(sfh::ObjcId self, sfh::Selector, sfh::ObjcId text,
                             sfh::ObjcId locale, std::va_list arguments) {
@@ -83,11 +98,17 @@ sfh::Selector fake_selector(const char* name) {
 }
 
 sfh::ObjcClass fake_object_class(sfh::ObjcId object) {
+    if (constant_fixture && (object == reinterpret_cast<sfh::ObjcId>(constant_hit) ||
+                             object == reinterpret_cast<sfh::ObjcId>(constant_miss))) {
+        return fake_class("NXConstantString");
+    }
     return fake_class(object == reinterpret_cast<sfh::ObjcId>(fake_class("NSString"))
                           ? "NSStringMeta" : "NSString");
 }
 
 sfh::ObjcMethod fake_method(sfh::ObjcClass owner, sfh::Selector selector) {
+    const auto name = *reinterpret_cast<const std::string_view*>(selector);
+    if (!constant_fixture && (name == "retain" || name == "release")) return nullptr;
     for (auto& method : methods) {
         if (method.owner == *reinterpret_cast<const std::string_view*>(owner) &&
             method.selector == *reinterpret_cast<const std::string_view*>(selector)) {
@@ -130,8 +151,13 @@ sfh::RuntimeApi fake_api() {
         {"AP_AlertView", "setTitle:", "v12@0:4@8", imp(&original_setter)},
         {"AP_AlertView", "setMessage:", "v12@0:4@8", imp(&original_setter)},
         {"NSString", "initWithFormat:locale:arguments:", "@20@0:4@8@12*16", imp(&original_format)},
+        {"NXConstantString", "UTF8String", "r*8@0:4", imp(&utf8_string)},
+        {"NSString", "retain", "@8@0:4", imp(&retain)},
+        {"NSString", "release", "v8@0:4", imp(&release)},
     }};
     fail_message_stage = false;
+    constant_fixture = false;
+    retained_strings.clear();
     seen_text = seen_locale = nullptr;
     seen_number = utf8_calls = 0;
     sfh::RuntimeApi api{};
@@ -263,6 +289,38 @@ SFH_TEST(ui_text_replaces_exact_setters_and_format_before_forwarding_arguments) 
     hook.retire_after_rollback();
     SFH_REQUIRE(methods[2].implementation == imp(&original_format));
     SFH_REQUIRE(methods[4].implementation == imp(&original_button));
+}
+
+SFH_TEST(ui_text_perf_1m_formats) {
+    TempDirectory directory;
+    directory.write_dictionary(dictionary_json);
+    const auto api = fake_api();
+    constant_fixture = true;
+    sfh::RuntimeBridge bridge(api);
+    sfh::HookGate gate;
+    sfh::UiTextHookState hook(api, directory.root, false, nullptr);
+    SFH_REQUIRE(hook.prepare(bridge, gate));
+    sfh::HookTransaction transaction(api);
+    SFH_REQUIRE(hook.stage(transaction));
+    transaction.commit();
+    gate.enable();
+    SFH_REQUIRE(invoke_format(2, nullptr, constant_hit, 7) != nullptr);
+    SFH_REQUIRE(seen_string() == "\xe7\xac\xac %d \xe5\xa4\xa9");
+    SFH_REQUIRE(invoke_format(2, nullptr, constant_miss, 7) != nullptr);
+    SFH_REQUIRE(seen_string() == "TRY %d");
+    for (const auto* text : {constant_hit, constant_miss}) {
+        const auto calls_before = utf8_calls;
+        const auto start = std::chrono::steady_clock::now();
+        for (unsigned i = 0; i < 1000000; ++i) (void)invoke_format(2, nullptr, text, 7);
+        const auto elapsed = std::chrono::steady_clock::now() - start;
+        std::printf("PERF UI %s 1m: %.3f ms, %d UTF8String calls\n", text,
+                    std::chrono::duration<double, std::milli>(elapsed).count(),
+                    utf8_calls - calls_before);
+    }
+    gate.disable();
+    SFH_REQUIRE(transaction.rollback());
+    SFH_REQUIRE(gate.wait_idle(1000));
+    hook.retire_after_rollback();
 }
 
 SFH_TEST(ui_text_skips_only_methods_with_mismatched_abi) {

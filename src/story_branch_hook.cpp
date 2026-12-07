@@ -24,6 +24,13 @@
 namespace sfh {
 
 struct StoryBranchHookState::State {
+    struct PreparedWindow {
+        const BranchFlushLayout* layout{};
+        BranchFlushPlan plan;
+        std::string prefix;
+        std::size_t divert_count{};
+    };
+
     State(const RuntimeApi& runtime_api, std::shared_ptr<const RuntimeLayouts> runtime_layouts,
           Logger* runtime_logger, PunctuationRules runtime_rules,
           std::filesystem::path runtime_trace_path) noexcept
@@ -31,11 +38,14 @@ struct StoryBranchHookState::State {
           rules(std::move(runtime_rules)), trace_path(std::move(runtime_trace_path)) {}
 
     RuntimeApi api;
+    ObjcObjects objects{api, ObjcObjects::Lookup::cached};
     std::shared_ptr<const RuntimeLayouts> layouts;
+    std::unordered_map<std::string_view, std::vector<PreparedWindow>> windows;
     Logger* logger{};
     PunctuationRules rules;
     std::filesystem::path trace_path;
     std::mutex trace_mutex;
+    std::ofstream trace_output;
     std::unordered_set<std::string> trace_entries;
     HookGate* gate{};
 
@@ -67,6 +77,12 @@ struct StoryBranchHookState::State {
     Selector object_at_selector{};
     Selector retain_selector{};
     Selector set_string_selector{};
+    Selector length_selector{};
+    Selector character_at_selector{};
+    std::atomic<ObjcClass> indexed_string_class{};
+    std::atomic_flag indexed_string_claimed{};
+    Imp indexed_length{};
+    Imp indexed_character{};
 
     Imp content_value_imp{};
     Imp value_imp{};
@@ -97,6 +113,7 @@ constexpr std::string_view object_at_encoding{"@12@0:4I8"};
 using VoidObjectFn = void (*)(ObjcId, Selector, ObjcId);
 using ObjectFn = ObjcId (*)(ObjcId, Selector);
 using CountFn = std::uint32_t (*)(ObjcId, Selector);
+using CharacterAtFn = std::uint16_t (*)(ObjcId, Selector, std::uint32_t);
 using ObjectAtFn = ObjcId (*)(ObjcId, Selector, std::uint32_t);
 using SetStringFn = void (*)(ObjcId, Selector, ObjcId);
 
@@ -113,7 +130,7 @@ Imp callback_imp(Function callback) noexcept {
 }
 
 std::mutex install_mutex;
-std::atomic<std::shared_ptr<StoryBranchHookState::State>> installed_state;
+HookStateSlot<StoryBranchHookState::State> installed_state;
 
 struct CaptureBinding {
     std::string id;
@@ -130,7 +147,7 @@ struct ConditionBinding {
 
 struct GraphBinding {
     const BranchFlushLayout* layout{};
-    BranchFlushPlan plan;
+    const BranchFlushPlan* plan{};
     std::unordered_map<ObjcId, CaptureBinding> literals;
     std::unordered_map<ObjcId, std::string> diverts;
     std::unordered_map<ObjcId, ConditionBinding> conditions;
@@ -216,17 +233,20 @@ void write_trace(StoryBranchHookState::State& state, std::string_view event,
             line += ",\"snippet\":";
             native_json::append_json_string(snippet, line);
         }
-        std::ofstream output(state.trace_path, std::ios::binary | std::ios::app);
-        output << line << "}\n";
+        if (!state.trace_output.is_open())
+            state.trace_output.open(state.trace_path, std::ios::binary | std::ios::app);
+        state.trace_output << line << "}\n" << std::flush;
     } catch (...) {
     }
 }
 
 bool is_kind_of(const RuntimeApi& api, ObjcId object, ObjcClass expected) noexcept {
-    if (!object || !expected || !api.object_getClass || !api.class_getSuperclass) return false;
-    std::array<ObjcClass, 64> visited{};
-    std::size_t count{};
+    if (!object || !expected || !api.object_getClass) return false;
     auto current = api.object_getClass(object);
+    if (current == expected) return true;
+    if (!api.class_getSuperclass) return false;
+    std::array<ObjcClass, 64> visited;
+    std::size_t count{};
     while (current && count != visited.size()) {
         if (current == expected) return true;
         for (std::size_t index{}; index != count; ++index) {
@@ -309,7 +329,7 @@ bool read_utf8(StoryBranchHookState::State& state, ObjcId string,
                std::string& output) noexcept {
     try {
         if (!is_kind_of(state.api, string, state.ns_string_class)) return false;
-        const auto value = ObjcObjects{state.api}.utf8_string(string);
+        const auto value = state.objects.utf8_string(string);
         if (!value) return false;
         output.assign(value);
         return true;
@@ -324,7 +344,7 @@ void capture_unregistered_snippet(StoryBranchHookState::State& state,
     try {
         if (!branch.snippet.empty() || !is_kind_of(state.api, text, state.ns_string_class))
             return;
-        const auto* value = ObjcObjects{state.api}.utf8_string(text);
+        const auto* value = state.objects.utf8_string(text);
         if (!value) return;
         std::size_t end{};
         while (end < 80 && value[end] != '\0') ++end;
@@ -454,30 +474,24 @@ bool build_plan(const BranchFlushLayout& layout, BranchFlushPlan& plan) {
 
 std::optional<GraphBinding> bind_graph(StoryBranchHookState::State& state,
                                        ObjcId root, std::string_view parent_runtime_path) {
+    const auto windows = state.windows.find(parent_runtime_path);
+    if (windows == state.windows.end()) return std::nullopt;
     const auto storage = array_storage(state, root);
     if (!storage) return std::nullopt;
     const auto count_dynamic = state.api.objc_msg_lookup(storage, state.count_selector);
     if (!count_dynamic) return std::nullopt;
     const auto count = typed_imp<CountFn>(count_dynamic)(storage, state.count_selector);
     std::optional<GraphBinding> result;
-    for (std::uint32_t first_index{}; first_index != count; ++first_index) {
-        const auto* layout = state.layouts->find_branch_flush(parent_runtime_path, first_index);
-        if (!layout) continue;
+    for (const auto& window : windows->second) {
+        const auto* layout = window.layout;
+        if (layout->window_begin >= count) continue;
         GraphBinding candidate;
         candidate.layout = layout;
-        if (!build_plan(*layout, candidate.plan)) continue;
-        const auto prefix = path_root(*layout);
+        candidate.plan = &window.plan;
         std::unordered_set<ObjcId> seen;
-        if (prefix.empty() || !bind_array(state, *layout, root, prefix, true,
-                                           candidate, seen)) continue;
+        if (!bind_array(state, *layout, root, window.prefix, true, candidate, seen)) continue;
         if (candidate.literals.size() != layout->captures.size()) continue;
-        std::size_t divert_count{};
-        std::unordered_set<std::string> divert_paths;
-        for (const auto& branch : layout->branches) {
-            for (const auto& divert : branch.tail_diverts) divert_paths.insert(divert.path);
-        }
-        divert_count = divert_paths.size();
-        if (candidate.diverts.size() != divert_count || result.has_value()) return std::nullopt;
+        if (candidate.diverts.size() != window.divert_count || result.has_value()) return std::nullopt;
         result.emplace(std::move(candidate));
     }
     return result;
@@ -499,7 +513,7 @@ bool retain_exact(EvaluationFrame& frame, ObjcId string) noexcept {
         // already changed.
         frame.retained.push_back(string);
         if (typed_imp<ObjectFn>(implementation)(string, state.retain_selector) != string) {
-            ObjcObjects{state.api}.release(string);
+            state.objects.release(string);
             frame.retained.pop_back();
             return false;
         }
@@ -510,7 +524,7 @@ bool retain_exact(EvaluationFrame& frame, ObjcId string) noexcept {
 }
 
 void release_retained(EvaluationFrame& frame) noexcept {
-    ObjcObjects objects{frame.state->api};
+    const auto& objects = frame.state->objects;
     for (auto* string : frame.retained) objects.release(string);
     frame.retained.clear();
 }
@@ -561,7 +575,7 @@ bool commit_flush(EvaluationFrame& frame, StoryAppendAction action) noexcept {
         const auto& composed = action.append_texts.front();
         const bool changed = repair_chinese_boundaries_utf8(
             composed, cleaned, frame.state->rules, true);
-        const auto string = ObjcObjects{frame.state->api}.string_with_utf8(
+        const auto string = frame.state->objects.string_with_utf8(
             changed ? cleaned.c_str() : composed.c_str());
         if (!string) {
             replay(frame, "string_creation_failed");
@@ -589,24 +603,119 @@ void fail_current_append(EvaluationFrame& frame, ObjcId text) noexcept {
     replay(frame, "append_mismatch");
 }
 
-void repair_outside_append(StoryBranchHookState::State& state, ObjcId chunk) noexcept {
+bool cjk_ideograph(std::uint16_t value) noexcept {
+    return (value >= 0x3400 && value <= 0x4dbf) ||
+           (value >= 0x4e00 && value <= 0x9fff) ||
+           (value >= 0xf900 && value <= 0xfaff);
+}
+
+bool cjk_prefix(std::string_view text) noexcept {
+    if (text.size() < 3) return false;
+    const auto first = static_cast<unsigned char>(text[0]);
+    if (first < 0xe3 || first > 0xef) return false;
+    const auto second = static_cast<unsigned char>(text[1]);
+    const auto third = static_cast<unsigned char>(text[2]);
+    if ((second & 0xc0) != 0x80 || (third & 0xc0) != 0x80) return false;
+    return cjk_ideograph(static_cast<std::uint16_t>(
+        (first & 15) << 12 | (second & 63) << 6 | (third & 63)));
+}
+
+bool seam_can_change(StoryBranchHookState::State& state, ObjcId backing,
+                     std::string_view fragment, std::size_t first_text) {
+    if (!state.length_selector || !state.character_at_selector) return true;
+    const auto cls = state.api.object_getClass(backing);
+    if (!cls) return true;
+    Imp length_imp{}, character_imp{};
+    if (cls == state.indexed_string_class.load(std::memory_order_acquire)) {
+        length_imp = state.indexed_length;
+        character_imp = state.indexed_character;
+    } else {
+        const auto length = state.api.class_getInstanceMethod(cls, state.length_selector);
+        const auto character = state.api.class_getInstanceMethod(cls, state.character_at_selector);
+        if (length && character &&
+            encoding_equals(state.api.method_getTypeEncoding(length), count_encoding) &&
+            encoding_equals(state.api.method_getTypeEncoding(character), "S12@0:4I8")) {
+            length_imp = state.api.method_getImplementation(length);
+            character_imp = state.api.method_getImplementation(character);
+        }
+        if (!state.indexed_string_claimed.test_and_set(std::memory_order_relaxed)) {
+            state.indexed_length = length_imp;
+            state.indexed_character = character_imp;
+            state.indexed_string_class.store(cls, std::memory_order_release);
+        }
+    }
+    if (!length_imp || !character_imp) return true;
+
+    std::size_t fragment_units{};
+    for (const auto byte : fragment) {
+        const auto value = static_cast<unsigned char>(byte);
+        if ((value & 0xc0) != 0x80) fragment_units += value < 0xf0 ? 1 : 2;
+    }
+    const auto length_units = typed_imp<CountFn>(length_imp)(backing, state.length_selector);
+    if (fragment_units > length_units) return true;
+    auto end = length_units - static_cast<std::uint32_t>(fragment_units);
+    bool has_space = first_text != 0;
+    while (end != 0) {
+        const auto value = typed_imp<CharacterAtFn>(character_imp)(
+            backing, state.character_at_selector, --end);
+        if (value != ' ' && value != '\t') return has_space && cjk_ideograph(value);
+        has_space = true;
+    }
+    return false;
+}
+
+void repair_outside_append(StoryBranchHookState::State& state, ObjcId chunk, ObjcId text) noexcept {
+    if (!state.rules.enabled || !state.rules.remove_cjk_interword_spaces) return;
     try {
+        const auto fragment_utf8 = state.objects.utf8_string(text);
+        const std::string_view fragment = fragment_utf8 ? fragment_utf8 : "";
+        bool seam_only = false;
+        std::size_t first_text{};
+        if (fragment_utf8 && fragment.find_first_of("<>") == std::string_view::npos) {
+            first_text = fragment.find_first_not_of(" \t");
+            if (first_text == std::string_view::npos) return;
+            const auto body = fragment.substr(first_text);
+            bool internal_candidate = false;
+            for (auto space = body.find_first_of(" \t"); space != body.npos;) {
+                const auto end = body.find_first_not_of(" \t", space);
+                if (end == body.npos) break;
+                if (space >= 3 && cjk_prefix(body.substr(space - 3, 3)) &&
+                    cjk_prefix(body.substr(end))) {
+                    internal_candidate = true;
+                    break;
+                }
+                space = body.find_first_of(" \t", end);
+            }
+            if (!internal_candidate && !cjk_prefix(body)) return;
+            seam_only = !internal_candidate;
+        }
         const auto backing = typed_imp<ObjectFn>(state.current_string_imp)(
             chunk, state.current_string_selector);
         if (!is_kind_of(state.api, backing, state.ns_mutable_string_class)) return;
-        const auto utf8 = ObjcObjects{state.api}.utf8_string(backing);
+        if (seam_only && !seam_can_change(state, backing, fragment, first_text)) return;
+        const auto utf8 = state.objects.utf8_string(backing);
         if (!utf8) return;
+        const std::string_view value{utf8};
+        std::size_t start = 0;
+        if (fragment_utf8 && fragment.size() <= value.size() && value.ends_with(fragment)) {
+            const auto boundary = value.size() - fragment.size();
+            start = boundary;
+            while (start > 0 && (value[start - 1] == ' ' || value[start - 1] == '\t')) --start;
+            if (seam_only && start == boundary &&
+                fragment.find_first_of(" \t") == std::string_view::npos)
+                return;
+            if (start > 0) {
+                do { --start; }
+                while (start > 0 && (static_cast<unsigned char>(value[start]) & 0xc0) == 0x80);
+            }
+            if (value.find('<') != std::string_view::npos) start = 0;
+        }
         std::string repaired;
-        if (!repair_chinese_boundaries_utf8(utf8, repaired, state.rules, false)) return;
-        const auto replacement = ObjcObjects{state.api}.string_with_utf8(repaired.c_str());
+        if (!repair_chinese_boundaries_utf8(value.substr(start), repaired, state.rules, false)) return;
+        repaired.insert(0, value.substr(0, start));
+        const auto replacement = state.objects.string_with_utf8(repaired.c_str());
         if (!replacement) return;
-        const auto method = state.api.class_getInstanceMethod(
-            state.api.object_getClass(backing), state.set_string_selector);
-        if (!method || !encoding_equals(state.api.method_getTypeEncoding(method),
-                                        "v12@0:4@8")) return;
-        const auto implementation = state.api.objc_msg_lookup(backing, state.set_string_selector);
-        if (implementation)
-            typed_imp<SetStringFn>(implementation)(backing, state.set_string_selector, replacement);
+        state.objects.set_string(backing, replacement);
     } catch (...) {
     }
 }
@@ -618,7 +727,7 @@ void divert_hook(ObjcId self, Selector command, ObjcId chunk) noexcept;
 void array_hook(ObjcId self, Selector command, ObjcId chunk) noexcept;
 
 void append_hook(ObjcId self, Selector command, ObjcId text) noexcept {
-    const auto state = installed_state.load(std::memory_order_acquire);
+    const auto state = installed_state.acquire();
     if (!state) return;
     const auto original = state->originals[4].wait();
     if (!original) return;
@@ -635,7 +744,7 @@ void append_hook(ObjcId self, Selector command, ObjcId text) noexcept {
             if (unregistered_branch && unregistered_branch->chunk == self)
                 capture_unregistered_snippet(*state, *unregistered_branch, text);
             typed_imp<VoidObjectFn>(original)(self, command, text);
-            repair_outside_append(*state, self);
+            repair_outside_append(*state, self, text);
             return;
         }
         if (frame->failed) {
@@ -674,7 +783,7 @@ void append_hook(ObjcId self, Selector command, ObjcId text) noexcept {
 }
 
 void literal_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
-    const auto state = installed_state.load(std::memory_order_acquire);
+    const auto state = installed_state.acquire();
     if (!state) return;
     const auto original = state->originals[1].wait();
     if (!original) return;
@@ -701,7 +810,7 @@ void literal_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
 }
 
 void condition_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
-    const auto state = installed_state.load(std::memory_order_acquire);
+    const auto state = installed_state.acquire();
     if (!state) return;
     const auto original = state->originals[2].wait();
     if (!original) return;
@@ -748,7 +857,7 @@ void condition_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
 }
 
 void divert_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
-    const auto state = installed_state.load(std::memory_order_acquire);
+    const auto state = installed_state.acquire();
     if (!state) return;
     const auto original = state->originals[3].wait();
     if (!original) return;
@@ -775,7 +884,7 @@ void divert_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
 }
 
 void array_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
-    const auto state = installed_state.load(std::memory_order_acquire);
+    const auto state = installed_state.acquire();
     if (!state) return;
     const auto original = state->originals[0].wait();
     if (!original) return;
@@ -850,7 +959,7 @@ void array_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
         const auto reserve_count = frame.binding.literals.size();
         frame.retained.reserve(reserve_count);
         if (!is_kind_of(state->api, frame.backing, state->ns_mutable_string_class) ||
-            !frame.router.open(frame.binding.plan)) {
+            !frame.router.open_prevalidated(*frame.binding.plan)) {
             original_called = true;
             typed_imp<VoidObjectFn>(original)(self, command, chunk);
             return;
@@ -914,6 +1023,22 @@ bool StoryBranchHookState::prepare(RuntimeBridge&, HookGate& gate) noexcept {
     auto& state = *state_;
     try {
         if (state.prepared || state.stage_started || state.retired) return false;
+        if (state.branch_enabled) {
+            state.windows.clear();
+            for (const auto& layout : state.layouts->branch_flush_layouts()) {
+                State::PreparedWindow window;
+                window.layout = &layout;
+                window.prefix = path_root(layout);
+                if (window.prefix.empty() || !build_plan(layout, window.plan)) continue;
+                if (!StoryAppendRouter::prepare(window.plan)) continue;
+                std::unordered_set<std::string_view> divert_paths;
+                for (const auto& branch : layout.branches) {
+                    for (const auto& divert : branch.tail_diverts) divert_paths.insert(divert.path);
+                }
+                window.divert_count = divert_paths.size();
+                state.windows[layout.parent_runtime_path].push_back(std::move(window));
+            }
+        }
         const auto& api = state.api;
         if (!api.objc_getClass || !api.sel_registerName || !api.class_getInstanceMethod ||
             !api.class_getSuperclass || !api.method_getImplementation ||
@@ -1031,11 +1156,11 @@ bool StoryBranchHookState::prepare(RuntimeBridge&, HookGate& gate) noexcept {
         }
         if (state.branch_enabled) state.retain_selector = api.sel_registerName("retain");
         state.set_string_selector = api.sel_registerName("setString:");
+        state.length_selector = api.sel_registerName("length");
+        state.character_at_selector = api.sel_registerName("characterAtIndex:");
         if (!state.set_string_selector || (state.branch_enabled && !state.retain_selector)) return false;
 
-        std::shared_ptr<State> empty;
-        if (!installed_state.compare_exchange_strong(empty, state_,
-                                                      std::memory_order_acq_rel)) {
+        if (!installed_state.install(state_)) {
             log_unavailable(state, "already_installed");
             return false;
         }
@@ -1044,9 +1169,7 @@ bool StoryBranchHookState::prepare(RuntimeBridge&, HookGate& gate) noexcept {
         state.prepared = true;
         return true;
     } catch (...) {
-        auto expected = state_;
-        installed_state.compare_exchange_strong(expected, nullptr,
-                                                 std::memory_order_acq_rel);
+        installed_state.clear(state_.get());
         log_unavailable(state, "prepare_exception");
         return false;
     }
@@ -1094,9 +1217,7 @@ bool StoryBranchHookState::stage(HookTransaction& transaction) noexcept {
         state.stage_started = false;
         state.prepared = false;
         state.retired = true;
-        auto expected_state = state_;
-        installed_state.compare_exchange_strong(expected_state, nullptr,
-                                                 std::memory_order_acq_rel);
+        installed_state.clear(state_.get());
         log_unavailable(state, "atomic_stage");
         return false;
     }
@@ -1118,9 +1239,7 @@ void StoryBranchHookState::retire_after_rollback() noexcept {
     state.active.store(false, std::memory_order_release);
     state.retired = true;
     state.prepared = false;
-    auto expected = state_;
-    installed_state.compare_exchange_strong(expected, nullptr,
-                                             std::memory_order_acq_rel);
+    if (installed_state.clear(state_.get())) state.trace_output.close();
 }
 
 } // namespace sfh

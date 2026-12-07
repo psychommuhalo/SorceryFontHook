@@ -1,6 +1,8 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
+#include <map>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -33,6 +35,8 @@ struct BranchFlushPlan {
     std::vector<std::string> common_slots;
     std::vector<BranchFlushBranch> branches;
     std::size_t maximum_output_bytes{};
+    std::map<std::string, std::uint64_t, std::less<>> slot_branches;
+    std::map<std::string, std::uint64_t, std::less<>> path_branches;
 };
 
 struct BranchFlushEvent {
@@ -87,6 +91,8 @@ public:
     // The caller retains plan ownership until the window closes. Invalid plans
     // are refused before any append can be suppressed.
     bool open(const BranchFlushPlan& plan) noexcept;
+    static bool prepare(BranchFlushPlan& plan);
+    bool open_prevalidated(const BranchFlushPlan& plan) noexcept;
     StoryAppendAction apply(const BranchFlushEvent& event);
 
     bool in_window() const noexcept;
@@ -99,6 +105,7 @@ private:
     };
 
     const BranchFlushPlan* plan_{};
+    std::uint64_t candidate_mask_{};
     std::vector<const BranchFlushBranch*> candidate_branches_;
     std::vector<CapturedAppend> captured_;
     std::size_t condition_depth_{};

@@ -69,6 +69,21 @@ class ReleaseInputsTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'duplicate.*identity'):
                 release_inputs.load_release_inputs(root)
 
+    def test_release_snapshot_excludes_native_ui_and_preserves_effective_rows(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            row = dict(key='a', original='A', translation='甲', stage=0)
+            self.write(root, '模版句', 'main.json', [row])
+            self.write(root, '完整句', 'main.json', [dict(row, translation='乙')])
+            self.write(root, '模版句', 'common/native_ui.json', [row])
+            effective = release_inputs.load_release_inputs(root, registry={}).effective
+            snapshot = release_inputs.load_release_snapshot(
+                root, registry={}, excluded_route='common/native_ui.json')
+            self.assertEqual(snapshot.relative_paths, ('main.json',))
+            self.assertEqual(snapshot.rows, tuple(r for r in effective.rows if r.relative_path == 'main.json'))
+            self.assertEqual(snapshot.canonical_sha256,
+                             release_inputs._snapshot_digest(snapshot.rows, snapshot.relative_paths))
+
     def test_only_complete_shard_set_is_read(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

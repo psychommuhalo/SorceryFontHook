@@ -1,8 +1,11 @@
 #include "sfh/runtime_bridge.h"
+#include "sfh/hook_control.h"
 #include "test_framework.h"
 #include "native_test_paths.h"
 #include <Windows.h>
 #include <array>
+#include <chrono>
+#include <cstdio>
 #include <cstdint>
 #include <cstring>
 #include <string>
@@ -224,6 +227,32 @@ SFH_TEST(runtime_bridge_compares_method_encodings_exactly) {
     SFH_REQUIRE(!sfh::encoding_equals("v8@0:4", "v8@0:4i8"));
     SFH_REQUIRE(!sfh::encoding_equals("v8@0:4i8", "v8@0:4"));
     SFH_REQUIRE(!sfh::encoding_equals(nullptr, ""));
+}
+
+SFH_TEST(runtime_bridge_gate_and_original_slot_timing) {
+    RuntimeApi api{};
+    api.method_getTypeEncoding = &fake_method_get_type_encoding;
+    api.method_getImplementation = &fake_method_get_implementation;
+    api.method_setImplementation = &fake_method_set_implementation;
+    current_imps[0] = &imp_one;
+    OriginalImpSlot slot;
+    HookTransaction transaction(api);
+    SFH_REQUIRE(transaction.stage(method_at(1), "v8@0:4", &replacement, slot) == &imp_one);
+
+    HookGate gate;
+    gate.enable();
+    constexpr unsigned iterations = 1'000'000;
+    unsigned matches = 0;
+    const auto start = std::chrono::steady_clock::now();
+    for (unsigned i = 0; i < iterations; ++i) {
+        const auto token = gate.enter();
+        const auto original = slot.wait();
+        matches += token.extension_enabled() && original == &imp_one;
+    }
+    const auto elapsed = std::chrono::duration<double, std::milli>(
+        std::chrono::steady_clock::now() - start).count();
+    std::printf("HookGate and OriginalImpSlot: %u calls in %.3f ms\n", iterations, elapsed);
+    SFH_REQUIRE(matches == iterations);
 }
 
 SFH_TEST(runtime_bridge_failed_resolution_does_not_publish_partial_api) {

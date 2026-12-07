@@ -10,6 +10,7 @@ from pathlib import Path
 
 _IGNORED = {"\t", "\n", "\r"}
 _TEMPLATE_TOKEN = re.compile(r"⟦[^⟦⟧]*⟧")
+_TEMPLATE_SUFFIXES = (".__template__", ".__body_template__", ".__postpositive_template__")
 
 
 def _translation_strings(value):
@@ -20,7 +21,7 @@ def _translation_strings(value):
             yield (
                 _TEMPLATE_TOKEN.sub("", translation)
                 if isinstance(key, str)
-                and key.endswith((".__template__", ".__body_template__", ".__postpositive_template__"))
+                and key.endswith(_TEMPLATE_SUFFIXES)
                 else translation
             )
         for child in value.values():
@@ -38,6 +39,20 @@ def _validate_character(character: str, source: Path) -> None:
         raise ValueError(f"{source}: U+{codepoint:04X} is a surrogate")
     if codepoint == 0 or codepoint < 0x20 or 0x7F <= codepoint <= 0x9F:
         raise ValueError(f"{source}: U+{codepoint:04X} is a control character")
+
+
+def collect_row_characters(rows) -> set[str]:
+    characters = set()
+    for row in rows:
+        text = row.translation
+        if row.key.endswith(_TEMPLATE_SUFFIXES):
+            text = _TEMPLATE_TOKEN.sub("", text)
+        for character in set(text) - _IGNORED - characters:
+            _validate_character(character, row.relative_path)
+            characters.add(character)
+    if not characters:
+        raise ValueError("localization translations contain no effective characters")
+    return characters
 
 
 def collect_translation_characters(localization_root: Path) -> str:

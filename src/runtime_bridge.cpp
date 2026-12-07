@@ -102,22 +102,22 @@ Imp RuntimeBridge::lookup_imp(ObjcId receiver, Selector selector) const noexcept
 }
 
 Imp OriginalImpSlot::wait() noexcept {
+    auto original = fast_imp_.load(std::memory_order_acquire);
+    if (original != unpublished) return reinterpret_cast<Imp>(original);
     AcquireSRWLockExclusive(&lock_);
-    while (!ready_) {
+    while ((original = fast_imp_.load(std::memory_order_acquire)) == unpublished) {
         if (!SleepConditionVariableSRW(&ready_condition_, &lock_, INFINITE, 0)) {
             ReleaseSRWLockExclusive(&lock_);
             return nullptr;
         }
     }
-    const auto original = original_;
     ReleaseSRWLockExclusive(&lock_);
-    return original;
+    return reinterpret_cast<Imp>(original);
 }
 
 void OriginalImpSlot::publish(Imp original) noexcept {
     AcquireSRWLockExclusive(&lock_);
-    original_ = original;
-    ready_ = true;
+    fast_imp_.store(reinterpret_cast<std::uintptr_t>(original), std::memory_order_release);
     WakeAllConditionVariable(&ready_condition_);
     ReleaseSRWLockExclusive(&lock_);
 }

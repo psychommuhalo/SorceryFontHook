@@ -9,7 +9,8 @@ import stat
 import sys
 import tempfile
 import zlib
-from dataclasses import dataclass
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import Any, Mapping
 from urllib.parse import quote
@@ -18,7 +19,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from packages.packager.build_contracts import _sha256_file, safe_relative
 from packages.packager.incremental_tasks import ContentAddressedCache, localization_identity, materialize_task
-from packages.packager.apply import ObbIndexEntry, read_obb_index_bytes
+from packages.packager.apply import ObbIndexEntry, read_obb_index
 
 
 SCHEMA = "sorcery-font-hook-obb-install/v1"
@@ -36,6 +37,7 @@ class PayloadContext:
     obbs: dict[str, tuple[int, str]]
     zlib_size: int
     zlib_sha256: str
+    obb_stats: dict[str, tuple[int, int, int, int, int]] = field(default_factory=dict)
 
 
 def _sha256_bytes(data: bytes) -> str:
@@ -68,11 +70,10 @@ def _file_identity(path: Path) -> tuple[int, str]:
     return path.stat().st_size, _sha256_file(path).upper()
 
 
-def _source_bytes(path: Path) -> bytes:
-    _reject_reparse_components(path, "source path")
-    if not path.is_file():
-        raise ValueError(f"required file is missing: {path.name}")
-    return path.read_bytes()
+def _obb_stamp(path: Path) -> tuple[int, int, int, int, int]:
+    metadata = path.stat()
+    return (metadata.st_dev, metadata.st_ino, metadata.st_size,
+            metadata.st_mtime_ns, metadata.st_ctime_ns)
 
 
 def _verify_unchanged(path: Path, expected_size: int, expected_hash: str) -> None:
@@ -95,10 +96,11 @@ def _strict_zlib_decode(packed: bytes, label: str) -> bytes:
     return decoded
 
 
-def _verify_target_entry(data: bytes, entry: ObbIndexEntry, obb_name: str) -> None:
+def _verify_target_entry(stream, entry: ObbIndexEntry, obb_name: str) -> None:
     if not entry.compressed:
         return
-    packed = data[entry.data_offset : entry.data_offset + entry.packed_size]
+    stream.seek(entry.data_offset)
+    packed = stream.read(entry.packed_size)
     decoded = _strict_zlib_decode(packed, f"target entry {entry.name!r} in {obb_name}")
     if len(decoded) != entry.original_size:
         raise ValueError(
@@ -217,17 +219,25 @@ def prepare_payload(original_root: Path, members: tuple[str, ...]) -> PayloadCon
 
     entries: dict[str, dict[str, ObbIndexEntry]] = {}
     obbs: dict[str, tuple[int, str]] = {}
+    obb_stats = {}
     for stem in sorted(targets, key=_ordinal):
         obb_name = f"{stem}.obb"
-        data = _source_bytes(original / obb_name)
-        entry_map = _entry_map(read_obb_index_bytes(data), obb_name)
-        for entry_name in targets[stem]:
-            entry = entry_map.get(entry_name)
-            if entry is None:
-                raise ValueError(f"localized entry {entry_name!r} is not in {obb_name}")
-            _verify_target_entry(data, entry, obb_name)
+        path = _reject_reparse_components(original / obb_name, "source path")
+        if not path.is_file():
+            raise ValueError(f"required file is missing: {path.name}")
+        before = _obb_stamp(path)
+        entry_map = _entry_map(read_obb_index(path), obb_name)
+        with path.open("rb") as stream:
+            for entry_name in sorted(targets[stem]):
+                entry = entry_map.get(entry_name)
+                if entry is None:
+                    raise ValueError(f"localized entry {entry_name!r} is not in {obb_name}")
+                _verify_target_entry(stream, entry, obb_name)
         entries[stem] = entry_map
-        obbs[obb_name] = (len(data), _sha256_bytes(data))
+        obbs[obb_name] = (path.stat().st_size, _sha256_file(path).upper())
+        if _obb_stamp(path) != before:
+            raise ValueError(f"{obb_name} changed during validation")
+        obb_stats[obb_name] = before
     zlib_size, zlib_sha256 = _file_identity(original / "zlib1.dll")
     context = PayloadContext(
         original,
@@ -238,6 +248,7 @@ def prepare_payload(original_root: Path, members: tuple[str, ...]) -> PayloadCon
         obbs,
         zlib_size,
         zlib_sha256,
+        obb_stats,
     )
     return context
 
@@ -455,7 +466,14 @@ def verify_payload_source(context: PayloadContext) -> None:
     if context.original_root is None:
         return
     for obb_name, (size, digest) in sorted(context.obbs.items()):
-        _verify_unchanged(context.original_root / obb_name, size, digest)
+        path = context.original_root / obb_name
+        before = context.obb_stats.get(obb_name)
+        try:
+            current = _obb_stamp(_reject_reparse_components(path, "source path"))
+        except (OSError, ValueError):
+            current = None
+        if current is None or before != current:
+            _verify_unchanged(path, size, digest)
 
 
 def _project_cache_root(localized_root: Path) -> Path | None:
@@ -526,66 +544,67 @@ def build_payload(
     )
     publish = staging / "publish"
     publish.mkdir()
+
+    def build_member(localized_file):
+        stem, entry_name, source = localized_file
+        entry = obb_entries[stem][entry_name]
+        decoded = source.read_bytes()
+        policy = "zlib" if entry.compressed else "raw"
+        payload_relative = f"localization/payload/{stem}/{entry_name}.{policy}"
+        payload_parts = PurePosixPath(payload_relative).parts
+        payload_path = publish.joinpath(*payload_parts)
+        decoded_hash = _sha256_bytes(decoded)
+
+        def write_member(staging: Path) -> None:
+            packed = zlib.compress(decoded, level=6) if entry.compressed else decoded
+            staged_path = staging.joinpath(*payload_parts)
+            staged_path.parent.mkdir(parents=True, exist_ok=True)
+            staged_path.write_bytes(packed)
+
+        if cache is None:
+            write_member(publish)
+            hit = None
+        else:
+            result = cache.run(
+                "obb-member",
+                {
+                    "adapter": "sorcery-obb-member/v2",
+                    "decoded_sha256": decoded_hash,
+                    "entry": entry_name,
+                    "obb": f"{stem}.obb",
+                    "policy": policy,
+                    "zlib": zlib.ZLIB_VERSION if entry.compressed else None,
+                },
+                write_member,
+                no_cache=no_cache,
+            )
+            materialize_task(result, publish)
+            hit = result.hit
+        packed_size = payload_path.stat().st_size
+        packed_hash = _sha256_file(payload_path).upper()
+        return payload_relative, packed_size, hit, [
+            "replace",
+            f"{stem}.obb",
+            _encoded_path(entry_name),
+            _encoded_path(payload_relative),
+            str(packed_size),
+            packed_hash,
+            str(len(decoded)),
+            decoded_hash,
+            policy,
+        ]
+
     expected_files: dict[str, int] = {}
     replacements: list[list[str]] = []
     cache_hits = 0
     cache_misses = 0
     try:
-        for stem, entry_name, source in localized_files:
-            entry = obb_entries[stem].get(entry_name)
-            if entry is None:
-                raise ValueError(f"localized entry {entry_name!r} is not in {stem}.obb")
-            decoded = source.read_bytes()
-            policy = "zlib" if entry.compressed else "raw"
-            payload_relative = PurePosixPath(
-                "localization", "payload", stem, entry_name + "." + policy
-            ).as_posix()
-            payload_path = publish.joinpath(*PurePosixPath(payload_relative).parts)
-            decoded_hash = _sha256_bytes(decoded)
-
-            def write_member(staging: Path) -> None:
-                packed = zlib.compress(decoded, level=9) if entry.compressed else decoded
-                staged_path = staging.joinpath(*PurePosixPath(payload_relative).parts)
-                staged_path.parent.mkdir(parents=True, exist_ok=True)
-                staged_path.write_bytes(packed)
-
-            if cache is None:
-                write_member(publish)
-            else:
-                result = cache.run(
-                    "obb-member",
-                    {
-                        "adapter": "sorcery-obb-member/v1",
-                        "decoded_sha256": decoded_hash,
-                        "entry": entry_name,
-                        "obb": f"{stem}.obb",
-                        "policy": policy,
-                        "zlib": zlib.ZLIB_VERSION if entry.compressed else None,
-                    },
-                    write_member,
-                    no_cache=no_cache,
-                )
-                materialize_task(result, publish)
-                if result.hit:
-                    cache_hits += 1
-                else:
-                    cache_misses += 1
-            packed_size = payload_path.stat().st_size
-            packed_hash = _sha256_file(payload_path).upper()
-            expected_files[payload_relative] = packed_size
-            replacements.append(
-                [
-                    "replace",
-                    f"{stem}.obb",
-                    _encoded_path(entry_name),
-                    _encoded_path(payload_relative),
-                    str(packed_size),
-                    packed_hash,
-                    str(len(decoded)),
-                    decoded_hash,
-                    policy,
-                ]
-            )
+        with ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 1)) as executor:
+            for relative, size, hit, record in executor.map(build_member, localized_files):
+                expected_files[relative] = size
+                replacements.append(record)
+                cache_hits += hit is True
+                cache_misses += hit is False
 
         lines = [
             ["schema", SCHEMA],

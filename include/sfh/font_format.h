@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -79,6 +80,7 @@ public:
     std::span<const Glyph> glyphs() const noexcept { return glyphs_; }
     std::span<const Ligature> ligatures() const noexcept { return ligatures_; }
     std::span<const Kerning> kernings() const noexcept { return kernings_; }
+    uint32_t max_kerning_codepoint() const noexcept { return max_kerning_codepoint_; }
 
     std::optional<uint32_t> index_for(uint32_t codepoint) const noexcept;
     const Glyph* glyph_for(uint32_t codepoint) const noexcept;
@@ -95,9 +97,10 @@ private:
     std::vector<Glyph> glyphs_;
     std::vector<Ligature> ligatures_;
     std::vector<Kerning> kernings_;
-    std::unordered_map<uint32_t, uint32_t> glyph_index_;
-    std::unordered_map<uint64_t, uint32_t> ligature_index_;
-    std::unordered_map<uint64_t, uint32_t> kerning_index_;
+    std::array<uint16_t, 65536> bmp_index_;
+    std::unordered_map<uint32_t, uint16_t> supplementary_index_;
+    std::vector<std::pair<uint64_t, uint16_t>> kerning_index_;
+    uint32_t max_kerning_codepoint_{};
     std::optional<uint32_t> missing_index_;
 };
 

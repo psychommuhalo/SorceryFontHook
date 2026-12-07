@@ -3,9 +3,12 @@
 #include "test_framework.h"
 #include <Windows.h>
 #include <array>
+#include <chrono>
 #include <cstddef>
+#include <condition_variable>
 #include <filesystem>
 #include <fstream>
+#include <mutex>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -667,7 +670,7 @@ std::string png_file(std::uint32_t width, std::uint32_t height,
     ihdr.push_back(static_cast<char>(color_type));
     ihdr.append(3, '\0');
     append_chunk("IHDR", ihdr);
-    append_chunk("IDAT", std::string_view{"\0", 1});
+    append_chunk("IDAT", std::string_view{"\0\x12\x34\x56\x78\x9a\xbc\xde\xff", 9});
     append_chunk("IEND", {});
     return bytes;
 }
@@ -799,6 +802,100 @@ SFH_TEST(resource_store_reads_exact_bounded_font_through_shared_path) {
     SFH_REQUIRE(font.bytes != nullptr);
     SFH_REQUIRE(font.bytes->size() == 19);
     SFH_REQUIRE(store.load_font("Baskerville").bytes == nullptr);
+}
+
+SFH_TEST(resource_store_atlas_header_checks_actual_file_length) {
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    write_config(root, valid_ini);
+    const auto loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.config.has_value());
+    const sfh::ExternalResourceStore store(*loaded.config);
+    const auto path = root / L"mods/fonts/zh_Baskerville.ktx";
+
+    std::string ktx{"\xABKTX 11\xBB\r\n\x1A\n"};
+    for (const std::uint32_t field : {
+             0x04030201u, 0x1401u, 1u, 0x1907u, 0x8051u, 0x1907u,
+             2u, 3u, 0u, 0u, 1u, 1u, 0u, 24u}) {
+        for (unsigned shift = 0; shift < 32; shift += 8) {
+            ktx.push_back(static_cast<char>((field >> shift) & 0xffu));
+        }
+    }
+    write_file(path, ktx);
+    SFH_REQUIRE(!store.read_atlas_header("zh_Baskerville"));
+    ktx.append(24, '\0');
+    write_file(path, ktx);
+    const auto distance = store.read_atlas_header("zh_Baskerville");
+    SFH_REQUIRE(distance && distance->distance_field);
+    SFH_REQUIRE(distance->size.width == 2 && distance->size.height == 3);
+
+    write_file(path, png_file(4, 5, 8, 0));
+    const auto bitmap = store.read_atlas_header("zh_Baskerville");
+    SFH_REQUIRE(bitmap && !bitmap->distance_field);
+    SFH_REQUIRE(bitmap->size.width == 4 && bitmap->size.height == 5);
+    SFH_REQUIRE(!store.read_atlas_header("Baskerville"));
+}
+
+SFH_TEST(resource_store_atlas_prewarm_limits_slots_and_hands_off_prepared_data) {
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    write_config(root, std::string(valid_ini) +
+        "Helvetica=zh_Helvetica\nBaskerville-Italic=zh_BaskervilleItalic\n"
+        "ShangriLaNF=zh_ShangriLaNF\nBaskerville-Bold=zh_BaskervilleBold\n");
+    const auto fonts = root / L"mods/fonts";
+    write_file(fonts / L"zh_Baskerville.ktx", "a");
+    write_file(fonts / L"zh_BaskervilleItalic.ktx", "b");
+    write_file(fonts / L"zh_Helvetica.ktx", "c");
+    write_file(fonts / L"zh_ShangriLaNF.ktx", "d");
+    write_file(fonts / L"zh_BaskervilleBold.ktx", "e");
+    write_file(fonts / L"zh_Journal.ktx", "f");
+    const auto loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.config.has_value());
+
+    struct Preparation {
+        std::mutex mutex;
+        std::condition_variable changed;
+        std::shared_ptr<int> object{std::make_shared<int>(1)};
+        std::array<std::byte, 6> seen{};
+        std::size_t count{};
+        DWORD worker_id{};
+    } preparation;
+    sfh::ExternalResourceStore store(*loaded.config);
+    store.start_atlas_prewarm(&preparation, [](void* context,
+            const std::vector<std::byte>& bytes) noexcept -> std::shared_ptr<void> {
+        auto& state = *static_cast<Preparation*>(context);
+        std::lock_guard lock(state.mutex);
+        state.seen[state.count++] = bytes.front();
+        state.worker_id = GetCurrentThreadId();
+        state.changed.notify_all();
+        return bytes.front() == std::byte{'b'} ? std::shared_ptr<void>{} : state.object;
+    });
+
+    {
+        std::unique_lock lock(preparation.mutex);
+        SFH_REQUIRE(preparation.changed.wait_for(lock, std::chrono::seconds(5),
+            [&] { return preparation.count >= 4; }));
+        SFH_REQUIRE(preparation.count == 4);
+        SFH_REQUIRE(preparation.worker_id != GetCurrentThreadId());
+        for (const auto expected : {std::byte{'a'}, std::byte{'b'}, std::byte{'c'}, std::byte{'d'}}) {
+            SFH_REQUIRE(std::find(preparation.seen.begin(), preparation.seen.begin() + 4, expected) !=
+                        preparation.seen.begin() + 4);
+        }
+    }
+    const auto prepared = store.load_atlas("zh_Baskerville", "ktx");
+    SFH_REQUIRE(prepared.prepared_data == preparation.object && !prepared.bytes);
+    {
+        std::unique_lock lock(preparation.mutex);
+        SFH_REQUIRE(preparation.changed.wait_for(lock, std::chrono::seconds(5),
+            [&] { return preparation.count >= 5; }));
+        SFH_REQUIRE(preparation.seen[4] == std::byte{'e'});
+    }
+    store.stop_atlas_prewarm();
+    SFH_REQUIRE(preparation.count == 5);
+    SFH_REQUIRE(preparation.object.use_count() == 2);
+    const auto fallback = store.load_atlas("zh_BaskervilleItalic", "ktx");
+    SFH_REQUIRE(fallback.bytes && fallback.bytes->front() == std::byte{'b'});
+    SFH_REQUIRE(!fallback.prepared_data);
 }
 
 SFH_TEST(resource_store_rejects_canonical_sibling_of_font_root) {
@@ -954,16 +1051,34 @@ SFH_TEST(resource_store_spellbook_pages_are_exact_bounded_rgb_or_rgba_png) {
     const auto loaded = sfh::load_config(root);
     SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
     SFH_REQUIRE(loaded.config.has_value());
-    const sfh::ExternalResourceStore store(*loaded.config);
     const auto page_path = pages_root / L"spellbook-01-left.ktx";
 
-    for (const auto name : {"spellbook-01-left", "spellbook-01-right-unavailable",
-                            "spellbook-99-left-counter",
-                            "spellbook-42-right-unavailable-counter"}) {
+    constexpr std::array names{"spellbook-01-left", "spellbook-01-right-unavailable",
+        "spellbook-99-left-counter", "spellbook-42-right-unavailable-counter", "spellbook-02-left"};
+    for (const auto name : names) {
         const auto path = pages_root / (std::string(name) + ".ktx");
         write_file(path, png_file(1024, 2048, 8, name == std::string_view{"spellbook-01-left"} ? 2 : 6));
+    }
+    const sfh::ExternalResourceStore store(*loaded.config);
+    SFH_REQUIRE(!store.load_spellbook_page("spellbook-03-left").bytes);
+    const auto first = store.load_spellbook_page(names.front());
+    SFH_REQUIRE(first.bytes);
+    for (const auto name : std::span(names).subspan(1, 3)) {
         SFH_REQUIRE(store.load_spellbook_page(name).bytes != nullptr);
     }
+    SFH_REQUIRE(store.load_spellbook_page(names.front()).bytes == first.bytes);
+    const auto second_path = pages_root / (std::string(names[1]) + ".ktx");
+    write_file(second_path, "broken");
+    SFH_REQUIRE(store.load_spellbook_page(names[1]).bytes);
+    SFH_REQUIRE(store.load_spellbook_page(names[2]).bytes);
+    SFH_REQUIRE(store.load_spellbook_page(names[3]).bytes);
+    SFH_REQUIRE(store.load_spellbook_page(names[0]).bytes);
+    SFH_REQUIRE(store.load_spellbook_page(names[4]).bytes);
+    SFH_REQUIRE(!store.load_spellbook_page(names[1]).bytes);
+    const sfh::ExternalResourceStore before_delete(*loaded.config);
+    SFH_REQUIRE(std::filesystem::remove(second_path, error));
+    SFH_REQUIRE(!error);
+    SFH_REQUIRE(!before_delete.load_spellbook_page(names[1]).bytes);
 
     for (const auto invalid : {"spellbook-1-left", "spellbook-001-left", "Spellbook-01-left",
                                "spellbook-01-Left", "spellbook-01-middle", "spellbook-01-left-extra",
@@ -971,43 +1086,51 @@ SFH_TEST(resource_store_spellbook_pages_are_exact_bounded_rgb_or_rgba_png) {
         SFH_REQUIRE(store.load_spellbook_page(invalid).bytes == nullptr);
     }
 
-    for (const auto invalid_png : {
+    const auto rejects_page = [&](std::string_view data) {
+        write_file(page_path, data);
+        const sfh::ExternalResourceStore fresh(*loaded.config);
+        return !fresh.load_spellbook_page("spellbook-01-left").bytes;
+    };
+    for (const auto& invalid_png : {
              png_file(1023, 2048, 8, 2), png_file(1024, 2047, 8, 2),
              png_file(1024, 2048, 16, 2), png_file(1024, 2048, 8, 0),
              png_file(1024, 2048, 8, 4)}) {
-        write_file(page_path, invalid_png);
-        SFH_REQUIRE(store.load_spellbook_page("spellbook-01-left").bytes == nullptr);
+        SFH_REQUIRE(rejects_page(invalid_png));
     }
     auto invalid_signature = png_file(1024, 2048, 8, 2);
     invalid_signature[0] = '\0';
-    write_file(page_path, invalid_signature);
-    SFH_REQUIRE(store.load_spellbook_page("spellbook-01-left").bytes == nullptr);
+    SFH_REQUIRE(rejects_page(invalid_signature));
 
     auto truncated = png_file(1024, 2048, 8, 2);
     truncated.pop_back();
-    write_file(page_path, truncated);
-    SFH_REQUIRE(store.load_spellbook_page("spellbook-01-left").bytes == nullptr);
+    SFH_REQUIRE(rejects_page(truncated));
 
     auto invalid_crc = png_file(1024, 2048, 8, 2);
     invalid_crc.back() ^= 1;
-    write_file(page_path, invalid_crc);
-    SFH_REQUIRE(store.load_spellbook_page("spellbook-01-left").bytes == nullptr);
+    SFH_REQUIRE(rejects_page(invalid_crc));
+
+    auto corrupted_idat = png_file(1024, 2048, 8, 2);
+    const auto idat = corrupted_idat.find("IDAT");
+    SFH_REQUIRE(idat != std::string::npos);
+    corrupted_idat[idat + 4] ^= 1;
+    SFH_REQUIRE(rejects_page(corrupted_idat));
 
     auto trailing_data = png_file(1024, 2048, 8, 2);
     trailing_data.push_back('\0');
-    write_file(page_path, trailing_data);
-    SFH_REQUIRE(store.load_spellbook_page("spellbook-01-left").bytes == nullptr);
-
-    write_file(page_path, std::string(1025, 'x'));
-    SFH_REQUIRE(store.load_spellbook_page("spellbook-01-left").bytes == nullptr);
+    SFH_REQUIRE(rejects_page(trailing_data));
+    SFH_REQUIRE(rejects_page(std::string(1025, 'x')));
 
     const auto target = pages_root / L"valid-target.ktx";
     write_file(target, png_file(1024, 2048, 8, 2));
+    write_file(page_path, png_file(1024, 2048, 8, 2));
+    const sfh::ExternalResourceStore indexed(*loaded.config);
     SFH_REQUIRE(std::filesystem::remove(page_path, error));
     SFH_REQUIRE(!error);
     std::filesystem::create_symlink(target, page_path, error);
     SFH_REQUIRE(!error);
-    SFH_REQUIRE(store.load_spellbook_page("spellbook-01-left").bytes == nullptr);
+    SFH_REQUIRE(!indexed.load_spellbook_page("spellbook-01-left").bytes);
+    const sfh::ExternalResourceStore fresh(*loaded.config);
+    SFH_REQUIRE(!fresh.load_spellbook_page("spellbook-01-left").bytes);
 }
 
 SFH_TEST(config_distance_font_pair_and_bitmap_override) {

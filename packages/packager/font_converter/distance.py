@@ -90,7 +90,7 @@ def glyphs_from_atlas(document, image, calibration, template_uv, advances, bold=
             round_away(bounds[3]*em+baseline),0,0,0,mask.width,mask.height,mask.tobytes())
     return result
 
-def pack_distance_font(codepoints, native, native_image, distance_glyphs, uv_scale):
+def pack_distance_font(codepoints, native, native_image, distance_glyphs, uv_scale, *, compress_level=6):
     """Preserve native metrics/relationships; pack three independent SDF planes.
 
     x/SIDE == 0 is the original bitmap plane, 1/2/3 select R/G/B SDF.
@@ -119,7 +119,7 @@ def pack_distance_font(codepoints, native, native_image, distance_glyphs, uv_sca
             raise ValueError('negative native glyph extent')
         mask_width = max(1,round_away(width*uv_scale)) if width and height else 0
         mask_height = max(1,round_away(height*uv_scale)) if width and height else 0
-        mask = b''
+        mask = Image.new('L', (0, 0))
         if mask_width:
             # Float32 UV multiplication can put an integral pixel edge a few
             # millionths above the integer; do not add a spurious black column.
@@ -128,8 +128,8 @@ def pack_distance_font(codepoints, native, native_image, distance_glyphs, uv_sca
             if g[6]+old_width > native_image.width or g[7]+old_height > native_image.height:
                 raise ValueError(f'native glyph U+{cp:04X} outside atlas')
             image = native_image.crop((g[6],g[7],g[6]+old_width,g[7]+old_height))
-            mask = image.resize((mask_width,mask_height),Image.Resampling.LANCZOS).tobytes()
-        tiles.append((g,Image.frombytes('L',(mask_width,mask_height),mask),False))
+            mask = image.resize((mask_width, mask_height), Image.Resampling.LANCZOS)
+        tiles.append((g, mask, False))
     planes = [Image.new('L',(SIDE,SIDE)) for _ in range(3)]
     cursors = [[QUAD_BORDER,QUAD_BORDER,0] for _ in range(3)]
     packed = {}
@@ -154,7 +154,7 @@ def pack_distance_font(codepoints, native, native_image, distance_glyphs, uv_sca
         planes[plane].paste(mask,(x,y))
         packed[glyph[0]] = (*glyph[:6],x+(plane+1)*SIDE if sdf else x,y,glyph[8])
     output = encode_distance_font(native, native_header, (packed[cp] for cp in order), SIDE, uv_scale)
-    atlas = encode_rgb8_png(Image.merge('RGB',planes))
+    atlas = encode_rgb8_png(Image.merge('RGB', planes), compress_level=compress_level)
     return output,atlas,{'native_glyphs':native_count,
         'distance_glyphs':len(order)-native_count,'glyphs':len(order),'atlas_size':SIDE,
         'uv_scale':uv_scale,'distance_range':8,'mode':'RGB','container':'PNG_RGB8'}

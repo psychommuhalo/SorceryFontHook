@@ -1,4 +1,6 @@
 #include "sfh/font_proxy.h"
+#include <chrono>
+#include <cstdio>
 #include "test_framework.h"
 
 #include <array>
@@ -434,6 +436,34 @@ SFH_TEST(proxy_streams_by_position_not_token_value) {
     SFH_REQUIRE(report.complete);
     SFH_REQUIRE(report.glyph_calls == 3u);
     registry.erase(proxy);
+}
+
+SFH_TEST(proxy_run_plan_and_glyph_timing) {
+    ensure_registered();
+    auto& registry = *fixture().registry;
+    const auto proxy = proxy_at(201);
+    const auto master = make_master({0x4E39u, 0x4E3Au, 0x4E3Bu});
+    SFH_REQUIRE(registry.attach(proxy, master, nullptr));
+    const std::u16string_view text = u"\u4e39\u4e3a\u4e3b\u4e39\u4e3a\u4e3b";
+    constexpr unsigned iterations = 100'000;
+    unsigned completed = 0;
+    sfh::RunPlan plan;
+    const auto start = std::chrono::steady_clock::now();
+    for (unsigned i = 0; i < iterations; ++i) {
+        if (sfh::build_run_plan_into(*master, std::span<const char16_t>{text}, plan) !=
+            sfh::PlanError::none) break;
+        sfh::ConstructionScope scope(proxy, plan);
+        for (std::size_t index = 0; index < plan.positions.size(); ++index) {
+            sfh::proxy_data_for_glyph(proxy, nullptr, 0);
+            if (index) sfh::proxy_kerning(proxy, nullptr, 0, 0);
+        }
+        completed += scope.finish().complete;
+    }
+    const auto elapsed = std::chrono::duration<double, std::milli>(
+        std::chrono::steady_clock::now() - start).count();
+    std::printf("Run planning and proxy callbacks: %u runs in %.3f ms\n", iterations, elapsed);
+    registry.erase(proxy);
+    SFH_REQUIRE(completed == iterations);
 }
 
 SFH_TEST(proxy_rejects_nested_context_and_detects_mismatch) {

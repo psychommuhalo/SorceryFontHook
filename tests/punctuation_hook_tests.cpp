@@ -5,8 +5,10 @@
 
 #include <array>
 #include <bit>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
@@ -426,6 +428,27 @@ SFH_TEST(punctuation_transform_preserves_markup_attributes_and_paragraph_breaks)
     SFH_REQUIRE(unchanged == "sentinel");
 }
 
+SFH_TEST(punctuation_hook_perf_100k) {
+    reset_fake();
+    result_utf8 = "你 拔出长剑，!怪物退后。 ，你 再次进攻？？";
+    const auto api = fake_api();
+    sfh::RuntimeBridge bridge(api);
+    sfh::HookGate gate;
+    sfh::PunctuationHookState hook(api, true, true, nullptr);
+    SFH_REQUIRE(hook.prepare(bridge, gate));
+    sfh::HookTransaction transaction(api);
+    SFH_REQUIRE(hook.stage(transaction));
+    transaction.commit();
+    gate.enable();
+    SFH_REQUIRE(invoke() == replacement_string());
+    const auto start = std::chrono::steady_clock::now();
+    for (unsigned i = 0; i < 100000; ++i) (void)invoke();
+    const auto elapsed = std::chrono::steady_clock::now() - start;
+    std::printf("PERF punctuation 100k: %.3f ms\n",
+                std::chrono::duration<double, std::milli>(elapsed).count());
+    retire(hook, transaction, gate);
+}
+
 SFH_TEST(punctuation_hook_feature_flag_off_and_target_validation_fail_closed) {
     reset_fake();
     auto api = fake_api();
@@ -801,6 +824,7 @@ SFH_TEST(punctuation_hook_logs_aggregate_and_stale_callback_delegates_after_roll
     TempDirectory temporary;
     const auto log_path = temporary.path() / L"punctuation.log";
     sfh::Logger logger;
+    logger.set_min_level(sfh::LogSeverity::info);
     SFH_REQUIRE(logger.open(log_path.c_str()));
     auto api = fake_api();
     sfh::RuntimeBridge bridge(api);

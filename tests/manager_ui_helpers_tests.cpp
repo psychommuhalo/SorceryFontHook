@@ -1,6 +1,7 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include "sfh/manager_settings.h"
+#include "sfh/install_transaction.h"
 #include "sfh/native_archive_io.h"
 #include "../tools/manager_obb_assets.h"
 #include "../tools/manager_font_builder_ui.h"
@@ -13,7 +14,9 @@
 #include <objbase.h>
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
+#include <cstdio>
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
@@ -231,8 +234,10 @@ SFH_TEST(manager_pack_import_authoritative_zip_and_directory) {
     WriteBytes(source / L"localization/install.manifest", manifest);
     WriteBytes(source / L"localization/payload/common/Story.json.raw", payload);
     WriteBytes(source / L"localization/runtime-layouts.json", R"({"layouts":[]})");
+    const auto payload_stamp = fs::last_write_time(payload_path);
     const auto imported_dir = ImportLocalizationPack(dir.path, source);
     SFH_REQUIRE(imported_dir.ok && imported_dir.files_imported == 3);
+    SFH_REQUIRE(fs::last_write_time(payload_path) == payload_stamp);
     SFH_REQUIRE(ReadBytes(coverage_path) == "A");
 
     files[2].second = "bad data";
@@ -247,6 +252,75 @@ SFH_TEST(manager_pack_import_authoritative_zip_and_directory) {
     WriteBytes(bad_zip, test::make_locale_update_zip({{"localization/payload/../../escape", "blocked"}}, false));
     SFH_REQUIRE(!ImportLocalizationPack(dir.path, bad_zip).ok);
     SFH_REQUIRE(!fs::exists(dir.path / L"escape"));
+}
+
+SFH_TEST(manager_pack_import_real_zip_timing) {
+    wchar_t zip[32768];
+    wchar_t copy[32768];
+    const auto zip_length = GetEnvironmentVariableW(L"SFH_IMPORT_BENCHMARK_ZIP", zip, std::size(zip));
+    const auto copy_length = GetEnvironmentVariableW(L"SFH_IMPORT_BENCHMARK_GAME", copy, std::size(copy));
+    if (!zip_length && !copy_length) return;
+    SFH_REQUIRE(zip_length && zip_length < std::size(zip) && copy_length && copy_length < std::size(copy));
+    const auto root = fs::canonical(copy);
+    const auto temp = fs::canonical(fs::temp_directory_path());
+    // The benchmark installs into a caller-supplied disposable copy.
+    SFH_REQUIRE(root.parent_path() == temp);
+    SFH_REQUIRE(fs::is_regular_file(root / L"backup/install.state"));
+    SFH_REQUIRE(fs::is_regular_file(root / L"Sorcery!.original.exe"));
+    const auto archive = fs::canonical(zip);
+    SFH_REQUIRE(fs::is_regular_file(archive) && archive.extension() == L".zip");
+    const auto resource = root / L"SorceryFontHook";
+    const auto manifest = installer::load_install_manifest(resource.wstring());
+    if (manifest.ok) {
+        const installer::InstallPaths paths{root.wstring(), (root / L"Sorcery!.exe").wstring(),
+                                            resource.wstring(), (root / L"backup").wstring()};
+        const auto started = std::chrono::steady_clock::now();
+        const auto complete = installer::inspect_installation(paths, manifest.manifest);
+        const auto full_ms = std::chrono::duration<double, std::milli>(
+            std::chrono::steady_clock::now() - started).count();
+        if (complete.status == installer::InstallStatus::installed) {
+            SFH_REQUIRE(installer::inspect_installation_fast(paths, manifest.manifest).status == complete.status);
+            std::array<double, 9> fast_samples{};
+            for (auto& sample : fast_samples) {
+                const auto fast_started = std::chrono::steady_clock::now();
+                SFH_REQUIRE(installer::inspect_installation_fast(paths, manifest.manifest).status == complete.status);
+                sample = std::chrono::duration<double, std::milli>(
+                    std::chrono::steady_clock::now() - fast_started).count();
+            }
+            std::ranges::sort(fast_samples);
+            std::printf("INSPECTION_BENCHMARK full_ms=%.2f fast_median_ms=%.2f fast_min_ms=%.2f fast_max_ms=%.2f\n",
+                        full_ms, fast_samples[4], fast_samples.front(), fast_samples.back());
+        }
+    }
+    const auto started = std::chrono::steady_clock::now();
+    const auto imported = ImportLocalizationPack(root, archive);
+    const auto elapsed = std::chrono::duration<double, std::milli>(
+        std::chrono::steady_clock::now() - started).count();
+    if (!imported.ok) std::fwprintf(stderr, L"%ls\n", imported.error.c_str());
+    SFH_REQUIRE(imported.ok);
+    std::printf("IMPORT_BENCHMARK ms=%.2f files=%zu routes=%zu\n",
+                elapsed, imported.files_imported, imported.routes_updated);
+    if (GetEnvironmentVariableW(L"SFH_IMPORT_BENCHMARK_REPAIR", nullptr, 0)) {
+        const auto updated = installer::load_install_manifest(resource.wstring());
+        SFH_REQUIRE(updated.ok);
+        const installer::InstallPaths paths{root.wstring(), (root / L"Sorcery!.exe").wstring(),
+                                            resource.wstring(), (root / L"backup").wstring()};
+        const auto before = installer::load_install_state(paths.backup_root);
+        SFH_REQUIRE(before.ok);
+        const auto start = std::chrono::steady_clock::now();
+        const auto repaired = installer::repair_installation(paths, updated.manifest);
+        const auto repair_ms = std::chrono::duration<double, std::milli>(
+            std::chrono::steady_clock::now() - start).count();
+        if (!repaired.ok) std::fwprintf(stderr, L"%ls\n", repaired.error.c_str());
+        SFH_REQUIRE(repaired.ok && repaired.final_status == installer::InstallStatus::installed);
+        const auto after = installer::load_install_state(paths.backup_root);
+        SFH_REQUIRE(after.ok);
+        SFH_REQUIRE(installer::inspect_installation(paths, updated.manifest).status ==
+                    installer::InstallStatus::installed);
+        std::printf("REPAIR_BENCHMARK ms=%.2f total_ms=%.2f generation_before=%llu generation_after=%llu\n",
+                    repair_ms, elapsed + repair_ms, static_cast<unsigned long long>(before.state.generation),
+                    static_cast<unsigned long long>(after.state.generation));
+    }
 }
 
 SFH_TEST(manager_custom_font_presets_keep_individual_assignments) {

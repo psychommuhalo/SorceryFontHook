@@ -262,12 +262,13 @@ def write_deterministic_zip(root: str | Path, output: str | Path) -> None:
                 info.create_system = 3
                 info.external_attr = ZIP_FILE_MODE << 16
                 info.internal_attr = 0
-                info.compress_type = zipfile.ZIP_DEFLATED
+                method = zipfile.ZIP_STORED if path.suffix.lower() in {".zlib", ".png"} else zipfile.ZIP_DEFLATED
+                info.compress_type = method
                 with path.open("rb") as source:
                     archive.writestr(
                         info,
                         source.read(),
-                        compress_type=zipfile.ZIP_DEFLATED,
+                        compress_type=method,
                         compresslevel=9,
                     )
         os.replace(temporary_name, destination)

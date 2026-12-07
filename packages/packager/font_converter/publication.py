@@ -72,11 +72,10 @@ def _remove_exact(path: Path) -> None:
         pass
 
 
-def _read_validated(state: _State, path: Path) -> bytes:
+def _check_artifact_bytes(state: _State, path: Path) -> bytes:
     data = path.read_bytes()
     if data != state.artifact.data:
         raise ValueError(f"published bytes changed for {state.artifact.path.name}")
-    state.artifact.validator(data)
     return data
 
 
@@ -149,7 +148,7 @@ def publish_artifacts(artifacts: Iterable[PublicationArtifact]) -> None:
                 os.fsync(stream.fileno())
             _checkpoint("after_stage", state.artifact.path)
             _checkpoint("before_stage_validate", state.artifact.path)
-            _read_validated(state, state.temporary)
+            state.artifact.validator(_check_artifact_bytes(state, state.temporary))
             _checkpoint("after_stage_validate", state.artifact.path)
 
         for state in states:
@@ -167,7 +166,7 @@ def publish_artifacts(artifacts: Iterable[PublicationArtifact]) -> None:
 
         for state in states:
             _checkpoint("before_published_validate", state.artifact.path)
-            _read_validated(state, state.artifact.path)
+            _check_artifact_bytes(state, state.artifact.path)
             _checkpoint("after_published_validate", state.artifact.path)
         committed = True
     except BaseException as error:

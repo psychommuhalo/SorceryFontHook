@@ -2,6 +2,7 @@ import json
 import struct
 import unittest
 import tempfile
+import zlib
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
@@ -20,6 +21,17 @@ def font(records, uv=0.1):
     return HEADER.pack(b'fontex02', len(records), 0, 0, 1800, -400, 0, 2048, 64, uv, 0, 0) + b''.join(GLYPH.pack(*r) for r in records)
 
 class DistanceFontTests(unittest.TestCase):
+    def test_rgb8_png_uses_up_filter_without_changing_pixels(self):
+        stride, height = 9, 131
+        pixels = bytes(index % 256 for index in range(stride * height))
+        image = Image.frombytes("RGB", (3, height), pixels)
+        encoded = encode_rgb8_png(image)
+        idat = encoded.index(b"IDAT")
+        size = struct.unpack_from(">I", encoded, idat - 4)[0]
+        self.assertEqual(zlib.decompress(encoded[idat + 4:idat + 4 + size]),
+                         b"\x02" + pixels[:stride] + (b"\x02" + bytes([stride]) * stride) * (height - 1))
+        self.assertEqual(decode_distance_atlas(encoded).tobytes(), pixels)
+
     def test_native_expanded_quad_cannot_sample_neighbor_or_next_plane(self):
         native = font([(65,200,0,-200,200,0,4,4,0),
                        (66,200,0,-200,200,0,4,4,0)])

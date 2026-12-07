@@ -25,7 +25,8 @@ from .core import (
     _read_source_document,
     resolve_pointer,
 )
-from .template_contracts import SCHEMA_V3, root_only_closure_report, template_relations
+from .template_contracts import SCHEMA_V3, root_only_closure_report
+from .structured_templates import indexed_template_relations
 from .branch_flush import classify_branch_flush_window
 from .render_inventory import (
     BRANCH_FLUSH_V1_CONTRACT_ID,
@@ -1217,6 +1218,7 @@ def compile_publication_groups(
     source_root: Path,
     *,
     preview_templates: bool = False,
+    source_discovery: Mapping[str, tuple[object, tuple[TemplateSpec, ...]]] | None = None,
 ) -> TemplateCompilation:
     """Compile complete groups, optionally admitting nonblank drafts and reporting invalid text."""
 
@@ -1293,9 +1295,14 @@ def compile_publication_groups(
             # its immutable document record.  Formal v3 registries always carry
             # it, and only those records can be published with source evidence.
             continue
-        _, source_document = _read_source_document(source_root, document_spec)
+        discovered = source_discovery.get(relative) if source_discovery is not None else None
+        if discovered is None:
+            _, source_document = _read_source_document(source_root, document_spec)
+            specs = discover_templates(relative, document_spec.id, source_document)
+        else:
+            source_document, specs = discovered
         source_documents[document_spec.id] = source_document
-        for spec in discover_templates(relative, document_spec.id, source_document):
+        for spec in specs:
             identity = (spec.relative_path, spec.key, spec.canonical_original)
             if identity not in selected_template_identities:
                 continue
@@ -1326,7 +1333,7 @@ def compile_publication_groups(
                 f"conflicting selected source layout: {spec.layout_id}"
             )
         current_specs_by_layout[spec.layout_id] = spec
-    _, current_children, _ = template_relations(
+    _, current_children, _ = indexed_template_relations(
         tuple(current_specs_by_layout.values())
     )
 

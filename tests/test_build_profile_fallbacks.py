@@ -446,7 +446,7 @@ class ProfileFallbackBuilderTests(unittest.TestCase):
                 nonlocal calls
                 data = real_subset(font_path, codepoints)
                 calls += 1
-                if calls == 2:
+                if calls == 1:
                     outputs["Alpha"].write_bytes(b"unknown replacement")
                 return data
 
@@ -459,6 +459,7 @@ class ProfileFallbackBuilderTests(unittest.TestCase):
 
             self.assertEqual(outputs["Alpha"].read_bytes(), b"unknown replacement")
             self.assertEqual(outputs["Beta"].read_bytes(), beta_original)
+            self.assertEqual(calls, 1)
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import AbstractSet, Any, Iterable, Mapping
 
-from .primitives import _pointer_tokens
+from .primitives import _pointer_tokens, child_pointer
 from .core import (
     ImportValidationError,
     TranslationRow,
@@ -95,6 +95,9 @@ def remove_structured_cjk_glue_spaces(
 ) -> int:
     """Remove only standalone ASCII glue between two definite CJK fragments."""
     removed = 0
+    windows_by_parent: dict[str, list[tuple[int, int]]] = {}
+    for parent, begin, end in layout_managed_windows:
+        windows_by_parent.setdefault(parent, []).append((begin, end))
     last_space_child: dict[str, int] = {}
     for space in space_pointers:
         parent = space
@@ -103,56 +106,43 @@ def remove_structured_cjk_glue_spaces(
             if child.isdecimal():
                 last_space_child[parent] = max(int(child), last_space_child.get(parent, -1))
 
-    def inside_managed_window(pointer: str) -> bool:
-        for parent, begin, end in layout_managed_windows:
-            if pointer == parent or not pointer.startswith(parent + "/"):
-                continue
-            child = pointer[len(parent) + 1 :].split("/", 1)[0]
-            if child.isdigit() and begin <= int(child) < end:
-                return True
-        return False
-
-    def visit(value: Any, path: tuple[str | int, ...]) -> None:
+    def visit(value: Any, pointer: str) -> None:
         nonlocal removed
-        pointer = canonical_pointer(path)
-        if any(
-            managed == "" or pointer == managed or pointer.startswith(managed + "/")
-            for managed in layout_managed_pointers
-        ) or inside_managed_window(pointer):
+        if pointer in layout_managed_pointers:
             return
+        windows = windows_by_parent.get(pointer, ())
         if isinstance(value, dict):
             for key, child in value.items():
-                visit(child, (*path, key))
+                if windows and key.isdecimal() and any(begin <= int(key) < end for begin, end in windows):
+                    continue
+                visit(child, child_pointer(pointer, key))
             return
         if not isinstance(value, list):
             return
+        protected = {index for begin, end in windows for index in range(max(0, begin), min(len(value), end))}
         for index, child in enumerate(value):
-            visit(child, (*path, index))
-        protected = tuple(
-            (begin, end)
-            for parent, begin, end in layout_managed_windows
-            if parent == pointer
-        )
+            if index not in protected:
+                visit(child, f"{pointer}/{index}")
         discard = {
             index
             for index in range(1, len(value) - 1)
-            if not any(begin <= index < end for begin, end in protected)
+            if index not in protected
             if isinstance(value[index], str)
             and value[index] != ""
             and all(character in " \t" for character in value[index])
-            and canonical_pointer((*path, index)) not in space_pointers
+            and f"{pointer}/{index}" not in space_pointers
             and _is_definite_cjk_fragment(value[index - 1])
             and _is_definite_cjk_fragment(value[index + 1])
         }
         if discard:
             for index in sorted(discard, reverse=True):
-                if protected or index < last_space_child.get(pointer, -1):
+                if windows or index < last_space_child.get(pointer, -1):
                     value[index] = ""
                 else:
                     del value[index]
             removed += len(discard)
 
-    visit(document, ())
+    visit(document, "")
     return removed
 
 
@@ -463,21 +453,24 @@ def pack_obb(
         file.write(struct.pack("<II", size, table_offset))
 
 
-def _read_obb_index(data: bytes) -> tuple[ObbIndexEntry, ...]:
-    if len(data) < 16 or data[:8] != b"AP_Pack!":
+def _parse_obb_index(header, size, read_at) -> tuple[ObbIndexEntry, ...]:
+    if len(header) < 16 or header[:8] != b"AP_Pack!":
         raise ValueError("invalid OBB signature")
-    declared_size, table_offset = struct.unpack_from("<II", data, 8)
-    if declared_size != len(data) or not 16 <= table_offset <= len(data) or (len(data) - table_offset) % 20:
+    declared_size, table_offset = struct.unpack_from("<II", header, 8)
+    if declared_size != size or not 16 <= table_offset <= size or (size - table_offset) % 20:
         raise ValueError("invalid OBB header or file table")
+    table = read_at(table_offset, size - table_offset)
+    if len(table) != size - table_offset:
+        raise ValueError("truncated OBB file table")
     entries = []
     names = set()
-    for offset in range(table_offset, len(data), 20):
-        name_offset, name_size, data_offset, packed_size, original_size = struct.unpack_from(
-            "<IIIII", data, offset
-        )
-        if name_offset + name_size > table_offset or data_offset + packed_size > len(data):
+    for name_offset, name_size, data_offset, packed_size, original_size in struct.iter_unpack("<IIIII", table):
+        if name_offset + name_size > table_offset or data_offset + packed_size > size:
             raise ValueError("OBB entry exceeds file bounds")
-        name = data[name_offset : name_offset + name_size].decode("utf-8")
+        name_bytes = read_at(name_offset, name_size)
+        if len(name_bytes) != name_size:
+            raise ValueError("truncated OBB entry name")
+        name = name_bytes.decode("utf-8")
         if name in names or PurePosixPath(name).is_absolute() or ".." in PurePosixPath(name).parts:
             raise ValueError(f"unsafe or duplicate OBB entry: {name}")
         names.add(name)
@@ -485,8 +478,19 @@ def _read_obb_index(data: bytes) -> tuple[ObbIndexEntry, ...]:
     return tuple(entries)
 
 
+def _read_obb_index(data: bytes) -> tuple[ObbIndexEntry, ...]:
+    return _parse_obb_index(data[:16], len(data), lambda offset, count: data[offset:offset + count])
+
+
 def read_obb_index(path: Path) -> tuple[ObbIndexEntry, ...]:
-    return _read_obb_index(path.read_bytes())
+    with path.open("rb") as stream:
+        size = os.fstat(stream.fileno()).st_size
+
+        def read_at(offset, count):
+            stream.seek(offset)
+            return stream.read(count)
+
+        return _parse_obb_index(stream.read(16), size, read_at)
 
 
 def read_obb_index_bytes(data: bytes) -> tuple[ObbIndexEntry, ...]:

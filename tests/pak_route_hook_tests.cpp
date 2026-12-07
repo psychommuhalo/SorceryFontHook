@@ -488,6 +488,7 @@ SFH_TEST(pak_route_observer_logs_allowed_factory_lookup_mapping_and_dealloc_miss
     reset_fake();
     TempLog log_file;
     sfh::Logger logger;
+    logger.set_min_level(sfh::LogSeverity::info);
     SFH_REQUIRE(logger.open(log_file.path().c_str()));
     const auto api = fake_api();
     sfh::RuntimeBridge bridge(api);
@@ -559,6 +560,7 @@ SFH_TEST(pak_route_observer_overrides_direct_pak_item_locale_data) {
     reset_fake();
     TempLog log_file;
     sfh::Logger logger;
+    logger.set_min_level(sfh::LogSeverity::info);
     SFH_REQUIRE(logger.open(log_file.path().c_str()));
     const auto api = fake_api();
     sfh::RuntimeBridge bridge(api);
@@ -572,7 +574,7 @@ SFH_TEST(pak_route_observer_overrides_direct_pak_item_locale_data) {
 
     SFH_REQUIRE(invoke_factory() == pak_object());
     SFH_REQUIRE(invoke_data() == external_data_object());
-    SFH_REQUIRE(data_calls == 1);
+    SFH_REQUIRE(data_calls == 0);
     SFH_REQUIRE(locale_load_calls == 1);
     SFH_REQUIRE(loaded_resource == "Sorcery1");
     SFH_REQUIRE(loaded_type == "json");

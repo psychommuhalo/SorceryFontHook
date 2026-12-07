@@ -5,7 +5,10 @@ import json
 import re
 import struct
 import zlib
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
+from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from typing import Any, Sequence
@@ -363,6 +366,7 @@ _EXTRA_JSON_DOCUMENTS = {
 }
 
 
+@lru_cache(maxsize=256)
 def _document_for(relative: str) -> _DocumentSpec:
     if relative == "common/spellbook.csv.json":
         return _DocumentSpec("common-spellbook", "common", "common", "spellBook.json", "spellbook")
@@ -435,7 +439,32 @@ def _html_blocks(text: str) -> dict[str, tuple[int, int]]:
     return parser.blocks
 
 
+_SOURCE_DOCUMENTS: ContextVar[dict[tuple[Path, _DocumentSpec], tuple[bytes, Any]] | None] = (
+    ContextVar("source_documents", default=None)
+)
+
+
+@contextmanager
+def _source_document_reads():
+    """Share parsed, read-only source documents within one input preparation."""
+    token = _SOURCE_DOCUMENTS.set({})
+    try:
+        yield
+    finally:
+        _SOURCE_DOCUMENTS.reset(token)
+
+
 def _read_source_document(source_root: Path, spec: _DocumentSpec) -> tuple[bytes, Any]:
+    documents = _SOURCE_DOCUMENTS.get()
+    if documents is None:
+        return _load_source_document(source_root, spec)
+    key = (source_root, spec)
+    if key not in documents:
+        documents[key] = _load_source_document(source_root, spec)
+    return documents[key]
+
+
+def _load_source_document(source_root: Path, spec: _DocumentSpec) -> tuple[bytes, Any]:
     fallback = source_root / spec.source_tree / PurePosixPath(spec.relative_path)
     if spec.adapter == "html-blocks":
         data = fallback.read_bytes()

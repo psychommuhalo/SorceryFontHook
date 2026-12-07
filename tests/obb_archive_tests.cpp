@@ -240,6 +240,9 @@ SFH_TEST(obb_rebuild_copies_untouched_packed_bytes_exactly) {
         source.wstring(), rebuilt.wstring(), zlib_path().wstring(), {&change, 1});
     SFH_REQUIRE(result.ok);
     SFH_REQUIRE(result.entries.size() == 2);
+    const auto rebuilt_bytes = read_file(rebuilt);
+    SFH_REQUIRE(result.output_size == rebuilt_bytes.size());
+    SFH_REQUIRE(result.output_hash == sha256(rebuilt_bytes));
     SFH_REQUIRE(entry_bytes(rebuilt, result.entries[0]) == untouched);
     SFH_REQUIRE(sfh::installer::verify_rebuilt_obb(
         source.wstring(), rebuilt.wstring(), zlib_path().wstring(), {&change, 1}).ok);

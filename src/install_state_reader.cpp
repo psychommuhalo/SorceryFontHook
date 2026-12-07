@@ -338,7 +338,8 @@ bool validate_state_journal(const sfh::installer::InstallState& state, std::wstr
 }
 
 static bool parse_state_rows(const std::vector<std::string_view>& lines,
-                      sfh::installer::InstallState& state, std::wstring& error) {
+                      sfh::installer::InstallState& state, std::string& file_identity,
+                      std::wstring& error) {
     bool seen_schema = false;
     bool seen_release = false;
     bool seen_base = false;
@@ -437,6 +438,12 @@ static bool parse_state_rows(const std::vector<std::string_view>& lines,
                 return false;
             }
             files.push_back(std::move(file));
+        } else if (kind == "file_identity") {
+            if (fields.size() != 2 || fields[1].empty() || !file_identity.empty()) {
+                error = L"invalid state file identity record";
+                return false;
+            }
+            file_identity.assign(fields[1]);
         } else if (kind == "swap") {
             std::string path;
             if (fields.size() != 2 || !decode_path(fields[1], path) ||
@@ -471,15 +478,17 @@ bool validate_backup_root(const std::filesystem::path& root, std::wstring& error
     return true;
 }
 
-installer::StateResult read_install_state(const std::filesystem::path& root) {
+installer::StateResult read_install_state_with_identity(const std::filesystem::path& root,
+                                                         std::string& file_identity) {
     installer::StateResult result;
+    file_identity.clear();
     try {
         if (!validate_backup_root(root, result.error)) return result;
         std::string bytes;
         if (!read_text_file(root / std::wstring(state_file_name), bytes, result.error)) return result;
         std::vector<std::string_view> lines;
         if (!split_ascii_crlf(bytes, lines, result.error) ||
-            !parse_state_rows(lines, result.state, result.error)) {
+            !parse_state_rows(lines, result.state, file_identity, result.error)) {
             result.state = {};
             return result;
         }
@@ -490,6 +499,11 @@ installer::StateResult read_install_state(const std::filesystem::path& root) {
         result.error = L"state parsing failed";
         return result;
     }
+}
+
+installer::StateResult read_install_state(const std::filesystem::path& root) {
+    std::string file_identity;
+    return read_install_state_with_identity(root, file_identity);
 }
 
 }

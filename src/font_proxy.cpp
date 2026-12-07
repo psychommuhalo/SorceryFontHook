@@ -1,25 +1,56 @@
 #include "sfh/font_proxy.h"
+#include "sfh/hook_control.h"
 #include "sfh/log.h"
 
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <bit>
 #include <limits>
 #include <mutex>
 #include <string_view>
-#include <unordered_map>
 #include <utility>
+#include <vector>
 
 namespace sfh {
 
 struct ProxyRegistryState {
+    using Entry = std::pair<ObjcId, std::shared_ptr<const ProxyState>>;
+    using Table = std::vector<Entry>;
+
+    struct Read {
+        HookGate::CallToken guard;
+        const Entry* entry;
+        const ProxyState* get() const noexcept { return entry ? entry->second.get() : nullptr; }
+    };
+
+    static auto locate(const Table& table, ObjcId proxy) noexcept {
+        return std::find_if(table.begin(), table.end(),
+                            [proxy](const auto& entry) { return entry.first == proxy; });
+    }
+
+    Read read(ObjcId proxy) const noexcept {
+        auto guard = readers.enter();
+        if (const auto* table = published.load(std::memory_order_acquire)) {
+            const auto entry = locate(*table, proxy);
+            if (entry != table->end()) return {std::move(guard), &*entry};
+        }
+        return {std::move(guard), nullptr};
+    }
+
     bool insert(ObjcId proxy, std::shared_ptr<ProxyState> state,
                 std::optional<ProxyDiagnostic> diagnostic) noexcept {
         try {
             std::lock_guard lock{mutex};
-            if (shutting_down || states.find(proxy) != states.end()) return false;
+            auto& current = tables[active];
+            auto& next = tables[1 - active];
+            if (shutting_down || locate(current, proxy) != current.end()) return false;
+            next.reserve(current.size() + 1);
             state->diagnostic = std::move(diagnostic);
-            if (states.emplace(proxy, state).second) return true;
+            next.assign(current.begin(), current.end());
+            next.emplace_back(proxy, state);
+            publish(next);
+            return true;
         } catch (...) {
         }
         if (state) state->diagnostic.reset();
@@ -27,44 +58,49 @@ struct ProxyRegistryState {
     }
 
     std::shared_ptr<const ProxyState> find(ObjcId proxy) const noexcept {
-        try {
-            std::lock_guard lock{mutex};
-            if (shutting_down) return nullptr;
-            const auto found = states.find(proxy);
-            return found == states.end() ? nullptr : found->second;
-        } catch (...) {
-            return nullptr;
-        }
+        const auto found = read(proxy);
+        return found.entry ? found.entry->second : nullptr;
     }
 
     void erase(ObjcId proxy) noexcept {
         std::shared_ptr<const ProxyState> removed;
-        try {
-            {
-                std::lock_guard lock{mutex};
-                const auto found = states.find(proxy);
-                if (found == states.end()) return;
-                removed = std::move(found->second);
-                states.erase(found);
-            }
-        } catch (...) {
+        {
+            std::lock_guard lock{mutex};
+            auto& current = tables[active];
+            auto& next = tables[1 - active];
+            const auto found = locate(current, proxy);
+            if (found == current.end()) return;
+            removed = found->second;
+            next.assign(current.cbegin(), found);
+            next.insert(next.end(), found + 1, current.cend());
+            publish(next);
         }
     }
 
     void shutdown() noexcept {
-        try {
-            decltype(states) removed;
-            {
-                std::lock_guard lock{mutex};
-                shutting_down = true;
-                removed.swap(states);
-            }
-        } catch (...) {
+        Table previous;
+        {
+            std::lock_guard lock{mutex};
+            shutting_down = true;
+            published.store(nullptr, std::memory_order_release);
+            readers.wait_idle(INFINITE);
+            previous.swap(tables[active]);
         }
     }
 
-    mutable std::mutex mutex;
-    std::unordered_map<ObjcId, std::shared_ptr<const ProxyState>> states;
+private:
+    void publish(const Table& next) noexcept {
+        published.store(&next, std::memory_order_release);
+        readers.wait_idle(INFINITE);
+        tables[active].clear();
+        active = 1 - active;
+    }
+
+    mutable HookGate readers;
+    std::atomic<const Table*> published{};
+    std::mutex mutex;
+    std::array<Table, 2> tables;
+    std::size_t active{};
     bool shutting_down{};
 };
 
@@ -90,7 +126,8 @@ struct CallbackState {
     std::shared_ptr<ProxyRegistryState> registry;
 };
 
-std::atomic<std::shared_ptr<const CallbackState>> callback_state;
+std::unique_ptr<const CallbackState> callback_owner;
+std::atomic<const CallbackState*> callback_state{};
 
 template <typename Function>
 Function typed_imp(Imp implementation) noexcept {
@@ -110,7 +147,10 @@ std::shared_ptr<const ProxyState> state_for(ObjcId proxy) noexcept {
 }
 
 const Glyph* fallback_for(ObjcId proxy) noexcept {
-    const auto state = state_for(proxy);
+    const auto* callbacks = callback_state.load(std::memory_order_acquire);
+    if (!callbacks) return nullptr;
+    const auto found = callbacks->registry->read(proxy);
+    const auto* state = found.get();
     return state ? &state->missing_glyph : nullptr;
 }
 
@@ -235,8 +275,9 @@ void ProxyRegistry::erase(ObjcId proxy) noexcept {
 }
 
 ConstructionScope::ConstructionScope(ObjcId proxy, const RunPlan& plan) noexcept
-    : context_{proxy, active_context ? nullptr : &plan, 0, 1, active_context != nullptr,
-               active_context},
+    : state_(state_for(proxy)),
+      context_{proxy, active_context ? nullptr : &plan, 0, 1, active_context != nullptr,
+               active_context, state_.get()},
       owns_context_(true) {
     active_context = &context_;
 }
@@ -246,7 +287,8 @@ ConstructionScope::~ConstructionScope() {
 }
 
 ConstructionScope::ConstructionScope(ConstructionScope&& other) noexcept
-    : context_(other.context_), report_(other.report_), owns_context_(other.owns_context_),
+    : state_(std::move(other.state_)), context_(other.context_),
+      report_(other.report_), owns_context_(other.owns_context_),
       finished_(other.finished_) {
     if (owns_context_) {
         if (auto link = find_context_link(&other.context_)) *link = &context_;
@@ -327,14 +369,10 @@ ObjcClass register_proxy_class(RuntimeBridge&, ProxyRegistry& registry) noexcept
             }
         }
 
-        auto state = std::make_shared<CallbackState>(CallbackState{api, parent, registry.state_});
-        callback_state.store(state, std::memory_order_release);
-        try {
-            api.objc_registerClassPair(proxy_class);
-        } catch (...) {
-            callback_state.store(nullptr, std::memory_order_release);
-            throw;
-        }
+        auto state = std::make_unique<CallbackState>(CallbackState{api, parent, registry.state_});
+        api.objc_registerClassPair(proxy_class);
+        callback_owner = std::move(state);
+        callback_state.store(callback_owner.get(), std::memory_order_release);
         class_guard.release();
         return proxy_class;
     } catch (...) {
@@ -343,68 +381,60 @@ ObjcClass register_proxy_class(RuntimeBridge&, ProxyRegistry& registry) noexcept
 }
 
 const Header* proxy_header(ObjcId self, Selector) noexcept {
-    try {
-        const auto state = state_for(self);
-        return state ? &state->header : nullptr;
-    } catch (...) {
-        return nullptr;
-    }
+    const auto* callbacks = callback_state.load(std::memory_order_acquire);
+    if (!callbacks) return nullptr;
+    const auto found = callbacks->registry->read(self);
+    const auto* state = found.get();
+    return state ? &state->header : nullptr;
 }
 
 ObjcId proxy_texture(ObjcId self, Selector) noexcept {
-    try {
-        const auto state = state_for(self);
-        if (state && state->diagnostic) {
-            state->texture_calls.fetch_add(1, std::memory_order_relaxed);
-        }
-        return state ? state->texture : nullptr;
-    } catch (...) {
-        return nullptr;
+    const auto* callbacks = callback_state.load(std::memory_order_acquire);
+    if (!callbacks) return nullptr;
+    const auto found = callbacks->registry->read(self);
+    const auto* state = found.get();
+    if (state && state->diagnostic) {
+        state->texture_calls.fetch_add(1, std::memory_order_relaxed);
     }
+    return state ? state->texture : nullptr;
 }
 
 const Glyph* proxy_data_for_glyph(ObjcId self, Selector, uint8_t) noexcept {
-    try {
-        const auto state = state_for(self);
-        if (!active_context) return state ? &state->missing_glyph : nullptr;
-        if (active_context->proxy != self || !active_context->plan || !state) {
-            active_context->failed = true;
-            return state ? &state->missing_glyph : nullptr;
-        }
-        const auto position = active_context->glyph_cursor++;
-        if (position >= active_context->plan->positions.size()) {
-            active_context->failed = true;
-            return &state->missing_glyph;
-        }
-        return &active_context->plan->positions[position].glyph;
-    } catch (...) {
-        if (active_context) active_context->failed = true;
+    auto* context = active_context;
+    if (!context || context->proxy != self) {
+        if (context) context->failed = true;
         return fallback_for(self);
     }
+    const auto* state = context->state;
+    if (!context->plan || !state) {
+        context->failed = true;
+        return state ? &state->missing_glyph : nullptr;
+    }
+    const auto position = context->glyph_cursor++;
+    if (position >= context->plan->positions.size()) {
+        context->failed = true;
+        return &state->missing_glyph;
+    }
+    return &context->plan->positions[position].glyph;
 }
 
 int16_t proxy_kerning(ObjcId self, Selector, uint8_t, uint8_t) noexcept {
-    try {
-        if (!active_context) return 0;
-        const auto state = state_for(self);
-        if (active_context->proxy != self || !active_context->plan || !state) {
-            active_context->failed = true;
-            return 0;
-        }
-        const auto right = active_context->kerning_cursor++;
-        if (right >= active_context->plan->positions.size()) {
-            active_context->failed = true;
-            return 0;
-        }
-        const auto& left_position = active_context->plan->positions[right - 1];
-        const auto& right_position = active_context->plan->positions[right];
-        const auto* kerning = state->master->kerning_for(left_position.codepoint,
-                                                         right_position.codepoint);
-        return kerning ? kerning->amount : 0;
-    } catch (...) {
-        if (active_context) active_context->failed = true;
+    auto* context = active_context;
+    if (!context) return 0;
+    if (context->proxy != self || !context->plan || !context->state) {
+        context->failed = true;
         return 0;
     }
+    const auto right = context->kerning_cursor++;
+    if (right >= context->plan->positions.size()) {
+        context->failed = true;
+        return 0;
+    }
+    const auto left_codepoint = context->plan->positions[right - 1].codepoint;
+    const auto right_codepoint = context->plan->positions[right].codepoint;
+    if (left_codepoint == 0x200B || right_codepoint == 0x200B) return 0;
+    const auto* kerning = context->state->master->kerning_for(left_codepoint, right_codepoint);
+    return kerning ? kerning->amount : 0;
 }
 
 uint8_t proxy_glyph_for_char(ObjcId, Selector, uint32_t) noexcept {
@@ -412,12 +442,11 @@ uint8_t proxy_glyph_for_char(ObjcId, Selector, uint32_t) noexcept {
 }
 
 uint32_t proxy_char_for_glyph(ObjcId self, Selector, uint8_t) noexcept {
-    try {
-        const auto state = state_for(self);
-        return state ? state->missing_glyph.codepoint : 0;
-    } catch (...) {
-        return 0;
-    }
+    const auto* callbacks = callback_state.load(std::memory_order_acquire);
+    if (!callbacks) return 0;
+    const auto found = callbacks->registry->read(self);
+    const auto* state = found.get();
+    return state ? state->missing_glyph.codepoint : 0;
 }
 
 int proxy_is_word_break(ObjcId, Selector, uint8_t token) noexcept {

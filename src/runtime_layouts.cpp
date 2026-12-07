@@ -2,6 +2,7 @@
 #include "sfh/native_json.h"
 
 #include <algorithm>
+#include <array>
 #include <charconv>
 #include <fstream>
 #include <limits>
@@ -17,6 +18,7 @@ constexpr std::size_t max_json_depth = 64;
 constexpr std::size_t max_identity_bytes = 16 * 1024;
 
 using native_json::JsonValue;
+using native_json::JsonRecord;
 
 bool has_only_members(const JsonValue& value,
                       std::initializer_list<std::string_view> allowed) noexcept {
@@ -31,15 +33,47 @@ bool read_string(const JsonValue& object, std::string_view name, std::string& ou
     return true;
 }
 
-bool read_nonnegative_u32(const JsonValue& value, std::uint32_t& output) {
+struct LayoutFields {
+    LayoutFields(const JsonRecord& object, std::initializer_list<std::string_view> names) {
+        if (object.kind != JsonValue::Kind::object) return;
+        for (const auto& child : object.children()) {
+            const auto field = std::find(names.begin(), names.end(), child.key);
+            if (field == names.end()) return;
+            const auto index = static_cast<std::size_t>(field - names.begin());
+            values[index] = &child;
+            present |= static_cast<std::uint16_t>(1u << index);
+        }
+        valid = true;
+    }
+
+    const JsonRecord* operator[](std::size_t index) const noexcept { return values[index]; }
+    bool has(std::uint16_t required, std::uint16_t optional = 0) const noexcept {
+        return valid && (present & required) == required && (present & ~(required | optional)) == 0;
+    }
+
+    std::array<const JsonRecord*, 11> values{};
+    std::uint16_t present{};
+    bool valid{};
+};
+
+std::string_view string_text(const JsonRecord* value) noexcept {
+    return value && value->kind == JsonValue::Kind::string ? value->text : std::string_view{};
+}
+
+bool read_string(const JsonRecord* value, std::string& output) {
+    if (!value || value->kind != JsonValue::Kind::string) return false;
+    output = value->text;
+    return true;
+}
+
+bool read_nonnegative_u32(const JsonRecord& value, std::uint32_t& output) {
     if (value.kind != JsonValue::Kind::number) return false;
-    const auto& text = value.number_value;
+    const auto text = value.text;
     const auto parsed = std::from_chars(text.data(), text.data() + text.size(), output);
     return parsed.ec == std::errc{} && parsed.ptr == text.data() + text.size();
 }
 
-bool read_positive_u32(const JsonValue& object, std::string_view name, std::uint32_t& output) {
-    const auto* value = object.member(name);
+bool read_positive_u32(const JsonRecord* value, std::uint32_t& output) {
     return value && read_nonnegative_u32(*value, output) && output != 0;
 }
 
@@ -60,59 +94,58 @@ RuntimeLayoutsResult failure(RuntimeLayoutsError error) {
     return {error, std::nullopt};
 }
 
-RuntimeLayoutsError parse_concat_layout(const JsonValue& raw, const LayoutLimits& limits,
+enum LayoutField {
+    layout_id_field, captures_field, fingerprint_field, backend_field,
+    runtime_path_field, operations_field, dependencies_field, parent_path_field,
+    window_field, contract_field, branches_field
+};
+
+constexpr std::uint16_t bit(LayoutField field) noexcept { return 1u << field; }
+
+RuntimeLayoutsError parse_concat_layout(const LayoutFields& layout_fields, const LayoutLimits& limits,
                                         bool backend_required, CompiledLayout& layout) {
-    const auto members_are_valid = backend_required
-        ? (has_only_members(raw, {"backend", "layout_id", "runtime_path",
-                                  "source_fingerprint", "captures", "operations",
-                                  "dependencies"}) ||
-           has_only_members(raw, {"backend", "layout_id", "runtime_path", "captures",
-                                  "operations", "dependencies"}))
-        : (has_only_members(raw, {"layout_id", "runtime_path", "source_fingerprint",
-                                  "captures", "operations", "dependencies"}) ||
-           has_only_members(raw, {"layout_id", "runtime_path", "captures", "operations",
-                                  "dependencies"}));
-    std::string backend;
-    if (!members_are_valid ||
-        (backend_required &&
-         (!read_string(raw, "backend", backend) || backend != "concat-v2")) ||
-        !read_string(raw, "layout_id", layout.layout_id) ||
-        !read_string(raw, "runtime_path", layout.runtime_path) ||
-        !valid_identity(layout.layout_id) || !valid_identity(layout.runtime_path)) {
+    const auto required = bit(layout_id_field) | bit(captures_field) | bit(runtime_path_field) |
+        bit(operations_field) | bit(dependencies_field) |
+        (backend_required ? bit(backend_field) : 0);
+    if (!layout_fields.has(static_cast<std::uint16_t>(required), bit(fingerprint_field)) ||
+        !read_string(layout_fields[runtime_path_field], layout.runtime_path) ||
+        !valid_identity(layout.runtime_path)) {
         return RuntimeLayoutsError::malformed;
     }
     // source_fingerprint is optional provenance.  Keep the frozen field when
     // present, but do not require a SHA-256-shaped value or make its absence
     // prevent loading a functionally valid layout.
-    if (const auto* fingerprint = raw.member("source_fingerprint")) {
-        if (fingerprint->kind != JsonValue::Kind::string) return RuntimeLayoutsError::malformed;
-        layout.source_fingerprint = fingerprint->string_value;
-    }
+    if (const auto* fingerprint = layout_fields[fingerprint_field];
+        fingerprint && !read_string(fingerprint, layout.source_fingerprint))
+        return RuntimeLayoutsError::malformed;
     layout.backend = LayoutBackend::concat_v2;
 
-    const auto* captures = raw.member("captures");
-    const auto* operations = raw.member("operations");
-    const auto* dependencies = raw.member("dependencies");
+    const auto* captures = layout_fields[captures_field];
+    const auto* operations = layout_fields[operations_field];
+    const auto* dependencies = layout_fields[dependencies_field];
     if (!captures || captures->kind != JsonValue::Kind::array || !operations ||
         operations->kind != JsonValue::Kind::array || !dependencies ||
         dependencies->kind != JsonValue::Kind::array) {
         return RuntimeLayoutsError::malformed;
     }
-    if (captures->array_value.size() > limits.max_slots_per_layout ||
-        operations->array_value.size() > limits.max_operations_per_layout) {
+    if (captures->count > limits.max_slots_per_layout ||
+        operations->count > limits.max_operations_per_layout) {
         return RuntimeLayoutsError::limit_exceeded;
     }
-    if (operations->array_value.empty()) return RuntimeLayoutsError::malformed;
+    if (operations->count == 0) return RuntimeLayoutsError::malformed;
 
-    std::unordered_set<std::string> capture_paths;
+    layout.captures.reserve(captures->count);
     std::uint32_t expected_slot = 1;
-    for (const auto& raw_capture : captures->array_value) {
+    for (const auto& raw_capture : captures->children()) {
         LayoutCapture capture;
-        if (!has_only_members(raw_capture, {"slot", "runtime_path"}) ||
-            !read_positive_u32(raw_capture, "slot", capture.slot) ||
-            !read_string(raw_capture, "runtime_path", capture.runtime_path) ||
+        const LayoutFields fields{raw_capture, {"slot", "runtime_path"}};
+        if (!fields.has(0b11) ||
+            !read_positive_u32(fields[0], capture.slot) ||
+            !read_string(fields[1], capture.runtime_path) ||
             capture.slot != expected_slot || !valid_identity(capture.runtime_path) ||
-            !capture_paths.insert(capture.runtime_path).second) {
+            std::ranges::any_of(layout.captures, [&](const LayoutCapture& previous) {
+                return previous.runtime_path == capture.runtime_path;
+            })) {
             return RuntimeLayoutsError::invalid_capture;
         }
         ++expected_slot;
@@ -120,14 +153,15 @@ RuntimeLayoutsError parse_concat_layout(const JsonValue& raw, const LayoutLimits
     }
 
     std::vector<bool> used_slots(layout.captures.size(), false);
+    layout.operations.reserve(operations->count);
     std::size_t literal_bytes = 0;
-    for (const auto& raw_operation : operations->array_value) {
-        std::string kind;
-        if (!read_string(raw_operation, "kind", kind)) return RuntimeLayoutsError::malformed;
+    for (const auto& raw_operation : operations->children()) {
+        const LayoutFields fields{raw_operation, {"kind", "text", "slot"}};
+        const auto kind = string_text(fields[0]);
         LayoutOperation operation;
         if (kind == "literal") {
-            if (!has_only_members(raw_operation, {"kind", "text"}) ||
-                !read_string(raw_operation, "text", operation.text) || operation.text.empty()) {
+            if (!fields.has(0b011) || !read_string(fields[1], operation.text) ||
+                operation.text.empty()) {
                 return RuntimeLayoutsError::malformed;
             }
             operation.kind = LayoutOperationKind::literal;
@@ -137,8 +171,7 @@ RuntimeLayoutsError parse_concat_layout(const JsonValue& raw, const LayoutLimits
             }
             literal_bytes += operation.text.size();
         } else if (kind == "slot") {
-            if (!has_only_members(raw_operation, {"kind", "slot"}) ||
-                !read_positive_u32(raw_operation, "slot", operation.slot) ||
+            if (!fields.has(0b101) || !read_positive_u32(fields[2], operation.slot) ||
                 operation.slot > layout.captures.size() || used_slots[operation.slot - 1]) {
                 return RuntimeLayoutsError::invalid_capture;
             }
@@ -152,83 +185,74 @@ RuntimeLayoutsError parse_concat_layout(const JsonValue& raw, const LayoutLimits
     if (std::find(used_slots.begin(), used_slots.end(), false) != used_slots.end())
         return RuntimeLayoutsError::invalid_capture;
 
-    std::unordered_set<std::string> dependency_ids;
-    for (const auto& raw_dependency : dependencies->array_value) {
+    layout.dependencies.reserve(dependencies->count);
+    for (const auto& raw_dependency : dependencies->children()) {
         if (raw_dependency.kind != JsonValue::Kind::string ||
-            !valid_identity(raw_dependency.string_value) || raw_dependency.string_value == layout.layout_id ||
-            !dependency_ids.insert(raw_dependency.string_value).second) {
+            !valid_identity(raw_dependency.text) || raw_dependency.text == layout.layout_id ||
+            std::ranges::find(layout.dependencies, raw_dependency.text) !=
+                layout.dependencies.end()) {
             return RuntimeLayoutsError::invalid_dependency;
         }
-        layout.dependencies.push_back(raw_dependency.string_value);
+        layout.dependencies.emplace_back(raw_dependency.text);
     }
     return RuntimeLayoutsError::none;
 }
 
-RuntimeLayoutsError parse_branch_flush_layout(const JsonValue& raw,
+RuntimeLayoutsError parse_branch_flush_layout(const LayoutFields& layout_fields,
                                                const LayoutLimits& limits,
                                                BranchFlushLayout& layout) {
-    std::string backend;
-    if (!(has_only_members(raw, {"backend", "layout_id", "parent_runtime_path", "window",
-                                 "source_fingerprint", "hook_contract_id", "captures",
-                                 "branches"}) ||
-          has_only_members(raw, {"backend", "layout_id", "parent_runtime_path", "window",
-                                 "hook_contract_id", "captures", "branches"})) ||
-        !read_string(raw, "backend", backend) || backend != "branch-flush-v1" ||
-        !read_string(raw, "layout_id", layout.layout_id) ||
-        !read_string(raw, "parent_runtime_path", layout.parent_runtime_path) ||
-        !read_string(raw, "hook_contract_id", layout.hook_contract_id) ||
-        !valid_identity(layout.layout_id) || !valid_identity(layout.parent_runtime_path) ||
+    constexpr auto required_fields = bit(layout_id_field) | bit(captures_field) |
+        bit(backend_field) | bit(parent_path_field) | bit(window_field) |
+        bit(contract_field) | bit(branches_field);
+    if (!layout_fields.has(required_fields, bit(fingerprint_field)) ||
+        !read_string(layout_fields[parent_path_field], layout.parent_runtime_path) ||
+        !read_string(layout_fields[contract_field], layout.hook_contract_id) ||
+        !valid_identity(layout.parent_runtime_path) ||
         layout.hook_contract_id != "sorcery-branch-flush-hook-contract/v1") {
         return RuntimeLayoutsError::malformed;
     }
     // This field is diagnostic provenance only; preserve arbitrary/empty
     // values for old or freshly rebuilt registries without turning them into a
     // runtime compatibility gate.
-    if (const auto* fingerprint = raw.member("source_fingerprint")) {
-        if (fingerprint->kind != JsonValue::Kind::string) return RuntimeLayoutsError::malformed;
-        layout.source_fingerprint = fingerprint->string_value;
-    }
+    if (const auto* fingerprint = layout_fields[fingerprint_field];
+        fingerprint && !read_string(fingerprint, layout.source_fingerprint))
+        return RuntimeLayoutsError::malformed;
     layout.backend = LayoutBackend::branch_flush_v1;
 
-    const auto* window = raw.member("window");
-    const auto* captures = raw.member("captures");
-    const auto* branches = raw.member("branches");
-    if (!window || window->kind != JsonValue::Kind::array || window->array_value.size() != 2 ||
-        !read_nonnegative_u32(window->array_value[0], layout.window_begin) ||
-        !read_nonnegative_u32(window->array_value[1], layout.window_end) ||
-        layout.window_end <= layout.window_begin || !captures ||
+    const auto* window = layout_fields[window_field];
+    const auto* captures = layout_fields[captures_field];
+    const auto* branches = layout_fields[branches_field];
+    if (!window || window->kind != JsonValue::Kind::array || window->count != 2 || !captures ||
         captures->kind != JsonValue::Kind::array || !branches ||
         branches->kind != JsonValue::Kind::array) {
         return RuntimeLayoutsError::malformed;
     }
-    if (captures->array_value.empty() || branches->array_value.empty())
+    auto bound = window->children().begin();
+    if (!read_nonnegative_u32(*bound, layout.window_begin)) return RuntimeLayoutsError::malformed;
+    ++bound;
+    if (!read_nonnegative_u32(*bound, layout.window_end) || layout.window_end <= layout.window_begin)
+        return RuntimeLayoutsError::malformed;
+    if (captures->count == 0 || branches->count == 0)
         return RuntimeLayoutsError::invalid_capture;
-    if (captures->array_value.size() > limits.max_branch_captures_per_layout ||
-        branches->array_value.size() > limits.max_branches_per_layout) {
+    if (captures->count > limits.max_branch_captures_per_layout ||
+        branches->count > limits.max_branches_per_layout) {
         return RuntimeLayoutsError::limit_exceeded;
     }
 
-    std::unordered_map<std::string, std::size_t> capture_indices;
-    std::vector<bool> capture_required(captures->array_value.size(), false);
-    layout.captures.reserve(captures->array_value.size());
-    for (const auto& raw_capture : captures->array_value) {
+    std::unordered_map<std::string_view, std::size_t> capture_indices;
+    std::vector<bool> capture_required(captures->count, false);
+    layout.captures.reserve(captures->count);
+    for (const auto& raw_capture : captures->children()) {
         BranchFlushCapture capture;
-        std::string kind;
-        if (!read_string(raw_capture, "kind", kind))
-            return RuntimeLayoutsError::invalid_capture;
+        const LayoutFields fields{raw_capture, {"id", "kind", "path", "expected_text",
+                                                "expected_utf8_sha256", "slot"}};
+        const auto kind = string_text(fields[1]);
         const auto is_slot = kind == "slot";
-        if ((is_slot &&
-             !has_only_members(raw_capture, {"id", "kind", "path", "slot",
-                                             "expected_text", "expected_utf8_sha256"})) ||
-            (!is_slot &&
-             (kind != "literal" ||
-              !has_only_members(raw_capture, {"id", "kind", "path", "expected_text",
-                                              "expected_utf8_sha256"}))) ||
-            !read_string(raw_capture, "id", capture.id) ||
-            !read_string(raw_capture, "path", capture.path) ||
-            !read_string(raw_capture, "expected_text", capture.expected_text) ||
-            !read_string(raw_capture, "expected_utf8_sha256",
-                         capture.expected_utf8_sha256) ||
+        if ((!is_slot && kind != "literal") || !fields.has(is_slot ? 0b111111 : 0b011111) ||
+            !read_string(fields[0], capture.id) ||
+            !read_string(fields[2], capture.path) ||
+            !read_string(fields[3], capture.expected_text) ||
+            !read_string(fields[4], capture.expected_utf8_sha256) ||
             !valid_identity(capture.id) || capture.id != capture.path) {
             return RuntimeLayoutsError::invalid_capture;
         }
@@ -241,55 +265,55 @@ RuntimeLayoutsError parse_branch_flush_layout(const JsonValue& raw,
         }
         if (is_slot) {
             capture.kind = BranchFlushCaptureKind::slot;
-            if (!read_positive_u32(raw_capture, "slot", capture.slot) ||
+            if (!read_positive_u32(fields[5], capture.slot) ||
                 capture.slot > limits.max_slots_per_layout) {
                 return RuntimeLayoutsError::invalid_capture;
             }
         } else {
             capture.kind = BranchFlushCaptureKind::literal;
         }
-        if (!capture_indices.emplace(capture.path, layout.captures.size()).second)
-            return RuntimeLayoutsError::invalid_capture;
         layout.captures.push_back(std::move(capture));
+        if (!capture_indices.emplace(layout.captures.back().path, layout.captures.size() - 1).second)
+            return RuntimeLayoutsError::invalid_capture;
     }
 
     std::string previous_branch_id;
     std::set<std::vector<std::string>> required_signatures;
-    layout.branches.reserve(branches->array_value.size());
-    for (const auto& raw_branch : branches->array_value) {
+    layout.branches.reserve(branches->count);
+    for (const auto& raw_branch : branches->children()) {
         RuntimeBranchFlushBranch branch;
-        if (!has_only_members(raw_branch, {"id", "required_captures", "operations",
-                                           "tail_diverts"}) ||
-            !read_string(raw_branch, "id", branch.id) || !valid_identity(branch.id) ||
+        const LayoutFields branch_fields{raw_branch, {"id", "required_captures", "operations", "tail_diverts"}};
+        if (!branch_fields.has(0b1111) ||
+            !read_string(branch_fields[0], branch.id) || !valid_identity(branch.id) ||
             (!previous_branch_id.empty() && branch.id <= previous_branch_id)) {
             return RuntimeLayoutsError::malformed;
         }
         previous_branch_id = branch.id;
-        const auto* required = raw_branch.member("required_captures");
-        const auto* operations = raw_branch.member("operations");
-        const auto* tail_diverts = raw_branch.member("tail_diverts");
+        const auto* required = branch_fields[1];
+        const auto* operations = branch_fields[2];
+        const auto* tail_diverts = branch_fields[3];
         if (!required || required->kind != JsonValue::Kind::array ||
-            required->array_value.empty() || !operations ||
-            operations->kind != JsonValue::Kind::array || operations->array_value.empty() ||
+            required->count == 0 || !operations ||
+            operations->kind != JsonValue::Kind::array || operations->count == 0 ||
             !tail_diverts || tail_diverts->kind != JsonValue::Kind::array) {
             return RuntimeLayoutsError::invalid_capture;
         }
-        if (required->array_value.size() > limits.max_branch_captures_per_layout ||
-            operations->array_value.size() > limits.max_operations_per_layout ||
-            tail_diverts->array_value.size() > limits.max_tail_diverts_per_branch) {
+        if (required->count > limits.max_branch_captures_per_layout ||
+            operations->count > limits.max_operations_per_layout ||
+            tail_diverts->count > limits.max_tail_diverts_per_branch) {
             return RuntimeLayoutsError::limit_exceeded;
         }
 
-        std::unordered_set<std::string> required_set;
+        std::unordered_set<std::string_view> required_set;
         std::size_t previous_capture_index = 0;
         bool has_previous_capture = false;
-        for (const auto& raw_required : required->array_value) {
+        for (const auto& raw_required : required->children()) {
             if (raw_required.kind != JsonValue::Kind::string ||
-                !valid_identity(raw_required.string_value) ||
-                !required_set.insert(raw_required.string_value).second) {
+                !valid_identity(raw_required.text) ||
+                !required_set.insert(raw_required.text).second) {
                 return RuntimeLayoutsError::invalid_capture;
             }
-            const auto found = capture_indices.find(raw_required.string_value);
+            const auto found = capture_indices.find(raw_required.text);
             if (found == capture_indices.end() ||
                 (has_previous_capture && found->second <= previous_capture_index)) {
                 return RuntimeLayoutsError::invalid_capture;
@@ -297,7 +321,7 @@ RuntimeLayoutsError parse_branch_flush_layout(const JsonValue& raw,
             previous_capture_index = found->second;
             has_previous_capture = true;
             capture_required[found->second] = true;
-            branch.required_captures.push_back(raw_required.string_value);
+            branch.required_captures.emplace_back(raw_required.text);
         }
         auto signature = branch.required_captures;
         std::sort(signature.begin(), signature.end());
@@ -306,14 +330,13 @@ RuntimeLayoutsError parse_branch_flush_layout(const JsonValue& raw,
 
         std::unordered_set<std::string> output_captures;
         std::size_t output_bytes = 0;
-        for (const auto& raw_operation : operations->array_value) {
+        for (const auto& raw_operation : operations->children()) {
             BranchFlushOperation operation;
-            std::string kind;
-            if (!read_string(raw_operation, "kind", kind))
-                return RuntimeLayoutsError::malformed;
+            const LayoutFields fields{raw_operation, {"kind", "text", "capture"}};
+            const auto kind = string_text(fields[0]);
             if (kind == "literal") {
-                if (!has_only_members(raw_operation, {"kind", "text"}) ||
-                    !read_string(raw_operation, "text", operation.text) ||
+                if (!fields.has(0b011) ||
+                    !read_string(fields[1], operation.text) ||
                     operation.text.empty()) {
                     return RuntimeLayoutsError::malformed;
                 }
@@ -324,8 +347,8 @@ RuntimeLayoutsError parse_branch_flush_layout(const JsonValue& raw,
                 }
                 output_bytes += operation.text.size();
             } else if (kind == "slot") {
-                if (!has_only_members(raw_operation, {"kind", "capture"}) ||
-                    !read_string(raw_operation, "capture", operation.capture) ||
+                if (!fields.has(0b101) ||
+                    !read_string(fields[2], operation.capture) ||
                     required_set.find(operation.capture) == required_set.end() ||
                     !output_captures.insert(operation.capture).second) {
                     return RuntimeLayoutsError::invalid_capture;
@@ -352,11 +375,12 @@ RuntimeLayoutsError parse_branch_flush_layout(const JsonValue& raw,
 
         std::unordered_set<std::string> divert_paths;
         std::unordered_set<std::string> divert_destinations;
-        for (const auto& raw_divert : tail_diverts->array_value) {
+        for (const auto& raw_divert : tail_diverts->children()) {
             BranchFlushTailDivert divert;
-            if (!has_only_members(raw_divert, {"path", "destination"}) ||
-                !read_string(raw_divert, "path", divert.path) ||
-                !read_string(raw_divert, "destination", divert.destination) ||
+            const LayoutFields fields{raw_divert, {"path", "destination"}};
+            if (!fields.has(0b11) ||
+                !read_string(fields[0], divert.path) ||
+                !read_string(fields[1], divert.destination) ||
                 !valid_identity(divert.path) || !valid_identity(divert.destination) ||
                 !divert_paths.insert(divert.path).second ||
                 !divert_destinations.insert(divert.destination).second) {
@@ -432,6 +456,8 @@ struct RuntimeLayoutsBuilder {
         result.registry_sha256_ = std::move(registry_sha256);
         result.layouts_ = std::move(layouts);
         result.branch_flush_layouts_ = std::move(branch_flush_layouts);
+        result.layout_ids_.reserve(result.layouts_.size());
+        result.runtime_paths_.reserve(result.layouts_.size());
         for (std::size_t index = 0; index < result.layouts_.size(); ++index) {
             result.layout_ids_.emplace(result.layouts_[index].layout_id, index);
             result.runtime_paths_.emplace(result.layouts_[index].runtime_path, index);
@@ -502,11 +528,80 @@ static RuntimeLayoutsResult load_runtime_layouts_impl(
             return failure(RuntimeLayoutsError::malformed);
         }
 
+        std::vector<CompiledLayout> parsed_layouts;
+        std::vector<BranchFlushLayout> parsed_branch_layouts;
+        std::unordered_set<std::string> layout_ids;
+        std::unordered_set<std::string> runtime_paths;
+        std::unordered_set<std::string> branch_keys;
+        std::pair<std::string, std::string> previous_order;
+        bool has_previous_order = false;
+        const auto parse_layout = [&](const JsonRecord& raw_layout) -> RuntimeLayoutsError {
+            const LayoutFields fields{raw_layout, {"layout_id", "captures", "source_fingerprint",
+                "backend", "runtime_path", "operations", "dependencies", "parent_runtime_path",
+                "window", "hook_contract_id", "branches"}};
+            const auto layout_id = string_text(fields[layout_id_field]);
+            if (!valid_identity(layout_id)) return RuntimeLayoutsError::malformed;
+            auto backend = std::string_view("concat-v2");
+            if (expected_schema_version == 3) {
+                backend = string_text(fields[backend_field]);
+                const auto current_order = std::pair{backend, layout_id};
+                const auto previous = std::pair{std::string_view(previous_order.first),
+                                                std::string_view(previous_order.second)};
+                if (has_previous_order && current_order <= previous)
+                    return RuntimeLayoutsError::malformed;
+                previous_order = current_order;
+                has_previous_order = true;
+            }
+
+            if (backend == "concat-v2") {
+                CompiledLayout layout;
+                layout.layout_id = layout_id;
+                const auto layout_error = parse_concat_layout(
+                    fields, limits, expected_schema_version == 3, layout);
+                if (layout_error != RuntimeLayoutsError::none) return layout_error;
+                if (!layout_ids.insert(layout.layout_id).second ||
+                    !runtime_paths.insert(layout.runtime_path).second) {
+                    return RuntimeLayoutsError::malformed;
+                }
+                layout.prevalidated = true;
+                parsed_layouts.push_back(std::move(layout));
+                return RuntimeLayoutsError::none;
+            }
+            if (backend != "branch-flush-v1" || expected_schema_version != 3)
+                return RuntimeLayoutsError::malformed;
+
+            BranchFlushLayout layout;
+            layout.layout_id = layout_id;
+            const auto layout_error = parse_branch_flush_layout(fields, limits, layout);
+            if (layout_error != RuntimeLayoutsError::none) return layout_error;
+            if (!layout_ids.insert(layout.layout_id).second)
+                return RuntimeLayoutsError::malformed;
+            const auto key = RuntimeLayoutsBuilder::branch_key(
+                layout.parent_runtime_path, layout.window_begin);
+            if (!branch_keys.insert(key).second)
+                return RuntimeLayoutsError::malformed;
+            for (const auto& previous : parsed_branch_layouts) {
+                if (previous.parent_runtime_path == layout.parent_runtime_path &&
+                    layout.window_begin < previous.window_end &&
+                    previous.window_begin < layout.window_end) {
+                    return RuntimeLayoutsError::malformed;
+                }
+            }
+            parsed_branch_layouts.push_back(std::move(layout));
+            return RuntimeLayoutsError::none;
+        };
+        std::size_t layout_count{};
+        auto layout_error = RuntimeLayoutsError::none;
         std::wstring json_error;
-        const auto root = native_json::parse_json(contents, json_error, max_json_depth, limits.max_file_bytes);
-        if (!root || !has_only_members(*root, {"schema_version", "registry_sha256", "layouts"})) {
+        const auto root = native_json::parse_json_streaming_records(
+            contents, json_error, max_json_depth, limits.max_file_bytes, "layouts",
+            [&](const JsonRecord& raw_layout) {
+                ++layout_count;
+                if (layout_count <= limits.max_layouts && layout_error == RuntimeLayoutsError::none)
+                    layout_error = parse_layout(raw_layout);
+            });
+        if (!root || !has_only_members(*root, {"schema_version", "registry_sha256", "layouts"}))
             return failure(RuntimeLayoutsError::malformed);
-        }
         const auto* schema = root->member("schema_version");
         const auto expected_schema = std::to_string(expected_schema_version);
         if (!schema || schema->kind != JsonValue::Kind::number ||
@@ -519,68 +614,8 @@ static RuntimeLayoutsResult load_runtime_layouts_impl(
         const auto* raw_layouts = root->member("layouts");
         if (!raw_layouts || raw_layouts->kind != JsonValue::Kind::array)
             return failure(RuntimeLayoutsError::malformed);
-        if (raw_layouts->array_value.size() > limits.max_layouts)
-            return failure(RuntimeLayoutsError::limit_exceeded);
-
-        std::vector<CompiledLayout> parsed_layouts;
-        std::vector<BranchFlushLayout> parsed_branch_layouts;
-        parsed_layouts.reserve(raw_layouts->array_value.size());
-        parsed_branch_layouts.reserve(raw_layouts->array_value.size());
-        std::unordered_set<std::string> layout_ids;
-        std::unordered_set<std::string> runtime_paths;
-        std::unordered_set<std::string> branch_keys;
-        std::pair<std::string, std::string> previous_order;
-        bool has_previous_order = false;
-        for (const auto& raw_layout : raw_layouts->array_value) {
-            std::string backend;
-            std::string layout_id;
-            if (expected_schema_version == 3) {
-                if (!read_string(raw_layout, "backend", backend) ||
-                    !read_string(raw_layout, "layout_id", layout_id)) {
-                    return failure(RuntimeLayoutsError::malformed);
-                }
-                const auto current_order = std::pair{backend, layout_id};
-                if (has_previous_order && current_order <= previous_order)
-                    return failure(RuntimeLayoutsError::malformed);
-                previous_order = current_order;
-                has_previous_order = true;
-            } else {
-                backend = "concat-v2";
-            }
-
-            if (backend == "concat-v2") {
-                CompiledLayout layout;
-                const auto layout_error = parse_concat_layout(
-                    raw_layout, limits, expected_schema_version == 3, layout);
-                if (layout_error != RuntimeLayoutsError::none) return failure(layout_error);
-                if (!layout_ids.insert(layout.layout_id).second ||
-                    !runtime_paths.insert(layout.runtime_path).second) {
-                    return failure(RuntimeLayoutsError::malformed);
-                }
-                parsed_layouts.push_back(std::move(layout));
-                continue;
-            }
-            if (backend != "branch-flush-v1" || expected_schema_version != 3)
-                return failure(RuntimeLayoutsError::malformed);
-
-            BranchFlushLayout layout;
-            const auto layout_error = parse_branch_flush_layout(raw_layout, limits, layout);
-            if (layout_error != RuntimeLayoutsError::none) return failure(layout_error);
-            if (!layout_ids.insert(layout.layout_id).second)
-                return failure(RuntimeLayoutsError::malformed);
-            const auto key = RuntimeLayoutsBuilder::branch_key(
-                layout.parent_runtime_path, layout.window_begin);
-            if (!branch_keys.insert(key).second)
-                return failure(RuntimeLayoutsError::malformed);
-            for (const auto& previous : parsed_branch_layouts) {
-                if (previous.parent_runtime_path == layout.parent_runtime_path &&
-                    layout.window_begin < previous.window_end &&
-                    previous.window_begin < layout.window_end) {
-                    return failure(RuntimeLayoutsError::malformed);
-                }
-            }
-            parsed_branch_layouts.push_back(std::move(layout));
-        }
+        if (layout_count > limits.max_layouts) return failure(RuntimeLayoutsError::limit_exceeded);
+        if (layout_error != RuntimeLayoutsError::none) return failure(layout_error);
 
         auto value = RuntimeLayoutsBuilder::build(std::move(registry_sha256),
                                                   std::move(parsed_layouts),
@@ -631,27 +666,27 @@ LayoutApplyResult compose_layout(const CompiledLayout& layout,
                                  std::span<const std::string_view> slots,
                                  std::size_t max_output_bytes) noexcept {
     try {
-        for (std::size_t index = 0; index < layout.captures.size(); ++index) {
-            const auto& capture = layout.captures[index];
-            if (capture.slot != index + 1 || capture.runtime_path.empty()) {
-                return {LayoutApplyError::invalid_layout, {}};
-            }
-        }
-
-        std::size_t slot_operation_count = 0;
-        for (const auto& operation : layout.operations) {
-            if (operation.kind == LayoutOperationKind::literal) {
-                continue;
-            } else if (operation.kind == LayoutOperationKind::slot) {
-                if (operation.slot == 0 || operation.slot > layout.captures.size())
+        if (!layout.prevalidated) {
+            for (std::size_t index = 0; index < layout.captures.size(); ++index) {
+                const auto& capture = layout.captures[index];
+                if (capture.slot != index + 1 || capture.runtime_path.empty()) {
                     return {LayoutApplyError::invalid_layout, {}};
+                }
+            }
+
+            std::size_t slot_operation_count = 0;
+            for (const auto& operation : layout.operations) {
+                if (operation.kind == LayoutOperationKind::literal) continue;
+                if (operation.kind != LayoutOperationKind::slot ||
+                    operation.slot == 0 || operation.slot > layout.captures.size()) {
+                    return {LayoutApplyError::invalid_layout, {}};
+                }
                 ++slot_operation_count;
-            } else {
+            }
+            if (slot_operation_count != layout.captures.size()) {
                 return {LayoutApplyError::invalid_layout, {}};
             }
         }
-        if (slot_operation_count != layout.captures.size())
-            return {LayoutApplyError::invalid_layout, {}};
         for (const auto& capture : layout.captures) {
             const auto occurrences = std::count_if(
                 layout.operations.begin(), layout.operations.end(),
