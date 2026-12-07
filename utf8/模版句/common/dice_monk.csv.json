@@ -1,0 +1,37 @@
+[
+  {
+    "key": "/name",
+    "original": "The monk",
+    "translation": "",
+    "stage": 0,
+    "context": "common/monk.json /name"
+  },
+  {
+    "key": "/thinkingWords/0",
+    "original": "By Effe",
+    "translation": "",
+    "stage": 0,
+    "context": "common/monk.json /thinkingWords/0"
+  },
+  {
+    "key": "/thinkingWords/1",
+    "original": "Hmm",
+    "translation": "",
+    "stage": 0,
+    "context": "common/monk.json /thinkingWords/1"
+  },
+  {
+    "key": "/thinkingWords/2",
+    "original": "Ohm",
+    "translation": "",
+    "stage": 0,
+    "context": "common/monk.json /thinkingWords/2"
+  },
+  {
+    "key": "/thinkingWords/3",
+    "original": "So, now",
+    "translation": "",
+    "stage": 0,
+    "context": "common/monk.json /thinkingWords/3"
+  }
+]

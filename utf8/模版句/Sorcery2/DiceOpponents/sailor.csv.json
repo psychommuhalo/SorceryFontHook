@@ -1,0 +1,51 @@
+[
+  {
+    "key": "/name",
+    "original": "The sailor",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/sailor.json /name"
+  },
+  {
+    "key": "/thinkingWords/0",
+    "original": "Hoim",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/sailor.json /thinkingWords/0"
+  },
+  {
+    "key": "/thinkingWords/1",
+    "original": "Woil",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/sailor.json /thinkingWords/1"
+  },
+  {
+    "key": "/thinkingWords/2",
+    "original": "Lemese",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/sailor.json /thinkingWords/2"
+  },
+  {
+    "key": "/thinkingWords/3",
+    "original": "Hoimph",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/sailor.json /thinkingWords/3"
+  },
+  {
+    "key": "/thinkingWords/4",
+    "original": "Croiks",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/sailor.json /thinkingWords/4"
+  },
+  {
+    "key": "/thinkingWords/5",
+    "original": "Shoivas",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/sailor.json /thinkingWords/5"
+  }
+]

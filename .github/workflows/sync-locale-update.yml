@@ -74,7 +74,63 @@ jobs:
         env:
           PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
         run: |
-          & $env:SFH_RELEASE_PYTHON -m packages.template_lab pull-paratranz --project-id 14173 --trigger-export --output-dir utf8/模版句
+          & $env:SFH_RELEASE_PYTHON -m packages.template_lab pull-paratranz --project-id 14173 --trigger-export --output-dir .generated/paratranz-pull
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          @'
+          import json, shutil
+          from pathlib import Path
+          from packages.packager.story_io import _shard_info
+
+          pull_root = Path(".generated/paratranz-pull")
+          src = pull_root / "模版句" if (pull_root / "模版句").is_dir() else pull_root
+          dst = Path("utf8/模版句")
+          registry = json.loads(Path("config/paratranz-registry.json").read_bytes())
+          allowed = {p.casefold(): p for p in registry["translation_paths"]}
+          allowed["common/native_ui.json"] = "common/native_ui.json"
+          allowed["common/native_ui.json.json"] = "common/native_ui.json"
+
+          def logical(rel: str) -> str:
+              shard = _shard_info(rel)
+              return (shard[0] + ".json") if shard else rel
+
+          incoming = {}
+          skipped = []
+          for p in sorted(src.rglob("*.json")):
+              if not p.is_file():
+                  continue
+              rel = p.relative_to(src).as_posix()
+              route = logical(rel)
+              key = route.casefold()
+              if key in allowed:
+                  incoming.setdefault(allowed[key], []).append((rel, p))
+              else:
+                  skipped.append(route)
+
+          for old in list(dst.rglob("*.json")):
+              if not old.is_file():
+                  continue
+              old_route = logical(old.relative_to(dst).as_posix())
+              old_canon = allowed.get(old_route.casefold())
+              if old_canon in incoming:
+                  old.unlink()
+
+          synced_files = 0
+          for canon_route, items in sorted(incoming.items()):
+              for rel, src_file in items:
+                  out_rel = rel if _shard_info(rel) else canon_route
+                  target = dst / out_rel
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copyfile(src_file, target)
+                  synced_files += 1
+
+          print(json.dumps({
+              "source_root": src.as_posix(),
+              "synced_routes": len(incoming),
+              "synced_files": synced_files,
+              "has_native_ui": "common/native_ui.json" in incoming,
+              "skipped_unregistered": sorted(set(skipped)),
+          }, ensure_ascii=False, indent=2))
+          '@ | & $env:SFH_RELEASE_PYTHON -
           exit $LASTEXITCODE
       - name: 编译译文包
         working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook

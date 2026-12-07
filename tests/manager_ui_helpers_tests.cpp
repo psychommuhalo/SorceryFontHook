@@ -252,8 +252,9 @@ SFH_TEST(manager_pack_import_authoritative_zip_and_directory) {
 SFH_TEST(manager_custom_font_presets_keep_individual_assignments) {
     CustomFontViewState view;
     SFH_REQUIRE(view.Assignments().empty());
-    view.FillPreset(2, L"all.ttf");
-    view.FillPreset(1, L"choices.otf");
+    view.FillPreset(3, L"all.ttf");
+    view.FillPreset(1, L"ui.ttf");
+    view.FillPreset(2, L"choices.otf");
     view.FillPreset(0, L"story.ttf");
     view.sources[1] = L"hand-picked.otf";
     view.sources[4].clear();
@@ -264,7 +265,8 @@ SFH_TEST(manager_custom_font_presets_keep_individual_assignments) {
     SFH_REQUIRE(assignments[1].profile == L"Baskerville-Bold" && assignments[1].source_font == L"hand-picked.otf");
     SFH_REQUIRE(assignments[2].source_font == L"story.ttf");
     SFH_REQUIRE(assignments[3].profile == L"Baskerville-Italic" && assignments[3].source_font == L"choices.otf");
-    SFH_REQUIRE(assignments[4].profile == L"Helvetica-Bold" && assignments[4].source_font == L"all.ttf");
+    SFH_REQUIRE(assignments[4].profile == L"Helvetica-Bold" && assignments[4].source_font == L"ui.ttf");
+    SFH_REQUIRE(assignments[5].profile == L"Helvetica-Oblique" && assignments[5].source_font == L"ui.ttf");
     SFH_REQUIRE(assignments.back().profile == L"ShangriLaNF" && assignments.back().source_font == L"all.ttf");
 }
 

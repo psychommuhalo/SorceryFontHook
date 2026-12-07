@@ -1,0 +1,51 @@
+[
+  {
+    "key": "/name",
+    "original": "The old man",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/oldMan.json /name"
+  },
+  {
+    "key": "/thinkingWords/0",
+    "original": "Hrmmrh",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/oldMan.json /thinkingWords/0"
+  },
+  {
+    "key": "/thinkingWords/1",
+    "original": "Doomed",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/oldMan.json /thinkingWords/1"
+  },
+  {
+    "key": "/thinkingWords/2",
+    "original": "Grrm",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/oldMan.json /thinkingWords/2"
+  },
+  {
+    "key": "/thinkingWords/3",
+    "original": "Hmph",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/oldMan.json /thinkingWords/3"
+  },
+  {
+    "key": "/thinkingWords/4",
+    "original": "Burp",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/oldMan.json /thinkingWords/4"
+  },
+  {
+    "key": "/thinkingWords/5",
+    "original": "Rot",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/oldMan.json /thinkingWords/5"
+  }
+]

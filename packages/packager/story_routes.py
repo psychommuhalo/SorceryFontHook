@@ -4,7 +4,24 @@ from dataclasses import field
 from typing import Mapping, Sequence
 
 
-AUTHORITATIVE_TRANSLATION_PATHS = (
+EXTRA_TRANSLATION_PATHS = (
+    "Sorcery1/credits.csv.json",
+    "Sorcery2/DiceOpponents/beggarGirl.csv.json",
+    "Sorcery2/DiceOpponents/creature.csv.json",
+    "Sorcery2/DiceOpponents/flanker.csv.json",
+    "Sorcery2/DiceOpponents/innkeeper.csv.json",
+    "Sorcery2/DiceOpponents/oldMan.csv.json",
+    "Sorcery2/DiceOpponents/redEye.csv.json",
+    "Sorcery2/DiceOpponents/sailor.csv.json",
+    "Sorcery2/credits.csv.json",
+    "Sorcery2/savesummary.csv.json",
+    "Sorcery2/time_rewind.csv.json",
+    "common/dice_help.csv.json",
+    "common/dice_monk.csv.json",
+)
+
+
+AUTHORITATIVE_TRANSLATION_PATHS = tuple(sorted((
     "Sorcery1/FightScenes/assassin_extract.csv.json",
     "Sorcery1/FightScenes/boss-goblin_extract.csv.json",
     "Sorcery1/FightScenes/elvin_extract.csv.json",
@@ -72,7 +89,8 @@ AUTHORITATIVE_TRANSLATION_PATHS = (
     "Sorcery2/inventory_s2.csv.json",
     "common/spellbook.csv.json",
     "common/spirits.csv.json",
-)
+    *EXTRA_TRANSLATION_PATHS,
+)))
 
 
 def _body_review_route_for_candidate(
@@ -111,6 +129,7 @@ def _body_review_route_for_candidate(
         and path.startswith(owner_prefix)
         and "/FightScenes/" not in path
         and "/inventory_" not in path
+        and path not in EXTRA_TRANSLATION_PATHS
     )
     preferred = tuple(path for path in story_routes if path.endswith(suffix))
     if len(preferred) == 1:

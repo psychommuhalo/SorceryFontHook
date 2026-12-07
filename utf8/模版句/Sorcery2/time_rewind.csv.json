@@ -1,0 +1,79 @@
+[
+  {
+    "key": "/mapLocationsToRewindTo/0/label",
+    "original": "Outside Kharé",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/timeRewind.json /mapLocationsToRewindTo/0/label"
+  },
+  {
+    "key": "/mapLocationsToRewindTo/1/label",
+    "original": "The Fields",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/timeRewind.json /mapLocationsToRewindTo/1/label"
+  },
+  {
+    "key": "/mapLocationsToRewindTo/2/label",
+    "original": "The Western Slums",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/timeRewind.json /mapLocationsToRewindTo/2/label"
+  },
+  {
+    "key": "/mapLocationsToRewindTo/3/label",
+    "original": "The Eastern Slums",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/timeRewind.json /mapLocationsToRewindTo/3/label"
+  },
+  {
+    "key": "/mapLocationsToRewindTo/4/label",
+    "original": "The Well",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/timeRewind.json /mapLocationsToRewindTo/4/label"
+  },
+  {
+    "key": "/mapLocationsToRewindTo/5/label",
+    "original": "Kharé Docks",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/timeRewind.json /mapLocationsToRewindTo/5/label"
+  },
+  {
+    "key": "/mapLocationsToRewindTo/6/label",
+    "original": "Upper Kharé",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/timeRewind.json /mapLocationsToRewindTo/6/label"
+  },
+  {
+    "key": "/mapLocationsToRewindTo/7/label",
+    "original": "Fireview Square",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/timeRewind.json /mapLocationsToRewindTo/7/label"
+  },
+  {
+    "key": "/mapLocationsToRewindTo/8/label",
+    "original": "The Fallen Quarter",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/timeRewind.json /mapLocationsToRewindTo/8/label"
+  },
+  {
+    "key": "/mapLocationsToRewindTo/9/label",
+    "original": "The Necropolis",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/timeRewind.json /mapLocationsToRewindTo/9/label"
+  },
+  {
+    "key": "/mapLocationsToRewindTo/10/label",
+    "original": "The Road to the Gate",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/timeRewind.json /mapLocationsToRewindTo/10/label"
+  }
+]

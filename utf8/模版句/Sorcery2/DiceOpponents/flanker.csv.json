@@ -1,0 +1,44 @@
+[
+  {
+    "key": "/name",
+    "original": "Flanker",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/flanker.json /name"
+  },
+  {
+    "key": "/thinkingWords/0",
+    "original": "I see",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/flanker.json /thinkingWords/0"
+  },
+  {
+    "key": "/thinkingWords/1",
+    "original": "Indeed",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/flanker.json /thinkingWords/1"
+  },
+  {
+    "key": "/thinkingWords/2",
+    "original": "So",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/flanker.json /thinkingWords/2"
+  },
+  {
+    "key": "/thinkingWords/3",
+    "original": "Ah-ha",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/flanker.json /thinkingWords/3"
+  },
+  {
+    "key": "/thinkingWords/4",
+    "original": "By Sindla",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/flanker.json /thinkingWords/4"
+  }
+]

@@ -208,10 +208,10 @@ SFH_TEST(font_builder_honors_cancellation_before_download_or_build) {
 
 SFH_TEST(font_builder_batch_catalog_and_argument_validation) {
     const std::pair<std::wstring_view, std::wstring_view> expected[]{
-        {L"Baskerville", L"故事正文"}, {L"Baskerville-Bold", L"正文粗体"},
-        {L"Baskerville-BoldItalic", L"正文粗斜"}, {L"Baskerville-Italic", L"斜体与选项"},
-        {L"Helvetica", L"界面常规"}, {L"Helvetica-Bold", L"界面粗体"},
-        {L"Helvetica-Oblique", L"界面斜体"}, {L"Journal", L"手写笔记"}, {L"ShangriLaNF", L"装饰标题"},
+        {L"Baskerville", L"正文 · 标准"}, {L"Baskerville-Bold", L"正文 · 粗体"},
+        {L"Baskerville-BoldItalic", L"正文 · 粗斜体"}, {L"Baskerville-Italic", L"选项 · 斜体"},
+        {L"Helvetica", L"界面 · 标准"}, {L"Helvetica-Bold", L"界面 · 粗体"},
+        {L"Helvetica-Oblique", L"界面 · 斜体"}, {L"Journal", L"笔记"}, {L"ShangriLaNF", L"装饰标题"},
     };
     const auto catalog = FontProfileCatalog();
     SFH_REQUIRE(catalog.size() == std::size(expected));
@@ -220,7 +220,8 @@ SFH_TEST(font_builder_batch_catalog_and_argument_validation) {
         SFH_REQUIRE(expected[i].second == catalog[i].display_name);
         SFH_REQUIRE(*catalog[i].usage_hint);
         SFH_REQUIRE(catalog[i].in_body_preset == (i < 3));
-        SFH_REQUIRE(catalog[i].in_choice_preset == (i < 4));
+        SFH_REQUIRE(catalog[i].in_choice_preset == (i == 3));
+        SFH_REQUIRE(catalog[i].in_ui_preset == (i >= 4 && i <= 6));
     }
 
     TempDirectory temp;

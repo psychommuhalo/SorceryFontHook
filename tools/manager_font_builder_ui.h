@@ -22,7 +22,7 @@ struct CustomFontViewState {
     std::size_t focus{};
     bool bitmap{};
 
-    // Presets 0, 1, and 2 fill body, body and choices, and all slots, respectively.
+    // Presets 0, 1, 2, and 3 fill body, UI, choices, and all slots, respectively.
     void FillPreset(int preset, const std::filesystem::path& file);
     std::vector<FontProfileAssignment> Assignments() const;
 };
