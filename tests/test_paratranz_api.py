@@ -316,6 +316,26 @@ class ParaTranzApiTests(unittest.TestCase):
         self.assertEqual(json.loads((target / "S1/a.csv.json").read_bytes()), [row("k1", "一")])
         self.assertEqual(json.loads((target / "S1/b.csv.json").read_bytes()), [row("k2", "二改")])
 
+    def test_files_mode_preserves_existing_exchange_json_suffixes(self):
+        target = self.root / "download"
+        self.reply("GET", PROJECT + "/files", [
+            file_info("模版句/Sorcery1/Sorcery1_Localization.csv.json", 1),
+            file_info("模版句/Sorcery1/Sorcery1_trans.json.json", 2),
+            file_info("模版句/common/native_ui.json", 3),
+        ])
+        self.reply("GET", PROJECT + "/files/1/translation", [row("k1", "甲")])
+        self.reply("GET", PROJECT + "/files/2/translation", [row("k2", "乙")])
+        self.reply("GET", PROJECT + "/files/3/translation", [row("k3", "丙")])
+        pull_paratranz(self.client, 14173, target, mode="files")
+        self.assertEqual(
+            sorted(p.relative_to(target).as_posix() for p in target.rglob("*.json")),
+            [
+                "模版句/Sorcery1/Sorcery1_Localization.csv.json",
+                "模版句/Sorcery1/Sorcery1_trans.json.json",
+                "模版句/common/native_ui.json.json",
+            ],
+        )
+
     def test_push_plan_and_multipart_create_and_updates(self):
         source = [{"key": "line", "original": "Line"}]
         self.local_json("upload/existing.csv.json", source)

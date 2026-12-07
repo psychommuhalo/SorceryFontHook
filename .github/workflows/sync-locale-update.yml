@@ -48,10 +48,10 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .generated/cache
-          key: locale-sync-v1-${{ hashFiles('config/paratranz-registry.json', 'packages/packager/*.py') }}-${{ steps.compare.outputs.fingerprint }}
+          key: locale-sync-v2-${{ hashFiles('config/paratranz-registry.json', 'packages/packager/*.py') }}-${{ steps.compare.outputs.fingerprint }}
           restore-keys: |
-            locale-sync-v1-${{ hashFiles('config/paratranz-registry.json', 'packages/packager/*.py') }}-
-            locale-sync-v1-
+            locale-sync-v2-${{ hashFiles('config/paratranz-registry.json', 'packages/packager/*.py') }}-
+            locale-sync-v2-
       - name: 拉取私有原版输入
         if: steps.compare.outputs.should_publish == 'true'
         uses: actions/checkout@v4
@@ -156,6 +156,11 @@ jobs:
               "has_native_ui": "common/native_ui.json" in incoming,
               "skipped_unregistered": sorted(set(skipped)),
           }, ensure_ascii=False, indent=2))
+          expected_routes = len(registry["translation_paths"]) + 1
+          if len(incoming) != expected_routes or skipped:
+              raise SystemExit(
+                  f"ParaTranz 路由同步异常：期望 {expected_routes} 条，实际 {len(incoming)} 条，未匹配 {len(skipped)} 项"
+              )
           PY
       - name: 编译译文包
         if: steps.compare.outputs.should_publish == 'true'
