@@ -36,7 +36,8 @@ class BuildContractTests(unittest.TestCase):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/sync-locale-update.yml').read_text(encoding='utf-8')
         for field in ("cron: '0 16 * * *'", 'workflow_dispatch:', 'force_publish:',
                       'group: locale-update-sync', 'runs-on: ubuntu-24.04',
-                      "if: needs.check.outputs.should_publish == 'true'",
+                      "if: steps.compare.outputs.should_publish == 'true'",
+                      'actions/cache@v4', '--mode files', '--cache-dir',
                       'LOCALE_INPUTS_DEPLOY_KEY', '--game-metadata',
                       'package-locale-update', 'gh release upload locale-latest'):
             with self.subTest(field=field):

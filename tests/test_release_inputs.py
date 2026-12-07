@@ -265,3 +265,28 @@ class ReleaseInputsTests(unittest.TestCase):
                     root / 'written', allowlist=result.effective.relative_paths).rows):
                 self.assertEqual([(row.key, row.translation, row.stage) for row in rows],
                                  [('article', ' ', 1), ('glue', ' ', 1)])
+
+    def test_load_release_snapshot_cache_reuses_and_invalidates_on_file_edit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            project = Path(temporary)
+            root = project / 'utf8'
+            cache_dir = project / 'cache'
+            self.write(root, '模版句', 'a.csv.json', [dict(key='k1', original='A', translation='甲', stage=1)])
+            self.write(root, '完整句', 'a.csv.json', [dict(key='k1', original='A', translation='旧', stage=3)])
+            first = release_inputs.load_release_snapshot(
+                root, registry={}, excluded_route='common/native_ui.json',
+                cache_dir=cache_dir, source_digest='src-v1',
+            )
+            self.assertTrue((cache_dir / 'layers.pkl').is_file())
+            second = release_inputs.load_release_snapshot(
+                root, registry={}, excluded_route='common/native_ui.json',
+                cache_dir=cache_dir, source_digest='src-v1',
+            )
+            self.assertEqual(first, second)
+            self.write(root, '模版句', 'a.csv.json', [dict(key='k1', original='A', translation='乙', stage=1)])
+            third = release_inputs.load_release_snapshot(
+                root, registry={}, excluded_route='common/native_ui.json',
+                cache_dir=cache_dir, source_digest='src-v1',
+            )
+            self.assertEqual(third.rows[0].translation, '乙')
+            self.assertNotEqual(first.canonical_sha256, third.canonical_sha256)

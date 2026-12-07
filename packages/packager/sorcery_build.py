@@ -7,6 +7,7 @@ import hashlib
 import inspect
 import json
 import os
+import pickle
 import shutil
 import stat
 import subprocess
@@ -1528,6 +1529,7 @@ def _build(
         root, font, localization, modules, snapshot, translation_context,
         localization_output, font_output, fallback_font,
         auto_incremental=auto_incremental, preview_templates=preview_templates,
+        no_cache=no_cache,
     )
     translations, localization_source, registry, registry_bytes, translation_snapshot, export_inputs, auto_global, snapshot = prepared
     cache = ContentAddressedCache(_resolve(root, _CACHE_ROOT), f"v{getattr(localization, 'schema_version', 1)}")
@@ -1546,10 +1548,50 @@ def _build(
     )
 
 
+_STRUCTURAL_CACHE_MODULES = (
+    "packages/packager/registry_v3.py",
+    "packages/packager/fixed_template_projection.py",
+    "packages/packager/structured_templates.py",
+    "packages/packager/source_order.py",
+    "packages/packager/branch_flush.py",
+    "packages/packager/release_inputs.py",
+    "packages/packager/core.py",
+)
+
+
+def _structural_registry_cache_key(
+    root: Path,
+    snapshot: Mapping[str, Any],
+    registry_bytes: bytes,
+    translation_snapshot: Any,
+    preview_templates: bool,
+) -> str:
+    hasher = hashlib.sha256()
+    hasher.update(f"rebuilt-registry-cache/v1|py{sys.version_info[0]}.{sys.version_info[1]}|".encode("ascii"))
+    hasher.update(hashlib.sha256(registry_bytes).hexdigest().encode("ascii"))
+    hasher.update(f"|src={snapshot.get('localization_source')}|bf={snapshot.get('branch_flush_inventory')}|pv={int(bool(preview_templates))}|".encode("ascii"))
+    for rel in _STRUCTURAL_CACHE_MODULES:
+        module_path = _REPO_ROOT / rel
+        if module_path.is_file():
+            hasher.update(rel.encode("ascii"))
+            hasher.update(_sha256_file(module_path).encode("ascii"))
+    for row in translation_snapshot.rows:
+        hasher.update(row.relative_path.encode("utf-8"))
+        hasher.update(b"\x00")
+        hasher.update(row.key.encode("utf-8"))
+        hasher.update(b"\x00")
+        hasher.update(row.original.encode("utf-8"))
+        hasher.update(b"\x00")
+        if row.context:
+            hasher.update(row.context.encode("utf-8"))
+        hasher.update(b"\n")
+    return hasher.hexdigest()
+
+
 def _prepare_localization_inputs(
     root, font, localization, modules, snapshot, translation_context,
     localization_output, font_output, fallback_font, *, auto_incremental, preview_templates,
-    locale_update_only=False, source_discovery=None,
+    locale_update_only=False, source_discovery=None, no_cache=False,
 ):
     registry_path = _resolve(root, localization.registry_path)
     try:
@@ -1579,7 +1621,20 @@ def _prepare_localization_inputs(
         from packages.packager.release_inputs import load_release_snapshot
 
         translations = root / "utf8"
-        memory_snapshot = load_release_snapshot(translations, registry=registry, excluded_route=_NATIVE_UI)
+        release_cache_dir = (
+            None if no_cache else (
+                _resolve(root, _CACHE_ROOT)
+                / f"v{getattr(localization, 'schema_version', 1)}"
+                / "release-inputs"
+            )
+        )
+        memory_snapshot = load_release_snapshot(
+            translations,
+            registry=registry,
+            excluded_route=_NATIVE_UI,
+            cache_dir=release_cache_dir,
+            source_digest=snapshot.get("localization_source"),
+        )
         localization_source = LocalizationIdentity(
             translations, memory_snapshot.relative_paths, memory_snapshot.canonical_sha256
         )
@@ -1613,23 +1668,69 @@ def _prepare_localization_inputs(
         translation_snapshot = memory_snapshot
         if translation_snapshot is None:
             translation_snapshot = modules.load_translation_snapshot(translations, allowlist=tuple(raw_paths))
-        branch_export_options = _branch_flush_export_options(_source_root(root), registry, modules, preview_templates=preview_templates)
-        discovery_options = {"source_discovery": source_discovery} if source_discovery is not None else {}
-        registry = modules.rebuild_registry_v3_for_snapshot(
-            translation_snapshot, _source_root(root), registry, **branch_export_options,
-            review_only_rows=release_review_only_rows(translation_snapshot, registry),
-            **discovery_options,
-        )
-        from packages.packager.fixed_template_projection import bind_fixed_templates, project_fixed_templates
-        source_documents = {key + '-reference': value for key, value in branch_export_options.get('story_documents', {}).items()}
-        if not source_documents:
-            from packages.packager.core import _document_for, _read_source_document
-            for route in {entry['translation_file'] for entry in registry.get('review_only_entries', ())}:
-                document = _document_for(route)
-                if document.adapter == 'story-reference' and document.id not in source_documents:
-                    source_documents[document.id] = _read_source_document(_source_root(root), document)[1]
-        registry, fixed_warnings = bind_fixed_templates(translation_snapshot, registry, source_documents)
+        structural_cache_path = None
+        if not no_cache:
+            try:
+                structural_key = _structural_registry_cache_key(
+                    root, snapshot, registry_bytes, translation_snapshot, preview_templates
+                )
+                structural_cache_path = (
+                    _resolve(root, _CACHE_ROOT)
+                    / f"v{getattr(localization, 'schema_version', 1)}"
+                    / "rebuilt-registry"
+                    / f"{structural_key}.pkl"
+                )
+            except OSError:
+                structural_cache_path = None
+        cached_structural = None
+        if structural_cache_path is not None and structural_cache_path.is_file():
+            try:
+                loaded_cache = pickle.loads(structural_cache_path.read_bytes())
+                if (
+                    isinstance(loaded_cache, tuple)
+                    and len(loaded_cache) == 3
+                    and isinstance(loaded_cache[0], dict)
+                    and isinstance(loaded_cache[1], list)
+                    and isinstance(loaded_cache[2], str)
+                ):
+                    cached_structural = loaded_cache
+            except (OSError, EOFError, ValueError, pickle.UnpicklingError, AttributeError):
+                cached_structural = None
+        if cached_structural is not None:
+            registry, fixed_warnings, cached_registry_digest = cached_structural
+            registry["_cached_canonical_sha256"] = cached_registry_digest
+        else:
+            branch_export_options = _branch_flush_export_options(_source_root(root), registry, modules, preview_templates=preview_templates)
+            discovery_options = {"source_discovery": source_discovery} if source_discovery is not None else {}
+            registry = modules.rebuild_registry_v3_for_snapshot(
+                translation_snapshot, _source_root(root), registry, **branch_export_options,
+                review_only_rows=release_review_only_rows(translation_snapshot, registry),
+                **discovery_options,
+            )
+            from packages.packager.fixed_template_projection import bind_fixed_templates, project_fixed_templates
+            source_documents = {key + '-reference': value for key, value in branch_export_options.get('story_documents', {}).items()}
+            if not source_documents:
+                from packages.packager.core import _document_for, _read_source_document
+                for route in {entry['translation_file'] for entry in registry.get('review_only_entries', ())}:
+                    document = _document_for(route)
+                    if document.adapter == 'story-reference' and document.id not in source_documents:
+                        source_documents[document.id] = _read_source_document(_source_root(root), document)[1]
+            registry, fixed_warnings = bind_fixed_templates(translation_snapshot, registry, source_documents)
+            cached_registry_digest = _canonical_registry_sha256(registry)
+            if structural_cache_path is not None:
+                try:
+                    structural_cache_path.parent.mkdir(parents=True, exist_ok=True)
+                    tmp_cache = structural_cache_path.with_suffix(f".{uuid.uuid4().hex}.tmp")
+                    tmp_cache.write_bytes(pickle.dumps((registry, fixed_warnings, cached_registry_digest), protocol=pickle.HIGHEST_PROTOCOL))
+                    os.replace(tmp_cache, structural_cache_path)
+                    for stale in structural_cache_path.parent.glob("*.pkl"):
+                        if stale != structural_cache_path:
+                            stale.unlink(missing_ok=True)
+                except OSError:
+                    pass
+            registry["_cached_canonical_sha256"] = cached_registry_digest
         if not locale_update_only:
+            from packages.packager.fixed_template_projection import project_fixed_templates
             (root / '.generated' / 'fixed-template-fallbacks.json').write_text(
                 json.dumps(fixed_warnings, ensure_ascii=False, indent=2), encoding='utf-8')
             projection_warnings = []
@@ -1637,7 +1738,11 @@ def _prepare_localization_inputs(
             (root / '.generated' / 'fixed-template-projection.json').write_text(json.dumps(dict(
                 bound=len(registry['fixed_templates']), binding_fallbacks=fixed_warnings,
                 translation_fallbacks=projection_warnings), ensure_ascii=False, indent=2), encoding='utf-8')
-        registry_bytes = None if locale_update_only else canonical_json_bytes(registry)
+        if locale_update_only:
+            registry_bytes = None
+        else:
+            clean_registry = {k: v for k, v in registry.items() if k != "_cached_canonical_sha256"}
+            registry_bytes = canonical_json_bytes(clean_registry)
     elif (
         hasattr(modules, "build_template_export_inputs")
         and (not auto_incremental or auto_global or preview_templates)
@@ -1714,9 +1819,11 @@ def _configure_localization_tasks(
         getattr(export_inputs, "input_snapshot", translation_snapshot),
         "template export input snapshot" if export_inputs is not None else "translation snapshot",
     )
+    cached_digest = registry.pop("_cached_canonical_sha256", None)
     registry_digest = (
-        _canonical_registry_sha256(registry) if registry_bytes is None
-        else hashlib.sha256(registry_bytes).hexdigest()
+        cached_digest if (registry_bytes is None and isinstance(cached_digest, str))
+        else (_canonical_registry_sha256(registry) if registry_bytes is None
+              else hashlib.sha256(registry_bytes).hexdigest())
     )
 
     entries_by_document = defaultdict(list)
@@ -2920,7 +3027,7 @@ def package_locale_update(
         translations, identity, registry, registry_bytes, rows, export_inputs, _, _ = _prepare_localization_inputs(
             root, None, localization, modules, snapshot, None, None, None, None,
             auto_incremental=False, preview_templates=preview_templates, locale_update_only=True,
-            source_discovery=source_discovery,
+            source_discovery=source_discovery, no_cache=no_cache,
         )
     cache = ContentAddressedCache(_resolve(root, _CACHE_ROOT), f"v{localization.schema_version}")
     graph, _, _, _ = _configure_localization_tasks(

@@ -28,13 +28,13 @@ NEW = "2026-11-02T00:00:00Z"
 TOKEN_ENV = "SFH_TEST_PARATRANZ_TOKEN"
 
 
-def row(key):
-    return {"key": key, "original": key, "translation": "\u8bd1", "stage": 1}
+def row(key, translation="\u8bd1"):
+    return {"key": key, "original": key, "translation": translation, "stage": 1}
 
 
-def file_info(name, file_id=1, *, updated=NEW):
+def file_info(name, file_id=1, *, updated=NEW, translated=2):
     return {"id": file_id, "name": name, "updatedAt": updated, "total": 3,
-            "translated": 2, "reviewed": 1, "disputed": 0}
+            "translated": translated, "reviewed": 1, "disputed": 0}
 
 
 def archive_bytes(entries):
@@ -283,6 +283,38 @@ class ParaTranzApiTests(unittest.TestCase):
         pull_paratranz(self.client, 14173, target, mode="files", restore_shards=True,
                        manifest=manifest, baseline_root=self.root / "baseline")
         self.assertEqual(json.loads((target / route).read_bytes()), [row("second"), row("first")])
+
+    def test_files_mode_cache_dir_skips_unchanged_and_fetches_only_modified(self):
+        cache_dir = self.root / "pt-cache"
+        target = self.root / "download"
+        self.reply("GET", PROJECT + "/files", [
+            file_info("S1/a.csv", 1, updated="2026-12-07T00:00:00Z", translated=1),
+            file_info("S1/b.csv", 2, updated="2026-12-07T00:00:00Z", translated=1),
+        ])
+        self.reply("GET", PROJECT + "/files/1/translation", [row("k1", "一")])
+        self.reply("GET", PROJECT + "/files/2/translation", [row("k2", "二")])
+        first = pull_paratranz(self.client, 14173, target, mode="files", cache_dir=cache_dir)
+        self.assertEqual(first["downloaded_files"], 2)
+        self.assertEqual(first["cached_files"], 0)
+        self.assertEqual(json.loads((target / "S1/a.csv.json").read_bytes()), [row("k1", "一")])
+        self.assertEqual(json.loads((target / "S1/b.csv.json").read_bytes()), [row("k2", "二")])
+
+        # Second pull: only file 2 changed -> file 1 served from cache without any GET!
+        self.requests.clear()
+        self.reply("GET", PROJECT + "/files", [
+            file_info("S1/a.csv", 1, updated="2026-12-07T00:00:00Z", translated=1),
+            file_info("S1/b.csv", 2, updated="2026-12-07T01:00:00Z", translated=1),
+        ])
+        self.reply("GET", PROJECT + "/files/2/translation", [row("k2", "二改")])
+        second = pull_paratranz(self.client, 14173, target, mode="files", cache_dir=cache_dir)
+        self.assertEqual(second["downloaded_files"], 1)
+        self.assertEqual(second["cached_files"], 1)
+        self.assertEqual([url for _, url, _, _ in self.requests], [
+            PROJECT + "/files",
+            PROJECT + "/files/2/translation",
+        ])
+        self.assertEqual(json.loads((target / "S1/a.csv.json").read_bytes()), [row("k1", "一")])
+        self.assertEqual(json.loads((target / "S1/b.csv.json").read_bytes()), [row("k2", "二改")])
 
     def test_push_plan_and_multipart_create_and_updates(self):
         source = [{"key": "line", "original": "Line"}]
