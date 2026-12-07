@@ -551,6 +551,47 @@ class ObbInstallPayloadTests(unittest.TestCase):
             self.assertEqual(len(obb_lines), 1)
             self.assertTrue(obb_lines[0].startswith("obb\tfuture.obb\t"))
 
+    def test_game_metadata_builds_byte_identical_payload_without_obbs(self) -> None:
+        import json
+        from packages.packager.build_obb_install_payload import (
+            build_payload,
+            export_game_metadata,
+        )
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            original, localized, _ = self._fixture(root)
+            _write_obb(original / "common.obb", [("spellBook.json", b"original-spell", True)])
+            _write_obb(original / "s1.obb", [("credits.html", b"<p>hi</p>", False)])
+            (localized / "common").mkdir()
+            (localized / "common" / "spellBook.json").write_bytes(b"{\"zh\":1}")
+            (localized / "s1").mkdir()
+            (localized / "s1" / "credits.html").write_bytes(b"<p>zh</p>")
+
+            direct_out = root / "direct"
+            direct = build_payload(original, localized, direct_out, no_cache=True)
+
+            meta_path = root / "game-metadata.json"
+            meta = export_game_metadata(original, ("common/spellBook.json", "s1/credits.html"))
+            meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+
+            meta_out = root / "from-metadata"
+            from_meta = build_payload(None, localized, meta_out, no_cache=True, game_metadata=meta_path)
+
+            self.assertEqual(from_meta["manifest_sha256"], direct["manifest_sha256"])
+            self.assertEqual(
+                (meta_out / "localization" / "install.manifest").read_bytes(),
+                (direct_out / "localization" / "install.manifest").read_bytes(),
+            )
+            self.assertEqual(
+                (meta_out / "localization" / "payload" / "common" / "spellBook.json.zlib").read_bytes(),
+                (direct_out / "localization" / "payload" / "common" / "spellBook.json.zlib").read_bytes(),
+            )
+            self.assertEqual(
+                (meta_out / "localization" / "payload" / "s1" / "credits.html.raw").read_bytes(),
+                (direct_out / "localization" / "payload" / "s1" / "credits.html.raw").read_bytes(),
+            )
+
     def test_script_entrypoint_loads_when_run_by_path(self) -> None:
         repository = Path(__file__).resolve().parents[1]
         result = subprocess.run(

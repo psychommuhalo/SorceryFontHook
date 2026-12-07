@@ -2836,6 +2836,7 @@ def package_locale_update(
     version: str | None = None,
     paratranz_status_json: Path | None = None,
     archive_base_url: str | None = None,
+    game_metadata: Path | None = None,
     preview_templates: bool = False,
     no_cache: bool = False,
 ) -> dict:
@@ -2866,8 +2867,10 @@ def package_locale_update(
         staged = workspace / "publish"
         staged.mkdir()
         payload = release_verify.stage_locale_update(
-            root, _game_root(root), staged, localization_output, version=version,
-            no_cache=no_cache, paratranz_meta=paratranz_meta, archive_base_url=archive_base_url,
+            root, None if game_metadata is not None else _game_root(root),
+            staged, localization_output, version=version,
+            no_cache=no_cache, paratranz_meta=paratranz_meta,
+            archive_base_url=archive_base_url, game_metadata=game_metadata,
         )
         _replace_directory(staged, output)
     return {
@@ -2910,6 +2913,7 @@ def _parser() -> argparse.ArgumentParser:
             command.add_argument("--version")
             command.add_argument("--paratranz-status-json", type=Path)
             command.add_argument("--archive-base-url")
+            command.add_argument("--game-metadata", type=Path)
         if name == "package":
             command.add_argument("--distance-font-tool",type=Path,
                 help="official msdf-atlas-gen executable: build RGB SDF companions for all release fonts")
@@ -2966,6 +2970,7 @@ def main(argv: list[str] | None = None) -> int:
                 root, options.output_dir, version=options.version,
                 paratranz_status_json=options.paratranz_status_json,
                 archive_base_url=options.archive_base_url,
+                game_metadata=options.game_metadata,
                 preview_templates=options.preview_templates, no_cache=options.no_cache,
             )
         else:

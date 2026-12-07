@@ -22,12 +22,13 @@ from packages.packager.apply import ObbIndexEntry, read_obb_index_bytes
 
 
 SCHEMA = "sorcery-font-hook-obb-install/v1"
+GAME_METADATA_SCHEMA = "sorcery-game-metadata/v1"
 RELEASE = 1
 
 
 @dataclass(frozen=True)
 class PayloadContext:
-    original_root: Path
+    original_root: Path | None
     entries: dict[str, dict[str, ObbIndexEntry]]
     members: tuple[str, ...]
     game_size: int
@@ -241,6 +242,121 @@ def prepare_payload(original_root: Path, members: tuple[str, ...]) -> PayloadCon
     return context
 
 
+def _metadata_file_identity(record: object, label: str) -> tuple[int, str]:
+    if not isinstance(record, Mapping):
+        raise ValueError(f"game metadata {label} is invalid")
+    size = record.get("size")
+    digest = record.get("sha256")
+    if isinstance(size, bool) or not isinstance(size, int) or size < 0:
+        raise ValueError(f"game metadata {label}.size is invalid")
+    if (
+        not isinstance(digest, str)
+        or len(digest) != 64
+        or any(ch not in "0123456789abcdefABCDEF" for ch in digest)
+    ):
+        raise ValueError(f"game metadata {label}.sha256 is invalid")
+    return size, digest.upper()
+
+
+def export_game_metadata(original_root: Path, members: tuple[str, ...]) -> dict[str, object]:
+    """Export minimal verified game and OBB member metadata for cloud locale builds."""
+
+    context = prepare_payload(original_root, members)
+    targets: dict[str, list[str]] = {}
+    for member in context.members:
+        stem, entry_name, _ = _member_parts(context, member)
+        targets.setdefault(stem, []).append(entry_name)
+    obbs_payload: dict[str, object] = {}
+    for stem in sorted(targets, key=_ordinal):
+        obb_name = f"{stem}.obb"
+        size, digest = context.obbs[obb_name]
+        entry_records = {}
+        for entry_name in sorted(targets[stem], key=_ordinal):
+            entry = context.entries[stem][entry_name]
+            entry_records[entry_name] = {
+                "original_size": entry.original_size,
+                "packed_size": entry.packed_size,
+            }
+        obbs_payload[obb_name] = {
+            "size": size,
+            "sha256": digest,
+            "entries": entry_records,
+        }
+    return {
+        "schema": GAME_METADATA_SCHEMA,
+        "game": {"name": "Sorcery!.exe", "size": context.game_size, "sha256": context.game_sha256},
+        "zlib": {"name": "zlib1.dll", "size": context.zlib_size, "sha256": context.zlib_sha256},
+        "obbs": obbs_payload,
+    }
+
+
+def prepare_payload_from_metadata(metadata_path: Path, members: tuple[str, ...]) -> PayloadContext:
+    """Plan exact localized members from frozen verified game metadata without raw OBB files."""
+
+    resolved_path = _reject_reparse_components(metadata_path, "game metadata").resolve(strict=True)
+    if not resolved_path.is_file():
+        raise ValueError(f"game metadata is not a file: {resolved_path}")
+    data = json.loads(resolved_path.read_text(encoding="utf-8"))
+    if not isinstance(data, Mapping) or data.get("schema") != GAME_METADATA_SCHEMA:
+        raise ValueError(f"unsupported game metadata schema: {resolved_path}")
+    game_size, game_sha256 = _metadata_file_identity(data.get("game"), "game")
+    zlib_size, zlib_sha256 = _metadata_file_identity(data.get("zlib"), "zlib")
+    raw_obbs = data.get("obbs")
+    if not isinstance(raw_obbs, Mapping):
+        raise ValueError("game metadata obbs table is invalid")
+
+    planned = tuple(sorted(members, key=_ordinal))
+    if len(set(planned)) != len(planned):
+        raise ValueError("localized payload members contain duplicates")
+    targets: dict[str, set[str]] = {}
+    for member in planned:
+        safe = safe_relative(member, "localized member")
+        if len(safe.parts) < 2:
+            raise ValueError(f"localized member has no container: {member}")
+        stem = safe.parts[0]
+        targets.setdefault(stem, set()).add(PurePosixPath(*safe.parts[1:]).as_posix())
+
+    entries: dict[str, dict[str, ObbIndexEntry]] = {}
+    obbs: dict[str, tuple[int, str]] = {}
+    for stem in sorted(targets, key=_ordinal):
+        obb_name = f"{stem}.obb"
+        obb_record = raw_obbs.get(obb_name)
+        obb_size, obb_sha256 = _metadata_file_identity(obb_record, f"obbs.{obb_name}")
+        raw_entries = obb_record.get("entries") if isinstance(obb_record, Mapping) else None
+        if not isinstance(raw_entries, Mapping):
+            raise ValueError(f"game metadata entries missing for {obb_name}")
+        entry_map: dict[str, ObbIndexEntry] = {}
+        for entry_name in sorted(targets[stem], key=_ordinal):
+            item = raw_entries.get(entry_name)
+            if not isinstance(item, Mapping):
+                raise ValueError(f"localized entry {entry_name!r} is not in {obb_name} metadata")
+            orig = item.get("original_size")
+            packed = item.get("packed_size")
+            if (
+                isinstance(orig, bool) or not isinstance(orig, int) or orig < 0
+                or isinstance(packed, bool) or not isinstance(packed, int) or packed < 0
+            ):
+                raise ValueError(f"game metadata sizes invalid for {obb_name}:{entry_name}")
+            entry_map[entry_name] = ObbIndexEntry(
+                name=entry_name,
+                data_offset=0,
+                packed_size=packed,
+                original_size=orig,
+            )
+        entries[stem] = entry_map
+        obbs[obb_name] = (obb_size, obb_sha256)
+    return PayloadContext(
+        None,
+        entries,
+        planned,
+        game_size,
+        game_sha256,
+        obbs,
+        zlib_size,
+        zlib_sha256,
+    )
+
+
 def payload_member_inputs(context: PayloadContext, member: str) -> dict[str, object]:
     stem, entry_name, entry = _member_parts(context, member)
     if member not in context.members:
@@ -336,6 +452,8 @@ def write_payload_manifest(
 def verify_payload_source(context: PayloadContext) -> None:
     """Keep only the OBB prepare-to-publish race check required by replacement offsets."""
 
+    if context.original_root is None:
+        return
     for obb_name, (size, digest) in sorted(context.obbs.items()):
         _verify_unchanged(context.original_root / obb_name, size, digest)
 
@@ -348,25 +466,31 @@ def _project_cache_root(localized_root: Path) -> Path | None:
 
 
 def build_payload(
-    original_root: Path,
+    original_root: Path | None,
     localized_root: Path,
     output_root: Path,
     *,
     cache_root: Path | None = None,
     no_cache: bool = False,
+    game_metadata: Path | None = None,
 ) -> dict[str, object]:
     """Validate all replacements against original OBB entries and publish atomically."""
-    original_root = _reject_reparse_components(original_root, "original root").resolve(
-        strict=True
-    )
+    resolved_original: Path | None = None
+    if game_metadata is None:
+        if original_root is None:
+            raise ValueError("original_root or game_metadata is required")
+        resolved_original = _reject_reparse_components(original_root, "original root").resolve(
+            strict=True
+        )
     localized_root = _reject_reparse_components(localized_root, "localized root").resolve(
         strict=True
     )
     output_root = _reject_reparse_components(output_root, "output root").resolve(
         strict=False
     )
-    if _paths_overlap(output_root, original_root) or _paths_overlap(
-        output_root, localized_root
+    if (
+        (resolved_original is not None and _paths_overlap(output_root, resolved_original))
+        or _paths_overlap(output_root, localized_root)
     ):
         raise ValueError("output directory overlaps an input root")
     if output_root.exists():
@@ -377,18 +501,22 @@ def build_payload(
     if cache_root is not None:
         cache_path = _reject_reparse_components(cache_root, "cache root").resolve(strict=False)
         if (
-            cache_path == original_root
-            or original_root.is_relative_to(cache_path)
+            (
+                resolved_original is not None
+                and (cache_path == resolved_original or resolved_original.is_relative_to(cache_path))
+            )
             or _paths_overlap(cache_path, localized_root)
         ):
             raise ValueError("cache directory overlaps an input root")
         cache = ContentAddressedCache(cache_path, "obb-payload-v1")
 
     localized_files = _localized_files(localized_root)
-    context = prepare_payload(
-        original_root,
-        tuple(f"{stem}/{entry_name}" for stem, entry_name, _ in localized_files),
-    )
+    planned_members = tuple(f"{stem}/{entry_name}" for stem, entry_name, _ in localized_files)
+    if game_metadata is not None:
+        context = prepare_payload_from_metadata(game_metadata, planned_members)
+    else:
+        assert resolved_original is not None
+        context = prepare_payload(resolved_original, planned_members)
     obb_entries = context.entries
     localization = localization_identity(localized_root)
 

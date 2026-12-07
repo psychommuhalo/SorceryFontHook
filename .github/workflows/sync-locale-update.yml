@@ -46,37 +46,65 @@ jobs:
   publish:
     needs: check
     if: needs.check.outputs.should_publish == 'true'
-    runs-on: [self-hosted, Windows, X64, sorcery-release]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     env:
-      SFH_JOB_DIR: locale-${{ github.run_id }}-${{ github.run_attempt }}
       PYTHONUTF8: '1'
-    defaults:
-      run:
-        shell: pwsh
     steps:
-      - id: workspace
-        run: New-Item -ItemType Directory -Path $env:SFH_JOB_DIR -ErrorAction Stop | Out-Null
       - uses: actions/checkout@v4
         with:
-          path: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
           persist-credentials: false
+      - name: 拉取私有原版输入
+        uses: actions/checkout@v4
+        with:
+          repository: psychommuhalo/SorceryFontHook-LocaleInputs
+          path: .generated/locale-inputs
+          ssh-key: ${{ secrets.LOCALE_INPUTS_DEPLOY_KEY }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - uses: actions/download-artifact@v4
         with:
           name: locale-status
-          path: ${{ env.SFH_JOB_DIR }}/SorceryFontHook/.generated/sync
-      - name: 准备原版输入
-        working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
+          path: .generated/sync
+      - name: 准备原版原文与元数据
         run: |
-          & $env:SFH_RELEASE_PYTHON -m packages.packager.release_ci prepare-locale
-          exit $LASTEXITCODE
+          python - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+
+          inputs_dir = Path(".generated/locale-inputs")
+          source_root = Path("localization/source")
+          source_root.mkdir(parents=True, exist_ok=True)
+          extracted = 0
+          with zipfile.ZipFile(inputs_dir / "localization-source.zip") as zf:
+              for info in zf.infolist():
+                  if info.is_dir():
+                      continue
+                  rel = Path(info.filename)
+                  if rel.is_absolute() or ".." in rel.parts:
+                      raise ValueError(f"unsafe zip member: {info.filename}")
+                  target = source_root / rel
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(zf.read(info))
+                  extracted += 1
+
+          reg = json.loads(Path("config/paratranz-registry.json").read_bytes())
+          meta = json.loads((inputs_dir / "game-metadata.json").read_bytes())
+          for container in reg["containers"]:
+              obb_meta = meta["obbs"][container["source_obb"]]
+              if obb_meta["sha256"].lower() != container["source_obb_sha256"].lower():
+                  raise ValueError(f"metadata OBB mismatch: {container['source_obb']}")
+          print(f"已准备 {len(reg['containers'])} 个 OBB 元数据和 {extracted} 份原文。")
+          PY
       - name: 拉取译文
-        working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
         env:
           PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
         run: |
-          & $env:SFH_RELEASE_PYTHON -m packages.template_lab pull-paratranz --project-id 14173 --trigger-export --output-dir .generated/paratranz-pull
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          @'
+          python -m packages.template_lab pull-paratranz --project-id 14173 --trigger-export --output-dir .generated/paratranz-pull
+          python - <<'PY'
           import json, shutil
           from pathlib import Path
           from packages.packager.story_io import _shard_info
@@ -130,37 +158,29 @@ jobs:
               "has_native_ui": "common/native_ui.json" in incoming,
               "skipped_unregistered": sorted(set(skipped)),
           }, ensure_ascii=False, indent=2))
-          '@ | & $env:SFH_RELEASE_PYTHON -
-          exit $LASTEXITCODE
+          PY
       - name: 编译译文包
-        working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
         run: |
-          $version = 'locale-' + [datetime]::UtcNow.ToString('yyyyMMdd-HHmm')
-          & $env:SFH_RELEASE_PYTHON -m packages.packager.sorcery_build package-locale-update --project-root . --output-dir .generated/update --version $version --paratranz-status-json .generated/sync/status.json
-          exit $LASTEXITCODE
+          version="locale-$(date -u +%Y%m%d-%H%M)"
+          python -m packages.packager.sorcery_build package-locale-update \
+            --project-root . \
+            --output-dir .generated/update \
+            --version "$version" \
+            --paratranz-status-json .generated/sync/status.json \
+            --game-metadata .generated/locale-inputs/game-metadata.json
       - name: 发布滚动更新
-        working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $feed = Get-Content -Raw -Encoding utf8 .generated/update/locale-update.json | ConvertFrom-Json
-          $notes = "已译 $($feed.progress.percent)% · ParaTranz 更新时间 $($feed.paratranz_updated_at)"
-          gh release view locale-latest *> $null
-          if ($LASTEXITCODE) {
-            gh release create locale-latest --target $env:GITHUB_SHA --title '译文更新' --notes $notes --latest=false
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          } else {
-            gh release edit locale-latest --notes $notes
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          }
-          gh release upload locale-latest .generated/update/SorceryFontHook-LocaleUpdate.zip --clobber
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          gh release upload locale-latest .generated/update/locale-update.json --clobber
-          exit $LASTEXITCODE
-      - name: 清理作业目录
-        if: always() && steps.workspace.outcome == 'success'
-        run: |
-          $workspace = (Resolve-Path -LiteralPath $env:GITHUB_WORKSPACE).Path
-          $job = (Resolve-Path -LiteralPath (Join-Path $workspace $env:SFH_JOB_DIR)).Path
-          if ((Split-Path -Parent $job) -ne $workspace -or (Split-Path -Leaf $job) -notmatch '^locale-\d+-\d+$') { throw '作业目录异常' }
-          Remove-Item -LiteralPath $job -Recurse -Force -ErrorAction Stop
+          percent="$(jq -r '.progress.percent' .generated/update/locale-update.json)"
+          updated="$(jq -r '.paratranz_updated_at' .generated/update/locale-update.json)"
+          notes="已译 ${percent}% · ParaTranz 更新时间 ${updated}"
+          if gh release view locale-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit locale-latest --repo "$GITHUB_REPOSITORY" --notes "$notes"
+          else
+            gh release create locale-latest --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title '译文更新' --notes "$notes" --latest=false
+          fi
+          gh release upload locale-latest --repo "$GITHUB_REPOSITORY" \
+            .generated/update/SorceryFontHook-LocaleUpdate.zip \
+            .generated/update/locale-update.json \
+            --clobber
