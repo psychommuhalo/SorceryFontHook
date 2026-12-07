@@ -5,10 +5,15 @@ The two editable trees stay separate; only the compiler view is overlaid.
 """
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
+import hashlib
 import json
+import os
 from pathlib import Path
+import pickle
 import re
 import stat
+import sys
+import uuid
 
 from .core import (TranslationRow, TranslationSnapshot, _document_for, effective_text_stage,
                    _read_source_document, _snapshot_digest, normalize_translation)
@@ -113,7 +118,7 @@ def runtime_row(row: TranslationRow) -> TranslationRow:
     return replace(row, translation=normalized, stage=stage)
 
 
-def _missing_runtime_templates(registry, present, source_root):
+def _missing_runtime_templates(registry, present, source_root, *, concat_cache=None):
     missing_concat = {}
     for entry in registry.get('entries', ()):
         kind = entry.get('target_kind')
@@ -127,10 +132,17 @@ def _missing_runtime_templates(registry, present, source_root):
         else:
             missing_concat.setdefault(identity[0], set()).add(identity)
     for route, missing in missing_concat.items():
-        spec = _document_for(route)
-        document = _read_source_document(source_root, spec)[1]
-        for template in discover_templates(route, spec.id, document):
-            identity = (route, template.key, template.canonical_original)
+        identities = concat_cache.get(route) if concat_cache is not None else None
+        if identities is None:
+            spec = _document_for(route)
+            document = _read_source_document(source_root, spec)[1]
+            identities = tuple(
+                (route, template.key, template.canonical_original)
+                for template in discover_templates(route, spec.id, document)
+            )
+            if concat_cache is not None:
+                concat_cache[route] = identities
+        for identity in identities:
             if identity in missing:
                 yield TranslationRow(*identity, '', 0)
 
@@ -263,29 +275,120 @@ def _restore_body_context(rows, source_root, documents):
         rows[identity] = replace(row, context=context + ('\n' if context else '') + line)
 
 
-def _load_release_layers(root: Path, registry):
+_RELEASE_LAYERS_CACHE_MODULES = (
+    "release_inputs.py",
+    "structured_templates.py",
+    "template_contracts.py",
+    "source_order.py",
+    "branch_flush.py",
+    "core.py",
+    "story_io.py",
+    "primitives.py",
+)
+
+
+def _release_layers_cache_tag(source_digest: str) -> str:
+    pkg_dir = Path(__file__).resolve().parent
+    hasher = hashlib.sha256()
+    hasher.update(f"release-layers/v1|py{sys.version_info[0]}.{sys.version_info[1]}|src={source_digest}|".encode("ascii"))
+    for name in _RELEASE_LAYERS_CACHE_MODULES:
+        mod = pkg_dir / name
+        if mod.is_file():
+            hasher.update(name.encode("ascii"))
+            hasher.update(hashlib.sha256(mod.read_bytes()).hexdigest().encode("ascii"))
+    return hasher.hexdigest()
+
+
+def _load_release_layers(root: Path, registry, *, cache_dir: Path | None = None, source_digest: str | None = None):
     root = Path(root)
-    template_rows, template_routes = _read_tree(root / TEMPLATE_DIRECTORY)
-    fallback_rows, fallback_routes = _read_tree(root / FALLBACK_DIRECTORY)
+    template_files = list(_selected_files(root / TEMPLATE_DIRECTORY))
+    fallback_files = list(_selected_files(root / FALLBACK_DIRECTORY))
+    template_routes = {route for route, _ in template_files}
+    fallback_routes_raw = {route for route, _ in fallback_files}
     route_map = {route: (route + '.json' if route + '.json' in template_routes else route)
-                 for route in fallback_routes}
-    if any(source != target for source, target in route_map.items()):
-        remapped = (replace(row, relative_path=route_map[row.relative_path])
-                    for row in sorted(fallback_rows.values(), key=lambda row: row.exact_identity))
-        fallback_rows = {row.exact_identity: row for row in remapped}
+                 for route in fallback_routes_raw}
     fallback_routes = set(route_map.values())
     source_root = root.parent / 'localization' / 'source'
-    if registry is not None:
-        documents = {}
-        _restore_body_context(template_rows, source_root, documents)
-        _restore_body_context(fallback_rows, source_root, documents)
+
+    use_cache = cache_dir is not None and bool(source_digest) and registry is not None
+    cache_path = (Path(cache_dir) / "layers.pkl") if use_cache else None
+    cache_tag = _release_layers_cache_tag(source_digest) if use_cache else ""
+    old_files: dict = {}
+    concat_cache: dict | None = {} if use_cache else None
+    dirty = False
+    if use_cache and cache_path is not None and cache_path.is_file():
+        try:
+            loaded = pickle.loads(cache_path.read_bytes())
+            if (isinstance(loaded, dict) and loaded.get("tag") == cache_tag
+                    and isinstance(loaded.get("files"), dict) and isinstance(loaded.get("concat"), dict)):
+                old_files = loaded["files"]
+                concat_cache = dict(loaded["concat"])
+        except (OSError, EOFError, ValueError, pickle.UnpicklingError, AttributeError):
+            old_files = {}
+            concat_cache = {}
+    new_files: dict = {}
+    documents: dict = {}
+
+    def _load_layer(layer_name: str, files: list[tuple[str, Path]], remap: dict[str, str] | None):
+        nonlocal dirty
+        by_raw_route: dict[str, set] = {}
+        layer_rows: dict = {}
+        needs_remap = bool(remap and any(k != v for k, v in remap.items()))
+        remapped_items: list[tuple[tuple[str, str, str], TranslationRow]] = []
+        for route, path in files:
+            eff_route = remap[route] if remap is not None else route
+            ckey = None
+            cached_list = None
+            if use_cache:
+                file_sha = hashlib.sha256(path.read_bytes()).hexdigest()
+                ckey = (layer_name, route, eff_route, file_sha)
+                cached_list = old_files.get(ckey)
+            if cached_list is not None:
+                new_files[ckey] = cached_list
+                file_rows = cached_list
+            else:
+                raw_rows = _read_csv_rows(path) if path.suffix.lower() == '.csv' else _read_json_rows(path)
+                file_map = {}
+                for raw in raw_rows:
+                    text = raw.get('translation', '')
+                    row = TranslationRow(eff_route, raw['key'], raw['original'], text,
+                                         raw.get('stage', 3 if text else 0), raw.get('context'))
+                    if row.exact_identity in file_map:
+                        raise ValueError(f"duplicate translation identity: {route}::{row.key}")
+                    file_map[row.exact_identity] = row
+                if registry is not None:
+                    _restore_body_context(file_map, source_root, documents)
+                file_rows = list(file_map.values())
+                if use_cache:
+                    new_files[ckey] = file_rows
+                    dirty = True
+            seen_raw = by_raw_route.setdefault(route, set())
+            for row in file_rows:
+                raw_id = (route, row.key, row.original)
+                if raw_id in seen_raw:
+                    raise ValueError(f"duplicate translation identity: {route}::{row.key}")
+                seen_raw.add(raw_id)
+                if needs_remap:
+                    remapped_items.append((raw_id, row))
+                else:
+                    layer_rows[row.exact_identity] = row
+        if needs_remap:
+            remapped_items.sort(key=lambda item: item[0])
+            layer_rows = {row.exact_identity: row for _, row in remapped_items}
+        return layer_rows
+
+    template_rows = _load_layer("t", template_files, None)
+    fallback_rows = _load_layer("f", fallback_files, route_map)
     rows = dict(fallback_rows)
     for identity, row in template_rows.items():
         old = rows.get(identity)
         if usable(row) or old is None or not usable(old):
             rows[identity] = row
     if registry is not None:
-        missing = tuple(_missing_runtime_templates(registry, rows, source_root))
+        prev_concat_keys = set(concat_cache) if concat_cache is not None else set()
+        missing = tuple(_missing_runtime_templates(registry, rows, source_root, concat_cache=concat_cache))
+        if concat_cache is not None and set(concat_cache) != prev_concat_keys:
+            dirty = True
         if missing:
             missing_routes = {row.relative_path for row in missing}
             if missing_routes - template_routes - fallback_routes:
@@ -294,11 +397,27 @@ def _load_release_layers(root: Path, registry):
             template_rows.update(missing_rows)
             template_routes.update(missing_routes)
             rows.update(missing_rows)
+    if use_cache and cache_path is not None and (dirty or len(new_files) != len(old_files) or not cache_path.is_file()):
+        try:
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            tmp_path = cache_path.with_suffix(f".{uuid.uuid4().hex}.tmp")
+            tmp_path.write_bytes(pickle.dumps(
+                {"tag": cache_tag, "files": new_files, "concat": concat_cache or {}},
+                protocol=pickle.HIGHEST_PROTOCOL,
+            ))
+            os.replace(tmp_path, cache_path)
+        except OSError:
+            pass
     return template_rows, template_routes, fallback_rows, fallback_routes, rows
 
 
-def load_release_snapshot(root: Path, *, registry, excluded_route: str) -> TranslationSnapshot:
-    _, template_routes, _, fallback_routes, rows = _load_release_layers(root, registry)
+def load_release_snapshot(
+    root: Path, *, registry, excluded_route: str,
+    cache_dir: Path | None = None, source_digest: str | None = None,
+) -> TranslationSnapshot:
+    _, template_routes, _, fallback_routes, rows = _load_release_layers(
+        root, registry, cache_dir=cache_dir, source_digest=source_digest,
+    )
     return _snapshot((runtime_row(row) for row in rows.values() if row.relative_path != excluded_route),
                      (template_routes | fallback_routes) - {excluded_route})
 

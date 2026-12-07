@@ -1,17 +1,23 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
+import http.client
 import json
 import os
 import shutil
+import ssl
 import tempfile
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from http.client import HTTPException
 from io import BytesIO
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
 from urllib.request import Request, build_opener
 from uuid import uuid4
 from zipfile import BadZipFile, ZipFile
@@ -41,11 +47,79 @@ class ParaTranzClient:
         if not token or not token.isascii() or any(ord(char) <= 32 or ord(char) == 127 for char in token):
             raise ParaTranzError("missing or invalid ParaTranz token in the selected environment variable")
         self._authorization = f"Bearer {token}"
+        self._use_default_opener = opener is None
         self._opener = opener if opener is not None else build_opener()
         self._api_root = api_root.rstrip("/")
+        self._parsed_root = urlsplit(self._api_root)
+        self._tls_local = threading.local()
+        self._ssl_context = ssl.create_default_context() if self._use_default_opener else None
         self._timeout = timeout
         self._retries = retries
         self._sleep = sleep
+
+    def _keepalive_read(self, url: str, method: str, headers: dict[str, str],
+                        body: bytes | None, label: str, *, missing=False, deadline=None) -> bytes | None:
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or parsed.netloc != self._parsed_root.netloc:
+            return None
+        target = parsed.path + (f"?{parsed.query}" if parsed.query else "")
+        req_headers = {**headers, "Accept-Encoding": "gzip", "Connection": "keep-alive"}
+        for attempt in range(self._retries + 1):
+            timeout = self._timeout if deadline is None else min(self._timeout, deadline - time.monotonic())
+            if timeout <= 0:
+                raise ParaTranzError(f"{label}: timed out")
+            conn = getattr(self._tls_local, "conn", None)
+            reused = conn is not None
+            try:
+                if conn is None:
+                    conn = http.client.HTTPSConnection(
+                        parsed.hostname, parsed.port or 443,
+                        timeout=timeout, context=self._ssl_context,
+                    )
+                    self._tls_local.conn = conn
+                else:
+                    if conn.sock is not None:
+                        conn.sock.settimeout(timeout)
+                    conn.timeout = timeout
+                conn.request(method, target, body=body, headers=req_headers)
+                response = conn.getresponse()
+                status = response.status
+                raw = response.read()
+                encoding = (response.getheader("Content-Encoding") or "").lower()
+                location = response.getheader("Location")
+                if status in (301, 302, 303, 307, 308) and location:
+                    # Fall back to urllib for redirects without forwarding Authorization.
+                    return None
+                if status == 404 and missing:
+                    return None
+                if 200 <= status < 300:
+                    return gzip.decompress(raw) if encoding == "gzip" else raw
+                if status not in _RETRY_STATUS or attempt == self._retries:
+                    raise ParaTranzError(f"{label}: HTTP {status}") from None
+            except (http.client.RemoteDisconnected, http.client.BadStatusLine, ConnectionResetError, BrokenPipeError):
+                try:
+                    if conn is not None:
+                        conn.close()
+                except OSError:
+                    pass
+                self._tls_local.conn = None
+                if reused and attempt < self._retries:
+                    continue
+                if attempt == self._retries:
+                    raise ParaTranzError(f"{label}: network request failed") from None
+            except (URLError, OSError, HTTPException):
+                try:
+                    if conn is not None:
+                        conn.close()
+                except OSError:
+                    pass
+                self._tls_local.conn = None
+                raise ParaTranzError(f"{label}: network request failed") from None
+            delay = 2 ** attempt
+            if deadline is not None:
+                delay = min(delay, max(0, deadline - time.monotonic()))
+            self._sleep(delay)
+        raise ParaTranzError(f"{label}: network request failed")
 
     def _read(self, request: Request, label: str, *, missing=False, deadline=None) -> bytes | None:
         for attempt in range(self._retries + 1):
@@ -54,7 +128,10 @@ class ParaTranzClient:
                 raise ParaTranzError(f"{label}: timed out")
             try:
                 with self._opener.open(request, timeout=timeout) as response:
-                    return response.read()
+                    raw = response.read()
+                    headers = getattr(response, "headers", None)
+                    encoding = (headers.get("Content-Encoding", "") if headers is not None else "").lower()
+                    return gzip.decompress(raw) if encoding == "gzip" else raw
             except HTTPError as exc:
                 status = exc.code
                 exc.close()
@@ -73,9 +150,19 @@ class ParaTranzClient:
         if (not path.startswith("/") or path.startswith("//")
                 or any(char in path for char in "\\#\r\n\t")):
             raise ParaTranzError("invalid ParaTranz API path")
-        request = Request(self._api_root + path, data=body, method=method)
+        url = self._api_root + path
+        if self._use_default_opener and self._parsed_root.scheme == "https" and not missing:
+            headers = {"Authorization": self._authorization}
+            if content_type:
+                headers["Content-Type"] = content_type
+            fast = self._keepalive_read(url, method, headers, body, f"{method} {path}", missing=missing, deadline=deadline)
+            if fast is not None:
+                return fast
+        request = Request(url, data=body, method=method)
         # urllib does not forward unredirected headers to the download host.
         request.add_unredirected_header("Authorization", self._authorization)
+        if self._use_default_opener:
+            request.add_header("Accept-Encoding", "gzip")
         if content_type:
             request.add_header("Content-Type", content_type)
         return self._read(request, f"{method} {path}", missing=missing, deadline=deadline)
@@ -269,20 +356,93 @@ def _translation_name(name):
     return _archive_name(_route(name).as_posix() + ".json")
 
 
-def _stage_files(client, project, staged):
+def _file_cache_signature(file: dict, name: str) -> dict:
+    return {
+        "id": file["id"],
+        "name": name,
+        "updated_at": _modified(file),
+        **{key: file.get(key) for key in _COUNTS},
+    }
+
+
+def _load_file_cache_index(cache_dir: Path | None) -> dict[str, dict]:
+    if cache_dir is None:
+        return {}
+    index_path = cache_dir / "index.json"
+    if not index_path.is_file():
+        return {}
+    try:
+        raw = json.loads(index_path.read_bytes())
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(raw, dict) or raw.get("schema") != "paratranz-file-cache/v1":
+        return {}
+    entries = raw.get("files")
+    return entries if isinstance(entries, dict) else {}
+
+
+def _save_file_cache_index(cache_dir: Path, entries: dict[str, dict]) -> None:
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    tmp = cache_dir / f".index.{uuid4().hex}.tmp"
+    tmp.write_bytes(_json_bytes({"schema": "paratranz-file-cache/v1", "files": entries}))
+    tmp.replace(cache_dir / "index.json")
+
+
+def _stage_files(client, project, staged, *, cache_dir: Path | None = None, workers: int = 6):
+    t_list0 = time.perf_counter()
+    files = _files(client, project)
+    t_list = time.perf_counter() - t_list0
     dates = {}
     seen = set()
-    for file in _files(client, project):
+    signatures = {}
+    cached_names = set()
+    to_download = []
+    cached_index = _load_file_cache_index(cache_dir)
+    cache_files_root = (cache_dir / "files") if cache_dir is not None else None
+
+    for file in files:
         name = _translation_name(file["name"])
         if name.casefold() in seen:
             raise ParaTranzError(f"duplicate ParaTranz file route: {name}")
         seen.add(name.casefold())
         dates[name] = _modified(file)
-        rows = client.get(f"{project}/files/{file['id']}/translation")
+        sig = _file_cache_signature(file, name)
+        signatures[name] = sig
+        cached_path = (cache_files_root / _route(name)) if cache_files_root is not None else None
+        if cached_path is not None and cached_index.get(name) == sig and cached_path.is_file():
+            target = staged / _route(name)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cached_path, target)
+            cached_names.add(name)
+        else:
+            to_download.append((file["id"], name))
+
+    t_dl0 = time.perf_counter()
+
+    def fetch_one(item: tuple[int, str]) -> tuple[str, bytes]:
+        file_id, name = item
+        rows = client.get(f"{project}/files/{file_id}/translation")
         if isinstance(rows, dict):
             rows = rows.get("translation", rows.get("strings"))
-        _stage_rows(staged, name, _json_bytes(rows))
-    return dates
+        return name, _json_bytes(rows)
+
+    if len(to_download) > 1 and workers > 1 and client._use_default_opener:
+        with ThreadPoolExecutor(max_workers=min(workers, len(to_download))) as pool:
+            for name, payload_bytes in pool.map(fetch_one, to_download):
+                _stage_rows(staged, name, payload_bytes)
+    else:
+        for item in to_download:
+            name, payload_bytes = fetch_one(item)
+            _stage_rows(staged, name, payload_bytes)
+    t_dl = time.perf_counter() - t_dl0
+    return dates, {
+        "signatures": signatures,
+        "cached_names": cached_names,
+        "downloaded_files": len(to_download),
+        "cached_files": len(cached_names),
+        "list_s": round(t_list, 3),
+        "download_s": round(t_dl, 3),
+    }
 
 
 def _logical_route(name):
@@ -329,8 +489,20 @@ def _complete_sets(dates: dict, file_dates=None) -> dict[str, list[str]]:
     return selected
 
 
-def _prepare_routes(staged, payload, selected, *, restore_shards):
+def _prepare_routes(staged, payload, selected, *, restore_shards, cached_names: set[str] | None = None,
+                    cache_dir: Path | None = None, signatures: dict[str, dict] | None = None):
+    cached = cached_names or set()
+    cache_files_root = (cache_dir / "files") if cache_dir is not None else None
+    updated_index: dict[str, dict] = {}
     for route, names in selected.items():
+        if not restore_shards and names and all(name in cached for name in names):
+            for name in names:
+                target = payload / _route(name)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(staged / name, target)
+                if signatures and name in signatures:
+                    updated_index[name] = signatures[name]
+            continue
         identities = set()
         combined = []
         for name in names:
@@ -343,9 +515,16 @@ def _prepare_routes(staged, payload, selected, *, restore_shards):
             if restore_shards:
                 combined.extend(rows)
             else:
-                _stage_rows(payload, name, _json_bytes(rows))
+                normalized_bytes = _json_bytes(rows)
+                _stage_rows(payload, name, normalized_bytes)
+                if cache_files_root is not None:
+                    _stage_rows(cache_files_root, name, normalized_bytes)
+                    if signatures and name in signatures:
+                        updated_index[name] = signatures[name]
         if restore_shards:
             _stage_rows(payload, route, _json_bytes(combined))
+    if cache_dir is not None and signatures is not None and not restore_shards:
+        _save_file_cache_index(cache_dir, updated_index)
 
 
 def _publish_routes(payload: Path, output_dir: Path) -> int:
@@ -394,7 +573,8 @@ def _publish_routes(payload: Path, output_dir: Path) -> int:
 
 def pull_paratranz(client: ParaTranzClient, project_id: int, output_dir: Path, *,
                   mode="artifacts", trigger_export=False, restore_shards=False,
-                  manifest=None, baseline_root=None, poll_interval=3, poll_timeout=180) -> dict:
+                  manifest=None, baseline_root=None, poll_interval=3, poll_timeout=180,
+                  cache_dir: Path | None = None, workers: int = 6) -> dict:
     project = _project(project_id)
     if mode not in {"artifacts", "files"} or (mode == "files" and trigger_export):
         raise ParaTranzError("--trigger-export requires --mode artifacts")
@@ -409,11 +589,16 @@ def pull_paratranz(client: ParaTranzClient, project_id: int, output_dir: Path, *
     with tempfile.TemporaryDirectory(prefix="paratranz-pull-", dir=output_dir.parent) as directory:
         temporary = Path(directory)
         downloaded = temporary / "download"
+        file_stats = None
         if mode == "files":
-            dates = _stage_files(client, project, downloaded)
+            dates, file_stats = _stage_files(client, project, downloaded, cache_dir=cache_dir, workers=workers)
         else:
+            t_dl0 = time.perf_counter()
             data = _download_artifact(client, project, trigger_export, poll_interval, poll_timeout)
             dates = _stage_archive(downloaded, data)
+            file_stats = {"downloaded_files": len(dates), "cached_files": 0, "list_s": 0.0,
+                          "download_s": round(time.perf_counter() - t_dl0, 3),
+                          "signatures": None, "cached_names": None}
         if not dates:
             raise ParaTranzError("ParaTranz download has no UTF-8 translation JSON files")
         def file_dates():
@@ -421,14 +606,35 @@ def pull_paratranz(client: ParaTranzClient, project_id: int, output_dir: Path, *
 
         selected = _complete_sets(dates, file_dates if mode == "artifacts" else None)
         payload = temporary / "payload"
+        t_prep0 = time.perf_counter()
         if manifest is not None:
             parts = temporary / "parts"
             _prepare_routes(downloaded, parts, selected, restore_shards=False)
             restore_paratranz_shards(parts, manifest, baseline_root, payload, lossless=True)
         else:
-            _prepare_routes(downloaded, payload, selected, restore_shards=restore_shards)
+            _prepare_routes(
+                downloaded, payload, selected, restore_shards=restore_shards,
+                cached_names=file_stats["cached_names"] if mode == "files" else None,
+                cache_dir=cache_dir if mode == "files" else None,
+                signatures=file_stats["signatures"] if mode == "files" else None,
+            )
+        t_prep = time.perf_counter() - t_prep0
+        t_pub0 = time.perf_counter()
         stale = _publish_routes(payload, output_dir)
-    return {"mode": mode, "routes": len(selected), "removed_stale_files": stale}
+        t_pub = time.perf_counter() - t_pub0
+    return {
+        "mode": mode,
+        "routes": len(selected),
+        "removed_stale_files": stale,
+        "downloaded_files": file_stats["downloaded_files"],
+        "cached_files": file_stats["cached_files"],
+        "timings": {
+            "list_s": file_stats["list_s"],
+            "download_s": file_stats["download_s"],
+            "prepare_s": round(t_prep, 3),
+            "publish_s": round(t_pub, 3),
+        },
+    }
 
 
 def _multipart(path: PurePosixPath, data: bytes, *, new_file: bool) -> tuple[bytes, str]:
@@ -508,6 +714,8 @@ def add_paratranz_commands(subparsers) -> None:
     pull.add_argument("--restore-shards", action="store_true")
     pull.add_argument("--manifest", type=Path, help="exchange manifest for baseline-backed shard restoration")
     pull.add_argument("--baseline-root", type=Path, help="canonical baseline for exchange manifest restoration")
+    pull.add_argument("--cache-dir", type=Path, help="incremental file cache directory for --mode files")
+    pull.add_argument("--workers", type=int, default=6, help="concurrent file downloads for --mode files")
     pull.add_argument("--report-out", type=Path)
     push = subparsers.add_parser("push-paratranz", help="plan or apply a ParaTranz file upload")
     push.add_argument("--input-dir", type=Path, required=True)
@@ -528,7 +736,8 @@ def _run_paratranz(args: argparse.Namespace) -> int:
     elif args.command == "pull-paratranz":
         result = pull_paratranz(client, args.project_id, args.output_dir, mode=args.mode,
                                trigger_export=args.trigger_export, restore_shards=args.restore_shards,
-                               manifest=args.manifest, baseline_root=args.baseline_root)
+                               manifest=args.manifest, baseline_root=args.baseline_root,
+                               cache_dir=args.cache_dir, workers=args.workers)
         output = args.report_out
     else:
         result = push_paratranz(client, args.project_id, args.input_dir, mode=args.mode, apply=args.apply)
