@@ -1,0 +1,16 @@
+[
+  {
+    "key": "/title",
+    "original": "The Rules of Swindlestones",
+    "translation": "",
+    "stage": 0,
+    "context": "common/diceHelpText.json /title"
+  },
+  {
+    "key": "/body",
+    "original": "Each player has a set of 4-sided dice which they roll and hide.<br>Players then bid on the amount of times a face-value has been rolled, across their own dice and their opponent's dice combined.<br>Bids get higher and higher each turn. (eg 2 ones, 2 twos, 3 ones...)<br>When one player believes their opponent's bid is too high, they can 'Call' to challenge the bid. The dice are revealed, and whoever loses the challenge loses a die.<br>Losing your last die forfeits the game.",
+    "translation": "",
+    "stage": 0,
+    "context": "common/diceHelpText.json /body"
+  }
+]

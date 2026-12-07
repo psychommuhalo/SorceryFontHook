@@ -18,6 +18,7 @@ struct FontProfileSpec {
     const wchar_t* usage_hint;
     bool in_body_preset;
     bool in_choice_preset;
+    bool in_ui_preset;
 };
 
 struct FontProfileAssignment {

@@ -1,0 +1,156 @@
+[
+  {
+    "key": "/inventory-summary/0/label",
+    "original": "magical",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /inventory-summary/0/label"
+  },
+  {
+    "key": "/inventory-summary/0/plural",
+    "original": "magical",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /inventory-summary/0/plural"
+  },
+  {
+    "key": "/inventory-summary/1/label",
+    "original": "treasure",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /inventory-summary/1/label"
+  },
+  {
+    "key": "/inventory-summary/1/plural",
+    "original": "treasures",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /inventory-summary/1/plural"
+  },
+  {
+    "key": "/inventory-summary/2/label",
+    "original": "key",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /inventory-summary/2/label"
+  },
+  {
+    "key": "/inventory-summary/2/plural",
+    "original": "keys",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /inventory-summary/2/plural"
+  },
+  {
+    "key": "/inventory-summary/3/label",
+    "original": "weapon",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /inventory-summary/3/label"
+  },
+  {
+    "key": "/inventory-summary/3/plural",
+    "original": "weapons",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /inventory-summary/3/plural"
+  },
+  {
+    "key": "/event-summary/0/event",
+    "original": "caught the Plague",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /event-summary/0/event"
+  },
+  {
+    "key": "/event-summary/1/event",
+    "original": "befriended Flanker the assassin",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /event-summary/1/event"
+  },
+  {
+    "key": "/event-summary/2/event",
+    "original": "learned of Vik the trader",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /event-summary/2/event"
+  },
+  {
+    "key": "/event-summary/3/event",
+    "original": "acquired a key to the Red-Eye jail",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /event-summary/3/event"
+  },
+  {
+    "key": "/event-summary/4/event",
+    "original": "discovered the secrets of Daddu-Ley",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /event-summary/4/event"
+  },
+  {
+    "key": "/event-summary/5/event",
+    "original": "discovered the secrets of Daddu-Ley",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /event-summary/5/event"
+  },
+  {
+    "key": "/event-summary/6/event",
+    "original": "saved a village from the plague",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /event-summary/6/event"
+  },
+  {
+    "key": "/event-summary/7/event",
+    "original": "found a pair of rare Borrinskin Boots",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /event-summary/7/event"
+  },
+  {
+    "key": "/event-summary/8/event",
+    "original": "escaped being eaten by cannibals",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /event-summary/8/event"
+  },
+  {
+    "key": "/event-summary/9/event",
+    "original": "stole emeralds from a Goblin Mine",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /event-summary/9/event"
+  },
+  {
+    "key": "/event-summary/10/event",
+    "original": "visited a plague village",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /event-summary/10/event"
+  },
+  {
+    "key": "/event-summary/11/event",
+    "original": "learned that Goblins are mining for a new Crown",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /event-summary/11/event"
+  },
+  {
+    "key": "/event-summary/12/event",
+    "original": "defeated the dreaded Manticore",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /event-summary/12/event"
+  },
+  {
+    "key": "/event-summary/13/event",
+    "original": "survived the Shamutanti Hills",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/savesummary.json /event-summary/13/event"
+  }
+]

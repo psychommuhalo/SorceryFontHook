@@ -147,6 +147,7 @@ enum class HitId {
     // Spread 3
     font_back,
     font_preset_body,
+    font_preset_ui,
     font_preset_choices,
     font_preset_all,
     font_clear_all,
@@ -237,30 +238,67 @@ constexpr RectF kToolsSave{kToolsX + 69.0f, kPageH * 0.850f, kToolsX + 137.0f, k
 
 constexpr float kFontLeft = kPageW * 0.195f;
 constexpr float kFontRight = kPageW * 0.852f;
-constexpr RectF kFontBack{kFontLeft, 113.0f, kFontLeft + 113.0f, 158.0f};
+constexpr RectF kFontBack{kFontLeft, 113.0f, kFontLeft + 113.0f, 156.0f};
 constexpr RectF kFontPresets[]{
-    {kFontLeft, 180.0f, kFontLeft + 112.0f, 218.0f},
-    {kFontLeft + 117.0f, 180.0f, kFontLeft + 240.0f, 218.0f},
-    {kFontLeft + 245.0f, 180.0f, kFontLeft + 342.0f, 218.0f},
-    {kFontRight - 83.0f, 180.0f, kFontRight, 218.0f},
+    {kFontLeft, 166.0f, kFontLeft + 74.0f, 204.0f},
+    {kFontLeft + 82.0f, 166.0f, kFontLeft + 156.0f, 204.0f},
+    {kFontLeft + 164.0f, 166.0f, kFontLeft + 238.0f, 204.0f},
+    {kFontLeft + 246.0f, 166.0f, kFontLeft + 320.0f, 204.0f},
+    {kFontRight - 66.0f, 166.0f, kFontRight, 204.0f},
 };
-constexpr float kFontFirstRow = 242.0f;
-constexpr float kFontRowHeight = 64.0f;
-constexpr float kFontChooseX = kFontRight - 113.0f;
-constexpr float kFontClearX = kFontRight - 53.0f;
-constexpr RectF kFontSdf{kToolsX, 543.0f, kToolsX + 124.0f, 581.0f};
-constexpr RectF kFontBitmap{kToolsX + 124.0f, 543.0f, kToolsX + 248.0f, 581.0f};
-constexpr RectF kFontBuild{kToolsX + kToolsW / 2 - 90, 674.0f, kToolsX + kToolsW / 2 + 90, 718.0f};
-constexpr RectF kFontStatus{kToolsX, 736.0f, kToolsRight, 833.0f};
-constexpr RectF kFontStatusAction{kToolsRight - 120.0f, 750.0f, kToolsRight - 14.0f, 790.0f};
+constexpr float kFontRowHeight = 52.0f;
+constexpr float kFontRowY[9]{
+    230.0f, 282.0f, 334.0f,
+    406.0f,
+    478.0f, 530.0f, 582.0f,
+    654.0f,
+    726.0f,
+};
+constexpr float kFontGroupDividerY[4]{396.0f, 468.0f, 644.0f, 716.0f};
+constexpr float kFontGroupRailW = 84.0f;
+constexpr float kFontRailLineX = kFontLeft + 92.0f;
+constexpr float kFontRowTrackX = kFontLeft + 100.0f;
+constexpr float kFontFileX = kFontRowTrackX + 78.0f;
+constexpr float kFontChooseX = kFontRight - 84.0f;
+constexpr float kFontClearX = kFontRight - 30.0f;
+constexpr RectF kFontSdf{kToolsRight - 176.0f, 508.0f, kToolsRight - 88.0f, 546.0f};
+constexpr RectF kFontBitmap{kToolsRight - 88.0f, 508.0f, kToolsRight, 546.0f};
+constexpr RectF kFontBuild{kToolsX + kToolsW / 2 - 90.0f, 600.0f, kToolsX + kToolsW / 2 + 90.0f, 646.0f};
+constexpr RectF kFontStatus{kToolsX, 682.0f, kToolsRight, 782.0f};
+constexpr RectF kFontStatusAction{kToolsRight - 120.0f, 696.0f, kToolsRight - 14.0f, 736.0f};
+
+struct FontGroupLayout {
+    const wchar_t* title;
+    size_t first;
+    size_t count;
+};
+
+constexpr FontGroupLayout kFontGroups[]{
+    {L"正文", 0, 3},
+    {L"选项", 3, 1},
+    {L"界面", 4, 3},
+    {L"笔记", 7, 1},
+    {L"装饰标题", 8, 1},
+};
+
+constexpr const wchar_t* kFontVariantLabels[9]{
+    L"标准", L"粗体", L"粗斜体",
+    L"斜体",
+    L"标准", L"粗体", L"斜体",
+    L"",
+    L"",
+};
 
 constexpr RectF FontRowBounds(size_t slot) noexcept {
-    const float y = kFontFirstRow + static_cast<float>(slot) * kFontRowHeight;
+    const float y = kFontRowY[slot];
     return {kFontLeft, y, kFontRight, y + kFontRowHeight};
 }
 
-size_t FontRowAt(float y) noexcept {
-    return static_cast<size_t>((y - kFontFirstRow) / kFontRowHeight);
+std::optional<size_t> FontRowAt(float y) noexcept {
+    for (size_t i = 0; i < std::size(kFontRowY); ++i) {
+        if (y >= kFontRowY[i] && y < kFontRowY[i] + kFontRowHeight) return i;
+    }
+    return std::nullopt;
 }
 
 struct EditSurface {
@@ -2194,43 +2232,83 @@ struct SpellbookApp {
         D2D1_MATRIX_3X2_F base_xf{};
         left->GetTransform(&base_xf);
         const bool building = IsBuildingFonts();
-        const auto catalog = FontProfileCatalog();
         const auto placed = std::count_if(custom_fonts.sources.begin(), custom_fonts.sources.end(),
                                           [](const auto& file) { return !file.empty(); });
         auto centered_heading = MakeFormat(false, 25.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
-        auto label = MakeFormat(false, 19.0f, true, false);
-        auto fmt_profile = MakeFormat(false, 15.5f, false, false);
+        auto group_fmt = MakeFormat(false, 19.5f, true, false);
+        auto variant_fmt = MakeFormat(false, 17.5f, true, false);
         auto ellipsis = FontFilenameFormat();
         left->SetTransform(D2D1::Matrix3x2F::Scale(-1.0f, 1.0f) * D2D1::Matrix3x2F::Translation(kPageW, 0.0f) * base_xf);
         if (bmp_leaf_right) left->DrawBitmap(bmp_leaf_right.Get(), D2D1::RectF(0, 0, kPageW, kPageH));
         left->SetTransform(base_xf);
+
         DrawFontLink(left, kFontBack, L"← 返回设置", HitId::font_back, !building);
-        DrawTextLine(left, L"自定义字体", centered_heading.Get(), D2D1::RectF(kFontLeft, 113.0f, kFontRight, 158.0f), kColCrimson);
-        DrawTextLine(left, L"批量套用", fmt_profile.Get(), D2D1::RectF(kFontLeft, 158.0f, kFontRight, 181.0f), kColInk2);
-        DrawFontLink(left, kFontPresets[0], L"正文 3 套", HitId::font_preset_body, !building);
-        DrawFontLink(left, kFontPresets[1], L"正文与选项", HitId::font_preset_choices, !building);
-        DrawFontLink(left, kFontPresets[2], L"全部 9 套", HitId::font_preset_all, !building);
-        DrawFontLink(left, kFontPresets[3], L"清空", HitId::font_clear_all, !building && placed != 0, true);
-        DrawSectionDivider(left, kFontLeft, 230.0f, kFontRight - kFontLeft);
-        for (size_t i = 0; i < catalog.size(); ++i) {
-            const auto& spec = catalog[i];
-            const auto row = FontRowBounds(i);
-            const auto& file = custom_fonts.sources[i];
-            if (i == custom_fonts.focus && bmp_canvas_highlight) {
-                left->DrawBitmap(bmp_canvas_highlight.Get(), row.d2d(), 0.20f);
+        DrawTextLine(left, L"自定义字体", centered_heading.Get(), D2D1::RectF(kFontLeft, 113.0f, kFontRight, 156.0f), kColCrimson);
+
+        auto draw_preset = [&](RectF box, const wchar_t* text, HitId id, bool enabled, bool red = false) {
+            if (enabled && hover_hit == id) {
+                ComPtr<ID2D1SolidColorBrush> pill;
+                if (SUCCEEDED(left->CreateSolidColorBrush(D2D1::ColorF(0xFFF4DC, 0.42f), &pill))) {
+                    left->FillRoundedRectangle(D2D1::RoundedRect(box.d2d(), 5.0f, 5.0f), pill.Get());
+                }
             }
-            const auto name_color = i == custom_fonts.focus ? kColMenuBlue : kColInk;
-            DrawTextLine(left, spec.display_name, label.Get(),
-                         D2D1::RectF(row.l + 8.0f, row.t + 5.0f, row.l + 180.0f, row.t + 33.0f), name_color);
-            DrawTextLine(left, spec.profile_name, fmt_profile.Get(),
-                         D2D1::RectF(row.l + 8.0f, row.t + 33.0f, row.l + 180.0f, row.b - 6.0f), kColSubtle);
-            DrawTextLine(left, file.empty() ? L"保持原状" : file.filename().wstring(), ellipsis.Get(),
-                         D2D1::RectF(row.l + 182.0f, row.t, kFontChooseX - 4.0f, row.b), file.empty() ? kColSubtle : kColMenuBlue);
-            const auto pick_id = i == custom_fonts.focus ? HitId::font_pick : HitId::none;
-            const auto clear_id = i == custom_fonts.focus ? HitId::font_clear : HitId::none;
-            DrawFontLink(left, {kFontChooseX, row.t, kFontClearX, row.b}, L"选择", pick_id, !building);
-            if (!file.empty()) DrawFontLink(left, {kFontClearX, row.t, row.r, row.b}, L"×", clear_id, !building, true);
-            DrawSeparator(left, row.l, row.b, row.r - row.l, 1.6f);
+            DrawFontLink(left, box, text, id, enabled, red);
+        };
+        draw_preset(kFontPresets[0], L"正文", HitId::font_preset_body, !building);
+        draw_preset(kFontPresets[1], L"界面", HitId::font_preset_ui, !building);
+        draw_preset(kFontPresets[2], L"选项", HitId::font_preset_choices, !building);
+        draw_preset(kFontPresets[3], L"全部", HitId::font_preset_all, !building);
+        draw_preset(kFontPresets[4], L"清空", HitId::font_clear_all, !building && placed != 0, true);
+        DrawSectionDivider(left, kFontLeft, 216.0f, kFontRight - kFontLeft);
+
+        ComPtr<ID2D1SolidColorBrush> accent;
+        left->CreateSolidColorBrush(D2D1::ColorF(0xB89352, 0.55f), &accent);
+        for (const auto& group : kFontGroups) {
+            const auto first_row = FontRowBounds(group.first);
+            const auto last_row = FontRowBounds(group.first + group.count - 1);
+            const bool group_focused = custom_fonts.focus >= group.first &&
+                                       custom_fonts.focus < group.first + group.count;
+            DrawTextLine(left, group.title, group_fmt.Get(),
+                         D2D1::RectF(kFontLeft + 2.0f, first_row.t, kFontLeft + kFontGroupRailW, first_row.b),
+                         group_focused ? kColCrimson : kColInk);
+            if (accent) {
+                accent->SetColor(group_focused ? D2D1::ColorF(0x8B201E, 0.55f) : D2D1::ColorF(0xB89352, group.count > 1 ? 0.55f : 0.35f));
+                const float inset = group.count > 1 ? 10.0f : 14.0f;
+                left->DrawLine(D2D1::Point2F(kFontRailLineX, first_row.t + inset),
+                               D2D1::Point2F(kFontRailLineX, last_row.b - inset), accent.Get(), 1.5f);
+            }
+            for (size_t offset = 0; offset < group.count; ++offset) {
+                const size_t i = group.first + offset;
+                const auto row = FontRowBounds(i);
+                const auto& file = custom_fonts.sources[i];
+                const bool focused = i == custom_fonts.focus;
+                const D2D1_RECT_F track = D2D1::RectF(kFontRowTrackX, row.t + 2.0f, kFontRight, row.b - 2.0f);
+                if (focused) {
+                    if (bmp_canvas_highlight) left->DrawBitmap(bmp_canvas_highlight.Get(), track, 0.22f);
+                    if (accent) {
+                        accent->SetColor(kColMenuBlue);
+                        left->FillRectangle(D2D1::RectF(kFontRowTrackX, row.t + 10.0f, kFontRowTrackX + 2.5f, row.b - 10.0f), accent.Get());
+                    }
+                }
+                if (kFontVariantLabels[i][0] != L'\0') {
+                    DrawTextLine(left, kFontVariantLabels[i], variant_fmt.Get(),
+                                 D2D1::RectF(kFontRowTrackX + 10.0f, row.t, kFontFileX - 6.0f, row.b),
+                                 focused ? kColMenuBlue : kColInk2);
+                }
+                DrawTextLine(left, file.empty() ? L"保持原状" : file.filename().wstring(), ellipsis.Get(),
+                             D2D1::RectF(kFontFileX, row.t, kFontChooseX - 6.0f, row.b),
+                             file.empty() ? kColSubtle : kColMenuBlue);
+                const auto pick_id = focused ? HitId::font_pick : HitId::none;
+                const auto clear_id = focused ? HitId::font_clear : HitId::none;
+                DrawFontLink(left, {kFontChooseX, row.t, kFontClearX, row.b}, L"选择", pick_id, !building);
+                if (!file.empty()) DrawFontLink(left, {kFontClearX, row.t, row.r, row.b}, L"×", clear_id, !building, true);
+                if (offset + 1 < group.count) {
+                    DrawSeparator(left, kFontRowTrackX + 8.0f, row.b, kFontRight - kFontRowTrackX - 8.0f, 1.2f);
+                }
+            }
+        }
+        for (const float dy : kFontGroupDividerY) {
+            DrawSeparator(left, kFontLeft, dy, kFontRight - kFontLeft, 1.8f);
         }
     }
 
@@ -2258,18 +2336,19 @@ struct SpellbookApp {
         const auto placed = std::count_if(custom_fonts.sources.begin(), custom_fonts.sources.end(),
                                           [](const auto& file) { return !file.empty(); });
         auto centered_heading = MakeFormat(false, 25.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
-        auto label = MakeFormat(false, 19.0f, true, false);
-        auto action = MakeFormat(false, 18.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
+        auto label = MakeFormat(false, 20.0f, true, false);
+        auto action = MakeFormat(false, 18.5f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
+        auto build_fmt = MakeFormat(false, 22.5f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
         auto ellipsis = FontFilenameFormat();
         if (bmp_leaf_right) right->DrawBitmap(bmp_leaf_right.Get(), D2D1::RectF(0, 0, kPageW, kPageH));
-        DrawTextLine(right, L"预览与构建", centered_heading.Get(), D2D1::RectF(kToolsX, 113.0f, kToolsRight, 158.0f), kColCrimson);
-        auto trailing = MakeFormat(false, 18.5f, true, false, DWRITE_TEXT_ALIGNMENT_TRAILING);
-        DrawTextLine(right, std::format(L"已指定 {} / 9 套字体", placed), trailing.Get(),
-                     D2D1::RectF(kToolsX, 442.0f, kToolsRight, 475.0f), kColInk2);
+        DrawTextLine(right, L"预览与构建", centered_heading.Get(), D2D1::RectF(kToolsX, 113.0f, kToolsRight, 156.0f), kColCrimson);
+        auto trailing = MakeFormat(false, 17.5f, true, false, DWRITE_TEXT_ALIGNMENT_TRAILING);
         const auto& focus = catalog[custom_fonts.focus];
-        DrawTextLine(right, std::format(L"{} · {}", focus.display_name, focus.profile_name), label.Get(),
-                     D2D1::RectF(kToolsX, 178.0f, kToolsRight, 214.0f), kColInk);
-        const RectF preview{kToolsX, 220.0f, kToolsRight, 442.0f};
+        DrawTextLine(right, focus.display_name, label.Get(),
+                     D2D1::RectF(kToolsX, 178.0f, kToolsRight - 120.0f, 214.0f), kColInk);
+        DrawTextLine(right, std::format(L"已指定 {} / 9", placed), trailing.Get(),
+                     D2D1::RectF(kToolsRight - 130.0f, 178.0f, kToolsRight, 214.0f), kColSubtle);
+        const RectF preview{kToolsX, 220.0f, kToolsRight, 452.0f};
         DrawBookFrame(right, preview);
         ComPtr<IDWriteTextFormat> sample;
         if (font_preview_collection && SUCCEEDED(dw_factory->CreateTextFormat(
@@ -2285,35 +2364,36 @@ struct SpellbookApp {
             DrawTextLine(right, font_preview_path.empty() ? L"为这一套选择字体后即可预览" : L"无法预览所选字体",
                          action.Get(), preview.d2d(), kColSubtle);
         }
-        DrawSectionDivider(right, kToolsX, 477.0f, kToolsW);
-        DrawTextLine(right, L"输出格式", label.Get(), D2D1::RectF(kToolsX, 501.0f, kToolsRight, 536.0f), kColCrimson);
-        DrawSegment(right, kFontSdf, L"SDF 高清", action.Get(), !custom_fonts.bitmap, hover_hit == HitId::font_sdf);
-        DrawSegment(right, kFontBitmap, L"位图兼容", action.Get(), custom_fonts.bitmap, hover_hit == HitId::font_bitmap);
-        auto hint = MakeFormat(false, 16.0f, false, false, DWRITE_TEXT_ALIGNMENT_LEADING,
-                               DWRITE_PARAGRAPH_ALIGNMENT_CENTER, DWRITE_WORD_WRAPPING_WRAP);
-        DrawTextLine(right, L"SDF 缩放清晰，位图兼容性更好。\n未指定的字体保持原状。首次构建自动获取构字工具。", hint.Get(),
-                     D2D1::RectF(kToolsX, 593.0f, kToolsRight, 657.0f), kColSubtle);
-        if (!building) DrawFontLink(right, kFontBuild, L"开始构建", HitId::font_start, placed != 0, true);
+        DrawSectionDivider(right, kToolsX, 482.0f, kToolsW);
+        DrawTextLine(right, L"输出格式", label.Get(), D2D1::RectF(kToolsX, 508.0f, kFontSdf.l - 12.0f, 546.0f), kColInk);
+        DrawSegment(right, kFontSdf, L"SDF", action.Get(), !custom_fonts.bitmap, hover_hit == HitId::font_sdf);
+        DrawSegment(right, kFontBitmap, L"位图", action.Get(), custom_fonts.bitmap, hover_hit == HitId::font_bitmap);
+        DrawSectionDivider(right, kToolsX, 576.0f, kToolsW);
+        if (!building) {
+            auto build_col = hover_hit == HitId::font_start && placed != 0 ? kColCrimsonHi : kColCrimson;
+            if (placed == 0) build_col.a *= 0.45f;
+            DrawTextLine(right, L"开始构建", build_fmt.Get(), kFontBuild.d2d(), build_col, true);
+        }
 
         if (building || !font_build_status.empty()) {
             DrawTornPaperScrap(right, kFontStatus.d2d());
             const float status_right = building || !font_build_error.empty() ? kFontStatusAction.l - 4.0f : kToolsRight - 18.0f;
             const auto status = building && cancel_font_build.load() ? L"正在取消…" : font_build_status;
-            DrawTextLine(right, status, ellipsis.Get(), D2D1::RectF(kToolsX + 18.0f, 748.0f, status_right, 791.0f), kColInk);
+            DrawTextLine(right, status, ellipsis.Get(), D2D1::RectF(kToolsX + 18.0f, 694.0f, status_right, 737.0f), kColInk);
             if (building) {
                 DrawFontLink(right, kFontStatusAction, L"取消", HitId::font_cancel, !cancel_font_build.load(), true);
                 const float x = kToolsX + 18.0f, width = kToolsW - 96.0f;
-                DrawSeparator(right, x, 805.0f, width, 4.0f);
+                DrawSeparator(right, x, 751.0f, width, 4.0f);
                 DrawTextLine(right, std::format(L"{}%", font_build_progress), trailing.Get(),
-                             D2D1::RectF(x + width, 790.0f, kToolsRight - 18.0f, 822.0f), kColCrimson);
+                             D2D1::RectF(x + width, 736.0f, kToolsRight - 18.0f, 768.0f), kColCrimson);
                 ComPtr<ID2D1SolidColorBrush> ink;
                 if (SUCCEEDED(right->CreateSolidColorBrush(kColCrimson, &ink))) {
-                    right->FillRectangle(D2D1::RectF(x, 805.0f, x + width * font_build_progress / 100.0f, 809.0f), ink.Get());
+                    right->FillRectangle(D2D1::RectF(x, 751.0f, x + width * font_build_progress / 100.0f, 755.0f), ink.Get());
                 }
             } else if (!font_build_error.empty()) {
                 DrawFontLink(right, kFontStatusAction, L"复制详情", HitId::font_copy_error, true);
                 DrawTextLine(right, font_build_error, ellipsis.Get(),
-                             D2D1::RectF(kToolsX + 18.0f, 789.0f, kToolsRight - 18.0f, 822.0f), kColInk2);
+                             D2D1::RectF(kToolsX + 18.0f, 735.0f, kToolsRight - 18.0f, 768.0f), kColInk2);
             }
         }
     }
@@ -2801,15 +2881,17 @@ struct SpellbookApp {
             const bool assigned = std::any_of(custom_fonts.sources.begin(), custom_fonts.sources.end(),
                                               [](const auto& file) { return !file.empty(); });
             if (kFontPresets[0].contains(bx, by)) return HitId::font_preset_body;
-            if (kFontPresets[1].contains(bx, by)) return HitId::font_preset_choices;
-            if (kFontPresets[2].contains(bx, by)) return HitId::font_preset_all;
-            if (assigned && kFontPresets[3].contains(bx, by)) return HitId::font_clear_all;
-            if (bx >= kFontLeft && bx <= kFontRight && by >= kFontFirstRow &&
-                by < kFontFirstRow + kFontRowHeight * custom_fonts.sources.size()) {
-                const auto i = FontRowAt(by);
-                if (bx >= kFontClearX) return custom_fonts.sources[i].empty() ? HitId::font_row : HitId::font_clear;
-                if (bx >= kFontChooseX) return HitId::font_pick;
-                return HitId::font_row;
+            if (kFontPresets[1].contains(bx, by)) return HitId::font_preset_ui;
+            if (kFontPresets[2].contains(bx, by)) return HitId::font_preset_choices;
+            if (kFontPresets[3].contains(bx, by)) return HitId::font_preset_all;
+            if (assigned && kFontPresets[4].contains(bx, by)) return HitId::font_clear_all;
+            if (bx >= kFontLeft && bx <= kFontRight) {
+                if (const auto row = FontRowAt(by)) {
+                    const auto i = *row;
+                    if (bx >= kFontClearX) return custom_fonts.sources[i].empty() ? HitId::font_row : HitId::font_clear;
+                    if (bx >= kFontChooseX) return HitId::font_pick;
+                    return HitId::font_row;
+                }
             }
             if (kFontSdf.contains(rx, by)) return HitId::font_sdf;
             if (kFontBitmap.contains(rx, by)) return HitId::font_bitmap;
@@ -2987,9 +3069,8 @@ struct SpellbookApp {
 
         const HitId hit = HitTest(b.x, b.y);
         if (hit == HitId::font_row || hit == HitId::font_pick || hit == HitId::font_clear) {
-            const auto row = FontRowAt(b.y);
-            if (row != custom_fonts.focus) {
-                custom_fonts.focus = row;
+            if (const auto row = FontRowAt(b.y); row && *row != custom_fonts.focus) {
+                custom_fonts.focus = *row;
                 RefreshFontPreview();
             }
         }
@@ -3222,13 +3303,16 @@ struct SpellbookApp {
             FlipFontSpread(false);
             break;
         case HitId::font_preset_body:
+        case HitId::font_preset_ui:
         case HitId::font_preset_choices:
         case HitId::font_preset_all: {
             fs::path file;
             if (PickCustomFontFile(hwnd, file)) {
-                const int preset = hit == HitId::font_preset_body ? 0 : hit == HitId::font_preset_choices ? 1 : 2;
+                const int preset = hit == HitId::font_preset_body ? 0
+                                 : hit == HitId::font_preset_ui ? 1
+                                 : hit == HitId::font_preset_choices ? 2 : 3;
                 custom_fonts.FillPreset(preset, file);
-                custom_fonts.focus = 0;
+                custom_fonts.focus = preset == 1 ? 4 : preset == 2 ? 3 : 0;
                 RefreshFontPreview();
             }
             break;
@@ -3240,7 +3324,9 @@ struct SpellbookApp {
         case HitId::font_row:
         case HitId::font_pick:
         case HitId::font_clear: {
-            custom_fonts.focus = FontRowAt(b.y);
+            const auto row = FontRowAt(b.y);
+            if (!row) break;
+            custom_fonts.focus = *row;
             auto& file = custom_fonts.sources[custom_fonts.focus];
             if (hit == HitId::font_pick) PickCustomFontFile(hwnd, file);
             if (hit == HitId::font_clear) file.clear();

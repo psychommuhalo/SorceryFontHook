@@ -19,12 +19,14 @@ namespace fs = std::filesystem;
 using Microsoft::WRL::ComPtr;
 
 void CustomFontViewState::FillPreset(int preset, const fs::path& file) {
-    if (preset < 0 || preset > 2) return;
+    if (preset < 0 || preset > 3) return;
     const auto catalog = FontProfileCatalog();
     for (std::size_t i = 0; i < catalog.size(); ++i) {
-        if (preset == 2 || (preset == 0 ? catalog[i].in_body_preset : catalog[i].in_choice_preset)) {
-            sources[i] = file;
-        }
+        const bool match = preset == 3 ||
+            (preset == 0 && catalog[i].in_body_preset) ||
+            (preset == 1 && catalog[i].in_ui_preset) ||
+            (preset == 2 && catalog[i].in_choice_preset);
+        if (match) sources[i] = file;
     }
 }
 

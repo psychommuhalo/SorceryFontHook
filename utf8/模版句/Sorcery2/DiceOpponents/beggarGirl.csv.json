@@ -1,0 +1,44 @@
+[
+  {
+    "key": "/name",
+    "original": "The beggar girl",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/beggarGirl.json /name"
+  },
+  {
+    "key": "/thinkingWords/0",
+    "original": "So...",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/beggarGirl.json /thinkingWords/0"
+  },
+  {
+    "key": "/thinkingWords/1",
+    "original": "Well",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/beggarGirl.json /thinkingWords/1"
+  },
+  {
+    "key": "/thinkingWords/2",
+    "original": "Grrm",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/beggarGirl.json /thinkingWords/2"
+  },
+  {
+    "key": "/thinkingWords/3",
+    "original": "Hmph",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/beggarGirl.json /thinkingWords/3"
+  },
+  {
+    "key": "/thinkingWords/4",
+    "original": "Oh, now",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/beggarGirl.json /thinkingWords/4"
+  }
+]

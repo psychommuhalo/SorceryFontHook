@@ -1,0 +1,51 @@
+[
+  {
+    "key": "/name",
+    "original": "The Red-Eye",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/redEye.json /name"
+  },
+  {
+    "key": "/thinkingWords/0",
+    "original": "Now",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/redEye.json /thinkingWords/0"
+  },
+  {
+    "key": "/thinkingWords/1",
+    "original": "Hmm",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/redEye.json /thinkingWords/1"
+  },
+  {
+    "key": "/thinkingWords/2",
+    "original": "Ah-ha",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/redEye.json /thinkingWords/2"
+  },
+  {
+    "key": "/thinkingWords/3",
+    "original": "Yes",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/redEye.json /thinkingWords/3"
+  },
+  {
+    "key": "/thinkingWords/4",
+    "original": "Indeed so",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/redEye.json /thinkingWords/4"
+  },
+  {
+    "key": "/thinkingWords/5",
+    "original": "I think",
+    "translation": "",
+    "stage": 0,
+    "context": "s2_stub/redEye.json /thinkingWords/5"
+  }
+]

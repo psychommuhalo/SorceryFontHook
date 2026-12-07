@@ -1,0 +1,1934 @@
+[
+  {
+    "key": "ui.fmt.6e2cb5c7",
+    "original": " (Game +%d)",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.7c16eabd",
+    "original": " (Playing without rewinds.)",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.5e8be1d6",
+    "original": " Share",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.5e8cf346",
+    "original": " all four parts of ",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.a55d44f2",
+    "original": " and %@",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.a457fdfe",
+    "original": " the final part of ",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.9e034d75",
+    "original": " three parts of ",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.e895a6a8",
+    "original": " two parts of ",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.604fce93",
+    "original": "%@ (No title)",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.fmt.966405ff",
+    "original": "%@ wins the game!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.fmt.db9d6f52",
+    "original": "%@ wins the round.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.fmt.2dd0a01d",
+    "original": "%d %@s",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.fmt.5a00c36e",
+    "original": "%d new clues",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.fmt.14e70116",
+    "original": "%d stamina",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.fmt.9e880ab4",
+    "original": "%dx",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.24d838eb",
+    "original": "'Call.'",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.f92f65d5",
+    "original": ", and another clue has been updated",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.724b42e2",
+    "original": ", and other clues have been updated",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.fae9fd63",
+    "original": ". Counters ",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.2a8db2a8",
+    "original": "1 new clue",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.e1a1c3ce",
+    "original": "<br><i>%@ stamina lost. %@</i>",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.8a927583",
+    "original": "A fair fist-fight.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.4b74f839",
+    "original": "A prayer to your spirit will cure the Plague.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.b3314796",
+    "original": "A prayer to your spirit will heal you.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.6f01deb1",
+    "original": "A prayer to your spirit will lift your curses.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.de5f02b7",
+    "original": "Adventurer, beware!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.c96be819",
+    "original": "Are you sure you want to exit the game?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.8df81ad1",
+    "original": "Are you sure you wish to restart the game from the beginning? All progress will be lost.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.0bd4bb2c",
+    "original": "Attach files",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.8dd157a5",
+    "original": "BEGIN",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.cdfc6e09",
+    "original": "Back",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.d0714baa",
+    "original": "Bash!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.6adfd34b",
+    "original": "Begin your adventure:",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.72bff513",
+    "original": "Bid",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.7556a83b",
+    "original": "Bid %@",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.4c24a096",
+    "original": "Block!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.ef539e24",
+    "original": "Brilliant boxing!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.2705fa78",
+    "original": "But Lorag's aid is grudging at best.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.66dfb967",
+    "original": "But after a prayer, your Spirit will not hear you again for some time.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.93fc8e2f",
+    "original": "CALL!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.6cbc8000",
+    "original": "Call",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.9e074353",
+    "original": "Call!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.51bac044",
+    "original": "Cancel",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.c9db0faa",
+    "original": "Cast a spell!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.0b663f47",
+    "original": "Cast!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.7037595e",
+    "original": "Charge!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.e6fcd0d7",
+    "original": "Click the letters to find a spell",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.b112ca84",
+    "original": "Click to open",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.857d6680",
+    "original": "Click your character to continue",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.1d7fc34a",
+    "original": "Cloud Save",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.d4c25f71",
+    "original": "Cloud Save Failed",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.070fd694",
+    "original": "Cloud Save failure",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.b136b0ab",
+    "original": "Cloud Save will save the story so far to our server, and give you a code to use at the start of Part %d to continue your adventure.\n\nYou can save as many different playthroughs as you like, and choose which to continue later.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.ed6c3bcb",
+    "original": "Cloud save in progress",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.bc9bac82",
+    "original": "Cloud save spell name:",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.5289a26f",
+    "original": "Clout!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.2b3d88e0",
+    "original": "Clues",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.8afde6ae",
+    "original": "Combat",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.c722fb83",
+    "original": "Competent combat.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.ea954889",
+    "original": "Continue",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.6bb1311f",
+    "original": "Continue adventure",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.ae9d3c2b",
+    "original": "Continue without Cloud Save?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.4c623438",
+    "original": "Continue...",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.0730c169",
+    "original": "Continue…",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.05ea2ec6",
+    "original": "Could not connect to cloud server. Are you connected to the internet?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.6770a477",
+    "original": "Counters %@",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.7ee518fa",
+    "original": "Courga has heard you, and you feel better.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.0d0fe6ba",
+    "original": "Courga is sitting back, contentedly asleep, and unwilling to aid you now.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.6a6789c5",
+    "original": "Courga will not hear you - your actions have not pleased him.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.592eacdd",
+    "original": "Courga's aid is generous, but measured.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.8eaae8e2",
+    "original": "Credits",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.fde52ed8",
+    "original": "Cut!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.6cfceb4e",
+    "original": "DAY %d",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.4d17e61a",
+    "original": "Dead",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.e080b99c",
+    "original": "Dear inkle...",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.a9a08337",
+    "original": "Decent duelling.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.602acdf6",
+    "original": "Defend!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.013c4d6a",
+    "original": "Dice",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.c3521222",
+    "original": "Do you wish to rewind the story at your current location?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.eb8b8ffe",
+    "original": "Do you wish to rewind the story back to '%@', before you travelled back in time?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.fmt.1e2170bc",
+    "original": "Do you wish to rewind the story back to '%@'?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.268ce4a4",
+    "original": "Do you wish to rewind the story back to this point?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.bd181e6d",
+    "original": "Don't Save",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.eec7a54a",
+    "original": "Draw a path to the flag",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.7e8ebfce",
+    "original": "During the past day:",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.a35703bc",
+    "original": "Effe has heard you. You feel better.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.ded4d148",
+    "original": "Effe is sitting back, watching you with interest.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.4eb503c5",
+    "original": "Effe's aid is fickle.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.a6704cff",
+    "original": "Eilmon has heard you. You feel better.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.708dd774",
+    "original": "Eilmon is deep under the water now.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.897dd016",
+    "original": "Eilmon's aid is deep and powerful.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.9076a60d",
+    "original": "Enter cloud spell name",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.ece491d2",
+    "original": "Enter this spell in Part %d to load your saved adventures.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.7ffa7743",
+    "original": "Enter this spell in Part 1 to unlock New Game Plus.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.ed7fad42",
+    "original": "Enter this spell name at the start of\nPart %d to continue any of your saved adventures.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.336b1a34",
+    "original": "Enter this spell name at the start of\nPart 1 to unlock New Game Plus.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.67523bb5",
+    "original": "Enter your spell name:",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.da432581",
+    "original": "Epilogue",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.bfa1b445",
+    "original": "Failed to load",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.c4878c8a",
+    "original": "Failed to retrieve spell name from server",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.4dd88f5a",
+    "original": "Female",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.e06b6b52",
+    "original": "Fight",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.4a0c1c43",
+    "original": "Fill in your email address, and we’ll keep you in loop. (Addresses will only be used for Sorcery! news: we won't share them or spam them.)",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.873d2010",
+    "original": "Fill in your email address, and we’ll let you know when %@ is released!\n\n(Addresses will only be used for Sorcery! news: we won't share them or spam them.)",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.5f39c96a",
+    "original": "Finished",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.d555af48",
+    "original": "Flawless fighting!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.9e777072",
+    "original": "Found %d saved adventure%@!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.24982561",
+    "original": "Go!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.222e907e",
+    "original": "God",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.be969ba7",
+    "original": "Goddess",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.7b22b348",
+    "original": "Godless",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.af0667ea",
+    "original": "He can do little good for mere mortals.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.49e82e6b",
+    "original": "I defeated %@%@ in #%@!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.fmt.ecb31c50",
+    "original": "I defeated %@%@ in a fist-fight in #%@!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.6bbb9e69",
+    "original": "Info",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.33dcc895",
+    "original": "Inventory",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.68179f62",
+    "original": "It looks like you haven't completed the previous chapter of Sorcery! yet. Do you want to continue playing it now?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.20dfc649",
+    "original": "Items",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.875adf29",
+    "original": "Jab!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.687465d7",
+    "original": "Load failed",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.54e0123f",
+    "original": "Lorag has taken pity on you. You will receive no further help for some time.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.98b9bf37",
+    "original": "Lorag has turned his back on your plight. He will not hear further pleas for some time.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.a5645643",
+    "original": "Lorag shakes his head in your mind, content to let you suffer for now.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.3ae8d622",
+    "original": "Lunge!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.c8c7c62a",
+    "original": "Magic",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.c4bd2ff7",
+    "original": "Make a bet on the combined dice held by you and %@.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.f5bf4f97",
+    "original": "Male",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.abe0ec5b",
+    "original": "Map",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.b1684373",
+    "original": "New game +%d unlocked!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.f22e0cbd",
+    "original": "No",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.2110bfa7",
+    "original": "No %@ at all!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.61e49d33",
+    "original": "No cloud spell",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.b8e83bbf",
+    "original": "No decision is permanent. Click the Rewind button at any time if you want to scroll back and try a different path.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.e092de43",
+    "original": "No save found",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.add714f7",
+    "original": "Not installed",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.a4076140",
+    "original": "Nothing found for that spell name!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.d736d92d",
+    "original": "OK",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.f38e20c8",
+    "original": "Okay",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.3e9b98f7",
+    "original": "Only %d %@!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.1f88c31b",
+    "original": "Options",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.63f74878",
+    "original": "Or continue from Part %d:",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.f35a75b9",
+    "original": "Or unlock New Game Plus:",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.7bc4c5ee",
+    "original": "Part 1: The Shamutanti Hills",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.c7dca78c",
+    "original": "Part 2: Kharé, Cityport of Traps",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.ec734c31",
+    "original": "Part 3: The Seven Serpents",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.127d7e0e",
+    "original": "Part 4: The Crown of Kings",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.dc1f9902",
+    "original": "Perfect punch-up!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.87b7929f",
+    "original": "Pounded!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.e803fffe",
+    "original": "Pray",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.94c55088",
+    "original": "Pray for Healing",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.3393fa12",
+    "original": "Pray to Lift Curses",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.999a0a4a",
+    "original": "Previous episode incomplete",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.afdee8fa",
+    "original": "Prologue",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.7707f43b",
+    "original": "Pulverise!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.ed205f5c",
+    "original": "Punch",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.e39878ab",
+    "original": "Quit",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.258320a8",
+    "original": "Quit?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.1722ea71",
+    "original": "Requires ",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.a90dd77b",
+    "original": "Requires %@",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.b59f446f",
+    "original": "Reset Game?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.b693f8f3",
+    "original": "Reset to prologue",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.28441b9b",
+    "original": "Restart",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.c1d62084",
+    "original": "Resume part %d",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.99fc717c",
+    "original": "Reveal",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.74559481",
+    "original": "Reveal dice",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.a1197b80",
+    "original": "Rewind",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.897d58eb",
+    "original": "Rewind?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.8e879df0",
+    "original": "Roll",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.c1cd34b5",
+    "original": "Roll dice",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.e9015e58",
+    "original": "Roll dice again",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.56406847",
+    "original": "Rough going...",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.04c9326e",
+    "original": "STAMINA",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.4fb84a4f",
+    "original": "Save failed",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.cc9c80e0",
+    "original": "Save to Cloud",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.19cbb757",
+    "original": "Saved game",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.a89211ad",
+    "original": "Saving this completed game to the cloud will give you a cloud save code to unlock New Game Plus in Part 1.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.7747ce30",
+    "original": "Saving this completed game to your cloud save will allow you to unlock New Game Plus.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.9b295b06",
+    "original": "Scroll left and right to review your story so far. Click the button to rewind.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.1c33c293",
+    "original": "Settings",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.aff7476a",
+    "original": "Shameful!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.4c3eb314",
+    "original": "Sideswipe!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.3f57c8a8",
+    "original": "Skilled swordplay!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.cf040709",
+    "original": "Skip cloud save?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.ee9a9ab9",
+    "original": "Slangg has heard you. You are now less skilful - and will receive no further help for some time.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.95f6d9ac",
+    "original": "Slangg is sitting back, leaving you to suffer, for now.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.b214dff9",
+    "original": "Sorcery!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.d8650ec1",
+    "original": "Sorcery! Part 1: The Shamutanti Hills",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.f60f9e3a",
+    "original": "Sorcery! Part 2: Kharé: Cityport of Traps",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.90384a21",
+    "original": "Sorcery! Part 3: The Seven Serpents",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.6e36781e",
+    "original": "Sorcery! Part 4: The Crown of Kings",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.c780a1b5",
+    "original": "Sorry, Cloud Save was not successful. Are you connected to the internet?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.dbf452c8",
+    "original": "Sorry, I couldn't find any local saved data from the previous episode.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.afcda158",
+    "original": "Sorry, Sorcery! %d doesn't have any cloud spell name saved.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.fbbfb549",
+    "original": "Sorry, Sorcery! can't find its main data file.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.b26bcdf1",
+    "original": "Sorry, Sorcery! can't run because the system was unable to create this required folder:\n\n%@",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.fmt.c5b43433",
+    "original": "Sorry, Sorcery! can't run because this required directory isn't a directory(?):\n\n%@",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.80d0d514",
+    "original": "Sorry, Sorcery! failed to find the application data folder. This is needed for storing your progress.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.7d269243",
+    "original": "Sorry, Sorcery! was unable to create a window.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.b1cfc5a2",
+    "original": "Sorry, Sorcery! was unable to create this folder to store your progress:\n\n%@",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.be9ad8e5",
+    "original": "Sorry, you can't continue from the previous episode because you haven't finished it yet.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.cbd2effc",
+    "original": "Spell is being prepared",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.115db28f",
+    "original": "Spellbook",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.88b8713e",
+    "original": "Spellcasting",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.3a1494dd",
+    "original": "Stay in a window",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.2a972b3c",
+    "original": "Story",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.f8325db8",
+    "original": "Strong slugging!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.fd8a501f",
+    "original": "Successfully retrieved %d save games.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.5765b50f",
+    "original": "Succumb!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.2de1c2ac",
+    "original": "The game is yours!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.3760e4f9",
+    "original": "The monster",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.3009cbe9",
+    "original": "The monster's",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.1a6286a3",
+    "original": "The previous chapter of Sorcery! isn't installed. Do you want to install it now?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.aac6b5d3",
+    "original": "The price of Slangg's aid is an ounce of your fighting skill.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.d9bd817b",
+    "original": "The round is yours!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.eef051de",
+    "original": "There %@ %d %@!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.dbb5993f",
+    "original": "There is a legend",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.2efc623d",
+    "original": "There is a legend...",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.205e01fa",
+    "original": "There is no aid that Courga might give you now, even if he would choose to.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.f2d3fb81",
+    "original": "There is no aid that Effe might give you now, even if she would choose to.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.789651f2",
+    "original": "There is no aid that Eilmon might give you now, even if the God chose to rise.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.a4fa46a5",
+    "original": "There is no aid that Lorag might give you now, even if he would choose to.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.a191de0e",
+    "original": "There is no aid that Slangg might give you now.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.3d072823",
+    "original": "There is no aid that Throff might give you now, even if she would choose to.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.67d0b03a",
+    "original": "There is no aid the Spirit might give you now.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.423dcb60",
+    "original": "This will take you back in time, to continue your search for the spell-lines from '%@'?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.b5d2072e",
+    "original": "Throff has heard you. You feel better.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.5b47d5d2",
+    "original": "Throff is sitting back, watching you but not aiding you.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.3f8e4b6a",
+    "original": "Throff's aid is dependable, but infrequent.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.202f0649",
+    "original": "Thrust!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.f027b6bb",
+    "original": "Thump!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.64531b63",
+    "original": "Time Rewind",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.c999efbe",
+    "original": "Toggle full screen",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.1e87a7fe",
+    "original": "Tough punishment...",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.cddc8112",
+    "original": "Try Again",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.5fca7855",
+    "original": "Unable to load Sorcery! save data from that file",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.f2b59a70",
+    "original": "Unknown...",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.e06aa0e4",
+    "original": "Upwards!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.c30f5199",
+    "original": "Use full screen",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.b2bfffc4",
+    "original": "Use local saved game",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.223b683b",
+    "original": "View items\n",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.26950d9d",
+    "original": "Welcome to Sorcery!",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.5e62a81f",
+    "original": "Within the shadow of Mampang, all decisions are permanent. You may only rewind to places outside the Citadel.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.bf0020b2",
+    "original": "Without saving to a Cloud Save, you won't be able to access New Game Plus mode. Are you sure you wish to continue?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.2c05ca50",
+    "original": "Yb'ran can do little to help, as you are not a God.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.75cdbc6e",
+    "original": "Yb'ran can lend you no aid now.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.095bfe3c",
+    "original": "Yb'ran is elsewhere, attending other worlds.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.7ba29f39",
+    "original": "You %@",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.e43a2038",
+    "original": "You are empty. No presence walks beside you. You have no Spirit, and no God.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.abbf6eef",
+    "original": "You finished with:",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.b879306c",
+    "original": "You have been granted a single story rewind.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.ab3ede11",
+    "original": "You have found ",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.779fb84e",
+    "original": "You haven't finished the previous episode yet. Do you want to resume playing it now?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.9c897698",
+    "original": "You may pray to Courga, although he may choose not to help you.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.46d04d4b",
+    "original": "You may pray to Effe, although she may choose not to help you.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.36607080",
+    "original": "You may pray to Eilmon for aid.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.ff24688c",
+    "original": "You may pray to Lorag, although he may choose not to help you.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.05a50c97",
+    "original": "You may pray to Slangg for health and well-being.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.cfd9f48d",
+    "original": "You may pray to Throff, although she may choose not to help you.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.673d9757",
+    "original": "You may pray to Yb'ran, though as God of Gods, he can offer little aid.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.1012afec",
+    "original": "You won't be able to continue this playthrough on another device. Are you sure you want to do this?",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.fmt.6af19e80",
+    "original": "Your %@ is",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.fmt.6e08c61a",
+    "original": "Your <b>%@</b> day journey is complete, covering\n",
+    "translation": "",
+    "stage": 0,
+    "context": "type=format"
+  },
+  {
+    "key": "ui.exact.ca541186",
+    "original": "Your Spirit has heard you. You will receive no further help for some time - you are on your own.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.d8134b86",
+    "original": "Your Spirit is far from you now. You must wait until they return for further aid.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.d4278bf4",
+    "original": "Your Spirit is the",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.6d1eb375",
+    "original": "Your clues have been updated",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.12b2e7a2",
+    "original": "Your decisions are permanent and cannot be rewound.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.8fe3fbdc",
+    "original": "deaths sustained",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.1b205d16",
+    "original": "gold pieces",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.f343b99e",
+    "original": "hidden spells",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.54a7216b",
+    "original": "maximum stamina",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.ebbbc70d",
+    "original": "provisions",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.3b8ccc74",
+    "original": "stamina",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.b5e2d877",
+    "original": "the <i>Sorcery!</i> adventure.",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.b1fc6b2e",
+    "original": "the monster",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  },
+  {
+    "key": "ui.exact.8377801c",
+    "original": "the monster's",
+    "translation": "",
+    "stage": 0,
+    "context": "type=exact"
+  }
+]
