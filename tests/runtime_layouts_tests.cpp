@@ -2,6 +2,11 @@
 #include "sfh/native_json.h"
 #include "test_framework.h"
 
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <memory>
+
 #include <Windows.h>
 #include <array>
 #include <filesystem>
@@ -156,7 +161,9 @@ SFH_TEST(runtime_layouts_preserves_json_string_and_number_rules) {
     SFH_REQUIRE(layout && layout->operations[1].text == "以😀");
     for (const auto& malformed : {replace_once(valid, "以%1$s击中", R"(\ud83d)"),
                                   replace_once(valid, "以%1$s击中", "\xc0\xaf"),
-                                  replace_once(valid, "\"schema_version\":2", "\"schema_version\":2,\"schema_version\":2")}) {
+                                  replace_once(valid, "\"schema_version\":2", "\"schema_version\":2,\"schema_version\":2"),
+                                  replace_once(valid, R"("layout_id":"root")",
+                                      R"("layout_id":"root","layout_\u0069d":"root")")}) {
         write_layouts(path, malformed);
         SFH_REQUIRE(sfh::load_runtime_layouts(path, registry_sha256, {}).error == sfh::RuntimeLayoutsError::malformed);
     }
@@ -499,6 +506,20 @@ SFH_TEST(runtime_layouts_composition_rejects_a_duplicate_slot_operation) {
     SFH_REQUIRE(!applied.ok());
     SFH_REQUIRE(applied.error == sfh::LayoutApplyError::invalid_layout);
     SFH_REQUIRE(applied.output.empty());
+}
+
+SFH_TEST(runtime_layouts_perf_real_file) {
+    wchar_t* value{};
+    SFH_REQUIRE(_wdupenv_s(&value, nullptr, L"SORCERY_PERF_LAYOUTS") == 0);
+    const std::unique_ptr<wchar_t, decltype(&std::free)> path(value, &std::free);
+    if (!path) return;
+    const auto start = std::chrono::steady_clock::now();
+    const auto result = sfh::load_runtime_layouts_v3(path.get(), {}, sfh::LayoutLimits{});
+    const auto elapsed = std::chrono::steady_clock::now() - start;
+    SFH_REQUIRE(result.ok());
+    std::printf("PERF runtime layouts %zu concat + %zu branch: %.3f ms\n",
+                result.value->layouts().size(), result.value->branch_flush_layouts().size(),
+                std::chrono::duration<double, std::milli>(elapsed).count());
 }
 
 SFH_TEST(runtime_layouts_profile_gate_requires_committed_zh_cn) {

@@ -7,19 +7,38 @@ and selects linear min/mag filtering for a single mip level.
 """
 import io
 import struct
-from PIL import Image
+import zlib
+from PIL import Image, ImageChops
 
 SIGNATURE = b'\xABKTX 11\xBB\r\n\x1A\n'
 PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
 HEADER = struct.Struct('<12s13I')
 
 
-def encode_rgb8_png(image, *, compress_level=9):
+def encode_rgb8_png(image, *, compress_level=6):
     if image.mode != 'RGB' or not 0 < image.width <= 4096 or not 0 < image.height <= 4096:
         raise ValueError('distance atlas must be RGB, with dimensions 1..4096')
-    buffer = io.BytesIO()
-    image.save(buffer, format='PNG', compress_level=compress_level)
-    return buffer.getvalue()
+    width, height = image.size
+    stride = width * 3
+    compressor = zlib.compressobj(compress_level)
+    # Up subtracts the preceding raw row modulo 256. The row above row 0 is zero.
+    compressed = bytearray(compressor.compress(b'\x02' + image.crop((0, 0, width, 1)).tobytes()))
+    for start in range(1, height, 128):
+        end = min(start + 128, height)
+        current = image.crop((0, start, width, end))
+        previous = image.crop((0, start - 1, width, end - 1))
+        pixels = memoryview(ImageChops.subtract_modulo(current, previous).tobytes())
+        for offset in range(0, len(pixels), stride):
+            compressed.extend(compressor.compress(b'\x02'))
+            compressed.extend(compressor.compress(pixels[offset:offset + stride]))
+    compressed.extend(compressor.flush())
+
+    def chunk(kind, data):
+        checksum = zlib.crc32(data, zlib.crc32(kind))
+        return b''.join((struct.pack('>I', len(data)), kind, data, struct.pack('>I', checksum)))
+
+    header = struct.pack('>IIBBBBB', width, height, 8, 2, 0, 0, 0)
+    return b''.join((PNG_SIGNATURE, chunk(b'IHDR', header), chunk(b'IDAT', compressed), chunk(b'IEND', b'')))
 
 
 def decode_rgb8_ktx(data):

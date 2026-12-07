@@ -3,38 +3,111 @@
 #include "sfh/native_json.h"
 #include "sfh/objc_objects.h"
 
+#include <array>
 #include <atomic>
 #include <bit>
 #include <cstdint>
 #include <cstring>
 #include <mutex>
+#include <span>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <vector>
 
 namespace sfh {
+namespace {
+
+bool valid_bmp_rule_string(std::u16string_view value, std::size_t minimum_size) noexcept {
+    if (value.size() < minimum_size || value.size() > 8) return false;
+    for (const auto codepoint : value) {
+        if (codepoint == 0 || (codepoint >= 0xd800 && codepoint <= 0xdfff)) return false;
+    }
+    return true;
+}
+
+constexpr int punctuation_index(std::uint32_t value) noexcept {
+    switch (value) {
+    case ',': return 0;
+    case 0x3001: return 1;
+    case 0xff0c: return 2;
+    case '.': return 3;
+    case 0x3002: return 4;
+    case '!': return 5;
+    case 0xff01: return 6;
+    case '?': return 7;
+    case 0xff1f: return 8;
+    case ':': return 9;
+    case 0xff1a: return 10;
+    case ';': return 11;
+    case 0xff1b: return 12;
+    default: return -1;
+    }
+}
+
+struct CompiledPunctuationTable {
+    static constexpr int alphabet_size = 13;
+    std::array<char16_t, alphabet_size * alphabet_size> pairs{};
+    std::unordered_map<char16_t, std::vector<std::size_t>> buckets;
+    bool valid{true};
+    bool pairs_only{true};
+    bool shrinking{true};
+
+    explicit CompiledPunctuationTable(const PunctuationRules& rules) {
+        for (const auto& rule : rules.replacements) {
+            if (!valid_bmp_rule_string(rule.from, 2) || !valid_bmp_rule_string(rule.to, 1) ||
+                rule.to.size() > rule.from.size()) {
+                valid = false;
+                return;
+            }
+            shrinking &= rule.to.size() < rule.from.size();
+            pairs_only &= rule.from.size() == 2 && rule.to.size() == 1 &&
+                punctuation_index(rule.from[0]) >= 0 && punctuation_index(rule.from[1]) >= 0;
+        }
+        for (std::size_t i = 0; i < rules.replacements.size(); ++i) {
+            const auto& rule = rules.replacements[i];
+            if (pairs_only) {
+                auto& value = pairs[punctuation_index(rule.from[0]) * alphabet_size +
+                                    punctuation_index(rule.from[1])];
+                if (value == 0) value = rule.to[0];
+            } else {
+                buckets[rule.from[0]].push_back(i);
+            }
+        }
+    }
+};
+
+constexpr std::array pronoun_strings{
+    "它", "它的", "他", "他的", "她", "她的", "它们", "它们的", "gender"};
+
+}
 
 struct PunctuationHookState::State {
     State(const RuntimeApi& api_value, const LocaleState* locale_state_value,
-          bool static_zh_value, Logger* logger_value, PunctuationRules rules_value) noexcept
+          bool static_zh_value, Logger* logger_value, PunctuationRules rules_value)
         : api(api_value), locale_state(locale_state_value), static_zh(static_zh_value),
-          logger(logger_value), rules(rules_value) {}
+          logger(logger_value), rules(std::move(rules_value)), table(rules) {}
 
     bool is_zh() const noexcept {
         return locale_state ? locale_state->mode() == LocaleMode::zh : static_zh;
     }
 
     RuntimeApi api;
+    ObjcObjects objects{api, ObjcObjects::Lookup::cached};
     const LocaleState* locale_state{};
     bool static_zh{};
     Logger* logger{};
     const PunctuationRules rules;
+    const CompiledPunctuationTable table;
     ObjcMethod method{};
     OriginalImpSlot original;
     ObjcMethod pronoun_method{};
     OriginalImpSlot pronoun_original;
     ObjcIvar enemy_dictionary{};
     Selector object_for_key{};
+    mutable std::array<std::atomic<ObjcId>, pronoun_strings.size()> pronouns{};
+    mutable std::atomic<ObjcMethod> dictionary_method{};
+    mutable std::atomic<ObjcClass> dictionary_class{};
     std::ptrdiff_t player_is_female_offset{-1};
     std::size_t player_is_female_size{};
     HookGate* gate{};
@@ -94,7 +167,7 @@ constexpr std::string_view combat_encoding{"@12@0:4@8"};
 
 using CombatFn = ObjcId (*)(ObjcId, Selector, ObjcId);
 
-std::atomic<std::shared_ptr<PunctuationHookState::State>> hook_state;
+HookStateSlot<PunctuationHookState::State> hook_state;
 // A captured replacement IMP can be invoked after rollback.  Retain its
 // original delegate independently of the gate so this path remains valid
 // after the gate's stack owner and the active state have gone away.
@@ -137,51 +210,76 @@ void log_fallback(PunctuationHookState::State& state, const char* reason) noexce
     }
 }
 
-bool valid_bmp_rule_string(std::u16string_view value, std::size_t minimum_size) noexcept {
-    if (value.size() < minimum_size || value.size() > 8) return false;
-    for (const auto codepoint : value) {
-        if (codepoint == 0 || (codepoint >= 0xd800 && codepoint <= 0xdfff)) return false;
-    }
-    return true;
-}
-
 bool is_cjk_ideograph(std::uint32_t value) noexcept {
     return (value >= 0x3400 && value <= 0x4dbf) ||
         (value >= 0x4e00 && value <= 0x9fff) ||
         (value >= 0xf900 && value <= 0xfaff);
 }
 
-bool repair_plain_boundaries(std::string_view input, std::string& output,
-                                    const PunctuationRules& rules,
-                                    bool apply_punctuation_rules) {
-    if (!utf8::valid_utf8(input) || input.find('\0') != std::string_view::npos || !rules.enabled ||
-        rules.max_passes == 0 || rules.max_passes > 64 ||
-        (!rules.remove_cjk_interword_spaces &&
-         (!apply_punctuation_rules || rules.replacements.empty()))) return false;
-    if (apply_punctuation_rules) {
-        for (const auto& rule : rules.replacements) {
-            if (!valid_bmp_rule_string(rule.from, 2) ||
-                !valid_bmp_rule_string(rule.to, 1) || rule.to.size() > rule.from.size()) {
-                return false;
-            }
+bool cjk_ideograph_at(std::string_view input, std::size_t index) noexcept {
+    if (input.size() - index < 3) return false;
+    const auto a = static_cast<unsigned char>(input[index]);
+    const auto b = static_cast<unsigned char>(input[index + 1]);
+    const auto c = static_cast<unsigned char>(input[index + 2]);
+    if (a < 0xe3 || a > 0xef || (b & 0xc0) != 0x80 || (c & 0xc0) != 0x80) return false;
+    return is_cjk_ideograph(((a & 0x0f) << 12) | ((b & 0x3f) << 6) | (c & 0x3f));
+}
+
+bool remove_cjk_spaces(std::string_view input, std::string& output) {
+    auto space = input.find_first_of(" \t");
+    std::size_t kept = 0;
+    std::string result;
+    while (space != std::string_view::npos) {
+        auto end = input.find_first_not_of(" \t", space);
+        if (end == std::string_view::npos) break;
+        if (space >= 3 && cjk_ideograph_at(input, space - 3) && cjk_ideograph_at(input, end)) {
+            if (kept == 0) result.reserve(input.size());
+            result.append(input.substr(kept, space - kept));
+            kept = end;
         }
+        space = input.find_first_of(" \t", end);
     }
+    if (kept == 0) return false;
+    result.append(input.substr(kept));
+    output = std::move(result);
+    return true;
+}
 
-    std::vector<std::uint32_t> characters;
-    characters.reserve(input.size());
-    std::wstring error;
-    if (!utf8::decode_utf8(input, characters, false, error)) return false;
-    const auto has_cjk_context = [&]() noexcept {
-        for (const auto value : characters) {
-            if ((value >= 0x2e80 && value <= 0x9fff) ||
-                (value >= 0xf900 && value <= 0xfaff) ||
-                (value >= 0xff00 && value <= 0xffef)) return true;
+bool repair_plain_boundaries(std::string_view input, std::string& output,
+                             const PunctuationRules& rules, const CompiledPunctuationTable& table) {
+    if (!table.valid || !rules.enabled ||
+        rules.max_passes == 0 || rules.max_passes > 64 ||
+        (!rules.remove_cjk_interword_spaces && rules.replacements.empty())) return false;
+
+    std::array<std::uint32_t, 512> stack_source;
+    std::array<std::uint32_t, 512> stack_target;
+    std::vector<std::uint32_t> heap;
+    auto source = std::span<std::uint32_t>{stack_source};
+    auto target = std::span<std::uint32_t>{stack_target};
+    if (input.size() > source.size()) {
+        heap.resize(input.size() * 2);
+        source = {heap.data(), input.size()};
+        target = {heap.data() + input.size(), input.size()};
+    }
+    std::size_t size{};
+    bool has_cjk_context{};
+    for (std::size_t i{}; i < input.size();) {
+        const auto first = static_cast<unsigned char>(input[i++]);
+        auto value = static_cast<std::uint32_t>(first);
+        if (first >= 0x80) {
+            std::size_t continuation = first < 0xe0 ? 1 : first < 0xf0 ? 2 : 3;
+            value &= 0x7f >> (continuation + 1);
+            for (; continuation != 0; --continuation) {
+                value = (value << 6) | (static_cast<unsigned char>(input[i++]) & 0x3f);
+            }
+            has_cjk_context |= (value >= 0x2e80 && value <= 0x9fff) ||
+                (value >= 0xf900 && value <= 0xfaff) || (value >= 0xff00 && value <= 0xffef);
         }
-        return false;
-    };
-    if (rules.cjk_only && !has_cjk_context()) return false;
+        source[size++] = value;
+    }
+    if (rules.cjk_only && !has_cjk_context) return false;
 
-    const auto matches = [&rules](const std::vector<std::uint32_t>& value, std::size_t index,
+    const auto matches = [&rules](std::span<const std::uint32_t> value, std::size_t index,
                                   const std::u16string& from, std::size_t& end) noexcept {
         for (std::size_t part{}; part < from.size(); ++part) {
             if (rules.ignore_spaces_between && part != 0) {
@@ -195,63 +293,87 @@ bool repair_plain_boundaries(std::string_view input, std::string& output,
     };
 
     bool changed_any{};
-    if (rules.remove_cjk_interword_spaces && characters.size() >= 3) {
-        std::vector<std::uint32_t> compacted;
-        compacted.reserve(characters.size());
-        for (std::size_t index{}; index < characters.size();) {
-            if ((characters[index] == ' ' || characters[index] == '\t') &&
-                !compacted.empty() && is_cjk_ideograph(compacted.back())) {
+    if (rules.remove_cjk_interword_spaces && size >= 3) {
+        std::size_t written{};
+        for (std::size_t index{}; index < size;) {
+            if ((source[index] == ' ' || source[index] == '\t') &&
+                written != 0 && is_cjk_ideograph(source[written - 1])) {
                 auto end = index;
-                while (end < characters.size() &&
-                       (characters[end] == ' ' || characters[end] == '\t')) ++end;
-                if (end < characters.size() && is_cjk_ideograph(characters[end])) {
+                while (end < size && (source[end] == ' ' || source[end] == '\t')) ++end;
+                if (end < size && is_cjk_ideograph(source[end])) {
                     index = end;
                     changed_any = true;
                     continue;
                 }
             }
-            compacted.push_back(characters[index++]);
+            source[written++] = source[index++];
         }
-        characters.swap(compacted);
+        size = written;
     }
 
+    const bool track_cycles = rules.repeat_until_stable && !table.shrinking;
     std::vector<std::vector<std::uint32_t>> seen;
-    seen.push_back(characters);
-    for (std::uint32_t pass{}; apply_punctuation_rules && pass < rules.max_passes; ++pass) {
-        std::vector<std::uint32_t> repaired;
-        repaired.reserve(characters.size());
+    if (track_cycles) seen.emplace_back(source.begin(), source.begin() + size);
+    for (std::uint32_t pass{}; pass < rules.max_passes; ++pass) {
+        const auto characters = source.first(size);
+        std::size_t written{};
         bool changed{};
         for (std::size_t index{}; index < characters.size();) {
             bool replaced{};
-            for (const auto& rule : rules.replacements) {
-                std::size_t end{};
-                if (!matches(characters, index, rule.from, end)) continue;
-                for (const auto value : rule.to) repaired.push_back(value);
-                index = end;
-                changed = true;
-                replaced = true;
-                break;
+            if (table.pairs_only) {
+                const auto first = punctuation_index(characters[index]);
+                if (first >= 0) {
+                    auto next = index + 1;
+                    if (rules.ignore_spaces_between) {
+                        while (next < characters.size() &&
+                               (characters[next] == ' ' || characters[next] == '\t')) ++next;
+                    }
+                    if (next < characters.size()) {
+                        const auto second = punctuation_index(characters[next]);
+                        if (second >= 0) {
+                            const auto value = table.pairs[
+                                first * CompiledPunctuationTable::alphabet_size + second];
+                            if (value != 0) {
+                                target[written++] = value;
+                                index = next + 1;
+                                replaced = true;
+                            }
+                        }
+                    }
+                }
+            } else if (characters[index] <= 0xffff) {
+                const auto bucket = table.buckets.find(static_cast<char16_t>(characters[index]));
+                if (bucket != table.buckets.end()) {
+                    for (const auto rule_index : bucket->second) {
+                        const auto& rule = rules.replacements[rule_index];
+                        std::size_t end{};
+                        if (!matches(characters, index, rule.from, end)) continue;
+                        for (const auto value : rule.to) target[written++] = value;
+                        index = end;
+                        replaced = true;
+                        break;
+                    }
+                }
             }
-            if (!replaced) repaired.push_back(characters[index++]);
+            if (replaced) changed = true;
+            else target[written++] = characters[index++];
         }
         if (!changed) break;
         changed_any = true;
-        if (!rules.repeat_until_stable) {
-            characters.swap(repaired);
-            break;
-        }
-        if (repaired == characters) return false;
+        std::swap(source, target);
+        size = written;
+        if (!rules.repeat_until_stable) break;
         for (const auto& previous : seen) {
-            if (previous == repaired) return false;
+            if (std::ranges::equal(previous, source.first(size))) return false;
         }
-        characters.swap(repaired);
-        seen.push_back(characters);
+        if (track_cycles) seen.emplace_back(source.begin(), source.begin() + size);
         if (pass + 1 == rules.max_passes) return false;
     }
 
     if (!changed_any) return false;
     output.clear();
-    for (const auto value : characters) {
+    output.reserve(input.size());
+    for (const auto value : source.first(size)) {
         if (!utf8::append_utf8(value, output)) return false;
     }
     return true;
@@ -259,15 +381,23 @@ bool repair_plain_boundaries(std::string_view input, std::string& output,
 
 bool repair_chinese_boundaries_impl(std::string_view input, std::string& output,
                                     const PunctuationRules& rules,
-                                    bool apply_punctuation_rules) {
-    if (!utf8::valid_utf8(input) || input.find('\0') != std::string_view::npos) return false;
-    if (input.find('<') == std::string_view::npos)
-        return repair_plain_boundaries(input, output, rules, apply_punctuation_rules);
+                                    const CompiledPunctuationTable* table,
+                                    bool validated = false) {
+    if (!table &&
+        (!rules.enabled || !rules.remove_cjk_interword_spaces || rules.max_passes == 0 ||
+         rules.max_passes > 64 || input.find_first_of(" \t") == std::string_view::npos)) return false;
+    if (!validated && (!utf8::valid_utf8(input) || input.find('\0') != std::string_view::npos))
+        return false;
+    const auto repair_text = [&](std::string_view text, std::string& repaired) {
+        return table ? repair_plain_boundaries(text, repaired, rules, *table)
+                                       : remove_cjk_spaces(text, repaired);
+    };
+    if (input.find('<') == std::string_view::npos) return repair_text(input, output);
     std::string result;
     bool changed = false;
     const auto append_text = [&](std::string_view text) {
         std::string repaired;
-        if (repair_plain_boundaries(text, repaired, rules, apply_punctuation_rules)) {
+        if (repair_text(text, repaired)) {
             result += repaired;
             changed = true;
         } else result += text;
@@ -298,9 +428,9 @@ bool repair_chinese_boundaries_impl(std::string_view input, std::string& output,
 }
 
 ObjcId punctuation_hook(ObjcId self, Selector command, ObjcId value) noexcept {
-    const auto active_state = hook_state.load(std::memory_order_acquire);
-    const auto state = active_state
-        ? active_state : retired_hook_state.load(std::memory_order_acquire);
+    const auto active_state = hook_state.acquire();
+    const auto retired = active_state ? nullptr : retired_hook_state.load(std::memory_order_acquire);
+    auto* const state = active_state ? active_state.get() : retired.get();
     if (!state) return nullptr;
     if (!active_state) {
         const auto original = state->original.wait();
@@ -333,7 +463,7 @@ ObjcId punctuation_hook(ObjcId self, Selector command, ObjcId value) noexcept {
     }
 
     try {
-        const ObjcObjects objects(state->api);
+        const auto& objects = state->objects;
         const auto* utf8 = objects.utf8_string(original_result);
         if (!utf8) {
             log_fallback(*state, "utf8_unavailable");
@@ -345,7 +475,7 @@ ObjcId punctuation_hook(ObjcId self, Selector command, ObjcId value) noexcept {
             return original_result;
         }
         std::string repaired;
-        if (!repair_chinese_boundaries_impl(utf8, repaired, state->rules, true)) {
+        if (!repair_chinese_boundaries_impl(utf8, repaired, state->rules, &state->table, true)) {
             return original_result;
         }
         const auto replacement = objects.string_with_utf8(repaired.c_str());
@@ -361,8 +491,23 @@ ObjcId punctuation_hook(ObjcId self, Selector command, ObjcId value) noexcept {
     }
 }
 
+ObjcId cached_pronoun_string(const PunctuationHookState::State& state, std::size_t index) {
+    auto& slot = state.pronouns[index];
+    if (const auto cached = slot.load(std::memory_order_acquire)) return cached;
+    const auto value = state.objects.string_with_utf8(pronoun_strings[index]);
+    if (!value) return nullptr;
+    if (const auto retained = state.objects.retain(value)) {
+        ObjcId existing{};
+        if (slot.compare_exchange_strong(existing, retained, std::memory_order_acq_rel))
+            return retained;
+        state.objects.release(retained);
+        return existing;
+    }
+    return value;
+}
+
 ObjcId chinese_pronoun(const PunctuationHookState::State& state, ObjcId self, ObjcId value) {
-    const ObjcObjects objects(state.api);
+    const auto& objects = state.objects;
     const auto* request_text = objects.utf8_string(value);
     if (!request_text) return nullptr;
     const std::string_view request{request_text};
@@ -372,21 +517,30 @@ ObjcId chinese_pronoun(const PunctuationHookState::State& state, ObjcId self, Ob
     std::string_view gender;
     if (const auto dictionary = state.api.object_getIvar(self, state.enemy_dictionary)) {
         const auto cls = state.api.object_getClass(dictionary);
-        const auto method = cls ? state.api.class_getInstanceMethod(cls, state.object_for_key) : nullptr;
-        if (!method || !encoding_equals(state.api.method_getTypeEncoding(method), combat_encoding)) {
-            return nullptr;
+        ObjcMethod method{};
+        if (cls && cls == state.dictionary_class.load(std::memory_order_acquire)) {
+            method = state.dictionary_method.load(std::memory_order_relaxed);
+        } else if (cls) {
+            method = state.api.class_getInstanceMethod(cls, state.object_for_key);
+            if (!method || !encoding_equals(state.api.method_getTypeEncoding(method), combat_encoding))
+                return nullptr;
+            ObjcMethod empty{};
+            if (state.dictionary_method.compare_exchange_strong(empty, method,
+                                                                 std::memory_order_relaxed)) {
+                state.dictionary_class.store(cls, std::memory_order_release);
+            }
         }
-        const auto lookup = state.api.objc_msg_lookup(dictionary, state.object_for_key);
-        const auto key = objects.string_with_utf8("gender");
+        const auto lookup = method ? state.api.method_getImplementation(method) : nullptr;
+        const auto key = cached_pronoun_string(state, pronoun_strings.size() - 1);
         if (!lookup || !key) return nullptr;
         const auto gender_value = typed_imp<CombatFn>(lookup)(dictionary, state.object_for_key, key);
         if (const auto* text = objects.utf8_string(gender_value)) gender = text;
     }
 
-    const char* pronoun = "它";
-    if (gender == "male") pronoun = "他";
-    else if (gender == "female") pronoun = "她";
-    else if (gender == "plural") pronoun = "它们";
+    std::size_t pronoun = 0;
+    if (gender == "male") pronoun = 2;
+    else if (gender == "female") pronoun = 4;
+    else if (gender == "plural") pronoun = 6;
     else if (gender == "neuterReflectPlayer" && state.player_is_female_offset >= 0 &&
              state.player_is_female_size != 0) {
         const auto* bytes = reinterpret_cast<const unsigned char*>(self);
@@ -398,18 +552,17 @@ ObjcId chinese_pronoun(const PunctuationHookState::State& state, ObjcId self, Ob
         } else {
             is_female = bytes[state.player_is_female_offset] != 0;
         }
-        pronoun = is_female ? "她" : "他";
+        pronoun = is_female ? 4 : 2;
     }
 
-    std::string replacement{pronoun};
-    if (possessive) replacement += "的";
-    return objects.string_with_utf8(replacement.c_str());
+    return cached_pronoun_string(state, pronoun + possessive);
 }
 
 ObjcId pronoun_hook(ObjcId self, Selector command, ObjcId value) noexcept {
-    const auto active_state = hook_state.load(std::memory_order_acquire);
+    const auto active_state = hook_state.acquire();
     const bool active = active_state && active_state->pronoun_method;
-    const auto state = active ? active_state : retired_hook_state.load(std::memory_order_acquire);
+    const auto retired = active ? nullptr : retired_hook_state.load(std::memory_order_acquire);
+    auto* const state = active ? active_state.get() : retired.get();
     if (!state || !state->pronoun_method) return nullptr;
     const auto delegate = [&]() noexcept -> ObjcId {
         const auto original = state->pronoun_original.wait();
@@ -481,8 +634,9 @@ void prepare_pronoun(PunctuationHookState::State& state, RuntimeBridge& bridge, 
 bool repair_chinese_boundaries_utf8(
     std::string_view input, std::string& output, const PunctuationRules& rules,
     bool apply_punctuation_rules) {
-    return repair_chinese_boundaries_impl(
-        input, output, rules, apply_punctuation_rules);
+    if (!apply_punctuation_rules) return repair_chinese_boundaries_impl(input, output, rules, nullptr);
+    const CompiledPunctuationTable table(rules);
+    return repair_chinese_boundaries_impl(input, output, rules, &table);
 }
 
 PunctuationHookState::PunctuationHookState(const RuntimeApi& api, bool enabled,
@@ -535,8 +689,7 @@ bool PunctuationHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexce
         state_->method = target_method;
         state_->gate = &gate;
         prepare_pronoun(*state_, bridge, target_class);
-        std::shared_ptr<State> expected;
-        if (!hook_state.compare_exchange_strong(expected, state_, std::memory_order_acq_rel)) {
+        if (!hook_state.install(state_)) {
             log_unavailable(*state_, "already_installed");
             return false;
         }
@@ -544,8 +697,7 @@ bool PunctuationHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexce
         state_->prepared = true;
         return true;
     } catch (...) {
-        auto installed = state_;
-        hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+        hook_state.clear(state_.get());
         log_unavailable(*state_, "exception");
         return false;
     }
@@ -599,8 +751,12 @@ void PunctuationHookState::retire_after_rollback() noexcept {
                                   "combat zh punctuation cleanup repairs=%u",
                                   static_cast<unsigned>(repairs));
         }
-        auto installed = state_;
-        hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+        if (hook_state.clear(state_.get())) {
+            for (auto& pronoun : state_->pronouns) {
+                if (const auto retained = pronoun.exchange(nullptr, std::memory_order_acq_rel))
+                    state_->objects.release(retained);
+            }
+        }
     } catch (...) {
     }
 }

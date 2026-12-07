@@ -11,7 +11,6 @@
 #include <cstdarg>
 #include <cstdint>
 #include <fstream>
-#include <iterator>
 #include <mutex>
 #include <set>
 #include <unordered_map>
@@ -35,34 +34,53 @@ struct TextHash {
 };
 
 struct Dictionary {
-    std::unordered_map<std::string, std::string, TextHash, std::equal_to<>> entries;
+    struct Entry {
+        explicit Entry(std::string_view translation) : text(translation) {}
+        std::string text;
+        mutable std::atomic<ObjcId> retained{};
+    };
+    std::unordered_map<std::string, Entry, TextHash, std::equal_to<>> entries;
     std::size_t max_length{};
+    std::uint64_t lengths{};
 
     bool load(const native_json::JsonValue* table) {
         using Kind = native_json::JsonValue::Kind;
         if (!table || table->kind != Kind::object) return false;
+        entries.reserve(table->object_value.size());
         for (const auto& [source, value] : table->object_value) {
             if (source.empty() || source.find('\0') != std::string::npos ||
                 value.kind != Kind::string || value.string_value.empty() ||
                 value.string_value.find('\0') != std::string::npos) {
                 return false;
             }
-            entries.emplace(source, value.string_value);
+            entries.try_emplace(source, value.string_value);
             max_length = (std::max)(max_length, source.size());
+            lengths |= std::uint64_t{1} << (source.size() % 64);
         }
         return true;
     }
 };
 
+struct ConstantStringEntry {
+    std::atomic<ObjcId> key{};
+    ObjcId result{};
+};
+
 }
 
 struct UiTextHookState::State {
+    explicit State(const RuntimeApi& runtime) noexcept : api(runtime) {}
     RuntimeApi api;
+    ObjcObjects objects{api, ObjcObjects::Lookup::cached};
     const LocaleState* locale_state{};
     HookGate* gate{};
     Dictionary exact;
     Dictionary formats;
+    ObjcClass constant_string_class{};
+    std::array<ConstantStringEntry, 256> exact_constants{};
+    std::array<ConstantStringEntry, 256> format_constants{};
     std::filesystem::path capture_path;
+    std::ofstream capture_output;
     std::set<std::string, std::less<>> captured;
     std::size_t capture_count{};
     std::mutex capture_mutex;
@@ -74,7 +92,8 @@ struct UiTextHookState::State {
 
 namespace {
 
-std::atomic<std::shared_ptr<UiTextHookState::State>> installed;
+HookStateSlot<UiTextHookState::State> installed;
+std::mutex install_mutex;
 // Keep a retired callback state alive so a captured replacement IMP can
 // forward to its original implementation after rollback.
 std::atomic<std::shared_ptr<UiTextHookState::State>> retired_installed;
@@ -89,7 +108,8 @@ void capture_miss(UiTextHookState::State& state, std::string_view text) {
     }
     std::lock_guard lock{state.capture_mutex};
     if (state.capture_count >= capture_limit || state.captured.contains(text)) return;
-    std::ofstream output(state.capture_path, std::ios::app);
+    auto& output = state.capture_output;
+    if (!output.is_open()) output.open(state.capture_path, std::ios::app);
     if (output << text << '\n' && output.flush()) {
         state.captured.emplace(text);
         ++state.capture_count;
@@ -108,26 +128,69 @@ ObjcId translated(UiTextHookState::State& state, ObjcId input, bool is_format,
                                : dictionary.max_length;
     if (limit == 0) return input;
 
+    ConstantStringEntry* cached{};
+    if (state.constant_string_class &&
+        state.api.object_getClass(input) == state.constant_string_class) {
+        const auto index = (reinterpret_cast<std::uintptr_t>(input) >> 2) & 255;
+        cached = &(is_format ? state.format_constants : state.exact_constants)[index];
+        if (cached->key.load(std::memory_order_acquire) == input) {
+            return cached->result ? cached->result : input;
+        }
+    }
+    const auto remember = [&](ObjcId result) {
+        if (!cached) return;
+        ObjcId empty{};
+        const auto writing = reinterpret_cast<ObjcId>(cached);
+        if (cached->key.compare_exchange_strong(empty, writing, std::memory_order_relaxed)) {
+            cached->result = result;
+            cached->key.store(input, std::memory_order_release);
+        }
+    };
     struct TranslationScope {
         TranslationScope() noexcept { translating = true; }
         ~TranslationScope() { translating = false; }
     } scope;
     try {
-        const ObjcObjects objects(state.api);
+        const auto& objects = state.objects;
         const auto* chars = objects.utf8_string(input);
-        if (!chars || !*chars || static_cast<unsigned char>(*chars) > 0x7f) return input;
+        if (!chars) return input;
+        if (!*chars || static_cast<unsigned char>(*chars) > 0x7f) {
+            remember(nullptr);
+            return input;
+        }
         std::size_t length = 1;
         while (length <= limit && chars[length]) ++length;
-        if (length > limit) return input;
+        if (length > limit) {
+            remember(nullptr);
+            return input;
+        }
 
         const std::string_view text(chars, length);
-        if (length <= dictionary.max_length) {
+        if (length <= dictionary.max_length && (dictionary.lengths >> (length % 64) & 1)) {
             if (const auto entry = dictionary.entries.find(text); entry != dictionary.entries.end()) {
-                const auto replacement = objects.string_with_utf8(entry->second.c_str());
+                auto& cached_value = entry->second.retained;
+                if (const auto retained = cached_value.load(std::memory_order_acquire)) {
+                    remember(retained);
+                    return retained;
+                }
+                const auto replacement = objects.string_with_utf8(entry->second.text.c_str());
+                if (replacement) {
+                    if (auto retained = objects.retain(replacement)) {
+                        ObjcId existing{};
+                        if (!cached_value.compare_exchange_strong(existing, retained,
+                                                                   std::memory_order_acq_rel)) {
+                            objects.release(retained);
+                            retained = existing;
+                        }
+                        remember(retained);
+                        return retained;
+                    }
+                }
                 return replacement ? replacement : input;
             }
         }
         if (capture) capture_miss(state, text);
+        else remember(nullptr);
     } catch (...) {
     }
     return input;
@@ -139,9 +202,9 @@ using ButtonFn = void (*)(ObjcId, Selector, ObjcId, std::int32_t);
 
 ObjcId format_hook(ObjcId self, Selector command, ObjcId text, ObjcId locale,
                    std::va_list arguments) noexcept {
-    const auto active_state = installed.load(std::memory_order_acquire);
-    const auto state = active_state
-        ? active_state : retired_installed.load(std::memory_order_acquire);
+    const auto active_state = installed.acquire();
+    const auto retired = active_state ? nullptr : retired_installed.load(std::memory_order_acquire);
+    auto* const state = active_state ? active_state.get() : retired.get();
     if (!state) return nullptr;
     if (!active_state) {
         const auto original = std::bit_cast<FormatFn>(state->originals[format].wait());
@@ -155,9 +218,9 @@ ObjcId format_hook(ObjcId self, Selector command, ObjcId text, ObjcId locale,
 
 template <Target target>
 void setter_hook(ObjcId self, Selector command, ObjcId text) noexcept {
-    const auto active_state = installed.load(std::memory_order_acquire);
-    const auto state = active_state
-        ? active_state : retired_installed.load(std::memory_order_acquire);
+    const auto active_state = installed.acquire();
+    const auto retired = active_state ? nullptr : retired_installed.load(std::memory_order_acquire);
+    auto* const state = active_state ? active_state.get() : retired.get();
     if (!state) return;
     if (!active_state) {
         const auto original = std::bit_cast<SetterFn>(state->originals[target].wait());
@@ -171,9 +234,9 @@ void setter_hook(ObjcId self, Selector command, ObjcId text) noexcept {
 }
 
 void button_hook(ObjcId self, Selector command, ObjcId text, std::int32_t control_state) noexcept {
-    const auto active_state = installed.load(std::memory_order_acquire);
-    const auto state = active_state
-        ? active_state : retired_installed.load(std::memory_order_acquire);
+    const auto active_state = installed.acquire();
+    const auto retired = active_state ? nullptr : retired_installed.load(std::memory_order_acquire);
+    auto* const state = active_state ? active_state.get() : retired.get();
     if (!state) return;
     if (!active_state) {
         const auto original = std::bit_cast<ButtonFn>(state->originals[button].wait());
@@ -192,11 +255,14 @@ UiTextHookState::UiTextHookState(const RuntimeApi& api, const std::filesystem::p
                                  bool capture, const LocaleState* locale_state) {
     Dictionary exact;
     Dictionary formats;
-    std::ifstream input(dll_directory / L"localization" / L"ui-strings.json", std::ios::binary);
-    if (input) {
-        const std::string text{std::istreambuf_iterator<char>{input}, {}};
+    std::ifstream input(dll_directory / L"localization" / L"ui-strings.json",
+                        std::ios::binary | std::ios::ate);
+    if (const auto length = input.tellg(); length >= 0) {
+        std::string text(static_cast<std::size_t>(length), '\0');
+        input.seekg(0);
         std::wstring error;
-        const auto json = native_json::parse_json(text, error);
+        const auto json = input.read(text.data(), static_cast<std::streamsize>(text.size()))
+            ? native_json::parse_json(text, error) : std::nullopt;
         const auto* schema = json ? json->member("schema") : nullptr;
         if (!schema || schema->kind != native_json::JsonValue::Kind::string ||
             schema->string_value != "sorcery-ui-strings/v1" ||
@@ -206,8 +272,7 @@ UiTextHookState::UiTextHookState(const RuntimeApi& api, const std::filesystem::p
         }
     }
     if (!capture && exact.entries.empty() && formats.entries.empty()) return;
-    state_ = std::make_shared<State>();
-    state_->api = api;
+    state_ = std::make_shared<State>(api);
     state_->locale_state = locale_state;
     state_->exact = std::move(exact);
     state_->formats = std::move(formats);
@@ -223,6 +288,7 @@ UiTextHookState::UiTextHookState(const RuntimeApi& api, const std::filesystem::p
 }
 
 bool UiTextHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
+    std::lock_guard lock{install_mutex};
     if (!state_ || state_->gate || !state_->api.method_getTypeEncoding) return false;
     const auto find = [&](const char* owner, const char* name, std::string_view encoding) {
         const auto method = bridge.instance_method(owner, bridge.selector(name));
@@ -246,10 +312,12 @@ bool UiTextHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
     if (std::none_of(state_->methods.begin(), state_->methods.end(),
                      [](ObjcMethod method) { return method != nullptr; })) return false;
     state_->gate = &gate;
-    std::shared_ptr<State> empty;
-    if (!installed.compare_exchange_strong(empty, state_, std::memory_order_acq_rel)) {
+    if (!installed.install(state_)) {
         state_->gate = nullptr;
         return false;
+    }
+    if (state_->api.object_getClass && state_->api.objc_getClass) {
+        state_->constant_string_class = state_->api.objc_getClass("NXConstantString");
     }
     return true;
 }
@@ -277,12 +345,19 @@ bool UiTextHookState::stage(HookTransaction& transaction) noexcept {
 }
 
 void UiTextHookState::retire_after_rollback() noexcept {
+    std::lock_guard lock{install_mutex};
     if (!state_) return;
     state_->active.store(false, std::memory_order_release);
-    auto expected = state_;
-    if (installed.load(std::memory_order_acquire) == state_) {
+    if (installed.holds(state_.get())) {
         retired_installed.store(state_, std::memory_order_release);
-        installed.compare_exchange_strong(expected, nullptr, std::memory_order_acq_rel);
+        installed.clear(state_.get());
+        for (auto* dictionary : {&state_->exact, &state_->formats}) {
+            for (auto& [source, entry] : dictionary->entries) {
+                if (const auto retained = entry.retained.exchange(nullptr, std::memory_order_acq_rel))
+                    state_->objects.release(retained);
+            }
+        }
+        state_->capture_output.close();
     }
 }
 }

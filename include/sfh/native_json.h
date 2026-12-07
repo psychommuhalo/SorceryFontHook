@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <functional>
 #include <initializer_list>
 #include <optional>
 #include <string>
@@ -68,6 +69,39 @@ struct JsonValue {
 std::optional<JsonValue> parse_json(std::string_view text, std::wstring& error);
 std::optional<JsonValue> parse_json(std::string_view text, std::wstring& error,
                                     std::size_t max_depth, std::size_t max_string_bytes);
+struct JsonRecord {
+    JsonValue::Kind kind{};
+    std::string_view key;
+    std::string_view text;
+    std::size_t span{1};
+    std::size_t count{};
+
+    struct Children {
+        struct Iterator {
+            const JsonRecord* record;
+            const JsonRecord& operator*() const noexcept { return *record; }
+            void operator++() noexcept { record += record->span; }
+            bool operator==(const Iterator&) const noexcept = default;
+        };
+        const JsonRecord* parent;
+        Iterator begin() const noexcept { return {parent + 1}; }
+        Iterator end() const noexcept { return {parent + parent->span}; }
+        std::size_t size() const noexcept { return parent->count; }
+        bool empty() const noexcept { return size() == 0; }
+    };
+
+    Children children() const noexcept { return {this}; }
+};
+
+std::optional<JsonValue> parse_json_streaming_array(
+    std::string_view text, std::wstring& error, std::size_t max_depth,
+    std::size_t max_string_bytes, std::string_view member,
+    const std::function<void(const JsonValue&)>& consume);
+// Records are valid during the callback. The streamed array is empty in the root.
+std::optional<JsonValue> parse_json_streaming_records(
+    std::string_view text, std::wstring& error, std::size_t max_depth,
+    std::size_t max_string_bytes, std::string_view member,
+    const std::function<void(const JsonRecord&)>& consume);
 void append_json_string(std::string_view value, std::string& output);
 void serialize_json(const JsonValue& value, std::string& output);
 std::string serialize_json(const JsonValue& value);

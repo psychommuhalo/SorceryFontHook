@@ -5,9 +5,12 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
 import platform
+from concurrent.futures import ProcessPoolExecutor
 from contextlib import ExitStack
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from types import MappingProxyType
 from typing import Callable, Iterable, Mapping
@@ -17,7 +20,7 @@ import fontTools
 from PIL import Image
 
 from .density import build_density_plan
-from .format_profiles import GeneratedFont
+from .format_profiles import GeneratedFont, detect_profile
 from .model import ProfileConfig
 from .packer import pack_glyphs
 from .preview import build_preview
@@ -502,6 +505,36 @@ def convert_profiles(
             artifact for conversion in prepared for artifact in conversion.deployment_artifacts
         )
     return tuple(conversion.result for conversion in prepared)
+
+
+def _prepare_bitmap_pair(config: ProfileConfig):
+    with ExitStack() as sources:
+        prepared = _prepare_profile(config, config.directory, None, None, {}, sources)
+    _rehash_inputs((prepared,))
+    font, atlas = prepared.generated_artifacts[:2]
+    return (font.data, atlas.data, prepared.result.atlas_width, prepared.result.atlas_height)
+
+
+def build_bitmap_artifacts(configs, destination: Path, progress):
+    workers = min(len(configs), os.cpu_count() or 1, 4)
+    artifacts = []
+    with ExitStack() as stack:
+        if workers == 1:
+            results = map(_prepare_bitmap_pair, configs)
+        else:
+            pool = stack.enter_context(ProcessPoolExecutor(max_workers=workers))
+            results = pool.map(_prepare_bitmap_pair, configs)
+        for index, config in enumerate(configs):
+            progress(index)
+            font, atlas, width, height = next(results)
+            encoding = detect_profile(font, config.format_name)
+            artifacts.extend((
+                PublicationArtifact(destination / f"{config.output_name}.font", font,
+                                    partial(encoding.validate_font, atlas_width=width, atlas_height=height)),
+                PublicationArtifact(destination / f"{config.output_name}.ktx", atlas,
+                                    partial(_validate_png, size=(width, height))),
+            ))
+    return artifacts
 
 
 def convert_profile(

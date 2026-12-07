@@ -12,7 +12,7 @@
 #include <filesystem>
 #include <limits>
 #include <memory>
-#include <set>
+#include <unordered_set>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -149,25 +149,44 @@ bool write_all(HANDLE file, const void* source, std::size_t size) {
     return true;
 }
 
-bool current_position(HANDLE file, std::uint64_t& position) {
-    LARGE_INTEGER zero{};
-    LARGE_INTEGER result{};
-    if (!SetFilePointerEx(file, zero, &result, FILE_CURRENT) || result.QuadPart < 0) {
-        return false;
-    }
-    position = static_cast<std::uint64_t>(result.QuadPart);
-    return true;
+std::uint64_t align_16(std::uint64_t position) noexcept {
+    return (position + 15U) & ~std::uint64_t{15};
 }
 
-bool align_16(HANDLE file) {
-    std::uint64_t position = 0;
-    if (!current_position(file, position)) {
-        return false;
+struct ArchiveWriter {
+    HANDLE file;
+    Sha256Stream hash;
+    std::unique_ptr<std::byte[]> buffer = std::make_unique_for_overwrite<std::byte[]>(4U * copy_buffer_size);
+    std::size_t used{};
+    std::uint64_t position{};
+
+    explicit ArchiveWriter(HANDLE output) : file(output) {}
+
+    bool flush() {
+        if (!hash.add({buffer.get(), used}) || !write_all(file, buffer.get(), used)) return false;
+        used = 0;
+        return true;
     }
-    const auto padding = static_cast<std::size_t>((16U - position % 16U) % 16U);
-    const std::array<std::byte, 16> zeroes{};
-    return write_all(file, zeroes.data(), padding);
-}
+
+    bool append(const void* bytes, std::size_t size) {
+        const auto* source = static_cast<const std::byte*>(bytes);
+        while (size) {
+            const auto count = (std::min)(size, 4U * copy_buffer_size - used);
+            std::memcpy(buffer.get() + used, source, count);
+            used += count;
+            position += count;
+            source += count;
+            size -= count;
+            if (used == 4U * copy_buffer_size && !flush()) return false;
+        }
+        return true;
+    }
+
+    bool align() {
+        const std::array<std::byte, 16> zeroes{};
+        return append(zeroes.data(), static_cast<std::size_t>(align_16(position) - position));
+    }
+};
 
 bool is_safe_name(const std::string& name) {
     if (name.empty() || name.size() > maximum_name_size || name.front() == '/' ||
@@ -243,22 +262,20 @@ bool parse_archive(HANDLE file, ParsedArchive& parsed, std::wstring& error) {
     parsed.entries.reserve(entry_count);
     std::vector<Range> occupied;
     occupied.reserve(static_cast<std::size_t>(entry_count) * 2U);
-    std::set<std::string> names;
-    std::array<std::byte, table_stride> record_bytes{};
+    std::unordered_set<std::string_view> names;
+    names.reserve(entry_count);
+    std::vector<std::byte> table(static_cast<std::size_t>(entry_count) * table_stride);
+    if (!read_exact(file, parsed.table_offset, table.data(), table.size())) {
+        error = L"OBB table is truncated";
+        return false;
+    }
+    std::uint32_t names_begin = parsed.table_offset;
+    std::uint32_t names_end = 0;
     for (std::uint32_t index = 0; index < entry_count; ++index) {
-        const std::uint64_t record_offset =
-            static_cast<std::uint64_t>(parsed.table_offset) +
-            static_cast<std::uint64_t>(index) * table_stride;
-        if (!read_exact(file, record_offset, record_bytes.data(), record_bytes.size())) {
-            error = L"OBB table is truncated";
-            return false;
-        }
+        const auto* bytes = table.data() + static_cast<std::size_t>(index) * table_stride;
         DiskRecord record{
-            read_u32(record_bytes.data()),
-            read_u32(record_bytes.data() + 4),
-            read_u32(record_bytes.data() + 8),
-            read_u32(record_bytes.data() + 12),
-            read_u32(record_bytes.data() + 16),
+            read_u32(bytes), read_u32(bytes + 4), read_u32(bytes + 8),
+            read_u32(bytes + 12), read_u32(bytes + 16),
         };
         if (record.name_size == 0 || record.name_size > maximum_name_size) {
             error = L"OBB entry name size is invalid";
@@ -271,24 +288,13 @@ bool parse_archive(HANDLE file, ParsedArchive& parsed, std::wstring& error) {
             error = L"OBB entry range is out of bounds";
             return false;
         }
-        std::string name(record.name_size, '\0');
-        if (!read_exact(file, record.name_offset, name.data(), name.size())) {
-            error = L"OBB entry name is truncated";
-            return false;
-        }
-        if (!is_safe_name(name)) {
-            error = L"OBB entry name is invalid or unsafe";
-            return false;
-        }
-        if (!names.insert(name).second) {
-            error = L"OBB contains duplicate entry names";
-            return false;
-        }
+        names_begin = (std::min)(names_begin, record.name_offset);
+        names_end = (std::max)(names_end, static_cast<std::uint32_t>(name_range.end));
         occupied.push_back(name_range);
         if (record.packed_size != 0) {
             occupied.push_back(data_range);
         }
-        parsed.entries.push_back({std::move(name), record.name_offset, record.name_size,
+        parsed.entries.push_back({{}, record.name_offset, record.name_size,
                                   record.data_offset, record.packed_size, record.original_size});
     }
     std::sort(occupied.begin(), occupied.end(), [](const Range& left, const Range& right) {
@@ -297,6 +303,33 @@ bool parse_archive(HANDLE file, ParsedArchive& parsed, std::wstring& error) {
     for (std::size_t index = 1; index < occupied.size(); ++index) {
         if (occupied[index].begin < occupied[index - 1].end) {
             error = L"OBB entry name or data ranges overlap";
+            return false;
+        }
+    }
+    std::vector<char> name_bytes;
+    if (names_end > names_begin && names_end - names_begin <= 4U * 1024U * 1024U) {
+        name_bytes.resize(names_end - names_begin);
+        if (!read_exact(file, names_begin, name_bytes.data(), name_bytes.size())) {
+            error = L"OBB name region is truncated";
+            return false;
+        }
+    }
+    for (auto& entry : parsed.entries) {
+        if (!name_bytes.empty()) {
+            entry.name.assign(name_bytes.data() + (entry.name_offset - names_begin), entry.name_size);
+        } else {
+            entry.name.resize(entry.name_size);
+            if (!read_exact(file, entry.name_offset, entry.name.data(), entry.name.size())) {
+                error = L"OBB entry name is truncated";
+                return false;
+            }
+        }
+        if (!is_safe_name(entry.name)) {
+            error = L"OBB entry name is invalid or unsafe";
+            return false;
+        }
+        if (!names.insert(entry.name).second) {
+            error = L"OBB contains duplicate entry names";
             return false;
         }
     }
@@ -410,7 +443,7 @@ bool validate_replacements(const ParsedArchive& source, const std::wstring& zlib
     return true;
 }
 
-bool copy_range(HANDLE source, HANDLE destination, std::uint32_t offset, std::uint32_t size,
+bool copy_range(HANDLE source, ArchiveWriter& destination, std::uint32_t offset, std::uint32_t size,
                 std::vector<std::byte>& buffer) {
     if (!seek(source, offset)) {
         return false;
@@ -420,7 +453,7 @@ bool copy_range(HANDLE source, HANDLE destination, std::uint32_t offset, std::ui
         const DWORD requested = static_cast<DWORD>((std::min<std::size_t>)(remaining, buffer.size()));
         DWORD read = 0;
         if (!ReadFile(source, buffer.data(), requested, &read, nullptr) || read != requested ||
-            !write_all(destination, buffer.data(), read)) {
+            !destination.append(buffer.data(), read)) {
             return false;
         }
         remaining -= read;
@@ -470,14 +503,14 @@ bool compare_range_to_bytes(HANDLE file, std::uint32_t offset,
     return true;
 }
 
-bool write_record(HANDLE file, const ObbEntry& entry) {
+bool write_record(ArchiveWriter& writer, const ObbEntry& entry) {
     std::array<std::byte, table_stride> bytes{};
     store_u32(bytes.data(), entry.name_offset);
     store_u32(bytes.data() + 4, entry.name_size);
     store_u32(bytes.data() + 8, entry.data_offset);
     store_u32(bytes.data() + 12, entry.packed_size);
     store_u32(bytes.data() + 16, entry.original_size);
-    return write_all(file, bytes.data(), bytes.size());
+    return writer.append(bytes.data(), bytes.size());
 }
 
 }
@@ -529,85 +562,90 @@ ObbResult rebuild_obb(const std::wstring& source, const std::wstring& staged_out
                 DeleteFileW(staged_output.c_str());
             }
         };
-        std::array<std::byte, header_size> header{};
-        constexpr std::array<char, 8> magic{'A', 'P', '_', 'P', 'a', 'c', 'k', '!'};
-        std::memcpy(header.data(), magic.data(), magic.size());
-        if (!write_all(output.get(), header.data(), header.size())) {
-            remove_partial();
-            return failure(L"Cannot write staged OBB header");
-        }
         std::vector<ObbEntry> rebuilt_entries = parsed.entries;
-        std::vector<std::byte> buffer(copy_buffer_size);
+        std::uint64_t position = header_size;
+        constexpr auto max_offset = (std::numeric_limits<std::uint32_t>::max)();
         for (auto& entry : rebuilt_entries) {
-            std::uint64_t position = 0;
-            if (!current_position(output.get(), position) ||
-                position > (std::numeric_limits<std::uint32_t>::max)()) {
+            if (position > max_offset) {
                 remove_partial();
                 return failure(L"Staged OBB data offset exceeds the archive format");
             }
             entry.data_offset = static_cast<std::uint32_t>(position);
             const auto replacement = replacement_by_name.find(entry.name);
-            if (replacement == replacement_by_name.end()) {
-                if (!copy_range(input.get(), output.get(),
-                                parsed.entries[&entry - rebuilt_entries.data()].data_offset,
-                                entry.packed_size, buffer)) {
-                    remove_partial();
-                    return failure(L"Cannot stream an untouched OBB payload");
-                }
-            } else {
+            if (replacement != replacement_by_name.end()) {
                 const auto& value = *replacement->second;
                 entry.packed_size = static_cast<std::uint32_t>(value.packed_bytes.size());
                 entry.original_size = value.decoded_size;
-                if (!write_all(output.get(), value.packed_bytes.data(), value.packed_bytes.size())) {
-                    remove_partial();
-                    return failure(L"Cannot write a replacement OBB payload");
-                }
             }
-            if (!align_16(output.get())) {
-                remove_partial();
-                return failure(L"Cannot align a staged OBB payload");
-            }
+            position = align_16(position + entry.packed_size);
         }
         for (auto& entry : rebuilt_entries) {
-            std::uint64_t position = 0;
-            if (!current_position(output.get(), position) ||
-                position > (std::numeric_limits<std::uint32_t>::max)()) {
+            if (position > max_offset) {
                 remove_partial();
                 return failure(L"Staged OBB name offset exceeds the archive format");
             }
             entry.name_offset = static_cast<std::uint32_t>(position);
             entry.name_size = static_cast<std::uint32_t>(entry.name.size());
-            if (!write_all(output.get(), entry.name.data(), entry.name.size())) {
+            position += entry.name_size;
+        }
+        const auto table_offset = align_16(position);
+        const auto final_size = table_offset + static_cast<std::uint64_t>(rebuilt_entries.size()) * table_stride;
+        if (final_size > max_offset) {
+            remove_partial();
+            return failure(L"Staged OBB size exceeds the archive format");
+        }
+        std::array<std::byte, header_size> header{};
+        std::memcpy(header.data(), "AP_Pack!", 8);
+        store_u32(header.data() + 8, static_cast<std::uint32_t>(final_size));
+        store_u32(header.data() + 12, static_cast<std::uint32_t>(table_offset));
+        ArchiveWriter writer(output.get());
+        if (!writer.hash.start() || !writer.append(header.data(), header.size())) {
+            remove_partial();
+            return failure(L"Cannot write staged OBB header");
+        }
+        std::vector<std::byte> buffer(copy_buffer_size);
+        for (std::size_t i = 0; i < rebuilt_entries.size();) {
+            const auto& entry = rebuilt_entries[i];
+            const auto replacement = replacement_by_name.find(entry.name);
+            if (replacement != replacement_by_name.end()) {
+                const auto& bytes = replacement->second->packed_bytes;
+                if (!writer.append(bytes.data(), bytes.size()) || !writer.align()) {
+                    remove_partial();
+                    return failure(L"Cannot write a replacement OBB payload");
+                }
+                ++i;
+                continue;
+            }
+            const auto input_begin = parsed.entries[i].data_offset;
+            auto length = entry.packed_size;
+            auto next = i + 1;
+            while (next < rebuilt_entries.size() &&
+                   rebuilt_entries[next].data_offset == entry.data_offset + static_cast<std::uint64_t>(length) &&
+                   parsed.entries[next].data_offset == input_begin + static_cast<std::uint64_t>(length) &&
+                   !replacement_by_name.contains(rebuilt_entries[next].name)) {
+                length += rebuilt_entries[next].packed_size;
+                ++next;
+            }
+            if (!copy_range(input.get(), writer, input_begin, length, buffer) || !writer.align()) {
+                remove_partial();
+                return failure(L"Cannot stream an untouched OBB payload");
+            }
+            i = next;
+        }
+        for (const auto& entry : rebuilt_entries) {
+            if (!writer.append(entry.name.data(), entry.name.size())) {
                 remove_partial();
                 return failure(L"Cannot write staged OBB entry names");
             }
         }
-        if (!align_16(output.get())) {
+        if (!writer.align() || !std::ranges::all_of(rebuilt_entries, [&](const auto& entry) {
+                return write_record(writer, entry);
+            })) {
             remove_partial();
-            return failure(L"Cannot align the staged OBB table");
+            return failure(L"Cannot write the staged OBB table");
         }
-        std::uint64_t table_offset = 0;
-        if (!current_position(output.get(), table_offset) ||
-            table_offset > (std::numeric_limits<std::uint32_t>::max)()) {
-            remove_partial();
-            return failure(L"Staged OBB table offset exceeds the archive format");
-        }
-        for (const auto& entry : rebuilt_entries) {
-            if (!write_record(output.get(), entry)) {
-                remove_partial();
-                return failure(L"Cannot write the staged OBB table");
-            }
-        }
-        std::uint64_t final_size = 0;
-        if (!current_position(output.get(), final_size) ||
-            final_size > (std::numeric_limits<std::uint32_t>::max)()) {
-            remove_partial();
-            return failure(L"Staged OBB size exceeds the archive format");
-        }
-        store_u32(header.data() + 8, static_cast<std::uint32_t>(final_size));
-        store_u32(header.data() + 12, static_cast<std::uint32_t>(table_offset));
-        if (!seek(output.get(), 0) || !write_all(output.get(), header.data(), header.size()) ||
-            !FlushFileBuffers(output.get())) {
+        Sha256 output_hash{};
+        if (!writer.flush() || !writer.hash.finish(output_hash) || !FlushFileBuffers(output.get())) {
             remove_partial();
             return failure(L"Cannot finalize and flush the staged OBB");
         }
@@ -620,6 +658,8 @@ ObbResult rebuild_obb(const std::wstring& source, const std::wstring& staged_out
             DeleteFileW(staged_output.c_str());
             return result;
         }
+        result.output_size = final_size;
+        result.output_hash = output_hash;
         return result;
     } catch (...) {
         if (staged_created) {

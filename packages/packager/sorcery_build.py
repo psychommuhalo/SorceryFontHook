@@ -14,6 +14,7 @@ import sys
 import tempfile
 import time
 import uuid
+from collections import defaultdict
 from datetime import datetime
 from pathlib import Path, PurePosixPath
 from types import SimpleNamespace
@@ -26,6 +27,7 @@ from packages.packager.build_contracts import (
     canonical_json_bytes,
     load_font_build_config,
     load_localization_build_config,
+    safe_relative,
     sha256_tree,
 )
 from packages.packager.incremental_tasks import (
@@ -542,6 +544,8 @@ def _export_registry_document(
     source_root: Path,
     document_id: str,
     output_root: Path,
+    *,
+    document_inputs=None,
 ) -> None:
     """Render one registry document without scanning or rebuilding sibling members."""
 
@@ -555,19 +559,20 @@ def _export_registry_document(
     from packages.packager.story_io import Change, join_story, split_story
     from packages.packager.core import _parse_json_bytes
     from packages.packager.fixed_template_projection import project_fixed_templates
-    snapshot = project_fixed_templates(snapshot, registry)
+    if document_inputs is None:
+        snapshot = project_fixed_templates(snapshot, registry)
+        rows = {row.exact_identity: row for row in snapshot.rows}
+        entries = [
+            entry for category in (registry["entries"], registry.get("template_owned", []))
+            for entry in category if entry.get("document") == document_id
+        ]
+    else:
+        rows, entries = document_inputs
 
     documents = {item["id"]: item for item in registry["documents"]}
     containers = {item["id"]: item for item in registry["containers"]}
     document = documents[document_id]
     container = containers[document["container"]]
-    rows = {row.exact_identity: row for row in snapshot.rows}
-    entries = [
-        entry
-        for category in (registry["entries"], registry.get("template_owned", []))
-        for entry in category
-        if entry.get("document") == document_id
-    ]
 
     def row_for(entry: dict):
         sentinel = entry.get("original_sentinel")
@@ -579,21 +584,13 @@ def _export_registry_document(
         except KeyError as error:
             raise ValueError(f"registry row is missing: {document_id}") from error
 
-    changes = [
-        Change(
-            entry["json_pointer"],
-            row_for(entry).original,
-            row_for(entry).translation,
-            row_for(entry).stage,
-            entry.get("target_kind", "string"),
-        )
-        for entry in entries
-    ]
-    rows_by_identity = {
-        (row.relative_path, row.key, row.original): row for row in snapshot.rows
-    }
-    layout_pointers = _published_layout_pointers(entries, rows_by_identity)
-    layout_windows = _published_layout_windows(entries, rows_by_identity)
+    changes = []
+    for entry in entries:
+        row = row_for(entry)
+        changes.append(Change(entry["json_pointer"], row.original, row.translation, row.stage,
+                              entry.get("target_kind", "string")))
+    layout_pointers = _published_layout_pointers(entries, rows)
+    layout_windows = _published_layout_windows(entries, rows)
     source_tree = container["source_tree"]
     source_base = Path(source_root) / source_tree
     outputs = _registry_document_outputs(registry, document_id)
@@ -647,6 +644,8 @@ def _compile_template_artifacts(
     *,
     registry_sha256: str | None = None,
     export_inputs: object | None = None,
+    runtime_only: bool = False,
+    source_discovery=None,
 ) -> object:
     from packages.packager.render_inventory import build_final_render_inventory
     from packages.packager.template_compiler import (
@@ -657,12 +656,15 @@ def _compile_template_artifacts(
     )
 
     compilation = compile_publication_groups(
-        snapshot, registry, source_root, preview_templates=registry.get("preview_templates") is True
+        snapshot, registry, source_root, preview_templates=registry.get("preview_templates") is True,
+        source_discovery=source_discovery,
     )
     registry_digest = registry_sha256 or hashlib.sha256(canonical_json_bytes(registry)).hexdigest()
     receipt = write_runtime_layouts(
         output_root / "runtime-layouts.json", compilation, registry_digest
     )
+    if runtime_only:
+        return receipt
     write_report_pair(
         output_root / "reports" / "templates",
         build_template_report(registry, compilation),
@@ -925,6 +927,28 @@ def _snapshot_canonical_sha256(snapshot: object, label: str) -> str:
     ):
         raise ValueError(f"{label} did not provide a canonical SHA-256 identity")
     return digest
+
+
+def _canonical_registry_sha256(registry: dict) -> str:
+    """Hash canonical registry JSON without retaining its serialized contents."""
+    digest = hashlib.sha256(b"{")
+    for index, (key, value) in enumerate(sorted(registry.items())):
+        if index:
+            digest.update(b",")
+        digest.update(canonical_json_bytes(key)[:-1])
+        digest.update(b":")
+        if isinstance(value, list):
+            digest.update(b"[")
+            for start in range(0, len(value), 1024):
+                if start:
+                    digest.update(b",")
+                # Omit the batch's brackets and trailing newline.
+                digest.update(canonical_json_bytes(value[start:start + 1024])[1:-2])
+            digest.update(b"]")
+        else:
+            digest.update(canonical_json_bytes(value)[:-1])
+    digest.update(b"}\n")
+    return digest.hexdigest()
 
 
 def _incremental_report_export_inputs(
@@ -1235,8 +1259,13 @@ def _final_template_artifacts(
     }
 
 
-def _translation_character_bytes(translations: Path, modules: SimpleNamespace, ui_dictionary: dict) -> bytes:
-    characters = set(modules.collect_translation_characters(translations))
+def _translation_character_bytes(translations, modules: SimpleNamespace, ui_dictionary: dict) -> bytes:
+    if isinstance(translations, Path):
+        characters = set(modules.collect_translation_characters(translations))
+    else:
+        from packages.packager.build_localization_charset import collect_row_characters
+
+        characters = collect_row_characters(translations.rows)
     for table in (ui_dictionary["exact"], ui_dictionary["format"]):
         for text in table.values():
             characters.update(text)
@@ -1520,6 +1549,7 @@ def _build(
 def _prepare_localization_inputs(
     root, font, localization, modules, snapshot, translation_context,
     localization_output, font_output, fallback_font, *, auto_incremental, preview_templates,
+    locale_update_only=False, source_discovery=None,
 ):
     registry_path = _resolve(root, localization.registry_path)
     try:
@@ -1544,7 +1574,17 @@ def _prepare_localization_inputs(
     if missing:
         raise ValueError(f"incremental localization module seam is missing: {missing[0]}")
 
-    translations, localization_source = translation_context or _translations(root, localization)
+    memory_snapshot = None
+    if locale_update_only and Path(localization.paratranz_root) == Path("utf8"):
+        from packages.packager.release_inputs import load_release_snapshot
+
+        translations = root / "utf8"
+        memory_snapshot = load_release_snapshot(translations, registry=registry, excluded_route=_NATIVE_UI)
+        localization_source = LocalizationIdentity(
+            translations, memory_snapshot.relative_paths, memory_snapshot.canonical_sha256
+        )
+    else:
+        translations, localization_source = translation_context or _translations(root, localization)
     auto_global = auto_incremental and _auto_incremental_needs_global(
         localization_output, font_output, registry
     )
@@ -1570,11 +1610,15 @@ def _prepare_localization_inputs(
     branch_export_options: dict[str, object] = {}
     if Path(localization.paratranz_root) == Path("utf8"):
         from packages.packager.release_inputs import release_review_only_rows
-        translation_snapshot = modules.load_translation_snapshot(translations, allowlist=tuple(raw_paths))
+        translation_snapshot = memory_snapshot
+        if translation_snapshot is None:
+            translation_snapshot = modules.load_translation_snapshot(translations, allowlist=tuple(raw_paths))
         branch_export_options = _branch_flush_export_options(_source_root(root), registry, modules, preview_templates=preview_templates)
+        discovery_options = {"source_discovery": source_discovery} if source_discovery is not None else {}
         registry = modules.rebuild_registry_v3_for_snapshot(
             translation_snapshot, _source_root(root), registry, **branch_export_options,
             review_only_rows=release_review_only_rows(translation_snapshot, registry),
+            **discovery_options,
         )
         from packages.packager.fixed_template_projection import bind_fixed_templates, project_fixed_templates
         source_documents = {key + '-reference': value for key, value in branch_export_options.get('story_documents', {}).items()}
@@ -1585,14 +1629,15 @@ def _prepare_localization_inputs(
                 if document.adapter == 'story-reference' and document.id not in source_documents:
                     source_documents[document.id] = _read_source_document(_source_root(root), document)[1]
         registry, fixed_warnings = bind_fixed_templates(translation_snapshot, registry, source_documents)
-        (root / '.generated' / 'fixed-template-fallbacks.json').write_text(
-            json.dumps(fixed_warnings, ensure_ascii=False, indent=2), encoding='utf-8')
-        projection_warnings = []
-        project_fixed_templates(translation_snapshot, registry, diagnostics=projection_warnings)
-        (root / '.generated' / 'fixed-template-projection.json').write_text(json.dumps(dict(
-            bound=len(registry['fixed_templates']), binding_fallbacks=fixed_warnings,
-            translation_fallbacks=projection_warnings), ensure_ascii=False, indent=2), encoding='utf-8')
-        registry_bytes = canonical_json_bytes(registry)
+        if not locale_update_only:
+            (root / '.generated' / 'fixed-template-fallbacks.json').write_text(
+                json.dumps(fixed_warnings, ensure_ascii=False, indent=2), encoding='utf-8')
+            projection_warnings = []
+            project_fixed_templates(translation_snapshot, registry, diagnostics=projection_warnings)
+            (root / '.generated' / 'fixed-template-projection.json').write_text(json.dumps(dict(
+                bound=len(registry['fixed_templates']), binding_fallbacks=fixed_warnings,
+                translation_fallbacks=projection_warnings), ensure_ascii=False, indent=2), encoding='utf-8')
+        registry_bytes = None if locale_update_only else canonical_json_bytes(registry)
     elif (
         hasattr(modules, "build_template_export_inputs")
         and (not auto_incremental or auto_global or preview_templates)
@@ -1625,7 +1670,7 @@ def _prepare_localization_inputs(
         )
         if not isinstance(registry, dict):
             raise ValueError("template export registry rebuild is invalid")
-        registry_bytes = canonical_json_bytes(registry)
+        registry_bytes = None if locale_update_only else canonical_json_bytes(registry)
     else:
         translation_snapshot = modules.load_translation_snapshot(
             translations, allowlist=tuple(raw_paths)
@@ -1640,7 +1685,7 @@ def _prepare_localization_inputs(
             registry = modules.rebuild_registry_v3_for_snapshot(
                 translation_snapshot, source_root, registry, **branch_export_options
             )
-            registry_bytes = canonical_json_bytes(registry)
+            registry_bytes = None if locale_update_only else canonical_json_bytes(registry)
     # Automatic v3 translation edits still need fresh migration/diff reports,
     # but must not rebuild the complete source/template graph.  Reuse the
     # materialized prior export as a report baseline and construct only the
@@ -1653,12 +1698,13 @@ def _prepare_localization_inputs(
         export_inputs = _load_incremental_report_inputs(
             localization_output, tuple(raw_paths), translation_snapshot, modules
         )
-    return translations, localization_source, registry, registry_bytes, translation_snapshot, export_inputs, auto_global, snapshot
+    return memory_snapshot or translations, localization_source, registry, registry_bytes, translation_snapshot, export_inputs, auto_global, snapshot
 
 
 def _configure_localization_tasks(
     root, modules, snapshot, translations, localization_source, registry, registry_bytes,
-    translation_snapshot, export_inputs, cache, *, no_cache, ui_dictionary,
+    translation_snapshot, export_inputs, cache, *, no_cache, ui_dictionary, locale_update_only=False,
+    source_discovery=None,
 ):
     export_snapshot_sha256 = _snapshot_canonical_sha256(
         translation_snapshot,
@@ -1668,14 +1714,23 @@ def _configure_localization_tasks(
         getattr(export_inputs, "input_snapshot", translation_snapshot),
         "template export input snapshot" if export_inputs is not None else "translation snapshot",
     )
-    registry_digest = hashlib.sha256(registry_bytes).hexdigest()
+    registry_digest = (
+        _canonical_registry_sha256(registry) if registry_bytes is None
+        else hashlib.sha256(registry_bytes).hexdigest()
+    )
 
-    entries = [
-        item
-        for field in ("entries", "template_owned", "shadowed_entries")
-        for item in registry.get(field, [])
-        if isinstance(item, dict)
-    ]
+    entries_by_document = defaultdict(list)
+    files_by_document = defaultdict(set)
+    for field in ("entries", "template_owned", "shadowed_entries"):
+        for item in registry.get(field, []):
+            if isinstance(item, dict):
+                if field != "shadowed_entries":
+                    entries_by_document[item.get("document")].append(item)
+                if isinstance(item.get("translation_file"), str):
+                    files_by_document[item.get("document")].add(item["translation_file"])
+    projected_rows = None
+    projector_sha256 = _sha256_file(_REPO_ROOT / "packages/packager/fixed_template_projection.py")
+    translation_hashes_by_set = {}
     documents = registry.get("documents")
     if not isinstance(documents, list):
         raise ValueError("localization registry documents must be an array")
@@ -1685,14 +1740,16 @@ def _configure_localization_tasks(
     graph = IncrementalTaskGraph(cache, no_cache=no_cache)
 
     def export_snapshot(output: Path, _dependencies: dict) -> None:
-        _write_export_snapshot(output, translation_snapshot)
-        (output / "paratranz-registry.json").write_bytes(registry_bytes)
+        if not locale_update_only:
+            _write_export_snapshot(output, translation_snapshot)
+            (output / "paratranz-registry.json").write_bytes(registry_bytes)
         (output / "ui-strings.json").write_bytes(canonical_json_bytes(ui_dictionary))
 
     graph.add(
         "translation-export",
         {
             "native_ui": ui_dictionary,
+            "locale_update_only": locale_update_only,
             "registry_sha256": registry_digest,
             "frozen_branch_inventory_sha256": snapshot.get("branch_flush_inventory"),
             "export_input_snapshot_sha256": export_input_snapshot_sha256,
@@ -1718,15 +1775,9 @@ def _configure_localization_tasks(
                     f"{relative}"
                 )
         document_outputs[document_id] = outputs
-        translation_files = sorted(
-            {
-                item["translation_file"]
-                for item in entries
-                if item.get("document") == document_id
-                and isinstance(item.get("translation_file"), str)
-            }
-        )
-        translation_hashes = _sha256_files(translations, translation_files)
+        translation_files = tuple(sorted(files_by_document[document_id]))
+        if isinstance(translations, Path) and translation_files not in translation_hashes_by_set:
+            translation_hashes_by_set[translation_files] = _sha256_files(translations, translation_files)
 
         def export_document(
             output: Path,
@@ -1734,12 +1785,22 @@ def _configure_localization_tasks(
             *,
             selected_document: str = document_id,
         ) -> None:
+            nonlocal projected_rows
+            kwargs = {}
+            if modules.export_registry_document is _export_registry_document:
+                if projected_rows is None:
+                    from packages.packager.fixed_template_projection import project_fixed_templates
+
+                    projected = project_fixed_templates(translation_snapshot, registry)
+                    projected_rows = {row.exact_identity: row for row in projected.rows}
+                kwargs["document_inputs"] = (projected_rows, entries_by_document[selected_document])
             modules.export_registry_document(
                 translation_snapshot,
                 registry,
                 _source_root(root),
                 selected_document,
                 output,
+                **kwargs,
             )
 
         graph.add(
@@ -1750,14 +1811,12 @@ def _configure_localization_tasks(
                 "document": document,
                 "registry_sha256": registry_digest,
                 "source_sha256": document.get("source_sha256"),
-                "translations": translation_hashes,
+                "translations": translation_hashes_by_set.get(translation_files),
                 "frozen_branch_inventory_sha256": snapshot.get("branch_flush_inventory"),
                 "export_input_snapshot_sha256": export_input_snapshot_sha256,
                 "export_output_snapshot_sha256": export_snapshot_sha256,
                 "whitespace_rules": "structured-cjk/v3",
-                "fixed_template_projector_sha256": _sha256_file(
-                    _REPO_ROOT / "packages/packager/fixed_template_projection.py"
-                ),
+                "fixed_template_projector_sha256": projector_sha256,
             },
             export_document,
         )
@@ -1781,6 +1840,10 @@ def _configure_localization_tasks(
             and ("export_inputs" in parameters or accepts_keywords)
         ):
             kwargs["export_inputs"] = export_inputs
+        if locale_update_only and "runtime_only" in parameters:
+            kwargs["runtime_only"] = True
+        if source_discovery and "source_discovery" in parameters:
+            kwargs["source_discovery"] = source_discovery
         modules.compile_template_artifacts(
             translation_snapshot, registry, _source_root(root), output, **kwargs
         )
@@ -1789,6 +1852,7 @@ def _configure_localization_tasks(
         "template-artifacts",
         {
             "authoritative_localization": localization_source.digest,
+            "runtime_only": locale_update_only,
             "registry_sha256": registry_digest,
             "source_sha256": snapshot.get("localization_source"),
             "branch_flush_inventory_sha256": snapshot.get("branch_flush_inventory"),
@@ -1813,21 +1877,22 @@ def _configure_localization_tasks(
         _require_valid_coverage(coverage)
         modules.write_report_pair(output / _COVERAGE_REPORT, coverage)
 
-    graph.add(
-        "coverage-report",
-        {
-            "authoritative_localization": localization_source.digest,
-            "registry_sha256": registry_digest,
-            "frozen_branch_inventory_sha256": snapshot.get("branch_flush_inventory"),
-            "export_input_snapshot_sha256": export_input_snapshot_sha256,
-            "export_output_snapshot_sha256": export_snapshot_sha256,
-        },
-        write_coverage,
-        dependencies=("translation-export",),
-    )
+    if not locale_update_only:
+        graph.add(
+            "coverage-report",
+            {
+                "authoritative_localization": localization_source.digest,
+                "registry_sha256": registry_digest,
+                "frozen_branch_inventory_sha256": snapshot.get("branch_flush_inventory"),
+                "export_input_snapshot_sha256": export_input_snapshot_sha256,
+                "export_output_snapshot_sha256": export_snapshot_sha256,
+            },
+            write_coverage,
+            dependencies=("translation-export",),
+        )
 
     report_task_name: str | None = None
-    if export_inputs is not None:
+    if export_inputs is not None and not locale_update_only:
         for name in ("build_migration_report", "build_translation_diff"):
             if not hasattr(modules, name):
                 raise ValueError(f"incremental localization module seam is missing: {name}")
@@ -2841,6 +2906,8 @@ def package_locale_update(
     no_cache: bool = False,
 ) -> dict:
     """Compile the release localization and publish only the update ZIP and feed."""
+    from packages.packager.core import _source_document_reads
+
     root = Path(project_root).resolve(strict=True)
     output = Path(output_dir).resolve()
     paratranz_meta = _read_paratranz_status(paratranz_status_json) if paratranz_status_json is not None else None
@@ -2848,22 +2915,32 @@ def package_locale_update(
     localization = load_localization_build_config(root / _LOCALIZATION_CONFIG)
     modules = _load_modules(include_fonts=False)
     snapshot = _localization_source_snapshot(root)
-    translations, identity, registry, registry_bytes, rows, export_inputs, _, _ = _prepare_localization_inputs(
-        root, None, localization, modules, snapshot, None, None, None, None,
-        auto_incremental=False, preview_templates=preview_templates,
-    )
+    source_discovery = {}
+    with _source_document_reads():
+        translations, identity, registry, registry_bytes, rows, export_inputs, _, _ = _prepare_localization_inputs(
+            root, None, localization, modules, snapshot, None, None, None, None,
+            auto_incremental=False, preview_templates=preview_templates, locale_update_only=True,
+            source_discovery=source_discovery,
+        )
     cache = ContentAddressedCache(_resolve(root, _CACHE_ROOT), f"v{localization.schema_version}")
     graph, _, _, _ = _configure_localization_tasks(
         root, modules, snapshot, translations, identity, registry, registry_bytes,
         rows, export_inputs, cache, no_cache=no_cache,
         ui_dictionary=_native_ui_dictionary(root, localization, preview_templates),
+        locale_update_only=True, source_discovery=source_discovery,
     )
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=f".{output.name}.stage-", dir=output.parent) as temporary:
         workspace = Path(temporary)
         localization_output = workspace / "localization"
+        # Task manifests have already been verified. The private staging tree
+        # is published as a unit, so it needs no per-file atomic replacement.
         for task in graph.run_all().values():
-            materialize_task(task, localization_output)
+            for member in task.outputs:
+                relative = safe_relative(member["path"], "task output path")
+                destination = localization_output / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(task.path / relative, destination)
         staged = workspace / "publish"
         staged.mkdir()
         payload = release_verify.stage_locale_update(

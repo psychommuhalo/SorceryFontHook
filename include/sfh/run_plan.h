@@ -44,5 +44,9 @@ struct PlanResult {
 
 BreakToken classify_break(char16_t ch) noexcept;
 PlanResult build_run_plan(const MasterFont& master, std::span<const char16_t> input) noexcept;
+PlanError build_run_plan_into(const MasterFont& master, std::span<const uint16_t> input,
+                              RunPlan& plan) noexcept;
+PlanError build_run_plan_into(const MasterFont& master, std::span<const char16_t> input,
+                              RunPlan& plan) noexcept;
 
 }

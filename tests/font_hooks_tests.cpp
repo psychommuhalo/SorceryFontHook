@@ -1475,18 +1475,46 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
     SFH_REQUIRE(sfh::font_data_init_hook(font_data, object_selector("initWithName:data:"),
                                          name, data) == font_data);
     SFH_REQUIRE(hooks.identities().find(font_data) == "Baskerville");
-    const uint16_t unavailable[] = {0x4E00u, 0};
-    SFH_REQUIRE(sfh::font_run_hook(font, object_selector("runForChars:size:kerning:"),
-                                   unavailable, 1, 1.5f)
-        == pointer_at<sfh::ObjcId>(500));
-    SFH_REQUIRE(original_run_calls == 1);
+    const uint16_t western[] = {0x2018, 0x2019, 0x201C, 0x201D, 0x2014, 0x2026, 0x00A0};
+    const auto run_selector = object_selector("runForChars:size:kerning:");
+    const auto original_result = pointer_at<sfh::ObjcId>(500);
+    SFH_REQUIRE(sfh::font_run_hook(font, run_selector, western,
+                                   static_cast<uint32_t>(std::size(western)), 1.5f) == original_result);
+    SFH_REQUIRE(route_logger.flush());
+    {
+        std::ifstream western_log(route_log_path, std::ios::binary);
+        SFH_REQUIRE(western_log.peek() == std::char_traits<char>::eof());
+    }
+
+    const uint16_t unavailable[] = {0x4E00u, 0x4E01u};
+    for (const auto& codepoint : unavailable) {
+        SFH_REQUIRE(sfh::font_run_hook(font, run_selector, &codepoint, 1, 1.5f) == original_result);
+        SFH_REQUIRE(sfh::font_run_hook(font, run_selector, &codepoint, 1, 1.5f) == original_result);
+    }
+    utf8_value = "Helvetica";
+    SFH_REQUIRE(sfh::font_data_init_hook(font_data, object_selector("initWithName:data:"),
+                                         name, data) == font_data);
+    SFH_REQUIRE(sfh::font_run_hook(font, run_selector, unavailable, 1, 1.5f) == original_result);
+    utf8_value = "Baskerville";
+    SFH_REQUIRE(sfh::font_data_init_hook(font_data, object_selector("initWithName:data:"),
+                                         name, data) == font_data);
+    SFH_REQUIRE(original_run_calls == 6);
     route_logger.close();
     std::ifstream route_log_input(route_log_path, std::ios::binary);
     const std::string route_log{std::istreambuf_iterator<char>{route_log_input},
                                 std::istreambuf_iterator<char>{}};
-    SFH_REQUIRE(route_log.find(
-        "font run original=Baskerville replacement=zh_Baskerville outcome=delegate "
-        "reason=route_missing_glyph length=1 first=U+4E00") != std::string::npos);
+    const auto require_warning_once = [&](std::string_view message) {
+        const auto position = route_log.find(message);
+        SFH_REQUIRE(position != std::string::npos);
+        SFH_REQUIRE(route_log.find(message, position + 1) == std::string::npos);
+    };
+    require_warning_once("font run original=Baskerville replacement=zh_Baskerville outcome=delegate "
+                         "reason=route_missing_glyph length=1 first=U+4E00");
+    require_warning_once("font run original=Baskerville replacement=zh_Baskerville outcome=delegate "
+                         "reason=route_missing_glyph length=1 first=U+4E01");
+    require_warning_once("font run original=Helvetica replacement=zh_Helvetica outcome=delegate "
+                         "reason=route_missing_glyph length=1 first=U+4E00");
+    SFH_REQUIRE(route_log.find("reason=route_not_external") == std::string::npos);
     original_run_calls = 0;
 
     const uint16_t mixed[] = {uint16_t(u'A'), 0x4E39u, uint16_t(u'B'), 0};
@@ -1660,6 +1688,7 @@ SFH_TEST(font_hook_diagnostic_child) {
     sfh::HookGate gate;
     const auto log_path = root / L"diagnostic.log";
     sfh::Logger logger;
+    logger.set_min_level(sfh::LogSeverity::info);
     if (range || phrase || phrases) SFH_REQUIRE(logger.open(log_path.c_str()));
     sfh::FontHookState hooks(api, *config.config, proxies, proxy_class,
                              range || phrase || phrases ? &logger : nullptr);

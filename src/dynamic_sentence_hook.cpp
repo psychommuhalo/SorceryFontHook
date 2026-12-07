@@ -25,14 +25,12 @@ constexpr std::string_view path_encoding{"@8@0:4"};
 constexpr std::string_view utf8_encoding{"r*8@0:4"};
 constexpr std::string_view string_factory_encoding{"@12@0:4r*8"};
 constexpr std::string_view tidy_encoding{"@12@0:4@8"};
-constexpr std::string_view set_string_encoding{"v12@0:4@8"};
 constexpr std::size_t maximum_hook_depth = 64;
 constexpr std::size_t maximum_output_bytes = 1024U * 1024U;
 
 using ConstructFn = ObjcId (*)(ObjcId, Selector, ObjcId);
 using ObjectFn = ObjcId (*)(ObjcId, Selector);
 using TidyFn = ObjcId (*)(ObjcId, Selector, ObjcId);
-using SetStringFn = void (*)(ObjcId, Selector, ObjcId);
 
 template <typename Function>
 Function typed_imp(Imp implementation) noexcept {
@@ -100,6 +98,11 @@ struct Frame {
 struct ThreadTrace {
     std::vector<Frame> frames;
     bool failed{};
+
+    void clear() noexcept {
+        frames.clear();
+        failed = false;
+    }
 };
 
 thread_local ThreadTrace thread_trace;
@@ -111,7 +114,7 @@ struct FinalizingGuard {
     bool previous{};
 };
 
-std::atomic<std::shared_ptr<DynamicSentenceHookState::State>> hook_state;
+HookStateSlot<DynamicSentenceHookState::State> hook_state;
 std::mutex hook_install_mutex;
 
 ObjcId dynamic_sentence_hook(ObjcId self, Selector command, ObjcId value) noexcept;
@@ -125,11 +128,14 @@ struct DynamicSentenceHookState::State {
           logger(logger_value) {}
 
     RuntimeApi api;
+    ObjcObjects objects{api, ObjcObjects::Lookup::cached};
     std::shared_ptr<const RuntimeLayouts> layouts;
     bool static_zh{};
     Logger* logger{};
     ObjcMethod method{};
     ObjcMethod path_method{};
+    ObjcClass content_class{};
+    std::atomic<ObjcClass> pathless_class{};
     Imp target_implementation{};
     Selector path_selector{};
     Imp path_implementation{};
@@ -155,7 +161,7 @@ void log_failure(DynamicSentenceHookState::State& state, FailureReason reason) n
 
 bool read_string(DynamicSentenceHookState::State& state, ObjcId value,
                  std::string& output, FailureReason reason) noexcept {
-    const ObjcObjects objects(state.api);
+    const auto& objects = state.objects;
     const auto* utf8 = objects.utf8_string(value);
     if (!utf8) {
         log_failure(state, reason);
@@ -185,13 +191,20 @@ bool runtime_path(DynamicSentenceHookState::State& state, ObjcId value,
         // constructOutputFrom: also receives literal NSStrings during combat.
         // A cached TextGenContent IMP would read its ivars from the wrong object.
         const auto cls = state.api.object_getClass(value);
-        const auto method = cls
-            ? state.api.class_getInstanceMethod(cls, state.path_selector) : nullptr;
-        if (!method || !encoding_equals(state.api.method_getTypeEncoding(method), path_encoding)) {
-            log_failure(state, FailureReason::runtime_path);
-            return false;
+        auto implementation = state.path_implementation;
+        if (cls != state.content_class) {
+            if (!cls || cls == state.pathless_class.load(std::memory_order_relaxed)) {
+                log_failure(state, FailureReason::runtime_path);
+                return false;
+            }
+            const auto method = state.api.class_getInstanceMethod(cls, state.path_selector);
+            if (!method || !encoding_equals(state.api.method_getTypeEncoding(method), path_encoding)) {
+                state.pathless_class.store(cls, std::memory_order_relaxed);
+                log_failure(state, FailureReason::runtime_path);
+                return false;
+            }
+            implementation = state.api.objc_msg_lookup(value, state.path_selector);
         }
-        const auto implementation = state.api.objc_msg_lookup(value, state.path_selector);
         if (!implementation) {
             log_failure(state, FailureReason::runtime_path);
             return false;
@@ -244,18 +257,15 @@ bool compose_frame(DynamicSentenceHookState::State& state, const Frame& frame,
 }
 
 ObjcId finalize_root(DynamicSentenceHookState::State& state, ObjcId self,
-                     ObjcId original_result, std::string_view effective) noexcept {
-    std::string original_text;
-    if (!read_string(state, original_result, original_text, FailureReason::invalid_utf8)) {
-        return original_result;
-    }
-    if (effective.find('\0') != std::string_view::npos || !utf8::valid_utf8(effective)) {
+                     ObjcId original_result, const std::string& effective) noexcept {
+    const auto* original_text = state.objects.utf8_string(original_result);
+    if (!original_text || !utf8::valid_utf8(original_text)) {
         log_failure(state, FailureReason::invalid_utf8);
         return original_result;
     }
     try {
-        const ObjcObjects objects(state.api);
-        const auto temporary = objects.string_with_utf8(std::string(effective).c_str());
+        const auto& objects = state.objects;
+        const auto temporary = objects.string_with_utf8(effective.c_str());
         if (!temporary) {
             log_failure(state, FailureReason::string_factory);
             return original_result;
@@ -269,29 +279,19 @@ ObjcId finalize_root(DynamicSentenceHookState::State& state, ObjcId self,
         FinalizingGuard guard;
         const auto tidied = typed_imp<TidyFn>(tidy_implementation)(
             self, state.tidy_selector, temporary);
-        std::string tidied_text;
-        if (!tidied || !read_string(state, tidied, tidied_text, FailureReason::tidy)) {
+        const auto* tidied_text = tidied ? objects.utf8_string(tidied) : nullptr;
+        if (!tidied_text || !utf8::valid_utf8(tidied_text)) {
             log_failure(state, FailureReason::tidy);
             return original_result;
         }
 
+        if (objects.set_string(original_result, tidied)) return original_result;
         const auto cls = state.api.object_getClass
             ? state.api.object_getClass(original_result) : nullptr;
         const auto setter_method = cls && state.api.class_getInstanceMethod
             ? state.api.class_getInstanceMethod(cls, state.set_string_selector) : nullptr;
         if (!setter_method) return tidied;
-        if (!state.api.method_getTypeEncoding ||
-            !encoding_equals(state.api.method_getTypeEncoding(setter_method), set_string_encoding)) {
-            log_failure(state, FailureReason::mutable_commit);
-            return original_result;
-        }
-        const auto setter = state.api.objc_msg_lookup
-            ? state.api.objc_msg_lookup(original_result, state.set_string_selector) : nullptr;
-        if (!setter) {
-            log_failure(state, FailureReason::mutable_commit);
-            return original_result;
-        }
-        typed_imp<SetStringFn>(setter)(original_result, state.set_string_selector, tidied);
+        log_failure(state, FailureReason::mutable_commit);
         return original_result;
     } catch (...) {
         log_failure(state, FailureReason::exception);
@@ -300,7 +300,7 @@ ObjcId finalize_root(DynamicSentenceHookState::State& state, ObjcId self,
 }
 
 ObjcId dynamic_sentence_hook(ObjcId self, Selector command, ObjcId value) noexcept {
-    const auto state = hook_state.load(std::memory_order_acquire);
+    const auto state = hook_state.acquire();
     if (!state || !state->gate) return nullptr;
     auto call = state->gate->enter();
     const auto original = state->original.wait();
@@ -330,7 +330,7 @@ ObjcId dynamic_sentence_hook(ObjcId self, Selector command, ObjcId value) noexce
     // unavailable).  Keep that failure marker while calling the vanilla
     // implementation so recursive child hooks cannot start a fresh root
     // session and partially translate a result that must fall back atomically.
-    if (root && !thread_trace.failed) thread_trace = {};
+    if (root && !thread_trace.failed) thread_trace.clear();
     if (thread_trace.failed) return call_original_once();
     bool pushed{};
     try {
@@ -338,14 +338,14 @@ ObjcId dynamic_sentence_hook(ObjcId self, Selector command, ObjcId value) noexce
         if (!runtime_path(*state, value, path)) {
             thread_trace.failed = true;
             const auto result = call_original_once();
-            if (root) thread_trace = {};
+            if (root) thread_trace.clear();
             return result;
         }
         if (entry_depth >= maximum_hook_depth) {
             log_failure(*state, FailureReason::tls_depth);
             thread_trace.failed = true;
             const auto result = call_original_once();
-            if (root) thread_trace = {};
+            if (root) thread_trace.clear();
             return result;
         }
         Frame frame;
@@ -366,7 +366,7 @@ ObjcId dynamic_sentence_hook(ObjcId self, Selector command, ObjcId value) noexce
             log_failure(*state, FailureReason::tls_balance);
             thread_trace.failed = true;
             if (thread_trace.frames.size() > entry_depth) thread_trace.frames.resize(entry_depth);
-            if (root) thread_trace = {};
+            if (root) thread_trace.clear();
             return original_result;
         }
 
@@ -416,7 +416,7 @@ ObjcId dynamic_sentence_hook(ObjcId self, Selector command, ObjcId value) noexce
         if (!thread_trace.failed && completed.layout && has_effective && original_result) {
             result = finalize_root(*state, self, original_result, effective);
         }
-        thread_trace = {};
+        thread_trace.clear();
         return result;
     } catch (...) {
         log_failure(*state, FailureReason::exception);
@@ -425,7 +425,7 @@ ObjcId dynamic_sentence_hook(ObjcId self, Selector command, ObjcId value) noexce
             thread_trace.frames.resize(entry_depth);
         }
         call_original_once();
-        if (root) thread_trace = {};
+        if (root) thread_trace.clear();
         return original_result;
     }
 }
@@ -503,14 +503,14 @@ bool DynamicSentenceHookState::prepare(RuntimeBridge& bridge, HookGate& gate) no
 
         state_->method = construct_method;
         state_->path_method = path_method;
+        state_->content_class = content_class;
         state_->target_implementation = probe.construct_output;
         state_->path_selector = path_selector;
         state_->path_implementation = probe.path;
         state_->tidy_selector = tidy_selector;
         state_->set_string_selector = set_string_selector;
         state_->gate = &gate;
-        std::shared_ptr<State> expected;
-        if (!hook_state.compare_exchange_strong(expected, state_, std::memory_order_acq_rel)) {
+        if (!hook_state.install(state_)) {
             log_failure(*state_, FailureReason::already_installed);
             return false;
         }
@@ -518,8 +518,7 @@ bool DynamicSentenceHookState::prepare(RuntimeBridge& bridge, HookGate& gate) no
         state_->prepared = true;
         return true;
     } catch (...) {
-        auto installed = state_;
-        hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+        hook_state.clear(state_.get());
         log_failure(*state_, FailureReason::exception);
         return false;
     }
@@ -538,8 +537,7 @@ bool DynamicSentenceHookState::stage(HookTransaction& transaction) noexcept {
                 state_->path_implementation) {
             state_->prepared = false;
             state_->retired = true;
-            auto installed = state_;
-            hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+            hook_state.clear(state_.get());
             log_failure(*state_, FailureReason::probe_contract);
             return false;
         }
@@ -551,8 +549,7 @@ bool DynamicSentenceHookState::stage(HookTransaction& transaction) noexcept {
             state_->stage_started = false;
             state_->prepared = false;
             state_->retired = true;
-            auto installed = state_;
-            hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+            hook_state.clear(state_.get());
             log_failure(*state_, FailureReason::stage);
         } else if (state_->logger) {
             state_->logger->write(LogSeverity::info,
@@ -563,8 +560,7 @@ bool DynamicSentenceHookState::stage(HookTransaction& transaction) noexcept {
     } catch (...) {
         state_->prepared = false;
         state_->retired = true;
-        auto installed = state_;
-        hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+        hook_state.clear(state_.get());
         log_failure(*state_, FailureReason::stage);
         return false;
     }
@@ -577,8 +573,7 @@ void DynamicSentenceHookState::retire_after_rollback() noexcept {
         if (state_->retired) return;
         state_->retired = true;
         state_->prepared = false;
-        auto installed = state_;
-        hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+        hook_state.clear(state_.get());
     } catch (...) {
     }
 }

@@ -6,8 +6,10 @@
 #include <Windows.h>
 
 #include <algorithm>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -131,6 +133,39 @@ void write_codepoint(Bytes& bytes, size_t index, uint32_t codepoint) {
 }
 
 enum Mutation { BadMagic, Truncated, ExtraByte, RectanglePastWidth };
+
+SFH_TEST(font_format_indexes_supplementary_glyphs_and_reads_local_distance_fonts) {
+    auto bytes = make_font_bytes(2, 0, 0, 1000, 1024);
+    auto glyph = read_record<sfh::DiskGlyph>(bytes, glyph_offset(1));
+    glyph.codepoint = 0x10424;
+    write_record(bytes, glyph_offset(1), glyph);
+    const auto synthetic = sfh::parse_font(bytes, {1024, 1024});
+    SFH_REQUIRE(synthetic.ok());
+    SFH_REQUIRE(synthetic.font->index_for(0x10424) == 1u);
+    SFH_REQUIRE(synthetic.font->glyph_for(0x10424)->codepoint == 0x10424u);
+
+    wchar_t root[4096];
+    const auto count = GetEnvironmentVariableW(L"SORCERY_PERF_FONTS", root, _countof(root));
+    if (!count) return;
+    SFH_REQUIRE(count < _countof(root));
+    double elapsed_ms = 0;
+    unsigned loaded = 0;
+    for (const auto& entry : std::filesystem::directory_iterator(root)) {
+        if (entry.path().extension() != L".font") continue;
+        Bytes data(static_cast<std::size_t>(entry.file_size()));
+        std::ifstream input(entry.path(), std::ios::binary);
+        SFH_REQUIRE(input.read(reinterpret_cast<char*>(data.data()), data.size()));
+        const auto start = std::chrono::steady_clock::now();
+        const auto font = sfh::parse_font(data, {4096, 4096});
+        elapsed_ms += std::chrono::duration<double, std::milli>(
+            std::chrono::steady_clock::now() - start).count();
+        SFH_REQUIRE(font.ok());
+        SFH_REQUIRE(font.font->distance_field());
+        ++loaded;
+    }
+    SFH_REQUIRE(loaded == 9);
+    std::printf("MasterFont: loaded %u local distance fonts in %.3f ms (parse only)\n", loaded, elapsed_ms);
+}
 
 SFH_TEST(font_format_distance_channels_are_explicit_and_bounded) {
     auto bytes = make_font_bytes(4, 0, 0, 2048, 4096);

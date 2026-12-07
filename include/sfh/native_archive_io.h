@@ -14,6 +14,19 @@ bool zlib_inflate_raw(const installer::ZlibApi& zlib, std::span<const std::byte>
 
 namespace sfh::installer {
 
+class Sha256Stream {
+public:
+    Sha256Stream() = default;
+    Sha256Stream(const Sha256Stream&) = delete;
+    Sha256Stream& operator=(const Sha256Stream&) = delete;
+    ~Sha256Stream();
+    bool start();
+    bool add(std::span<const std::byte> bytes);
+    bool finish(Sha256& digest);
+private:
+    void* hash_{};
+};
+
 bool sha256_bytes(std::span<const std::byte> bytes, Sha256& digest);
 bool sha256_range(HANDLE file, std::uint64_t offset, std::uint64_t size, Sha256& digest);
 bool sha256_handle(HANDLE file, std::uint64_t& size, Sha256& digest);
@@ -37,9 +50,15 @@ private:
                                                     std::span<std::byte>);
     using Uncompress = int(__cdecl*)(unsigned char*, unsigned long*, const unsigned char*, unsigned long);
     using Compress2 = int(__cdecl*)(unsigned char*, unsigned long*, const unsigned char*, unsigned long, int);
+    using CompressBound = unsigned long(__cdecl*)(unsigned long);
     HMODULE module_{};
     Uncompress uncompress_{};
     Compress2 compress2_{};
+    CompressBound compress_bound_{};
+    FARPROC zlib_version_{};
+    FARPROC inflate_init_{};
+    FARPROC inflate_{};
+    FARPROC inflate_end_{};
 };
 
 }

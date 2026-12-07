@@ -100,6 +100,15 @@ std::vector<std::string> split_records(std::string_view contents) {
     }
     return records;
 }
+
+bool wait_for_background_write(const std::filesystem::path& path) {
+    const auto started = GetTickCount64();
+    while (GetTickCount64() - started < 5000) {
+        if (std::filesystem::file_size(path) != 0) return true;
+        Sleep(10);
+    }
+    return false;
+}
 }
 
 SFH_TEST(logger_write_all_retries_short_writes_until_complete) {
@@ -173,9 +182,10 @@ SFH_TEST(logger_serializes_concurrent_writers_as_complete_records) {
     TempDirectory temp;
     const auto path = temp.path() / L"concurrent.log";
     constexpr unsigned thread_count = 8;
-    constexpr unsigned records_per_thread = 50;
+    constexpr unsigned records_per_thread = 180;
 
     sfh::Logger logger;
+    logger.set_min_level(sfh::LogSeverity::debug);
     SFH_REQUIRE(logger.open(path.c_str()));
     std::latch start_line(thread_count + 1);
     std::vector<std::thread> threads;
@@ -189,6 +199,7 @@ SFH_TEST(logger_serializes_concurrent_writers_as_complete_records) {
     }
     start_line.arrive_and_wait();
     for (auto& thread : threads) thread.join();
+    SFH_REQUIRE(wait_for_background_write(path));
     logger.close();
 
     const auto records = split_records(read_file(path));
@@ -216,14 +227,71 @@ SFH_TEST(logger_closed_and_invalid_paths_fail_without_partial_records) {
     write_file(path, "preserved");
 
     sfh::Logger logger;
-    SFH_REQUIRE(!logger.write(sfh::LogSeverity::info, "closed"));
+    SFH_REQUIRE(!logger.write(sfh::LogSeverity::warning, "closed"));
     SFH_REQUIRE(logger.open(path.c_str()));
     logger.close();
-    SFH_REQUIRE(!logger.write(sfh::LogSeverity::info, "after close"));
+    SFH_REQUIRE(!logger.write(sfh::LogSeverity::warning, "after close"));
     SFH_REQUIRE(read_file(path) == "preserved");
 
     const auto invalid_path = temp.path() / L"missing" / L"invalid.log";
     SFH_REQUIRE(!logger.open(invalid_path.c_str()));
-    SFH_REQUIRE(!logger.write(sfh::LogSeverity::info, "invalid"));
+    SFH_REQUIRE(!logger.write(sfh::LogSeverity::warning, "invalid"));
     SFH_REQUIRE(!std::filesystem::exists(invalid_path));
+}
+
+SFH_TEST(logger_filters_info_by_default_and_drains_on_flush_or_error) {
+    TempDirectory temp;
+    const auto path = temp.path() / L"buffered.log";
+    sfh::Logger logger;
+    SFH_REQUIRE(logger.open(path.c_str()));
+    SFH_REQUIRE(logger.write(sfh::LogSeverity::info, "filtered"));
+    SFH_REQUIRE(logger.write(sfh::LogSeverity::warning, "buffered warning"));
+    SFH_REQUIRE(logger.flush());
+    const auto warnings = split_records(read_file(path));
+    SFH_REQUIRE(warnings.size() == 1);
+    SFH_REQUIRE(warnings.front().ends_with("severity=WARN] buffered warning"));
+
+    logger.set_min_level(sfh::LogSeverity::info);
+    SFH_REQUIRE(logger.write(sfh::LogSeverity::info, "enabled info"));
+    SFH_REQUIRE(logger.write(sfh::LogSeverity::error, "immediate error"));
+    const auto records = split_records(read_file(path));
+    SFH_REQUIRE(records.size() == 3);
+    SFH_REQUIRE(records[1].ends_with("severity=INFO] enabled info"));
+    SFH_REQUIRE(records[2].ends_with("severity=ERROR] immediate error"));
+}
+
+SFH_TEST(logger_drains_partial_batch_and_preserves_order_across_reopen) {
+    TempDirectory temp;
+    const auto first_path = temp.path() / L"first.log";
+    const auto next_path = temp.path() / L"next.log";
+    const std::string message(1800, 'x');
+    sfh::Logger logger;
+    SFH_REQUIRE(logger.open(first_path.c_str()));
+    SFH_REQUIRE(logger.write(sfh::LogSeverity::warning, "idle warning"));
+    SFH_REQUIRE(wait_for_background_write(first_path));
+
+    constexpr unsigned count = 100;
+    for (unsigned index = 0; index < count; ++index) {
+        SFH_REQUIRE(logger.write(sfh::LogSeverity::warning, "%s %u", message.c_str(), index));
+    }
+    SFH_REQUIRE(logger.write(sfh::LogSeverity::error, "after all warnings"));
+    const auto records = split_records(read_file(first_path));
+    SFH_REQUIRE(records.size() == count + 2);
+    SFH_REQUIRE(records.front().ends_with("severity=WARN] idle warning"));
+    for (unsigned index = 0; index < count; ++index) {
+        SFH_REQUIRE(records[index + 1].ends_with(message + " " + std::to_string(index)));
+    }
+    SFH_REQUIRE(records.back().ends_with("severity=ERROR] after all warnings"));
+
+    SFH_REQUIRE(logger.write(sfh::LogSeverity::warning, "before reopen"));
+    SFH_REQUIRE(logger.open(next_path.c_str()));
+    const auto first_records = split_records(read_file(first_path));
+    SFH_REQUIRE(first_records.size() == count + 3);
+    SFH_REQUIRE(first_records.back().ends_with("severity=WARN] before reopen"));
+
+    SFH_REQUIRE(logger.write(sfh::LogSeverity::warning, "before close"));
+    logger.close();
+    const auto next_records = split_records(read_file(next_path));
+    SFH_REQUIRE(next_records.size() == 1);
+    SFH_REQUIRE(next_records.front().ends_with("severity=WARN] before close"));
 }

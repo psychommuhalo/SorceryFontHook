@@ -623,6 +623,7 @@ SFH_TEST(dynamic_sentence_hook_fails_root_atomically_and_logs_each_reason_once) 
     TempDirectory temp;
     const auto log_path = temp.path() / L"hook.log";
     sfh::Logger logger;
+    logger.set_min_level(sfh::LogSeverity::info);
     SFH_REQUIRE(logger.open(log_path.c_str()));
     {
         InstalledHook installed{load_layouts(root_layout), &logger};

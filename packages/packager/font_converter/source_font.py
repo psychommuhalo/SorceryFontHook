@@ -19,7 +19,7 @@ _VARIABLE_TABLES = {"fvar", "avar", "cvar", "gvar", "HVAR", "MVAR", "VVAR", "VAR
 
 def read_font_codepoints(path: Path) -> frozenset[int]:
     try:
-        with TTFont(path) as font:
+        with TTFont(path, lazy=True, checkChecksums=0) as font:
             cmap = font.getBestCmap()
             if cmap is None:
                 raise ValueError("source font has no Unicode cmap subtable")
@@ -93,7 +93,7 @@ class SourceFont:
         path = Path(path)
         font = None
         try:
-            font = TTFont(path, lazy=False, checkChecksums=2)
+            font = TTFont(path, lazy=True, checkChecksums=0)
             tables = set(font.keys())
             missing = sorted(_REQUIRED_TABLES - tables)
             if missing:

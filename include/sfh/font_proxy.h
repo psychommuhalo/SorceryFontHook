@@ -74,6 +74,7 @@ struct ConstructionContext {
     size_t kerning_cursor{1};
     bool failed{};
     ConstructionContext* previous{};
+    const ProxyState* state{};
 };
 
 class ConstructionScope {
@@ -90,6 +91,7 @@ public:
     ConstructionReport finish() noexcept;
 
 private:
+    std::shared_ptr<const ProxyState> state_;
     ConstructionContext context_{};
     ConstructionReport report_{};
     bool owns_context_{};

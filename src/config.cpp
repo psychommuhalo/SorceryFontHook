@@ -882,25 +882,32 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         } else if (saw_locale_initial || saw_locale_toggle) {
             return {ConfigLoadStatus::invalid, std::nullopt};
         }
+        const auto distance_root = config.font_root_ / "distance";
+        std::filesystem::path canonical_distance_root;
         for (auto& mapping : config.mappings_) {
-            auto selected_root = config.font_root_;
+            const auto* selected_root = &config.font_root_;
+            const auto font_name = mapping.replacement_name + ".font";
+            const auto atlas_name = mapping.replacement_name + ".ktx";
             if (prefer_distance_fonts) {
-                const auto distance_root = config.font_root_ / "distance";
                 const bool has_font = std::filesystem::is_regular_file(
-                    distance_root / (mapping.replacement_name + ".font"), error);
+                    distance_root / font_name, error);
                 error.clear();
                 const bool has_atlas = std::filesystem::is_regular_file(
-                    distance_root / (mapping.replacement_name + ".ktx"), error);
+                    distance_root / atlas_name, error);
                 error.clear();
-                if (has_font && has_atlas) selected_root = distance_root;
+                if (has_font && has_atlas) {
+                    if (canonical_distance_root.empty()) {
+                        canonical_distance_root = std::filesystem::weakly_canonical(distance_root, error);
+                        if (error) return {ConfigLoadStatus::invalid, std::nullopt};
+                    }
+                    selected_root = &canonical_distance_root;
+                }
             }
-            mapping.font_path = std::filesystem::weakly_canonical(
-                selected_root / (mapping.replacement_name + ".font"), error);
+            mapping.font_path = std::filesystem::weakly_canonical(*selected_root / font_name, error);
             if (error || !is_contained(config.font_root_, mapping.font_path)) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
-            mapping.atlas_path = std::filesystem::weakly_canonical(
-                selected_root / (mapping.replacement_name + ".ktx"), error);
+            mapping.atlas_path = std::filesystem::weakly_canonical(*selected_root / atlas_name, error);
             if (error || !is_contained(config.font_root_, mapping.atlas_path)) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }

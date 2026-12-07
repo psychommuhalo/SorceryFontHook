@@ -33,6 +33,8 @@ struct ObbResult {
     bool ok{};
     std::wstring error;
     std::vector<ObbEntry> entries;
+    std::uint64_t output_size{};
+    Sha256 output_hash{};
 };
 
 ObbResult inspect_obb(const std::wstring& path);

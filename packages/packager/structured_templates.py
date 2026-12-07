@@ -445,19 +445,17 @@ def _nearest_parent_links(
 ) -> dict[str, tuple[TemplateSpec, SlotSpec]]:
     """Return only unambiguous nearest-template/owning-slot relationships."""
     links: dict[str, tuple[TemplateSpec, SlotSpec]] = {}
+    by_pointer: dict[tuple, list[TemplateSpec]] = {}
+    for spec in specs:
+        by_pointer.setdefault(tuple(_pointer_tokens(spec.source_pointer)), []).append(spec)
     for child in specs:
-        ancestors = [
-            parent
-            for parent in specs
-            if parent.layout_id != child.layout_id
-            and _proper_pointer_ancestor(parent.source_pointer, child.source_pointer)
-        ]
-        if not ancestors:
-            continue
-        nearest_depth = max(len(_pointer_tokens(parent.source_pointer)) for parent in ancestors)
-        nearest = [
-            parent for parent in ancestors if len(_pointer_tokens(parent.source_pointer)) == nearest_depth
-        ]
+        tokens = tuple(_pointer_tokens(child.source_pointer))
+        nearest = []
+        for depth in range(len(tokens) - 1, -1, -1):
+            nearest = [parent for parent in by_pointer.get(tokens[:depth], ())
+                       if parent.layout_id != child.layout_id]
+            if nearest:
+                break
         if len(nearest) != 1:
             continue
         parent = nearest[0]
@@ -469,6 +467,41 @@ def _nearest_parent_links(
         if len(owning_slots) == 1:
             links[child.layout_id] = (parent, owning_slots[0])
     return links
+
+
+def indexed_template_relations(specs):
+    """Find publication parents using source-slot prefixes within each route."""
+    slots = {}
+    children = {spec.layout_id: [] for spec in specs}
+    for spec in specs:
+        for slot in spec.slots:
+            slots.setdefault((spec.relative_path, slot.source_pointer), set()).add(spec.layout_id)
+
+    parents = {}
+    for spec in specs:
+        parent = None
+        pointer = spec.source_pointer
+        while pointer:
+            pointer = pointer.rpartition("/")[0]
+            owners = slots.get((spec.relative_path, pointer))
+            if owners:
+                parent = max((owner for owner in owners if owner != spec.layout_id), default=None)
+                if parent is not None:
+                    children[parent].append(spec.layout_id)
+                    break
+        parents[spec.layout_id] = parent
+
+    roots = {}
+    for layout in parents:
+        root = layout
+        seen = set()
+        while parents[root] is not None:
+            if root in seen:
+                raise ImportValidationError("template relation cycle")
+            seen.add(root)
+            root = parents[root]
+        roots[layout] = root
+    return parents, {key: tuple(sorted(values)) for key, values in children.items()}, roots
 
 
 def close_source_template_parent_selection(
@@ -761,7 +794,16 @@ def discover_templates(
     def recognized(value: object, path: tuple[str | int, ...]) -> bool:
         return _recognized_node(value) or opaque(value, path)
 
+    purity: dict[object, bool] = {}
+
     def pure(value: object, path: tuple[str | int, ...]) -> bool:
+        # Opaque evidence applies to a source occurrence, so include its path.
+        key = id(value) if opaque_evidence is None else (id(value), path)
+        if key not in purity:
+            purity[key] = compute_purity(value, path)
+        return purity[key]
+
+    def compute_purity(value: object, path: tuple[str | int, ...]) -> bool:
         if isinstance(value, str):
             return True
         if isinstance(value, list):

@@ -7,6 +7,8 @@
 
 #include <array>
 #include <bit>
+#include <chrono>
+#include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <memory>
@@ -41,6 +43,7 @@ struct Object {
     bool choose_then{};
     unsigned original_calls{};
     unsigned path_reads{};
+    unsigned utf8_reads{};
     unsigned references{1};
 };
 
@@ -57,12 +60,12 @@ FakeClass ink_condition{"INKConditionContentElement", &ink_content, 4};
 FakeClass ink_divert{"INKDivertContentElement", &ink_content, 4};
 FakeClass ink_chunk{"INKStoryChunk", &ns_object, 4};
 
-std::array<FakeSelector, 18> selectors{{
+std::array<FakeSelector, 20> selectors{{
     {"evaluateInChunk:"}, {"appendString:"}, {"contentValue"}, {"value"},
     {"condition"}, {"then"}, {"otherwise"}, {"destinationPath"},
     {"currentEvaluatedString"}, {"count"}, {"objectAtIndex:"}, {"UTF8String"},
     {"stringWithUTF8String:"}, {"retain"}, {"release"}, {"setString:"}, {"path"},
-    {"sentinel"}}};
+    {"sentinel"}, {"length"}, {"characterAtIndex:"}}};
 
 FakeIvar content_array_ivar{&ink_array, "_contentArray", "@", 4};
 std::vector<FakeMethod> methods;
@@ -157,7 +160,25 @@ sfh::ObjcId array_at(sfh::ObjcId self, sfh::Selector, unsigned index) {
     const auto& values = object(self)->items;
     return index < values.size() ? objc(values[index]) : nullptr;
 }
-const char* utf8(sfh::ObjcId self, sfh::Selector) { return object(self)->text.c_str(); }
+const char* utf8(sfh::ObjcId self, sfh::Selector) {
+    ++object(self)->utf8_reads;
+    return object(self)->text.c_str();
+}
+
+unsigned utf16_length(sfh::ObjcId self, sfh::Selector) {
+    const auto& text = object(self)->text;
+    if (text.empty()) return 0;
+    return static_cast<unsigned>(MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, text.data(),
+        static_cast<int>(text.size()), nullptr, 0));
+}
+
+std::uint16_t utf16_character_at(sfh::ObjcId self, sfh::Selector, unsigned index) {
+    const auto& text = object(self)->text;
+    std::wstring units(utf16_length(self, nullptr), L'\0');
+    MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, text.data(),
+        static_cast<int>(text.size()), units.data(), static_cast<int>(units.size()));
+    return static_cast<std::uint16_t>(units.at(index));
+}
 sfh::ObjcId make_string(sfh::ObjcId, sfh::Selector, const char* text) {
     factory_string = {&ns_string, Kind::string, text ? text : ""};
     objects.push_back(&factory_string);
@@ -545,6 +566,64 @@ SFH_TEST(story_branch_hook_cleanup_only_mode_repairs_spacing_with_empty_layouts)
     SFH_REQUIRE(direct_method(&ink_literal, selector("evaluateInChunk:"))->imp == as_imp(&original_literal));
     SFH_REQUIRE(direct_method(&ink_condition, selector("evaluateInChunk:"))->imp == as_imp(&original_condition));
     SFH_REQUIRE(direct_method(&ink_divert, selector("evaluateInChunk:"))->imp == as_imp(&original_divert));
+}
+
+SFH_TEST(story_branch_hook_outside_append_timing) {
+    reset_runtime();
+    Scene scene;
+    Object fragment{&ns_string, Kind::string, "祂以黑豹的面目现身"};
+    Object spaced{&ns_string, Kind::string, " 祂以黑豹的面目现身"};
+    Object* chunks[] = {&fragment, &spaced};
+    objects.insert(objects.end(), {&fragment, &spaced});
+    Installed installed{load_empty_layouts()};
+    SFH_REQUIRE(installed.prepared && installed.staged);
+    const auto command = selector("appendString:");
+    const auto append = std::bit_cast<AppendFn>(direct_method(&ink_chunk, command)->imp);
+    constexpr unsigned repeats = 100;
+    constexpr unsigned fragments = 100;
+    const auto start = std::chrono::steady_clock::now();
+    for (unsigned repeat = 0; repeat < repeats; ++repeat) {
+        scene.backing.text.clear();
+        appended_objects.clear();
+        for (unsigned index = 0; index < fragments; ++index) {
+            append(objc(&scene.chunk), objc(command), objc(chunks[index % 25 == 24]));
+        }
+    }
+    const auto elapsed = std::chrono::duration<double, std::milli>(
+        std::chrono::steady_clock::now() - start).count();
+    std::printf("Story append: %u x %u fragments, %zu bytes each paragraph in %.3f ms\n",
+                repeats, fragments, scene.backing.text.size(), elapsed);
+    SFH_REQUIRE(scene.backing.text.size() == fragment.text.size() * fragments);
+    SFH_REQUIRE(set_string_calls == repeats * 4);
+}
+
+SFH_TEST(story_branch_hook_outside_append_reads_backing_only_for_candidates) {
+    reset_runtime();
+    methods.push_back({&ns_string, selector("length"), "I8@0:4", as_imp(&utf16_length)});
+    methods.push_back({&ns_string, selector("characterAtIndex:"), "S12@0:4I8",
+                       as_imp(&utf16_character_at)});
+    Scene scene;
+    Installed installed{load_empty_layouts()};
+    SFH_REQUIRE(installed.prepared && installed.staged);
+    const auto command = selector("appendString:");
+    const auto append = std::bit_cast<AppendFn>(direct_method(&ink_chunk, command)->imp);
+    auto append_text = [&](const char* text) {
+        Object fragment{&ns_string, Kind::string, text};
+        append(objc(&scene.chunk), objc(command), objc(&fragment));
+    };
+    scene.backing.text.clear();
+    append_text("月");
+    append_text("光");
+    append_text(" ");
+    SFH_REQUIRE(scene.backing.utf8_reads == 0);
+    append_text(" 照");
+    SFH_REQUIRE(scene.backing.text == "月光照");
+    SFH_REQUIRE(scene.backing.utf8_reads == 1);
+    append_text("亮 长街");
+    SFH_REQUIRE(scene.backing.text == "月光照亮长街");
+    append_text("<font name='甲 乙'");
+    append_text(">长 夜</font>");
+    SFH_REQUIRE(scene.backing.text == "月光照亮长街<font name='甲 乙'>长夜</font>");
 }
 
 SFH_TEST(story_branch_hook_accepts_more_than_seven_branch_flush_layouts) {

@@ -691,18 +691,8 @@ bool RunManagerOperation(const EntryPaths& paths, EntryRole role, ManagerStage s
         stage(window, L"正在校验并保存原版游戏文件…");
         result = run_install_transaction(transaction_paths, manifest);
     } else {
-        stage(window, L"正在检查已有安装…");
-        auto inspection = inspect_installation(transaction_paths, manifest);
-        if (inspection.status == InstallStatus::recoverable) {
-            stage(window, L"正在恢复上次安装…");
-            result = recover_installation(transaction_paths, manifest);
-            if (!result.ok) { failure = result.error; return false; }
-            inspection = inspect_installation(transaction_paths, manifest);
-        }
-        const bool install = inspection.status == InstallStatus::vanilla;
-        stage(window, install ? L"正在安装汉化…" : L"正在修复汉化文件…");
-        result = install ? run_install_transaction(transaction_paths, manifest)
-                         : repair_installation(transaction_paths, manifest);
+        stage(window, L"正在检查并修复汉化文件…");
+        result = repair_installation(transaction_paths, manifest);
     }
     if (result.ok && role != EntryRole::uninstall) {
         stage(window, L"正在检查玩家设置…");

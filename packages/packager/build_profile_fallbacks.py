@@ -10,7 +10,7 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
+from typing import Iterable, Mapping
 
 from fontTools import subset
 from fontTools.ttLib import TTFont, TTLibError, newTable
@@ -96,6 +96,7 @@ def _read_profile(
     output_path: Path,
     inputs: dict[str, tuple[Path, bytes]],
     character_source_override: Path | None,
+    source_font_override: Path | None,
 ) -> tuple[Path, tuple[int, ...]]:
     path = directory / _INI_NAME
     _record_input(path, inputs)
@@ -109,7 +110,7 @@ def _read_profile(
     section = parser["profile"]
     if "source_font" not in section:
         raise ValueError(f"{path}: missing profile key: source_font")
-    source_font = resolve_profile_input(
+    source_font = source_font_override or resolve_profile_input(
         directory, section["source_font"].strip(), "source_font", shared=True
     )
     _record_input(source_font, inputs)
@@ -190,7 +191,7 @@ def _subset_bytes(font_path: Path, codepoints: tuple[int, ...]) -> bytes:
     options.notdef_outline = True
     options.recalc_timestamp = False
     options.canonical_order = True
-    with TTFont(font_path, lazy=False, checkChecksums=2) as font:
+    with TTFont(font_path, lazy=True, checkChecksums=0) as font:
         subsetter = subset.Subsetter(options=options)
         subsetter.populate(unicodes=codepoints)
         subsetter.subset(font)
@@ -234,6 +235,7 @@ def build_profile_fallbacks(
     *,
     profile_names: Iterable[str] | None = None,
     character_source_override: Path | None = None,
+    source_fonts: Mapping[str, Path] | None = None,
 ) -> tuple[ProfileFallbackResult, ...]:
     """Create primary-missing subsets for direct-child converter profiles."""
 
@@ -278,11 +280,13 @@ def build_profile_fallbacks(
         missing = sorted(selected_names - {path.name for path in directories})
         raise ValueError(f"converter profile is missing: {missing[0]}")
 
-    with TTFont(fallback_path, lazy=False, checkChecksums=2) as fallback:
+    with TTFont(fallback_path, lazy=True, checkChecksums=0) as fallback:
         fallback_coverage = _coverage(fallback, "fallback font")
 
     pending: list[tuple[ProfileFallbackResult, bytes, tuple[int, ...]]] = []
     output_snapshots: dict[str, tuple[Path, bool, bytes | None]] = {}
+    coverage_by_font = {}
+    subset_by_codepoints = {}
     for directory in directories:
         output_path = (
             staged_root / directory.name / output_name
@@ -291,13 +295,18 @@ def build_profile_fallbacks(
             if output_subdir is not None
             else directory / output_name
         )
-        source_font, requested = _read_profile(directory, output_path, inputs, character_source_override)
+        source_font, requested = _read_profile(
+            directory, output_path, inputs, character_source_override,
+            source_fonts.get(directory.name) if source_fonts is not None else None,
+        )
         output_key = str(output_path.resolve()).casefold()
         if output_key in inputs:
             raise ValueError(f"output path conflicts with an input: {output_path}")
         output_snapshots[output_key] = _snapshot_output(output_path)
-        with TTFont(source_font, lazy=False, checkChecksums=2) as primary:
-            primary_coverage = _coverage(primary, f"{directory.name} primary font")
+        if source_font not in coverage_by_font:
+            with TTFont(source_font, lazy=True, checkChecksums=0) as primary:
+                coverage_by_font[source_font] = _coverage(primary, f"{directory.name} primary font")
+        primary_coverage = coverage_by_font[source_font]
         primary_missing = tuple(
             codepoint for codepoint in requested if codepoint not in primary_coverage
         )
@@ -330,7 +339,9 @@ def build_profile_fallbacks(
             unresolved=unresolved,
             output_path=output_path,
         )
-        pending.append((result, _subset_bytes(fallback_path, selected), selected))
+        if selected not in subset_by_codepoints:
+            subset_by_codepoints[selected] = _subset_bytes(fallback_path, selected)
+        pending.append((result, subset_by_codepoints[selected], selected))
 
     for path, digest in inputs.values():
         try:

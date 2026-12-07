@@ -34,8 +34,9 @@ from .review_only import _review_only_identity, partition_review_only_snapshot, 
 from .source_order import _classify_targets, _resolve_rows, source_pointer_ordinal
 from .source_order import _execution_path
 from .story_routes import AUTHORITATIVE_TRANSLATION_PATHS
-from .structured_templates import discover_templates, template_spec_allows_publication
-from .template_contracts import SCHEMA_V3, template_relations
+from .structured_templates import TemplateSpec, discover_templates, template_spec_allows_publication
+from .template_contracts import SCHEMA_V3
+from .structured_templates import indexed_template_relations
 
 
 EXPORTER_V3 = "sorcery-structured-template-registry/3"
@@ -196,7 +197,7 @@ def register_review_only_rows(
     they are intentionally absent from ``entries`` and all publication groups.
     """
 
-    result = copy.deepcopy(dict(registry))
+    result = dict(registry)
     existing = result.get("review_only_entries", [])
     if not isinstance(existing, list):
         raise ImportValidationError("review-only registry entries must be an array")
@@ -277,6 +278,7 @@ def _build_registry_entries(
     obb_root: Path | None,
     retained_containers: Mapping[str, Mapping[str, object]] | None,
     *, preview_templates: bool = False,
+    source_discovery: dict[str, tuple[object, tuple[TemplateSpec, ...]]] | None = None,
 ) -> dict[str, Any]:
     source_root = Path(source_root).resolve(strict=True)
     if retained_containers is None:
@@ -298,8 +300,12 @@ def _build_registry_entries(
     specs = []
     by_route = {}
     for relative, document_spec in relative_specs.items():
-        by_route[relative] = []
-        for spec in discover_templates(relative, document_spec.id, documents[document_spec.id]):
+        by_route[relative] = {}
+        document = documents[document_spec.id]
+        discovered = discover_templates(relative, document_spec.id, document)
+        if source_discovery is not None and discovered:
+            source_discovery[relative] = (document, discovered)
+        for spec in discovered:
             identity = (relative, spec.key, spec.canonical_original)
             row = template_rows.get(identity)
             if row is None:
@@ -307,7 +313,7 @@ def _build_registry_entries(
             matched.add(identity)
             if template_spec_allows_publication(spec):
                 specs.append(spec)
-                by_route[relative].append(spec)
+                by_route[relative].setdefault(spec.source_pointer, []).append(spec)
             else:
                 review_only.append(review_only_entry_for_row(row))
     stale = template_rows.keys() - matched
@@ -317,7 +323,7 @@ def _build_registry_entries(
     del documents
     if len({spec.layout_id for spec in specs}) != len(specs):
         raise ImportValidationError("duplicate template layout_id")
-    parents, children, roots = template_relations(specs)
+    parents, children, roots = indexed_template_relations(specs)
 
     containers = {}
     document_records = {}
@@ -363,10 +369,11 @@ def _build_registry_entries(
         if row.exact_identity in shadowed_exact:
             shadowed.append(entry)
             continue
-        containing = [
-            spec for spec in by_route[row.relative_path]
-            if item.pointer.startswith(spec.source_pointer + "/")
-        ]
+        containing = []
+        ancestor = item.pointer
+        while ancestor:
+            ancestor = ancestor.rpartition("/")[0]
+            containing.extend(by_route[row.relative_path].get(ancestor, ()))
         parent, _, index = item.pointer.rpartition("/")
         if index.isdigit() and any(
             parent == spec.source_pointer and int(index) not in spec.source_slot_indices
@@ -442,6 +449,7 @@ def build_registry_v3(
     snapshot: TranslationSnapshot | None = None,
     retained_containers: Mapping[str, Mapping[str, object]] | None = None,
     preview_templates: bool = False,
+    source_discovery: dict[str, tuple[object, tuple[TemplateSpec, ...]]] | None = None,
 ) -> dict[str, object]:
     """Build v3, binding branch rows only with paired inventory and source evidence."""
 
@@ -458,7 +466,7 @@ def build_registry_v3(
         if actual_branch:
             raise ImportValidationError("branch-flush rows require inventory and story documents")
         return _build_registry_entries(snapshot, source_root, obb_root, retained_containers,
-                                       preview_templates=preview_templates)
+                                       preview_templates=preview_templates, source_discovery=source_discovery)
 
     audit = audit_branch_flush(story_documents, frozen_inventory)
     _validate_windows(audit)
@@ -485,7 +493,7 @@ def build_registry_v3(
         )
 
     registry = _build_registry_entries(snapshot, source_root, obb_root, retained_containers,
-                                       preview_templates=preview_templates)
+                                       preview_templates=preview_templates, source_discovery=source_discovery)
     # ``branch_flush_inventory_sha256`` is part of the native v3 ABI and
     # therefore remains the digest of the persisted inventory supplied as
     # provenance.  The source-reproved digest is exposed by
@@ -628,6 +636,7 @@ def rebuild_registry_v3_for_snapshot(
     story_documents: Mapping[str, object] | None = None,
     review_only_rows: Sequence[TranslationRow] | None = None,
     preview_templates: bool = False,
+    source_discovery: dict[str, tuple[object, tuple[TemplateSpec, ...]]] | None = None,
 ) -> dict[str, object]:
     """Rebuild the v3 registry for one exporter-owned output snapshot.
 
@@ -668,6 +677,7 @@ def rebuild_registry_v3_for_snapshot(
         snapshot=runtime_snapshot,
         retained_containers=retained,
         preview_templates=preview_templates,
+        source_discovery=source_discovery,
     )
     return register_review_only_rows(registry, review_rows)
 

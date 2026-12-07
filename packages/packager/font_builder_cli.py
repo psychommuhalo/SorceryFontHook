@@ -8,8 +8,7 @@ import json
 import shutil
 import sys
 import tempfile
-from contextlib import redirect_stdout
-from functools import partial
+from dataclasses import replace
 from pathlib import Path
 from zipfile import BadZipFile
 
@@ -49,14 +48,11 @@ def _distinct_profile_sources(items):
 
 
 def build_fonts(args: argparse.Namespace, progress) -> None:
-    from packages.packager.build_distance_fonts import build_distance_fonts
+    from packages.packager.build_distance_fonts import build_distance_artifacts
     from packages.packager.build_profile_fallbacks import build_profile_fallbacks
-    from packages.packager.font_converter.converter import _validate_png, convert_profile
-    from packages.packager.font_converter.format_profiles import detect_profile
-    from packages.packager.font_converter.format_profiles.sfhsdf01 import _records
-    from packages.packager.font_converter.ktx import decode_distance_atlas
+    from packages.packager.font_converter.converter import build_bitmap_artifacts
     from packages.packager.font_converter.profile_config import discover_profiles, resolve_profile_input
-    from packages.packager.font_converter.publication import PublicationArtifact, publish_artifacts
+    from packages.packager.font_converter.publication import publish_artifacts
 
     validated_fonts = {}
 
@@ -109,7 +105,7 @@ def build_fonts(args: argparse.Namespace, progress) -> None:
         shared.mkdir()
         for name in (*CHARACTER_FILES, SYMBOL_FONT):
             shutil.copyfile(kit_shared / name, shared / name)
-        for name, source_font in sources.items():
+        for name in names:
             template = kit_templates / name
             config = read_profile(template / "font-converter.ini")
             section = config["profile"]
@@ -118,37 +114,34 @@ def build_fonts(args: argparse.Namespace, progress) -> None:
             template_font = resolve_profile_input(template, section["template_font"], "template_font")
             section["template_font"] = template_font.name
             shutil.copyfile(template_font, profile / template_font.name)
-            shutil.copyfile(source_font, profile / f"user-source{source_font.suffix.lower()}")
-            section["source_font"] = f"user-source{source_font.suffix.lower()}"
+            section["source_font"] = f"../../font-shared/{SYMBOL_FONT}"
             section["fallback_source_fonts"] = f"{FALLBACK_SUBSET},../../font-shared/{SYMBOL_FONT}"
             with (profile / "font-converter.ini").open("w", encoding="utf-8") as stream:
                 config.write(stream)
 
         progress("fallback", "", 0, total, 5, "Building fallback subsets")
-        build_profile_fallbacks(profiles, fallback_font, FALLBACK_SUBSET, profile_names=names)
-        configs = {config.name: config for config in discover_profiles(profiles, profile_names=names)}
-        artifacts = []
-        for done, name in enumerate(names):
-            progress("build", name, done, total, 10 + 85 * done // total, "Building font")
-            config = configs[name]
-            generated = workspace / "generated" / name
-            if args.mode == "sdf":
-                with redirect_stdout(sys.stderr):
-                    build_distance_fonts(profiles, generated, obb, tool, (name,))
-                font = generated / "distance" / f"{config.output_name}.font"
-                atlas = font.with_suffix(".ktx")
-                validate_font, validate_atlas = _records, decode_distance_atlas
-            else:
-                result = convert_profile(config, generated)
-                font, atlas = result.font_path, result.atlas_path
-                dimensions = (result.atlas_width, result.atlas_height)
-                encoding = detect_profile(font.read_bytes(), config.format_name)
-                validate_font = partial(encoding.validate_font, atlas_width=dimensions[0], atlas_height=dimensions[1])
-                validate_atlas = partial(_validate_png, size=dimensions)
-            artifacts.extend((
-                PublicationArtifact(destination / font.name, font.read_bytes(), validate_font),
-                PublicationArtifact(destination / atlas.name, atlas.read_bytes(), validate_atlas),
-            ))
+        build_profile_fallbacks(profiles, fallback_font, FALLBACK_SUBSET, profile_names=names,
+                                source_fonts=sources)
+        configs_by_name = {config.name: replace(config, source_font=sources[config.name])
+                           for config in discover_profiles(profiles, profile_names=names)}
+        configs = [configs_by_name[name] for name in names]
+
+        def build_progress(done):
+            progress("build", names[done], done, total, 10 + 85 * done // total, "Building font")
+
+        if args.mode == "sdf":
+            build_progress(0)
+
+            def built(report, done):
+                if done < total:
+                    build_progress(done)
+
+            artifacts, _ = build_distance_artifacts(
+                configs, destination, obb, tool,
+                compress_level=2, progress=built,
+            )
+        else:
+            artifacts = build_bitmap_artifacts(configs, destination, build_progress)
 
         progress("deploy", "", total, total, 95, "Publishing font batch")
         publish_artifacts(artifacts)

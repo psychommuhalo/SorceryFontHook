@@ -1,6 +1,8 @@
 #pragma once
 #include <Windows.h>
+#include <atomic>
 #include <cstddef>
+#include <cstdint>
 #include <string_view>
 #include <vector>
 
@@ -106,8 +108,8 @@ private:
 
     SRWLOCK lock_ = SRWLOCK_INIT;
     CONDITION_VARIABLE ready_condition_ = CONDITION_VARIABLE_INIT;
-    Imp original_{};
-    bool ready_{};
+    static constexpr std::uintptr_t unpublished = 1;
+    std::atomic<std::uintptr_t> fast_imp_{unpublished};
 };
 
 class HookTransaction {

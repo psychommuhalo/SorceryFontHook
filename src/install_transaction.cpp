@@ -4,6 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <Windows.h>
 #include "sfh/native_archive_io.h"
+#include "sfh/install_state_reader.h"
 #include <tlhelp32.h>
 
 #include <algorithm>
@@ -12,13 +13,21 @@
 #include <chrono>
 #include <filesystem>
 #include <fstream>
+#include <future>
 #include <limits>
 #include <span>
 #include <string>
 #include <system_error>
 #include <vector>
 
+namespace sfh::state_reader {
+installer::StateResult read_install_state_with_identity(const std::filesystem::path& root,
+                                                         std::string& file_identity);
+}
+
 namespace sfh::installer {
+bool write_install_state_with_identity(const std::wstring& backup_root, const InstallState& state,
+                                       std::string_view file_identity, std::wstring& error);
 namespace {
 
 namespace fs = std::filesystem;
@@ -27,6 +36,7 @@ constexpr std::wstring_view original_game_name = L"Sorcery!.original.exe";
 constexpr wchar_t install_mutex_name[] = L"Local\\SorceryFontHook.OBB.Install.v2";
 constexpr std::string_view original_profile = "original";
 constexpr std::string_view zh_cn_profile = "zh-CN";
+constexpr std::wstring_view generation_journal_name = L".installation-generation.journal";
 
 class InstallMutex {
 public:
@@ -199,21 +209,30 @@ void append_file_identity(std::string& bytes, std::string_view kind, const Insta
     bytes += '\n';
 }
 
+void append_replacement_identity(std::string& bytes, const InstallObb& obb) {
+    bytes += "obb\t" + obb.original.relative_path + "\n";
+    for (const auto& replacement : obb.replacements) {
+        bytes += "replace\t" + obb.original.relative_path + '\t' + replacement.entry_name + '\t' +
+            replacement.payload.relative_path + '\t' + std::to_string(replacement.payload.size) + '\t' +
+            format_hash(replacement.payload.hash) + '\t' + std::to_string(replacement.decoded_size) + '\t' +
+            format_hash(replacement.decoded_hash) + '\t' + (replacement.compressed ? "zlib" : "raw") + '\n';
+    }
+}
+
 bool manifest_identity(const InstallManifest& manifest, Sha256& digest) {
     std::string bytes = "sorcery-font-hook-install-manifest-identity/v1\nrelease\t" +
         std::to_string(manifest.release) + "\n";
     bytes += "game\t" + manifest.game.relative_path + "\n";
     bytes += "zlib\t" + manifest.zlib.relative_path + "\n";
-    for (const auto& obb : manifest.obbs) {
-        bytes += "obb\t" + obb.original.relative_path + "\n";
-        for (const auto& replacement : obb.replacements) {
-            bytes += "replace\t" + obb.original.relative_path + '\t' + replacement.entry_name + '\t' +
-                replacement.payload.relative_path + '\t' + std::to_string(replacement.payload.size) + '\t' +
-                format_hash(replacement.payload.hash) + '\t' + std::to_string(replacement.decoded_size) + '\t' +
-                format_hash(replacement.decoded_hash) + '\t' + (replacement.compressed ? "zlib" : "raw") + '\n';
-        }
-    }
+    for (const auto& obb : manifest.obbs) append_replacement_identity(bytes, obb);
     return sha256_text(bytes, digest);
+}
+
+std::string obb_replacement_hash(const InstallObb& obb) {
+    std::string bytes;
+    append_replacement_identity(bytes, obb);
+    Sha256 digest{};
+    return sha256_text(bytes, digest) ? format_hash(digest) : std::string{};
 }
 
 bool profile_identity(const InstallManifest& manifest, std::string_view profile, Sha256& digest) {
@@ -435,8 +454,7 @@ bool verify_state_identity(const InstallPaths& paths, const InstallManifest& man
     }
     Sha256 manifest_hash{};
     Sha256 payload_hash{};
-    if (!profile_identity(manifest, state.active_profile, manifest_hash) ||
-        !payload_tree_identity(paths, manifest, payload_hash, error)) {
+    if (!profile_identity(manifest, state.active_profile, manifest_hash)) {
         if (error.empty()) error = L"cannot verify state identity";
         return false;
     }
@@ -446,11 +464,120 @@ bool verify_state_identity(const InstallPaths& paths, const InstallManifest& man
         manifest_matches = manifest_identity(manifest, legacy_manifest_hash) &&
             state.active_manifest_sha256 == legacy_manifest_hash;
     }
-    if (!manifest_matches || state.payload_tree_sha256 != payload_hash) {
+    if (!manifest_matches) {
+        error = L"state identity hash mismatch";
+        return false;
+    }
+    if (!payload_tree_identity(paths, manifest, payload_hash, error)) return false;
+    if (state.payload_tree_sha256 != payload_hash) {
         error = L"state identity hash mismatch";
         return false;
     }
     return true;
+}
+
+bool append_disk_identity(const fs::path& path, const InstallFile& expected, bool obb,
+                          std::string& identity) {
+    const auto handle = CreateFileW(path.c_str(), FILE_READ_ATTRIBUTES | (obb ? FILE_READ_DATA : 0U),
+                                    FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+                                    FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+    if (handle == INVALID_HANDLE_VALUE) return false;
+    BY_HANDLE_FILE_INFORMATION info{};
+    FILE_BASIC_INFO basic{};
+    std::array<unsigned char, 16> header{};
+    DWORD read{};
+    const bool ok = GetFileInformationByHandle(handle, &info) &&
+        !(info.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) &&
+        GetFileInformationByHandleEx(handle, FileBasicInfo, &basic, sizeof(basic)) &&
+        (!obb || (ReadFile(handle, header.data(), static_cast<DWORD>(header.size()), &read, nullptr) &&
+                  read == header.size() && std::equal(header.begin(), header.begin() + 8, "AP_Pack!")));
+    CloseHandle(handle);
+    const std::uint64_t size = (static_cast<std::uint64_t>(info.nFileSizeHigh) << 32) | info.nFileSizeLow;
+    if (!ok || size != expected.size) return false;
+    const std::uint64_t index = (static_cast<std::uint64_t>(info.nFileIndexHigh) << 32) | info.nFileIndexLow;
+    identity += std::to_string(size) + ":" + std::to_string(basic.LastWriteTime.QuadPart) +
+        ":" + std::to_string(basic.ChangeTime.QuadPart) + ":" +
+        std::to_string(info.dwVolumeSerialNumber) + ":" + std::to_string(index) + ":" +
+        format_hash(expected.hash);
+    if (obb) {
+        constexpr std::string_view digits = "0123456789ABCDEF";
+        for (const auto byte : header) {
+            identity += digits[byte >> 4];
+            identity += digits[byte & 15];
+        }
+    }
+    identity += ',';
+    return true;
+}
+
+std::string committed_file_identity(const InstallPaths& paths, const InstallManifest& manifest,
+                                    const InstallState& state) {
+    std::wstring error;
+    Sha256 manifest_hash{};
+    if (state.phase != "committed" || state.schema_version < 2 || state.base != "original" ||
+        state.release != manifest.release || !state_layout_matches_manifest(state, manifest, error) ||
+        state.installed.size() != manifest.obbs.size() + 1 ||
+        !profile_identity(manifest, state.active_profile, manifest_hash) ||
+        manifest_hash != state.active_manifest_sha256 || state.installed.back().hash != state.proxy_hash) {
+        return {};
+    }
+    std::string identity = "v2," + format_hash(manifest_hash) + format_hash(state.payload_tree_sha256) + ",";
+    for (const auto& obb : manifest.obbs) {
+        const auto hash = obb_replacement_hash(obb);
+        if (hash.empty()) return {};
+        identity += hash;
+    }
+    identity += ',';
+    const fs::path game(paths.game_root);
+    const fs::path backup(paths.backup_root);
+    const fs::path resources(paths.resource_root);
+    struct FileIdentityInput {
+        const fs::path& root;
+        const InstallFile& file;
+        bool obb;
+    };
+    std::vector<FileIdentityInput> files;
+    for (std::size_t i = 0; i < state.originals.size(); ++i) {
+        files.push_back({backup, state.originals[i], i != 0});
+    }
+    for (std::size_t i = 0; i < state.installed.size(); ++i) {
+        files.push_back({game, state.installed[i], i < manifest.obbs.size()});
+    }
+    auto original_exe = state.originals.front();
+    original_exe.relative_path = "Sorcery!.original.exe";
+    files.push_back({game, original_exe, false});
+    for (const auto& obb : manifest.obbs)
+        for (const auto& replacement : obb.replacements) files.push_back({resources, replacement.payload, false});
+    const auto read_files = [&](std::size_t begin, std::size_t end, std::string& output) {
+        output.reserve(output.size() + (end - begin) * 128);
+        for (std::size_t i = begin; i < end; ++i) {
+            const auto& [root, file, obb] = files[i];
+            if (!append_disk_identity(root / fs::path(file.relative_path), file, obb, output)) return false;
+        }
+        return true;
+    };
+    if (files.size() < 24) {
+        if (!read_files(0, files.size(), identity)) return {};
+        return identity;
+    }
+    // Join each group before releasing the manifest paths captured by the workers.
+    constexpr std::size_t group_count = 6;
+    std::array<std::future<std::string>, group_count - 1> pending;
+    for (std::size_t group = 1; group < group_count; ++group) {
+        pending[group - 1] = std::async(std::launch::async, [&, group] {
+            std::string output;
+            if (!read_files(files.size() * group / group_count,
+                            files.size() * (group + 1) / group_count, output)) output.clear();
+            return output;
+        });
+    }
+    if (!read_files(0, files.size() / group_count, identity)) return {};
+    for (auto& group : pending) {
+        const auto output = group.get();
+        if (output.empty()) return {};
+        identity += output;
+    }
+    return identity;
 }
 
 bool migrate_legacy_state(const InstallPaths& paths, const InstallManifest& manifest,
@@ -634,10 +761,6 @@ std::vector<ObbReplacement> load_replacements(const InstallPaths& paths,
     std::vector<ObbReplacement> result;
     for (const auto& item : obb.replacements) {
         const fs::path path = fs::path(paths.resource_root) / fs::path(item.payload.relative_path);
-        if (!matches_path(path, item.payload)) {
-            error = L"payload hash mismatch: " + widen_ascii(item.payload.relative_path);
-            return {};
-        }
         std::ifstream input(path, std::ios::binary | std::ios::ate);
         const auto end = input.tellg();
         if (end == std::streampos{-1}) {
@@ -645,9 +768,10 @@ std::vector<ObbReplacement> load_replacements(const InstallPaths& paths,
             return {};
         }
         const auto length = static_cast<std::streamoff>(end);
-        if (length < 0 || static_cast<std::uint64_t>(length) > SIZE_MAX ||
+        if (length < 0 || static_cast<std::uint64_t>(length) != item.payload.size ||
+            static_cast<std::uint64_t>(length) > SIZE_MAX ||
             length > (std::numeric_limits<std::streamsize>::max)()) {
-            error = L"payload is too large: " + path.wstring();
+            error = L"payload size mismatch: " + path.wstring();
             return {};
         }
         ObbReplacement replacement;
@@ -713,13 +837,30 @@ struct ProfileStage {
     fs::path temporary;
 };
 
+struct StagedProfileObb {
+    InstallFile installed;
+    std::wstring error;
+};
+
+StagedProfileObb stage_translated_obb(const InstallPaths& paths, const InstallObb& obb,
+                                     const fs::path& temporary, const fs::path& zlib) {
+    std::wstring error;
+    const auto replacements = load_replacements(paths, obb, error);
+    if (!error.empty()) return {{}, std::move(error)};
+    const auto source = fs::path(paths.backup_root) / fs::path(obb.original.relative_path);
+    const auto result = rebuild_obb(source.wstring(), temporary.wstring(), zlib.wstring(), replacements);
+    if (!result.ok) return {{}, result.error};
+    return {{obb.original.relative_path, result.output_size, result.output_hash}, {}};
+}
+
 bool stage_profile_from_backup(const InstallPaths& paths, const InstallManifest& manifest,
                                std::string_view target_profile, InstallState& state,
                                const InstallFile& proxy, std::vector<ProfileStage>& staged,
-                               std::wstring& error) {
+                               std::span<const InstallFile> reusable, std::wstring& error) {
     const fs::path game(paths.game_root);
     const fs::path backup(paths.backup_root);
     const fs::path zlib = game / fs::path(manifest.zlib.relative_path);
+    std::vector<std::future<StagedProfileObb>> builds;
     if (target_profile == zh_cn_profile) state.installed.clear();
     for (const auto& obb : manifest.obbs) {
         const fs::path source = backup / fs::path(obb.original.relative_path);
@@ -728,25 +869,13 @@ bool stage_profile_from_backup(const InstallPaths& paths, const InstallManifest&
             (L".SorceryFontHook." + widen_ascii(state.transaction_id) + L"." +
              destination.filename().wstring() + L".profile.tmp");
         if (target_profile == zh_cn_profile) {
-            auto replacements = load_replacements(paths, obb, error);
-            if (!error.empty()) return false;
-            const auto rebuilt = rebuild_obb(source.wstring(), temporary.wstring(), zlib.wstring(), replacements);
-            if (!rebuilt.ok) {
-                error = rebuilt.error;
-                return false;
+            const auto index = staged.size();
+            if (index < reusable.size() && !reusable[index].relative_path.empty()) {
+                staged.push_back({&obb, {}});
+                continue;
             }
-            const auto verified = verify_rebuilt_obb(
-                source.wstring(), temporary.wstring(), zlib.wstring(), replacements);
-            if (!verified.ok) {
-                error = verified.error;
-                return false;
-            }
-            const auto installed = describe(temporary, obb.original.relative_path);
-            if (installed.relative_path.empty()) {
-                error = L"cannot hash staged profile OBB";
-                return false;
-            }
-            state.installed.push_back(installed);
+            builds.push_back(std::async(std::launch::async, stage_translated_obb,
+                                        std::cref(paths), std::cref(obb), temporary, zlib));
         } else if (target_profile == original_profile) {
             const auto original = std::find_if(state.originals.begin(), state.originals.end(), [&](const InstallFile& file) {
                 return file.relative_path == obb.original.relative_path;
@@ -758,13 +887,32 @@ bool stage_profile_from_backup(const InstallPaths& paths, const InstallManifest&
         }
         staged.push_back({&obb, temporary});
     }
+    auto build = builds.begin();
+    for (std::size_t index = 0; target_profile == zh_cn_profile && index < staged.size(); ++index) {
+        if (staged[index].temporary.empty()) {
+            state.installed.push_back(reusable[index]);
+            continue;
+        }
+        auto result = (build++)->get();
+        if (!result.error.empty()) {
+            if (error.empty()) error = std::move(result.error);
+        } else {
+            state.installed.push_back(std::move(result.installed));
+        }
+    }
+    if (!error.empty()) {
+        for (const auto& item : staged) if (!item.temporary.empty()) DeleteFileW(item.temporary.c_str());
+        return false;
+    }
     if (target_profile == zh_cn_profile) state.installed.push_back(proxy);
     return true;
 }
 
 InstallResult rebuild_profile_from_backup(const InstallPaths& paths, const InstallManifest& manifest,
                                           InstallState state, std::string_view target_profile,
-                                          CommitCheckpoint callback, void* context) {
+                                          CommitCheckpoint callback, void* context,
+                                          std::string_view previous_identity = {},
+                                          bool backup_verified = false) {
     std::wstring error;
     if ((target_profile != original_profile && target_profile != zh_cn_profile) || process_running()) {
         return failed(InstallStatus::invalid,
@@ -772,7 +920,7 @@ InstallResult rebuild_profile_from_backup(const InstallPaths& paths, const Insta
                           ? L"unsupported localization profile"
                           : L"Sorcery! is running");
     }
-    if (!verify_original_set(paths.backup_root, state.originals, error)) {
+    if (!backup_verified && !verify_original_set(paths.backup_root, state.originals, error)) {
         return failed(InstallStatus::invalid, std::move(error));
     }
     InstallFile proxy;
@@ -783,6 +931,22 @@ InstallResult rebuild_profile_from_backup(const InstallPaths& paths, const Insta
         return failed(InstallStatus::invalid, L"installation state generation is exhausted");
     }
 
+    std::vector<InstallFile> reusable;
+    if (state.active_profile == zh_cn_profile && target_profile == zh_cn_profile &&
+        state.installed.size() == manifest.obbs.size() + 1) {
+        const auto prefix = "v2," + format_hash(state.active_manifest_sha256) +
+            format_hash(state.payload_tree_sha256) + ",";
+        if (previous_identity.starts_with(prefix)) {
+            previous_identity.remove_prefix(prefix.size());
+            if (previous_identity.find(',') == manifest.obbs.size() * 64) {
+                reusable.resize(manifest.obbs.size());
+                for (std::size_t i = 0; i < manifest.obbs.size(); ++i) {
+                    if (previous_identity.substr(i * 64, 64) == obb_replacement_hash(manifest.obbs[i]))
+                        reusable[i] = state.installed[i];
+                }
+            }
+        }
+    }
     ++state.generation;
     state.active_profile = std::string(target_profile);
     state.operation = operation_name(InstallOperation::switch_profile);
@@ -804,7 +968,7 @@ InstallResult rebuild_profile_from_backup(const InstallPaths& paths, const Insta
 
     std::vector<ProfileStage> staged;
     staged.reserve(manifest.obbs.size());
-    if (!stage_profile_from_backup(paths, manifest, target_profile, state, proxy, staged, error)) {
+    if (!stage_profile_from_backup(paths, manifest, target_profile, state, proxy, staged, reusable, error)) {
         return failed(InstallStatus::recoverable, std::move(error));
     }
     if (!write_phase(paths, state, InstallPhase::staged, error) ||
@@ -820,13 +984,13 @@ InstallResult rebuild_profile_from_backup(const InstallPaths& paths, const Insta
             return failed(InstallStatus::recoverable, std::move(error));
         }
         const fs::path destination = game / fs::path(item.manifest->original.relative_path);
-        if (!MoveFileExW(item.temporary.c_str(), destination.c_str(),
-                         MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) ||
-            !matches_path(destination, state.installed[index])) {
+        if ((!item.temporary.empty() && !MoveFileExW(item.temporary.c_str(), destination.c_str(),
+                                                    MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) ||
+             (callback && !matches_path(destination, state.installed[index]))) {
             return failed(InstallStatus::recoverable, L"cannot commit verified profile OBB");
         }
         state.completed_swaps.push_back(item.manifest->original.relative_path);
-        if (!write_install_state_atomic(paths.backup_root, state, error) ||
+        if ((callback && !write_install_state_atomic(paths.backup_root, state, error)) ||
             !checkpoint(callback, InstallPhase::committing_obbs, L"after:" + path, context, error)) {
             return failed(InstallStatus::recoverable, std::move(error));
         }
@@ -844,12 +1008,12 @@ InstallResult rebuild_profile_from_backup(const InstallPaths& paths, const Insta
         return failed(InstallStatus::recoverable, L"launcher proxy changed during profile switch");
     }
     state.completed_swaps.push_back(proxy.relative_path);
-    if (!write_install_state_atomic(paths.backup_root, state, error) ||
+    if ((callback && !write_install_state_atomic(paths.backup_root, state, error)) ||
         !checkpoint(callback, InstallPhase::committing_proxy, L"after:proxy", context, error) ||
         !write_phase(paths, state, InstallPhase::committed, error)) {
         return failed(InstallStatus::recoverable, std::move(error));
     }
-    const auto final = inspect_installation(paths, manifest);
+    const auto final = inspect_installation_fast(paths, manifest);
     return final.status == InstallStatus::installed
         ? InstallResult{true, target_profile == original_profile, InstallStatus::installed, {}}
         : failed(final.status, final.error);
@@ -929,10 +1093,9 @@ bool migrate_legacy_state_if_needed(const InstallPaths& paths, const InstallMani
     return migrate_legacy_state(paths, manifest, state, error);
 }
 
-}
-
-InstallInspection inspect_installation(const InstallPaths& paths,
-                                       const InstallManifest& manifest) {
+InstallInspection inspect_loaded_installation(const InstallPaths& paths,
+                                               const InstallManifest& manifest,
+                                               const StateResult& loaded) {
     std::wstring error;
     if (!validate_paths(paths, true, error)) return {InstallStatus::invalid, {}, std::move(error)};
     const fs::path game(paths.game_root);
@@ -943,7 +1106,6 @@ InstallInspection inspect_installation(const InstallPaths& paths,
             !fs::exists(game / original_game_name)) return {InstallStatus::vanilla, {}, {}};
         return {InstallStatus::invalid, {}, std::move(error)};
     }
-    const auto loaded = load_install_state(paths.backup_root);
     if (!loaded.ok || loaded.state.release != manifest.release)
         return {InstallStatus::invalid, {}, loaded.error.empty() ? L"unrecognized backup" : loaded.error};
     if (loaded.state.schema_version == 1) {
@@ -977,6 +1139,32 @@ InstallInspection inspect_installation(const InstallPaths& paths,
         validate_game_executable(proxy, error))
         return {InstallStatus::steam_restored, phase, {}};
     return {InstallStatus::invalid, phase, L"committed installation contains conflicting files"};
+}
+
+}
+
+InstallInspection inspect_installation(const InstallPaths& paths, const InstallManifest& manifest) {
+    return inspect_loaded_installation(paths, manifest, load_install_state(paths.backup_root));
+}
+
+InstallInspection inspect_installation_fast(const InstallPaths& paths, const InstallManifest& manifest) {
+    std::wstring error;
+    if (!validate_paths(paths, true, error)) return {InstallStatus::invalid, {}, std::move(error)};
+    InstallMutex mutex;
+    if (!mutex.acquire(error)) return {InstallStatus::invalid, {}, std::move(error)};
+    std::error_code ec;
+    if (fs::exists(fs::path(paths.game_root) / generation_journal_name, ec) || ec)
+        return {InstallStatus::recoverable, {}, L"installation generation requires recovery"};
+    std::string stored;
+    const auto loaded = state_reader::read_install_state_with_identity(paths.backup_root, stored);
+    const auto identity = loaded.ok ? committed_file_identity(paths, manifest, loaded.state) : std::string{};
+    if (!identity.empty() && identity == stored) return {InstallStatus::installed, InstallPhase::committed, {}};
+    const auto inspection = inspect_loaded_installation(paths, manifest, loaded);
+    if (inspection.status == InstallStatus::installed && !identity.empty() &&
+        identity == committed_file_identity(paths, manifest, loaded.state)) {
+        write_install_state_with_identity(paths.backup_root, loaded.state, identity, error);
+    }
+    return inspection;
 }
 
 InstallResult run_install_transaction(const InstallPaths& paths,
@@ -1048,32 +1236,30 @@ InstallResult run_install_transaction(const InstallPaths& paths,
         if (!checkpoint(callback, InstallPhase::backing_up, L"after:backup", context, error))
             return failed(InstallStatus::recoverable, std::move(error));
 
-        struct StagedObb { const InstallObb* manifest{}; fs::path path; std::vector<ObbReplacement> replacements; };
+        struct StagedObb { const InstallObb* manifest; fs::path path; std::future<StagedProfileObb> build; };
         std::vector<StagedObb> staged;
+        const fs::path zlib = fs::path(paths.game_root) / fs::path(manifest.zlib.relative_path);
+        staged.reserve(manifest.obbs.size());
         for (const auto& obb : manifest.obbs) {
-            StagedObb item;
-            item.manifest = &obb;
-            item.replacements = load_replacements(paths, obb, error);
-            if (!error.empty()) return failed(InstallStatus::recoverable, std::move(error));
-            const fs::path source = fs::path(paths.backup_root) / fs::path(obb.original.relative_path);
             const fs::path destination = fs::path(paths.game_root) / fs::path(obb.original.relative_path);
-            item.path = destination.parent_path() /
-                (L".SorceryFontHook." + widen_ascii(state.transaction_id) + L"." + source.filename().wstring() + L".tmp");
-            auto rebuilt = rebuild_obb(source.wstring(), item.path.wstring(),
-                                       (fs::path(paths.game_root) / fs::path(manifest.zlib.relative_path)).wstring(),
-                                       item.replacements);
-            if (!rebuilt.ok) return failed(InstallStatus::recoverable, rebuilt.error);
-            auto verified = verify_rebuilt_obb(source.wstring(), item.path.wstring(),
-                                               (fs::path(paths.game_root) / fs::path(manifest.zlib.relative_path)).wstring(),
-                                               item.replacements);
-            if (!verified.ok) return failed(InstallStatus::recoverable, verified.error);
-            const auto installed = describe(item.path, obb.original.relative_path);
-            if (installed.relative_path.empty()) return failed(InstallStatus::recoverable, L"cannot hash staged OBB");
-            state.installed.push_back(installed);
+            const auto temporary = destination.parent_path() / (L".SorceryFontHook." +
+                widen_ascii(state.transaction_id) + L"." + destination.filename().wstring() + L".tmp");
+            staged.push_back({&obb, temporary, std::async(std::launch::async, stage_translated_obb,
+                             std::cref(paths), std::cref(obb), temporary, zlib)});
+        }
+        for (auto& item : staged) {
+            auto result = item.build.get();
+            if (!result.error.empty() && error.empty()) error = std::move(result.error);
+            state.installed.push_back(std::move(result.installed));
+        }
+        if (!error.empty()) {
+            for (const auto& item : staged) DeleteFileW(item.path.c_str());
+            return failed(InstallStatus::recoverable, std::move(error));
+        }
+        for (const auto& item : staged) {
             if (!checkpoint(callback, InstallPhase::staged,
-                            widen_ascii(obb.original.relative_path), context, error))
+                            widen_ascii(item.manifest->original.relative_path), context, error))
                 return failed(InstallStatus::recoverable, std::move(error));
-            staged.push_back(std::move(item));
         }
         if (!write_phase(paths, state, InstallPhase::staged, error) ||
             !write_phase(paths, state, InstallPhase::committing_obbs, error))
@@ -1341,11 +1527,13 @@ InstallResult repair_installation(const InstallPaths& paths,
     if (inspection.status == InstallStatus::installed)
         return {true, false, InstallStatus::installed, {}};
     if (inspection.status == InstallStatus::invalid) {
-        const auto loaded = load_install_state(paths.backup_root);
+        std::string previous_identity;
+        const auto loaded = state_reader::read_install_state_with_identity(paths.backup_root, previous_identity);
         if (loaded.ok && loaded.state.release == manifest.release && loaded.state.base == "original" &&
             verified_committed_files(paths, manifest, loaded.state, false, lock_error)) {
             return rebuild_profile_from_backup(
-                paths, manifest, loaded.state, loaded.state.active_profile, callback, context);
+                paths, manifest, loaded.state, loaded.state.active_profile, callback, context,
+                previous_identity, true);
         }
     }
     if (inspection.status != InstallStatus::steam_restored)
@@ -1451,19 +1639,33 @@ InstallResult select_language_profile(const InstallPaths& paths,
         }
         const auto generation = recover_generation(fs::path(paths.game_root));
         if (!generation.ok) return failed(InstallStatus::recoverable, generation.error);
-        if (!migrate_legacy_state_if_needed(paths, manifest, error))
-            return failed(InstallStatus::invalid, std::move(error));
-
-        auto inspection = inspect_installation(paths, manifest);
+        std::string stored;
+        auto loaded = state_reader::read_install_state_with_identity(paths.backup_root, stored);
+        auto identity = loaded.ok ? committed_file_identity(paths, manifest, loaded.state) : std::string{};
+        const bool same_profile = loaded.ok && loaded.state.active_profile == active_profile;
+        if (same_profile && !identity.empty() && identity == stored) {
+            return {true, false, InstallStatus::installed, {}};
+        }
+        if (identity.empty()) {
+            if (!migrate_legacy_state_if_needed(paths, manifest, error))
+                return failed(InstallStatus::invalid, std::move(error));
+            loaded = load_install_state(paths.backup_root);
+            if (loaded.ok) identity = committed_file_identity(paths, manifest, loaded.state);
+        }
+        auto inspection = inspect_loaded_installation(paths, manifest, loaded);
         if (inspection.status == InstallStatus::recoverable) {
             const auto recovered = recover_installation(paths, manifest);
             if (!recovered.ok) return recovered;
-            inspection = inspect_installation(paths, manifest);
+            loaded = load_install_state(paths.backup_root);
+            identity.clear();
+            inspection = inspect_loaded_installation(paths, manifest, loaded);
         }
         if (inspection.status == InstallStatus::steam_restored) {
             const auto repaired = repair_installation(paths, manifest, callback, context);
             if (!repaired.ok) return repaired;
-            inspection = inspect_installation(paths, manifest);
+            loaded = load_install_state(paths.backup_root);
+            identity.clear();
+            inspection = inspect_loaded_installation(paths, manifest, loaded);
         }
         if (inspection.status == InstallStatus::vanilla) {
             return active_profile == original_profile
@@ -1472,7 +1674,6 @@ InstallResult select_language_profile(const InstallPaths& paths,
         }
         if (inspection.status != InstallStatus::installed) {
             if (active_profile == original_profile) {
-                const auto loaded = load_install_state(paths.backup_root);
                 if (loaded.ok && verified_committed_files(
                         paths, manifest, loaded.state, false, error)) {
                     return rebuild_profile_from_backup(
@@ -1482,9 +1683,10 @@ InstallResult select_language_profile(const InstallPaths& paths,
             return failed(inspection.status, inspection.error.empty()
                 ? L"installation cannot select a language profile" : inspection.error);
         }
-        const auto loaded = load_install_state(paths.backup_root);
         if (!loaded.ok) return failed(InstallStatus::invalid, loaded.error);
         if (loaded.state.active_profile == active_profile) {
+            if (!identity.empty() && identity == committed_file_identity(paths, manifest, loaded.state))
+                write_install_state_with_identity(paths.backup_root, loaded.state, identity, error);
             return {true, false, InstallStatus::installed, {}};
         }
         return rebuild_profile_from_backup(
@@ -1597,7 +1799,6 @@ InstallResult refresh_committed_obb_identity(const InstallPaths& paths,
 
 namespace {
 
-constexpr std::wstring_view generation_journal_name = L".installation-generation.journal";
 constexpr std::string_view generation_journal_schema =
     "sorcery-installation-generation-journal/v1";
 
@@ -2000,18 +2201,17 @@ GenerationTransactionResult recover_generation(const fs::path& root) {
             } else if (completed > index) {
                 return {false, L"generation journal lost an expected rollback"};
             }
-            DeleteFileW(artifact.staged.c_str());
             remove_empty_generation_parents(root, artifact.destination_scope, artifact.relative_path);
         }
-    }
-    for (const auto& artifact : artifacts) {
-        DeleteFileW(artifact.staged.c_str());
     }
     if (!DeleteFileW(journal.c_str()) && GetLastError() != ERROR_FILE_NOT_FOUND) {
         return {false, L"cannot retire installation generation journal"};
     }
-    // Orphaned rollback cleanup is safe only after journal retirement.
-    for (const auto& artifact : artifacts) DeleteFileW(artifact.rollback.c_str());
+    // Keep the original bytes and hard-link ownership proofs until recovery is final.
+    for (const auto& artifact : artifacts) {
+        DeleteFileW(artifact.staged.c_str());
+        DeleteFileW(artifact.rollback.c_str());
+    }
     DeleteFileW((root / L".installation-generation.journal.tmp").c_str());
     return {true, {}};
 }
@@ -2264,34 +2464,68 @@ GenerationTransactionResult commit_installation_generation(
                 return {false, L"generation destination precondition mismatch"};
             }
         }
+        std::size_t artifact_index{};
+        std::erase_if(pending, [&](const PendingGenerationArtifact& item) {
+            const auto& requested = artifacts[artifact_index++];
+            if (!requested.reuse_identical_destination) return false;
+            std::uint64_t size{};
+            Sha256 digest{};
+            if (item.had_destination && sha256_file(item.destination, size, digest) &&
+                digest == item.output_sha256) return true;
+
+            const HANDLE staged = CreateFileW(item.staged.c_str(), GENERIC_WRITE, FILE_SHARE_READ,
+                nullptr, OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+            if (staged == INVALID_HANDLE_VALUE) {
+                error = L"cannot open staged generation artifact for flush";
+                return false;
+            }
+            if (!FlushFileBuffers(staged)) error = L"cannot flush staged generation artifact";
+            CloseHandle(staged);
+            return false;
+        });
+        if (!error.empty()) return {false, std::move(error)};
+        if (pending.empty()) return {true, {}};
         if (!write_generation_journal(root, "verified", 0, pending, error)) {
             return {false, std::move(error)};
         }
-        for (std::size_t index = 0; index < pending.size(); ++index) {
-            auto& item = pending[index];
-            const std::wstring relative = widen_ascii(item.relative_path);
-            if (callback && !callback(L"before:" + relative, context)) {
-                return {false, L"generation transaction interrupted before " + relative};
-            }
+        const auto preserve = [&](const PendingGenerationArtifact& item) {
             if (!safe_generation_parent(root, item.destination_scope, item.relative_path, true, error)) {
-                return {false, std::move(error)};
+                return false;
             }
             if (item.had_destination &&
                 !MoveFileExW(item.destination.c_str(), item.rollback.c_str(), MOVEFILE_WRITE_THROUGH)) {
-                return {false, L"cannot preserve generation rollback"};
+                error = L"cannot preserve generation rollback";
+                return false;
             }
-            if (!write_generation_journal(root, "swapping", index, pending, error)) {
-                return {false, std::move(error)};
+            return true;
+        };
+        if (!callback && !std::ranges::all_of(pending, preserve)) {
+            return {false, std::move(error)};
+        }
+        // The batch publishes after all rollbacks are durable. Explicit
+        // checkpoints retain their per-file before/after ordering.
+        if (!callback && !write_generation_journal(root, "swapping", pending.size(), pending, error)) {
+            return {false, std::move(error)};
+        }
+        for (std::size_t index = 0; index < pending.size(); ++index) {
+            const auto& item = pending[index];
+            std::wstring relative;
+            if (callback) {
+                relative = widen_ascii(item.relative_path);
+                if (!callback(L"before:" + relative, context))
+                    return {false, L"generation transaction interrupted before " + relative};
+                if (!preserve(item) || !write_generation_journal(root, "swapping", index, pending, error))
+                    return {false, std::move(error)};
             }
             const bool published = item.had_destination
                 ? MoveFileExW(item.staged.c_str(), item.destination.c_str(), MOVEFILE_WRITE_THROUGH) != FALSE
                 : CreateHardLinkW(item.destination.c_str(), item.staged.c_str(), nullptr) != FALSE;
-            if (!published ||
-                !write_generation_journal(root, "swapping", index + 1, pending, error)) {
-                return {false, error.empty() ? L"cannot commit generation artifact" : std::move(error)};
-            }
-            if (callback && !callback(L"after:" + relative, context)) {
-                return {false, L"generation transaction interrupted after " + relative};
+            if (!published) return {false, L"cannot commit generation artifact"};
+            if (callback) {
+                if (!write_generation_journal(root, "swapping", index + 1, pending, error))
+                    return {false, std::move(error)};
+                if (!callback(L"after:" + relative, context))
+                    return {false, L"generation transaction interrupted after " + relative};
             }
         }
         if (!write_generation_journal(root, "committed", pending.size(), pending, error)) {

@@ -5,13 +5,16 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import time
 import zlib
+from concurrent.futures import ProcessPoolExecutor
 from contextlib import ExitStack
 from dataclasses import replace
+from functools import partial
 from pathlib import Path
 
 from PIL import Image
@@ -31,7 +34,7 @@ from packages.packager.font_converter.source_font import SourceFont
 from packages.packager.apply import read_obb_index
 
 
-def _distance_glyphs(config, plan, native_codepoints, tool, workspace, em_size):
+def _distance_glyphs(config, plan, native_codepoints, tool, workspace, em_size, threads):
     primary_size = plan.calibrations[0].pixel_size
     paths = (config.source_font, *config.fallback_source_fonts)
     glyphs = {}
@@ -54,7 +57,7 @@ def _distance_glyphs(config, plan, native_codepoints, tool, workspace, em_size):
         size = em_size * calibration.pixel_size / primary_size
         command = [str(tool), "-font", str(vector), "-charset", str(charset),
                    "-type", "sdf", "-size", str(size), "-pxrange", "8", "-yorigin", "top",
-                   "-nokerning", "-threads", "8", "-imageout", str(image_path), "-json", str(json_path)]
+                   "-nokerning", "-threads", str(threads), "-imageout", str(image_path), "-json", str(json_path)]
         result = subprocess.run(command, capture_output=True, text=True, errors="replace")
         if result.returncode:
             raise RuntimeError(f"{config.name}: distance generation failed: {result.stdout} {result.stderr}")
@@ -69,6 +72,61 @@ def _distance_glyphs(config, plan, native_codepoints, tool, workspace, em_size):
             raise ValueError(f"{config.name}: distance generator omitted glyphs")
         glyphs.update({cp: replace(glyph, tail=plan.target.regular_tail) for cp, glyph in generated.items()})
     return glyphs
+
+
+def _build_profile(job, *, obb, tool, em_size, threads, compress_level):
+    config, atlas_entry = job
+    began = time.perf_counter()
+    native = config.template_font.read_bytes()
+    _, native_rows = _records(native)
+    with obb.open("rb") as stream:
+        stream.seek(atlas_entry.data_offset)
+        png = stream.read(atlas_entry.packed_size)
+    if atlas_entry.compressed:
+        png = zlib.decompress(png)
+    with tempfile.TemporaryDirectory(prefix="sfh-sdf-") as temporary, \
+            Image.open(io.BytesIO(png)) as native_image, ExitStack() as sources:
+        if native_image.mode != "L":
+            raise ValueError(f"{config.name}: native atlas is not monochrome")
+        native_image.load()
+        plan = build_font_plan(
+            config, lambda path: sources.enter_context(SourceFont.open(path)), template_bytes=native
+        )
+        glyphs = _distance_glyphs(config, plan, {row[0] for row in native_rows}, tool,
+                                  Path(temporary), em_size, threads)
+        uv = em_size / plan.calibrations[0].pixel_size * plan.target.uv_scale
+        output, atlas, report = pack_distance_font(
+            plan.codepoints, native, native_image, glyphs, uv, compress_level=compress_level,
+        )
+    report.update(profile=config.name, output_name=config.output_name, em_size=em_size,
+                  seconds=round(time.perf_counter() - began, 2))
+    return output, atlas, report
+
+
+def build_distance_artifacts(configs, destination, obb, tool, *, em_size=60, compress_level=6, progress=None):
+    entries = {entry.name: entry for entry in read_obb_index(obb)}
+    jobs = [(config, entries[config.template_font.with_suffix(".ktx").name]) for config in configs]
+    cpu_count = os.cpu_count() or 1
+    workers = min(len(jobs), cpu_count, 4)
+    build = partial(_build_profile, obb=obb, tool=tool, em_size=em_size,
+                    threads=min(8, cpu_count // workers), compress_level=compress_level)
+    reports, artifacts = [], []
+    with ExitStack() as stack:
+        if workers == 1:
+            results = map(build, jobs)
+        else:
+            pool = stack.enter_context(ProcessPoolExecutor(max_workers=workers))
+            results = pool.map(build, jobs)
+        for output, atlas, report in results:
+            name = report["output_name"]
+            artifacts.extend((
+                PublicationArtifact(destination / f"{name}.font", output, _records),
+                PublicationArtifact(destination / f"{name}.ktx", atlas, decode_distance_atlas),
+            ))
+            reports.append(report)
+            if progress is not None:
+                progress(report, len(reports))
+    return artifacts, reports
 
 
 def build_distance_fonts(
@@ -87,42 +145,17 @@ def build_distance_fonts(
     selected = selected or tuple(available)
     if not selected or any(name not in available for name in selected):
         raise ValueError("requested distance font profiles missing")
-    entries = {entry.name: entry for entry in read_obb_index(obb)}
-    reports, artifacts = [], []
     destination = fonts / "distance"
     start = time.perf_counter()
-    with tempfile.TemporaryDirectory(prefix="sfh-sdf-") as temporary, obb.open("rb") as stream:
-        workspace = Path(temporary)
-        for profile in selected:
-            began = time.perf_counter()
-            config = profile_with_inputs(available[profile], character_source_override, generated_fallback_dir)
-            native = config.template_font.read_bytes()
-            _, native_rows = _records(native)
-            atlas_entry = entries[config.template_font.with_suffix(".ktx").name]
-            stream.seek(atlas_entry.data_offset)
-            png = stream.read(atlas_entry.packed_size)
-            if atlas_entry.compressed:
-                png = zlib.decompress(png)
-            with Image.open(io.BytesIO(png)) as native_image, ExitStack() as sources:
-                if native_image.mode != "L":
-                    raise ValueError(f"{profile}: native atlas is not monochrome")
-                native_image.load()
-                plan = build_font_plan(
-                    config, lambda path: sources.enter_context(SourceFont.open(path)), template_bytes=native
-                )
-                glyphs = _distance_glyphs(config, plan, {row[0] for row in native_rows}, tool, workspace, em_size)
-                uv = em_size / plan.calibrations[0].pixel_size * plan.target.uv_scale
-                output, atlas, report = pack_distance_font(plan.codepoints, native, native_image, glyphs, uv)
-            name = config.output_name
-            artifacts.extend((
-                PublicationArtifact(destination / f"{name}.font", output, _records),
-                PublicationArtifact(destination / f"{name}.ktx", atlas, decode_distance_atlas),
-            ))
-            report.update(profile=profile, output_name=name, em_size=em_size,
-                          seconds=round(time.perf_counter() - began, 2))
-            reports.append(report)
-            print(f'{profile}: {report["glyphs"]} glyphs, {report["native_glyphs"]} original, '
-                  f'{em_size}px SDF, {report["seconds"]}s', flush=True)
+    configs = [profile_with_inputs(available[profile], character_source_override, generated_fallback_dir)
+               for profile in selected]
+
+    def progress(report, _count):
+        print(f'{report["profile"]}: {report["glyphs"]} glyphs, {report["native_glyphs"]} original, '
+              f'{em_size}px SDF, {report["seconds"]}s', flush=True)
+
+    artifacts, reports = build_distance_artifacts(configs, destination, obb, tool, em_size=em_size,
+                                                 progress=progress)
     report = {"fonts": reports, "seconds": round(time.perf_counter() - start, 2)}
     artifacts.append(PublicationArtifact(
         destination / "build-report.json", json.dumps(report, ensure_ascii=False, indent=2).encode("utf-8"), json.loads

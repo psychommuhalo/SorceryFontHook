@@ -1109,6 +1109,20 @@ class SorceryBuildTests(unittest.TestCase):
                 for path, data in local_files.items():
                     self.assertEqual(update.read(path), data)
 
+    def test_locale_update_registry_digest_matches_canonical_json(self) -> None:
+        from packages.packager import sorcery_build
+
+        registry = {
+            "schema": "sorcery-localization-import-manifest/v3",
+            "entries": [{"original": "旅人\n", "key": str(index)} for index in range(2050)],
+            "counts": {"review_only": 0, "entries": 2050},
+            "review_only_entries": [],
+        }
+        self.assertEqual(
+            sorcery_build._canonical_registry_sha256(registry),
+            hashlib.sha256(sorcery_build.canonical_json_bytes(registry)).hexdigest(),
+        )
+
     def test_package_locale_update_compiles_without_font_or_native_tools(self) -> None:
         from packages.packager import release_verify
         from packages.packager.apply import pack_obb
@@ -1211,6 +1225,8 @@ class SorceryBuildTests(unittest.TestCase):
                     "localization/textures/title.png",
                 )))
                 self.assertEqual(json.loads(zlib.decompress(update.read(payload)))["pages"][0]["bodyText"], "你好")
+                self.assertEqual(update.getinfo(payload).compress_type, zipfile.ZIP_STORED)
+                self.assertEqual(update.getinfo("localization/textures/title.png").compress_type, zipfile.ZIP_STORED)
                 self.assertEqual(json.loads(update.read("localization/ui-strings.json"))["exact"], {"Cancel": "取消"})
                 self.assertIn("取消"[0], update.read("localization/font-coverage.txt").decode("utf-8"))
                 self.assertEqual(update.read("localization/textures/title.png"), texture.read_bytes())

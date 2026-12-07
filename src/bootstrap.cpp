@@ -13,6 +13,7 @@
 #include "sfh/hook_control.h"
 #include "sfh/install_state_reader.h"
 #include "sfh/log.h"
+#include "sfh/objc_objects.h"
 #include "sfh/punctuation_hook.h"
 #include "sfh/runtime_bridge.h"
 #include "sfh/runtime_layouts.h"
@@ -23,6 +24,7 @@
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <bit>
 #include <filesystem>
 #include <fstream>
 #include <memory>
@@ -87,9 +89,21 @@ std::shared_ptr<const RuntimeLayouts> load_dynamic_sentence_generation(
         if (!hook_dll) {
             return {};
         }
-        auto loaded = load_runtime_layouts_v3(
+        const std::array candidates{
+            hook_dll_path.parent_path() / L"localization" / L"runtime-layouts.json",
+            generation_root / L"localization" / L"runtime-layouts.json",
             generation_root / L"runtime-layouts.json",
-            {}, {});
+        };
+        std::filesystem::path layouts_path;
+        for (const auto& candidate : candidates) {
+            std::error_code error;
+            if (std::filesystem::is_regular_file(candidate, error) && !error) {
+                layouts_path = candidate;
+                break;
+            }
+        }
+        if (layouts_path.empty()) return {};
+        auto loaded = load_runtime_layouts_v3(layouts_path, {}, {});
         if (!loaded.ok()) return {};
         return std::make_shared<const RuntimeLayouts>(std::move(*loaded.value));
     } catch (...) {
@@ -273,6 +287,9 @@ sfh::detail::BootstrapConfig production_load_config(void* value) noexcept {
             return sfh::detail::BootstrapConfig::invalid;
         }
         current->config = std::move(loaded.config);
+        if (current->config->diagnostic_replacement()) {
+            current->logger.set_min_level(sfh::LogSeverity::info);
+        }
         if (current->config->mappings().empty()) {
             current->logger.write(sfh::LogSeverity::info, "configuration empty; delegating");
             return sfh::detail::BootstrapConfig::delegate;
@@ -357,11 +374,11 @@ bool production_load_masters(void* value) noexcept {
         current->masters.reserve(current->config->mappings().size());
         for (const auto& mapping : current->config->mappings()) {
             if (bootstrap_cancelled.load(std::memory_order_acquire)) return false;
-            const auto atlas = current->store->load_atlas_raw(mapping.replacement_name);
-            if (!atlas.bytes) return false;
+            const auto atlas = current->store->read_atlas_header(mapping.replacement_name);
+            if (!atlas) return false;
             const auto font = current->store->load_font(mapping.replacement_name);
             if (!font.bytes) return false;
-            auto parsed = sfh::parse_font_with_atlas(*font.bytes, *atlas.bytes);
+            auto parsed = sfh::parse_font_with_atlas_size(*font.bytes, *atlas);
             if (!parsed.ok()) return false;
             std::shared_ptr<const sfh::MasterFont> master{std::move(parsed.font)};
             current->masters.push_back({mapping.replacement_name, std::move(master)});
@@ -382,11 +399,16 @@ bool production_wait_runtime(void* value) noexcept {
     auto* current = context(value);
     if (!current) return false;
     const ULONGLONG deadline = GetTickCount64() + 15000;
+    HMODULE runtime_module{};
+    sfh::RuntimeApi api;
+    bool api_resolved{};
+    DWORD delay = 1;
     for (;;) {
         if (bootstrap_cancelled.load(std::memory_order_acquire)) return false;
-        const HMODULE runtime_module = GetModuleHandleW(L"objc2.dll");
-        sfh::RuntimeApi api;
-        const bool api_resolved = runtime_module && api.resolve(runtime_module);
+        if (!runtime_module) {
+            runtime_module = GetModuleHandleW(L"objc2.dll");
+            if (runtime_module) api_resolved = api.resolve(runtime_module);
+        }
         if (api_resolved && runtime_classes_ready(api)) {
             current->api = api;
             try {
@@ -409,7 +431,8 @@ bool production_wait_runtime(void* value) noexcept {
                 runtime_module != nullptr, api_resolved, font, font_data, font_run, bundle);
             return false;
         }
-        Sleep(static_cast<DWORD>((std::min)(ULONGLONG{50}, deadline - now)));
+        Sleep(static_cast<DWORD>((std::min)(static_cast<ULONGLONG>(delay), deadline - now)));
+        delay = delay == 1 ? 2 : delay == 2 ? 5 : 10;
     }
 }
 
@@ -642,6 +665,35 @@ void production_commit(void* value) noexcept {
     if (current && current->transaction) current->transaction->commit();
 }
 
+std::shared_ptr<void> prepare_atlas_data(void* value,
+                                      const std::vector<std::byte>& bytes) noexcept {
+    auto& api = context(value)->api;
+    try {
+        const sfh::ObjcObjects objects(api);
+        const auto cls = api.objc_getClass("NSData");
+        const auto selector = api.sel_registerName("initWithBytes:length:");
+        const auto method = cls ? api.class_getInstanceMethod(cls, selector) : nullptr;
+        if (!method || !sfh::encoding_equals(api.method_getTypeEncoding(method),
+                                             "@16@0:4r^v8I12")) return {};
+        const auto allocated = objects.alloc(cls);
+        if (!allocated) return {};
+        const auto imp = api.objc_msg_lookup(allocated, selector);
+        if (!imp) {
+            objects.release(allocated);
+            return {};
+        }
+        using InitData = sfh::ObjcId (*)(sfh::ObjcId, sfh::Selector, const void*, uint32_t);
+        const auto data = std::bit_cast<InitData>(imp)(allocated, selector, bytes.data(),
+                                                       static_cast<uint32_t>(bytes.size()));
+        if (!data) return {};
+        return std::shared_ptr<void>(data, [&api](sfh::ObjcId item) {
+            sfh::ObjcObjects(api).release(item);
+        });
+    } catch (...) {
+        return {};
+    }
+}
+
 void production_enable(void* value) noexcept {
     auto* current = context(value);
     if (!current) return;
@@ -653,6 +705,7 @@ void production_enable(void* value) noexcept {
     AcquireSRWLockShared(&lifecycle_lock);
     if (!bootstrap_cancelled.load(std::memory_order_acquire)) {
         current->gate.enable();
+        current->store->start_atlas_prewarm(current, &prepare_atlas_data);
         if (current->locale_state && !current->locale_poller.start(
                 *current->locale_state, GetCurrentProcessId())) {
             current->logger.write(sfh::LogSeverity::warning,
@@ -696,6 +749,9 @@ bool production_join(void*, DWORD timeout_ms) noexcept {
     ReleaseSRWLockShared(&lifecycle_lock);
     if (!handle) return true;
     if (WaitForSingleObject(handle, timeout_ms) != WAIT_OBJECT_0) return false;
+    if (auto* current = production_context.load(std::memory_order_acquire); current && current->store) {
+        current->store->stop_atlas_prewarm();
+    }
 
     AcquireSRWLockExclusive(&lifecycle_lock);
     if (worker_handle == handle) {

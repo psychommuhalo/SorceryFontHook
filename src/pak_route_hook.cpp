@@ -145,6 +145,7 @@ struct PakRouteObserver::State {
           logger(logger_value) {}
 
     RuntimeApi api;
+    ObjcObjects objects{api, ObjcObjects::Lookup::cached};
     PakLocaleLoader locale_loader;
     const LocaleState* locale_state{};
     Logger* logger{};
@@ -228,7 +229,7 @@ struct PakRouteObserver::State {
 
 namespace {
 
-std::atomic<std::shared_ptr<PakRouteObserver::State>> hook_state;
+HookStateSlot<PakRouteObserver::State> hook_state;
 std::atomic<Imp> factory_fallback;
 std::atomic<Imp> item_fallback;
 std::atomic<Imp> item_data_fallback;
@@ -268,7 +269,7 @@ bool publish_fallbacks_before_stage(PakRouteObserver::State& state,
 }
 
 ObjcId pak_factory_hook(ObjcId self, Selector command, ObjcId mapped_file) noexcept {
-    const auto state = hook_state.load(std::memory_order_acquire);
+    const auto state = hook_state.acquire();
     if (!state || !state->gate || !state->callbacks_ready.load(std::memory_order_acquire)) {
         const auto original = factory_fallback.load(std::memory_order_acquire);
         try {
@@ -291,7 +292,7 @@ ObjcId pak_factory_hook(ObjcId self, Selector command, ObjcId mapped_file) noexc
     if (!pak) return pak;
 
     try {
-        const auto path = ObjcObjects(state->api).utf8_string(mapped_file);
+        const auto path = state->objects.utf8_string(mapped_file);
         const auto container = path ? normalized_container(path) : RouteContainer::none;
         if (container == RouteContainer::none) {
             if (state->logger) {
@@ -324,7 +325,7 @@ ObjcId pak_factory_hook(ObjcId self, Selector command, ObjcId mapped_file) noexc
 }
 
 ObjcId pak_item_hook(ObjcId self, Selector command, ObjcId resource) noexcept {
-    const auto state = hook_state.load(std::memory_order_acquire);
+    const auto state = hook_state.acquire();
     if (!state || !state->gate || !state->callbacks_ready.load(std::memory_order_acquire)) {
         const auto original = item_fallback.load(std::memory_order_acquire);
         try {
@@ -345,7 +346,7 @@ ObjcId pak_item_hook(ObjcId self, Selector command, ObjcId resource) noexcept {
     };
     const auto item = delegate();
     try {
-        const auto path = ObjcObjects(state->api).utf8_string(resource);
+        const auto path = state->objects.utf8_string(resource);
         const auto resource_name = path ? path : "<unavailable>";
         if (state->logger) {
             state->logger->write(LogSeverity::info, "pak route lookup item=%p resource=%s",
@@ -380,7 +381,7 @@ void log_locale_fallback(const PakRouteObserver::State& state, const char* name,
 }
 
 ObjcId pak_item_data_hook(ObjcId self, Selector command) noexcept {
-    const auto state = hook_state.load(std::memory_order_acquire);
+    const auto state = hook_state.acquire();
     if (!state || !state->gate || !state->callbacks_ready.load(std::memory_order_acquire)) {
         const auto original = item_data_fallback.load(std::memory_order_acquire);
         try {
@@ -399,39 +400,35 @@ ObjcId pak_item_data_hook(ObjcId self, Selector command) noexcept {
             return nullptr;
         }
     };
-    const auto original_data = delegate();
-    if (!call.extension_enabled() || !state->locale_enabled) return original_data;
+    if (!call.extension_enabled() || !state->locale_enabled) return delegate();
 
     const char* name = nullptr;
     try {
         const auto parent = state->api.object_getIvar(self, state->parent_ivar);
         const auto name_object = state->api.object_getIvar(self, state->name_ivar);
-        name = ObjcObjects(state->api).utf8_string(name_object);
-        if (!name) return original_data;
+        name = state->objects.utf8_string(name_object);
+        if (!name) return delegate();
         const auto request = normalize_locale_resource_request(name, std::nullopt);
-        if (!request) return original_data;
+        if (!request) return delegate();
         const auto container = container_directory(state->container_for(parent));
-        if (!original_data) {
-            log_locale_fallback(*state, name, container, "original_nil");
-            return original_data;
-        }
         if (container.empty()) {
             log_locale_fallback(*state, name, container, "unknown_container");
-            return original_data;
+            return delegate();
         }
+        // The item resolves this route for its enclosing AP_Bundle request.
+        PakLookupScope::record_current(request->canonical_resource, {});
         const auto loaded = state->locale_loader.load(
             state->locale_loader.context, request->resource, request->type,
             state->locale_state->mode(), container);
         if (!loaded.bytes || loaded.bytes->empty() ||
             loaded.bytes->size() > (std::numeric_limits<std::uint32_t>::max)()) {
-            log_locale_fallback(*state, name, container, "external_unavailable");
-            return original_data;
+            return delegate();
         }
-        const auto data = ObjcObjects(state->api).data_with_bytes(
+        const auto data = state->objects.data_with_bytes(
             std::span<const std::byte>{*loaded.bytes});
         if (!data) {
             log_locale_fallback(*state, name, container, "nsdata_construction_failed");
-            return original_data;
+            return delegate();
         }
         if (state->logger) {
             state->logger->write(LogSeverity::info,
@@ -442,12 +439,12 @@ ObjcId pak_item_data_hook(ObjcId self, Selector command) noexcept {
         return data;
     } catch (...) {
         log_locale_fallback(*state, name, {}, "exception");
-        return original_data;
+        return delegate();
     }
 }
 
 void pak_dealloc_hook(ObjcId self, Selector command) noexcept {
-    const auto state = hook_state.load(std::memory_order_acquire);
+    const auto state = hook_state.acquire();
     if (!state || !state->gate || !state->dealloc_enabled ||
         !state->callbacks_ready.load(std::memory_order_acquire)) {
         const auto original = dealloc_fallback.load(std::memory_order_acquire);
@@ -562,8 +559,7 @@ bool PakRouteObserver::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
         state_->dealloc_enabled = false;
         state_->locale_enabled = locale_enabled;
         state_->gate = &gate;
-        std::shared_ptr<State> expected;
-        if (!hook_state.compare_exchange_strong(expected, state_, std::memory_order_acq_rel)) {
+        if (!hook_state.install(state_)) {
             return false;
         }
         state_->prepared = true;
@@ -573,8 +569,7 @@ bool PakRouteObserver::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
         }
         return true;
     } catch (...) {
-        auto installed = state_;
-        hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+        hook_state.clear(state_.get());
         return false;
     }
 }
@@ -588,8 +583,7 @@ bool PakRouteObserver::stage() noexcept {
         if (!publish_fallbacks_before_stage(*state_, state_->dealloc_method != nullptr)) {
             state_->prepared = false;
             state_->retired = true;
-            auto installed = state_;
-            hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+            hook_state.clear(state_.get());
             return false;
         }
         if (!stage_required_hooks(*state_, *transaction)) {
@@ -597,8 +591,7 @@ bool PakRouteObserver::stage() noexcept {
             state_->prepared = false;
             state_->retired = true;
             state_->callbacks_ready.store(false, std::memory_order_release);
-            auto installed = state_;
-            hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+            hook_state.clear(state_.get());
             return false;
         }
 
@@ -613,8 +606,7 @@ bool PakRouteObserver::stage() noexcept {
                 state_->prepared = false;
                 state_->retired = true;
                 state_->callbacks_ready.store(false, std::memory_order_release);
-                auto installed = state_;
-                hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+                hook_state.clear(state_.get());
                 return false;
             }
             if (state_->logger) {
@@ -662,8 +654,7 @@ void PakRouteObserver::retire_after_rollback() noexcept {
     try {
         std::lock_guard install_lock{hook_install_mutex};
         if (!state_->retired) return;
-        auto installed = state_;
-        hook_state.compare_exchange_strong(installed, nullptr, std::memory_order_acq_rel);
+        hook_state.clear(state_.get());
     } catch (...) {
     }
 }

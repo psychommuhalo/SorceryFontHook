@@ -9,7 +9,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import nullcontext, redirect_stderr, redirect_stdout
+from dataclasses import dataclass
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -22,10 +23,18 @@ from packages.packager import build_font_builder_kit as kit
 from packages.packager import font_builder_cli as cli
 from packages.packager.font_converter.format_profiles.sfhsdf01 import _HEADER
 from packages.packager.font_converter.ktx import encode_rgb8_png
-from packages.packager.font_converter.publication import publish_artifacts
+from packages.packager.font_converter.publication import PublicationArtifact, publish_artifacts
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+@dataclass
+class _Profile:
+    name: str
+    output_name: str = ""
+    format_name: str = "auto"
+    source_font: Path | None = None
 
 
 class FontBuilderKitTests(unittest.TestCase):
@@ -142,34 +151,29 @@ class FontBuilderKitTests(unittest.TestCase):
         tool.parent.mkdir()
         tool.touch()
         font_name = "zh_Baskerville"
-        config = SimpleNamespace(name="Baskerville", output_name=font_name, format_name="auto")
+        config = _Profile("Baskerville", font_name)
         sdf_atlas = encode_rgb8_png(Image.new("RGB", (2, 2)))
         bitmap_png = io.BytesIO()
         Image.new("L", (2, 2)).save(bitmap_png, format="PNG")
         bitmap_atlas = bitmap_png.getvalue()
         sdf_font = _HEADER.pack(b"sfhsdf01", 0, 0, 0, 0, 0, 0, 0, 2, 0.1, 0, 0)
 
-        def generated(output, data, atlas):
-            output.mkdir(parents=True)
-            font = output / f"{font_name}.font"
-            font.write_bytes(data)
-            font.with_suffix(".ktx").write_bytes(atlas)
-            return SimpleNamespace(font_path=font, atlas_path=font.with_suffix(".ktx"),
-                                   atlas_width=2, atlas_height=2)
-
-        def distance(profiles, output, obb, generator, names):
+        def distance(configs, output, obb, generator, *, compress_level, progress):
             self.assertEqual(obb, self.game / "backup/common.obb")
             self.assertEqual(generator, tool)
-            self.assertEqual(names, ("Baskerville",))
-            generated(output / "distance", sdf_font, sdf_atlas)
+            self.assertEqual([config.name for config in configs], ["Baskerville"])
+            self.assertEqual(compress_level, 2)
+            progress({}, 1)
+            return [PublicationArtifact(output / f"{font_name}{suffix}", data, lambda _data: None)
+                    for suffix, data in ((".font", sdf_font), (".ktx", sdf_atlas))], []
 
         with patch.object(cli, "_static_font", side_effect=lambda path: path), \
              patch("packages.packager.build_profile_fallbacks.build_profile_fallbacks") as fallback, \
              patch("packages.packager.font_converter.profile_config.discover_profiles", return_value=(config,)), \
-             patch("packages.packager.build_distance_fonts.build_distance_fonts", side_effect=distance), \
-             patch("packages.packager.font_converter.converter.convert_profile",
-                   side_effect=lambda config, output: generated(output, b"bitmap", bitmap_atlas)) as convert, \
-             patch("packages.packager.font_converter.format_profiles.detect_profile"):
+             patch("packages.packager.build_distance_fonts.build_distance_artifacts", side_effect=distance), \
+             patch("packages.packager.font_converter.converter._prepare_bitmap_pair",
+                   return_value=(b"bitmap", bitmap_atlas, 2, 2)) as convert, \
+             patch("packages.packager.font_converter.converter.detect_profile"):
             fonts = self.game / "SorceryFontHook/mods/fonts"
             for flags, destination, font, atlas in (
                 ((), fonts / "distance", sdf_font, sdf_atlas),
@@ -255,33 +259,32 @@ class FontBuilderKitTests(unittest.TestCase):
             "Helvetica": str(alternate), "Baskerville-Bold": str(alias / ".." / source.name),
             "Baskerville": str(source),
         }, ensure_ascii=False), encoding="utf-8")
-        configs = [SimpleNamespace(name=name, format_name="auto") for name in names]
+        configs = [_Profile(name, name) for name in names]
         atlas_data = io.BytesIO()
         Image.new("L", (2, 2)).save(atlas_data, format="PNG")
         fonts = self.game / "SorceryFontHook/mods/fonts"
         current_sources = {}
 
-        def make_fallback(profiles, fallback_font, filename, *, profile_names):
+        def make_fallback(profiles, fallback_font, filename, *, profile_names, source_fonts):
             self.assertEqual(profile_names, names)
             for name in profile_names:
                 profile = profiles / name
                 config = cli.read_profile(profile / "font-converter.ini")["profile"]
-                copied = profile / config["source_font"]
-                current_sources[name] = (copied.name, copied.read_bytes())
+                self.assertEqual(config["source_font"], f"../../font-shared/{cli.SYMBOL_FONT}")
+                source = source_fonts[name]
+                current_sources[name] = (source, source.read_bytes())
 
-        def convert_profile(config, output):
-            output.mkdir(parents=True)
-            font = output / f"{config.name}.font"
-            atlas = font.with_suffix(".ktx")
-            font.write_bytes(current_sources[config.name][1])
-            atlas.write_bytes(atlas_data.getvalue())
-            return SimpleNamespace(font_path=font, atlas_path=atlas, atlas_width=2, atlas_height=2)
+        def prepare_bitmap(config):
+            self.assertEqual(config.source_font, current_sources[config.name][0])
+            return current_sources[config.name][1], atlas_data.getvalue(), 2, 2
 
         with patch.object(cli, "_static_font", side_effect=Path.resolve) as validate, \
              patch("packages.packager.build_profile_fallbacks.build_profile_fallbacks", side_effect=make_fallback) as fallback, \
              patch("packages.packager.font_converter.profile_config.discover_profiles", return_value=configs), \
-             patch("packages.packager.font_converter.converter.convert_profile", side_effect=convert_profile) as convert, \
-             patch("packages.packager.font_converter.format_profiles.detect_profile"), \
+             patch("packages.packager.font_converter.converter._prepare_bitmap_pair", side_effect=prepare_bitmap) as convert, \
+             patch("packages.packager.font_converter.converter.ProcessPoolExecutor",
+                   return_value=nullcontext(SimpleNamespace(map=map))), \
+             patch("packages.packager.font_converter.converter.detect_profile"), \
              patch("packages.packager.font_converter.publication.publish_artifacts", wraps=publish_artifacts) as publish:
             status, messages = self._run_cli("--mode", "bitmap", profile_sources=mapping)
             self.assertEqual(status, 0, messages)
@@ -290,13 +293,14 @@ class FontBuilderKitTests(unittest.TestCase):
             fallback.assert_called_once()
             publish.assert_called_once()
             self.assertEqual(current_sources, {
-                "Baskerville": ("user-source.ttf", b"body"),
-                "Baskerville-Bold": ("user-source.ttf", b"body"),
-                "Helvetica": ("user-source.otf", b"interface"),
+                "Baskerville": (source.resolve(), b"body"),
+                "Baskerville-Bold": (source.resolve(), b"body"),
+                "Helvetica": (alternate.resolve(), b"interface"),
             })
 
             source.write_bytes(b"new body")
-            convert.side_effect = [convert_profile(configs[0], self.root / "first"), KeyboardInterrupt()]
+            convert.side_effect = [prepare_bitmap(_Profile(names[0], source_font=source.resolve())),
+                                   KeyboardInterrupt()]
             status, messages = self._run_cli("--mode", "bitmap", profile_sources=mapping)
             self.assertEqual(status, 130, messages)
             self.assertEqual(messages[-1]["message"], "Font build cancelled")

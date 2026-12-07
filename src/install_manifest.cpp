@@ -1,4 +1,4 @@
-#include "sfh/install_manifest.h"
+#include "sfh/install_transaction.h"
 #include "sfh/install_state_reader.h"
 #include "sfh/native_archive_io.h"
 #include "sfh/native_json.h"
@@ -317,6 +317,20 @@ ManifestResult load_install_manifest(const std::wstring& package_root) {
         if (!read_text_file(joined_path(package_root, manifest_relative_path), bytes, result.error)) {
             return result;
         }
+        return parse_install_manifest(bytes);
+    } catch (const std::exception&) {
+        result.error = L"manifest parsing failed";
+        return result;
+    }
+}
+
+ManifestResult parse_install_manifest(std::string_view bytes) {
+    ManifestResult result;
+    try {
+        if (bytes.empty() || bytes.size() > 16U * 1024U * 1024U) {
+            result.error = L"text file size is invalid";
+            return result;
+        }
         std::vector<std::string_view> lines;
         if (!split_ascii_crlf(bytes, lines, result.error) ||
             !parse_manifest_rows(lines, result.manifest, result.error)) {
@@ -351,8 +365,8 @@ bool serialize_install_state(const InstallState& state, std::string& bytes,
     }
 }
 
-bool write_install_state_atomic(const std::wstring& backup_root, const InstallState& state,
-                                std::wstring& error) {
+bool write_install_state_with_identity(const std::wstring& backup_root, const InstallState& state,
+                                       std::string_view file_identity, std::wstring& error) {
     error.clear();
     std::filesystem::path temporary;
     try {
@@ -391,6 +405,11 @@ bool write_install_state_atomic(const std::wstring& backup_root, const InstallSt
             DeleteFileW(temporary.c_str());
             return false;
         }
+        if (!file_identity.empty()) {
+            bytes += "file_identity\t";
+            bytes += file_identity;
+            bytes += "\r\n";
+        }
         if (!write_all(file.get(), bytes, error) || !FlushFileBuffers(file.get())) {
             if (error.empty()) error = windows_error(L"flush temporary state file");
             file.reset();
@@ -412,6 +431,11 @@ bool write_install_state_atomic(const std::wstring& backup_root, const InstallSt
         error = L"state serialization failed";
         return false;
     }
+}
+
+bool write_install_state_atomic(const std::wstring& backup_root, const InstallState& state,
+                                std::wstring& error) {
+    return write_install_state_with_identity(backup_root, state, {}, error);
 }
 
 GenerationLockResult build_installation_generation_lock(

@@ -51,6 +51,8 @@ struct GenerationArtifact {
     Sha256 output_sha256{};
     GenerationDestination destination{GenerationDestination::game_root};
     GenerationDestinationExpectation destination_precondition{};
+    // Imported files defer flushing until the transaction has ruled out identical destinations.
+    bool reuse_identical_destination{};
 };
 
 struct PreparedUserConfig {
@@ -78,8 +80,11 @@ struct PreparedGenerationArtifactResult {
     std::wstring error;
 };
 
+ManifestResult parse_install_manifest(std::string_view bytes);
 InstallInspection inspect_installation(const InstallPaths& paths,
                                        const InstallManifest& manifest);
+InstallInspection inspect_installation_fast(const InstallPaths& paths,
+                                            const InstallManifest& manifest);
 InstallResult run_install_transaction(const InstallPaths& paths,
                                       const InstallManifest& manifest,
                                       CommitCheckpoint checkpoint = nullptr,

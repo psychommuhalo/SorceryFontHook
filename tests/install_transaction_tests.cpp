@@ -218,7 +218,7 @@ struct Fixture {
     std::vector<std::byte> original_game;
     std::array<std::vector<std::byte>, 2> original_obbs;
 
-    Fixture() {
+    explicit Fixture(std::string_view payload_directory = "payload/") {
         static const auto game_image = read_binary(current_test_executable());
         original_game = game_image;
         original_obbs[0] = make_obb("text/a.json", "old-a");
@@ -239,7 +239,7 @@ struct Fixture {
             const auto packed = std::vector<std::byte>(
                 reinterpret_cast<const std::byte*>(replacements[index].data()),
                 reinterpret_cast<const std::byte*>(replacements[index].data() + replacements[index].size()));
-            const auto payload_path = std::string("payload/") + static_cast<char>('a' + index) + ".raw";
+            const auto payload_path = std::string(payload_directory) + static_cast<char>('a' + index) + ".raw";
             write_binary(game.resource() / std::filesystem::path(payload_path), packed);
             InstallReplacement replacement;
             replacement.entry_name = entry_names[index];
@@ -489,6 +489,25 @@ SFH_TEST(install_transaction_requires_an_executable_and_a_readable_pe32_zlib) {
     SFH_REQUIRE(sfh::installer::inspect_installation(fixture.paths, fixture.manifest).status == InstallStatus::invalid);
 }
 
+SFH_TEST(install_transaction_fast_inspection_rechecks_changed_same_size_obb) {
+    Fixture fixture;
+    using namespace sfh::installer;
+    SFH_REQUIRE(run_install_transaction(fixture.paths, fixture.manifest).ok);
+    const auto journal = fixture.game.root() / L"backup/install.state";
+    const auto prior = read_binary(journal);
+    SFH_REQUIRE(inspect_installation_fast(fixture.paths, fixture.manifest).status == InstallStatus::installed);
+    SFH_REQUIRE(read_binary(journal) != prior);
+    SFH_REQUIRE(inspect_installation_fast(fixture.paths, fixture.manifest).status == InstallStatus::installed);
+    const auto path = fixture.game.root() / L"common.obb";
+    const auto stamp = std::filesystem::last_write_time(path);
+    auto bytes = read_binary(path);
+    SFH_REQUIRE(bytes.size() > 16);
+    bytes[16] ^= std::byte{1};
+    write_binary(path, bytes);
+    std::filesystem::last_write_time(path, stamp);
+    SFH_REQUIRE(inspect_installation_fast(fixture.paths, fixture.manifest).status == InstallStatus::invalid);
+}
+
 SFH_TEST(install_transaction_repairs_a_supported_steam_restored_executable) {
     Fixture fixture;
     SFH_REQUIRE(sfh::installer::run_install_transaction(
@@ -516,8 +535,13 @@ SFH_TEST(install_transaction_rejects_unrelated_backup_and_conflicting_files_with
 }
 
 SFH_TEST(install_transaction_repairs_obbs_after_authoritative_zip_import) {
-    Fixture fixture;
+    Fixture fixture("localization/payload/");
     SFH_REQUIRE(sfh::installer::run_install_transaction(fixture.paths, fixture.manifest).ok);
+    SFH_REQUIRE(sfh::installer::inspect_installation_fast(fixture.paths, fixture.manifest).status ==
+                InstallStatus::installed);
+    const auto unchanged_obb = fixture.game.root() / L"s1.obb";
+    const auto unchanged_stamp = std::filesystem::last_write_time(unchanged_obb);
+    const auto unchanged_bytes = read_binary(unchanged_obb);
     const auto old_state = sfh::installer::load_install_state(fixture.paths.backup_root);
     SFH_REQUIRE(old_state.ok);
 
@@ -530,9 +554,9 @@ SFH_TEST(install_transaction_repairs_obbs_after_authoritative_zip_import) {
     std::vector<std::pair<std::string, std::string>> files{{"localization/runtime-layouts.json", "{}"}};
     for (const auto& obb : fixture.manifest.obbs) {
         const auto& original = obb.replacements.front();
-        const std::string payload = "updated " + original.entry_name;
+        const std::string payload = obb.original.relative_path == "common.obb" ? "updated text/a.json" : "new-b";
         const auto bytes = std::as_bytes(std::span(payload));
-        const auto updated = describe("localization/" + original.payload.relative_path,
+        const auto updated = describe(original.payload.relative_path,
                                       std::vector<std::byte>(bytes.begin(), bytes.end()));
         manifest_bytes += "obb\t" + file_record(obb.original) + "\r\nreplace\t" + obb.original.relative_path +
             "\t" + original.entry_name + "\t" + file_record(updated) + "\t" + std::to_string(updated.size) +
@@ -550,6 +574,8 @@ SFH_TEST(install_transaction_repairs_obbs_after_authoritative_zip_import) {
     SFH_REQUIRE(sfh::installer::inspect_installation(fixture.paths, updated.manifest).status == InstallStatus::invalid);
     const auto repaired = sfh::installer::repair_installation(fixture.paths, updated.manifest);
     SFH_REQUIRE(repaired.ok && repaired.final_status == InstallStatus::installed);
+    SFH_REQUIRE(std::filesystem::last_write_time(unchanged_obb) == unchanged_stamp);
+    SFH_REQUIRE(read_binary(unchanged_obb) == unchanged_bytes);
     require_root_backup_matches_originals(fixture);
 
     const auto state = sfh::installer::load_install_state(fixture.paths.backup_root);
@@ -563,7 +589,7 @@ SFH_TEST(install_transaction_repairs_obbs_after_authoritative_zip_import) {
         const auto contents = read_binary(path);
         const std::string_view payload(reinterpret_cast<const char*>(contents.data() + entry.data_offset),
                                        entry.packed_size);
-        SFH_REQUIRE(payload == "updated " + entry.name);
+        SFH_REQUIRE(payload == (entry.name == "text/a.json" ? "updated text/a.json" : "new-b"));
     }
 }
 

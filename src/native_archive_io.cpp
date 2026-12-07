@@ -4,51 +4,56 @@
 #include <bcrypt.h>
 #include <algorithm>
 #include <limits>
+#include <memory>
 
 namespace sfh::installer {
 namespace {
 
-class Hash {
-public:
-    bool start() {
-        return BCryptOpenAlgorithmProvider(&algorithm_, BCRYPT_SHA256_ALGORITHM, nullptr, 0) >= 0 &&
-            BCryptCreateHash(algorithm_, &hash_, nullptr, 0, nullptr, 0, 0) >= 0;
-    }
-    bool add(std::span<const std::byte> bytes) {
-        return bytes.empty() || (bytes.size() <= ULONG_MAX && BCryptHashData(hash_,
-            reinterpret_cast<PUCHAR>(const_cast<std::byte*>(bytes.data())),
-            static_cast<ULONG>(bytes.size()), 0) >= 0);
-    }
-    bool finish(Sha256& digest) {
-        return BCryptFinishHash(hash_, digest.data(), static_cast<ULONG>(digest.size()), 0) >= 0;
-    }
-    ~Hash() {
-        if (hash_) BCryptDestroyHash(hash_);
-        if (algorithm_) BCryptCloseAlgorithmProvider(algorithm_, 0);
-    }
-private:
-    BCRYPT_ALG_HANDLE algorithm_{};
-    BCRYPT_HASH_HANDLE hash_{};
+struct HashAlgorithm {
+    BCRYPT_ALG_HANDLE handle{};
+    HashAlgorithm() { BCryptOpenAlgorithmProvider(&handle, BCRYPT_SHA256_ALGORITHM, nullptr, 0); }
+    ~HashAlgorithm() { if (handle) BCryptCloseAlgorithmProvider(handle, 0); }
 };
 
 }
 
+bool Sha256Stream::start() {
+    static const HashAlgorithm algorithm;
+    return algorithm.handle && BCryptCreateHash(algorithm.handle, &hash_, nullptr, 0, nullptr, 0, 0) >= 0;
+}
+
+bool Sha256Stream::add(std::span<const std::byte> bytes) {
+    return bytes.empty() || (bytes.size() <= ULONG_MAX && BCryptHashData(hash_,
+        reinterpret_cast<PUCHAR>(const_cast<std::byte*>(bytes.data())),
+        static_cast<ULONG>(bytes.size()), 0) >= 0);
+}
+
+bool Sha256Stream::finish(Sha256& digest) {
+    return BCryptFinishHash(hash_, digest.data(), static_cast<ULONG>(digest.size()), 0) >= 0;
+}
+
+Sha256Stream::~Sha256Stream() {
+    if (hash_) BCryptDestroyHash(hash_);
+}
+
 bool sha256_bytes(std::span<const std::byte> bytes, Sha256& digest) {
-    Hash hash;
+    Sha256Stream hash;
     return hash.start() && hash.add(bytes) && hash.finish(digest);
 }
 
 bool sha256_range(HANDLE file, std::uint64_t offset, std::uint64_t size, Sha256& digest) {
     LARGE_INTEGER start{};
     start.QuadPart = static_cast<LONGLONG>(offset);
-    Hash hash;
+    Sha256Stream hash;
     if (!SetFilePointerEx(file, start, nullptr, FILE_BEGIN) || !hash.start()) return false;
-    std::array<std::byte, 64 * 1024> buffer;
+    constexpr std::size_t max_chunk = 2U * 1024U * 1024U;
+    const auto buffer_size = static_cast<std::size_t>((std::min<std::uint64_t>)(max_chunk, size));
+    auto buffer = std::make_unique_for_overwrite<std::byte[]>(buffer_size);
     while (size) {
-        const DWORD requested = static_cast<DWORD>((std::min<std::uint64_t>)(buffer.size(), size));
+        const DWORD requested = static_cast<DWORD>((std::min<std::uint64_t>)(buffer_size, size));
         DWORD read{};
-        if (!ReadFile(file, buffer.data(), requested, &read, nullptr) || read != requested ||
-            !hash.add(std::span(buffer).first(read))) return false;
+        if (!ReadFile(file, buffer.get(), requested, &read, nullptr) || read != requested ||
+            !hash.add({buffer.get(), read})) return false;
         size -= read;
     }
     return hash.finish(digest);
@@ -63,7 +68,7 @@ bool sha256_handle(HANDLE file, std::uint64_t& size, Sha256& digest) {
 
 bool sha256_file(const std::filesystem::path& path, std::uint64_t& size, Sha256& digest) {
     const auto file = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE,
-                                  nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+                                  nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
     if (file == INVALID_HANDLE_VALUE) return false;
     const bool ok = sha256_handle(file, size, digest);
     CloseHandle(file);
@@ -114,6 +119,11 @@ bool ZlibApi::load(const std::filesystem::path& path, bool require_encoder, std:
     if (!module_) { error = L"cannot load verified zlib library"; return false; }
     uncompress_ = reinterpret_cast<Uncompress>(GetProcAddress(module_, "uncompress"));
     compress2_ = reinterpret_cast<Compress2>(GetProcAddress(module_, "compress2"));
+    compress_bound_ = reinterpret_cast<CompressBound>(GetProcAddress(module_, "compressBound"));
+    zlib_version_ = GetProcAddress(module_, "zlibVersion");
+    inflate_init_ = GetProcAddress(module_, "inflateInit2_");
+    inflate_ = GetProcAddress(module_, "inflate");
+    inflate_end_ = GetProcAddress(module_, "inflateEnd");
     if (!uncompress_ || (require_encoder && !compress2_)) {
         error = L"verified zlib library lacks required exports";
         return false;
@@ -134,6 +144,10 @@ bool ZlibApi::decompress(std::span<const std::byte> packed, std::uint32_t decode
 bool ZlibApi::compress(std::span<const std::byte> decoded, std::vector<std::byte>& packed) const {
     if (!compress2_ || decoded.size() > ULONG_MAX) return false;
     auto capacity = (std::max<std::uint64_t>)(256, decoded.size() + std::uint64_t{128} + decoded.size() / 1000);
+    if (compress_bound_) {
+        const auto bound = compress_bound_(static_cast<unsigned long>(decoded.size()));
+        if (bound >= decoded.size()) capacity = bound;
+    }
     for (unsigned attempt = 0; attempt < 8 && capacity <= ULONG_MAX; ++attempt, capacity *= 2) {
         packed.resize(static_cast<std::size_t>(capacity));
         auto output_size = static_cast<unsigned long>(capacity);
@@ -170,13 +184,13 @@ bool zlib_inflate_raw(const installer::ZlibApi& zlib, std::span<const std::byte>
     };
     if (!zlib.module_ || packed.size() > UINT_MAX || decoded.size() > UINT_MAX) return false;
     const auto version = reinterpret_cast<const char*(__cdecl*)()>(
-        GetProcAddress(zlib.module_, "zlibVersion"));
+        zlib.zlib_version_);
     const auto init = reinterpret_cast<int(__cdecl*)(ZStream*, int, const char*, int)>(
-        GetProcAddress(zlib.module_, "inflateInit2_"));
+        zlib.inflate_init_);
     const auto inflate = reinterpret_cast<int(__cdecl*)(ZStream*, int)>(
-        GetProcAddress(zlib.module_, "inflate"));
+        zlib.inflate_);
     const auto end = reinterpret_cast<int(__cdecl*)(ZStream*)>(
-        GetProcAddress(zlib.module_, "inflateEnd"));
+        zlib.inflate_end_);
     if (!version || !init || !inflate || !end) return false;
 
     ZStream stream{};
