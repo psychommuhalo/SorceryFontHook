@@ -215,10 +215,11 @@ def _locale_textures(root: Path) -> tuple[Path, ...]:
                         if path.is_file() and path.suffix in {".png", ".ktx"}))
 
 
-def _stage_install_payload(game_root: Path, localization_output: Path, payload: Path, *,
-                           no_cache: bool) -> dict[str, object]:
+def _stage_install_payload(game_root: Path | None, localization_output: Path, payload: Path, *,
+                           no_cache: bool, game_metadata: Path | None = None) -> dict[str, object]:
     report = build_obb_install_payload.build_payload(
-        game_root, localization_output / "locale/zh", payload, no_cache=no_cache,
+        game_root, localization_output / "locale/zh", payload,
+        no_cache=no_cache, game_metadata=game_metadata,
     )
     _copy_files(payload / "localization", {
         "runtime-layouts.json": localization_output / "runtime-layouts.json",
@@ -229,9 +230,9 @@ def _stage_install_payload(game_root: Path, localization_output: Path, payload: 
 
 
 def stage_locale_update(
-    root: Path, game_root: Path, staged: Path, localization_output: Path, *,
+    root: Path, game_root: Path | None, staged: Path, localization_output: Path, *,
     version: str | None, no_cache: bool = False, paratranz_meta: dict | None = None,
-    archive_base_url: str | None = None,
+    archive_base_url: str | None = None, game_metadata: Path | None = None,
 ) -> dict[str, object]:
     """Stage the standalone localization ZIP and its rolling-release feed."""
     generated = _publication_time()
@@ -241,7 +242,10 @@ def stage_locale_update(
     with tempfile.TemporaryDirectory(prefix="sfh-release-payload-") as temporary:
         work = Path(temporary)
         payload = work / "payload"
-        report = _stage_install_payload(game_root, localization_output, payload, no_cache=no_cache)
+        report = _stage_install_payload(
+            game_root, localization_output, payload,
+            no_cache=no_cache, game_metadata=game_metadata,
+        )
         _write_locale_update(staged, work / "update", payload / "localization", version,
                              _locale_textures(root), paratranz_meta=paratranz_meta, generated=generated)
     archive = staged / UPDATE_ARCHIVE

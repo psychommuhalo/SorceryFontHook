@@ -32,15 +32,16 @@ output_dir = ".generated/localization"
 
 
 class BuildContractTests(unittest.TestCase):
-    def test_daily_locale_update_checks_before_starting_windows(self):
+    def test_daily_locale_update_checks_before_publishing_in_cloud(self):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/sync-locale-update.yml').read_text(encoding='utf-8')
         for field in ("cron: '0 16 * * *'", 'workflow_dispatch:', 'force_publish:',
                       'group: locale-update-sync', 'runs-on: ubuntu-24.04',
                       "if: needs.check.outputs.should_publish == 'true'",
-                      'runs-on: [self-hosted, Windows, X64, sorcery-release]',
-                      'prepare-locale', 'package-locale-update', 'gh release upload locale-latest'):
+                      'LOCALE_INPUTS_DEPLOY_KEY', '--game-metadata',
+                      'package-locale-update', 'gh release upload locale-latest'):
             with self.subTest(field=field):
                 self.assertIn(field, workflow)
+        self.assertNotIn('self-hosted', workflow)
 
     def _write(self, content: str) -> Path:
         directory = Path(tempfile.mkdtemp())
