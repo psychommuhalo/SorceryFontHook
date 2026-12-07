@@ -243,7 +243,7 @@ constexpr RectF kToolsSave{kToolsX + 69.0f, kPageH * 0.850f, kToolsX + 137.0f, k
 
 constexpr float kFontLeft = kPageW * 0.195f;
 constexpr float kFontRight = kPageW * 0.852f;
-constexpr RectF kFontBack{kFontLeft, 113.0f, kFontLeft + 113.0f, 156.0f};
+constexpr RectF kFontBack{kFontLeft, kPageH * 0.850f, kFontLeft + 113.0f, kPageH * 0.892f};
 constexpr RectF kFontPresets[]{
     {kFontLeft, 166.0f, kFontLeft + 74.0f, 204.0f},
     {kFontLeft + 82.0f, 166.0f, kFontLeft + 156.0f, 204.0f},
@@ -2401,7 +2401,7 @@ struct SpellbookApp {
             const bool group_focused = custom_fonts.focus >= group.first &&
                                        custom_fonts.focus < group.first + group.count;
             DrawTextLine(left, group.title, group_fmt.Get(),
-                         D2D1::RectF(kFontLeft + 2.0f, first_row.t, kFontLeft + kFontGroupRailW, first_row.b),
+                         D2D1::RectF(kFontLeft + 2.0f, first_row.t, kFontLeft + kFontGroupRailW, last_row.b),
                          group_focused ? kColCrimson : kColInk);
             if (accent) {
                 accent->SetColor(group_focused ? D2D1::ColorF(0x8B201E, 0.55f) : D2D1::ColorF(0xB89352, group.count > 1 ? 0.55f : 0.35f));
@@ -2415,12 +2415,8 @@ struct SpellbookApp {
                 const auto& file = custom_fonts.sources[i];
                 const bool focused = i == custom_fonts.focus;
                 const D2D1_RECT_F track = D2D1::RectF(kFontRowTrackX, row.t + 2.0f, kFontRight, row.b - 2.0f);
-                if (focused) {
-                    if (bmp_canvas_highlight) left->DrawBitmap(bmp_canvas_highlight.Get(), track, 0.22f);
-                    if (accent) {
-                        accent->SetColor(kColMenuBlue);
-                        left->FillRectangle(D2D1::RectF(kFontRowTrackX, row.t + 10.0f, kFontRowTrackX + 2.5f, row.b - 10.0f), accent.Get());
-                    }
+                if (focused && bmp_canvas_highlight) {
+                    left->DrawBitmap(bmp_canvas_highlight.Get(), track, 0.22f);
                 }
                 if (kFontVariantLabels[i][0] != L'\0') {
                     DrawTextLine(left, kFontVariantLabels[i], variant_fmt.Get(),
