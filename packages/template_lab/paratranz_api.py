@@ -353,7 +353,12 @@ def _archive_name(name):
 
 
 def _translation_name(name):
-    return _archive_name(_route(name).as_posix() + ".json")
+    route = _route(name).as_posix()
+    # Uploaded ParaTranz exchange files already carry their export suffix
+    # (.csv.json, .json.json, or sharded .__ptpart-XXX-of-YYY.json).
+    if route.endswith((".csv.json", ".json.json")) or _shard_info(route):
+        return route
+    return _archive_name(route + ".json")
 
 
 def _file_cache_signature(file: dict, name: str) -> dict:
