@@ -5,6 +5,7 @@
 #include "spirit_hook.h"
 #include "sfh/atlas_image.h"
 #include "sfh/config.h"
+#include "sfh/dynamic_font_atlas.h"
 #include "sfh/dynamic_sentence_hook.h"
 #include "sfh/external_resource_store.h"
 #include "sfh/font_format.h"
@@ -13,6 +14,7 @@
 #include "sfh/hook_control.h"
 #include "sfh/install_state_reader.h"
 #include "sfh/log.h"
+#include "sfh/native_json.h"
 #include "sfh/objc_objects.h"
 #include "sfh/punctuation_hook.h"
 #include "sfh/runtime_bridge.h"
@@ -25,6 +27,8 @@
 #include <array>
 #include <atomic>
 #include <bit>
+#include <charconv>
+#include <cmath>
 #include <filesystem>
 #include <fstream>
 #include <memory>
@@ -69,6 +73,65 @@ bool dynamic_sentence_bootstrap_enabled(bool configured, std::uint32_t schema_ve
         schema_version, phase, active_profile);
 }
 
+static DynamicFontFace vector_face(const VectorFontBinding& binding,
+                                   const std::filesystem::path& relative_to) {
+    const std::filesystem::path path{std::u8string(binding.value.begin(), binding.value.end())};
+    DynamicFontFace face;
+    face.face_index = binding.face_index;
+    const auto extension = path.extension().wstring();
+    const bool font_file = _wcsicmp(extension.c_str(), L".ttf") == 0 ||
+        _wcsicmp(extension.c_str(), L".otf") == 0 || _wcsicmp(extension.c_str(), L".ttc") == 0 ||
+        _wcsicmp(extension.c_str(), L".otc") == 0;
+    if (binding.source == VectorFontSource::file || (binding.source == VectorFontSource::bare &&
+        (path.has_parent_path() || font_file))) {
+        face.file = relative_to / path;
+    } else {
+        face.family = path.native();
+    }
+    return face;
+}
+
+std::optional<DynamicFontAtlasOptions> vector_profile_options(
+    const native_json::JsonValue& manifest, std::string_view name, const VectorFontBinding* custom,
+    const std::filesystem::path& vector_root, const std::filesystem::path& game_root) {
+    const auto* profiles = manifest.member("profiles");
+    const auto* profile = profiles ? profiles->member(name) : nullptr;
+    if (!profile) return {};
+    std::string source;
+    std::wstring error;
+    DynamicFontAtlasOptions options;
+    if (!native_json::string_member(*profile, "source", source, error) ||
+        !native_json::bool_member(*profile, "bold", options.bold, error, false) ||
+        !native_json::bool_member(*profile, "italic", options.italic, error, false)) return {};
+    const auto binding = parse_vector_font_binding(source);
+    if (!binding) return {};
+    options.primary = vector_face(*binding, vector_root);
+    if (custom) {
+        options.official_fallback = std::move(options.primary);
+        options.primary = vector_face(*custom, game_root);
+    } else {
+        const auto read_number = [&](const char* key, float& value) {
+            const auto* field = profile->member(key);
+            if (!field || field->kind != native_json::JsonValue::Kind::number) return false;
+            const auto& text = field->number_value;
+            const auto parsed = std::from_chars(text.data(), text.data() + text.size(), value);
+            return parsed.ec == std::errc{} && parsed.ptr == text.data() + text.size() && std::isfinite(value);
+        };
+        DynamicFontCalibration calibration;
+        if (!read_number("pixel_size", calibration.pixel_size) || calibration.pixel_size <= 0 ||
+            !read_number("baseline_shift_px", calibration.baseline_shift_px)) return {};
+        options.calibration = calibration;
+    }
+    const auto* fallbacks = manifest.member("fallbacks");
+    if (!fallbacks || fallbacks->kind != native_json::JsonValue::Kind::array) return {};
+    for (const auto& entry : fallbacks->array_value) {
+        const auto next = parse_vector_font_binding(entry.string_value);
+        if (!next) return {};
+        options.additional_fallbacks.push_back(vector_face(*next, vector_root));
+    }
+    return options;
+}
+
 std::unique_ptr<PakRouteObserver> make_pak_routes(
     const RuntimeApi& api, const ExternalResourceStore& store,
     const LocaleState* locale_state, Logger* logger) {
@@ -77,9 +140,10 @@ std::unique_ptr<PakRouteObserver> make_pak_routes(
         api, make_pak_locale_loader(store), locale_state, logger);
 }
 
-std::shared_ptr<const RuntimeLayouts> load_dynamic_sentence_generation(
+static std::shared_ptr<const RuntimeLayouts> load_dynamic_sentence_generation(
     const std::filesystem::path& generation_root,
-    const std::filesystem::path& hook_dll_path) noexcept {
+    const std::filesystem::path& hook_dll_path,
+    const std::shared_ptr<const LocalePak>& pak) noexcept {
     try {
         // The loaded module is already the hook selected by the process.  Keep
         // only the useful path/readability check; generation locks and file
@@ -89,23 +153,52 @@ std::shared_ptr<const RuntimeLayouts> load_dynamic_sentence_generation(
         if (!hook_dll) {
             return {};
         }
-        const std::array candidates{
-            hook_dll_path.parent_path() / L"localization" / L"runtime-layouts.json",
-            generation_root / L"localization" / L"runtime-layouts.json",
-            generation_root / L"runtime-layouts.json",
-        };
-        std::filesystem::path layouts_path;
-        for (const auto& candidate : candidates) {
-            std::error_code error;
-            if (std::filesystem::is_regular_file(candidate, error) && !error) {
-                layouts_path = candidate;
-                break;
-            }
+        auto metadata = read_locale_pak_metadata(pak, "runtime-layouts.rlb");
+        if (!metadata.bytes.empty()) {
+            auto rlb = load_runtime_layouts_rlb(metadata.bytes);
+            if (!rlb.ok()) return {};
+            auto loaded = RuntimeLayouts::from_rlb(std::move(*rlb.value), std::move(metadata.owner));
+            if (!loaded.ok()) return {};
+            return std::make_shared<const RuntimeLayouts>(std::move(*loaded.value));
         }
-        if (layouts_path.empty()) return {};
-        auto loaded = load_runtime_layouts_v3(layouts_path, {}, {});
+        const std::array directories{
+            hook_dll_path.parent_path() / L"localization",
+            generation_root / L"localization",
+            generation_root,
+        };
+        const auto find_layouts = [&](const wchar_t* name) -> std::filesystem::path {
+            for (const auto& directory : directories) {
+                auto path = directory / name;
+                std::error_code error;
+                if (std::filesystem::is_regular_file(path, error)) return path;
+            }
+            return {};
+        };
+        const auto rlb_path = find_layouts(L"runtime-layouts.rlb");
+        if (!rlb_path.empty()) {
+            auto rlb = load_runtime_layouts_rlb(rlb_path);
+            if (!rlb.ok()) return {};
+            auto loaded = RuntimeLayouts::from_rlb(std::move(*rlb.value));
+            if (!loaded.ok()) return {};
+            return std::make_shared<const RuntimeLayouts>(std::move(*loaded.value));
+        }
+        if (pak) return {};
+        const auto json_path = find_layouts(L"runtime-layouts.json");
+        if (json_path.empty()) return {};
+        auto loaded = load_runtime_layouts_v3(json_path, {}, {});
         if (!loaded.ok()) return {};
         return std::make_shared<const RuntimeLayouts>(std::move(*loaded.value));
+    } catch (...) {
+        return {};
+    }
+}
+
+std::shared_ptr<const RuntimeLayouts> load_dynamic_sentence_generation(
+    const std::filesystem::path& generation_root,
+    const std::filesystem::path& hook_dll_path) noexcept {
+    try {
+        const auto pak = open_locale_pak(hook_dll_path.parent_path() / L"localization" / L"locale.sfhpak");
+        return load_dynamic_sentence_generation(generation_root, hook_dll_path, pak);
     } catch (...) {
         return {};
     }
@@ -198,6 +291,7 @@ namespace {
 struct LoadedMaster {
     std::string replacement;
     std::shared_ptr<const sfh::MasterFont> font;
+    std::unique_ptr<sfh::DynamicFontAtlas> dynamic;
 };
 
 struct ProductionContext {
@@ -206,7 +300,9 @@ struct ProductionContext {
     std::unique_ptr<sfh::LocaleState> locale_state;
     sfh::LocaleTogglePoller locale_poller;
     std::unique_ptr<sfh::ExternalResourceStore> store;
+    std::shared_ptr<const sfh::LocalePak> locale_pak;
     std::vector<LoadedMaster> masters;
+    bool has_static_fonts{};
     sfh::RuntimeApi api;
     std::unique_ptr<sfh::RuntimeBridge> bridge;
     std::unique_ptr<sfh::ProxyRegistry> registry;
@@ -295,6 +391,7 @@ sfh::detail::BootstrapConfig production_load_config(void* value) noexcept {
             return sfh::detail::BootstrapConfig::delegate;
         }
         current->store = std::make_unique<sfh::ExternalResourceStore>(*current->config);
+        current->locale_pak = sfh::open_locale_pak(directory / L"localization" / L"locale.sfhpak");
         if (current->config->locale() && current->config->locale_root()) {
             current->locale_state = std::make_unique<sfh::LocaleState>(
                 *current->config->locale(), &current->logger);
@@ -304,6 +401,7 @@ sfh::detail::BootstrapConfig production_load_config(void* value) noexcept {
                                   static_cast<unsigned>(current->locale_state->toggle_virtual_key()));
         }
         const bool needs_install_state =
+            current->locale_pak ||
             (current->config->ui_text_localization_enabled() && !current->locale_state) ||
             (current->config->combat_zh_punctuation_cleanup_enabled() && !current->locale_state) ||
             (current->config->ui_textures_root() && !current->locale_state) ||
@@ -318,6 +416,11 @@ sfh::detail::BootstrapConfig production_load_config(void* value) noexcept {
         }
         if (install_state.ok && install_state.state.active_profile == "original") {
             current->ui_text_static_zh_profile = false;
+        }
+        if (current->locale_pak && !current->locale_state) {
+            sfh::LocaleConfig locale;
+            if (!current->ui_text_static_zh_profile) locale.initial_mode = sfh::LocaleMode::en;
+            current->locale_state = std::make_unique<sfh::LocaleState>(locale, &current->logger);
         }
         if (current->config->ui_textures_root() && !current->locale_state && install_state.ok) {
             current->ui_textures_static_zh_profile = sfh::detail::is_committed_zh_cn_profile(
@@ -348,7 +451,7 @@ sfh::detail::BootstrapConfig production_load_config(void* value) noexcept {
                     const auto generation_root = generation_game_root
                         ? *generation_game_root : directory;
                     current->dynamic_layouts = sfh::detail::load_dynamic_sentence_generation(
-                        generation_root, *hook_dll_path);
+                        generation_root, *hook_dll_path, current->locale_pak);
                     if (!current->dynamic_layouts) {
                         current->logger.write(
                             sfh::LogSeverity::warning,
@@ -371,9 +474,36 @@ bool production_load_masters(void* value) noexcept {
     auto* current = context(value);
     if (!current || !current->config || !current->store) return false;
     try {
+        const auto hook = dll_path();
+        const auto game = game_directory();
+        if (!hook || !game) return false;
+        const auto vector_root = hook->parent_path() / L"mods/fonts/vector";
+        const auto manifest_path = vector_root / L"font-profiles.json";
+        std::optional<sfh::native_json::JsonValue> manifest;
+        std::ifstream input(manifest_path, std::ios::binary | std::ios::ate);
+        if (input) {
+            const auto size = input.tellg();
+            if (size <= 0 || size > 1024 * 1024) return false;
+            std::string contents(static_cast<size_t>(size), '\0');
+            input.seekg(0);
+            if (!input.read(contents.data(), size)) return false;
+            std::wstring error;
+            manifest = sfh::native_json::parse_json(contents, error);
+            if (!manifest) return false;
+        }
         current->masters.reserve(current->config->mappings().size());
         for (const auto& mapping : current->config->mappings()) {
             if (bootstrap_cancelled.load(std::memory_order_acquire)) return false;
+            if (manifest && sfh::vector_font_profile_index(mapping.original_name) < sfh::vector_font_profiles.size()) {
+                const auto options = sfh::detail::vector_profile_options(*manifest, mapping.original_name,
+                    current->config->vector_font_binding_for(mapping.original_name), vector_root, *game);
+                const auto western = sfh::load_original_western_font(*game, mapping.original_name);
+                if (!options || !western) return false;
+                auto dynamic = sfh::DynamicFontAtlas::create(*options, {*western->master, western->coverage});
+                if (!dynamic) return false;
+                current->masters.push_back({mapping.original_name, western->master, std::move(dynamic)});
+                continue;
+            }
             const auto atlas = current->store->read_atlas_header(mapping.replacement_name);
             if (!atlas) return false;
             const auto font = current->store->load_font(mapping.replacement_name);
@@ -381,7 +511,8 @@ bool production_load_masters(void* value) noexcept {
             auto parsed = sfh::parse_font_with_atlas_size(*font.bytes, *atlas);
             if (!parsed.ok()) return false;
             std::shared_ptr<const sfh::MasterFont> master{std::move(parsed.font)};
-            current->masters.push_back({mapping.replacement_name, std::move(master)});
+            current->masters.push_back({mapping.replacement_name, std::move(master), {}});
+            current->has_static_fonts = true;
         }
         return current->masters.size() == current->config->mappings().size();
     } catch (...) {
@@ -462,10 +593,16 @@ bool production_register_proxy(void* value) noexcept {
         current->resource_hooks = std::make_unique<sfh::ResourceHookState>(
             current->api, sfh::make_atlas_loader(*current->store),
             sfh::make_spellbook_page_loader(*current->store),
-            sfh::make_locale_json_loader(*current->store), current->locale_state.get(),
+            current->locale_state.get(),
             &current->logger, ui_texture_loader);
-        current->pak_routes = sfh::detail::make_pak_routes(
-            current->api, *current->store, current->locale_state.get(), &current->logger);
+        if (current->locale_pak) {
+            current->pak_routes = std::make_unique<sfh::PakRouteObserver>(
+                current->api, sfh::make_pak_locale_loader(*current->store),
+                current->locale_state.get(), &current->logger, current->locale_pak);
+        } else {
+            current->pak_routes = sfh::detail::make_pak_routes(
+                current->api, *current->store, current->locale_state.get(), &current->logger);
+        }
         if (current->dynamic_layouts) {
             try {
                 current->dynamic_sentence_hooks =
@@ -503,8 +640,11 @@ bool production_register_proxy(void* value) noexcept {
                 current->api, *current->config, &current->logger);
         }
         current->transaction = std::make_unique<sfh::HookTransaction>(current->api);
-        for (const auto& master : current->masters) {
-            if (!current->font_hooks->bind_resource(master.replacement, master.font)) return false;
+        for (auto& master : current->masters) {
+            if (master.dynamic) {
+                if (!current->font_hooks->bind_dynamic_atlas(master.replacement, master.font,
+                                                            std::move(master.dynamic))) return false;
+            } else if (!current->font_hooks->bind_resource(master.replacement, master.font)) return false;
         }
         return true;
     } catch (...) {
@@ -705,8 +845,9 @@ void production_enable(void* value) noexcept {
     AcquireSRWLockShared(&lifecycle_lock);
     if (!bootstrap_cancelled.load(std::memory_order_acquire)) {
         current->gate.enable();
-        current->store->start_atlas_prewarm(current, &prepare_atlas_data);
-        if (current->locale_state && !current->locale_poller.start(
+        if (current->has_static_fonts) current->store->start_atlas_prewarm(current, &prepare_atlas_data);
+        if (current->locale_state && current->config && current->config->locale() &&
+            !current->locale_poller.start(
                 *current->locale_state, GetCurrentProcessId())) {
             current->logger.write(sfh::LogSeverity::warning,
                                   "locale switching poller failed; locale remains static");

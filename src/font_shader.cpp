@@ -35,16 +35,21 @@ uniform vec4 color;
 uniform sampler2D tex;
 varying SFH_HIGHP vec2 _texCoord;
 void main() {
-    vec2 footprint = fwidth(_texCoord) * 4096.0;
+    vec2 uvWidth = fwidth(_texCoord);
     float alpha;
     if (_texCoord.x < 1.0) {
         alpha = TEXTURE_2D_BIAS(tex, _texCoord, -0.25).r;
     } else {
         vec3 distances = texture2D(tex, fract(_texCoord)).rgb;
-        float plane = floor(_texCoord.x) - 1.0;
-        float distanceValue = plane < 0.5 ? distances.r : (plane < 1.5 ? distances.g : distances.b);
-        float screenRange = 8.0 / max(max(footprint.x, footprint.y), 0.0001);
-        alpha = clamp((distanceValue - 0.5) * screenRange + 0.5, 0.0, 1.0);
+        float plane = floor(_texCoord.x);
+        bool dynamicPage = plane == 4.0;
+        float distanceValue = distances.r;
+        if (plane == 2.0) distanceValue = distances.g;
+        if (plane == 3.0) distanceValue = distances.b;
+        float contour = _texCoord.y < 1.0 ? 0.5 : (dynamicPage ? 0.4255 : 0.44);
+        vec2 footprint = uvWidth * (dynamicPage ? 2048.0 : 4096.0);
+        float screenRange = (dynamicPage ? 6.0 : 8.0) / max(max(footprint.x, footprint.y), 0.0001);
+        alpha = clamp((distanceValue - contour) * screenRange + 0.5, 0.0, 1.0);
     }
     vec4 c = vec4(color.rgb, color.a * alpha);
     OUTPUT(c);

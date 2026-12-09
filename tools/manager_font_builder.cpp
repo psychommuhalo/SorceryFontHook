@@ -2,6 +2,7 @@
 #define NOMINMAX
 #include "manager_font_builder.h"
 
+#ifdef SFH_STATIC
 #include "manager_locale_updater.h"
 #include "sfh/native_archive_io.h"
 #include "sfh/native_json.h"
@@ -20,19 +21,10 @@
 #include <system_error>
 #include <utility>
 #include <vector>
+#endif
 
 namespace sfh::launcher {
 namespace {
-
-namespace fs = std::filesystem;
-using installer::Sha256;
-
-constexpr std::wstring_view kFontBuilderFeedUrl =
-    L"https://github.com/psychommuhalo/SorceryFontHook/releases/download/font-builder-latest/font-builder.json";
-constexpr std::size_t kFeedLimit = 256U * 1024U;
-constexpr std::uint64_t kArchiveLimit = 128ULL * 1024ULL * 1024ULL;
-constexpr std::uint64_t kExtractedLimit = 256ULL * 1024ULL * 1024ULL;
-constexpr std::size_t kEntryLimit = 4096;
 
 constexpr FontProfileSpec kFontProfiles[]{
     {L"Baskerville", L"正文 · 标准", L"正文与对话", true, false, false},
@@ -45,6 +37,25 @@ constexpr FontProfileSpec kFontProfiles[]{
     {L"Journal", L"笔记", L"背包与笔记手写体", false, false, false},
     {L"ShangriLaNF", L"装饰标题", L"大标题与法术书花体", false, false, false},
 };
+
+}  // namespace
+
+std::span<const FontProfileSpec> FontProfileCatalog() noexcept {
+    return kFontProfiles;
+}
+
+#ifdef SFH_STATIC
+namespace {
+
+namespace fs = std::filesystem;
+using installer::Sha256;
+
+constexpr std::wstring_view kFontBuilderFeedUrl =
+    L"https://github.com/psychommuhalo/SorceryFontHook/releases/download/font-builder-latest/font-builder.json";
+constexpr std::size_t kFeedLimit = 256U * 1024U;
+constexpr std::uint64_t kArchiveLimit = 128ULL * 1024ULL * 1024ULL;
+constexpr std::uint64_t kExtractedLimit = 256ULL * 1024ULL * 1024ULL;
+constexpr std::size_t kEntryLimit = 4096;
 
 using font_builder::Feed;
 
@@ -135,10 +146,6 @@ bool WriteBytes(const fs::path& path, std::span<const std::byte> bytes, std::wst
 }
 
 }  // namespace
-
-std::span<const FontProfileSpec> FontProfileCatalog() noexcept {
-    return kFontProfiles;
-}
 
 namespace font_builder {
 
@@ -859,5 +866,6 @@ bool RunFontBuilderBatch(const fs::path& game_root, const std::wstring& mirror_u
     return font_builder::RunBatchWithFeed(game_root, kFontBuilderFeedUrl, mirror_url, assignments,
                                          bitmap, cancel, progress, error);
 }
+#endif
 
 }  // namespace sfh::launcher

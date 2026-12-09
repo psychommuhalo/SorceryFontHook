@@ -549,7 +549,17 @@ def _export_registry_document(
     document_inputs=None,
 ) -> None:
     """Render one registry document without scanning or rebuilding sibling members."""
+    for relative, data in _render_registry_document(
+        snapshot, registry, source_root, document_id, document_inputs=document_inputs,
+    ).items():
+        destination = output_root / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(data)
 
+
+def _render_registry_document(
+    snapshot, registry, source_root, document_id, *, document_inputs=None, render_source=None,
+) -> dict[str, bytes]:
     from packages.packager.apply import (
         _apply_fight_scene,
         _apply_html_blocks,
@@ -585,17 +595,23 @@ def _export_registry_document(
         except KeyError as error:
             raise ValueError(f"registry row is missing: {document_id}") from error
 
+    adapter = document["adapter"]
     changes = []
-    for entry in entries:
-        row = row_for(entry)
-        changes.append(Change(entry["json_pointer"], row.original, row.translation, row.stage,
-                              entry.get("target_kind", "string")))
+    if render_source is None or adapter == "html-blocks":
+        for entry in entries:
+            row = row_for(entry)
+            changes.append(Change(entry["json_pointer"], row.original, row.translation, row.stage,
+                                  entry.get("target_kind", "string")))
     layout_pointers = _published_layout_pointers(entries, rows)
     layout_windows = _published_layout_windows(entries, rows)
     source_tree = container["source_tree"]
     source_base = Path(source_root) / source_tree
     outputs = _registry_document_outputs(registry, document_id)
-    if document["adapter"] == "story-reference":
+    if render_source is not None:
+        encoded = _render_frozen_locale_document(
+            adapter, render_source, changes, rows, layout_pointers, layout_windows,
+        )
+    elif adapter == "story-reference":
         main_path = source_base / document["derived_main"]
         ink_path = source_base / document["derived_inkcontent"]
         main = _parse_json_bytes(main_path.read_bytes(), str(main_path))
@@ -611,10 +627,10 @@ def _export_registry_document(
             json.dumps(rebuilt_main, ensure_ascii=False, separators=(",", ":")).encode("utf-8"),
             rebuilt_ink,
         )
-    elif document["adapter"] == "html-blocks":
+    elif adapter == "html-blocks":
         text = (source_base / document["relative_path"]).read_bytes().decode("utf-8")
         encoded = (_apply_html_blocks(text, changes).encode("utf-8"),)
-    elif document["adapter"] == "fight-scenes":
+    elif adapter == "fight-scenes":
         source_path = source_base.joinpath(*PurePosixPath(document["relative_path"]).parts)
         encoded = (_apply_fight_scene(
             source_path, changes,
@@ -631,10 +647,116 @@ def _export_registry_document(
             layout_managed_windows=layout_windows,
         )
         encoded = (json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8"),)
-    for relative, data in zip(outputs, encoded, strict=True):
-        destination = output_root.joinpath(*PurePosixPath(relative).parts)
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_bytes(data)
+    return dict(zip(outputs, encoded, strict=True))
+
+
+def _freeze_locale_sources(registry, source_root, discovery):
+    import marshal
+
+    from packages.packager.apply import _parent
+    from packages.packager.core import _document_for, _parse_json_bytes
+    from packages.packager.primitives import _pointer_tokens, resolve_pointer
+    from packages.packager.story_io import join_story
+
+    stories = {_document_for(route).id: source for route, (source, _) in discovery.items()}
+    containers = {item["id"]: item for item in registry["containers"]}
+    entries_by_document = defaultdict(list)
+    for collection in ("entries", "template_owned"):
+        for entry in registry.get(collection, ()):
+            entries_by_document[entry["document"]].append(entry)
+    result = {}
+    for document in registry["documents"]:
+        base = source_root / containers[document["container"]]["source_tree"]
+        adapter = document["adapter"]
+        if adapter == "story-reference":
+            path = base / document["derived_main"]
+            main = _parse_json_bytes(path.read_bytes(), str(path))
+            value = stories.get(document["id"])
+            if value is None:
+                value = join_story(main, (base / document["derived_inkcontent"]).read_bytes())
+            source = (value, main["indexed-content"])
+        else:
+            path = base / document["relative_path"]
+            original = path.read_bytes()
+            if adapter == "html-blocks":
+                source = original.decode("utf-8")
+            else:
+                value = _parse_json_bytes(original, str(path))
+                source = (
+                    (value, original, json.dumps(value, ensure_ascii=False, separators=(",", ":")))
+                    if adapter == "fight-scenes" else value
+                )
+        slots = []
+        if adapter != "html-blocks":
+            for entry in entries_by_document[document["id"]]:
+                kind = entry.get("target_kind", "string")
+                if kind not in {"string", "display-name"}:
+                    continue
+                pointer = entry["json_pointer"]
+                original = entry["original_sentinel"]["value"]
+                if kind == "display-name":
+                    parent, key = _parent(value, pointer)
+                    if not isinstance(parent, dict) or key != original or key not in parent:
+                        raise ValueError(f"display-name mismatch at {pointer}")
+                    continue
+                if resolve_pointer(value, pointer) != original:
+                    raise ValueError(f"original mismatch at {pointer}")
+                current = value
+                path = []
+                for token in _pointer_tokens(pointer):
+                    key = int(token) if isinstance(current, list) else token
+                    path.append(key)
+                    current = current[key]
+                slots.append(((entry["translation_file"], entry["key"], original), pointer, tuple(path)))
+        result[document["id"]] = marshal.dumps(source), tuple(slots)
+    return result
+
+
+def _render_frozen_locale_document(adapter, source, changes, rows, layout_pointers, layout_windows):
+    import marshal
+
+    from packages.packager.apply import _apply_html_blocks, remove_structured_cjk_glue_spaces
+    from packages.packager.core import effective_text_stage
+    from packages.packager.story_io import split_story
+
+    encoded_source, slots = source
+    value = marshal.loads(encoded_source)
+    if adapter == "html-blocks":
+        return (_apply_html_blocks(value, changes).encode("utf-8"),)
+    if adapter == "story-reference":
+        value, indexed_content = value
+    elif adapter == "fight-scenes":
+        value, original, before = value
+    published = False
+    proper = False
+    space_pointers = set()
+    for identity, pointer, path in slots:
+        row = rows[identity]
+        if effective_text_stage(row.translation, row.stage) <= 0:
+            continue
+        if not path:
+            raise ValueError("the document root cannot be replaced")
+        parent = value
+        for key in path[:-1]:
+            parent = parent[key]
+        parent[path[-1]] = row.translation
+        published = True
+        if row.translation == " ":
+            space_pointers.add(pointer)
+        if adapter == "fight-scenes" and pointer in {"/name", "/possessive"}:
+            proper |= bool(row.translation.strip() and row.translation != row.original)
+    if published:
+        remove_structured_cjk_glue_spaces(
+            value, layout_managed_pointers=layout_pointers, layout_managed_windows=layout_windows,
+            space_pointers=space_pointers,
+        )
+    if adapter == "story-reference":
+        main, ink = split_story(value, indexed_content)
+        return json.dumps(main, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), ink
+    if proper:
+        value["proper"] = True
+    encoded = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    return (original if adapter == "fight-scenes" and before == encoded else encoded.encode("utf-8"),)
 
 
 def _compile_template_artifacts(
@@ -1592,11 +1714,15 @@ def _prepare_localization_inputs(
     root, font, localization, modules, snapshot, translation_context,
     localization_output, font_output, fallback_font, *, auto_incremental, preview_templates,
     locale_update_only=False, source_discovery=None, no_cache=False,
+    registry_input=None, release_snapshot=None,
 ):
     registry_path = _resolve(root, localization.registry_path)
     try:
-        registry_bytes = registry_path.read_bytes()
-        registry = json.loads(registry_bytes.decode("utf-8"))
+        if registry_input is None:
+            registry_bytes = registry_path.read_bytes()
+            registry = json.loads(registry_bytes)
+        else:
+            registry_bytes, registry = registry_input
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
         raise ValueError(f"invalid localization registry: {registry_path}") from error
     if not isinstance(registry, dict) or registry.get("schema") != "sorcery-localization-import-manifest/v3":
@@ -1628,7 +1754,7 @@ def _prepare_localization_inputs(
                 / "release-inputs"
             )
         )
-        memory_snapshot = load_release_snapshot(
+        memory_snapshot = release_snapshot if release_snapshot is not None else load_release_snapshot(
             translations,
             registry=registry,
             excluded_route=_NATIVE_UI,
@@ -2389,7 +2515,8 @@ def _run_full_build(
     localization_output, font_output, selected, fallback_font, cache, *,
     no_cache, release_package, require_render_inventory,
 ):
-    staging_root = Path(tempfile.mkdtemp(prefix=".sorcery-build-", dir=root))
+    localization_output.parent.mkdir(parents=True, exist_ok=True)
+    staging_root = Path(tempfile.mkdtemp(prefix=".sorcery-build-", dir=localization_output.parent))
     staged_fonts = staging_root / "fonts"
     staged_localization = staging_root / "localization"
     try:
@@ -2888,12 +3015,14 @@ def package(
     emit_font_kit: bool = False,
 ) -> dict:
     """Build the verified archives before replacing the release directory."""
+    from packages.packager.build_vector_fonts import build_vector_fonts
+
     root = Path(project_root).resolve(strict=True)
     output = Path(output_dir).resolve(strict=False)
     _, font, localization, modules = _layout(root)
     fallback = _fallback_font(fallback_font or root / "config/font-shared/ChillDuanHeiSongPro_Regular.otf")
-    distance_tool = _resolve(root, distance_font_tool or Path(".generated/tools/msdf-atlas-gen/msdf-atlas-gen.exe"))
-    if not distance_tool.is_file():
+    distance_tool = _resolve(root, distance_font_tool) if distance_font_tool is not None else None
+    if distance_tool is not None and not distance_tool.is_file():
         raise ValueError(f"msdf-atlas-gen executable missing: {distance_tool}")
     game_root = _game_root(root)
     translation_context = _translations(root, localization)
@@ -2920,6 +3049,11 @@ def package(
     font_output = _resolve(root, font.output_dir)
     profile_root = _resolve(root, font.profile_root)
     authoritative_characters = localization_output / "characters.txt"
+    vector_fonts = build_vector_fonts(
+        root / _FONT_CONFIG, profile_root, font_output, game_root / "common.obb",
+        authoritative_characters, fallback_font=fallback,
+    )
+    built["vector_fonts"] = {name: str(path) for name, path in vector_fonts.items()}
     if emit_bitmap_pack:
         built["fonts"] = modules.build_font_batch(
             profile_root, font_output, profiles=font.release_profiles,
@@ -2928,18 +3062,19 @@ def package(
             no_cache=no_cache,
         )
         _require_valid_font_report(built["fonts"])
-    built["distance_fonts"] = _build_distance_fonts_cached(
-        root, profile_root, font_output, game_root / "common.obb", distance_tool,
-        font.release_profiles, no_cache=no_cache,
-        character_source_override=authoritative_characters, fallback_font=fallback,
-    )
+    if distance_tool is not None:
+        built["distance_fonts"] = _build_distance_fonts_cached(
+            root, profile_root, font_output, game_root / "common.obb", distance_tool,
+            font.release_profiles, no_cache=no_cache,
+            character_source_override=authoritative_characters, fallback_font=fallback,
+        )
     output.parent.mkdir(parents=True, exist_ok=True)
     staged = Path(tempfile.mkdtemp(prefix=f".{output.name}.stage-", dir=output.parent))
     try:
         built["payload"] = release_verify.stage_release(
             root, game_root, staged, localization_output, font_output,
             profile_root, font.release_profiles, translation_context[1],
-            no_cache=no_cache, ci_evidence=ci_evidence,
+            vector_fonts=vector_fonts, emit_distance_fonts=distance_tool is not None, ci_evidence=ci_evidence,
             emit_bitmap_pack=emit_bitmap_pack, emit_font_kit=emit_font_kit,
         )
         _stage_final_template_artifacts(staged, built)
@@ -3001,6 +3136,94 @@ def _read_paratranz_status(path: Path) -> dict:
     return status
 
 
+def _locale_source_graph(root, localization, modules, *, preview_templates, no_cache, context_root):
+    from packages.packager.core import _source_document_reads
+    from packages.packager.release_inputs import FALLBACK_DIRECTORY, load_body_contexts, load_release_snapshot
+    from packages.packager.source_graph import SourceGraph, input_key, snapshot_key
+
+    source = _localization_source_snapshot(root)
+    if Path(localization.paratranz_root) != Path("utf8"):
+        discovery = {}
+        with _source_document_reads():
+            _, _, registry, _, rows, _, _, _ = _prepare_localization_inputs(
+                root, None, localization, modules, source, None, None, None, None,
+                auto_incremental=False, preview_templates=preview_templates, locale_update_only=True,
+                source_discovery=discovery, no_cache=no_cache,
+            )
+        digest = registry.pop("_cached_canonical_sha256", None) or _canonical_registry_sha256(registry)
+        return rows, registry, digest, discovery, {}
+
+    registry_path = _resolve(root, localization.registry_path)
+    registry_bytes = registry_path.read_bytes()
+    translations = root / "utf8"
+    source["fallback"] = sha256_tree(translations / FALLBACK_DIRECTORY)
+    if context_root is not None:
+        source["template_context"] = sha256_tree(context_root)
+    key = input_key(source, registry_bytes, preview_templates=preview_templates)
+    graph_root = _resolve(root, _CACHE_ROOT) / "source-graph"
+    graph_path = graph_root / key.hex() / "source-graph.bin"
+    graph = SourceGraph.load(graph_path, key)
+    base = None
+    if graph is None:
+        base = json.loads(registry_bytes)
+        if not isinstance(base, dict) or base.get("schema") != "sorcery-localization-import-manifest/v3":
+            raise ValueError(f"expected a v3 localization registry: {registry_path}")
+        base_registry = {"entries": [
+            entry for entry in base["entries"]
+            if entry.get("target_kind") in {"branch-flush-layout", "concat-layout"}
+        ]}
+        contexts = load_body_contexts(context_root) if context_root is not None else {}
+        source_index = {}
+    else:
+        base_registry, contexts, source_index = graph.base_registry, graph.contexts, graph.source_index
+    with _source_document_reads():
+        rows = load_release_snapshot(
+            translations, registry=base_registry, excluded_route=_NATIVE_UI,
+            cache_dir=None if no_cache else graph_path.parent / "translation-inputs",
+            source_digest=key.hex(), source_index=source_index, contexts=contexts,
+            digest=False,
+        )
+        topology = snapshot_key(rows)
+        if graph is not None and topology == graph.snapshot:
+            return rows, graph.registry, graph.registry_sha256, graph.discovery, graph.render_sources
+
+        discovery = {}
+        _, _, registry, _, _, _, _, _ = _prepare_localization_inputs(
+            root, None, localization, modules, source, None, None, None, None,
+            auto_incremental=False, preview_templates=preview_templates, locale_update_only=True,
+            source_discovery=discovery, no_cache=True, release_snapshot=rows,
+            registry_input=(registry_bytes, base if base is not None else json.loads(registry_bytes)),
+        )
+    digest = registry.pop("_cached_canonical_sha256")
+    frozen = _freeze_locale_sources(registry, _source_root(root), discovery)
+    graph = SourceGraph(topology, base_registry, registry, digest, discovery, source_index, contexts, frozen)
+    graph.write(graph_path, key)
+    return rows, registry, digest, discovery, frozen
+
+
+def _project_locale_rows(snapshot, registry):
+    """Run the fixed-template projector over just its roots and carriers."""
+    from packages.packager.core import TranslationSnapshot
+    from packages.packager.fixed_template_projection import project_fixed_templates
+
+    rows = {row.exact_identity: row for row in snapshot.rows}
+    active = {}
+    for binding in registry.get("fixed_templates", ()):
+        identity = (binding["translation_file"], binding["key"], binding["original_sentinel"]["value"])
+        active[identity] = rows[identity]
+        for segment in binding["segments"]:
+            for carrier in segment:
+                if "key" in carrier:
+                    identity = (carrier["translation_file"], carrier["key"], carrier["original"])
+                    active[identity] = rows[identity]
+    if active:
+        projection = project_fixed_templates(
+            TranslationSnapshot(tuple(active.values()), snapshot.relative_paths, ""), registry,
+        )
+        rows.update((row.exact_identity, row) for row in projection.rows)
+    return rows
+
+
 def package_locale_update(
     project_root: Path,
     output_dir: Path,
@@ -3011,9 +3234,13 @@ def package_locale_update(
     game_metadata: Path | None = None,
     preview_templates: bool = False,
     no_cache: bool = False,
+    locale_pak: bool = False,
+    context_root: Path | None = None,
 ) -> dict:
     """Compile the release localization and publish only the update ZIP and feed."""
-    from packages.packager.core import _source_document_reads
+    from packages.packager import release_lock
+    from packages.packager.build_obb_install_payload import build_locale_payload
+    from packages.packager.template_compiler import _runtime_document, compile_publication_groups
 
     root = Path(project_root).resolve(strict=True)
     output = Path(output_dir).resolve()
@@ -3021,41 +3248,88 @@ def package_locale_update(
 
     localization = load_localization_build_config(root / _LOCALIZATION_CONFIG)
     modules = _load_modules(include_fonts=False)
-    snapshot = _localization_source_snapshot(root)
-    source_discovery = {}
-    with _source_document_reads():
-        translations, identity, registry, registry_bytes, rows, export_inputs, _, _ = _prepare_localization_inputs(
-            root, None, localization, modules, snapshot, None, None, None, None,
-            auto_incremental=False, preview_templates=preview_templates, locale_update_only=True,
-            source_discovery=source_discovery, no_cache=no_cache,
-        )
-    cache = ContentAddressedCache(_resolve(root, _CACHE_ROOT), f"v{localization.schema_version}")
-    graph, _, _, _ = _configure_localization_tasks(
-        root, modules, snapshot, translations, identity, registry, registry_bytes,
-        rows, export_inputs, cache, no_cache=no_cache,
-        ui_dictionary=_native_ui_dictionary(root, localization, preview_templates),
-        locale_update_only=True, source_discovery=source_discovery,
+    rows, registry, registry_digest, discovery, frozen = _locale_source_graph(
+        root, localization, modules, preview_templates=preview_templates, no_cache=no_cache,
+        context_root=context_root,
     )
+    source_root = _source_root(root)
+    rows_by_identity = _project_locale_rows(rows, registry)
+    entries_by_document = defaultdict(list)
+    for field in ("entries", "template_owned"):
+        for entry in registry.get(field, ()):
+            entries_by_document[entry["document"]].append(entry)
+    members = {}
+    for doc in registry["documents"]:
+        document_id = doc["id"]
+        rendered = _render_registry_document(
+            rows, registry, source_root, document_id,
+            document_inputs=(rows_by_identity, entries_by_document[document_id]),
+            render_source=frozen.get(document_id),
+        )
+        for relative, data in rendered.items():
+            member = PurePosixPath(relative).relative_to("locale/zh").as_posix()
+            if member in members:
+                raise ValueError(f"duplicate localized member: {member}")
+            members[member] = data
+    compilation = compile_publication_groups(
+        rows, registry, source_root, preview_templates=registry.get("preview_templates") is True,
+        source_discovery=discovery,
+    )
+    runtime = _runtime_document(compilation, registry_digest)
+    ui = _native_ui_dictionary(root, localization, preview_templates)
+    metadata = {
+        "font-coverage.txt": _translation_character_bytes(rows, modules, ui),
+        "ui-strings.json": canonical_json_bytes(ui),
+    }
+    if locale_pak:
+        files = {"localization/locale.sfhpak": release_verify._build_locale_pak(members, runtime, metadata)}
+        payload = {"status": "verified", "replacements": len(members), "format": "SFHPAK01"}
+    else:
+        layouts = json.dumps(runtime, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        if len(layouts) > 16 * 1024 * 1024:
+            raise ValueError("runtime layouts file exceeds the output limit")
+        metadata["runtime-layouts.json"] = layouts
+        files, payload = build_locale_payload(
+            None if game_metadata is not None else _game_root(root), game_metadata, members,
+        )
+        files.update((f"localization/{name}", data) for name, data in metadata.items())
+    files.update((f"localization/textures/{path.name}", path.read_bytes())
+                 for path in release_verify._locale_textures(root))
+
+    generated = release_verify._publication_time()
+    version = version or generated.strftime("locale-%Y%m%d-%H%M")
+    meta = paratranz_meta or {}
+    manifest = {
+        "version": version,
+        "generated_at": generated.isoformat(timespec="seconds"),
+        "file_count": len(files),
+        "paths": sorted(files),
+    }
+    if paratranz_meta is not None:
+        manifest.update((key, meta[key]) for key in ("paratranz_fingerprint", "paratranz_updated_at"))
+    files["update.manifest.json"] = canonical_json_bytes(manifest)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=f".{output.name}.stage-", dir=output.parent) as temporary:
-        workspace = Path(temporary)
-        localization_output = workspace / "localization"
-        # Task manifests have already been verified. The private staging tree
-        # is published as a unit, so it needs no per-file atomic replacement.
-        for task in graph.run_all().values():
-            for member in task.outputs:
-                relative = safe_relative(member["path"], "task output path")
-                destination = localization_output / relative
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(task.path / relative, destination)
-        staged = workspace / "publish"
+        staged = Path(temporary) / "publish"
         staged.mkdir()
-        payload = release_verify.stage_locale_update(
-            root, None if game_metadata is not None else _game_root(root),
-            staged, localization_output, version=version,
-            no_cache=no_cache, paratranz_meta=paratranz_meta,
-            archive_base_url=archive_base_url, game_metadata=game_metadata,
-        )
+        archive = staged / release_verify.UPDATE_ARCHIVE
+        release_lock.write_locale_zip(files, archive)
+        release_verify._verify_zip(archive, set(files))
+        release_lock.write_canonical_json(staged / release_verify.LOCALE_FEED, {
+            "schema": "sorcery-locale-update-feed/v1",
+            "version": version,
+            "published_at": generated.isoformat(timespec="seconds").replace("+00:00", "Z"),
+            **{key: meta.get(key) for key in (
+                "paratranz_project_id", "paratranz_fingerprint", "paratranz_updated_at", "progress",
+            )},
+            "archive": {
+                "filename": archive.name,
+                "url": f"{(archive_base_url or release_verify._LOCALE_ARCHIVE_BASE).rstrip('/')}/{archive.name}",
+                "size": archive.stat().st_size,
+                "sha256": _sha256_file(archive).upper(),
+            },
+            "notes": "ParaTranz 自动同步更新" if paratranz_meta else "本地译文构建",
+        })
         _replace_directory(staged, output)
     return {
         "status": "ok",
@@ -3098,9 +3372,13 @@ def _parser() -> argparse.ArgumentParser:
             command.add_argument("--paratranz-status-json", type=Path)
             command.add_argument("--archive-base-url")
             command.add_argument("--game-metadata", type=Path)
+            command.add_argument("--locale-pak", action="store_true",
+                                 help="emit a single G2 overlay archive in the update ZIP")
+            command.add_argument("--template-context-root", type=Path,
+                                 help="checked-in template layer for restoring stripped binding metadata")
         if name == "package":
-            command.add_argument("--distance-font-tool",type=Path,
-                help="official msdf-atlas-gen executable: build RGB SDF companions for all release fonts")
+            command.add_argument("--distance-font-tool", type=Path,
+                help="also ship legacy RGB distance fonts built with the specified msdf-atlas-gen executable")
             command.add_argument("--emit-bitmap-pack", action="store_true")
             command.add_argument("--emit-font-kit", action="store_true")
             command.add_argument(
@@ -3155,6 +3433,8 @@ def main(argv: list[str] | None = None) -> int:
                 paratranz_status_json=options.paratranz_status_json,
                 archive_base_url=options.archive_base_url,
                 game_metadata=options.game_metadata,
+                locale_pak=options.locale_pak,
+                context_root=options.template_context_root,
                 preview_templates=options.preview_templates, no_cache=options.no_cache,
             )
         else:

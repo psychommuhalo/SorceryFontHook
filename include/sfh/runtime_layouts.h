@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <functional>
+#include <memory>
 #include <optional>
 #include <span>
 #include <string>
@@ -114,9 +115,18 @@ struct BranchFlushLayout {
     std::vector<RuntimeBranchFlushBranch> branches;
 };
 
+class RuntimeRlb;
+struct RuntimeLayoutsResult;
+
 class RuntimeLayouts {
 public:
-    std::string_view registry_sha256() const noexcept { return registry_sha256_; }
+    // A borrowed RLB requires an owner that keeps its bytes alive and immutable.
+    static RuntimeLayoutsResult from_rlb(RuntimeRlb rlb,
+                                         std::shared_ptr<const void> owner = {}) noexcept;
+
+    std::string_view registry_sha256() const noexcept;
+    std::size_t layout_count() const noexcept;
+    // Enumeration of owning layouts (legacy JSON or explicitly materialized RLB).
     std::span<const CompiledLayout> layouts() const noexcept { return layouts_; }
     std::span<const BranchFlushLayout> branch_flush_layouts() const noexcept {
         return branch_flush_layouts_;
@@ -127,6 +137,8 @@ public:
                                                std::uint32_t first_index) const noexcept;
 
 private:
+    struct MappedLayouts;
+    std::shared_ptr<MappedLayouts> mapped_;
     std::string registry_sha256_;
     std::vector<CompiledLayout> layouts_;
     std::vector<BranchFlushLayout> branch_flush_layouts_;
@@ -176,6 +188,56 @@ RuntimeLayoutsResult load_runtime_layouts(const std::filesystem::path& path,
                                           std::string_view expected_registry_sha256,
                                           std::string_view expected_layouts_sha256,
                                           const LayoutLimits& limits) noexcept;
+
+struct RuntimeRlbResult;
+
+// Opening only checks the file envelope. Lookups decode and check the selected
+// record. The borrowed bytes must outlive the view and stay immutable.
+class RuntimeRlb {
+public:
+    RuntimeRlb(RuntimeRlb&&) noexcept;
+    RuntimeRlb& operator=(RuntimeRlb&&) noexcept;
+
+    std::size_t layout_count() const noexcept { return concat_count_; }
+    std::size_t branch_flush_count() const noexcept { return branch_count_; }
+    std::optional<CompiledLayout> find_by_runtime_path(std::string_view path) const noexcept;
+    std::optional<BranchFlushLayout> find_branch_flush(std::string_view parent,
+                                                     std::uint32_t first_index) const noexcept;
+
+    // Validate every record and produce stable owning pointers for JSON-era
+    // callers. Concat IDs and dependencies are publication metadata in RLB.
+    RuntimeLayoutsResult materialize() const noexcept;
+
+private:
+    struct Unmap {
+        void operator()(const std::byte* view) const noexcept;
+    };
+
+    RuntimeRlb() = default;
+    std::unique_ptr<const std::byte, Unmap> mapping_;
+    std::span<const std::byte> bytes_;
+    LayoutLimits limits_;
+    std::uint32_t concat_count_{};
+    std::uint32_t branch_count_{};
+
+    friend class RuntimeLayouts;
+    friend RuntimeRlbResult load_runtime_layouts_rlb(
+        std::span<const std::byte>, const LayoutLimits&) noexcept;
+    friend RuntimeRlbResult load_runtime_layouts_rlb(
+        const std::filesystem::path&, const LayoutLimits&) noexcept;
+};
+
+struct RuntimeRlbResult {
+    RuntimeLayoutsError error{RuntimeLayoutsError::malformed};
+    std::optional<RuntimeRlb> value;
+
+    bool ok() const noexcept { return error == RuntimeLayoutsError::none && value.has_value(); }
+};
+
+RuntimeRlbResult load_runtime_layouts_rlb(std::span<const std::byte> bytes,
+                                        const LayoutLimits& limits = {}) noexcept;
+RuntimeRlbResult load_runtime_layouts_rlb(const std::filesystem::path& path,
+                                        const LayoutLimits& limits = {}) noexcept;
 
 enum class LayoutApplyError : std::uint8_t {
     none,

@@ -346,6 +346,37 @@ bool parse_diagnostic_phrase(std::string_view value,
 }
 
 namespace sfh {
+std::size_t vector_font_profile_index(std::string_view profile) noexcept {
+    for (std::size_t index = 0; index < vector_font_profiles.size(); ++index) {
+        if (vector_font_profiles[index] == profile) return index;
+    }
+    return vector_font_profiles.size();
+}
+
+std::optional<VectorFontBinding> parse_vector_font_binding(std::string_view text) {
+    if (text.find_first_of("\r\n\0", 0, 3) != text.npos) return std::nullopt;
+    text = trim(text);
+    VectorFontBinding binding;
+    if (text.starts_with("system:")) {
+        binding.source = VectorFontSource::system;
+        text.remove_prefix(7);
+    } else if (text.starts_with("file:")) {
+        binding.source = VectorFontSource::file;
+        text.remove_prefix(5);
+    }
+    if (const auto hash = text.rfind('#'); hash != text.npos) {
+        const auto index = text.substr(hash + 1);
+        if (index.empty()) return std::nullopt;
+        const auto parsed = std::from_chars(index.data(), index.data() + index.size(), binding.face_index);
+        if (parsed.ec != std::errc{} || parsed.ptr != index.data() + index.size()) return std::nullopt;
+        text = text.substr(0, hash);
+    }
+    text = trim(text);
+    if (text.empty()) return std::nullopt;
+    binding.value = text;
+    return binding;
+}
+
 const FontMapping* Config::mapping_for(std::string_view original_name) const noexcept {
     for (const auto& mapping : mappings_) {
         if (mapping.original_name == original_name) {
@@ -357,6 +388,12 @@ const FontMapping* Config::mapping_for(std::string_view original_name) const noe
 
 std::span<const FontMapping> Config::mappings() const noexcept {
     return mappings_;
+}
+
+const VectorFontBinding* Config::vector_font_binding_for(std::string_view profile) const noexcept {
+    const auto index = vector_font_profile_index(profile);
+    if (index == vector_font_bindings_.size() || !vector_font_bindings_[index]) return nullptr;
+    return &*vector_font_bindings_[index];
 }
 
 const std::optional<DiagnosticReplacement>& Config::diagnostic_replacement() const noexcept {
@@ -584,10 +621,12 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         if (!sfh::utf8::valid_utf8(raw_config)) return {ConfigLoadStatus::invalid, std::nullopt};
         std::istringstream input(raw_config);
 
-        enum class Section { none, general, fonts, diagnostics, spirit_names, other_consumer };
+        enum class Section { none, general, fonts, vector_fonts, diagnostics, spirit_names, other_consumer };
         Section section = Section::none;
         bool saw_general = false;
         bool saw_fonts = false;
+        bool saw_vector_fonts = false;
+        std::array<bool, vector_font_profiles.size()> saw_vector_font_binding{};
         bool saw_diagnostics = false;
         bool saw_spirit_names = false;
         bool saw_font_root = false;
@@ -633,6 +672,12 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                 saw_fonts = true;
                 continue;
             }
+            if (content == vector_font_section) {
+                if (saw_vector_fonts) return {ConfigLoadStatus::invalid, std::nullopt};
+                section = Section::vector_fonts;
+                saw_vector_fonts = true;
+                continue;
+            }
             if (content == "[diagnostics]") {
                 if (saw_diagnostics) return {ConfigLoadStatus::invalid, std::nullopt};
                 section = Section::diagnostics;
@@ -650,18 +695,19 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                 section = Section::other_consumer;
                 continue;
             }
-            if (content.front() == '[' || content.back() == ']') {
+            if (content.front() == '[' || (section != Section::vector_fonts && content.back() == ']')) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
             if (section == Section::other_consumer) continue;
 
             const auto equals = content.find('=');
-            if (equals == std::string_view::npos || content.find('=', equals + 1) != std::string_view::npos) {
+            if (equals == std::string_view::npos || (section != Section::vector_fonts &&
+                content.find('=', equals + 1) != std::string_view::npos)) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
             const auto key = trim(content.substr(0, equals));
             const auto value = trim(content.substr(equals + 1));
-            if (key.empty() || (value.empty() &&
+            if (key.empty() || (value.empty() && section != Section::vector_fonts &&
                 !(section == Section::general && key == "body_italic_style"))) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
@@ -787,6 +833,17 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                 mapping.original_name = key;
                 mapping.replacement_name = value;
                 config.mappings_.push_back(std::move(mapping));
+            } else if (section == Section::vector_fonts) {
+                const auto index = vector_font_profile_index(key);
+                if (index == vector_font_profiles.size() || saw_vector_font_binding[index]) {
+                    return {ConfigLoadStatus::invalid, std::nullopt};
+                }
+                saw_vector_font_binding[index] = true;
+                if (!value.empty()) {
+                    auto binding = parse_vector_font_binding(value);
+                    if (!binding) return {ConfigLoadStatus::invalid, std::nullopt};
+                    config.vector_font_bindings_[index] = std::move(binding);
+                }
             } else if (section == Section::diagnostics) {
                 DiagnosticReplacement diagnostic;
                 const bool persistent = key == "replace_matching_runs";

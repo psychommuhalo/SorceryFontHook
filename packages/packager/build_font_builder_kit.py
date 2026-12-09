@@ -1,8 +1,7 @@
-"""Assemble the portable Windows font builder and its release feed."""
+"""Assemble legacy font builder archives for compatibility tests."""
 
 from __future__ import annotations
 
-import argparse
 import shutil
 import sys
 import tempfile
@@ -122,23 +121,5 @@ def build_font_builder_kit(
     return feed
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--project-root", type=Path, required=True)
-    parser.add_argument("--embed-python-dir", type=Path, required=True)
-    parser.add_argument("--msdf-atlas-gen", type=Path, required=True)
-    parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--version", required=True)
-    parser.add_argument("--font-inputs", type=Path, help="private release input directory for profile templates")
-    args = parser.parse_args()
-    try:
-        feed = build_font_builder_kit(args.project_root, args.embed_python_dir, args.msdf_atlas_gen,
-                                      args.output_dir, args.version, private_inputs=args.font_inputs)
-    except (OSError, ValueError) as error:
-        parser.exit(1, f"{error}\n")
-    print(f'{args.output_dir / ARCHIVE_NAME} ({feed["archive"]["size"]} bytes)')
-    return 0
-
-
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit("请在汉化管理器的「自定义字体」页选择并应用字体。")

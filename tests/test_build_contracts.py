@@ -10,6 +10,7 @@ from packages.packager.build_contracts import (
     load_localization_build_config,
     sha256_tree,
 )
+from packages.packager.release_verify import _validate_vector_font_members
 
 
 FONT_CONFIG = '''schema_version = 1
@@ -32,17 +33,39 @@ output_dir = ".generated/localization"
 
 
 class BuildContractTests(unittest.TestCase):
+    def test_player_accepts_only_vector_font_assets_in_the_reserved_directory(self):
+        root = "mods/fonts/vector/"
+        index = {root + "font-profiles.json": Path("index")}
+        _validate_vector_font_members({**index, root + "One.ttf": Path("subset.otf")})
+        for name in ("mods/fonts/One.ttf", root + "LICENSE.txt", root + "../One.ttf",
+                     root + "/One.ttf", root + "One:other.ttf"):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "vector font member"):
+                _validate_vector_font_members({**index, name: Path("subset.otf")})
+        with self.assertRaisesRegex(ValueError, "profile index and fonts"):
+            _validate_vector_font_members(index)
+
+    def test_release_workflows_do_not_publish_a_font_builder(self):
+        workflows = Path(__file__).resolve().parents[1] / '.github/workflows'
+        for workflow in workflows.glob('*.yml'):
+            with self.subTest(workflow=workflow.name):
+                self.assertNotIn('gh release upload font-builder-latest', workflow.read_text(encoding='utf-8'))
+                self.assertNotIn('build_font_builder_kit.py --project-root', workflow.read_text(encoding='utf-8'))
+
     def test_daily_locale_update_checks_before_publishing_in_cloud(self):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/sync-locale-update.yml').read_text(encoding='utf-8')
         for field in ("cron: '0 16 * * *'", 'workflow_dispatch:', 'force_publish:',
                       'group: locale-update-sync', 'runs-on: ubuntu-24.04',
                       "if: steps.compare.outputs.should_publish == 'true'",
                       'actions/cache@v4', '--mode files', '--cache-dir',
-                      'LOCALE_INPUTS_DEPLOY_KEY', '--game-metadata',
+                      '--strip-context', '--template-context-root', 'source-graph',
+                      'LOCALE_INPUTS_DEPLOY_KEY', '--game-metadata', '--locale-pak',
                       'package-locale-update', 'gh release upload locale-latest'):
             with self.subTest(field=field):
                 self.assertIn(field, workflow)
         self.assertNotIn('self-hosted', workflow)
+        self.assertIn('set(incoming) != expected_routes', workflow)
+        self.assertIn('normalized.rename(dst)', workflow)
+        self.assertNotIn('shutil.copyfile', workflow)
 
     def _write(self, content: str) -> Path:
         directory = Path(tempfile.mkdtemp())

@@ -5,6 +5,7 @@
 #include "sfh/story_runtime_abi.h"
 
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <bit>
 #include <cstdint>
@@ -135,7 +136,7 @@ struct DynamicSentenceHookState::State {
     ObjcMethod method{};
     ObjcMethod path_method{};
     ObjcClass content_class{};
-    std::atomic<ObjcClass> pathless_class{};
+    std::array<std::atomic<ObjcClass>, 4> pathless_classes{};
     Imp target_implementation{};
     Selector path_selector{};
     Imp path_implementation{};
@@ -169,7 +170,7 @@ bool read_string(DynamicSentenceHookState::State& state, ObjcId value,
     }
     try {
         const std::string_view view{utf8};
-        if (view.find('\0') != std::string_view::npos || !utf8::valid_utf8(view)) {
+        if (!utf8::valid_utf8(view)) {
             log_failure(state, FailureReason::invalid_utf8);
             return false;
         }
@@ -193,13 +194,25 @@ bool runtime_path(DynamicSentenceHookState::State& state, ObjcId value,
         const auto cls = state.api.object_getClass(value);
         auto implementation = state.path_implementation;
         if (cls != state.content_class) {
-            if (!cls || cls == state.pathless_class.load(std::memory_order_relaxed)) {
+            if (!cls) {
                 log_failure(state, FailureReason::runtime_path);
                 return false;
             }
+            std::atomic<ObjcClass>* vacant{};
+            for (auto& slot : state.pathless_classes) {
+                const auto cached = slot.load(std::memory_order_relaxed);
+                if (cached == cls) {
+                    log_failure(state, FailureReason::runtime_path);
+                    return false;
+                }
+                if (!cached && !vacant) vacant = &slot;
+            }
             const auto method = state.api.class_getInstanceMethod(cls, state.path_selector);
             if (!method || !encoding_equals(state.api.method_getTypeEncoding(method), path_encoding)) {
-                state.pathless_class.store(cls, std::memory_order_relaxed);
+                if (vacant) {
+                    ObjcClass empty{};
+                    vacant->compare_exchange_strong(empty, cls, std::memory_order_relaxed);
+                }
                 log_failure(state, FailureReason::runtime_path);
                 return false;
             }
@@ -243,8 +256,7 @@ bool compose_frame(DynamicSentenceHookState::State& state, const Frame& frame,
                 ? FailureReason::output_limit : FailureReason::invalid_layout);
             return false;
         }
-        if (composed.output.find('\0') != std::string::npos ||
-            !utf8::valid_utf8(composed.output)) {
+        if (composed.output.find('\0') != std::string::npos) {
             log_failure(state, FailureReason::invalid_utf8);
             return false;
         }
@@ -436,11 +448,11 @@ DynamicSentenceHookState::DynamicSentenceHookState(
     const RuntimeApi& api, std::shared_ptr<const RuntimeLayouts> layouts,
     bool static_zh, Logger* logger) noexcept {
     try {
-        if (static_zh && layouts && !layouts->layouts().empty()) {
+        if (static_zh && layouts && layouts->layout_count() != 0) {
             state_ = std::make_shared<State>(api, std::move(layouts), true, logger);
             if (logger) logger->write(LogSeverity::info,
                                       "dynamic sentence layouts loaded count=%u",
-                                      static_cast<unsigned>(state_->layouts->layouts().size()));
+                                      static_cast<unsigned>(state_->layouts->layout_count()));
         }
     } catch (...) {
     }
@@ -554,7 +566,7 @@ bool DynamicSentenceHookState::stage(HookTransaction& transaction) noexcept {
         } else if (state_->logger) {
             state_->logger->write(LogSeverity::info,
                                   "dynamic sentence hook staged layouts=%u",
-                                  static_cast<unsigned>(state_->layouts->layouts().size()));
+                                  static_cast<unsigned>(state_->layouts->layout_count()));
         }
         return staged;
     } catch (...) {

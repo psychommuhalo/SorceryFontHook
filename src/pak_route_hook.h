@@ -18,24 +18,17 @@ struct PakLocaleLoader {
 
 PakLocaleLoader make_pak_locale_loader(const ExternalResourceStore& store) noexcept;
 
-// Captures the container selected by a nested PAK_Search lookup on this thread.
-class PakLookupScope {
-public:
-    explicit PakLookupScope(std::string_view canonical_resource) noexcept;
-    ~PakLookupScope() noexcept;
+class LocalePak;
 
-    PakLookupScope(const PakLookupScope&) = delete;
-    PakLookupScope& operator=(const PakLookupScope&) = delete;
-
-    std::string_view container_directory() const noexcept;
-    static void record_current(std::string_view canonical_resource,
-                               std::string_view container_directory) noexcept;
-
-private:
-    std::string_view canonical_resource_;
-    std::string_view container_directory_;
-    PakLookupScope* previous_{};
+struct LocalePakBytes {
+    // Keeps the mapping or decoded buffer alive for the lifetime of the view.
+    std::shared_ptr<const void> owner;
+    std::span<const std::byte> bytes;
 };
+
+std::shared_ptr<const LocalePak> open_locale_pak(const std::filesystem::path& path) noexcept;
+LocalePakBytes read_locale_pak_metadata(const std::shared_ptr<const LocalePak>& pak,
+                                       std::string_view name) noexcept;
 
 class PakRouteObserver {
 public:
@@ -43,7 +36,8 @@ public:
 
     PakRouteObserver(const RuntimeApi& api, Logger* logger = nullptr) noexcept;
     PakRouteObserver(const RuntimeApi& api, PakLocaleLoader locale_loader,
-                     const LocaleState* locale_state, Logger* logger = nullptr) noexcept;
+                     const LocaleState* locale_state, Logger* logger = nullptr,
+                     std::shared_ptr<const LocalePak> pak = {}) noexcept;
     bool prepare(RuntimeBridge& bridge, HookGate& gate) noexcept;
     bool stage() noexcept;
     bool rollback() noexcept;

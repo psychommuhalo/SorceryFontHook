@@ -84,6 +84,7 @@ public:
 
     std::optional<uint32_t> index_for(uint32_t codepoint) const noexcept;
     const Glyph* glyph_for(uint32_t codepoint) const noexcept;
+    const Glyph* missing_glyph() const noexcept;
     const Ligature* ligature_for(uint32_t left, uint32_t right) const noexcept;
     const Kerning* kerning_for(uint32_t left, uint32_t right) const noexcept;
 

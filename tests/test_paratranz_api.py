@@ -284,6 +284,22 @@ class ParaTranzApiTests(unittest.TestCase):
                        manifest=manifest, baseline_root=self.root / "baseline")
         self.assertEqual(json.loads((target / route).read_bytes()), [row("second"), row("first")])
 
+    def test_strip_context_preserves_translation_and_separates_cached_outputs(self):
+        target = self.root / "output"
+        cache = self.root / "cache"
+        record = dict(row("line", "  译文  "), context="校对说明")
+        for strip, gets in ((False, 1), (True, 1), (True, 0), (False, 0)):
+            self.reply("GET", PROJECT + "/files", [file_info("S2/story.csv")])
+            if gets:
+                self.reply("GET", PROJECT + "/files/1/translation", [dict(record, id=42)])
+            args = ["--strip-context"] if strip else []
+            code, output, error = self.run_cli("pull-paratranz", "--output-dir", target,
+                                               "--cache-dir", cache, "--mode", "files", *args)
+            self.assertEqual(code, 0, error)
+            self.assertEqual(json.loads(output)["downloaded_files"], gets)
+            expected = {key: value for key, value in record.items() if not strip or key != "context"}
+            self.assertEqual(json.loads((target / "S2/story.csv.json").read_bytes()), [expected])
+
     def test_files_mode_cache_dir_skips_unchanged_and_fetches_only_modified(self):
         cache_dir = self.root / "pt-cache"
         target = self.root / "download"

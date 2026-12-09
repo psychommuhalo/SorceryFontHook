@@ -3,7 +3,6 @@
 #include "launcher_manager_ui.h"
 
 #include "launcher_manager_resource_ids.h"
-#include "manager_font_builder_ui.h"
 #include "manager_glyphs.h"
 #include "manager_locale_updater.h"
 #include "manager_obb_assets.h"
@@ -13,13 +12,16 @@
 #include "sfh/install_manifest.h"
 #include "sfh/install_transaction.h"
 #include "sfh/manager_settings.h"
+#include "../src/install_state_reader_internal.h"
 
 #include <windows.h>
 #include <windowsx.h>
+#include <commctrl.h>
 #ifdef DrawText
 #undef DrawText
 #endif
 #include <d2d1.h>
+#include "manager_font_builder_ui.h"
 #include <dwrite_3.h>
 #include <dwmapi.h>
 #include <ole2.h>
@@ -31,10 +33,13 @@
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <bit>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <cwchar>
+#include <cwctype>
 #include <exception>
 #include <filesystem>
 #include <format>
@@ -51,6 +56,12 @@
 #include <vector>
 
 namespace sfh::launcher {
+
+void LoadObbHomeAssets(const std::wstring&, ObbAssetBundle&);
+void LoadObbSettingsAssets(const std::wstring&, ObbAssetBundle&);
+void LoadObbMonsterCatalog(const std::wstring&, ObbAssetBundle&);
+void LoadObbSpellbookAssets(const std::wstring&, ObbAssetBundle&);
+
 namespace {
 
 using Microsoft::WRL::ComPtr;
@@ -65,15 +76,12 @@ constexpr UINT kMsgAssetsReady = WM_APP + 3;
 constexpr UINT kMsgGlyphDone = WM_APP + 4;
 constexpr UINT kMsgImportDone = WM_APP + 5;
 constexpr UINT kMsgLocaleUpdateDone = WM_APP + 6;
-constexpr UINT kMsgFontProgress = WM_APP + 7;
-constexpr UINT kMsgFontDone = WM_APP + 8;
-constexpr UINT kMsgInspectionDone = WM_APP + 9;
 constexpr UINT kMsgMonsterReady = WM_APP + 10;
-constexpr UINT kMsgFontPreviewReady = WM_APP + 11;
 constexpr UINT_PTR kTimerTick = 1;
 
 constexpr int kEditGlyphId = 2001;
 constexpr int kEditIniId = 2002;
+constexpr int kEditFontSearchId = 2003;
 
 // Palette strictly matching finalized Prototype v8
 const D2D1_COLOR_F kColInk = D2D1::ColorF(0x241D15, 1.0f);
@@ -159,11 +167,15 @@ enum class HitId {
     font_row,
     font_pick,
     font_clear,
-    font_sdf,
-    font_bitmap,
-    font_start,
+    font_apply,
+    font_search,
+    font_filter,
+    font_candidate,
+    font_scroll,
+    font_faces,
+    font_browse,
+    font_confirm,
     font_cancel,
-    font_copy_error,
     // Edge curl zones
     edge_right,
     edge_left,
@@ -196,6 +208,40 @@ struct RectF {
     }
     [[nodiscard]] D2D1_RECT_F d2d() const noexcept { return D2D1::RectF(l, t, r, b); }
 };
+
+struct BookRaster {
+    D2D1_SIZE_U pixels;
+
+    [[nodiscard]] UINT Spine() const noexcept { return pixels.width / 2; }
+
+    [[nodiscard]] D2D1_SIZE_U PagePixels(bool right) const noexcept {
+        return D2D1::SizeU(right ? pixels.width - Spine() : Spine(), pixels.height);
+    }
+
+    [[nodiscard]] D2D1_RECT_F PageBounds(bool right) const noexcept {
+        return D2D1::RectF(right ? static_cast<float>(Spine()) : 0.0f, 0.0f,
+            static_cast<float>(right ? pixels.width : Spine()), static_cast<float>(pixels.height));
+    }
+
+    [[nodiscard]] D2D1::Matrix3x2F PageTransform(bool right) const noexcept {
+        const auto size = PagePixels(right);
+        return D2D1::Matrix3x2F::Scale(size.width / kPageW, size.height / kPageH) *
+               D2D1::Matrix3x2F::Translation(right ? static_cast<float>(Spine()) : 0.0f, 0.0f);
+    }
+
+    [[nodiscard]] D2D1::Matrix3x2F CurlTransform() const noexcept {
+        return D2D1::Matrix3x2F::Translation(-kSpineX, 0.0f) *
+               D2D1::Matrix3x2F::Scale(PagePixels(true).width / (kBookW - kSpineX), pixels.height / kBookH) *
+               D2D1::Matrix3x2F::Translation(static_cast<float>(Spine()), 0.0f);
+    }
+};
+
+BookRaster ClientRaster(HWND hwnd) noexcept {
+    RECT rc{};
+    GetClientRect(hwnd, &rc);
+    return {D2D1::SizeU(static_cast<UINT>(std::max(2L, rc.right)),
+                        static_cast<UINT>(std::max(1L, rc.bottom)))};
+}
 
 constexpr float kHomeLeft = kPageW * 0.164f;
 constexpr float kHomeRight = kPageW * 0.888f;
@@ -243,14 +289,15 @@ constexpr RectF kToolsSave{kToolsX + 69.0f, kPageH * 0.850f, kToolsX + 137.0f, k
 
 constexpr float kFontLeft = kPageW * 0.195f;
 constexpr float kFontRight = kPageW * 0.852f;
+constexpr float kFontPresetLeft = (kFontLeft + kFontRight - 320.0f) / 2.0f;
 constexpr RectF kFontBack{kFontLeft, kPageH * 0.850f, kFontLeft + 113.0f, kPageH * 0.892f};
 constexpr RectF kFontPresets[]{
-    {kFontLeft, 166.0f, kFontLeft + 74.0f, 204.0f},
-    {kFontLeft + 82.0f, 166.0f, kFontLeft + 156.0f, 204.0f},
-    {kFontLeft + 164.0f, 166.0f, kFontLeft + 238.0f, 204.0f},
-    {kFontLeft + 246.0f, 166.0f, kFontLeft + 320.0f, 204.0f},
-    {kFontRight - 66.0f, 166.0f, kFontRight, 204.0f},
+    {kFontPresetLeft, 166.0f, kFontPresetLeft + 74.0f, 204.0f},
+    {kFontPresetLeft + 82.0f, 166.0f, kFontPresetLeft + 156.0f, 204.0f},
+    {kFontPresetLeft + 164.0f, 166.0f, kFontPresetLeft + 238.0f, 204.0f},
+    {kFontPresetLeft + 246.0f, 166.0f, kFontPresetLeft + 320.0f, 204.0f},
 };
+constexpr RectF kFontClearAll{kFontRight - 66.0f, kFontBack.t, kFontRight, kFontBack.b};
 constexpr float kFontRowHeight = 52.0f;
 constexpr float kFontRowY[9]{
     230.0f, 282.0f, 334.0f,
@@ -266,11 +313,19 @@ constexpr float kFontRowTrackX = kFontLeft + 100.0f;
 constexpr float kFontFileX = kFontRowTrackX + 78.0f;
 constexpr float kFontChooseX = kFontRight - 84.0f;
 constexpr float kFontClearX = kFontRight - 30.0f;
-constexpr RectF kFontSdf{kToolsRight - 176.0f, 508.0f, kToolsRight - 88.0f, 546.0f};
-constexpr RectF kFontBitmap{kToolsRight - 88.0f, 508.0f, kToolsRight, 546.0f};
-constexpr RectF kFontBuild{kToolsX + kToolsW / 2 - 90.0f, 600.0f, kToolsX + kToolsW / 2 + 90.0f, 646.0f};
-constexpr RectF kFontStatus{kToolsX, 682.0f, kToolsRight, 782.0f};
-constexpr RectF kFontStatusAction{kToolsRight - 120.0f, 696.0f, kToolsRight - 14.0f, 736.0f};
+constexpr RectF kFontApply{kToolsX + kToolsW / 2 - 90.0f, 534.0f, kToolsX + kToolsW / 2 + 90.0f, 584.0f};
+constexpr RectF kFontPickerPreview{kToolsX, 172.0f, kToolsRight, 336.0f};
+constexpr RectF kFontChinese{kToolsRight - 102.0f, 350.0f, kToolsRight, 400.0f};
+constexpr RectF kFontSearch{kToolsX, kFontChinese.t, kFontChinese.l - 12.0f, kFontChinese.b};
+constexpr std::uint64_t kFontPickerTransitionMs = 132;
+constexpr int kFontVisibleRows = 10;
+constexpr float kFontCandidateHeight = 36.0f;
+constexpr RectF kFontList{kToolsX, 412.0f, kToolsRight, 412.0f + kFontVisibleRows * kFontCandidateHeight};
+constexpr RectF kFontScroll{kToolsRight - 18.0f, kFontList.t + 4.0f, kToolsRight - 4.0f, kFontList.b - 4.0f};
+constexpr RectF kFontBrowse{kToolsX, 838.0f, kToolsX + 109.0f, 883.0f};
+constexpr RectF kFontFaces{kFontBrowse.r + 6.0f, kFontBrowse.t, kToolsX + 247.0f, kFontBrowse.b};
+constexpr RectF kFontCancel{kToolsRight - 153.0f, kFontBrowse.t, kToolsRight - 81.0f, kFontBrowse.b};
+constexpr RectF kFontConfirm{kToolsRight - 73.0f, kFontBrowse.t, kToolsRight, kFontBrowse.b};
 
 struct FontGroupLayout {
     const wchar_t* title;
@@ -336,6 +391,156 @@ std::wstring Utf8ToWide(std::string_view s) {
     std::wstring out(static_cast<std::size_t>(n), L'\0');
     MultiByteToWideChar(CP_UTF8, 0, s.data(), static_cast<int>(s.size()), out.data(), n);
     return out;
+}
+
+fs::path FontBindingPath(const VectorFontBinding& binding) {
+    if (binding.source == VectorFontSource::system) return {};
+    const fs::path path(Utf8ToWide(binding.value));
+    if (binding.source == VectorFontSource::file || path.has_parent_path()) return path;
+    auto ext = path.extension().wstring();
+    if (!ext.empty()) CharLowerBuffW(ext.data(), static_cast<DWORD>(ext.size()));
+    return ext == L".ttf" || ext == L".otf" || ext == L".ttc" || ext == L".otc" ? path : fs::path{};
+}
+
+std::wstring FontBindingLabel(const std::wstring& text) {
+    if (text.empty()) return L"默认字体";
+    const auto binding = parse_vector_font_binding(WideToUtf8(text));
+    if (!binding) return text;
+    const auto file = FontBindingPath(*binding);
+    if (file.empty()) return Utf8ToWide(binding->value);
+    const auto index = binding->face_index;
+    return file.filename().wstring() + (index ? L" #" + std::to_wstring(index) : L"");
+}
+
+bool SaveFontBindings(const std::wstring& game_root,
+                      const decltype(ManagerSettings::vector_font_bindings)& bindings,
+                      const decltype(ManagerSettings::vector_font_bindings)& previous,
+                      std::wstring& error) {
+    constexpr DWORD limit = 65536;
+    constexpr std::string_view bom = "\xEF\xBB\xBF";
+    const fs::path root(game_root);
+    const auto resources = root / L"SorceryFontHook";
+    const auto path = resources / L"mods" / L"SorceryFontHook.ini";
+    using state_reader::UniqueHandle;
+    UniqueHandle original(CreateFileW(path.c_str(), GENERIC_READ | DELETE, FILE_SHARE_READ, nullptr,
+                                      OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr));
+    const auto open_error = GetLastError();
+    if (!original && (open_error == ERROR_FILE_NOT_FOUND || open_error == ERROR_PATH_NOT_FOUND)) {
+        const auto result = installer::ensure_user_config_materialized(
+            {game_root, {}, resources.wstring(), (root / L"backup").wstring()});
+        if (!result.ok) {
+            error = result.error;
+            return false;
+        }
+        original.reset(CreateFileW(path.c_str(), GENERIC_READ | DELETE, FILE_SHARE_READ, nullptr,
+                                   OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr));
+    }
+    BY_HANDLE_FILE_INFORMATION info{};
+    if (!original || !GetFileInformationByHandle(original.get(), &info) || info.nFileSizeHigh ||
+        info.nFileSizeLow == 0 || info.nFileSizeLow > limit) {
+        error = L"无法打开 SorceryFontHook.ini";
+        return false;
+    }
+    std::string text(info.nFileSizeLow, '\0');
+    DWORD count{};
+    if (!ReadFile(original.get(), text.data(), info.nFileSizeLow, &count, nullptr) ||
+        count != info.nFileSizeLow || !IsValidUtf8(text)) {
+        error = L"无法读取 UTF-8 配置 SorceryFontHook.ini";
+        return false;
+    }
+
+    const auto trim = [](std::string_view line) {
+        const auto first = line.find_first_not_of(" \t\r");
+        return first == line.npos ? line.substr(line.size())
+                                  : line.substr(first, line.find_last_not_of(" \t\r") - first + 1);
+    };
+    std::array<std::optional<std::string>, vector_font_profiles.size()> values;
+    for (size_t i = 0; i < bindings.size(); ++i) {
+        if (bindings[i] == previous[i]) continue;
+        auto value = WideToUtf8(bindings[i]);
+        if (!bindings[i].empty() && !parse_vector_font_binding(value)) {
+            error = L"字体绑定格式无效";
+            return false;
+        }
+        values[i] = std::move(value);
+    }
+
+    const auto first_eol = text.find('\n');
+    const auto eol = first_eol != text.npos && first_eol > 0 && text[first_eol - 1] == '\r' ? "\r\n" : "\n";
+    bool in_fonts = false;
+    bool found_fonts = false;
+    size_t insert_at = text.size();
+    std::array<bool, vector_font_profiles.size()> seen{};
+    struct Edit { size_t start, size; std::string_view value; };
+    std::vector<Edit> edits;
+    for (size_t start = text.starts_with(bom) ? bom.size() : 0; start < text.size();) {
+        const auto newline = text.find('\n', start);
+        const auto end = newline == text.npos ? text.size() : newline + 1;
+        auto raw = std::string_view(text).substr(start, newline - start);
+        if (raw.ends_with('\r')) raw.remove_suffix(1);
+        const auto line = trim(raw);
+        if (line.starts_with('[') && line.ends_with(']')) {
+            if (in_fonts) {
+                insert_at = start;
+                break;
+            }
+            in_fonts = line == vector_font_section;
+            found_fonts |= in_fonts;
+        } else if (in_fonts) {
+            const auto eq = raw.find('=');
+            const auto i = vector_font_profile_index(trim(raw.substr(0, eq)));
+            if (eq != raw.npos && i < values.size() && values[i]) {
+                if (seen[i]) {
+                    edits.push_back({start, end - start, {}});
+                } else {
+                    const auto value = trim(raw.substr(eq + 1));
+                    edits.push_back({static_cast<size_t>(value.data() - text.data()), value.size(), *values[i]});
+                    seen[i] = true;
+                }
+            }
+        }
+        start = end;
+    }
+    std::string added;
+    for (size_t i = 0; i < values.size(); ++i) {
+        if (seen[i] || !values[i] || values[i]->empty()) continue;
+        added += vector_font_profiles[i];
+        added += '=';
+        added += *values[i];
+        added += eol;
+    }
+    if (!added.empty()) {
+        if (!found_fonts) added.insert(0, std::string(vector_font_section) + eol);
+        if (insert_at > 0 && text[insert_at - 1] != '\n' && std::string_view(text).substr(0, insert_at) != bom) {
+            added.insert(0, eol);
+        }
+        edits.push_back({insert_at, 0, added});
+    }
+    if (edits.empty()) return true;
+    for (auto edit = edits.rbegin(); edit != edits.rend(); ++edit) {
+        text.replace(edit->start, edit->size, edit->value);
+    }
+    if (text.size() > limit) {
+        error = L"保存后的配置超过 64 KiB";
+        return false;
+    }
+
+    const auto temp = path.wstring() + L"." + std::to_wstring(GetCurrentProcessId()) + L".fonts.tmp";
+    UniqueHandle file(CreateFileW(temp.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr));
+    if (!file) {
+        error = state_reader::windows_error(L"无法创建字体配置临时文件");
+        return false;
+    }
+    const auto size = static_cast<DWORD>(text.size());
+    const bool written = WriteFile(file.get(), text.data(), size, &count, nullptr) && count == size &&
+                         FlushFileBuffers(file.get());
+    const DWORD write_error = GetLastError();
+    file.reset();
+    original.reset();
+    if (written && MoveFileExW(temp.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) return true;
+    error = state_reader::windows_error(L"保存字体配置失败", written ? GetLastError() : write_error);
+    DeleteFileW(temp.c_str());
+    return false;
 }
 
 bool CopyTextToClipboard(HWND hwnd, const std::wstring& text) {
@@ -460,7 +665,8 @@ bool SettingsEqual(const ManagerSettings& a, const ManagerSettings& b) noexcept 
            a.language == b.language &&
            a.show_selector.value_or(false) == b.show_selector.value_or(false) &&
            a.punctuation_cleanup.value_or(true) == b.punctuation_cleanup.value_or(true) &&
-           a.dynamic_sentence_layout.value_or(true) == b.dynamic_sentence_layout.value_or(true);
+           a.dynamic_sentence_layout.value_or(true) == b.dynamic_sentence_layout.value_or(true) &&
+           a.vector_font_bindings == b.vector_font_bindings;
 }
 
 bool PickImportFileDialog(HWND owner, std::wstring& selected_path) {
@@ -536,16 +742,17 @@ struct SpellbookApp {
     HWND hwnd{};
     HWND edit_glyph{};
     HWND edit_ini{};
+    HWND edit_font_search{};
     EditSurface glyph_surface;
     EditSurface ini_surface;
+    EditSurface font_search_surface;
     bool syncing_edit{};
     bool glyph_edit_changed{};
     bool refresh_glyph_after_scan{};
-    HANDLE gdi_font_body_handle{};
-    HANDLE gdi_font_italic_handle{};
     BookDropTarget* drop_target{};
     WNDPROC orig_glyph_edit_proc{};
     WNDPROC orig_ini_edit_proc{};
+    WNDPROC orig_font_search_proc{};
 
     int exit_code{};
     AppMode mode{AppMode::uninstalled};
@@ -555,9 +762,11 @@ struct SpellbookApp {
     bool drop_hover{};
     bool reduced_motion{};
     bool settings_loaded{};
-    bool obb_assets_ready{};
+    bool glyph_check_due{true};
     bool active_slider_body{};
     bool active_slider_map{};
+    bool painting_frame{};
+    bool paint_retry{};
     double wheel_lock_until_ms{};
 
     HitId hover_hit{HitId::none};
@@ -586,7 +795,16 @@ struct SpellbookApp {
 
     CurlController curl;
 
-    // Embedded CPU images (kept in RAM to re-upload on D2D device loss & Linear-Burn compose)
+    enum class AssetPage { settings, gallery, home_monster, spellbook, count };
+    std::array<bool, static_cast<size_t>(AssetPage::count)> assets_loaded{};
+    struct PageAssets {
+        DecodedImage cover_left;
+        ObbAssetBundle obb;
+        std::array<DecodedImage, 3> monster_pages;
+        std::array<std::size_t, 3> monster_indices{};
+    };
+    PageAssets pending_assets;
+
     DecodedImage img_sp1_left;
     DecodedImage img_sp2_left;
     DecodedImage img_sp2_right;
@@ -603,28 +821,53 @@ struct SpellbookApp {
     // Direct2D / DirectWrite resources
     ComPtr<ID2D1Factory> d2d_factory;
     ComPtr<ID2D1HwndRenderTarget> rt;
-    ComPtr<ID2D1Layer> curl_layer_front, curl_layer_back;
+    ComPtr<ID2D1BitmapRenderTarget> frame_rt;
     mutable ComPtr<ID2D1LinearGradientBrush> curl_cast_shadow, curl_crease_shadow, curl_highlight;
     std::array<ComPtr<ID2D1Bitmap>, 6> bmp_spell_pages;
     ComPtr<IDWriteFactory> dw_factory;
-    ComPtr<IDWriteRenderingParams> text_params_cleartype, text_params_grayscale;
+    ComPtr<IDWriteRenderingParams> text_params_cleartype;
     ComPtr<IDWriteFactory5> dw_factory5;
+    ComPtr<IDWriteFontFallback> dw_system_fallback;
     ComPtr<IDWriteInMemoryFontFileLoader> dw_mem_loader;
     ComPtr<IDWriteFontCollection1> dw_font_collection;
     using FormatKey = std::tuple<bool, float, bool, DWRITE_FONT_STYLE, DWRITE_TEXT_ALIGNMENT,
                                  DWRITE_PARAGRAPH_ALIGNMENT, DWRITE_WORD_WRAPPING>;
-    mutable std::vector<std::pair<FormatKey, ComPtr<IDWriteTextFormat>>> text_formats;
+    struct CachedFormat {
+        FormatKey key;
+        ComPtr<IDWriteTextFormat> format;
+        std::uint64_t last_use{};
+    };
+    mutable std::array<std::array<CachedFormat, 4>, 24> text_formats;
+    mutable std::uint64_t format_clock{};
     mutable std::vector<std::pair<ID2D1RenderTarget*, ComPtr<ID2D1SolidColorBrush>>> text_brushes;
     std::wstring font_body_family{L"SimSun"};
     std::wstring font_italic_family{L"SimSun"};
-    CustomFontViewState custom_fonts;
-    bool font_view_initialized{};
-    fs::path font_preview_path;
-    ComPtr<IDWriteFontCollection1> font_preview_collection;
-    std::wstring font_preview_family;
-    std::wstring font_build_status;
-    std::wstring font_build_error;
-    int font_build_progress{};
+    decltype(ManagerSettings::vector_font_bindings) font_bindings;
+    size_t font_focus{};
+    VectorFontPreviewDefaults font_preview_defaults;
+    ComPtr<IDWriteTextFormat> font_preview_format;
+    VectorFontPreviewDrawFaces font_preview_draw_faces;
+    std::wstring font_preview_source;
+    std::wstring font_preview_style;
+    std::wstring font_status;
+    bool font_save_failed{};
+    HitId font_picker_target{HitId::none};
+    size_t font_picker_slot{};
+    std::optional<std::vector<SystemVectorFont>> system_fonts;
+    std::vector<std::optional<std::vector<VectorFontCollectionFace>>> system_font_faces;
+    std::vector<VectorFontCollectionFace> font_faces;
+    std::vector<size_t> font_matches;
+    int font_selected{-1};
+    std::wstring font_system_binding;
+    int font_system_scroll{};
+    int font_scroll{};
+    int font_wheel_delta{};
+    std::optional<float> font_scroll_grab;
+    HitId font_key_focus{HitId::font_candidate};
+    int font_hover_row{-1};
+    bool font_chinese_only{};
+    std::wstring font_picker_error;
+    std::uint64_t font_picker_transition_until_ms{};
 
     ComPtr<ID2D1Bitmap> bmp_sp1_left;
     ComPtr<ID2D1Bitmap> bmp_sp2_left;
@@ -649,22 +892,21 @@ struct SpellbookApp {
     ComPtr<ID2D1Bitmap> bmp_mon_gal_l;
     ComPtr<ID2D1Bitmap> bmp_mon_gal_r;
 
-    // Unified offscreen 683x1024 page targets (100% identical at rest & during curl -> 0px jump!)
-    ComPtr<ID2D1BitmapRenderTarget> page_p0_left_rt, page_p0_right_rt;
+    // Offscreen page textures for the curl.
+    ComPtr<ID2D1BitmapRenderTarget> page_p0_right_rt;
     ComPtr<ID2D1BitmapRenderTarget> page_p1_left_rt;
     ComPtr<ID2D1BitmapRenderTarget> page_p1_right_rt;
     ComPtr<ID2D1BitmapRenderTarget> page_p3_left_rt;
     ComPtr<ID2D1BitmapRenderTarget> page_p3_right_rt;
-    mutable bool dirty_p0_left{true};
     bool dirty_p0_right{true};
     bool dirty_p1_left{true};
     bool dirty_p1_right{true};
-    bool dirty_p3{true};
+    bool dirty_p3_left{true};
+    bool dirty_p3_right{true};
 
     // Background workers
     std::mutex worker_mu;
     std::thread asset_worker;
-    std::thread inspection_worker;
     struct MonsterPrefetch {
         std::thread worker;
         DecodedImage page;
@@ -672,34 +914,10 @@ struct SpellbookApp {
         bool requested{};
     };
     std::array<MonsterPrefetch, 3> monster_prefetch;
-    std::thread font_preview_worker;
-    struct FontPreview {
-        fs::path path;
-        ComPtr<IDWriteFontCollection1> collection;
-        std::wstring family;
-    };
-    std::vector<FontPreview> font_previews;
-    FontPreview pending_font_preview;
     std::thread op_worker;
     std::thread glyph_worker;
     std::thread import_worker;
     std::thread locale_worker;
-    std::thread font_worker;
-    std::atomic_bool cancel_font_build{false};
-    int pending_font_progress{};
-    std::wstring pending_font_status;
-    bool pending_font_ok{};
-    int pending_font_deployed{};
-    std::wstring pending_font_error;
-    std::exception_ptr pending_font_exception;
-    ObbAssetBundle pending_obb;
-    DecodedImage pending_mon_uninst;
-    DecodedImage pending_mon_gal_l;
-    DecodedImage pending_mon_gal_r;
-    std::size_t pending_mon_uninst_idx{};
-    std::size_t pending_mon_gal_l_idx{};
-    std::size_t pending_mon_gal_r_idx{};
-
     bool pending_op_ok{};
     EntryRole pending_op_role{EntryRole::install};
     bool pending_op_from_import{};
@@ -720,63 +938,54 @@ struct SpellbookApp {
 
     ~SpellbookApp() {
         shutting_down.store(true);
-        StopFontWorker();
         StopLocaleWorker();
-        if (inspection_worker.joinable()) inspection_worker.join();
         for (auto& prefetch : monster_prefetch)
             if (prefetch.worker.joinable()) prefetch.worker.join();
-        if (font_preview_worker.joinable()) font_preview_worker.join();
         if (asset_worker.joinable()) asset_worker.join();
         if (op_worker.joinable()) op_worker.join();
         if (glyph_worker.joinable()) glyph_worker.join();
         if (import_worker.joinable()) import_worker.join();
         RemoveLocaleUpdateZip();
         ReleaseDeviceResources();
-        font_preview_collection.Reset();
+        font_preview_format.Reset();
         if (dw_factory5 && dw_mem_loader) {
             dw_factory5->UnregisterFontFileLoader(dw_mem_loader.Get());
         }
-        if (gdi_font_body_handle) RemoveFontMemResourceEx(gdi_font_body_handle);
-        if (gdi_font_italic_handle) RemoveFontMemResourceEx(gdi_font_italic_handle);
     }
 
     [[nodiscard]] bool IsBusy() const noexcept { return mode == AppMode::busy; }
-    [[nodiscard]] bool IsBuildingFonts() const noexcept { return font_worker.joinable(); }
     [[nodiscard]] bool CanClose() const noexcept { return !IsBusy() || locale_worker.joinable(); }
     [[nodiscard]] bool CanDropImport() const noexcept {
-        return !inspection_worker.joinable() && !IsBusy() && spread != 3 && !curl.riffle_active;
+        return !IsBusy() && spread != 3 && !curl.riffle_active;
     }
     [[nodiscard]] bool CanFlip() const noexcept {
-        return mode != AppMode::uninstalled && mode != AppMode::busy && !IsBuildingFonts();
+        return mode != AppMode::uninstalled && mode != AppMode::busy;
     }
     [[nodiscard]] bool IsDirty() const noexcept {
         return !SettingsEqual(draft, saved_settings);
     }
 
     void MarkPagesDirty() noexcept {
-        dirty_p0_left = true;
         dirty_p0_right = true;
         dirty_p1_left = true;
         dirty_p1_right = true;
-        dirty_p3 = true;
+        dirty_p3_left = dirty_p3_right = true;
     }
 
     void ShowToast(std::wstring msg, std::uint64_t duration_ms = 2600) {
-        dirty_p0_left = true;
         toast_text = std::move(msg);
         toast_until_ms = GetTickCount64() + duration_ms;
         if (hwnd) InvalidateRect(hwnd, nullptr, FALSE);
     }
 
     void RequestRepaint() const noexcept {
-        dirty_p0_left = true;
         if (hwnd) InvalidateRect(hwnd, nullptr, FALSE);
     }
 
     // -------------------------------------------------------------------------
     // Embedded Resource Loading & Private Fonts
     // -------------------------------------------------------------------------
-    bool InitStaticAssetsAndFactories() {
+    bool InitFactories() {
         if (FAILED(D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, d2d_factory.GetAddressOf()))) {
             return false;
         }
@@ -785,64 +994,55 @@ struct SpellbookApp {
             return false;
         }
 
-        ComPtr<IWICImagingFactory> wic;
-        if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER,
-                                    IID_PPV_ARGS(&wic)))) return false;
-        auto load_rc_img = [&](unsigned int id, bool premul, DecodedImage& dst) {
-            std::span<const std::uint8_t> bytes;
-            if (LoadModuleRcData(id, bytes)) DecodeWicImage(bytes, premul, dst, wic.Get());
+        dw_factory.As(&dw_factory5);
+        return true;
+    }
+
+    void LoadEmbeddedFonts() {
+        if (!dw_factory5) return;
+        dw_factory5->GetSystemFontFallback(&dw_system_fallback);
+        std::span<const std::uint8_t> body, italic;
+        if (!LoadModuleRcData(IDR_SFH_FONT_BODY, body) ||
+            !LoadModuleRcData(IDR_SFH_FONT_ITALIC, italic)) return;
+
+        ComPtr<IDWriteInMemoryFontFileLoader> loader;
+        if (FAILED(dw_factory5->CreateInMemoryFontFileLoader(&loader)) ||
+            FAILED(dw_factory5->RegisterFontFileLoader(loader.Get()))) return;
+        dw_mem_loader = std::move(loader);
+
+        ComPtr<IDWriteFontFile> body_file, italic_file;
+        ComPtr<IDWriteFontSetBuilder1> builder;
+        const auto create_file = [&](std::span<const std::uint8_t> bytes, IDWriteFontFile** file) {
+            return dw_mem_loader->CreateInMemoryFontFileReference(
+                dw_factory5.Get(), bytes.data(), static_cast<UINT32>(bytes.size()), nullptr, file);
         };
-        load_rc_img(IDR_SFH_SP1_LEFT, true, img_sp1_left);
-        load_rc_img(IDR_SFH_SP2_LEFT, true, img_sp2_left);
-        load_rc_img(IDR_SFH_SP2_RIGHT, true, img_sp2_right);
-        load_rc_img(IDR_SFH_LEAF_RIGHT, false, img_leaf_right_straight);
-        img_leaf_right_premul = img_leaf_right_straight;
-        PremultiplyBgraInPlace(img_leaf_right_premul);
-        load_rc_img(IDR_SFH_PREVIEW_RIGHT, true, img_preview_right);
-
-        // Register embedded KingHwaOldSong-GB & CorpSrcWinSong in DirectWrite & GDI
-        std::span<const std::uint8_t> font_body_bytes;
-        std::span<const std::uint8_t> font_italic_bytes;
-        const bool has_body = LoadModuleRcData(IDR_SFH_FONT_BODY, font_body_bytes);
-        const bool has_italic = LoadModuleRcData(IDR_SFH_FONT_ITALIC, font_italic_bytes);
-
-        if (has_body) {
-            DWORD cnt = 0;
-            gdi_font_body_handle = AddFontMemResourceEx(
-                const_cast<std::uint8_t*>(font_body_bytes.data()),
-                static_cast<DWORD>(font_body_bytes.size()), nullptr, &cnt);
-        }
-        if (has_italic) {
-            DWORD cnt = 0;
-            gdi_font_italic_handle = AddFontMemResourceEx(
-                const_cast<std::uint8_t*>(font_italic_bytes.data()),
-                static_cast<DWORD>(font_italic_bytes.size()), nullptr, &cnt);
-        }
-
-        if (SUCCEEDED(dw_factory.As(&dw_factory5)) && has_body && has_italic) {
-            if (SUCCEEDED(dw_factory5->CreateInMemoryFontFileLoader(&dw_mem_loader)) &&
-                SUCCEEDED(dw_factory5->RegisterFontFileLoader(dw_mem_loader.Get()))) {
-                ComPtr<IDWriteFontFile> f_body, f_italic;
-                ComPtr<IDWriteFontSetBuilder1> builder;
-                if (SUCCEEDED(dw_mem_loader->CreateInMemoryFontFileReference(
-                        dw_factory5.Get(), font_body_bytes.data(),
-                        static_cast<UINT32>(font_body_bytes.size()), nullptr, &f_body)) &&
-                    SUCCEEDED(dw_mem_loader->CreateInMemoryFontFileReference(
-                        dw_factory5.Get(), font_italic_bytes.data(),
-                        static_cast<UINT32>(font_italic_bytes.size()), nullptr, &f_italic)) &&
-                    SUCCEEDED(dw_factory5->CreateFontSetBuilder(&builder))) {
-                    builder->AddFontFile(f_body.Get());
-                    builder->AddFontFile(f_italic.Get());
-                    ComPtr<IDWriteFontSet> fset;
-                    if (SUCCEEDED(builder->CreateFontSet(&fset)) &&
-                        SUCCEEDED(dw_factory5->CreateFontCollectionFromFontSet(fset.Get(), &dw_font_collection))) {
-                        font_body_family = L"KingHwaOldSong-GB";
-                        font_italic_family = L"CorpSrcWinSong";
-                    }
-                }
+        if (SUCCEEDED(create_file(body, &body_file)) && SUCCEEDED(create_file(italic, &italic_file)) &&
+            SUCCEEDED(dw_factory5->CreateFontSetBuilder(&builder)) &&
+            SUCCEEDED(builder->AddFontFile(body_file.Get())) && SUCCEEDED(builder->AddFontFile(italic_file.Get()))) {
+            ComPtr<IDWriteFontSet> fonts;
+            if (SUCCEEDED(builder->CreateFontSet(&fonts)) &&
+                SUCCEEDED(dw_factory5->CreateFontCollectionFromFontSet(fonts.Get(), &dw_font_collection))) {
+                font_body_family = L"KingHwaOldSong-GB";
+                font_italic_family = L"CorpSrcWinSong";
             }
         }
-        return img_sp1_left.valid() && img_sp2_right.valid() && img_leaf_right_premul.valid();
+    }
+
+    void LoadEmbeddedHomeAssets() {
+        LoadEmbeddedFonts();
+        ComPtr<IWICImagingFactory> wic;
+        if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER,
+                                    IID_PPV_ARGS(&wic)))) return;
+        const auto load = [&](unsigned int id, bool premultiply, DecodedImage& image) {
+            std::span<const std::uint8_t> bytes;
+            if (LoadModuleRcData(id, bytes)) DecodeWicImage(bytes, premultiply, image, wic.Get());
+        };
+        load(IDR_SFH_SP1_LEFT, true, img_sp1_left);
+        load(IDR_SFH_SP2_RIGHT, true, img_sp2_right);
+        load(IDR_SFH_LEAF_RIGHT, false, img_leaf_right_straight);
+        load(IDR_SFH_PREVIEW_RIGHT, true, img_preview_right);
+        img_leaf_right_premul = img_leaf_right_straight;
+        PremultiplyBgraInPlace(img_leaf_right_premul);
     }
 
     ComPtr<IDWriteTextFormat> MakeFormat(bool italic_face, float px, bool bold, bool italic_style,
@@ -854,9 +1054,23 @@ struct SpellbookApp {
             dw_font_collection && (italic_face || draft.language != L"original")
                 ? DWRITE_FONT_STYLE_OBLIQUE : DWRITE_FONT_STYLE_ITALIC;
         const FormatKey key{italic_face, px, bold, style, align, valign, wrap};
+        CachedFormat* oldest = nullptr;
         if (cache) {
-            const auto found = std::ranges::find(text_formats, key, &decltype(text_formats)::value_type::first);
-            if (found != text_formats.end()) return found->second;
+            const auto bits = std::bit_cast<std::uint32_t>(px);
+            const auto flags = static_cast<unsigned>(italic_face) |
+                               (static_cast<unsigned>(bold) << 1) |
+                               (static_cast<unsigned>(style) << 2) |
+                               (static_cast<unsigned>(align) << 4) |
+                               (static_cast<unsigned>(valign) << 6) |
+                               (static_cast<unsigned>(wrap) << 8);
+            const auto bucket = ((bits >> 16) ^ (bits >> 8) ^ bits ^ (flags * 31u)) % text_formats.size();
+            for (auto& entry : text_formats[bucket]) {
+                if (entry.format && entry.key == key) {
+                    entry.last_use = ++format_clock;
+                    return entry.format;
+                }
+                if (!oldest || entry.last_use < oldest->last_use) oldest = &entry;
+            }
         }
         ComPtr<IDWriteTextFormat> fmt;
         const wchar_t* family = italic_face ? font_italic_family.c_str() : font_body_family.c_str();
@@ -873,10 +1087,11 @@ struct SpellbookApp {
             fmt->SetTextAlignment(align);
             fmt->SetParagraphAlignment(valign);
             fmt->SetWordWrapping(wrap);
-            if (cache) {
-                if (text_formats.size() == 96) text_formats.clear();
-                text_formats.emplace_back(key, fmt);
+            ComPtr<IDWriteTextFormat1> fallback_format;
+            if (dw_system_fallback && SUCCEEDED(fmt.As(&fallback_format))) {
+                fallback_format->SetFontFallback(dw_system_fallback.Get());
             }
+            if (oldest) *oldest = {key, fmt, ++format_clock};
         }
         return fmt;
     }
@@ -905,9 +1120,8 @@ struct SpellbookApp {
                                                         r.right - r.left, r.bottom - r.top, &layout))) return;
         layout->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, px * 1.38f, px * 1.08f);
         ApplyBodyEmphasis(layout.Get(), {static_cast<UINT32>(lead.size()), static_cast<UINT32>(emphasis.size())}, zh);
-        ComPtr<ID2D1SolidColorBrush> ink;
-        t->CreateSolidColorBrush(kColBody, &ink);
-        if (ink) t->DrawTextLayout(D2D1::Point2F(r.left, r.top), layout.Get(), ink.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        if (auto* ink = SolidBrush(t, kColBody))
+            t->DrawTextLayout(D2D1::Point2F(r.left, r.top), layout.Get(), ink, D2D1_DRAW_TEXT_OPTIONS_CLIP);
     }
 
     ComPtr<ID2D1Bitmap> UploadBitmap(const DecodedImage& img) {
@@ -915,28 +1129,38 @@ struct SpellbookApp {
         const D2D1_BITMAP_PROPERTIES props = D2D1::BitmapProperties(
             D2D1::PixelFormat(
                 DXGI_FORMAT_B8G8R8A8_UNORM,
-                img.premultiplied ? D2D1_ALPHA_MODE_PREMULTIPLIED : D2D1_ALPHA_MODE_IGNORE));
+                img.premultiplied ? D2D1_ALPHA_MODE_PREMULTIPLIED : D2D1_ALPHA_MODE_IGNORE), 96.0f, 96.0f);
         ComPtr<ID2D1Bitmap> bmp;
         rt->CreateBitmap(D2D1::SizeU(img.width, img.height), img.pixels.data(), img.width * 4, props, &bmp);
         return bmp;
     }
 
-    void ReleaseDeviceResources() {
+    void UploadAndRelease(DecodedImage& img, ComPtr<ID2D1Bitmap>& bitmap) {
+        if (!bitmap && img.valid()) {
+            bitmap = UploadBitmap(img);
+            if (bitmap) std::vector<std::uint8_t>().swap(img.pixels);
+        }
+    }
+
+    void ReleaseFrameTargets() {
         text_brushes.clear();
         curl_cast_shadow.Reset();
         curl_crease_shadow.Reset();
         curl_highlight.Reset();
-        for (auto& page : bmp_spell_pages) page.Reset();
-        curl_layer_front.Reset();
-        curl_layer_back.Reset();
-        glyph_surface.snapshot.Reset();
-        ini_surface.snapshot.Reset();
-        page_p0_left_rt.Reset();
+        frame_rt.Reset();
         page_p0_right_rt.Reset();
         page_p1_left_rt.Reset();
         page_p1_right_rt.Reset();
         page_p3_left_rt.Reset();
         page_p3_right_rt.Reset();
+        glyph_surface.snapshot.Reset();
+        ini_surface.snapshot.Reset();
+        MarkPagesDirty();
+    }
+
+    void ReleaseDeviceResources() {
+        ReleaseFrameTargets();
+        for (auto& page : bmp_spell_pages) page.Reset();
         bmp_sp1_left.Reset();
         bmp_sp2_left.Reset();
         bmp_sp2_right.Reset();
@@ -959,6 +1183,9 @@ struct SpellbookApp {
         bmp_mon_uninst.Reset();
         bmp_mon_gal_l.Reset();
         bmp_mon_gal_r.Reset();
+        for (auto page : {AssetPage::settings, AssetPage::gallery, AssetPage::spellbook}) {
+            assets_loaded[static_cast<size_t>(page)] = false;
+        }
         rt.Reset();
     }
 
@@ -970,24 +1197,20 @@ struct SpellbookApp {
         dw_factory->CreateCustomRenderingParams(base->GetGamma(), contrast,
             std::max(base->GetClearTypeLevel(), 0.85f), base->GetPixelGeometry(),
             DWRITE_RENDERING_MODE_CLEARTYPE_NATURAL_SYMMETRIC, text_params_cleartype.ReleaseAndGetAddressOf());
-        dw_factory->CreateCustomRenderingParams(base->GetGamma(), contrast, 0.0f, base->GetPixelGeometry(),
-            DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC, text_params_grayscale.ReleaseAndGetAddressOf());
-        if (rt) rt->SetTextRenderingParams(text_params_cleartype.Get());
+        if (frame_rt) frame_rt->SetTextRenderingParams(text_params_cleartype.Get());
+        for (auto* page : {page_p0_right_rt.Get(), page_p1_left_rt.Get(), page_p1_right_rt.Get(),
+                           page_p3_left_rt.Get(), page_p3_right_rt.Get()}) {
+            if (page) page->SetTextRenderingParams(text_params_cleartype.Get());
+        }
     }
 
     bool EnsureDeviceResources() {
         if (rt) return true;
-        RECT rc{};
-        GetClientRect(hwnd, &rc);
-        const UINT w = static_cast<UINT>(std::max<LONG>(1, rc.right - rc.left));
-        const UINT h = static_cast<UINT>(std::max<LONG>(1, rc.bottom - rc.top));
-
         auto props = D2D1::RenderTargetProperties(
             D2D1_RENDER_TARGET_TYPE_DEFAULT,
             D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_IGNORE),
-            96.0f, 96.0f,
-            D2D1_RENDER_TARGET_USAGE_GDI_COMPATIBLE);
-        auto hwnd_props = D2D1::HwndRenderTargetProperties(hwnd, D2D1::SizeU(w, h), D2D1_PRESENT_OPTIONS_IMMEDIATELY);
+            96.0f, 96.0f, D2D1_RENDER_TARGET_USAGE_GDI_COMPATIBLE);
+        auto hwnd_props = D2D1::HwndRenderTargetProperties(hwnd, ClientRaster(hwnd).pixels, D2D1_PRESENT_OPTIONS_NONE);
         HRESULT hr = d2d_factory->CreateHwndRenderTarget(props, hwnd_props, &rt);
         if (FAILED(hr)) {
             props.usage = D2D1_RENDER_TARGET_USAGE_NONE;
@@ -999,65 +1222,107 @@ struct SpellbookApp {
             hr = d2d_factory->CreateHwndRenderTarget(props, hwnd_props, &rt);
         }
         if (FAILED(hr)) return false;
-        rt->CreateLayer(&curl_layer_front);
-        rt->CreateLayer(&curl_layer_back);
         RefreshTextRenderingParams();
-        rt->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_CLEARTYPE);
-        rt->SetAntialiasMode(D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
 
-        bmp_sp1_left = UploadBitmap(img_sp1_left);
-        bmp_sp2_left = UploadBitmap(img_sp2_left);
-        bmp_sp2_right = UploadBitmap(img_sp2_right);
-        bmp_leaf_right = UploadBitmap(img_leaf_right_premul);
-        bmp_preview_right = UploadBitmap(img_preview_right);
-
-        UploadObbBitmaps();
-
-        RecreatePageTargets(w, h);
+        UploadHomeBitmaps();
         return true;
     }
 
-    void RecreatePageTargets(UINT cw, UINT ch) {
-        text_brushes.clear();
-        const auto page_px = D2D1::SizeU(std::max<UINT32>(1, std::lround(static_cast<double>(cw) * kPageW / kBookW)),
-                                         std::max<UINT32>(1, ch));
-        const auto page_dip = D2D1::SizeF(kPageW, kPageH);
-        const auto page_fmt = D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED);
-        for (auto* target : {std::addressof(page_p0_left_rt), std::addressof(page_p0_right_rt), std::addressof(page_p1_left_rt),
-                             std::addressof(page_p1_right_rt), std::addressof(page_p3_left_rt),
-                             std::addressof(page_p3_right_rt)}) {
-            if (SUCCEEDED(rt->CreateCompatibleRenderTarget(&page_dip, &page_px, &page_fmt,
-                    D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS_NONE, target->ReleaseAndGetAddressOf()))) {
-                (*target)->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
-                (*target)->SetTextRenderingParams(text_params_grayscale.Get());
-            }
-        }
-        glyph_surface.snapshot.Reset();
-        ini_surface.snapshot.Reset();
-        MarkPagesDirty();
+    HRESULT CreatePixelTarget(D2D1_SIZE_U pixels, D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS options,
+                              ID2D1BitmapRenderTarget** target) {
+        // Render-target DIPs are physical pixels. Apply book scaling only in the draw transform.
+        const auto size = D2D1::SizeF(static_cast<float>(pixels.width), static_cast<float>(pixels.height));
+        const auto format = D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_IGNORE);
+        return rt->CreateCompatibleRenderTarget(size, pixels, format, options, target);
     }
 
-    void UploadObbBitmaps() {
-        if (!rt) return;
-        for (size_t i = 0; i < bmp_spell_pages.size(); ++i)
-            bmp_spell_pages[i] = UploadBitmap(obb.spellbook_pages[i]);
+    HRESULT EnsureFrameTarget(D2D1_SIZE_U pixels) {
+        if (frame_rt) return S_OK;
+        HRESULT hr = CreatePixelTarget(pixels, D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS_GDI_COMPATIBLE, &frame_rt);
+        if (FAILED(hr) && hr != D2DERR_RECREATE_TARGET) {
+            hr = CreatePixelTarget(pixels, D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS_NONE,
+                                   frame_rt.ReleaseAndGetAddressOf());
+        }
+        if (SUCCEEDED(hr)) {
+            frame_rt->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_CLEARTYPE);
+            frame_rt->SetTextRenderingParams(text_params_cleartype.Get());
+        }
+        return hr;
+    }
+
+    HRESULT PreparePageBitmap(const BookRaster& layout, bool right,
+                              ComPtr<ID2D1BitmapRenderTarget>& target, bool& dirty,
+                              ComPtr<ID2D1Bitmap>& bitmap, auto draw) {
+        const auto pixels = layout.PagePixels(right);
+        if (!target) {
+            const HRESULT hr = CreatePixelTarget(pixels, D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS_NONE, &target);
+            if (FAILED(hr)) return hr;
+            target->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_CLEARTYPE);
+            target->SetTextRenderingParams(text_params_cleartype.Get());
+            dirty = true;
+        }
+        auto* t = target.Get();
+        HRESULT hr = S_OK;
+        if (dirty) {
+            t->BeginDraw();
+            t->SetTransform(D2D1::Matrix3x2F::Identity());
+            t->Clear(D2D1::ColorF(right ? 0xDCCDB3 : 0xC1A782));
+            t->SetTransform(D2D1::Matrix3x2F::Scale(pixels.width / kPageW, pixels.height / kPageH));
+            // Bake the cover behind the transparent paper edges so text can use ClearType.
+            if (auto* cover = right ? bmp_sp2_right.Get() : bmp_sp2_left.Get()) {
+                t->DrawBitmap(cover, D2D1::RectF(0.0f, 0.0f, kPageW, kPageH));
+            }
+            draw(t);
+            hr = t->EndDraw();
+        }
+        if (SUCCEEDED(hr)) hr = t->GetBitmap(&bitmap);
+        dirty = FAILED(hr);
+        if (dirty) {
+            bitmap.Reset();
+            std::erase_if(text_brushes, [t](const auto& brush) { return brush.first == t; });
+            target.Reset();
+        }
+        return hr;
+    }
+
+    void UploadHomeBitmaps() {
+        // Keep the decoded home images for the first frame after device loss.
+        bmp_sp1_left = UploadBitmap(img_sp1_left);
+        bmp_sp2_right = UploadBitmap(img_sp2_right);
+        bmp_leaf_right = UploadBitmap(img_leaf_right_premul);
+        bmp_preview_right = UploadBitmap(img_preview_right);
         bmp_flag_left = UploadBitmap(obb.flag_left);
         bmp_flag_right = UploadBitmap(obb.flag_right);
         bmp_linen_scrap = UploadBitmap(obb.linen_scrap);
-        bmp_canvas_highlight = UploadBitmap(obb.canvas_highlight);
-        bmp_stitches = UploadBitmap(obb.stitches);
-        bmp_toggle_track = UploadBitmap(obb.toggle_track);
-        bmp_gem_blue = UploadBitmap(obb.gem_blue);
-        bmp_gem_off = UploadBitmap(obb.gem_off);
         bmp_brass_ring = UploadBitmap(obb.brass_ring);
         bmp_gold_medallion = UploadBitmap(obb.gold_medallion);
         bmp_red_seal = UploadBitmap(obb.red_seal);
         bmp_red_seal_hi = UploadBitmap(obb.red_seal_hi);
         bmp_separator = UploadBitmap(obb.separator);
         bmp_feathered_map = UploadBitmap(obb.feathered_map);
-        bmp_mon_uninst = UploadBitmap(page_mon_uninst);
-        bmp_mon_gal_l = UploadBitmap(page_mon_gal_l);
-        bmp_mon_gal_r = UploadBitmap(page_mon_gal_r);
+    }
+
+    void UploadVisiblePageBitmaps() {
+        if (PageAssetsAffectFrame(AssetPage::settings)) {
+            UploadAndRelease(img_sp2_left, bmp_sp2_left);
+            UploadAndRelease(obb.canvas_highlight, bmp_canvas_highlight);
+            UploadAndRelease(obb.stitches, bmp_stitches);
+            UploadAndRelease(obb.toggle_track, bmp_toggle_track);
+            UploadAndRelease(obb.gem_blue, bmp_gem_blue);
+            UploadAndRelease(obb.gem_off, bmp_gem_off);
+        }
+        if (PageAssetsAffectFrame(AssetPage::gallery)) {
+            UploadAndRelease(page_mon_gal_l, bmp_mon_gal_l);
+            UploadAndRelease(page_mon_gal_r, bmp_mon_gal_r);
+        }
+        if (PageAssetsAffectFrame(AssetPage::home_monster) && !bmp_mon_uninst) {
+            bmp_mon_uninst = UploadBitmap(page_mon_uninst);
+        }
+        if (PageAssetsAffectFrame(AssetPage::spellbook)) {
+            for (size_t i = 0; i < bmp_spell_pages.size(); ++i) {
+                UploadAndRelease(obb.spellbook_pages[i], bmp_spell_pages[i]);
+            }
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -1087,6 +1352,7 @@ struct SpellbookApp {
 
     void ApplyInstallMode(AppMode inspected) {
         mode = inspected;
+        glyph_check_due = true;
         if (mode == AppMode::uninstalled) {
             spread = 0;
             curl.active = false;
@@ -1098,16 +1364,38 @@ struct SpellbookApp {
         MarkPagesDirty();
     }
 
-    void StartInstallInspection() {
-        const HWND window = hwnd;
-        inspection_worker = std::thread([this, window] {
-            AppMode inspected = AppMode::error;
+    void PrepareHomeAssets() {
+        struct HomeAssetWorkers {
+            std::thread embedded;
+            std::thread obb;
+            ~HomeAssetWorkers() {
+                if (embedded.joinable()) embedded.join();
+                if (obb.joinable()) obb.join();
+            }
+        } workers;
+        workers.embedded = std::thread([this] {
+            const HRESULT com = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
             try {
-                inspected = ReadInstallMode();
+                LoadEmbeddedHomeAssets();
             } catch (...) {
             }
-            if (!shutting_down.load()) PostMessageW(window, kMsgInspectionDone, static_cast<WPARAM>(inspected), 0);
+            if (SUCCEEDED(com)) CoUninitialize();
         });
+        workers.obb = std::thread([this] {
+            const HRESULT com = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+            try {
+                LoadObbHomeAssets(paths.directory, obb);
+            } catch (...) {
+            }
+            if (SUCCEEDED(com)) CoUninitialize();
+        });
+        AppMode inspected = AppMode::error;
+        try {
+            inspected = ReadInstallMode();
+        } catch (...) {
+        }
+        ApplyInstallMode(inspected);
+        LoadSettingsFromDisk();
     }
 
     void LoadSettingsFromDisk() {
@@ -1186,55 +1474,140 @@ struct SpellbookApp {
         RequestRepaint();
     }
 
-    void StartAsyncAssetLoad() {
-        if (asset_worker.joinable()) asset_worker.join();
-        const std::wstring root = paths.directory;
-        const DecodedImage leaf_copy = img_leaf_right_straight;
-        const std::uint32_t seed = static_cast<std::uint32_t>(GetTickCount64());
-        asset_worker = std::thread([this, root, leaf_copy, seed] {
-            ObbAssetBundle loaded;
+    bool StartPageAssets(AssetPage page) {
+        if (assets_loaded[static_cast<size_t>(page)] || asset_worker.joinable()) return false;
+        const HWND window = hwnd;
+        const auto seed = rng();
+        asset_worker = std::thread([this, window, page, seed] {
+            SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
+            PageAssets loaded;
+            const auto& root = paths.directory;
             const HRESULT com = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
-            LoadObbAssetBundle(root, loaded);
-            for (size_t i = 0; i < loaded.spellbook_pages.size(); ++i) {
-                DecodedImage composed;
-                ComposeSpellbookLeafPage(leaf_copy, loaded.spellbook_pages[i], i % 2 == 0, composed);
-                loaded.spellbook_pages[i] = std::move(composed);
-            }
-
-            DecodedImage mon_u, mon_l, mon_r;
-            std::size_t idx_u = 0, idx_l = 0, idx_r = 0;
-            if (!loaded.monsters.empty()) {
-                std::mt19937 local_rng(seed);
-                const std::size_t n = loaded.monsters.size();
-                idx_u = local_rng() % n;
-                idx_l = local_rng() % n;
-                idx_r = (n > 1) ? ((idx_l + 1 + (local_rng() % (n - 1))) % n) : 0;
-
-                DecodedImage raw;
-                if (LoadMonsterImage(loaded.monsters[idx_u], root, raw)) {
-                    ComposeLinearBurnMonsterPage(leaf_copy, raw, false, mon_u);
+            try {
+                switch (page) {
+                case AssetPage::settings: {
+                    std::span<const std::uint8_t> bytes;
+                    if (LoadModuleRcData(IDR_SFH_SP2_LEFT, bytes)) DecodeWicImage(bytes, true, loaded.cover_left);
+                    LoadObbSettingsAssets(root, loaded.obb);
+                    break;
                 }
-                if (LoadMonsterImage(loaded.monsters[idx_l], root, raw)) {
-                    ComposeLinearBurnMonsterPage(leaf_copy, raw, true, mon_l);
+                case AssetPage::home_monster:
+                case AssetPage::gallery: {
+                    const auto* monsters = &obb.monsters;
+                    if (monsters->empty()) {
+                        LoadObbMonsterCatalog(root, loaded.obb);
+                        monsters = &loaded.obb.monsters;
+                    }
+                    if (monsters->empty()) break;
+                    std::mt19937 random(static_cast<std::uint32_t>(seed));
+                    const auto count = monsters->size();
+                    const auto draw = [&](size_t slot, size_t index) {
+                        loaded.monster_indices[slot] = index;
+                        DecodedImage raw;
+                        if (LoadMonsterImage((*monsters)[index], root, raw)) {
+                            ComposeLinearBurnMonsterPage(img_leaf_right_straight, raw, slot == 1,
+                                                         loaded.monster_pages[slot]);
+                        }
+                    };
+                    const auto first = random() % count;
+                    if (page == AssetPage::home_monster) draw(0, first);
+                    else {
+                        draw(1, first);
+                        draw(2, count > 1 ? (first + 1 + random() % (count - 1)) % count : first);
+                    }
+                    break;
                 }
-                if (LoadMonsterImage(loaded.monsters[idx_r], root, raw)) {
-                    ComposeLinearBurnMonsterPage(leaf_copy, raw, false, mon_r);
+                case AssetPage::spellbook:
+                    LoadObbSpellbookAssets(root, loaded.obb);
+                    for (size_t i = 0; i < loaded.obb.spellbook_pages.size(); ++i) {
+                        auto& page_image = loaded.obb.spellbook_pages[i];
+                        DecodedImage composed;
+                        if (ComposeSpellbookLeafPage(img_leaf_right_straight, page_image, i % 2 == 0, composed))
+                            page_image = std::move(composed);
+                    }
+                    break;
+                case AssetPage::count:
+                    break;
                 }
+            } catch (...) {
+                // The page can still draw with its built-in paper and text.
             }
             if (SUCCEEDED(com)) CoUninitialize();
-
-            {
-                std::lock_guard<std::mutex> lock(worker_mu);
-                pending_obb = std::move(loaded);
-                pending_mon_uninst = std::move(mon_u);
-                pending_mon_gal_l = std::move(mon_l);
-                pending_mon_gal_r = std::move(mon_r);
-                pending_mon_uninst_idx = idx_u;
-                pending_mon_gal_l_idx = idx_l;
-                pending_mon_gal_r_idx = idx_r;
-            }
-            if (!shutting_down.load() && hwnd) PostMessageW(hwnd, kMsgAssetsReady, 0, 0);
+            pending_assets = std::move(loaded);
+            if (!shutting_down.load()) PostMessageW(window, kMsgAssetsReady, static_cast<WPARAM>(page), 0);
         });
+        return true;
+    }
+
+    bool PageAssetsAffectFrame(AssetPage page) const noexcept {
+        const bool turning = curl.active && (curl.dragging || curl.animating);
+        switch (page) {
+        case AssetPage::settings:
+            return spread != 0 || turning || curl.riffle_active;
+        case AssetPage::gallery:
+            return spread == 2 || curl.riffle_active || (turning && curl.pair == 1);
+        case AssetPage::home_monster:
+            return (spread == 0 || (turning && !curl.riffle_active && curl.pair == 0)) &&
+                   (IsBusy() ? pre_busy_mode : mode) == AppMode::uninstalled;
+        case AssetPage::spellbook:
+            return curl.riffle_active;
+        case AssetPage::count:
+            return false;
+        }
+        return false;
+    }
+
+    void QueuePageAssets() {
+        if (asset_worker.joinable()) return;
+        constexpr std::array pages{AssetPage::settings, AssetPage::gallery, AssetPage::home_monster, AssetPage::spellbook};
+        for (auto page : pages) {
+            if (PageAssetsAffectFrame(page) && StartPageAssets(page)) return;
+        }
+        for (auto page : pages) {
+            if (StartPageAssets(page)) return;
+        }
+    }
+
+    void ApplyPageAssets(AssetPage page) {
+        if (!asset_worker.joinable()) return;
+        asset_worker.join();
+        auto loaded = std::exchange(pending_assets, {});
+        assets_loaded[static_cast<size_t>(page)] = true;
+        switch (page) {
+        case AssetPage::settings:
+            img_sp2_left = std::move(loaded.cover_left);
+            obb.canvas_highlight = std::move(loaded.obb.canvas_highlight);
+            obb.stitches = std::move(loaded.obb.stitches);
+            obb.toggle_track = std::move(loaded.obb.toggle_track);
+            obb.gem_blue = std::move(loaded.obb.gem_blue);
+            obb.gem_off = std::move(loaded.obb.gem_off);
+            dirty_p1_left = dirty_p1_right = true;
+            dirty_p3_left = dirty_p3_right = true;
+            break;
+        case AssetPage::gallery:
+            if (!loaded.obb.monsters.empty()) obb.monsters = std::move(loaded.obb.monsters);
+            mon_gal_left_idx = loaded.monster_indices[1];
+            mon_gal_right_idx = loaded.monster_indices[2];
+            page_mon_gal_l = std::move(loaded.monster_pages[1]);
+            page_mon_gal_r = std::move(loaded.monster_pages[2]);
+            bmp_mon_gal_l.Reset();
+            bmp_mon_gal_r.Reset();
+            break;
+        case AssetPage::home_monster:
+            if (!loaded.obb.monsters.empty()) obb.monsters = std::move(loaded.obb.monsters);
+            mon_uninst_idx = loaded.monster_indices[0];
+            page_mon_uninst = std::move(loaded.monster_pages[0]);
+            bmp_mon_uninst.Reset();
+            dirty_p0_right = true;
+            break;
+        case AssetPage::spellbook:
+            obb.spellbook_pages = std::move(loaded.obb.spellbook_pages);
+            break;
+        case AssetPage::count:
+            break;
+        }
+        if (PageAssetsAffectFrame(page) && !IsIconic(hwnd)) RequestRepaint();
+        QueuePageAssets();
     }
 
     void PrefetchMonster(int slot) {
@@ -1295,23 +1668,24 @@ struct SpellbookApp {
         if (slot == 0) {
             mon_uninst_idx = prefetch.index;
             page_mon_uninst = std::exchange(prefetch.page, {});
-            bmp_mon_uninst = UploadBitmap(page_mon_uninst);
+            bmp_mon_uninst.Reset();
             dirty_p0_right = true;
         } else if (slot == 1) {
             mon_gal_left_idx = prefetch.index;
             page_mon_gal_l = std::exchange(prefetch.page, {});
-            bmp_mon_gal_l = UploadBitmap(page_mon_gal_l);
+            bmp_mon_gal_l.Reset();
         } else {
             mon_gal_right_idx = prefetch.index;
             page_mon_gal_r = std::exchange(prefetch.page, {});
-            bmp_mon_gal_r = UploadBitmap(page_mon_gal_r);
+            bmp_mon_gal_r.Reset();
         }
-        RequestRepaint();
+        if (PageAssetsAffectFrame(slot == 0 ? AssetPage::home_monster : AssetPage::gallery)) RequestRepaint();
         PrefetchMonster(slot);
     }
 
     void StartGlyphCheck(bool scan_all_pack) {
         if (glyph_worker.joinable()) return;
+        glyph_check_due = false;
         glyph_summary = L"正在检测…";
         dirty_p1_right = true;
         RequestRepaint();
@@ -1319,122 +1693,369 @@ struct SpellbookApp {
         std::optional<std::wstring> input;
         if (!scan_all_pack) input = glyph_input_text;
         const fs::path root(paths.directory);
-        glyph_worker = std::thread([this, root, input = std::move(input)] {
+        const HWND window = hwnd;
+        glyph_worker = std::thread([this, window, root, input = std::move(input)] {
             std::wstring report = DiagnoseGlyphs(root, input);
             {
                 std::lock_guard<std::mutex> lock(worker_mu);
                 pending_glyph_report = std::move(report);
             }
-            if (!shutting_down.load() && hwnd) PostMessageW(hwnd, kMsgGlyphDone, 0, 0);
+            if (!shutting_down.load()) PostMessageW(window, kMsgGlyphDone, 0, 0);
         });
     }
 
+    void SetFontPreview(size_t slot, const std::wstring& text) {
+        font_preview_format.Reset();
+        font_preview_draw_faces = {};
+        font_preview_style.clear();
+        font_preview_source.clear();
+        const auto binding = parse_vector_font_binding(WideToUtf8(text));
+        if (!text.empty() && !binding) return;
+        const auto source = ResolveVectorFontPreviewSource(font_preview_defaults, slot, fs::path(paths.directory),
+                                                           binding ? &*binding : nullptr);
+        font_preview_source = !source.file.empty()
+            ? source.file.filename().wstring() + L" #" + std::to_wstring(source.face_index)
+            : source.system_family;
+        if (text.empty() && !font_preview_source.empty()) font_preview_source.insert(0, L"默认 · ");
+        if (!source.system_family.empty() && !text.empty()) font_preview_source.insert(0, L"系统 · ");
+        VectorFontPreview preview;
+        if (!LoadVectorFontPreview(dw_factory5.Get(), source, preview)) return;
+        if (!source.file.empty()) font_preview_source += L" · " + preview.family;
+        font_preview_style = preview.weight == DWRITE_FONT_WEIGHT_NORMAL ? L"标准" :
+            preview.weight == DWRITE_FONT_WEIGHT_MEDIUM ? L"中等" :
+            preview.weight < DWRITE_FONT_WEIGHT_NORMAL ? L"细体" : L"粗体";
+        if (preview.style != DWRITE_FONT_STYLE_NORMAL) {
+            font_preview_style += preview.style == DWRITE_FONT_STYLE_OBLIQUE ? L" · 倾斜" : L" · 斜体";
+        }
+        if (preview.stretch != DWRITE_FONT_STRETCH_NORMAL) {
+            font_preview_style += preview.stretch < DWRITE_FONT_STRETCH_NORMAL ? L" · 窄体" : L" · 宽体";
+        }
+        if (FAILED(dw_factory->CreateTextFormat(preview.family.c_str(), preview.collection.Get(), preview.weight,
+                                               preview.style, preview.stretch, 26.0f, L"zh-CN", &font_preview_format))) return;
+        font_preview_draw_faces = std::move(preview.draw_faces);
+        font_preview_format->SetWordWrapping(DWRITE_WORD_WRAPPING_WRAP);
+        font_preview_format->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, 39.0f, 30.0f);
+        ComPtr<IDWriteTextFormat1> format;
+        if (dw_system_fallback && SUCCEEDED(font_preview_format.As(&format))) {
+            format->SetFontFallback(dw_system_fallback.Get());
+        }
+    }
+
     void RefreshFontPreview() {
-        const auto& file = custom_fonts.sources[custom_fonts.focus];
-        if (font_preview_path != file) {
-            font_preview_path = file;
-            font_preview_collection.Reset();
-            font_preview_family.clear();
-        }
-        const auto cached = std::ranges::find(font_previews, file, &FontPreview::path);
-        if (cached != font_previews.end()) {
-            font_preview_collection = cached->collection;
-            font_preview_family = cached->family;
-        } else if (!file.empty() && !font_preview_worker.joinable()) {
-            const HWND window = hwnd;
-            font_preview_worker = std::thread([this, window, file] {
-                FontPreview preview{file, {}, {}};
-                try {
-                    LoadCustomFontPreview(dw_factory5.Get(), dw_mem_loader.Get(), file,
-                                          preview.collection, preview.family);
-                } catch (...) {
-                }
-                {
-                    std::lock_guard lock(worker_mu);
-                    pending_font_preview = std::move(preview);
-                }
-                if (!shutting_down.load()) PostMessageW(window, kMsgFontPreviewReady, 0, 0);
-            });
-        }
-        dirty_p3 = true;
+        SetFontPreview(font_focus, font_bindings[font_focus]);
+        dirty_p3_left = dirty_p3_right = true;
         RequestRepaint();
     }
 
     void FlipFontSpread(bool open) {
         if (!CanFlip() || curl.animating || spread != (open ? 1 : 3)) return;
         HideAllEdits();
-        if (open && !font_view_initialized) {
-            custom_fonts.bitmap = draft.font_rendering == L"bitmap";
-            font_view_initialized = true;
+        if (open) {
+            font_preview_defaults = LoadVectorFontPreviewDefaults(fs::path(paths.directory));
+            font_bindings = draft.vector_font_bindings;
+            font_status.clear();
+            RefreshFontPreview();
         }
         hover_hit = HitId::none;
         curl.StartRiffleFine(spread, open ? 3 : 1, 5, open, MonotonicNowMs());
-        RefreshFontPreview();
-    }
-
-    void SetFontBuildFailure(std::wstring status, std::wstring error, std::exception_ptr exception = {}) {
-        font_build_status = std::move(status);
-        font_build_error = std::move(error);
-        if (exception) {
-            try {
-                std::rethrow_exception(exception);
-            } catch (const std::exception& e) {
-                font_build_error = Utf8ToWide(e.what());
-            } catch (...) {
-                font_build_error = L"构建过程中发生未知异常";
-            }
-        }
-        if (font_build_error.empty()) font_build_error = font_build_status;
-    }
-
-    void StartFontBuild() {
-        if (IsBuildingFonts()) return;
-        if (GameMayBeRunning()) {
-            ShowToast(L"请先退出正在运行的游戏");
-            return;
-        }
-        try {
-            auto assignments = custom_fonts.Assignments();
-            if (assignments.empty()) return;
-            const fs::path root(paths.directory);
-            const auto mirror_url = draft.update_mirror_url;
-            const bool bitmap = custom_fonts.bitmap;
-            cancel_font_build.store(false);
-            font_build_progress = pending_font_progress = 0;
-            font_build_status = pending_font_status = L"正在准备构建…";
-            font_build_error.clear();
-            pending_font_ok = false;
-            pending_font_error.clear();
-            pending_font_exception = nullptr;
-            font_worker = std::thread([this, root, mirror_url, bitmap, assignments = std::move(assignments)]() noexcept {
-                try {
-                    const auto progress = [this](int pct, const std::wstring& status) {
-                        {
-                            std::lock_guard lock(worker_mu);
-                            if (pending_font_progress == pct && pending_font_status == status) return;
-                            pending_font_progress = pct;
-                            pending_font_status = status;
-                        }
-                        if (!shutting_down.load()) PostMessageW(hwnd, kMsgFontProgress, 0, 0);
-                    };
-                    pending_font_ok = RunFontBuilderBatch(root, mirror_url, assignments, bitmap, cancel_font_build,
-                                                          progress, pending_font_error);
-                    pending_font_deployed = static_cast<int>(assignments.size());
-                } catch (...) {
-                    pending_font_exception = std::current_exception();
-                }
-                if (!shutting_down.load()) PostMessageW(hwnd, kMsgFontDone, 0, 0);
-            });
-        } catch (...) {
-            SetFontBuildFailure(L"无法启动字体构建", {}, std::current_exception());
-        }
-        dirty_p3 = true;
         RequestRepaint();
     }
 
-    void StopFontWorker() {
-        cancel_font_build.store(true);
-        if (font_worker.joinable()) font_worker.join();
+    void ApplyFontBindings() {
+        if (font_bindings == saved_settings.vector_font_bindings) return;
+        std::wstring error;
+        font_save_failed = !SaveFontBindings(paths.directory, font_bindings, saved_settings.vector_font_bindings, error);
+        if (!font_save_failed) {
+            saved_settings.vector_font_bindings = draft.vector_font_bindings = font_bindings;
+            SyncIniTextFromDraft();
+        }
+        font_status = font_save_failed ? std::move(error) : L"字体已保存，下次启动游戏生效";
+        dirty_p3_left = dirty_p3_right = true;
+        RequestRepaint();
+    }
+
+    [[nodiscard]] bool FontPickerOpen() const noexcept { return font_picker_target != HitId::none; }
+
+    [[nodiscard]] const wchar_t* FontPickerTargetLabel() const noexcept {
+        switch (font_picker_target) {
+        case HitId::font_preset_body: return L"正文预设";
+        case HitId::font_preset_ui: return L"界面预设";
+        case HitId::font_preset_choices: return L"选项预设";
+        case HitId::font_preset_all: return L"全部字体";
+        default: return FontProfileCatalog()[font_picker_slot].display_name;
+        }
+    }
+
+    [[nodiscard]] bool FontFaceActionAvailable() const noexcept {
+        if (!font_faces.empty()) return true;
+        if (font_selected < 0) return false;
+        const auto& faces = system_font_faces[font_matches[font_selected]];
+        return faces && faces->size() > 1;
+    }
+
+    [[nodiscard]] int MaxFontScroll() const noexcept {
+        return std::max(0, static_cast<int>(font_matches.size()) - kFontVisibleRows);
+    }
+
+    [[nodiscard]] RectF FontScrollThumb() const noexcept {
+        const float track = kFontScroll.b - kFontScroll.t;
+        const auto rows = std::max(kFontVisibleRows, static_cast<int>(font_matches.size()));
+        const float height = std::max(30.0f, track * kFontVisibleRows / rows);
+        const float top = kFontScroll.t + (MaxFontScroll() ? (track - height) * font_scroll / MaxFontScroll() : 0.0f);
+        return {kFontScroll.l, top, kFontScroll.r, top + height};
+    }
+
+    [[nodiscard]] std::wstring FontPickerBinding() const {
+        if (font_selected < 0) return {};
+        const auto index = font_matches[font_selected];
+        if (font_faces.empty()) return L"system:" + (*system_fonts)[index].family;
+        const auto& face = font_faces[index];
+        return L"file:" + face.file.wstring() + L"#" + std::to_wstring(face.face_index);
+    }
+
+    void RepaintFontPicker() {
+        dirty_p3_right = true;
+        RequestRepaint();
+    }
+
+    void StartFontPickerTransition() {
+        font_picker_transition_until_ms = reduced_motion ? 0 : GetTickCount64() + kFontPickerTransitionMs;
+        RepaintFontPicker();
+    }
+
+    void SelectFontCandidate(int row) {
+        font_selected = font_matches.empty() ? -1 : std::clamp(row, 0, static_cast<int>(font_matches.size()) - 1);
+        if (font_selected >= 0) {
+            font_scroll = std::clamp(font_scroll, std::max(0, font_selected - kFontVisibleRows + 1),
+                                    std::min(font_selected, MaxFontScroll()));
+            if (font_faces.empty()) {
+                const auto index = font_matches[font_selected];
+                auto& faces = system_font_faces[index];
+                if (!faces) faces = InspectFontCollectionFaces(dw_factory5.Get(), (*system_fonts)[index]);
+            }
+        }
+        const auto value = FontPickerBinding();
+        SetFontPreview(font_picker_slot, value.empty() ? font_bindings[font_picker_slot] : value);
+        RepaintFontPicker();
+    }
+
+    void FilterFontPicker(std::wstring preferred = {}) {
+        if (preferred.empty()) preferred = FontPickerBinding();
+        wchar_t text[256]{};
+        if (edit_font_search && font_faces.empty()) GetWindowTextW(edit_font_search, text, static_cast<int>(std::size(text)));
+        CharLowerBuffW(text, static_cast<DWORD>(std::wcslen(text)));
+        std::wstring_view query(text);
+        while (!query.empty() && std::iswspace(query.front())) query.remove_prefix(1);
+        while (!query.empty() && std::iswspace(query.back())) query.remove_suffix(1);
+
+        font_matches.clear();
+        font_picker_error.clear();
+        font_hover_row = -1;
+        int row = 0;
+        if (font_faces.empty()) {
+            for (size_t i = 0; i < system_fonts->size(); ++i) {
+                const auto& font = (*system_fonts)[i];
+                if ((font_chinese_only && !font.chinese) || font.search.find(query) == std::wstring::npos) continue;
+                if (preferred.starts_with(L"system:") && std::wstring_view(preferred).substr(7) == font.family) {
+                    row = static_cast<int>(font_matches.size());
+                }
+                font_matches.push_back(i);
+            }
+        } else {
+            for (size_t i = 0; i < font_faces.size(); ++i) font_matches.push_back(i);
+        }
+        font_scroll = std::min(font_scroll, MaxFontScroll());
+        SelectFontCandidate(row);
+    }
+
+    void OpenFontPicker(HitId target, size_t slot) {
+        if (!system_fonts) {
+            system_fonts = EnumerateSystemVectorFonts(dw_factory5.Get());
+            system_font_faces.resize(system_fonts->size());
+        }
+        EnsureFontSearchCreated();
+        if (edit_font_search) SetWindowTextW(edit_font_search, L"");
+        font_picker_target = target;
+        font_picker_slot = slot;
+        font_selected = -1;
+        font_system_binding.clear();
+        font_system_scroll = 0;
+        font_hover_row = -1;
+        font_key_focus = HitId::font_candidate;
+        font_scroll = font_wheel_delta = 0;
+        hover_hit = HitId::none;
+        dirty_p3_left = true;
+        FilterFontPicker(font_bindings[slot]);
+        StartFontPickerTransition();
+        ShowFontSearch(true);
+    }
+
+    void CloseFontPicker() {
+        font_picker_target = HitId::none;
+        font_picker_transition_until_ms = 0;
+        font_faces.clear();
+        font_matches.clear();
+        font_selected = -1;
+        font_scroll_grab.reset();
+        if (GetCapture() == hwnd) ReleaseCapture();
+        if (edit_font_search) ShowWindow(edit_font_search, SW_HIDE);
+        SetFocus(hwnd);
+        hover_hit = HitId::none;
+        RefreshFontPreview();
+    }
+
+    void ConfirmFontPicker(std::wstring binding) {
+        if (binding.empty()) return;
+        if (font_picker_target == HitId::font_pick) {
+            font_bindings[font_picker_slot] = std::move(binding);
+        } else {
+            const auto catalog = FontProfileCatalog();
+            for (size_t i = 0; i < catalog.size(); ++i) {
+                const auto& profile = catalog[i];
+                if (font_picker_target == HitId::font_preset_all ||
+                    (font_picker_target == HitId::font_preset_body && profile.in_body_preset) ||
+                    (font_picker_target == HitId::font_preset_ui && profile.in_ui_preset) ||
+                    (font_picker_target == HitId::font_preset_choices && profile.in_choice_preset)) font_bindings[i] = binding;
+            }
+        }
+        font_focus = font_picker_slot;
+        font_status.clear();
+        CloseFontPicker();
+    }
+
+    void ChangeFontPickerSource(bool browse) {
+        if (!browse && !font_faces.empty()) {
+            font_faces.clear();
+            font_selected = -1;
+            font_scroll = font_system_scroll;
+            FilterFontPicker(font_system_binding);
+            StartFontPickerTransition();
+            ShowFontSearch(true);
+            return;
+        }
+        std::vector<VectorFontCollectionFace> faces;
+        if (browse) {
+            fs::path file;
+            if (!PickCustomFontFile(hwnd, file)) return;
+            faces = InspectFontCollectionFaces(dw_factory5.Get(), file);
+        } else if (FontFaceActionAvailable()) {
+            faces = *system_font_faces[font_matches[font_selected]];
+        } else {
+            return;
+        }
+        if (faces.empty()) {
+            font_picker_error = L"无法读取字体字面";
+            RepaintFontPicker();
+            return;
+        }
+        if (font_faces.empty()) {
+            font_system_binding = FontPickerBinding();
+            font_system_scroll = font_scroll;
+        }
+        font_faces = std::move(faces);
+        font_selected = -1;
+        font_scroll = 0;
+        FilterFontPicker();
+        if (browse && font_faces.size() == 1) {
+            ConfirmFontPicker(FontPickerBinding());
+        } else {
+            StartFontPickerTransition();
+            if (edit_font_search) ShowWindow(edit_font_search, SW_HIDE);
+            font_key_focus = HitId::font_candidate;
+            SetFocus(hwnd);
+        }
+    }
+
+    [[nodiscard]] int FontCandidateAt(float y) const noexcept {
+        const int row = font_scroll + static_cast<int>((y - kFontList.t) / kFontCandidateHeight);
+        return row < static_cast<int>(font_matches.size()) ? row : -1;
+    }
+
+    void ScrollFontPicker(int row) {
+        const int offset = std::clamp(row, 0, MaxFontScroll());
+        if (offset == font_scroll) return;
+        font_scroll = offset;
+        font_hover_row = -1;
+        RepaintFontPicker();
+    }
+
+    void HandleFontPickerWheel(short delta) {
+        font_wheel_delta += delta;
+        const int notches = font_wheel_delta / WHEEL_DELTA;
+        font_wheel_delta %= WHEEL_DELTA;
+        if (notches) ScrollFontPicker(font_scroll - 3 * notches);
+    }
+
+    void ActivateFontPickerControl(HitId hit) {
+        switch (hit) {
+        case HitId::font_search: ShowFontSearch(true); break;
+        case HitId::font_filter:
+            font_chinese_only = !font_chinese_only;
+            FilterFontPicker();
+            break;
+        case HitId::font_faces: ChangeFontPickerSource(false); break;
+        case HitId::font_browse: ChangeFontPickerSource(true); break;
+        case HitId::font_cancel: CloseFontPicker(); break;
+        case HitId::font_candidate:
+        case HitId::font_confirm: ConfirmFontPicker(FontPickerBinding()); break;
+        default: break;
+        }
+    }
+
+    void FocusNextFontPickerControl(bool in_search) {
+        const bool system = font_faces.empty();
+        const HitId controls[]{HitId::font_search, HitId::font_filter, HitId::font_candidate,
+            HitId::font_browse, HitId::font_faces, HitId::font_cancel, HitId::font_confirm};
+        const auto current = in_search ? HitId::font_search : font_key_focus;
+        int i = static_cast<int>(std::ranges::find(controls, current) - std::begin(controls));
+        const int count = static_cast<int>(std::size(controls));
+        const int direction = (GetKeyState(VK_SHIFT) & 0x8000) ? -1 : 1;
+        do {
+            i = (i + direction + count) % count;
+            font_key_focus = controls[i];
+        } while (((font_key_focus == HitId::font_search || font_key_focus == HitId::font_filter) && !system) ||
+                 (font_key_focus == HitId::font_search && !edit_font_search) ||
+                 (font_key_focus == HitId::font_faces && !FontFaceActionAvailable()) ||
+                 (font_key_focus == HitId::font_confirm && font_selected < 0));
+        if (font_key_focus == HitId::font_search) ShowFontSearch(true);
+        else SetFocus(hwnd);
+        RepaintFontPicker();
+    }
+
+    bool HandleFontPickerKey(WPARAM key, bool in_search) {
+        switch (key) {
+        case VK_ESCAPE: CloseFontPicker(); return true;
+        case VK_RETURN:
+            ActivateFontPickerControl(in_search ? HitId::font_confirm : font_key_focus);
+            return true;
+        case VK_SPACE:
+            if (in_search || font_key_focus == HitId::font_candidate) return false;
+            ActivateFontPickerControl(font_key_focus);
+            return true;
+        case VK_UP:
+        case VK_DOWN:
+        case VK_PRIOR:
+        case VK_NEXT: {
+            font_key_focus = HitId::font_candidate;
+            const int step = key == VK_PRIOR || key == VK_NEXT ? kFontVisibleRows : 1;
+            SelectFontCandidate(font_selected + (key == VK_UP || key == VK_PRIOR ? -step : step));
+            return true;
+        }
+        case VK_HOME:
+        case VK_END:
+            if (in_search) return false;
+            font_key_focus = HitId::font_candidate;
+            SelectFontCandidate(key == VK_HOME ? 0 : static_cast<int>(font_matches.size()) - 1);
+            return true;
+        case VK_TAB:
+            FocusNextFontPickerControl(in_search);
+            return true;
+        case 'F':
+            if ((GetKeyState(VK_CONTROL) & 0x8000) == 0) return false;
+            ShowFontSearch(true);
+            return true;
+        default: return false;
+        }
     }
 
     static void StageCallback(void* ctx, const wchar_t* text) {
@@ -1448,7 +2069,7 @@ struct SpellbookApp {
     }
 
     void StartInstallOrUninstall(EntryRole op_role, bool from_import = false) {
-        if (inspection_worker.joinable() || IsBusy() || op_worker.joinable()) return;
+        if (IsBusy() || op_worker.joinable()) return;
         HideAllEdits();
         locale_offer.reset();
         pre_busy_mode = mode;
@@ -1485,7 +2106,7 @@ struct SpellbookApp {
     }
 
     void StartPackImport(const std::wstring& source_path) {
-        if (inspection_worker.joinable() || IsBusy() || import_worker.joinable() || source_path.empty()) return;
+        if (IsBusy() || import_worker.joinable() || source_path.empty()) return;
         HideAllEdits();
         locale_offer.reset();
         pre_busy_mode = mode;
@@ -1572,7 +2193,7 @@ struct SpellbookApp {
     }
 
     void LaunchGame() {
-        if (IsBusy() || IsBuildingFonts()) return;
+        if (IsBusy()) return;
         if (mode != AppMode::installed) {
             ShowToast(L"请先点击修复汉化");
             return;
@@ -1654,6 +2275,7 @@ struct SpellbookApp {
     }
 
     EditSurface& SurfaceFor(HWND ed) noexcept {
+        if (ed == edit_font_search) return font_search_surface;
         return ed == edit_glyph ? glyph_surface : ini_surface;
     }
 
@@ -1670,16 +2292,16 @@ struct SpellbookApp {
 
     void PrepareEditSurface(HWND ed, RectF box, float px, bool highlight) {
         if (!ed) return;
-        RECT rc{};
-        GetClientRect(hwnd, &rc);
-        const float sx = static_cast<float>(std::max(1L, rc.right)) / kBookW;
-        const float sy = static_cast<float>(std::max(1L, rc.bottom)) / kBookH;
+        const auto raster = ClientRaster(hwnd);
+        const auto page = raster.PagePixels(true);
+        const float sx = page.width / kPageW;
+        const float sy = page.height / kPageH;
         const int font_h = -std::max(1, static_cast<int>(std::lround(px * sy)));
         auto& surface = SurfaceFor(ed);
         if (font_h != surface.font_height) {
             const auto font = CreateFontW(font_h, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
                                           DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-                                          CLEARTYPE_NATURAL_QUALITY, DEFAULT_PITCH | FF_ROMAN, font_body_family.c_str());
+                                          CLEARTYPE_NATURAL_QUALITY, DEFAULT_PITCH | FF_ROMAN, L"SimSun");
             if (font) {
                 SendMessageW(ed, WM_SETFONT, reinterpret_cast<WPARAM>(font), FALSE);
                 if (surface.font) DeleteObject(surface.font);
@@ -1688,8 +2310,9 @@ struct SpellbookApp {
             }
         }
 
-        const RECT bounds{std::lround((kSpineX + box.l + 12.0f) * sx), std::lround((box.t + 10.0f) * sy),
-                          std::lround((kSpineX + box.r - 12.0f) * sx), std::lround((box.b - 10.0f) * sy)};
+        const LONG spine = static_cast<LONG>(raster.Spine());
+        const RECT bounds{spine + std::lround((box.l + 12.0f) * sx), std::lround((box.t + 10.0f) * sy),
+                          spine + std::lround((box.r - 12.0f) * sx), std::lround((box.b - 10.0f) * sy)};
         const bool moved = !EqualRect(&bounds, &surface.pixels);
         if (!moved && surface.paper && surface.highlighted == highlight) return;
         surface.snapshot.Reset();
@@ -1710,7 +2333,7 @@ struct SpellbookApp {
                 const auto row = std::min(static_cast<UINT>(std::max(0.0f, v) * leaf.height),
                                           has_leaf ? leaf.height - 1 : 0);
                 for (int x = 0; x < w; ++x, output += 4) {
-                    const float u = ((bounds.left + x + 0.5f) / sx - kSpineX) / kPageW;
+                    const float u = (bounds.left - spine + x + 0.5f) / page.width;
                     const auto col = std::min(static_cast<UINT>(std::max(0.0f, u) * leaf.width),
                                               has_leaf ? leaf.width - 1 : 0);
                     const auto* src = has_leaf ? &leaf.pixels[(static_cast<size_t>(row) * leaf.width + col) * 4]
@@ -1817,11 +2440,40 @@ struct SpellbookApp {
         HideIniEdit();
     }
 
+    void EnsureFontSearchCreated() {
+        if (edit_font_search) return;
+        edit_font_search = CreateWindowExW(0, L"EDIT", L"", WS_CHILD | ES_AUTOHSCROLL,
+            0, 0, 1, 1, hwnd, reinterpret_cast<HMENU>(static_cast<INT_PTR>(kEditFontSearchId)),
+            GetModuleHandleW(nullptr), nullptr);
+        if (!edit_font_search) return;
+        SendMessageW(edit_font_search, EM_SETLIMITTEXT, 255, 0);
+        SendMessageW(edit_font_search, EM_SETCUEBANNER, TRUE, reinterpret_cast<LPARAM>(L"搜索字体名或拼音…"));
+        SetWindowLongPtrW(edit_font_search, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(this));
+        orig_font_search_proc = reinterpret_cast<WNDPROC>(SetWindowLongPtrW(
+            edit_font_search, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(EditSubclassProc)));
+    }
+
+    void ShowFontSearch(bool focus) {
+        if (!edit_font_search || !FontPickerOpen() || !font_faces.empty()) return;
+        PrepareEditSurface(edit_font_search, kFontSearch, 21.0f, true);
+        ShowWindow(edit_font_search, SW_SHOWNA);
+        if (focus) SetFocus(edit_font_search);
+    }
+
     static LRESULT CALLBACK EditSubclassProc(HWND ed, UINT msg, WPARAM wp, LPARAM lp) {
         auto* app = reinterpret_cast<SpellbookApp*>(GetWindowLongPtrW(ed, GWLP_USERDATA));
-        const WNDPROC orig = (app && ed == app->edit_glyph) ? app->orig_glyph_edit_proc
-                                                            : (app ? app->orig_ini_edit_proc : DefWindowProcW);
-        if (msg == WM_KEYDOWN && wp == VK_ESCAPE && app) {
+        const bool font_search = app && ed == app->edit_font_search;
+        const WNDPROC orig = !app ? DefWindowProcW : font_search ? app->orig_font_search_proc
+            : ed == app->edit_glyph ? app->orig_glyph_edit_proc : app->orig_ini_edit_proc;
+        if (font_search && msg == WM_KEYDOWN && app->FontPickerOpen()) {
+            if (app->HandleFontPickerKey(wp, true)) return 0;
+            if (wp == 'A' && (GetKeyState(VK_CONTROL) & 0x8000)) {
+                SendMessageW(ed, EM_SETSEL, 0, -1);
+                return 0;
+            }
+        }
+        if (font_search && msg == WM_CHAR && (wp == VK_ESCAPE || wp == VK_RETURN || wp == VK_TAB || wp == 1 || wp == 6)) return 0;
+        if (!font_search && msg == WM_KEYDOWN && wp == VK_ESCAPE && app) {
             app->HideAllEdits();
             SetFocus(app->hwnd);
             return 0;
@@ -1835,7 +2487,8 @@ struct SpellbookApp {
             return 1;
         }
         if (msg == WM_MOUSEWHEEL) {
-            SendMessageW(ed, EM_LINESCROLL, 0, -3 * GET_WHEEL_DELTA_WPARAM(wp) / WHEEL_DELTA);
+            if (font_search) app->HandleFontPickerWheel(GET_WHEEL_DELTA_WPARAM(wp));
+            else SendMessageW(ed, EM_LINESCROLL, 0, -3 * GET_WHEEL_DELTA_WPARAM(wp) / WHEEL_DELTA);
             return 0;
         }
         const auto result = CallWindowProcW(orig, ed, msg, wp, lp);
@@ -1952,38 +2605,49 @@ struct SpellbookApp {
         }
     }
 
-    void DrawIdleEditor(ID2D1RenderTarget* t, HWND ed, RectF box, float px, bool draw_snapshot) {
+    void PrepareIdleEditor(HWND ed, RectF box, float px) {
         if (!ed) return;
         const bool focused = IsWindowVisible(ed);
         PrepareEditSurface(ed, box, px, focused);
-        DrawBookFrame(t, box, focused);
         auto& surface = SurfaceFor(ed);
-        if (focused) return;
+        if (focused || surface.snapshot) return;
 
-        if (!surface.snapshot) {
-            const auto& bounds = surface.pixels;
-            const int w = std::max(1L, bounds.right - bounds.left);
-            const int h = std::max(1L, bounds.bottom - bounds.top);
-            const HDC dc = CreateCompatibleDC(nullptr);
-            if (!dc) return;
-            const auto info = EditBitmapInfo(w, h);
-            void* bits = nullptr;
-            if (const auto dib = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &bits, nullptr, 0)) {
-                const auto old = SelectObject(dc, dib);
-                const RECT area{0, 0, w, h};
-                if (surface.paper) FillRect(dc, &area, surface.paper);
-                SendMessageW(ed, WM_PRINTCLIENT, reinterpret_cast<WPARAM>(dc), PRF_CLIENT);
-                GdiFlush();
-                const auto props = D2D1::BitmapProperties(
-                    D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_IGNORE), 96.0f, 96.0f);
-                rt->CreateBitmap(D2D1::SizeU(w, h), bits, w * 4, props, &surface.snapshot);
-                SelectObject(dc, old);
-                DeleteObject(dib);
+        const auto& bounds = surface.pixels;
+        const int w = std::max(1L, bounds.right - bounds.left);
+        const int h = std::max(1L, bounds.bottom - bounds.top);
+        const HDC dc = CreateCompatibleDC(nullptr);
+        if (!dc) return;
+        const auto info = EditBitmapInfo(w, h);
+        void* bits = nullptr;
+        if (const auto dib = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &bits, nullptr, 0)) {
+            const auto old = SelectObject(dc, dib);
+            const RECT area{0, 0, w, h};
+            if (surface.paper) FillRect(dc, &area, surface.paper);
+            SendMessageW(ed, WM_PRINTCLIENT, reinterpret_cast<WPARAM>(dc), PRF_CLIENT);
+            GdiFlush();
+            const auto props = D2D1::BitmapProperties(
+                D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_IGNORE), 96.0f, 96.0f);
+            if (SUCCEEDED(rt->CreateBitmap(D2D1::SizeU(w, h), bits, w * 4, props, &surface.snapshot))) {
+                dirty_p1_right = true;
             }
-            DeleteDC(dc);
+            SelectObject(dc, old);
+            DeleteObject(dib);
         }
-        if (draw_snapshot && surface.snapshot) {
-            t->DrawBitmap(surface.snapshot.Get(), D2D1::RectF(box.l + 12.0f, box.t + 10.0f, box.r - 12.0f, box.b - 10.0f));
+        DeleteDC(dc);
+    }
+
+    void DrawIdleEditor(ID2D1RenderTarget* t, const EditSurface& surface, RectF box, UINT spine) const {
+        DrawBookFrame(t, box, surface.highlighted);
+        if (!surface.highlighted && surface.snapshot) {
+            D2D1_MATRIX_3X2_F saved{};
+            t->GetTransform(&saved);
+            t->SetTransform(D2D1::Matrix3x2F::Identity());
+            const auto& r = surface.pixels;
+            t->DrawBitmap(surface.snapshot.Get(), D2D1::RectF(
+                static_cast<float>(r.left) - spine, static_cast<float>(r.top),
+                static_cast<float>(r.right) - spine, static_cast<float>(r.bottom)),
+                1.0f, D2D1_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR);
+            t->SetTransform(saved);
         }
     }
 
@@ -2020,17 +2684,6 @@ struct SpellbookApp {
     // -------------------------------------------------------------------------
     // Page 0 Right (Unified 683x1024 Target — Preview + Sliders OR Monster)
     // -------------------------------------------------------------------------
-    void RenderPage0RightIfNeeded() {
-        if (!dirty_p0_right || !page_p0_right_rt) return;
-        dirty_p0_right = false;
-        auto* t = page_p0_right_rt.Get();
-        t->BeginDraw();
-        t->SetTransform(D2D1::Matrix3x2F::Identity());
-        t->Clear(D2D1::ColorF(0, 0, 0, 0));
-        DrawPage0RightContent(t);
-        t->EndDraw();
-    }
-
     void DrawPage0RightContent(ID2D1RenderTarget* t) {
         D2D1_MATRIX_3X2_F base_xf{};
         t->GetTransform(&base_xf);
@@ -2179,17 +2832,6 @@ struct SpellbookApp {
     // -------------------------------------------------------------------------
     // Page 1 Left (Unified 683x1024 Target — Settings & Quick Actions)
     // -------------------------------------------------------------------------
-    void RenderPage1LeftIfNeeded() {
-        if (!dirty_p1_left || !page_p1_left_rt) return;
-        dirty_p1_left = false;
-        auto* t = page_p1_left_rt.Get();
-        t->BeginDraw();
-        t->SetTransform(D2D1::Matrix3x2F::Identity());
-        t->Clear(D2D1::ColorF(0, 0, 0, 0));
-        DrawPage1LeftContent(t);
-        t->EndDraw();
-    }
-
     void DrawPage1LeftContent(ID2D1RenderTarget* t) {
         D2D1_MATRIX_3X2_F base_xf{};
         t->GetTransform(&base_xf);
@@ -2296,18 +2938,7 @@ struct SpellbookApp {
     // -------------------------------------------------------------------------
     // Page 1 Right (Unified 683x1024 Target — 缺字检测 & 配置编辑)
     // -------------------------------------------------------------------------
-    void RenderPage1RightIfNeeded() {
-        if (!dirty_p1_right || !page_p1_right_rt) return;
-        dirty_p1_right = false;
-        auto* t = page_p1_right_rt.Get();
-        t->BeginDraw();
-        t->SetTransform(D2D1::Matrix3x2F::Identity());
-        t->Clear(D2D1::ColorF(0, 0, 0, 0));
-        DrawPage1RightContent(t, true);
-        t->EndDraw();
-    }
-
-    void DrawPage1RightContent(ID2D1RenderTarget* t, bool draw_edit_snapshots_in_book_space) {
+    void DrawPage1RightContent(ID2D1RenderTarget* t, UINT spine) {
         if (bmp_leaf_right) t->DrawBitmap(bmp_leaf_right.Get(), D2D1::RectF(0, 0, kPageW, kPageH));
 
         auto fmt_sec = MakeFormat(false, 23.5f, true, false, DWRITE_TEXT_ALIGNMENT_LEADING);
@@ -2322,8 +2953,7 @@ struct SpellbookApp {
         DrawTextLine(t, L"缺字检测", fmt_sec.Get(), kGlyphTitle.d2d(), kColCrimson);
         DrawTextLine(t, L"扫描汉化包", fmt_rbtn.Get(), kGlyphTitle.d2d(),
                      hover_hit == HitId::p1_glyph_scan ? kColMenuBlueHi : kColMenuBlue);
-        EnsureEditControlsCreated();
-        DrawIdleEditor(t, edit_glyph, kGlyphBox, 19.5f, draw_edit_snapshots_in_book_space);
+        DrawIdleEditor(t, glyph_surface, kGlyphBox, spine);
         auto fmt_sum = MakeFormat(false, 19.5f, true, false, DWRITE_TEXT_ALIGNMENT_LEADING);
         DrawTextLine(t, glyph_summary, fmt_sum.Get(), kGlyphSummary.d2d(), kColInk);
         DrawSectionDivider(t, kToolsX, 490.0f, kToolsW);
@@ -2331,7 +2961,7 @@ struct SpellbookApp {
         DrawTextLine(t, L"配置编辑", fmt_sec.Get(), kIniTitle.d2d(), kColCrimson);
         DrawTextLine(t, L"恢复默认", fmt_rbtn.Get(), kIniTitle.d2d(),
                      hover_hit == HitId::p1_ini_reset ? kColInk2Hi : kColInk2);
-        DrawIdleEditor(t, edit_ini, kIniBox, 16.5f, draw_edit_snapshots_in_book_space);
+        DrawIdleEditor(t, ini_surface, kIniBox, spine);
         DrawSectionDivider(t, kToolsX, 816.0f, kToolsW);
 
         if (IsDirty()) {
@@ -2345,27 +2975,11 @@ struct SpellbookApp {
         }
     }
 
-    void RenderFontSpreadIfNeeded() {
-        if (!dirty_p3 || !page_p3_left_rt || !page_p3_right_rt) return;
-        dirty_p3 = false;
-        page_p3_left_rt->BeginDraw();
-        page_p3_left_rt->SetTransform(D2D1::Matrix3x2F::Identity());
-        page_p3_left_rt->Clear(D2D1::ColorF(0, 0, 0, 0));
-        DrawPage3LeftContent(page_p3_left_rt.Get());
-        page_p3_left_rt->EndDraw();
-        page_p3_right_rt->BeginDraw();
-        page_p3_right_rt->SetTransform(D2D1::Matrix3x2F::Identity());
-        page_p3_right_rt->Clear(D2D1::ColorF(0, 0, 0, 0));
-        DrawPage3RightContent(page_p3_right_rt.Get());
-        page_p3_right_rt->EndDraw();
-    }
-
     void DrawPage3LeftContent(ID2D1RenderTarget* left) {
         D2D1_MATRIX_3X2_F base_xf{};
         left->GetTransform(&base_xf);
-        const bool building = IsBuildingFonts();
-        const auto placed = std::count_if(custom_fonts.sources.begin(), custom_fonts.sources.end(),
-                                          [](const auto& file) { return !file.empty(); });
+        const bool assigned = HasCustomFontBindings();
+        const auto focused_slot = FontPickerOpen() ? font_picker_slot : font_focus;
         auto centered_heading = MakeFormat(false, 25.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
         auto group_fmt = MakeFormat(false, 19.5f, true, false);
         auto variant_fmt = MakeFormat(false, 17.5f, true, false);
@@ -2374,7 +2988,7 @@ struct SpellbookApp {
         if (bmp_leaf_right) left->DrawBitmap(bmp_leaf_right.Get(), D2D1::RectF(0, 0, kPageW, kPageH));
         left->SetTransform(base_xf);
 
-        DrawFontLink(left, kFontBack, L"← 返回设置", HitId::font_back, !building);
+        DrawFontLink(left, kFontBack, L"← 返回设置", HitId::font_back, true);
         DrawTextLine(left, L"自定义字体", centered_heading.Get(), D2D1::RectF(kFontLeft, 113.0f, kFontRight, 156.0f), kColCrimson);
 
         auto draw_preset = [&](RectF box, const wchar_t* text, HitId id, bool enabled, bool red = false) {
@@ -2386,11 +3000,11 @@ struct SpellbookApp {
             }
             DrawFontLink(left, box, text, id, enabled, red);
         };
-        draw_preset(kFontPresets[0], L"正文", HitId::font_preset_body, !building);
-        draw_preset(kFontPresets[1], L"界面", HitId::font_preset_ui, !building);
-        draw_preset(kFontPresets[2], L"选项", HitId::font_preset_choices, !building);
-        draw_preset(kFontPresets[3], L"全部", HitId::font_preset_all, !building);
-        draw_preset(kFontPresets[4], L"清空", HitId::font_clear_all, !building && placed != 0, true);
+        draw_preset(kFontPresets[0], L"正文", HitId::font_preset_body, true);
+        draw_preset(kFontPresets[1], L"界面", HitId::font_preset_ui, true);
+        draw_preset(kFontPresets[2], L"选项", HitId::font_preset_choices, true);
+        draw_preset(kFontPresets[3], L"全部", HitId::font_preset_all, true);
+        DrawFontLink(left, kFontClearAll, L"清空", HitId::font_clear_all, assigned, true);
         DrawSectionDivider(left, kFontLeft, 216.0f, kFontRight - kFontLeft);
 
         ComPtr<ID2D1SolidColorBrush> accent;
@@ -2398,8 +3012,7 @@ struct SpellbookApp {
         for (const auto& group : kFontGroups) {
             const auto first_row = FontRowBounds(group.first);
             const auto last_row = FontRowBounds(group.first + group.count - 1);
-            const bool group_focused = custom_fonts.focus >= group.first &&
-                                       custom_fonts.focus < group.first + group.count;
+            const bool group_focused = focused_slot >= group.first && focused_slot < group.first + group.count;
             DrawTextLine(left, group.title, group_fmt.Get(),
                          D2D1::RectF(kFontLeft + 2.0f, first_row.t, kFontLeft + kFontGroupRailW, last_row.b),
                          group_focused ? kColCrimson : kColInk);
@@ -2412,8 +3025,8 @@ struct SpellbookApp {
             for (size_t offset = 0; offset < group.count; ++offset) {
                 const size_t i = group.first + offset;
                 const auto row = FontRowBounds(i);
-                const auto& file = custom_fonts.sources[i];
-                const bool focused = i == custom_fonts.focus;
+                const auto& binding = font_bindings[i];
+                const bool focused = i == focused_slot;
                 const D2D1_RECT_F track = D2D1::RectF(kFontRowTrackX, row.t + 2.0f, kFontRight, row.b - 2.0f);
                 if (focused && bmp_canvas_highlight) {
                     left->DrawBitmap(bmp_canvas_highlight.Get(), track, 0.22f);
@@ -2423,13 +3036,13 @@ struct SpellbookApp {
                                  D2D1::RectF(kFontRowTrackX + 10.0f, row.t, kFontFileX - 6.0f, row.b),
                                  focused ? kColMenuBlue : kColInk2);
                 }
-                DrawTextLine(left, file.empty() ? L"保持原状" : file.filename().wstring(), ellipsis.Get(),
+                DrawTextLine(left, FontBindingLabel(binding), ellipsis.Get(),
                              D2D1::RectF(kFontFileX, row.t, kFontChooseX - 6.0f, row.b),
-                             file.empty() ? kColSubtle : kColMenuBlue);
+                             binding.empty() ? kColSubtle : kColMenuBlue);
                 const auto pick_id = focused ? HitId::font_pick : HitId::none;
                 const auto clear_id = focused ? HitId::font_clear : HitId::none;
-                DrawFontLink(left, {kFontChooseX, row.t, kFontClearX, row.b}, L"选择", pick_id, !building);
-                if (!file.empty()) DrawFontLink(left, {kFontClearX, row.t, row.r, row.b}, L"×", clear_id, !building, true);
+                DrawFontLink(left, {kFontChooseX, row.t, kFontClearX, row.b}, L"选择", pick_id, true);
+                if (!binding.empty()) DrawFontLink(left, {kFontClearX, row.t, row.r, row.b}, L"×", clear_id, true, true);
                 if (offset + 1 < group.count) {
                     DrawSeparator(left, kFontRowTrackX + 8.0f, row.b, kFontRight - kFontRowTrackX - 8.0f, 1.2f);
                 }
@@ -2459,71 +3072,134 @@ struct SpellbookApp {
         return fmt;
     }
 
+    void DrawFontPreview(ID2D1RenderTarget* right, RectF preview, bool compact = false) {
+        DrawBookFrame(right, preview);
+        const auto ellipsis = FontFilenameFormat();
+        const auto status = MakeFormat(false, 18.5f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
+        if (font_preview_format) {
+            const auto* sample = compact ? L"你合上书，朝训练场走去。\nAa Bb Cc 0123456789"
+                                         : L"你合上书，朝训练场走去。\nThe spellbook opens.\nAa Bb Cc 0123456789";
+            const auto sample_rect = D2D1::RectF(preview.l + 16.0f, preview.t + 16.0f,
+                                                 preview.r - 16.0f, preview.b - 66.0f);
+            if (font_preview_draw_faces.simulated) {
+                if (auto* ink = SolidBrush(right, kColInk)) {
+                    DrawVectorFontPreviewSample(dw_factory.Get(), right, sample, font_preview_format.Get(),
+                                                sample_rect, ink, font_preview_draw_faces);
+                }
+            } else {
+                DrawTextLine(right, sample, font_preview_format.Get(), sample_rect, kColInk);
+            }
+            DrawTextLine(right, font_preview_style, ellipsis.Get(),
+                         D2D1::RectF(preview.l + 16.0f, preview.b - 63.0f, preview.r - 16.0f, preview.b - 36.0f), kColInk2);
+        } else {
+            DrawTextLine(right, font_preview_source.empty() ? L"未找到字体来源" : L"无法预览该字体",
+                         status.Get(), preview.d2d(), kColSubtle);
+        }
+        DrawTextLine(right, font_preview_source, ellipsis.Get(),
+                     D2D1::RectF(preview.l + 16.0f, preview.b - 37.0f, preview.r - 16.0f, preview.b - 8.0f), kColSubtle);
+    }
+
+    void DrawFontPicker(ID2D1RenderTarget* t) {
+        const bool system = font_faces.empty();
+        const bool has_selection = font_selected >= 0;
+        const bool keyboard = GetFocus() == hwnd;
+        const auto heading = MakeFormat(false, 25.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
+        const auto label = MakeFormat(false, 18.0f, true, false);
+        const auto ellipsis = FontFilenameFormat();
+        DrawTextLine(t, system ? L"选择字体" : L"选择合集字面", heading.Get(),
+                     D2D1::RectF(kToolsX, 96.0f, kToolsRight, 135.0f), kColCrimson);
+        DrawTextLine(t, std::wstring(L"应用到：") + FontPickerTargetLabel(), label.Get(),
+                     D2D1::RectF(kToolsX + 3.0f, 137.0f, kToolsRight, 165.0f), kColInk2);
+        DrawFontPreview(t, kFontPickerPreview, true);
+
+        const auto button = [&](RectF r, const wchar_t* text, HitId id, bool enabled = true, bool red = false) {
+            if (enabled && (hover_hit == id || (keyboard && font_key_focus == id))) DrawBookFrame(t, r, true);
+            DrawFontLink(t, r, text, id, enabled, red);
+        };
+        if (system) {
+            DrawBookFrame(t, kFontSearch, true);
+            const auto filter = MakeFormat(false, 18.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
+            DrawSegment(t, kFontChinese, L"仅中文", filter.Get(), font_chinese_only,
+                        hover_hit == HitId::font_filter || (keyboard && font_key_focus == HitId::font_filter));
+        } else {
+            DrawTextLine(t, font_faces.front().file.filename().wstring(), ellipsis.Get(),
+                         D2D1::RectF(kToolsX + 4.0f, kFontSearch.t, kToolsRight - 4.0f, kFontSearch.b), kColInk);
+        }
+
+        DrawBookFrame(t, kFontList, keyboard && font_key_focus == HitId::font_candidate);
+        const int end = std::min(font_scroll + kFontVisibleRows, static_cast<int>(font_matches.size()));
+        for (int row = font_scroll; row < end; ++row) {
+            const auto index = font_matches[row];
+            const auto& name = system ? (*system_fonts)[index].label : font_faces[index].label;
+            const float y = kFontList.t + (row - font_scroll) * kFontCandidateHeight;
+            const auto box = D2D1::RectF(kFontList.l + 4.0f, y + 2.0f, kFontScroll.l - 3.0f, y + kFontCandidateHeight - 2.0f);
+            if (row == font_selected || row == font_hover_row) {
+                if (auto* fill = SolidBrush(t, row == font_selected ? D2D1::ColorF(0x344D7A, 0.20f)
+                                                                   : D2D1::ColorF(0xFFF5DC, 0.55f))) {
+                    t->FillRoundedRectangle(D2D1::RoundedRect(box, 4.0f, 4.0f), fill);
+                }
+            }
+            DrawTextLine(t, name, ellipsis.Get(), D2D1::RectF(box.left + 10.0f, box.top, box.right - 6.0f, box.bottom),
+                         row == font_selected ? kColMenuBlue : kColInk);
+        }
+        if (MaxFontScroll()) {
+            if (auto* ink = SolidBrush(t, D2D1::ColorF(0x6E5036, 0.22f))) {
+                t->FillRoundedRectangle(D2D1::RoundedRect(kFontScroll.d2d(), 6.0f, 6.0f), ink);
+                ink->SetColor(D2D1::ColorF(0x765333, font_scroll_grab || hover_hit == HitId::font_scroll ? 0.80f : 0.62f));
+                t->FillRoundedRectangle(D2D1::RoundedRect(FontScrollThumb().d2d(), 6.0f, 6.0f), ink);
+            }
+        }
+        if (font_matches.empty()) {
+            const auto empty = MakeFormat(false, 19.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
+            DrawTextLine(t, L"没有匹配的字体", empty.Get(), kFontList.d2d(), kColSubtle);
+        }
+        if (!font_picker_error.empty()) {
+            DrawTextLine(t, font_picker_error, label.Get(),
+                         D2D1::RectF(kToolsX + 3.0f, kFontList.b + 4.0f, kToolsRight, 820.0f), kColAlert);
+        }
+        DrawSectionDivider(t, kToolsX, 827.0f, kToolsW);
+        button(kFontBrowse, L"浏览文件…", HitId::font_browse);
+        if (FontFaceActionAvailable()) button(kFontFaces, system ? L"选择字面" : L"← 返回列表", HitId::font_faces);
+        button(kFontCancel, L"取消", HitId::font_cancel);
+        button(kFontConfirm, L"确定", HitId::font_confirm, has_selection, true);
+
+        const auto now = GetTickCount64();
+        if (now < font_picker_transition_until_ms) {
+            const float opacity = 0.78f * static_cast<float>(font_picker_transition_until_ms - now) /
+                                  static_cast<float>(kFontPickerTransitionMs);
+            for (const auto region : {kFontPickerPreview, kFontList}) {
+                if (bmp_leaf_right) {
+                    t->PushAxisAlignedClip(region.d2d(), D2D1_ANTIALIAS_MODE_ALIASED);
+                    t->DrawBitmap(bmp_leaf_right.Get(), D2D1::RectF(0, 0, kPageW, kPageH), opacity);
+                    t->PopAxisAlignedClip();
+                } else if (auto* paper = SolidBrush(t, D2D1::ColorF(0xE7D5B3, opacity))) {
+                    t->FillRectangle(region.d2d(), paper);
+                }
+            }
+        }
+    }
+
     void DrawPage3RightContent(ID2D1RenderTarget* right) {
-        const bool building = IsBuildingFonts();
+        if (bmp_leaf_right) right->DrawBitmap(bmp_leaf_right.Get(), D2D1::RectF(0, 0, kPageW, kPageH));
+        if (FontPickerOpen()) {
+            DrawFontPicker(right);
+            return;
+        }
         const auto catalog = FontProfileCatalog();
-        const auto placed = std::count_if(custom_fonts.sources.begin(), custom_fonts.sources.end(),
-                                          [](const auto& file) { return !file.empty(); });
         auto centered_heading = MakeFormat(false, 25.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
         auto label = MakeFormat(false, 20.0f, true, false);
         auto action = MakeFormat(false, 18.5f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
-        auto build_fmt = MakeFormat(false, 22.5f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
-        auto ellipsis = FontFilenameFormat();
-        if (bmp_leaf_right) right->DrawBitmap(bmp_leaf_right.Get(), D2D1::RectF(0, 0, kPageW, kPageH));
-        DrawTextLine(right, L"预览与构建", centered_heading.Get(), D2D1::RectF(kToolsX, 113.0f, kToolsRight, 156.0f), kColCrimson);
-        auto trailing = MakeFormat(false, 17.5f, true, false, DWRITE_TEXT_ALIGNMENT_TRAILING);
-        const auto& focus = catalog[custom_fonts.focus];
+        DrawTextLine(right, L"字体预览", centered_heading.Get(), D2D1::RectF(kToolsX, 113.0f, kToolsRight, 156.0f), kColCrimson);
+        const auto& focus = catalog[font_focus];
         DrawTextLine(right, focus.display_name, label.Get(),
-                     D2D1::RectF(kToolsX, 178.0f, kToolsRight - 120.0f, 214.0f), kColInk);
-        DrawTextLine(right, std::format(L"已指定 {} / 9", placed), trailing.Get(),
-                     D2D1::RectF(kToolsRight - 130.0f, 178.0f, kToolsRight, 214.0f), kColSubtle);
-        const RectF preview{kToolsX, 220.0f, kToolsRight, 452.0f};
-        DrawBookFrame(right, preview);
-        ComPtr<IDWriteTextFormat> sample;
-        if (font_preview_collection && SUCCEEDED(dw_factory->CreateTextFormat(
-                font_preview_family.c_str(), font_preview_collection.Get(), DWRITE_FONT_WEIGHT_NORMAL,
-                DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, 26.0f, L"zh-CN", &sample))) {
-            sample->SetWordWrapping(DWRITE_WORD_WRAPPING_WRAP);
-            sample->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, 39.0f, 30.0f);
-            DrawTextLine(right, L"你合上书，朝训练场走去。\nThe spellbook opens.\nAa Bb Cc 0123456789", sample.Get(),
-                         D2D1::RectF(preview.l + 16.0f, preview.t + 22.0f, preview.r - 16.0f, preview.b - 44.0f), kColInk);
-            DrawTextLine(right, font_preview_path.filename().wstring(), ellipsis.Get(),
-                         D2D1::RectF(preview.l + 16.0f, preview.b - 38.0f, preview.r - 16.0f, preview.b - 9.0f), kColSubtle);
-        } else {
-            DrawTextLine(right, font_preview_path.empty() ? L"为这一套选择字体后即可预览" : L"无法预览所选字体",
-                         action.Get(), preview.d2d(), kColSubtle);
-        }
+                     D2D1::RectF(kToolsX, 178.0f, kToolsRight, 214.0f), kColInk);
+        DrawFontPreview(right, {kToolsX, 220.0f, kToolsRight, 452.0f});
         DrawSectionDivider(right, kToolsX, 482.0f, kToolsW);
-        DrawTextLine(right, L"输出格式", label.Get(), D2D1::RectF(kToolsX, 508.0f, kFontSdf.l - 12.0f, 546.0f), kColInk);
-        DrawSegment(right, kFontSdf, L"SDF", action.Get(), !custom_fonts.bitmap, hover_hit == HitId::font_sdf);
-        DrawSegment(right, kFontBitmap, L"位图", action.Get(), custom_fonts.bitmap, hover_hit == HitId::font_bitmap);
-        DrawSectionDivider(right, kToolsX, 576.0f, kToolsW);
-        if (!building) {
-            auto build_col = hover_hit == HitId::font_start && placed != 0 ? kColCrimsonHi : kColCrimson;
-            if (placed == 0) build_col.a *= 0.45f;
-            DrawTextLine(right, L"开始构建", build_fmt.Get(), kFontBuild.d2d(), build_col, true);
-        }
-
-        if (building || !font_build_status.empty()) {
-            DrawTornPaperScrap(right, kFontStatus.d2d());
-            const float status_right = building || !font_build_error.empty() ? kFontStatusAction.l - 4.0f : kToolsRight - 18.0f;
-            const auto status = building && cancel_font_build.load() ? L"正在取消…" : font_build_status;
-            DrawTextLine(right, status, ellipsis.Get(), D2D1::RectF(kToolsX + 18.0f, 694.0f, status_right, 737.0f), kColInk);
-            if (building) {
-                DrawFontLink(right, kFontStatusAction, L"取消", HitId::font_cancel, !cancel_font_build.load(), true);
-                const float x = kToolsX + 18.0f, width = kToolsW - 96.0f;
-                DrawSeparator(right, x, 751.0f, width, 4.0f);
-                DrawTextLine(right, std::format(L"{}%", font_build_progress), trailing.Get(),
-                             D2D1::RectF(x + width, 736.0f, kToolsRight - 18.0f, 768.0f), kColCrimson);
-                ComPtr<ID2D1SolidColorBrush> ink;
-                if (SUCCEEDED(right->CreateSolidColorBrush(kColCrimson, &ink))) {
-                    right->FillRectangle(D2D1::RectF(x, 751.0f, x + width * font_build_progress / 100.0f, 755.0f), ink.Get());
-                }
-            } else if (!font_build_error.empty()) {
-                DrawFontLink(right, kFontStatusAction, L"复制详情", HitId::font_copy_error, true);
-                DrawTextLine(right, font_build_error, ellipsis.Get(),
-                             D2D1::RectF(kToolsX + 18.0f, 735.0f, kToolsRight - 18.0f, 768.0f), kColInk2);
-            }
+        DrawFontLink(right, kFontApply, L"应用字体", HitId::font_apply,
+                     font_bindings != saved_settings.vector_font_bindings, true);
+        if (!font_status.empty()) {
+            DrawTextLine(right, font_status, action.Get(), D2D1::RectF(kToolsX, 604.0f, kToolsRight, 698.0f),
+                         font_save_failed ? kColAlert : kColGreen);
         }
     }
 
@@ -2664,18 +3340,26 @@ struct SpellbookApp {
             sink->AddLine(D2D1::Point2F(pts[i].x, pts[i].y));
         }
         sink->EndFigure(D2D1_FIGURE_END_CLOSED);
-        sink->Close();
+        if (FAILED(sink->Close())) return nullptr;
         return geo;
     }
 
-    void DrawConicalCurlOverlay(ID2D1RenderTarget* t, ID2D1Bitmap* front_bmp, ID2D1Bitmap* back_bmp,
-                                bool back_is_right_leaf = false) const {
-        if (!front_bmp) return;
+    void DrawConicalCurlOverlay(ID2D1RenderTarget* t, D2D1_SIZE_U right_pixels, ID2D1Bitmap* revealed_bmp,
+                                ID2D1Bitmap* back_bmp, bool back_is_right_leaf) const {
         const CurlGeometry g = ComputeCurlGeometry(curl.ax, curl.ay);
-        if (g.flat_front) {
-            t->DrawBitmap(front_bmp, D2D1::RectF(kSpineX, 0.0f, kSpineX + kPageW, kPageH));
-            return;
-        }
+        if (g.flat_front) return;
+
+        const auto make_page_brush = [&](ID2D1Bitmap* bitmap, const D2D1::Matrix3x2F& transform,
+                                         D2D1_BITMAP_INTERPOLATION_MODE interpolation) {
+            ComPtr<ID2D1BitmapBrush> brush;
+            if (bitmap && SUCCEEDED(t->CreateBitmapBrush(bitmap, &brush))) {
+                const auto size = bitmap->GetPixelSize();  // All page bitmaps have 96 DPI metadata.
+                brush->SetTransform(D2D1::Matrix3x2F::Scale((kBookW - kSpineX) / size.width,
+                                                            kBookH / size.height) * transform);
+                brush->SetInterpolationMode(interpolation);
+            }
+            return brush;
+        };
         const auto fill = [&](auto& brush, const auto& stops, float dx, float dy, float opacity = 1.0f) {
             if (!brush) {
                 ComPtr<ID2D1GradientStopCollection> collection;
@@ -2689,8 +3373,18 @@ struct SpellbookApp {
             return true;
         };
 
-        // 1. Soft cast shadow onto revealed right page underneath
+        // The current right page is already in place. Expose the next page only inside the peel.
         if (auto peel_geo = BuildPolyGeometry(g.peeled_poly)) {
+            const auto size = revealed_bmp ? revealed_bmp->GetPixelSize() : D2D1::SizeU();
+            const auto sampling = size.width == right_pixels.width && size.height == right_pixels.height
+                ? D2D1_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR : D2D1_BITMAP_INTERPOLATION_MODE_LINEAR;
+            if (auto revealed = make_page_brush(revealed_bmp, D2D1::Matrix3x2F::Translation(kSpineX, 0.0f),
+                                               sampling)) {
+                if (revealed_bmp->GetPixelFormat().alphaMode != D2D1_ALPHA_MODE_IGNORE) {
+                    if (auto* paper = SolidBrush(t, D2D1::ColorF(0xDCD0B8))) t->FillGeometry(peel_geo.Get(), paper);
+                }
+                t->FillGeometry(peel_geo.Get(), revealed.Get());
+            }
             const float shadow_w = 34.0f + g.arch_lift * 62.0f;
             const D2D1_GRADIENT_STOP stops[3] = {
                 {0.00f, D2D1::ColorF(0x140E07, 0.28f)},
@@ -2703,21 +3397,16 @@ struct SpellbookApp {
             }
         }
 
-        // 2. Remaining flat front sheet + soft crease shadow
+        // Soft crease on the part of the front sheet that stays flat.
         if (auto front_geo = BuildPolyGeometry(g.front_poly)) {
-            if (curl_layer_front) {
-                t->PushLayer(D2D1::LayerParameters(D2D1::InfiniteRect(), front_geo.Get()), curl_layer_front.Get());
-                t->DrawBitmap(front_bmp, D2D1::RectF(kSpineX, 0.0f, kSpineX + kPageW, kPageH));
-                const float crease_w = 16.0f + g.arch_lift * 18.0f;
-                const D2D1_GRADIENT_STOP stops[3] = {
-                    {0.00f, D2D1::ColorF(0x20160A, 0.20f)},
-                    {0.45f, D2D1::ColorF(0x20160A, 0.05f)},
-                    {1.00f, D2D1::ColorF(0x20160A, 0.0f)},
-                };
-                if (fill(curl_crease_shadow, stops, -g.nx * crease_w, -g.ny * crease_w)) {
-                    t->FillRectangle(D2D1::RectF(kLeafX0, kLeafY0, kLeafX1, kLeafY1), curl_crease_shadow.Get());
-                }
-                t->PopLayer();
+            const float crease_w = 16.0f + g.arch_lift * 18.0f;
+            const D2D1_GRADIENT_STOP stops[3] = {
+                {0.00f, D2D1::ColorF(0x20160A, 0.20f)},
+                {0.45f, D2D1::ColorF(0x20160A, 0.05f)},
+                {1.00f, D2D1::ColorF(0x20160A, 0.0f)},
+            };
+            if (fill(curl_crease_shadow, stops, -g.nx * crease_w, -g.ny * crease_w)) {
+                t->FillGeometry(front_geo.Get(), curl_crease_shadow.Get());
             }
         }
 
@@ -2738,95 +3427,85 @@ struct SpellbookApp {
             }
             t->SetTransform(saved_xf);
 
-            // Warm paper base + reflected back page clipped to back_geo
-            if (curl_layer_back) {
-                t->PushLayer(D2D1::LayerParameters(D2D1::InfiniteRect(), back_geo.Get()), curl_layer_back.Get());
+            // Mirror the next left page into the right half, then reflect it across the fold.
+            const float mdn = g.mx * g.nx + g.my * g.ny;
+            const auto reflect = D2D1::Matrix3x2F(
+                1.0f - 2.0f * g.nx * g.nx, -2.0f * g.nx * g.ny,
+                -2.0f * g.nx * g.ny, 1.0f - 2.0f * g.ny * g.ny,
+                2.0f * mdn * g.nx, 2.0f * mdn * g.ny);
+            const auto flip = back_is_right_leaf ? D2D1::Matrix3x2F::Translation(kSpineX, 0.0f)
+                : D2D1::Matrix3x2F::Scale(-1.0f, 1.0f) * D2D1::Matrix3x2F::Translation(kBookW, 0.0f);
+            if (!back_bmp || back_bmp->GetPixelFormat().alphaMode != D2D1_ALPHA_MODE_IGNORE) {
+                if (auto* paper = SolidBrush(t, D2D1::ColorF(0xDCD0B8))) t->FillGeometry(back_geo.Get(), paper);
+            }
+            if (auto ink = make_page_brush(back_bmp, flip * reflect, D2D1_BITMAP_INTERPOLATION_MODE_LINEAR)) {
+                t->FillGeometry(back_geo.Get(), ink.Get());
+            }
 
-                if (auto* paper = SolidBrush(t, D2D1::ColorF(0xDCD0B8, 0.96f)))
-                    t->FillGeometry(back_geo.Get(), paper);
-
-                if (back_bmp) {
-                    // Direct2D uses row-vector convention p' = p * M:
-                    // First mirror X: [0..683] -> [kSpineX+683 .. kSpineX], then reflect across fold line!
-                    const float mdn = g.mx * g.nx + g.my * g.ny;
-                    const D2D1_MATRIX_3X2_F m_reflect = D2D1::Matrix3x2F(
-                        1.0f - 2.0f * g.nx * g.nx, -2.0f * g.nx * g.ny,
-                        -2.0f * g.nx * g.ny,       1.0f - 2.0f * g.ny * g.ny,
-                        2.0f * mdn * g.nx,         2.0f * mdn * g.ny);
-                    const auto m_flip = back_is_right_leaf ? D2D1::Matrix3x2F::Translation(kSpineX, 0.0f)
-                        : D2D1::Matrix3x2F::Scale(-1.0f, 1.0f) *
-                          D2D1::Matrix3x2F::Translation(kSpineX + kPageW, 0.0f);
-                    t->SetTransform(m_flip * m_reflect * saved_xf);
-                    t->DrawBitmap(back_bmp, D2D1::RectF(0.0f, 0.0f, kPageW, kPageH));
-                    t->SetTransform(saved_xf);
-                }
-
-                // Cylindrical creamy parchment highlight crest
-                const float curl_band = 38.0f + g.arch_lift * 54.0f;
-                const D2D1_GRADIENT_STOP stops[5] = {
-                    {0.00f, D2D1::ColorF(0x261A0C, 0.24f)},
-                    {0.14f, D2D1::ColorF(0xFFFAEC, 0.42f)},
-                    {0.38f, D2D1::ColorF(0xFFF8E6, 0.16f)},
-                    {0.74f, D2D1::ColorF(0x24180C, 0.06f)},
-                    {1.00f, D2D1::ColorF(0x24180C, 0.0f)},
-                };
-                if (fill(curl_highlight, stops, -g.nx * curl_band, -g.ny * curl_band)) {
-                    t->FillRectangle(D2D1::RectF(0.0f, 0.0f, kBookW, kBookH), curl_highlight.Get());
-                }
-                t->PopLayer();
+            const float curl_band = 38.0f + g.arch_lift * 54.0f;
+            const D2D1_GRADIENT_STOP stops[5] = {
+                {0.00f, D2D1::ColorF(0x261A0C, 0.24f)},
+                {0.14f, D2D1::ColorF(0xFFFAEC, 0.42f)},
+                {0.38f, D2D1::ColorF(0xFFF8E6, 0.16f)},
+                {0.74f, D2D1::ColorF(0x24180C, 0.06f)},
+                {1.00f, D2D1::ColorF(0x24180C, 0.0f)},
+            };
+            if (fill(curl_highlight, stops, -g.nx * curl_band, -g.ny * curl_band)) {
+                t->FillGeometry(back_geo.Get(), curl_highlight.Get());
             }
         }
     }
 
     // -------------------------------------------------------------------------
-    // Full Frame Composite (Atomic BeginDraw..EndDraw -> Zero Flicker!)
+    // Full Frame Composite
     // -------------------------------------------------------------------------
     void PaintFrame(HDC copy_to_dc = nullptr) {
+        if (painting_frame) return;
+        painting_frame = true;
+        struct FrameGuard {
+            bool& active;
+            ~FrameGuard() { active = false; }
+        } frame_guard{painting_frame};
+        if (!copy_to_dc) paint_retry = true;
         if (!EnsureDeviceResources()) return;
-        ComPtr<ID2D1Bitmap> p0_l_bmp, p0_r_bmp, p1_l_bmp, p1_r_bmp, p3_l_bmp, p3_r_bmp;
-        if (curl.active) {
-            if (!curl.riffle_active && curl.pair == 0) {
-                RenderPage0RightIfNeeded();
-                if (page_p0_left_rt) {
-                    if (dirty_p0_left) {
-                        auto* target = page_p0_left_rt.Get();
-                        target->BeginDraw();
-                        target->Clear(D2D1::ColorF(0, 0, 0, 0));
-                        DrawPage0LeftContent(target);
-                        dirty_p0_left = FAILED(target->EndDraw());
-                    }
-                    if (!dirty_p0_left) page_p0_left_rt->GetBitmap(&p0_l_bmp);
-                }
-            }
-            RenderPage1LeftIfNeeded();
-            RenderPage1RightIfNeeded();
-            if (curl.riffle_active) RenderFontSpreadIfNeeded();
-            if (page_p0_right_rt) page_p0_right_rt->GetBitmap(&p0_r_bmp);
-            if (page_p1_left_rt) page_p1_left_rt->GetBitmap(&p1_l_bmp);
-            if (page_p1_right_rt) page_p1_right_rt->GetBitmap(&p1_r_bmp);
-            if (page_p3_left_rt) page_p3_left_rt->GetBitmap(&p3_l_bmp);
-            if (page_p3_right_rt) page_p3_right_rt->GetBitmap(&p3_r_bmp);
-        }
-
-        RECT rc{};
-        GetClientRect(hwnd, &rc);
-        const float cw = static_cast<float>(std::max<LONG>(1, rc.right - rc.left));
-        const float ch = static_cast<float>(std::max<LONG>(1, rc.bottom - rc.top));
-
-        rt->BeginDraw();
-        const auto book_scale = D2D1::Matrix3x2F::Scale(cw / kBookW, ch / kBookH);
-        rt->SetTransform(book_scale);
-        rt->Clear(D2D1::ColorF(0x18130E, 1.0f));
-
-        int show_left = curl.active ? curl.pair : spread;
-        int show_right = curl.active ? (curl.pair + 1) : spread;
+        UploadVisiblePageBitmaps();
+        const auto raster = ClientRaster(hwnd);
+        const bool turning = curl.active && (curl.dragging || curl.animating || curl.riffle_active);
+        int current = turning ? curl.pair : spread;
+        int next = turning ? curl.pair + 1 : -1;
         if (curl.riffle_active) {
             const int spreads[] = {curl.riffle_forward ? curl.riffle_from : curl.riffle_to,
                 4, 5, 2, 6, curl.riffle_forward ? curl.riffle_to : curl.riffle_from};
             const int step = std::clamp(curl.riffle_step, 0, curl.riffle_total - 1);
             const int k = curl.riffle_forward ? step : curl.riffle_total - 1 - step;
-            show_left = spreads[k * 5 / curl.riffle_total];
-            show_right = spreads[(k + 1) * 5 / curl.riffle_total];
+            current = spreads[k * 5 / curl.riffle_total];
+            next = spreads[(k + 1) * 5 / curl.riffle_total];
+        }
+        if (spread == 1 && !curl.active && glyph_check_due) {
+            StartGlyphCheck(false);
+        }
+        if (current == 1 || next == 1) {
+            EnsureEditControlsCreated();
+            PrepareIdleEditor(edit_glyph, kGlyphBox, 19.5f);
+            PrepareIdleEditor(edit_ini, kIniBox, 16.5f);
+        }
+        ComPtr<ID2D1Bitmap> p0_r_bmp, p1_l_bmp, p1_r_bmp, p3_l_bmp, p3_r_bmp;
+        HRESULT hr = S_OK;
+        const auto prepare = [&](int index, bool right, auto& target, bool& dirty, auto& bitmap, auto draw) {
+            if (SUCCEEDED(hr) && (index == current || index == next)) {
+                hr = PreparePageBitmap(raster, right, target, dirty, bitmap, draw);
+            }
+        };
+        prepare(0, true, page_p0_right_rt, dirty_p0_right, p0_r_bmp, [&](auto* t) { DrawPage0RightContent(t); });
+        prepare(1, false, page_p1_left_rt, dirty_p1_left, p1_l_bmp, [&](auto* t) { DrawPage1LeftContent(t); });
+        prepare(1, true, page_p1_right_rt, dirty_p1_right, p1_r_bmp,
+                [&](auto* t) { DrawPage1RightContent(t, raster.Spine()); });
+        prepare(3, false, page_p3_left_rt, dirty_p3_left, p3_l_bmp, [&](auto* t) { DrawPage3LeftContent(t); });
+        prepare(3, true, page_p3_right_rt, dirty_p3_right, p3_r_bmp, [&](auto* t) { DrawPage3RightContent(t); });
+        if (SUCCEEDED(hr)) hr = EnsureFrameTarget(raster.pixels);
+        if (FAILED(hr)) {
+            if (hr == D2DERR_RECREATE_TARGET) ReleaseDeviceResources();
+            return;
         }
 
         auto left_page = [&](int index) -> ID2D1Bitmap* {
@@ -2852,59 +3531,51 @@ struct SpellbookApp {
             return bmp_leaf_right.Get();
         };
 
-        // 1. Base Outer Covers
-        if (auto* left_cov = (show_left == 0 ? bmp_sp1_left.Get() : bmp_sp2_left.Get())) {
-            rt->DrawBitmap(left_cov, D2D1::RectF(0.0f, 0.0f, kPageW, kPageH));
-        }
-        if (bmp_sp2_right) {
-            rt->DrawBitmap(bmp_sp2_right.Get(), D2D1::RectF(kSpineX, 0.0f, kBookW, kPageH));
-        }
-
-        // 2. Base Left Page Content
-        if (show_left == 0) {
-            if (p0_l_bmp) rt->DrawBitmap(p0_l_bmp.Get(), D2D1::RectF(0.0f, 0.0f, kPageW, kPageH));
-            else DrawPage0LeftContent(rt.Get());
-        } else if (!curl.active && spread == 1) {
-            DrawPage1LeftContent(rt.Get());
-        } else if (!curl.active && spread == 3) {
-            DrawPage3LeftContent(rt.Get());
-        } else if (auto* sheet = left_page(show_left)) {
-            rt->DrawBitmap(sheet, D2D1::RectF(0.0f, 0.0f, kPageW, kPageH));
-        } else if (bmp_leaf_right) {
-            rt->SetTransform(D2D1::Matrix3x2F::Scale(-1.0f, 1.0f) * D2D1::Matrix3x2F::Translation(kPageW, 0.0f) * book_scale);
-            rt->DrawBitmap(bmp_leaf_right.Get(), D2D1::RectF(0.0f, 0.0f, kPageW, kPageH));
-            rt->SetTransform(book_scale);
-        }
-
-        // 3. Base Right Page Content
-        if (!curl.active && spread != 2) {
-            rt->SetTransform(D2D1::Matrix3x2F::Translation(kSpineX, 0.0f) * book_scale);
-            if (spread == 0) DrawPage0RightContent(rt.Get());
-            if (spread == 1) DrawPage1RightContent(rt.Get(), false);
-            if (spread == 3) DrawPage3RightContent(rt.Get());
-            rt->SetTransform(book_scale);
-        } else if (auto* sheet = right_page(show_right)) {
-            rt->DrawBitmap(sheet, D2D1::RectF(kSpineX, 0.0f, kSpineX + kPageW, kPageH));
-        }
-        if (spread == 1 && !curl.active) {
-            // Draw the GDI snapshot at the child window's exact physical coordinates.
-            rt->SetTransform(D2D1::Matrix3x2F::Identity());
-            for (const auto* surface : {&glyph_surface, &ini_surface}) {
-                const auto& r = surface->pixels;
-                if (surface->snapshot) rt->DrawBitmap(surface->snapshot.Get(), D2D1::RectF(
-                    static_cast<float>(r.left), static_cast<float>(r.top), static_cast<float>(r.right), static_cast<float>(r.bottom)));
+        auto* target = frame_rt.Get();
+        const auto identity = D2D1::Matrix3x2F::Identity();
+        const auto curl_transform = raster.CurlTransform();
+        target->BeginDraw();
+        target->SetTransform(identity);
+        target->Clear(D2D1::ColorF(0x18130E));
+        const auto draw_flat_page = [&](bool right, ID2D1Bitmap* sheet, ID2D1Bitmap* cover) {
+            const auto bounds = raster.PageBounds(right);
+            if (!sheet || sheet->GetPixelFormat().alphaMode != D2D1_ALPHA_MODE_IGNORE) {
+                if (auto* paper = SolidBrush(target, D2D1::ColorF(right ? 0xDCCDB3 : 0xC1A782))) {
+                    target->FillRectangle(bounds, paper);
+                }
+                if (cover) target->DrawBitmap(cover, bounds);
             }
-            rt->SetTransform(book_scale);
-        }
+            if (sheet) {
+                const auto source = sheet->GetPixelSize();
+                const auto dest = raster.PagePixels(right);
+                const auto sampling = source.width == dest.width && source.height == dest.height
+                    ? D2D1_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR : D2D1_BITMAP_INTERPOLATION_MODE_LINEAR;
+                target->DrawBitmap(sheet, bounds, 1.0f, sampling);
+            }
+        };
 
-        // 4. Conical Soft-Paper Curl Layer (if active)
+        auto* left = left_page(current);
+        draw_flat_page(false, left, current == 0 ? bmp_sp1_left.Get() : bmp_sp2_left.Get());
+        if (current == 0) {
+            target->PushAxisAlignedClip(raster.PageBounds(false), D2D1_ANTIALIAS_MODE_ALIASED);
+            target->SetTransform(raster.PageTransform(false));
+            DrawPage0LeftContent(target);
+            target->SetTransform(identity);
+            target->PopAxisAlignedClip();
+        } else if (!left && bmp_leaf_right) {
+            target->SetTransform(D2D1::Matrix3x2F::Scale(-1.0f, 1.0f) *
+                D2D1::Matrix3x2F::Translation(kPageW, 0.0f) * raster.PageTransform(false));
+            target->DrawBitmap(bmp_leaf_right.Get(), D2D1::RectF(0.0f, 0.0f, kPageW, kPageH));
+            target->SetTransform(identity);
+        }
+        draw_flat_page(true, right_page(current), bmp_sp2_right.Get());
+
+        // Hover bends the corner of the current sheet. Only a real turn uses the next spread.
+        target->SetTransform(curl_transform);
         if (curl.active) {
-            const int front = curl.riffle_active ? show_left : curl.pair;
-            const int back = curl.riffle_active ? show_right : curl.pair + 1;
-            auto* front_bmp = right_page(front);
-            auto* back_bmp = left_page(back);
-            DrawConicalCurlOverlay(rt.Get(), front_bmp ? front_bmp : bmp_leaf_right.Get(),
-                                   back_bmp ? back_bmp : bmp_leaf_right.Get(), !back_bmp);
+            auto* back = turning ? left_page(next) : nullptr;
+            DrawConicalCurlOverlay(target, raster.PagePixels(true), turning ? right_page(next) : bmp_leaf_right.Get(),
+                                   back ? back : bmp_leaf_right.Get(), !back);
         }
 
         // 5. Discreet Top-Right Window Buttons (top: 2.0%, right: 2.2% — zero content overlap)
@@ -2920,23 +3591,23 @@ struct SpellbookApp {
                                         : D2D1::ColorF(0x302416, 0.72f * opacity));
             const auto disc = D2D1::Ellipse(D2D1::Point2F(cx, cy), r - 1.0f, r - 1.0f);
             if (wax && seal) {
-                rt->DrawBitmap(seal, rct);
+                target->DrawBitmap(seal, rct);
             } else {
-                auto* bg = SolidBrush(rt.Get(), disc_col);
-                if (bg) rt->FillEllipse(disc, bg);
+                auto* bg = SolidBrush(target, disc_col);
+                if (bg) target->FillEllipse(disc, bg);
                 if (!wax && bmp_brass_ring) {
-                    rt->DrawBitmap(bmp_brass_ring.Get(), rct, opacity);
+                    target->DrawBitmap(bmp_brass_ring.Get(), rct, opacity);
                 } else if (!wax && bg) {
                     bg->SetColor(D2D1::ColorF(0xA78150, opacity));
-                    rt->DrawEllipse(disc, bg, 1.5f);
+                    target->DrawEllipse(disc, bg, 1.5f);
                 }
             }
-            if (auto* fg = SolidBrush(rt.Get(), D2D1::ColorF(0xFAF3E2, opacity))) {
+            if (auto* fg = SolidBrush(target, D2D1::ColorF(0xFAF3E2, opacity))) {
                 if (is_close) {
-                    rt->DrawLine(D2D1::Point2F(cx - 5.5f, cy - 5.5f), D2D1::Point2F(cx + 5.5f, cy + 5.5f), fg, 2.2f);
-                    rt->DrawLine(D2D1::Point2F(cx + 5.5f, cy - 5.5f), D2D1::Point2F(cx - 5.5f, cy + 5.5f), fg, 2.2f);
+                    target->DrawLine(D2D1::Point2F(cx - 5.5f, cy - 5.5f), D2D1::Point2F(cx + 5.5f, cy + 5.5f), fg, 2.2f);
+                    target->DrawLine(D2D1::Point2F(cx + 5.5f, cy - 5.5f), D2D1::Point2F(cx - 5.5f, cy + 5.5f), fg, 2.2f);
                 } else {
-                    rt->DrawLine(D2D1::Point2F(cx - 6.0f, cy), D2D1::Point2F(cx + 6.0f, cy), fg, 2.2f);
+                    target->DrawLine(D2D1::Point2F(cx - 6.0f, cy), D2D1::Point2F(cx + 6.0f, cy), fg, 2.2f);
                 }
             }
         };
@@ -2950,48 +3621,83 @@ struct SpellbookApp {
             const float th = 56.0f;
             const auto tr = D2D1::RectF((kBookW - tw) * 0.5f, kBookH * 0.915f - th * 0.5f,
                                         (kBookW + tw) * 0.5f, kBookH * 0.915f + th * 0.5f);
-            DrawTornPaperScrap(rt.Get(), tr);
+            DrawTornPaperScrap(target, tr);
             auto fmt_t = MakeFormat(false, 21.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
-            DrawTextLine(rt.Get(), toast_text, fmt_t.Get(), tr, kColInk);
+            DrawTextLine(target, toast_text, fmt_t.Get(), tr, kColInk);
         }
 
         // 7. Drag-and-Drop Torn-Linen Overlay
         if (drop_hover) {
             ComPtr<ID2D1SolidColorBrush> scrim;
-            rt->CreateSolidColorBrush(D2D1::ColorF(0x18120C, 0.38f), &scrim);
-            if (scrim) rt->FillRectangle(D2D1::RectF(0, 0, kBookW, kBookH), scrim.Get());
+            target->CreateSolidColorBrush(D2D1::ColorF(0x18120C, 0.38f), &scrim);
+            if (scrim) target->FillRectangle(D2D1::RectF(0, 0, kBookW, kBookH), scrim.Get());
             const auto card = D2D1::RectF(kBookW * 0.5f - 230.0f, kBookH * 0.5f - 68.0f,
                                           kBookW * 0.5f + 230.0f, kBookH * 0.5f + 68.0f);
-            DrawTornPaperScrap(rt.Get(), card);
+            DrawTornPaperScrap(target, card);
             auto fmt_d = MakeFormat(false, 31.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
-            DrawTextLine(rt.Get(), L"松开导入汉化包", fmt_d.Get(), card, kColCrimson);
+            DrawTextLine(target, L"松开导入汉化包", fmt_d.Get(), card, kColCrimson);
+        }
+
+        hr = target->EndDraw();
+        if (FAILED(hr)) {
+            if (hr == D2DERR_RECREATE_TARGET) ReleaseDeviceResources();
+            else ReleaseFrameTargets();
+            return;
         }
 
         if (copy_to_dc) {
             ComPtr<ID2D1GdiInteropRenderTarget> gdi;
-            if (SUCCEEDED(rt.As(&gdi))) {
-                HDC src_dc = nullptr;
-                if (SUCCEEDED(gdi->GetDC(D2D1_DC_INITIALIZE_MODE_COPY, &src_dc))) {
-                    BitBlt(copy_to_dc, 0, 0, static_cast<int>(cw), static_cast<int>(ch), src_dc, 0, 0, SRCCOPY);
-                    gdi->ReleaseDC(nullptr);
-                }
+            if (FAILED(frame_rt.As(&gdi))) return;
+            target->BeginDraw();
+            target->SetTransform(identity);
+            HDC source = nullptr;
+            if (SUCCEEDED(gdi->GetDC(D2D1_DC_INITIALIZE_MODE_COPY, &source))) {
+                BitBlt(copy_to_dc, 0, 0, static_cast<int>(raster.pixels.width),
+                       static_cast<int>(raster.pixels.height), source, 0, 0, SRCCOPY);
+                const RECT unchanged{};
+                gdi->ReleaseDC(&unchanged);
             }
+            hr = target->EndDraw();
+            if (hr == D2DERR_RECREATE_TARGET) ReleaseDeviceResources();
+            else if (FAILED(hr)) ReleaseFrameTargets();
+            if (FAILED(hr)) RequestRepaint();
+            return;
         }
 
-        if (rt->EndDraw() == D2DERR_RECREATE_TARGET) {
-            ReleaseDeviceResources();
+        ComPtr<ID2D1Bitmap> completed_frame;
+        hr = frame_rt->GetBitmap(&completed_frame);
+        if (SUCCEEDED(hr)) {
+            const auto bounds = D2D1::RectF(0.0f, 0.0f, static_cast<float>(raster.pixels.width),
+                                          static_cast<float>(raster.pixels.height));
+            rt->BeginDraw();
+            rt->SetTransform(identity);
+            rt->DrawBitmap(completed_frame.Get(), bounds, 1.0f, D2D1_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR);
+            hr = rt->EndDraw();
         }
+        if (FAILED(hr)) {
+            if (hr == D2DERR_RECREATE_TARGET) ReleaseDeviceResources();
+            else ReleaseFrameTargets();
+            return;
+        }
+        paint_retry = false;
+        if (IsWindowVisible(hwnd)) QueuePageAssets();
     }
 
     // -------------------------------------------------------------------------
     // Precision Hit-Testing in Book Coordinates (1365 x 1024)
     // -------------------------------------------------------------------------
     Vec2 ClientToBook(int mx, int my) const noexcept {
-        RECT rc{};
-        GetClientRect(hwnd, &rc);
-        const float cw = static_cast<float>(std::max<LONG>(1, rc.right - rc.left));
-        const float ch = static_cast<float>(std::max<LONG>(1, rc.bottom - rc.top));
-        return {static_cast<float>(mx) * kBookW / cw, static_cast<float>(my) * kBookH / ch};
+        const auto raster = ClientRaster(hwnd);
+        const float spine = static_cast<float>(raster.Spine());
+        const float x = mx < spine ? mx * kSpineX / spine
+            : kSpineX + (mx - spine) * (kBookW - kSpineX) / raster.PagePixels(true).width;
+        return {x, my * kBookH / raster.pixels.height};
+    }
+
+    bool HasCustomFontBindings() const noexcept {
+        const auto assigned = [](const auto& value) { return !value.empty(); };
+        return std::ranges::any_of(font_bindings, assigned) ||
+               std::ranges::any_of(saved_settings.vector_font_bindings, assigned);
     }
 
     HitId HitTest(float bx, float by) const noexcept {
@@ -3002,31 +3708,38 @@ struct SpellbookApp {
 
         if (spread == 3) {
             const float rx = bx - kSpineX;
-            if (IsBuildingFonts()) {
-                return !cancel_font_build.load() && kFontStatusAction.contains(rx, by) ? HitId::font_cancel : HitId::none;
+            if (FontPickerOpen()) {
+                if (font_faces.empty() && kFontSearch.contains(rx, by)) return HitId::font_search;
+                if (font_faces.empty() && kFontChinese.contains(rx, by)) return HitId::font_filter;
+                if (MaxFontScroll() && kFontScroll.contains(rx, by)) return HitId::font_scroll;
+                if (kFontList.contains(rx, by) && by < kFontList.b && rx < kFontScroll.l && FontCandidateAt(by) >= 0) {
+                    return HitId::font_candidate;
+                }
+                if (FontFaceActionAvailable() && kFontFaces.contains(rx, by)) return HitId::font_faces;
+                if (kFontBrowse.contains(rx, by)) return HitId::font_browse;
+                if (kFontCancel.contains(rx, by)) return HitId::font_cancel;
+                if (font_selected >= 0 && kFontConfirm.contains(rx, by)) return HitId::font_confirm;
+                return HitId::none;
             }
             if (kFontBack.contains(bx, by) || (bx <= kBookW * 0.09f && by >= kBookH * 0.12f && by <= kBookH * 0.92f)) {
                 return HitId::font_back;
             }
-            const bool assigned = std::any_of(custom_fonts.sources.begin(), custom_fonts.sources.end(),
-                                              [](const auto& file) { return !file.empty(); });
             if (kFontPresets[0].contains(bx, by)) return HitId::font_preset_body;
             if (kFontPresets[1].contains(bx, by)) return HitId::font_preset_ui;
             if (kFontPresets[2].contains(bx, by)) return HitId::font_preset_choices;
             if (kFontPresets[3].contains(bx, by)) return HitId::font_preset_all;
-            if (assigned && kFontPresets[4].contains(bx, by)) return HitId::font_clear_all;
+            if (HasCustomFontBindings() && kFontClearAll.contains(bx, by)) return HitId::font_clear_all;
             if (bx >= kFontLeft && bx <= kFontRight) {
                 if (const auto row = FontRowAt(by)) {
                     const auto i = *row;
-                    if (bx >= kFontClearX) return custom_fonts.sources[i].empty() ? HitId::font_row : HitId::font_clear;
+                    if (bx >= kFontClearX) return font_bindings[i].empty() ? HitId::font_row : HitId::font_clear;
                     if (bx >= kFontChooseX) return HitId::font_pick;
                     return HitId::font_row;
                 }
             }
-            if (kFontSdf.contains(rx, by)) return HitId::font_sdf;
-            if (kFontBitmap.contains(rx, by)) return HitId::font_bitmap;
-            if (assigned && kFontBuild.contains(rx, by)) return HitId::font_start;
-            if (!font_build_error.empty() && kFontStatusAction.contains(rx, by)) return HitId::font_copy_error;
+            if (font_bindings != saved_settings.vector_font_bindings && kFontApply.contains(rx, by)) {
+                return HitId::font_apply;
+            }
             return HitId::none;
         }
 
@@ -3182,6 +3895,13 @@ struct SpellbookApp {
     // -------------------------------------------------------------------------
     void HandleMouseMove(int mx, int my) {
         const Vec2 b = ClientToBook(mx, my);
+        if (font_scroll_grab) {
+            const auto thumb = FontScrollThumb();
+            const float travel = kFontScroll.b - kFontScroll.t - (thumb.b - thumb.t);
+            if (travel > 0.0f) ScrollFontPicker(static_cast<int>(std::lround(
+                (b.y - *font_scroll_grab - kFontScroll.t) * MaxFontScroll() / travel)));
+            return;
+        }
         if (active_slider_body || active_slider_map) {
             UpdateSliderFromBookX(b.x);
             return;
@@ -3196,16 +3916,19 @@ struct SpellbookApp {
         }
 
         const HitId hit = HitTest(b.x, b.y);
-        if (hit == HitId::font_row || hit == HitId::font_pick || hit == HitId::font_clear) {
-            if (const auto row = FontRowAt(b.y); row && *row != custom_fonts.focus) {
-                custom_fonts.focus = *row;
-                RefreshFontPreview();
+        if (FontPickerOpen()) {
+            const int row = hit == HitId::font_candidate ? FontCandidateAt(b.y) : -1;
+            if (hit != hover_hit || row != font_hover_row) {
+                hover_hit = hit;
+                font_hover_row = row;
+                RepaintFontPicker();
             }
+            return;
         }
         if (hit != hover_hit) {
             const HitId prev = hover_hit;
             hover_hit = hit;
-            if (spread == 3) dirty_p3 = true;
+            if (spread == 3) dirty_p3_left = dirty_p3_right = true;
             if (prev == HitId::p0_choice || hit == HitId::p0_choice ||
                 prev == HitId::p0_revert || hit == HitId::p0_revert ||
                 prev == HitId::p0_save || hit == HitId::p0_save) {
@@ -3248,6 +3971,25 @@ struct SpellbookApp {
     void HandleLButtonDown(int mx, int my) {
         const Vec2 b = ClientToBook(mx, my);
         const HitId hit = HitTest(b.x, b.y);
+        if (FontPickerOpen() && hit != HitId::win_close && hit != HitId::win_min) {
+            if (hit == HitId::font_candidate) {
+                font_key_focus = HitId::font_candidate;
+                SetFocus(hwnd);
+                SelectFontCandidate(FontCandidateAt(b.y));
+            } else if (hit == HitId::font_scroll) {
+                const auto thumb = FontScrollThumb();
+                if (b.y >= thumb.t && b.y <= thumb.b) {
+                    font_scroll_grab = b.y - thumb.t;
+                    SetCapture(hwnd);
+                    RepaintFontPicker();
+                } else {
+                    ScrollFontPicker(font_scroll + (b.y < thumb.t ? -kFontVisibleRows : kFontVisibleRows));
+                }
+            } else {
+                ActivateFontPickerControl(hit);
+            }
+            return;
+        }
         if (hit != HitId::p1_glyph_box && hit != HitId::p1_ini_box) {
             HideAllEdits();
         }
@@ -3433,51 +4175,34 @@ struct SpellbookApp {
         case HitId::font_preset_body:
         case HitId::font_preset_ui:
         case HitId::font_preset_choices:
-        case HitId::font_preset_all: {
-            fs::path file;
-            if (PickCustomFontFile(hwnd, file)) {
-                const int preset = hit == HitId::font_preset_body ? 0
-                                 : hit == HitId::font_preset_ui ? 1
-                                 : hit == HitId::font_preset_choices ? 2 : 3;
-                custom_fonts.FillPreset(preset, file);
-                custom_fonts.focus = preset == 1 ? 4 : preset == 2 ? 3 : 0;
-                RefreshFontPreview();
-            }
+        case HitId::font_preset_all:
+            OpenFontPicker(hit, hit == HitId::font_preset_ui ? 4 : hit == HitId::font_preset_choices ? 3 : 0);
             break;
-        }
         case HitId::font_clear_all:
-            custom_fonts.sources = {};
+            font_bindings = {};
+            font_status.clear();
             RefreshFontPreview();
+            ApplyFontBindings();
             break;
         case HitId::font_row:
         case HitId::font_pick:
         case HitId::font_clear: {
             const auto row = FontRowAt(b.y);
             if (!row) break;
-            custom_fonts.focus = *row;
-            auto& file = custom_fonts.sources[custom_fonts.focus];
-            if (hit == HitId::font_pick) PickCustomFontFile(hwnd, file);
-            if (hit == HitId::font_clear) file.clear();
+            if (hit == HitId::font_pick) {
+                OpenFontPicker(hit, *row);
+                break;
+            }
+            font_focus = *row;
+            if (hit == HitId::font_clear) {
+                font_bindings[font_focus].clear();
+                font_status.clear();
+            }
             RefreshFontPreview();
             break;
         }
-        case HitId::font_sdf:
-        case HitId::font_bitmap:
-            custom_fonts.bitmap = hit == HitId::font_bitmap;
-            dirty_p3 = true;
-            RequestRepaint();
-            break;
-        case HitId::font_start:
-            StartFontBuild();
-            break;
-        case HitId::font_cancel:
-            cancel_font_build.store(true);
-            dirty_p3 = true;
-            RequestRepaint();
-            break;
-        case HitId::font_copy_error:
-            CopyTextToClipboard(hwnd, font_build_error);
-            ShowToast(L"已复制构建详情");
+        case HitId::font_apply:
+            ApplyFontBindings();
             break;
         case HitId::p1_open_log: {
             const fs::path log_p = fs::path(paths.directory) / L"SorceryFontHook\\SorceryFontHook.log";
@@ -3527,6 +4252,13 @@ struct SpellbookApp {
     void HandleLButtonDblClk(int mx, int my) {
         const Vec2 b = ClientToBook(mx, my);
         const HitId hit = HitTest(b.x, b.y);
+        if (FontPickerOpen()) {
+            if (hit == HitId::font_candidate) {
+                SelectFontCandidate(FontCandidateAt(b.y));
+                ConfirmFontPicker(FontPickerBinding());
+            }
+            return;
+        }
         if (hit == HitId::p0_slider_body || hit == HitId::p0_slider_map) {
             ManagerSettings defs;
             std::wstring err;
@@ -3540,6 +4272,12 @@ struct SpellbookApp {
     }
 
     void HandleLButtonUp() {
+        if (font_scroll_grab) {
+            font_scroll_grab.reset();
+            ReleaseCapture();
+            RepaintFontPicker();
+            return;
+        }
         if (active_slider_body || active_slider_map) {
             active_slider_body = false;
             active_slider_map = false;
@@ -3564,6 +4302,10 @@ struct SpellbookApp {
     }
 
     void HandleMouseWheel(short delta) {
+        if (FontPickerOpen()) {
+            HandleFontPickerWheel(delta);
+            return;
+        }
         if (!CanFlip() || curl.animating) return;
         if (spread == 3) {
             if (delta > 0) FlipFontSpread(false);
@@ -3613,7 +4355,6 @@ struct SpellbookApp {
         }
         case WM_DESTROY:
             app->shutting_down.store(true);
-            app->StopFontWorker();
             app->StopLocaleWorker();
             KillTimer(hwnd, kTimerTick);
             if (app->drop_target) {
@@ -3632,34 +4373,30 @@ struct SpellbookApp {
             const auto& r = *reinterpret_cast<const RECT*>(lp);
             const int width = std::min<int>(r.right - r.left, std::lround((r.bottom - r.top) * kBookW / kBookH));
             app->RefreshTextRenderingParams();
-            for (auto* surface : {&app->glyph_surface, &app->ini_surface}) {
+            for (auto* surface : {&app->glyph_surface, &app->ini_surface, &app->font_search_surface}) {
                 surface->font_height = 0;
                 surface->snapshot.Reset();
                 if (surface->paper) DeleteObject(surface->paper);
                 surface->paper = nullptr;
             }
-            if (app->rt) {
-                for (auto* page : {app->page_p0_left_rt.Get(), app->page_p0_right_rt.Get(), app->page_p1_left_rt.Get(), app->page_p1_right_rt.Get(),
-                                   app->page_p3_left_rt.Get(), app->page_p3_right_rt.Get()})
-                    if (page) page->SetTextRenderingParams(app->text_params_grayscale.Get());
-            }
             SetWindowPos(hwnd, nullptr, r.left, r.top, width, std::lround(width * kBookH / kBookW),
                          SWP_NOZORDER | SWP_NOACTIVATE);
+            app->ShowFontSearch(false);
             app->MarkPagesDirty();
             app->RequestRepaint();
             return 0;
         }
         case WM_SIZE:
             if (app->rt && wp != SIZE_MINIMIZED) {
-                const UINT w = std::max<UINT>(1, LOWORD(lp));
-                const UINT h = std::max<UINT>(1, HIWORD(lp));
+                const auto size = ClientRaster(hwnd).pixels;
                 const auto old = app->rt->GetPixelSize();
-                if (old.width != w || old.height != h) {
-                    if (SUCCEEDED(app->rt->Resize(D2D1::SizeU(w, h)))) app->RecreatePageTargets(w, h);
+                if (old.width != size.width || old.height != size.height) {
+                    if (SUCCEEDED(app->rt->Resize(size))) app->ReleaseFrameTargets();
                     else app->ReleaseDeviceResources();
                 }
             }
             app->dirty_p1_right = true;
+            if (wp != SIZE_MINIMIZED) app->ShowFontSearch(false);
             app->RequestRepaint();
             return 0;
         case WM_PAINT: {
@@ -3671,12 +4408,17 @@ struct SpellbookApp {
         }
         case WM_PRINT:
         case WM_PRINTCLIENT:
-            app->PaintFrame(reinterpret_cast<HDC>(wp));
+            if (wp) app->PaintFrame(reinterpret_cast<HDC>(wp));
             return 0;
         case WM_TIMER:
             if (wp == kTimerTick) {
                 const std::uint64_t now = GetTickCount64();
-                bool need_paint = false;
+                bool need_paint = app->paint_retry && !IsIconic(hwnd);
+                if (app->font_picker_transition_until_ms) {
+                    if (now >= app->font_picker_transition_until_ms) app->font_picker_transition_until_ms = 0;
+                    app->dirty_p3_right = true;
+                    need_paint = true;
+                }
                 if (app->mode == AppMode::busy) {
                     if (app->locale_worker.joinable()) {
                         app->busy_progress = app->locale_download_progress.load();
@@ -3699,6 +4441,7 @@ struct SpellbookApp {
             return 0;
         }
         case WM_MOUSELEAVE:
+            app->font_hover_row = -1;
             if (app->curl.hover_peel && !app->curl.dragging && !app->curl.animating) {
                 app->curl.hover_peel = false;
                 app->curl.target_ax = kLeafX1;
@@ -3713,7 +4456,8 @@ struct SpellbookApp {
         case WM_SETCURSOR:
             if (LOWORD(lp) == HTCLIENT) {
                 LPCWSTR cur = MAKEINTRESOURCEW(32512);  // IDC_ARROW
-                if (app->hover_hit == HitId::p1_glyph_box || app->hover_hit == HitId::p1_ini_box) {
+                if (app->hover_hit == HitId::p1_glyph_box || app->hover_hit == HitId::p1_ini_box ||
+                    app->hover_hit == HitId::font_search) {
                     cur = MAKEINTRESOURCEW(32513);      // IDC_IBEAM
                 } else if (app->hover_hit != HitId::none && app->hover_hit != HitId::p1_emphasis_preview) {
                     cur = MAKEINTRESOURCEW(32649);      // IDC_HAND
@@ -3732,6 +4476,10 @@ struct SpellbookApp {
             app->HandleLButtonUp();
             return 0;
         case WM_CAPTURECHANGED:
+            if (app->font_scroll_grab) {
+                app->font_scroll_grab.reset();
+                app->RepaintFontPicker();
+            }
             if (app->active_slider_body || app->active_slider_map) {
                 app->SyncIniTextFromDraft();
                 app->MarkPagesDirty();
@@ -3750,6 +4498,10 @@ struct SpellbookApp {
             app->HandleMouseWheel(GET_WHEEL_DELTA_WPARAM(wp));
             return 0;
         case WM_KEYDOWN:
+            if (app->FontPickerOpen()) {
+                if (app->HandleFontPickerKey(wp, false)) return 0;
+                break;
+            }
             if (app->curl.riffle_active) return 0;
             if (app->spread == 3) {
                 if (wp == VK_LEFT || wp == VK_ESCAPE) app->FlipFontSpread(false);
@@ -3801,41 +4553,19 @@ struct SpellbookApp {
                 } else if (code == EN_KILLFOCUS) {
                     app->HideIniEdit();
                 }
+            } else if (id == kEditFontSearchId && app->FontPickerOpen() && app->font_faces.empty()) {
+                if (code == EN_CHANGE) app->FilterFontPicker();
+                if (code == EN_UPDATE) InvalidateRect(app->edit_font_search, nullptr, TRUE);
+                if (code == EN_SETFOCUS || code == EN_KILLFOCUS) app->RepaintFontPicker();
             }
             return 0;
         }
         case kMsgAssetsReady: {
-            if (app->asset_worker.joinable()) app->asset_worker.join();
-            {
-                std::lock_guard<std::mutex> lock(app->worker_mu);
-                app->obb = std::move(app->pending_obb);
-                app->page_mon_uninst = std::move(app->pending_mon_uninst);
-                app->page_mon_gal_l = std::move(app->pending_mon_gal_l);
-                app->page_mon_gal_r = std::move(app->pending_mon_gal_r);
-                app->mon_uninst_idx = app->pending_mon_uninst_idx;
-                app->mon_gal_left_idx = app->pending_mon_gal_l_idx;
-                app->mon_gal_right_idx = app->pending_mon_gal_r_idx;
-            }
-            app->obb_assets_ready = true;
-            app->UploadObbBitmaps();
-            if (app->mode != AppMode::installed) app->PrefetchMonster(0);
-            app->PrefetchMonster(1);
-            app->PrefetchMonster(2);
-            app->MarkPagesDirty();
-            app->RequestRepaint();
+            app->ApplyPageAssets(static_cast<AssetPage>(wp));
             return 0;
         }
         case kMsgMonsterReady:
             if (wp < app->monster_prefetch.size()) app->CompleteMonsterPrefetch(static_cast<int>(wp));
-            return 0;
-        case kMsgFontPreviewReady:
-            if (app->font_preview_worker.joinable()) app->font_preview_worker.join();
-            {
-                std::lock_guard lock(app->worker_mu);
-                if (app->font_previews.size() == 9) app->font_previews.erase(app->font_previews.begin());
-                app->font_previews.push_back(std::move(app->pending_font_preview));
-            }
-            app->RefreshFontPreview();
             return 0;
         case kMsgStage: {
             std::lock_guard<std::mutex> lock(app->worker_mu);
@@ -3846,12 +4576,6 @@ struct SpellbookApp {
             app->RequestRepaint();
             return 0;
         }
-        case kMsgInspectionDone:
-            if (app->inspection_worker.joinable()) app->inspection_worker.join();
-            app->ApplyInstallMode(static_cast<AppMode>(wp));
-            if (app->mode != AppMode::uninstalled && app->mode != AppMode::error) app->StartGlyphCheck(false);
-            app->RequestRepaint();
-            return 0;
         case kMsgOpDone: {
             if (app->op_worker.joinable()) app->op_worker.join();
             bool ok = false;
@@ -3900,35 +4624,11 @@ struct SpellbookApp {
                 app->glyph_full_report = std::move(app->pending_glyph_report);
             }
             app->glyph_summary = FormatConciseGlyphSummary(app->glyph_full_report);
-            if (std::exchange(app->refresh_glyph_after_scan, false)) app->StartGlyphCheck(false);
+            if (std::exchange(app->refresh_glyph_after_scan, false)) app->glyph_check_due = true;
             app->dirty_p1_right = true;
             app->RequestRepaint();
             return 0;
         }
-        case kMsgFontProgress: {
-            if (!app->IsBuildingFonts()) return 0;
-            std::lock_guard lock(app->worker_mu);
-            app->font_build_progress = std::clamp(app->pending_font_progress, 0, 100);
-            app->font_build_status = app->pending_font_status;
-            app->dirty_p3 = true;
-            app->RequestRepaint();
-            return 0;
-        }
-        case kMsgFontDone:
-            if (app->font_worker.joinable()) app->font_worker.join();
-            if (app->pending_font_ok) {
-                app->font_build_status = std::format(L"已部署 {} 套字体，下次启动游戏生效", app->pending_font_deployed);
-                if (app->glyph_worker.joinable()) app->refresh_glyph_after_scan = true;
-                else app->StartGlyphCheck(false);
-            } else if (!app->pending_font_exception && app->pending_font_error == L"操作已取消") {
-                app->font_build_status = L"已取消构建";
-            } else {
-                app->SetFontBuildFailure(L"字体构建失败", std::move(app->pending_font_error),
-                                         std::exchange(app->pending_font_exception, {}));
-            }
-            app->dirty_p3 = true;
-            app->RequestRepaint();
-            return 0;
         case kMsgImportDone: {
             if (app->import_worker.joinable()) app->import_worker.join();
             app->RemoveLocaleUpdateZip();
@@ -4081,11 +4781,11 @@ int RunManager(const EntryPaths& paths, EntryRole role, ManagerOperation operati
     int exit_code = 0;
     {
         SpellbookApp app(paths, role, operation);
-        if (!app.InitStaticAssetsAndFactories()) {
+        if (!app.InitFactories()) {
             OleUninitialize();
-            return ReportLauncherError(2, L"无法加载汉化管理器图形资源。", L"Direct2D / WIC 资源初始化失败。");
+            return ReportLauncherError(2, L"无法加载汉化管理器图形资源。", L"Direct2D / DirectWrite 资源初始化失败。");
         }
-        app.LoadSettingsFromDisk();
+        app.PrepareHomeAssets();
 
         const HINSTANCE inst = GetModuleHandleW(nullptr);
         WNDCLASSEXW wc{sizeof(wc)};
@@ -4135,10 +4835,9 @@ int RunManager(const EntryPaths& paths, EntryRole role, ManagerOperation operati
             SetWindowPos(hwnd, nullptr, rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top,
                          SWP_NOZORDER | SWP_NOACTIVATE);
         }
+        app.EnsureDeviceResources();
         ShowWindow(hwnd, SW_SHOW);
         UpdateWindow(hwnd);
-        app.StartInstallInspection();
-        app.StartAsyncAssetLoad();
 
         MSG msg{};
         while (msg.message != WM_QUIT) {
@@ -4153,11 +4852,14 @@ int RunManager(const EntryPaths& paths, EntryRole role, ManagerOperation operati
                 TranslateMessage(&msg);
                 DispatchMessageW(&msg);
             }
-            if (msg.message == WM_QUIT || !app.curl.NeedsContinuousAnimation()) continue;
+            if (msg.message == WM_QUIT || IsIconic(hwnd)) continue;
+            if (!app.curl.NeedsContinuousAnimation()) {
+                app.RequestRepaint();
+                continue;
+            }
             app.curl.TickFine(MonotonicNowMs(), app.reduced_motion, app.spread);
-            app.PaintFrame();
             ValidateRect(hwnd, nullptr);
-            if (FAILED(DwmFlush())) Sleep(1);
+            app.PaintFrame();
         }
         exit_code = app.exit_code;
         UnregisterClassW(kWindowClass, inst);

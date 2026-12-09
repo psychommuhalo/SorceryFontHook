@@ -19,7 +19,7 @@ from packages.packager.font_converter.profile_config import _load_profile
 from packages.packager.incremental_tasks import developer_workspace_root
 from packages.packager.apply import read_obb_index_bytes
 from packages.packager.release_lock import verify_external_attestation
-from packages.packager.release_verify import LOCALIZATION_FILES, UPDATE_ARCHIVE
+from packages.packager.release_verify import UPDATE_ARCHIVE, _LOCALE_PAK, _VECTOR_FONT_INDEX, _VECTOR_FONT_ROOT
 
 
 def git(root, *args):
@@ -166,16 +166,13 @@ def stage(root, tag, commit):
     shutil.copyfile(package / UPDATE_ARCHIVE, update)
     shutil.copyfile(package / 'SorceryFontHook.attestation.json', evidence)
     verified = verify_external_attestation(archive, package / 'SorceryFontHook/release.lock.json', evidence)
-    fonts = load_font_build_config(root / 'config/font-build.toml')
-    with ZipFile(archive) as player_zip:
-        for profile in fonts.release_profiles:
-            name = _load_profile(root / fonts.profile_root / profile).output_name
-            for extension in ('.font', '.ktx'):
-                player_zip.getinfo(f'SorceryFontHook/mods/fonts/distance/{name}{extension}')
-    with ZipFile(update) as locale_zip:
+    with ZipFile(archive) as player_zip, ZipFile(update) as locale_zip:
+        manifest = json.loads(player_zip.read('SorceryFontHook/' + _VECTOR_FONT_INDEX))
+        sources = [profile['source'] for profile in manifest['profiles'].values()]
+        for binding in sources + manifest['fallbacks']:
+            player_zip.getinfo('SorceryFontHook/' + _VECTOR_FONT_ROOT + binding.removeprefix('file:'))
         locale_zip.getinfo('update.manifest.json')
-        for name in LOCALIZATION_FILES:
-            locale_zip.getinfo(f'localization/{name}')
+        locale_zip.getinfo(_LOCALE_PAK)
     (delivery / 'SHA256SUMS.txt').write_bytes(f'{verified["zip"]["sha256"]}  {archive.name}\n'.encode())
     (delivery / 'version.json').write_text(json.dumps({
         'tag': tag, 'commit': commit, 'zip': archive.name, 'sha256': verified['zip']['sha256'],

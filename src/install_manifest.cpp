@@ -13,6 +13,11 @@
 #include <string_view>
 #include <utility>
 
+namespace sfh::state_reader {
+installer::StateResult read_install_state_with_identity(const std::filesystem::path& root,
+                                                         std::string& file_identity);
+}
+
 namespace {
 using namespace sfh::state_reader;
 using sfh::native_json::JsonValue;
@@ -347,7 +352,8 @@ ManifestResult parse_install_manifest(std::string_view bytes) {
 }
 
 StateResult load_install_state(const std::wstring& backup_root) {
-    return state_reader::read_install_state(backup_root);
+    std::string file_identity;
+    return state_reader::read_install_state_with_identity(backup_root, file_identity);
 }
 
 bool serialize_install_state(const InstallState& state, std::string& bytes,

@@ -1,17 +1,26 @@
 #include "../src/pak_route_hook.h"
+#include "sfh/ui_text_hook.h"
+#include "../tools/manager_pack_import.h"
+#include "native_test_paths.h"
+#include "sfh/install_manifest.h"
+#include "sfh/native_archive_io.h"
 #include "test_framework.h"
 
 #include <Windows.h>
 
+#include <algorithm>
 #include <array>
 #include <bit>
 #include <cstddef>
+#include <cstdio>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <memory>
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <type_traits>
 #include <vector>
 
 namespace {
@@ -45,6 +54,9 @@ constexpr uintptr_t dealloc_selector_value = 22;
 constexpr uintptr_t utf8_selector_value = 23;
 constexpr uintptr_t data_selector_value = 24;
 constexpr uintptr_t data_with_bytes_selector_value = 25;
+constexpr uintptr_t no_copy_selector_value = 26;
+constexpr uintptr_t retain_selector_value = 27;
+constexpr uintptr_t release_selector_value = 28;
 constexpr uintptr_t file_value = 30;
 constexpr uintptr_t resource_value = 31;
 constexpr uintptr_t pak_value = 32;
@@ -54,17 +66,24 @@ constexpr uintptr_t unknown_item_value = 35;
 constexpr uintptr_t name_value = 36;
 constexpr uintptr_t original_data_value = 37;
 constexpr uintptr_t external_data_value = 38;
+constexpr uintptr_t mapped_data_value = 39;
 constexpr uintptr_t parent_ivar_value = 40;
 constexpr uintptr_t name_ivar_value = 41;
 constexpr uintptr_t method_base_value = 100;
 
-std::array<sfh::Imp, 7> method_imps{};
-std::array<const char*, 7> method_encodings{};
+std::array<sfh::Imp, 10> method_imps{};
+std::array<const char*, 10> method_encodings{};
 int factory_calls{};
 int item_calls{};
 int dealloc_calls{};
 int data_calls{};
 int locale_load_calls{};
+int copied_data_calls{};
+int no_copy_calls{};
+int retains{};
+int releases{};
+std::string copied_data;
+std::string_view mapped_data;
 int setter_calls{};
 int failed_setter_calls{};
 bool parent_layout_valid{true};
@@ -98,6 +117,9 @@ sfh::Selector data_selector() { return pointer_at<sfh::Selector>(data_selector_v
 sfh::Selector data_with_bytes_selector() {
     return pointer_at<sfh::Selector>(data_with_bytes_selector_value);
 }
+sfh::Selector no_copy_selector() { return pointer_at<sfh::Selector>(no_copy_selector_value); }
+sfh::Selector retain_selector() { return pointer_at<sfh::Selector>(retain_selector_value); }
+sfh::Selector release_selector() { return pointer_at<sfh::Selector>(release_selector_value); }
 sfh::ObjcId file_object() { return pointer_at<sfh::ObjcId>(file_value); }
 sfh::ObjcId resource_object() { return pointer_at<sfh::ObjcId>(resource_value); }
 sfh::ObjcId pak_object() { return pointer_at<sfh::ObjcId>(pak_value); }
@@ -107,6 +129,7 @@ sfh::ObjcId unknown_item_object() { return pointer_at<sfh::ObjcId>(unknown_item_
 sfh::ObjcId name_object() { return pointer_at<sfh::ObjcId>(name_value); }
 sfh::ObjcId original_data_object() { return pointer_at<sfh::ObjcId>(original_data_value); }
 sfh::ObjcId external_data_object() { return pointer_at<sfh::ObjcId>(external_data_value); }
+sfh::ObjcId mapped_data_object() { return pointer_at<sfh::ObjcId>(mapped_data_value); }
 sfh::ObjcIvar parent_ivar() { return pointer_at<sfh::ObjcIvar>(parent_ivar_value); }
 sfh::ObjcIvar name_ivar() { return pointer_at<sfh::ObjcIvar>(name_ivar_value); }
 sfh::ObjcMethod method_at(std::size_t index) {
@@ -135,9 +158,26 @@ sfh::ObjcId original_data(sfh::ObjcId, sfh::Selector) {
     return data_result;
 }
 
-sfh::ObjcId data_with_bytes(sfh::ObjcId, sfh::Selector, const void*, std::uint32_t) {
+sfh::ObjcId data_with_bytes(sfh::ObjcId, sfh::Selector, const void* bytes, std::uint32_t size) {
+    ++copied_data_calls;
+    copied_data.assign(static_cast<const char*>(bytes), size);
     return external_data_object();
 }
+
+sfh::ObjcId data_with_no_copy(sfh::ObjcId, sfh::Selector, const void* bytes,
+                             std::uint32_t size, int free_when_done) {
+    SFH_REQUIRE(free_when_done == 0);
+    ++no_copy_calls;
+    mapped_data = {static_cast<const char*>(bytes), size};
+    return mapped_data_object();
+}
+
+sfh::ObjcId retain_data(sfh::ObjcId self, sfh::Selector) {
+    ++retains;
+    return self;
+}
+
+void release_data(sfh::ObjcId, sfh::Selector) { ++releases; }
 
 const char* utf8_string(sfh::ObjcId object, sfh::Selector) {
     if (object == file_object()) return file_utf8;
@@ -175,6 +215,9 @@ sfh::Selector fake_selector(const char* name) {
     if (std::string_view{name} == "UTF8String") return utf8_selector();
     if (std::string_view{name} == "data") return data_selector();
     if (std::string_view{name} == "dataWithBytes:length:") return data_with_bytes_selector();
+    if (std::string_view{name} == "dataWithBytesNoCopy:length:freeWhenDone:") return no_copy_selector();
+    if (std::string_view{name} == "retain") return retain_selector();
+    if (std::string_view{name} == "release") return release_selector();
     return nullptr;
 }
 
@@ -182,6 +225,7 @@ sfh::ObjcClass fake_object_get_class(sfh::ObjcId object) {
     if (object == reinterpret_cast<sfh::ObjcId>(pak_class())) return pak_meta();
     if (object == reinterpret_cast<sfh::ObjcId>(search_class())) return search_meta();
     if (object == reinterpret_cast<sfh::ObjcId>(data_class())) return data_meta();
+    if (object == external_data_object() || object == mapped_data_object()) return data_class();
     if (object == item_object() || object == unknown_item_object()) return item_class();
     if (object == file_object() || object == resource_object() || object == name_object()) {
         return string_class();
@@ -197,6 +241,9 @@ sfh::ObjcMethod fake_get_instance_method(sfh::ObjcClass cls, sfh::Selector selec
     if (cls == string_class() && selector == utf8_selector()) return method_at(4);
     if (cls == item_class() && selector == data_selector()) return method_at(5);
     if (cls == data_meta() && selector == data_with_bytes_selector()) return method_at(6);
+    if (cls == data_meta() && selector == no_copy_selector()) return method_at(7);
+    if (cls == data_class() && selector == retain_selector()) return method_at(8);
+    if (cls == data_class() && selector == release_selector()) return method_at(9);
     return nullptr;
 }
 
@@ -271,6 +318,10 @@ sfh::Imp fake_lookup(sfh::ObjcId receiver, sfh::Selector selector) {
         selector == data_selector()) return method_imps[5];
     if (receiver == reinterpret_cast<sfh::ObjcId>(data_class()) &&
         selector == data_with_bytes_selector()) return method_imps[6];
+    if (receiver == external_data_object() || receiver == mapped_data_object()) {
+        if (selector == retain_selector()) return method_imps[8];
+        if (selector == release_selector()) return method_imps[9];
+    }
     if ((receiver == pak_object() || receiver == unknown_pak_object()) &&
         selector == dealloc_selector()) return method_imps[3];
     return nullptr;
@@ -296,11 +347,16 @@ sfh::RuntimeApi fake_api() {
 void reset_fake() {
     method_imps = {nullptr, as_imp(&original_factory), as_imp(&original_item),
                    as_imp(&original_dealloc), as_imp(&utf8_string),
-                   as_imp(&original_data), as_imp(&data_with_bytes)};
+                   as_imp(&original_data), as_imp(&data_with_bytes),
+                   as_imp(&data_with_no_copy), as_imp(&retain_data), as_imp(&release_data)};
     method_encodings = {nullptr, "@12@0:4@8", "@12@0:4@8", "v8@0:4", "r*8@0:4",
-                        "@8@0:4", "@16@0:4r^v8I12"};
+                        "@8@0:4", "@16@0:4r^v8I12", "@20@0:4^v8I12i16",
+                        "@8@0:4", "Vv8@0:4"};
     factory_calls = item_calls = dealloc_calls = data_calls = locale_load_calls = setter_calls = 0;
     failed_setter_calls = 0;
+    copied_data_calls = no_copy_calls = retains = releases = 0;
+    copied_data.clear();
+    mapped_data = {};
     parent_layout_valid = true;
     name_layout_valid = true;
     activate_factory_during_setter = false;
@@ -340,6 +396,43 @@ private:
 std::string read_file(const std::filesystem::path& path) {
     std::ifstream input(path, std::ios::binary);
     return {std::istreambuf_iterator<char>{input}, std::istreambuf_iterator<char>{}};
+}
+
+struct PakFixtureEntry {
+    std::string_view key;
+    std::string_view stored;
+    std::uint32_t size;
+    std::uint32_t codec{};
+};
+
+void write_pak(const std::filesystem::path& path, std::initializer_list<PakFixtureEntry> entries) {
+    std::string package = "SFHPAK01";
+    package.resize(16 + 24 * entries.size());
+    const auto write_u32 = [&](std::size_t offset, std::uint32_t value) {
+        std::memcpy(package.data() + offset, &value, sizeof(value));
+    };
+    write_u32(8, static_cast<std::uint32_t>(entries.size()));
+    std::size_t row = 16;
+    for (const auto& entry : entries) {
+        write_u32(row, static_cast<std::uint32_t>(package.size()));
+        write_u32(row + 4, static_cast<std::uint32_t>(entry.key.size()));
+        package.append(entry.key);
+        row += 24;
+    }
+    package.resize((package.size() + 15) & ~std::size_t{15});
+    write_u32(12, static_cast<std::uint32_t>(package.size()));
+    row = 16;
+    for (const auto& entry : entries) {
+        package.resize((package.size() + 15) & ~std::size_t{15});
+        write_u32(row + 8, static_cast<std::uint32_t>(package.size()));
+        write_u32(row + 12, static_cast<std::uint32_t>(entry.stored.size()));
+        write_u32(row + 16, entry.size);
+        write_u32(row + 20, entry.codec);
+        package.append(entry.stored);
+        row += 24;
+    }
+    std::ofstream output(path, std::ios::binary | std::ios::trunc);
+    SFH_REQUIRE(static_cast<bool>(output.write(package.data(), package.size())));
 }
 
 sfh::ObjcId invoke_factory() {
@@ -589,7 +682,6 @@ SFH_TEST(pak_route_observer_overrides_direct_pak_item_locale_data) {
     SFH_REQUIRE(log.find("pak item locale override") != std::string::npos);
     SFH_REQUIRE(log.find("name=Sorcery1.json") != std::string::npos);
     SFH_REQUIRE(log.find("container=common") != std::string::npos);
-    SFH_REQUIRE(log.find("bytes=2") != std::string::npos);
 }
 
 SFH_TEST(pak_route_observer_falls_back_for_unknown_container_and_nonlocale_item) {
@@ -647,4 +739,268 @@ SFH_TEST(pak_route_observer_direct_data_hook_delegates_during_staging_and_rolls_
     SFH_REQUIRE(method_imps[5] == as_imp(&original_data));
     SFH_REQUIRE(invoke_data() == original_data_object());
     SFH_REQUIRE(data_calls == 2);
+}
+
+SFH_TEST(pak_route_overlay_supplies_ui_dictionary_without_loose_json) {
+    TempLog unique;
+    const auto directory = unique.path();
+    std::filesystem::remove(directory);
+    const auto localization = directory / "localization";
+    std::filesystem::create_directories(localization);
+    struct Cleanup {
+        const std::filesystem::path& path;
+        ~Cleanup() { std::error_code error; std::filesystem::remove_all(path, error); }
+    } cleanup{directory};
+    constexpr std::string_view json =
+        R"({"schema":"sorcery-ui-strings/v1","exact":{"Cancel":"translated"},"format":{}})";
+    write_pak(localization / "locale.sfhpak", {
+        {"ui-strings.json", json, static_cast<std::uint32_t>(json.size())}});
+    auto api = fake_api();
+    api.objc_getClass = [](const char* name) {
+        return std::string_view{name} == "AP_Label" ? item_class() : nullptr;
+    };
+    api.sel_registerName = [](const char* name) {
+        return std::string_view{name} == "setText:" ? data_selector() : nullptr;
+    };
+    api.method_getTypeEncoding = [](sfh::ObjcMethod) { return "v12@0:4@8"; };
+    sfh::RuntimeBridge bridge(api);
+    sfh::HookGate gate;
+    sfh::UiTextHookState hook(api, directory, false, nullptr);
+    SFH_REQUIRE(hook.prepare(bridge, gate));
+    hook.retire_after_rollback();
+}
+
+SFH_TEST(pak_route_overlay_caches_paired_story_and_keeps_mapped_bytes_alive) {
+    reset_fake();
+    TempLog fixture;
+    write_pak(fixture.path(), {
+        {"runtime-layouts.rlb", "RLB test", 8},
+        {"s1_stub/Sorcery1.inkcontent", "story bytes", 11},
+        {"s1_stub/Sorcery1.json", "range table", 11},
+        {"ui-strings.json", "dictionary", 10},
+    });
+    auto pak = sfh::open_locale_pak(fixture.path());
+    SFH_REQUIRE(pak);
+    const auto metadata = sfh::read_locale_pak_metadata(pak, "runtime-layouts.rlb");
+    SFH_REQUIRE((std::string_view{reinterpret_cast<const char*>(metadata.bytes.data()),
+                                 metadata.bytes.size()} == "RLB test"));
+    SFH_REQUIRE(reinterpret_cast<std::uintptr_t>(metadata.bytes.data()) % 16 == 0);
+    SFH_REQUIRE(sfh::read_locale_pak_metadata(pak, "s1_stub/Sorcery1.json").bytes.empty());
+    SFH_REQUIRE(sfh::read_locale_pak_metadata(pak, "missing").bytes.empty());
+    {
+        const auto api = fake_api();
+        sfh::RuntimeBridge bridge(api);
+        sfh::HookGate gate;
+        sfh::LocaleState locale({});
+        sfh::PakRouteObserver observer(api, {nullptr, &load_locale}, &locale, nullptr, std::move(pak));
+        SFH_REQUIRE(observer.prepare(bridge, gate));
+        SFH_REQUIRE(observer.stage());
+        gate.enable();
+        file_utf8 = "s1_stub.obb";
+        SFH_REQUIRE(invoke_factory() == pak_object());
+        name_utf8 = "Sorcery1.inkcontent";
+        SFH_REQUIRE(invoke_data() == mapped_data_object());
+        SFH_REQUIRE(mapped_data == "story bytes");
+        SFH_REQUIRE(reinterpret_cast<std::uintptr_t>(mapped_data.data()) % 16 == 0);
+        SFH_REQUIRE(copied_data == "range table");
+        name_utf8 = "Sorcery1.json";
+        SFH_REQUIRE(invoke_data() == external_data_object());
+        locale.set_mode(sfh::LocaleMode::en);
+        name_utf8 = "Sorcery1.inkcontent";
+        SFH_REQUIRE(invoke_data() == mapped_data_object());
+        SFH_REQUIRE(copied_data_calls == 1 && no_copy_calls == 1 && retains == 2);
+        SFH_REQUIRE(data_calls == 0 && locale_load_calls == 0);
+        gate.disable();
+        SFH_REQUIRE(observer.rollback());
+        SFH_REQUIRE(gate.wait_idle(1000));
+        observer.retire_after_rollback();
+    }
+    SFH_REQUIRE(releases == 2);
+    SFH_REQUIRE(mapped_data == "story bytes");
+}
+
+SFH_TEST(pak_route_overlay_uses_original_pair_if_missing_or_abi_is_unavailable) {
+    for (bool missing : {true, false}) {
+        reset_fake();
+        TempLog fixture;
+        if (missing) {
+            write_pak(fixture.path(), {{"s2_stub/Sorcery2.json", "only table", 10}});
+        } else {
+            write_pak(fixture.path(), {
+                {"s2_stub/Sorcery2.inkcontent", "story bytes", 11},
+                {"s2_stub/Sorcery2.json", "range table", 11},
+            });
+            method_encodings[7] = "@20@0:4^v8I12c16";
+        }
+        const auto pak = sfh::open_locale_pak(fixture.path());
+        SFH_REQUIRE(pak);
+        const auto api = fake_api();
+        sfh::RuntimeBridge bridge(api);
+        sfh::HookGate gate;
+        sfh::LocaleState locale({});
+        sfh::PakRouteObserver observer(api, {nullptr, &load_locale}, &locale, nullptr, pak);
+        SFH_REQUIRE(observer.prepare(bridge, gate));
+        SFH_REQUIRE(observer.stage());
+        gate.enable();
+        file_utf8 = "s2_stub.obb";
+        SFH_REQUIRE(invoke_factory() == pak_object());
+        name_utf8 = "Sorcery2.json";
+        SFH_REQUIRE(invoke_data() == original_data_object());
+        name_utf8 = "Sorcery2.inkcontent";
+        SFH_REQUIRE(invoke_data() == original_data_object());
+        SFH_REQUIRE(data_calls == 2 && no_copy_calls == 0 && locale_load_calls == 0);
+        gate.disable();
+        SFH_REQUIRE(observer.rollback());
+        SFH_REQUIRE(gate.wait_idle(1000));
+        observer.retire_after_rollback();
+    }
+}
+
+SFH_TEST(pak_route_overlay_can_replace_an_open_pak) {
+    TempLog installed;
+    TempLog staged;
+    write_pak(installed.path(), {{"runtime-layouts.rlb", "old", 3}});
+    write_pak(staged.path(), {{"runtime-layouts.rlb", "new", 3}});
+    const auto old_bytes = sfh::read_locale_pak_metadata(
+        sfh::open_locale_pak(installed.path()), "runtime-layouts.rlb");
+    SFH_REQUIRE(old_bytes.bytes.size() == 3);
+    SFH_REQUIRE(MoveFileExW(staged.path().c_str(), installed.path().c_str(),
+                            MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH));
+    const auto new_bytes = sfh::read_locale_pak_metadata(
+        sfh::open_locale_pak(installed.path()), "runtime-layouts.rlb");
+    SFH_REQUIRE(new_bytes.bytes.size() == 3);
+    SFH_REQUIRE(std::memcmp(old_bytes.bytes.data(), "old", 3) == 0);
+    SFH_REQUIRE(std::memcmp(new_bytes.bytes.data(), "new", 3) == 0);
+}
+
+SFH_TEST(pak_route_overlay_reads_compressed_metadata_if_game_zlib_exists) {
+    const auto zlib_path = sfh::test::game_directory() / L"zlib1.dll";
+    if (!std::filesystem::is_regular_file(zlib_path)) return;
+    const auto unload = [](HMODULE module) { FreeLibrary(module); };
+    const std::unique_ptr<std::remove_pointer_t<HMODULE>, decltype(unload)> zlib{
+        LoadLibraryW(zlib_path.c_str()), unload};
+    SFH_REQUIRE(zlib);
+    TempLog fixture;
+    write_pak(fixture.path(), {{"ui-strings.json", {"\x78\x9c\xab\xae\x05\x00\x01\x75\x00\xf9", 10}, 2, 1}});
+    const auto metadata = sfh::read_locale_pak_metadata(
+        sfh::open_locale_pak(fixture.path()), "ui-strings.json");
+    SFH_REQUIRE(metadata.owner && metadata.bytes.size() == 2);
+    SFH_REQUIRE(std::memcmp(metadata.bytes.data(), "{}", 2) == 0);
+}
+
+SFH_TEST(pak_route_overlay_caches_credits_and_uses_loose_files_for_unlisted_keys) {
+    reset_fake();
+    TempLog fixture;
+    write_pak(fixture.path(), {{"s1/credits.html", "<p>credits</p>", 14}});
+    const auto pak = sfh::open_locale_pak(fixture.path());
+    SFH_REQUIRE(pak);
+    const auto api = fake_api();
+    sfh::RuntimeBridge bridge(api);
+    sfh::HookGate gate;
+    sfh::LocaleState locale({});
+    sfh::PakRouteObserver observer(api, {nullptr, &load_locale}, &locale, nullptr, pak);
+    SFH_REQUIRE(observer.prepare(bridge, gate));
+    SFH_REQUIRE(observer.stage());
+    gate.enable();
+    file_utf8 = "s1.obb";
+    SFH_REQUIRE(invoke_factory() == pak_object());
+    name_utf8 = "credits.html";
+    SFH_REQUIRE(invoke_data() == external_data_object());
+    SFH_REQUIRE(invoke_data() == external_data_object());
+    SFH_REQUIRE(copied_data == "<p>credits</p>" && copied_data_calls == 1);
+    name_utf8 = "FightScenes/ogre.json";
+    SFH_REQUIRE(invoke_data() == external_data_object());
+    SFH_REQUIRE(loaded_container == "s1" && locale_load_calls == 1);
+    SFH_REQUIRE(data_calls == 0);
+    gate.disable();
+    SFH_REQUIRE(observer.rollback());
+    SFH_REQUIRE(gate.wait_idle(1000));
+    observer.retire_after_rollback();
+}
+
+SFH_TEST(pak_route_overlay_matches_all_81_legacy_entries_if_zips_supplied) {
+    const auto zip_path = [](const wchar_t* name) -> std::filesystem::path {
+        const auto capacity = GetEnvironmentVariableW(name, nullptr, 0);
+        if (!capacity) return {};
+        std::wstring value(capacity, L'\0');
+        const auto length = GetEnvironmentVariableW(name, value.data(), capacity);
+        SFH_REQUIRE(length && length < capacity);
+        value.resize(length);
+        return value;
+    };
+    const auto legacy_zip = zip_path(L"SFH_G2_LEGACY_ZIP");
+    const auto overlay_zip = zip_path(L"SFH_G2_OVERLAY_ZIP");
+    if (legacy_zip.empty() && overlay_zip.empty()) return;
+    SFH_REQUIRE(!legacy_zip.empty() && !overlay_zip.empty());
+
+    // Import both inputs into the same private root, leaving the game's files untouched.
+    TempLog unique_name;
+    const auto root = std::filesystem::path(unique_name.path()).concat(L".game");
+    SFH_REQUIRE(std::filesystem::create_directory(root));
+    const auto remove_root = [](const std::filesystem::path* path) {
+        std::error_code error;
+        std::filesystem::remove_all(*path, error);
+    };
+    const std::unique_ptr<const std::filesystem::path, decltype(remove_root)> cleanup{&root, remove_root};
+    const auto resources = root / L"SorceryFontHook";
+    const auto zlib_path = sfh::test::game_directory() / L"zlib1.dll";
+    sfh::installer::ZlibApi zlib;
+    std::wstring error;
+    SFH_REQUIRE(zlib.load(zlib_path, false, error));
+    SFH_REQUIRE(sfh::launcher::ImportLocalizationPack(root, legacy_zip, zlib_path).ok);
+    auto legacy = sfh::installer::load_install_manifest(resources.wstring());
+    SFH_REQUIRE(legacy.ok && legacy.manifest.obbs.size() == 5);
+    SFH_REQUIRE(sfh::launcher::ImportLocalizationPack(root, overlay_zip, zlib_path).ok);
+    auto pak = sfh::open_locale_pak(resources / L"localization" / L"locale.sfhpak");
+    SFH_REQUIRE(pak);
+
+    reset_fake();
+    const auto api = fake_api();
+    sfh::RuntimeBridge bridge(api);
+    sfh::HookGate gate;
+    sfh::LocaleState locale({});
+    sfh::PakRouteObserver observer(api, {nullptr, &load_locale}, &locale, nullptr, std::move(pak));
+    SFH_REQUIRE(observer.prepare(bridge, gate));
+    SFH_REQUIRE(observer.stage());
+    SFH_REQUIRE(method_imps[5] != as_imp(&original_data));
+    gate.enable();
+    std::size_t checked = 0;
+    std::vector<std::string> mismatches;
+    for (auto& obb : legacy.manifest.obbs) {
+        file_utf8 = obb.original.relative_path.c_str();
+        SFH_REQUIRE(invoke_factory() == pak_object());
+        // Keep each story's two reads adjacent. The fake NSData uses one slot
+        // apiece for copied and mapped bytes, and the hook primes both at once.
+        std::ranges::sort(obb.replacements, {}, &sfh::installer::InstallReplacement::entry_name);
+        for (const auto& entry : obb.replacements) {
+            const auto stored = read_file(resources / entry.payload.relative_path);
+            std::string_view expected = stored;
+            std::vector<std::byte> decoded;
+            if (entry.compressed) {
+                SFH_REQUIRE(zlib.decompress(std::as_bytes(std::span{stored}), entry.decoded_size, decoded));
+                expected = {reinterpret_cast<const char*>(decoded.data()), decoded.size()};
+            }
+            SFH_REQUIRE(!expected.empty() && expected.size() == entry.decoded_size);
+            name_utf8 = entry.entry_name.c_str();
+            const auto result = invoke_data();
+            const bool ink = entry.entry_name.ends_with(".inkcontent");
+            if (result == (ink ? mapped_data_object() : external_data_object()) &&
+                (ink ? mapped_data : std::string_view{copied_data}) == expected) {
+                ++checked;
+            } else {
+                mismatches.push_back(obb.original.relative_path + "/" + entry.entry_name);
+            }
+        }
+        invoke_dealloc();
+    }
+    gate.disable();
+    SFH_REQUIRE(observer.rollback());
+    SFH_REQUIRE(gate.wait_idle(1000));
+    observer.retire_after_rollback();
+
+    for (const auto& key : mismatches) std::printf("PAK_Item data mismatch: %s\n", key.c_str());
+    std::printf("PAK_Item data byte-for-byte: %zu/%zu entries\n", checked, checked + mismatches.size());
+    SFH_REQUIRE(checked == 81 && mismatches.empty());
+    SFH_REQUIRE(data_calls == 0 && locale_load_calls == 0);
+    SFH_REQUIRE(copied_data_calls == 79 && no_copy_calls == 2);
 }

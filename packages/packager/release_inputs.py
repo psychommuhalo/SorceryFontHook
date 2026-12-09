@@ -36,10 +36,10 @@ class ReleaseInputs:
     review_only_rows: tuple[TranslationRow, ...] = ()
 
 
-def _snapshot(rows, paths=None):
+def _snapshot(rows, paths=None, *, digest=True):
     rows = tuple(sorted(rows, key=lambda row: row.exact_identity))
     paths = tuple(sorted({row.relative_path for row in rows} if paths is None else paths))
-    return TranslationSnapshot(rows, paths, _snapshot_digest(rows, paths))
+    return TranslationSnapshot(rows, paths, _snapshot_digest(rows, paths) if digest else "")
 
 
 def _selected_files(root: Path):
@@ -240,39 +240,71 @@ def _matches_window_slots(row, document, window, tokens):
     return True
 
 
-def _restore_body_context(rows, source_root, documents):
+def load_body_contexts(root: Path) -> dict[tuple[str, str, str], tuple[str, ...]]:
+    """Read only binding hints from the checked-in template layer."""
+    from .source_graph import binding_context
+
+    contexts = {}
+    for route, path in _selected_files(root):
+        raw_rows = _read_csv_rows(path) if path.suffix.lower() == ".csv" else _read_json_rows(path)
+        for row in raw_rows:
+            if row["key"].endswith(_BODY_ROOT_SUFFIXES):
+                context = binding_context(row.get("context"))
+                if context:
+                    identity = (route, row["key"], row["original"])
+                    if identity in contexts:
+                        raise ValueError(f"duplicate template context: {route}::{row['key']}")
+                    contexts[identity] = context
+    return contexts
+
+
+def _restore_body_context(rows, source_root, documents, contexts=None, body_slots=None):
+    from .source_graph import binding_context
+
     for identity, row in rows.items():
         if not row.key.endswith(_BODY_ROOT_SUFFIXES):
             continue
         context = row.context or ''
+        if not context and contexts and identity in contexts:
+            context = '\n'.join(contexts[identity])
+            row = rows[identity] = replace(row, context=context)
         if any(line.startswith('Template slot sources:') for line in context.splitlines()):
             continue
-        location = _body_root_source_window(row)
-        if location is None:
-            continue
-        owner, pointer, (start, end), _ = location
-        spec = _document_for(row.relative_path)
-        if spec.id != owner + '-reference':
-            continue
-        if owner not in documents:
-            documents[owner] = _read_source_document(source_root, spec)[1]
-        document = documents[owner]
-        try:
-            source = resolve_pointer(document, pointer)
-        except ImportValidationError:
-            continue
-        if not isinstance(source, list) or not 0 <= start < end <= len(source):
-            continue
-        window = source[start:end]
-        tokens = _body_parse_tokens(row.original)
-        paths = [f'{pointer}/{index}' for index in range(start, end) if not isinstance(source[index], str)]
-        if not tokens or len(tokens) != len(paths):
-            continue
-        if not _matches_window_slots(row, document, window, tokens):
-            continue
-        sources = [dict(token=token, source_pointer=path) for token, path in zip(tokens, paths)]
-        line = 'Template slot sources: ' + json.dumps(sources, ensure_ascii=False)
-        rows[identity] = replace(row, context=context + ('\n' if context else '') + line)
+        cache_key = (identity, binding_context(context)) if body_slots is not None else None
+        if body_slots is not None and cache_key in body_slots:
+            line = body_slots[cache_key]
+        else:
+            line = _infer_body_slots(row, source_root, documents)
+            if body_slots is not None:
+                body_slots[cache_key] = line
+        if line is not None:
+            rows[identity] = replace(row, context=context + ('\n' if context else '') + line)
+
+
+def _infer_body_slots(row, source_root, documents):
+    location = _body_root_source_window(row)
+    if location is None:
+        return None
+    owner, pointer, (start, end), _ = location
+    spec = _document_for(row.relative_path)
+    if spec.id != owner + '-reference':
+        return None
+    if owner not in documents:
+        documents[owner] = _read_source_document(source_root, spec)[1]
+    document = documents[owner]
+    try:
+        source = resolve_pointer(document, pointer)
+    except ImportValidationError:
+        return None
+    if not isinstance(source, list) or not 0 <= start < end <= len(source):
+        return None
+    window = source[start:end]
+    tokens = _body_parse_tokens(row.original)
+    paths = [f'{pointer}/{index}' for index in range(start, end) if not isinstance(source[index], str)]
+    if not tokens or len(tokens) != len(paths) or not _matches_window_slots(row, document, window, tokens):
+        return None
+    sources = [dict(token=token, source_pointer=path) for token, path in zip(tokens, paths)]
+    return 'Template slot sources: ' + json.dumps(sources, ensure_ascii=False)
 
 
 _RELEASE_LAYERS_CACHE_MODULES = (
@@ -299,7 +331,10 @@ def _release_layers_cache_tag(source_digest: str) -> str:
     return hasher.hexdigest()
 
 
-def _load_release_layers(root: Path, registry, *, cache_dir: Path | None = None, source_digest: str | None = None):
+def _load_release_layers(
+    root: Path, registry, *, cache_dir: Path | None = None, source_digest: str | None = None,
+    source_index: dict | None = None, contexts: dict | None = None,
+):
     root = Path(root)
     template_files = list(_selected_files(root / TEMPLATE_DIRECTORY))
     fallback_files = list(_selected_files(root / FALLBACK_DIRECTORY))
@@ -314,7 +349,9 @@ def _load_release_layers(root: Path, registry, *, cache_dir: Path | None = None,
     cache_path = (Path(cache_dir) / "layers.pkl") if use_cache else None
     cache_tag = _release_layers_cache_tag(source_digest) if use_cache else ""
     old_files: dict = {}
-    concat_cache: dict | None = {} if use_cache else None
+    concat_cache = source_index.setdefault("concat", {}) if source_index is not None else ({} if use_cache else None)
+    static_fallback = source_index.setdefault("fallback", {}) if source_index is not None else None
+    body_slots = source_index.setdefault("body_slots", {}) if source_index is not None else None
     dirty = False
     if use_cache and cache_path is not None and cache_path.is_file():
         try:
@@ -322,10 +359,12 @@ def _load_release_layers(root: Path, registry, *, cache_dir: Path | None = None,
             if (isinstance(loaded, dict) and loaded.get("tag") == cache_tag
                     and isinstance(loaded.get("files"), dict) and isinstance(loaded.get("concat"), dict)):
                 old_files = loaded["files"]
-                concat_cache = dict(loaded["concat"])
+                if source_index is None:
+                    concat_cache = dict(loaded["concat"])
         except (OSError, EOFError, ValueError, pickle.UnpicklingError, AttributeError):
             old_files = {}
-            concat_cache = {}
+            if source_index is None:
+                concat_cache = {}
     new_files: dict = {}
     documents: dict = {}
 
@@ -339,12 +378,19 @@ def _load_release_layers(root: Path, registry, *, cache_dir: Path | None = None,
             eff_route = remap[route] if remap is not None else route
             ckey = None
             cached_list = None
-            if use_cache:
+            fallback_key = None
+            if static_fallback is not None and layer_name == "f":
+                # The graph key already includes every physical fallback file and its bytes.
+                fallback_key = (eff_route, path.relative_to(root).as_posix())
+                if fallback_key in static_fallback:
+                    cached_list = [TranslationRow(*record) for record in static_fallback[fallback_key]]
+            elif use_cache:
                 file_sha = hashlib.sha256(path.read_bytes()).hexdigest()
                 ckey = (layer_name, route, eff_route, file_sha)
                 cached_list = old_files.get(ckey)
             if cached_list is not None:
-                new_files[ckey] = cached_list
+                if ckey is not None:
+                    new_files[ckey] = cached_list
                 file_rows = cached_list
             else:
                 raw_rows = _read_csv_rows(path) if path.suffix.lower() == '.csv' else _read_json_rows(path)
@@ -357,9 +403,14 @@ def _load_release_layers(root: Path, registry, *, cache_dir: Path | None = None,
                         raise ValueError(f"duplicate translation identity: {route}::{row.key}")
                     file_map[row.exact_identity] = row
                 if registry is not None:
-                    _restore_body_context(file_map, source_root, documents)
+                    _restore_body_context(file_map, source_root, documents,
+                                          contexts if layer_name == "t" else None, body_slots)
                 file_rows = list(file_map.values())
-                if use_cache:
+                if fallback_key is not None:
+                    static_fallback[fallback_key] = [
+                        (*row.exact_identity, row.translation, row.stage, row.context) for row in file_rows
+                    ]
+                elif use_cache:
                     new_files[ckey] = file_rows
                     dirty = True
             seen_raw = by_raw_route.setdefault(route, set())
@@ -414,12 +465,14 @@ def _load_release_layers(root: Path, registry, *, cache_dir: Path | None = None,
 def load_release_snapshot(
     root: Path, *, registry, excluded_route: str,
     cache_dir: Path | None = None, source_digest: str | None = None,
+    source_index: dict | None = None, contexts: dict | None = None, digest: bool = True,
 ) -> TranslationSnapshot:
     _, template_routes, _, fallback_routes, rows = _load_release_layers(
         root, registry, cache_dir=cache_dir, source_digest=source_digest,
+        source_index=source_index, contexts=contexts,
     )
     return _snapshot((runtime_row(row) for row in rows.values() if row.relative_path != excluded_route),
-                     (template_routes | fallback_routes) - {excluded_route})
+                     (template_routes | fallback_routes) - {excluded_route}, digest=digest)
 
 
 def load_release_inputs(root: Path, *, registry=None) -> ReleaseInputs:

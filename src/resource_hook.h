@@ -6,7 +6,6 @@
 
 #include <memory>
 #include <optional>
-#include <string>
 #include <string_view>
 
 namespace sfh {
@@ -14,13 +13,12 @@ namespace sfh {
 class Logger;
 
 struct LocaleResourceRequest {
-    std::string resource;
-    std::string type;
-    std::string canonical_resource;
+    std::string_view resource;
+    std::string_view type;
 };
 
 std::optional<LocaleResourceRequest> normalize_locale_resource_request(
-    std::string_view resource, std::optional<std::string_view> type);
+    std::string_view resource) noexcept;
 
 struct AtlasLoader {
     const void* context{};
@@ -32,12 +30,6 @@ struct SpellbookPageLoader {
     ResourceBytes (*load_page)(const void*, std::string_view) noexcept{};
 };
 
-struct LocaleJsonLoader {
-    const void* context{};
-    ResourceBytes (*load_json)(const void*, std::string_view, std::string_view,
-                              LocaleMode, std::string_view) noexcept{};
-};
-
 struct UiTextureLoader {
     const void* context{};
     ResourceBytes (*load_texture)(const void*, std::string_view, std::string_view,
@@ -46,7 +38,6 @@ struct UiTextureLoader {
 
 AtlasLoader make_atlas_loader(const ExternalResourceStore& store) noexcept;
 SpellbookPageLoader make_spellbook_page_loader(const ExternalResourceStore& store) noexcept;
-LocaleJsonLoader make_locale_json_loader(const ExternalResourceStore& store) noexcept;
 UiTextureLoader make_ui_texture_loader(const ExternalResourceStore& store) noexcept;
 
 class ResourceHookState {
@@ -55,7 +46,6 @@ public:
 
     ResourceHookState(const RuntimeApi& api, AtlasLoader loader,
                       SpellbookPageLoader spellbook_loader = {},
-                      LocaleJsonLoader locale_loader = {},
                       const LocaleState* locale_state = nullptr,
                       Logger* logger = nullptr,
                       UiTextureLoader ui_texture_loader = {}) noexcept;

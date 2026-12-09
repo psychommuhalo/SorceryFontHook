@@ -476,6 +476,51 @@ def verify_payload_source(context: PayloadContext) -> None:
             _verify_unchanged(path, size, digest)
 
 
+def build_locale_payload(
+    original_root: Path | None, game_metadata: Path | None, members: Mapping[str, bytes],
+) -> tuple[dict[str, bytes], dict[str, object]]:
+    """Build the legacy update payload directly from rendered members."""
+    if game_metadata is not None:
+        context = prepare_payload_from_metadata(game_metadata, tuple(members))
+    elif original_root is not None:
+        context = prepare_payload(original_root, tuple(members))
+    else:
+        raise ValueError("original_root or game_metadata is required")
+
+    def encode(member: str):
+        stem, name, entry = _member_parts(context, member)
+        decoded = members[member]
+        policy = "zlib" if entry.compressed else "raw"
+        data = zlib.compress(decoded, level=6) if entry.compressed else decoded
+        path = f"localization/payload/{member}.{policy}"
+        return path, data, [
+            "replace", f"{stem}.obb", _encoded_path(name), _encoded_path(path),
+            str(len(data)), _sha256_bytes(data), str(len(decoded)), _sha256_bytes(decoded), policy,
+        ]
+
+    headers = [
+        ["schema", SCHEMA],
+        ["release", str(RELEASE)],
+        ["game", "Sorcery!.exe", str(context.game_size), context.game_sha256],
+        ["zlib", "zlib1.dll", str(context.zlib_size), context.zlib_sha256],
+        *[["obb", name, str(size), digest] for name, (size, digest) in sorted(context.obbs.items())],
+    ]
+    with ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 1)) as pool:
+        encoded = list(pool.map(encode, context.members))
+    files = {path: data for path, data, _ in encoded}
+    rows = sorted((record for _, _, record in encoded), key=lambda row: (_ordinal(row[1]), _ordinal(row[2])))
+    manifest = "".join("\t".join(row) + "\r\n" for row in (*headers, *rows)).encode("ascii")
+    files["localization/install.manifest"] = manifest
+    verify_payload_source(context)
+    return files, {
+        "status": "verified",
+        "release": RELEASE,
+        "containers": len(context.obbs),
+        "replacements": len(rows),
+        "manifest_sha256": _sha256_bytes(manifest),
+    }
+
+
 def _project_cache_root(localized_root: Path) -> Path | None:
     for candidate in (localized_root, *localized_root.parents):
         if (candidate / "config" / "localization-build.toml").is_file():

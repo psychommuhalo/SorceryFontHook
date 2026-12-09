@@ -1,11 +1,14 @@
 #include "sfh/runtime_layouts.h"
 #include "sfh/native_json.h"
 
+#include <Windows.h>
 #include <algorithm>
 #include <array>
+#include <bit>
 #include <charconv>
 #include <fstream>
 #include <limits>
+#include <mutex>
 #include <new>
 #include <set>
 #include <unordered_set>
@@ -443,12 +446,6 @@ RuntimeLayoutsError validate_dependencies(const RuntimeLayouts& layouts,
 }
 
 struct RuntimeLayoutsBuilder {
-    static std::string branch_key(std::string_view parent_runtime_path,
-                                  std::uint32_t first_index) {
-        return std::to_string(parent_runtime_path.size()) + ":" +
-            std::string(parent_runtime_path) + ":" + std::to_string(first_index);
-    }
-
     static RuntimeLayouts build(std::string registry_sha256,
                                 std::vector<CompiledLayout> layouts,
                                 std::vector<BranchFlushLayout> branch_flush_layouts = {}) {
@@ -459,7 +456,8 @@ struct RuntimeLayoutsBuilder {
         result.layout_ids_.reserve(result.layouts_.size());
         result.runtime_paths_.reserve(result.layouts_.size());
         for (std::size_t index = 0; index < result.layouts_.size(); ++index) {
-            result.layout_ids_.emplace(result.layouts_[index].layout_id, index);
+            if (!result.layouts_[index].layout_id.empty())
+                result.layout_ids_.emplace(result.layouts_[index].layout_id, index);
             result.runtime_paths_.emplace(result.layouts_[index].runtime_path, index);
         }
         for (std::size_t index = 0; index < result.branch_flush_layouts_.size(); ++index) {
@@ -474,11 +472,6 @@ struct RuntimeLayoutsBuilder {
 const CompiledLayout* RuntimeLayouts::find_by_layout_id(std::string_view layout_id) const noexcept {
     const auto found = layout_ids_.find(layout_id);
     return found == layout_ids_.end() ? nullptr : &layouts_[found->second];
-}
-
-const CompiledLayout* RuntimeLayouts::find_by_runtime_path(std::string_view runtime_path) const noexcept {
-    const auto found = runtime_paths_.find(runtime_path);
-    return found == runtime_paths_.end() ? nullptr : &layouts_[found->second];
 }
 
 const BranchFlushLayout* RuntimeLayouts::find_branch_flush(
@@ -532,7 +525,6 @@ static RuntimeLayoutsResult load_runtime_layouts_impl(
         std::vector<BranchFlushLayout> parsed_branch_layouts;
         std::unordered_set<std::string> layout_ids;
         std::unordered_set<std::string> runtime_paths;
-        std::unordered_set<std::string> branch_keys;
         std::pair<std::string, std::string> previous_order;
         bool has_previous_order = false;
         const auto parse_layout = [&](const JsonRecord& raw_layout) -> RuntimeLayoutsError {
@@ -576,17 +568,6 @@ static RuntimeLayoutsResult load_runtime_layouts_impl(
             if (layout_error != RuntimeLayoutsError::none) return layout_error;
             if (!layout_ids.insert(layout.layout_id).second)
                 return RuntimeLayoutsError::malformed;
-            const auto key = RuntimeLayoutsBuilder::branch_key(
-                layout.parent_runtime_path, layout.window_begin);
-            if (!branch_keys.insert(key).second)
-                return RuntimeLayoutsError::malformed;
-            for (const auto& previous : parsed_branch_layouts) {
-                if (previous.parent_runtime_path == layout.parent_runtime_path &&
-                    layout.window_begin < previous.window_end &&
-                    previous.window_begin < layout.window_end) {
-                    return RuntimeLayoutsError::malformed;
-                }
-            }
             parsed_branch_layouts.push_back(std::move(layout));
             return RuntimeLayoutsError::none;
         };
@@ -616,6 +597,20 @@ static RuntimeLayoutsResult load_runtime_layouts_impl(
             return failure(RuntimeLayoutsError::malformed);
         if (layout_count > limits.max_layouts) return failure(RuntimeLayoutsError::limit_exceeded);
         if (layout_error != RuntimeLayoutsError::none) return failure(layout_error);
+
+        std::vector<const BranchFlushLayout*> windows;
+        windows.reserve(parsed_branch_layouts.size());
+        for (const auto& layout : parsed_branch_layouts) windows.push_back(&layout);
+        std::ranges::sort(windows, {}, [](const BranchFlushLayout* layout) {
+            return std::pair{std::string_view(layout->parent_runtime_path), layout->window_begin};
+        });
+        for (std::size_t index = 1; index < windows.size(); ++index) {
+            const auto& previous = *windows[index - 1];
+            const auto& current = *windows[index];
+            if (previous.parent_runtime_path == current.parent_runtime_path &&
+                current.window_begin < previous.window_end)
+                return failure(RuntimeLayoutsError::malformed);
+        }
 
         auto value = RuntimeLayoutsBuilder::build(std::move(registry_sha256),
                                                   std::move(parsed_layouts),
@@ -662,6 +657,468 @@ RuntimeLayoutsResult load_runtime_layouts_v3(
         path, expected_registry_sha256, std::nullopt, 3, limits);
 }
 
+namespace {
+
+constexpr std::size_t rlb_header_size = 32;
+constexpr std::size_t rlb_index_size = 8;
+
+std::uint32_t read_le(std::span<const std::byte> bytes, std::size_t offset,
+                      std::size_t width) noexcept {
+    std::uint32_t value = 0;
+    for (std::size_t index = 0; index < width; ++index)
+        value |= std::to_integer<std::uint32_t>(bytes[offset + index]) << (8 * index);
+    return value;
+}
+
+void rlb_require(bool condition, RuntimeLayoutsError error = RuntimeLayoutsError::malformed) {
+    if (!condition) throw error;
+}
+
+struct RlbRecord {
+    std::span<const std::byte> bytes;
+    std::size_t position{};
+
+    unsigned byte() {
+        rlb_require(position < bytes.size());
+        return std::to_integer<unsigned>(bytes[position++]);
+    }
+
+    std::uint32_t integer() {
+        std::uint32_t result{};
+        for (unsigned shift = 0; shift <= 28; shift += 7) {
+            const auto next = byte();
+            rlb_require(shift != 28 || next <= 15);
+            result |= (next & 127u) << shift;
+            if (next < 128) return result;
+        }
+        throw RuntimeLayoutsError::malformed;
+    }
+
+    std::uint32_t count(std::size_t maximum) {
+        const auto value = integer();
+        rlb_require(value <= maximum, RuntimeLayoutsError::limit_exceeded);
+        return value;
+    }
+
+    void finish() const { rlb_require(position == bytes.size()); }
+};
+
+struct RlbPath {
+    std::string_view prefix;
+    std::string_view tail;
+
+    int compare(std::string_view path) const noexcept {
+        const auto first = prefix.compare(path.substr(0, prefix.size()));
+        return first == 0 ? tail.compare(path.substr(prefix.size())) : first;
+    }
+
+    std::string full() const {
+        std::string path(prefix);
+        path += tail;
+        rlb_require(valid_identity(path) && utf8::valid_utf8(path));
+        return path;
+    }
+};
+
+struct RlbView {
+    explicit RlbView(std::span<const std::byte> bytes, const LayoutLimits& limits) {
+        rlb_require(bytes.size() <= limits.max_file_bytes, RuntimeLayoutsError::limit_exceeded);
+        rlb_require(bytes.size() >= rlb_header_size);
+        const std::string_view magic(reinterpret_cast<const char*>(bytes.data()), 8);
+        rlb_require(magic == std::string_view("RLB01\0\0\0", 8), RuntimeLayoutsError::schema_mismatch);
+        concat = read_le(bytes, 8, 4);
+        branches = read_le(bytes, 12, 4);
+        strings = read_le(bytes, 16, 4);
+        const auto records_size = read_le(bytes, 20, 4);
+        const auto pool_size = read_le(bytes, 24, 4);
+        registry = read_le(bytes, 28, 4);
+        const auto layout_count = std::uint64_t{concat} + branches;
+        rlb_require(layout_count <= limits.max_layouts, RuntimeLayoutsError::limit_exceeded);
+        rlb_require(strings > 0 && strings <= 65536 && registry < strings);
+        const auto index_bytes = layout_count * rlb_index_size;
+        const auto offsets_size = (strings + 1) * 3;
+        rlb_require(rlb_header_size + index_bytes + records_size + offsets_size + pool_size ==
+            bytes.size());
+        index = bytes.subspan(rlb_header_size, static_cast<std::size_t>(index_bytes));
+        records = bytes.subspan(rlb_header_size + index.size(), records_size);
+        offsets = bytes.subspan(rlb_header_size + index.size() + records.size(), offsets_size);
+        const auto pool = bytes.last(pool_size);
+        text = {reinterpret_cast<const char*>(pool.data()), pool.size()};
+        rlb_require(read_le(offsets, 0, 3) == 0 && read_le(offsets, strings * 3, 3) == pool_size);
+        rlb_require(index.empty() ? records.empty() : read_le(index, 4, 4) == 0);
+        rlb_require(valid_sha256(string(registry)));
+    }
+
+    std::string_view string(std::uint32_t id) const {
+        rlb_require(id < strings);
+        const auto begin = read_le(offsets, id * 3, 3);
+        const auto end = read_le(offsets, (id + 1) * 3, 3);
+        rlb_require(begin <= end && end <= text.size());
+        return text.substr(begin, end - begin);
+    }
+
+    std::string_view read_text(RlbRecord& record) const {
+        const auto value = string(record.integer());
+        rlb_require(utf8::valid_utf8(value));
+        return value;
+    }
+
+    std::string_view read_identity(RlbRecord& record) const {
+        const auto value = read_text(record);
+        rlb_require(valid_identity(value));
+        return value;
+    }
+
+    RlbPath path(std::size_t row) const {
+        const auto offset = row * rlb_index_size;
+        return {string(read_le(index, offset, 2)), string(read_le(index, offset + 2, 2))};
+    }
+
+    RlbRecord record(std::size_t row) const {
+        const auto offset = row * rlb_index_size + 4;
+        const auto begin = read_le(index, offset, 4);
+        const auto end = row + 1 < std::size_t{concat} + branches ?
+            read_le(index, offset + rlb_index_size, 4) : records.size();
+        rlb_require(begin < end && end <= records.size());
+        return {records.subspan(begin, end - begin)};
+    }
+
+    std::uint32_t concat{}, branches{}, strings{}, registry{};
+    std::span<const std::byte> index, records, offsets;
+    std::string_view text;
+};
+
+void add_rlb_bytes(std::size_t& size, std::size_t part, const LayoutLimits& limits) {
+    rlb_require(part <= limits.max_output_bytes - size, RuntimeLayoutsError::limit_exceeded);
+    size += part;
+}
+
+CompiledLayout decode_rlb_concat(const RlbView& view, std::size_t row, const LayoutLimits& limits) {
+    auto record = view.record(row);
+    CompiledLayout layout;
+    layout.runtime_path = view.path(row).full();
+    const auto captures = record.count((std::min)(limits.max_slots_per_layout, std::size_t{64}));
+    const auto operations = record.count(limits.max_operations_per_layout);
+    rlb_require(operations > 0);
+    layout.captures.reserve(captures);
+    layout.operations.reserve(operations);
+    for (std::uint32_t index = 0; index < captures; ++index) {
+        const auto ref = record.integer();
+        const auto suffix = view.string(ref / 2);
+        const bool relative = (ref & 1) != 0;
+        rlb_require(!relative || suffix.starts_with('/'), RuntimeLayoutsError::invalid_capture);
+        std::string path = relative ? layout.runtime_path : std::string{};
+        path += suffix;
+        rlb_require(valid_identity(path) && utf8::valid_utf8(path) &&
+            std::ranges::find(layout.captures, path, &LayoutCapture::runtime_path) ==
+                layout.captures.end(), RuntimeLayoutsError::invalid_capture);
+        layout.captures.push_back({index + 1, std::move(path)});
+    }
+    std::uint64_t slots = 0;
+    std::size_t literal_bytes = 0;
+    for (std::uint32_t index = 0; index < operations; ++index) {
+        const auto opcode = record.byte();
+        if (opcode == 0) {
+            const auto literal = view.read_text(record);
+            rlb_require(!literal.empty());
+            add_rlb_bytes(literal_bytes, literal.size(), limits);
+            layout.operations.push_back({LayoutOperationKind::literal, std::string(literal), 0});
+        } else {
+            rlb_require(opcode <= captures, RuntimeLayoutsError::invalid_capture);
+            const auto slot_bit = std::uint64_t{1} << (opcode - 1);
+            rlb_require((slots & slot_bit) == 0, RuntimeLayoutsError::invalid_capture);
+            slots |= slot_bit;
+            layout.operations.push_back({LayoutOperationKind::slot, {}, opcode});
+        }
+    }
+    rlb_require(std::popcount(slots) == static_cast<int>(captures), RuntimeLayoutsError::invalid_capture);
+    record.finish();
+    layout.prevalidated = true;
+    return layout;
+}
+
+BranchFlushLayout decode_rlb_branch(const RlbView& view, std::size_t row, const LayoutLimits& limits) {
+    auto record = view.record(row);
+    BranchFlushLayout layout;
+    layout.parent_runtime_path = view.path(row).full();
+    layout.window_begin = record.integer();
+    layout.window_end = record.integer();
+    rlb_require(layout.window_begin < layout.window_end);
+    layout.layout_id = view.read_identity(record);
+    layout.hook_contract_id = "sorcery-branch-flush-hook-contract/v1";
+    const auto captures = record.count((std::min)(limits.max_branch_captures_per_layout, std::size_t{256}));
+    const auto branches = record.count(limits.max_branches_per_layout);
+    rlb_require(captures && branches, RuntimeLayoutsError::invalid_capture);
+    layout.captures.reserve(captures);
+    layout.branches.reserve(branches);
+    std::unordered_set<std::string_view> capture_paths;
+    for (std::uint32_t index = 0; index < captures; ++index) {
+        const auto path = view.read_identity(record);
+        const auto slot = record.byte();
+        const auto expected = view.read_text(record);
+        rlb_require(slot <= 64 && slot <= limits.max_slots_per_layout && capture_paths.insert(path).second,
+            RuntimeLayoutsError::invalid_capture);
+        rlb_require(expected.size() <= limits.max_output_bytes, RuntimeLayoutsError::limit_exceeded);
+        layout.captures.push_back({std::string(path), slot ? BranchFlushCaptureKind::slot :
+            BranchFlushCaptureKind::literal, std::string(path), slot, std::string(expected), {}});
+    }
+    using Required = std::array<bool, 256>;
+    std::set<Required> signatures;
+    Required all_required{};
+    for (std::uint32_t index = 0; index < branches; ++index) {
+        RuntimeBranchFlushBranch branch;
+        branch.id = view.read_identity(record);
+        rlb_require(layout.branches.empty() || branch.id > layout.branches.back().id);
+        const auto required_count = record.count(captures);
+        rlb_require(required_count > 0, RuntimeLayoutsError::invalid_capture);
+        Required required{}, used{};
+        unsigned next_capture = 0;
+        for (std::uint32_t item = 0; item < required_count; ++item) {
+            const auto capture = record.byte();
+            rlb_require(capture >= next_capture && capture < captures, RuntimeLayoutsError::invalid_capture);
+            next_capture = capture + 1;
+            required[capture] = all_required[capture] = true;
+            branch.required_captures.push_back(layout.captures[capture].id);
+        }
+        rlb_require(signatures.insert(required).second, RuntimeLayoutsError::invalid_capture);
+        const auto operations = record.count(limits.max_operations_per_layout);
+        rlb_require(operations > 0, RuntimeLayoutsError::invalid_capture);
+        std::size_t output_size = 0;
+        for (std::uint32_t item = 0; item < operations; ++item) {
+            const auto opcode = record.byte();
+            if (opcode == 0) {
+                const auto literal = view.read_text(record);
+                rlb_require(!literal.empty());
+                add_rlb_bytes(output_size, literal.size(), limits);
+                branch.operations.push_back({LayoutOperationKind::literal, std::string(literal), {}});
+            } else {
+                rlb_require(opcode == 1);
+                const auto capture = record.byte();
+                rlb_require(capture < captures && required[capture] && !used[capture] &&
+                    layout.captures[capture].kind == BranchFlushCaptureKind::slot,
+                    RuntimeLayoutsError::invalid_capture);
+                used[capture] = true;
+                add_rlb_bytes(output_size, layout.captures[capture].expected_text.size(), limits);
+                branch.operations.push_back({LayoutOperationKind::slot, {}, layout.captures[capture].id});
+            }
+        }
+        const auto diverts = record.count(limits.max_tail_diverts_per_branch);
+        std::unordered_set<std::string_view> divert_paths, destinations;
+        for (std::uint32_t item = 0; item < diverts; ++item) {
+            const auto path = view.read_identity(record);
+            const auto destination = view.read_identity(record);
+            rlb_require(divert_paths.insert(path).second && destinations.insert(destination).second,
+                RuntimeLayoutsError::invalid_capture);
+            branch.tail_diverts.push_back({std::string(path), std::string(destination)});
+        }
+        layout.branches.push_back(std::move(branch));
+    }
+    rlb_require(std::ranges::all_of(std::span(all_required).first(captures), std::identity{}),
+        RuntimeLayoutsError::invalid_capture);
+    record.finish();
+    return layout;
+}
+
+}
+
+RuntimeRlb::RuntimeRlb(RuntimeRlb&& other) noexcept { *this = std::move(other); }
+
+RuntimeRlb& RuntimeRlb::operator=(RuntimeRlb&& other) noexcept {
+    if (this != &other) {
+        mapping_ = std::move(other.mapping_);
+        bytes_ = std::exchange(other.bytes_, {});
+        limits_ = other.limits_;
+        concat_count_ = std::exchange(other.concat_count_, 0);
+        branch_count_ = std::exchange(other.branch_count_, 0);
+    }
+    return *this;
+}
+
+void RuntimeRlb::Unmap::operator()(const std::byte* view) const noexcept {
+    UnmapViewOfFile(view);
+}
+
+RuntimeRlbResult load_runtime_layouts_rlb(std::span<const std::byte> bytes,
+                                         const LayoutLimits& limits) noexcept {
+    try {
+        const RlbView view(bytes, limits);
+        RuntimeRlb result;
+        result.bytes_ = bytes;
+        result.limits_ = limits;
+        result.concat_count_ = view.concat;
+        result.branch_count_ = view.branches;
+        return {RuntimeLayoutsError::none, std::move(result)};
+    } catch (RuntimeLayoutsError error) {
+        return {error, std::nullopt};
+    }
+}
+
+RuntimeRlbResult load_runtime_layouts_rlb(const std::filesystem::path& path,
+                                         const LayoutLimits& limits) noexcept {
+    const HANDLE file = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_DELETE,
+        nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (file == INVALID_HANDLE_VALUE) return {RuntimeLayoutsError::unavailable, std::nullopt};
+    LARGE_INTEGER size{};
+    if (!GetFileSizeEx(file, &size)) {
+        CloseHandle(file);
+        return {RuntimeLayoutsError::unavailable, std::nullopt};
+    }
+    if (static_cast<std::uint64_t>(size.QuadPart) > limits.max_file_bytes ||
+        static_cast<std::uint64_t>(size.QuadPart) > (std::numeric_limits<std::size_t>::max)()) {
+        CloseHandle(file);
+        return {RuntimeLayoutsError::limit_exceeded, std::nullopt};
+    }
+    if (size.QuadPart < static_cast<LONGLONG>(rlb_header_size)) {
+        CloseHandle(file);
+        return {RuntimeLayoutsError::malformed, std::nullopt};
+    }
+    const HANDLE mapping = CreateFileMappingW(file, nullptr, PAGE_READONLY, 0, 0, nullptr);
+    CloseHandle(file);
+    if (!mapping) return {RuntimeLayoutsError::unavailable, std::nullopt};
+    std::unique_ptr<const std::byte, RuntimeRlb::Unmap> bytes(
+        static_cast<const std::byte*>(MapViewOfFile(mapping, FILE_MAP_READ, 0, 0, 0)));
+    CloseHandle(mapping);
+    if (!bytes) return {RuntimeLayoutsError::unavailable, std::nullopt};
+    auto result = load_runtime_layouts_rlb(
+        std::span(bytes.get(), static_cast<std::size_t>(size.QuadPart)), limits);
+    if (result.ok()) result.value->mapping_ = std::move(bytes);
+    return result;
+}
+
+std::optional<CompiledLayout> RuntimeRlb::find_by_runtime_path(std::string_view path) const noexcept {
+    try {
+        const RlbView view(bytes_, limits_);
+        std::size_t left = 0, right = view.concat;
+        while (left < right) {
+            const auto middle = left + (right - left) / 2;
+            const auto order = view.path(middle).compare(path);
+            if (order == 0) return decode_rlb_concat(view, middle, limits_);
+            if (order < 0) left = middle + 1;
+            else right = middle;
+        }
+    } catch (...) {
+    }
+    return std::nullopt;
+}
+
+std::optional<BranchFlushLayout> RuntimeRlb::find_branch_flush(
+    std::string_view parent, std::uint32_t first_index) const noexcept {
+    try {
+        const RlbView view(bytes_, limits_);
+        std::size_t left = view.concat, right = left + view.branches;
+        while (left < right) {
+            const auto middle = left + (right - left) / 2;
+            const auto order = view.path(middle).compare(parent);
+            const auto begin = order == 0 ? view.record(middle).integer() : 0;
+            if (order == 0 && begin == first_index) return decode_rlb_branch(view, middle, limits_);
+            if (order < 0 || (order == 0 && begin < first_index)) left = middle + 1;
+            else right = middle;
+        }
+    } catch (...) {
+    }
+    return std::nullopt;
+}
+
+namespace {
+
+std::vector<BranchFlushLayout> decode_rlb_branches(const RlbView& view, const LayoutLimits& limits) {
+    std::vector<BranchFlushLayout> branches;
+    if (!view.branches) return branches;
+    std::unordered_set<std::string_view> branch_ids;
+    branches.reserve(view.branches);
+    for (std::size_t row = view.concat; row < std::size_t{view.concat} + view.branches; ++row) {
+        auto layout = decode_rlb_branch(view, row, limits);
+        if (!branches.empty()) {
+            const auto& previous = branches.back();
+            rlb_require(previous.parent_runtime_path < layout.parent_runtime_path ||
+                (previous.parent_runtime_path == layout.parent_runtime_path &&
+                 previous.window_end <= layout.window_begin));
+        }
+        branches.push_back(std::move(layout));
+        rlb_require(branch_ids.insert(branches.back().layout_id).second);
+    }
+    return branches;
+}
+
+}
+
+struct RuntimeLayouts::MappedLayouts {
+    MappedLayouts(RuntimeRlb source, std::shared_ptr<const void> source_owner,
+                  std::string_view registry_digest)
+        : owner(std::move(source_owner)), rlb(std::move(source)), registry(registry_digest) {}
+
+    std::shared_ptr<const void> owner;
+    RuntimeRlb rlb;
+    std::string_view registry;
+    std::mutex mutex;
+    // Node addresses stay stable as further hits grow the cache.
+    std::unordered_map<std::string, CompiledLayout, RuntimeLayoutStringHash, std::equal_to<>> cache;
+};
+
+RuntimeLayoutsResult RuntimeLayouts::from_rlb(RuntimeRlb rlb,
+                                             std::shared_ptr<const void> owner) noexcept {
+    try {
+        rlb_require(rlb.mapping_ || owner.use_count() != 0);
+        const RlbView view(rlb.bytes_, rlb.limits_);
+        auto result = RuntimeLayoutsBuilder::build({}, {}, decode_rlb_branches(view, rlb.limits_));
+        result.mapped_ = std::make_shared<MappedLayouts>(
+            std::move(rlb), std::move(owner), view.string(view.registry));
+        return {RuntimeLayoutsError::none, std::move(result)};
+    } catch (RuntimeLayoutsError error) {
+        return failure(error);
+    } catch (const std::bad_alloc&) {
+        return failure(RuntimeLayoutsError::limit_exceeded);
+    } catch (...) {
+        return failure(RuntimeLayoutsError::malformed);
+    }
+}
+
+std::string_view RuntimeLayouts::registry_sha256() const noexcept {
+    return mapped_ ? mapped_->registry : std::string_view(registry_sha256_);
+}
+
+std::size_t RuntimeLayouts::layout_count() const noexcept {
+    return mapped_ ? mapped_->rlb.layout_count() : layouts_.size();
+}
+
+const CompiledLayout* RuntimeLayouts::find_by_runtime_path(std::string_view runtime_path) const noexcept {
+    if (!mapped_) {
+        const auto found = runtime_paths_.find(runtime_path);
+        return found == runtime_paths_.end() ? nullptr : &layouts_[found->second];
+    }
+    try {
+        const std::lock_guard lock(mapped_->mutex);
+        const auto found = mapped_->cache.find(runtime_path);
+        if (found != mapped_->cache.end()) return &found->second;
+        auto layout = mapped_->rlb.find_by_runtime_path(runtime_path);
+        if (layout)
+            return &mapped_->cache.try_emplace(std::string(runtime_path), std::move(*layout)).first->second;
+    } catch (...) {
+    }
+    return nullptr;
+}
+
+RuntimeLayoutsResult RuntimeRlb::materialize() const noexcept {
+    try {
+        const RlbView view(bytes_, limits_);
+        std::vector<CompiledLayout> layouts;
+        layouts.reserve(view.concat);
+        for (std::size_t row = 0; row < view.concat; ++row) {
+            auto layout = decode_rlb_concat(view, row, limits_);
+            rlb_require(layouts.empty() || layouts.back().runtime_path < layout.runtime_path);
+            layouts.push_back(std::move(layout));
+        }
+        return {RuntimeLayoutsError::none, RuntimeLayoutsBuilder::build(
+            std::string(view.string(view.registry)), std::move(layouts), decode_rlb_branches(view, limits_))};
+    } catch (RuntimeLayoutsError error) {
+        return failure(error);
+    } catch (const std::bad_alloc&) {
+        return failure(RuntimeLayoutsError::limit_exceeded);
+    } catch (...) {
+        return failure(RuntimeLayoutsError::malformed);
+    }
+}
+
 LayoutApplyResult compose_layout(const CompiledLayout& layout,
                                  std::span<const std::string_view> slots,
                                  std::size_t max_output_bytes) noexcept {
@@ -686,15 +1143,15 @@ LayoutApplyResult compose_layout(const CompiledLayout& layout,
             if (slot_operation_count != layout.captures.size()) {
                 return {LayoutApplyError::invalid_layout, {}};
             }
-        }
-        for (const auto& capture : layout.captures) {
-            const auto occurrences = std::count_if(
-                layout.operations.begin(), layout.operations.end(),
-                [&](const LayoutOperation& operation) {
-                    return operation.kind == LayoutOperationKind::slot &&
-                        operation.slot == capture.slot;
-                });
-            if (occurrences != 1) return {LayoutApplyError::invalid_layout, {}};
+            for (const auto& capture : layout.captures) {
+                const auto occurrences = std::count_if(
+                    layout.operations.begin(), layout.operations.end(),
+                    [&](const LayoutOperation& operation) {
+                        return operation.kind == LayoutOperationKind::slot &&
+                            operation.slot == capture.slot;
+                    });
+                if (occurrences != 1) return {LayoutApplyError::invalid_layout, {}};
+            }
         }
 
         std::size_t output_size = 0;
@@ -703,6 +1160,7 @@ LayoutApplyResult compose_layout(const CompiledLayout& layout,
             if (operation.kind == LayoutOperationKind::literal) {
                 part_size = operation.text.size();
             } else {
+                if (operation.slot == 0) return {LayoutApplyError::invalid_layout, {}};
                 if (operation.slot > slots.size())
                     return {LayoutApplyError::missing_slot, {}};
                 part_size = slots[operation.slot - 1].size();

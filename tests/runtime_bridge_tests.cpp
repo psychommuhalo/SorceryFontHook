@@ -30,10 +30,10 @@ Selector selector_at(std::uintptr_t value) {
     return reinterpret_cast<Selector>(value);
 }
 
-ObjcId imp_one(ObjcId, Selector, ...) { return nullptr; }
-ObjcId imp_two(ObjcId, Selector, ...) { return nullptr; }
-ObjcId imp_three(ObjcId, Selector, ...) { return nullptr; }
-ObjcId replacement(ObjcId, Selector, ...) { return nullptr; }
+ObjcId imp_one(ObjcId, Selector, ...) { return reinterpret_cast<ObjcId>(1u); }
+ObjcId imp_two(ObjcId, Selector, ...) { return reinterpret_cast<ObjcId>(2u); }
+ObjcId imp_three(ObjcId, Selector, ...) { return reinterpret_cast<ObjcId>(3u); }
+ObjcId replacement(ObjcId, Selector, ...) { return reinterpret_cast<ObjcId>(4u); }
 
 ObjcClass fake_objc_get_class(const char*) {
     return class_at(1u);

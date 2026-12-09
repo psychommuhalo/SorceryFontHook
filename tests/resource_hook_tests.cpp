@@ -1,5 +1,4 @@
 #include "../src/resource_hook.h"
-#include "../src/pak_route_hook.h"
 #include "test_framework.h"
 
 #include <Windows.h>
@@ -98,7 +97,6 @@ bool throw_name_utf8{};
 bool fail_data{};
 bool throw_data{};
 bool block_original{};
-const char* observed_locale_container{};
 const char* resource_name_utf8{"zh_Baskerville"};
 const char* resource_type_utf8{"ktx"};
 std::vector<std::byte> copied_data;
@@ -131,13 +129,6 @@ struct SpellbookLoaderContext {
     std::shared_ptr<std::vector<std::byte>> bytes{
         std::make_shared<std::vector<std::byte>>(
             std::initializer_list<std::byte>{std::byte{0x89}, std::byte{0x50}, std::byte{0x4e}})};
-};
-
-struct LocaleLoaderContext {
-    int calls{};
-    std::shared_ptr<std::vector<std::byte>> bytes{
-        std::make_shared<std::vector<std::byte>>(
-            std::initializer_list<std::byte>{std::byte{0x53}, std::byte{0x74}, std::byte{0x6f}})};
 };
 
 sfh::ObjcClass bundle_class() {
@@ -194,9 +185,6 @@ std::size_t method_index(sfh::ObjcMethod method) {
 
 sfh::ObjcId original_resource(sfh::ObjcId, sfh::Selector, sfh::ObjcId, sfh::ObjcId) {
     ++original_calls;
-    if (observed_locale_container) {
-        sfh::PakLookupScope::record_current("Sorcery1.inkcontent", observed_locale_container);
-    }
     if (block_original) {
         SetEvent(original_entered);
         WaitForSingleObject(original_release, INFINITE);
@@ -344,16 +332,6 @@ sfh::ResourceBytes fake_spellbook_loader(const void* context, std::string_view r
     return resource == "spellbook-01-left" ? sfh::ResourceBytes{loader.bytes} : sfh::ResourceBytes{};
 }
 
-sfh::ResourceBytes fake_locale_loader(const void* context, std::string_view resource,
-                                      std::string_view type, sfh::LocaleMode mode,
-                                      std::string_view container_directory) noexcept {
-    auto& loader = *static_cast<LocaleLoaderContext*>(const_cast<void*>(context));
-    ++loader.calls;
-    return resource == "Sorcery1" && type == "inkcontent" && mode == sfh::LocaleMode::zh &&
-            container_directory == "common"
-        ? sfh::ResourceBytes{loader.bytes} : sfh::ResourceBytes{};
-}
-
 sfh::RuntimeApi fake_api() {
     sfh::RuntimeApi api{};
     api.objc_getClass = &fake_get_class;
@@ -409,7 +387,6 @@ void reset_fake() {
     fail_data = false;
     throw_data = false;
     block_original = false;
-    observed_locale_container = nullptr;
     resource_name_utf8 = "zh_Baskerville";
     resource_type_utf8 = "ktx";
     copied_data.clear();
@@ -541,7 +518,7 @@ SFH_TEST(resource_hook_ui_textures_follow_locale_without_shadowing_fonts_or_spel
     SpellbookLoaderContext spellbook_loader;
     sfh::LocaleState locale_state({});
     sfh::ResourceHookState hooks(api, {&atlas_loader, &fake_loader},
-        {&spellbook_loader, &fake_spellbook_loader}, {}, &locale_state, nullptr,
+        {&spellbook_loader, &fake_spellbook_loader}, &locale_state, nullptr,
         sfh::make_ui_texture_loader(store));
     SFH_REQUIRE(hooks.prepare(bridge, gate));
     sfh::HookTransaction transaction(api);
@@ -827,29 +804,15 @@ SFH_TEST(resource_hook_locale_store_allows_only_json_and_inkcontent) {
                                         "unknown").bytes);
 }
 
-SFH_TEST(resource_hook_normalizes_split_and_suffixed_locale_requests) {
-    const auto split = sfh::normalize_locale_resource_request("Sorcery1", "inkcontent");
-    SFH_REQUIRE(split.has_value());
-    SFH_REQUIRE(split->resource == "Sorcery1");
-    SFH_REQUIRE(split->type == "inkcontent");
-    SFH_REQUIRE(split->canonical_resource == "Sorcery1.inkcontent");
-
-    const auto suffixed_nil = sfh::normalize_locale_resource_request(
-        "Sorcery1.inkcontent", std::nullopt);
-    SFH_REQUIRE(suffixed_nil.has_value());
-    SFH_REQUIRE(suffixed_nil->resource == "Sorcery1");
-    SFH_REQUIRE(suffixed_nil->type == "inkcontent");
-    SFH_REQUIRE(suffixed_nil->canonical_resource == "Sorcery1.inkcontent");
-
-    const auto suffixed_explicit = sfh::normalize_locale_resource_request(
-        "Sorcery1.inkcontent", "inkcontent");
-    SFH_REQUIRE(suffixed_explicit.has_value());
-    SFH_REQUIRE(suffixed_explicit->resource == "Sorcery1");
-    SFH_REQUIRE(suffixed_explicit->type == "inkcontent");
-    SFH_REQUIRE(suffixed_explicit->canonical_resource == "Sorcery1.inkcontent");
-
-    SFH_REQUIRE(!sfh::normalize_locale_resource_request("zh_Baskerville", "ktx").has_value());
-    SFH_REQUIRE(!sfh::normalize_locale_resource_request("Sorcery1.json", "inkcontent").has_value());
+SFH_TEST(resource_hook_classifies_pak_item_names_including_credits) {
+    const auto story = sfh::normalize_locale_resource_request("Sorcery1.inkcontent");
+    SFH_REQUIRE(story && story->resource == "Sorcery1" && story->type == "inkcontent");
+    const auto credits = sfh::normalize_locale_resource_request("credits.html");
+    SFH_REQUIRE(credits && credits->resource == "credits" && credits->type == "html");
+    const auto fight = sfh::normalize_locale_resource_request("FightScenes/ogre.json");
+    SFH_REQUIRE(fight && fight->resource == "FightScenes/ogre" && fight->type == "json");
+    SFH_REQUIRE(!sfh::normalize_locale_resource_request("zh_Baskerville.ktx"));
+    SFH_REQUIRE(!sfh::normalize_locale_resource_request(".json"));
 }
 
 SFH_TEST(resource_hook_nil_type_spellbook_pages_use_independent_loader_and_preserve_font_fallback) {
@@ -901,95 +864,37 @@ SFH_TEST(resource_hook_nil_type_spellbook_pages_use_independent_loader_and_prese
     retire(hooks, transaction, gate);
 }
 
-SFH_TEST(resource_hook_locale_loader_delegates_when_no_pak_container_is_observed) {
+SFH_TEST(resource_hook_delegates_localization_to_the_game_pak_loader) {
     if (!enter_isolated_resource_case(
-            L"locale_inkcontent", L"resource_hook_locale_loader_delegates_when_no_pak_container_is_observed")) return;
+            L"locale_delegates", L"resource_hook_delegates_localization_to_the_game_pak_loader")) return;
     reset_fake();
     auto api = fake_api();
     sfh::RuntimeBridge bridge(api);
     sfh::HookGate gate;
     LoaderContext atlas_loader;
-    LocaleLoaderContext locale_loader;
-    sfh::LocaleState locale_state({});
-    sfh::ResourceHookState hooks(
-        api, {&atlas_loader, &fake_loader}, {}, {&locale_loader, &fake_locale_loader}, &locale_state);
+    SpellbookLoaderContext spellbook_loader;
+    sfh::ResourceHookState hooks(api, {&atlas_loader, &fake_loader},
+        {&spellbook_loader, &fake_spellbook_loader});
     SFH_REQUIRE(hooks.prepare(bridge, gate));
     sfh::HookTransaction transaction(api);
     SFH_REQUIRE(hooks.stage(transaction));
     transaction.commit();
     gate.enable();
 
-    resource_name_utf8 = "Sorcery1";
-    resource_type_utf8 = "inkcontent";
-    SFH_REQUIRE(invoke_class_resource() == pointer_at<sfh::ObjcId>(original_result_value));
-    SFH_REQUIRE(locale_loader.calls == 0);
-    SFH_REQUIRE(original_calls == 1);
+    for (const auto& [resource, type] : std::array{
+             std::pair{"Sorcery1", "inkcontent"}, std::pair{"credits", "html"},
+             std::pair{"Sorcery1.inkcontent", static_cast<const char*>(nullptr)},
+             std::pair{"credits.html", static_cast<const char*>(nullptr)}}) {
+        resource_name_utf8 = resource;
+        resource_type_utf8 = type;
+        SFH_REQUIRE(invoke_class_resource(resource_name_object(),
+                        type ? resource_type_object() : nullptr) ==
+                    pointer_at<sfh::ObjcId>(original_result_value));
+    }
+    SFH_REQUIRE(atlas_loader.calls == 0);
+    SFH_REQUIRE(spellbook_loader.calls == 0);
+    SFH_REQUIRE(original_calls == 4);
     SFH_REQUIRE(data_calls == 0);
-
-    resource_type_utf8 = "bin";
-    SFH_REQUIRE(invoke_class_resource() == pointer_at<sfh::ObjcId>(original_result_value));
-    SFH_REQUIRE(locale_loader.calls == 0);
-    SFH_REQUIRE(original_calls == 2);
-
-    retire(hooks, transaction, gate);
-}
-
-SFH_TEST(resource_hook_locale_loader_replaces_only_after_matching_pak_container_is_observed) {
-    if (!enter_isolated_resource_case(
-            L"locale_container", L"resource_hook_locale_loader_replaces_only_after_matching_pak_container_is_observed")) return;
-    reset_fake();
-    auto api = fake_api();
-    sfh::RuntimeBridge bridge(api);
-    sfh::HookGate gate;
-    LoaderContext atlas_loader;
-    LocaleLoaderContext locale_loader;
-    sfh::LocaleState locale_state({});
-    sfh::ResourceHookState hooks(
-        api, {&atlas_loader, &fake_loader}, {}, {&locale_loader, &fake_locale_loader}, &locale_state);
-    SFH_REQUIRE(hooks.prepare(bridge, gate));
-    sfh::HookTransaction transaction(api);
-    SFH_REQUIRE(hooks.stage(transaction));
-    transaction.commit();
-    gate.enable();
-
-    resource_name_utf8 = "Sorcery1";
-    resource_type_utf8 = "inkcontent";
-    observed_locale_container = "common";
-    SFH_REQUIRE(invoke_class_resource() == pointer_at<sfh::ObjcId>(data_result_value));
-    SFH_REQUIRE(original_calls == 1);
-    SFH_REQUIRE(locale_loader.calls == 1);
-    SFH_REQUIRE(data_calls == 1);
-    SFH_REQUIRE(copied_data == *locale_loader.bytes);
-
-    retire(hooks, transaction, gate);
-}
-
-SFH_TEST(resource_hook_locale_loader_accepts_suffixed_nil_type_request) {
-    if (!enter_isolated_resource_case(
-            L"locale_suffixed_nil", L"resource_hook_locale_loader_accepts_suffixed_nil_type_request")) return;
-    reset_fake();
-    auto api = fake_api();
-    sfh::RuntimeBridge bridge(api);
-    sfh::HookGate gate;
-    LoaderContext atlas_loader;
-    LocaleLoaderContext locale_loader;
-    sfh::LocaleState locale_state({});
-    sfh::ResourceHookState hooks(
-        api, {&atlas_loader, &fake_loader}, {}, {&locale_loader, &fake_locale_loader}, &locale_state);
-    SFH_REQUIRE(hooks.prepare(bridge, gate));
-    sfh::HookTransaction transaction(api);
-    SFH_REQUIRE(hooks.stage(transaction));
-    transaction.commit();
-    gate.enable();
-
-    resource_name_utf8 = "Sorcery1.inkcontent";
-    observed_locale_container = "common";
-    SFH_REQUIRE(invoke_class_resource(resource_name_object(), nullptr) ==
-                pointer_at<sfh::ObjcId>(data_result_value));
-    SFH_REQUIRE(original_calls == 1);
-    SFH_REQUIRE(locale_loader.calls == 1);
-    SFH_REQUIRE(data_calls == 1);
-
     retire(hooks, transaction, gate);
 }
 

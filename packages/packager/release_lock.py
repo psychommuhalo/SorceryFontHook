@@ -5,9 +5,13 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
+import subprocess
 import sys
 import tempfile
+import time
 import zipfile
+from collections.abc import Mapping
 from pathlib import Path, PurePosixPath
 from typing import TYPE_CHECKING, Any
 
@@ -17,7 +21,7 @@ if TYPE_CHECKING:
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from packages.packager.build_contracts import _sha256_file, canonical_json_bytes
+from packages.packager.build_contracts import _sha256_file, canonical_json_bytes, safe_relative
 from packages.packager.incremental_tasks import localization_identity
 
 
@@ -278,6 +282,39 @@ def write_deterministic_zip(root: str | Path, output: str | Path) -> None:
         except FileNotFoundError:
             pass
         raise
+
+
+def write_locale_zip(members: Mapping[str, bytes], output: Path) -> None:
+    """Write in-memory update members using methods supported by the manager."""
+    if "localization/locale.sfhpak" in members:
+        encoder = shutil.which("7z") or shutil.which("7zz")
+        if not encoder and os.name == "nt":
+            installed = Path(os.environ["ProgramFiles"]) / "7-Zip/7z.exe"
+            if installed.is_file():
+                encoder = str(installed)
+        if encoder:
+            # The manager reads standard Deflate. Fix DOS timestamps before encoding.
+            stamp = time.mktime((*ZIP_TIMESTAMP, 0, 0, -1))
+            with tempfile.TemporaryDirectory(dir=output.parent) as directory:
+                work = Path(directory).resolve()
+                for name, data in members.items():
+                    path = work / safe_relative(name, "update ZIP member")
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(data)
+                    os.utime(path, (stamp, stamp))
+                archive = work / "locale.zip"
+                subprocess.run([encoder, "a", "-tzip", "-mm=Deflate", "-mx=9", "-mmt=1",
+                                "-mtc=off", str(archive), "--", *sorted(members)], cwd=work,
+                               stdout=subprocess.DEVNULL, check=True)
+                os.replace(archive, output)
+            return
+    with zipfile.ZipFile(output, "w", allowZip64=False) as archive:
+        for name, data in sorted(members.items()):
+            info = zipfile.ZipInfo(name, date_time=ZIP_TIMESTAMP)
+            info.create_system = 3
+            info.external_attr = ZIP_FILE_MODE << 16
+            method = zipfile.ZIP_STORED if name.endswith((".zlib", ".png")) else zipfile.ZIP_DEFLATED
+            archive.writestr(info, data, compress_type=method, compresslevel=9)
 
 
 def build_external_attestation(

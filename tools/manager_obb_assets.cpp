@@ -576,43 +576,39 @@ void BakeSoftAlphaShadow(DecodedImage& img, int pad_px, int blur_radius,
     img.pixels = std::move(pixels);
 }
 
-void LoadObbAssetBundle(const std::wstring& game_root, ObbAssetBundle& bundle) {
-    bundle = {};
-    const fs::path root(game_root);
-    installer::ZlibApi zlib;
-    std::wstring zlib_err;
-    const bool has_zlib = zlib.load(root / L"zlib1.dll", false, zlib_err);
-    const installer::ZlibApi* zlib_ptr = has_zlib ? &zlib : nullptr;
-    const auto load_monsters = [&](const wchar_t* archive, DecodedImage* map) {
-        std::vector<MonsterRef> monsters;
-        const std::wstring path = (root / archive).wstring();
-        const auto inspected = installer::inspect_obb(path);
-        if (!inspected.ok) return monsters;
-        const ObbFile file(path);
-        std::unordered_map<std::string_view, const installer::ObbEntry*> by_name;
-        by_name.reserve(inspected.entries.size());
-        for (const auto& entry : inspected.entries) by_name.emplace(entry.name, &entry);
-        if (map) {
-            const auto found = by_name.find("S1_map.crn");
-            std::vector<std::uint8_t> bytes;
-            if (found != by_name.end() && ReadObbEntryBytes(file.handle, *found->second, zlib_ptr, bytes))
-                BuildFeatheredMapFromCrn(bytes, *map);
-        }
-        for (const auto& entry : inspected.entries) {
-            if (!IsNumericStem(entry.name, ".ktx")) continue;
-            const auto metadata = by_name.find(entry.name.substr(0, entry.name.size() - 4) + ".img");
-            std::uint32_t width = 700, height = 1180;
-            if (metadata != by_name.end() && metadata->second->packed_size >= 20)
-                ReadImgDisplaySize(file.handle, *metadata->second, zlib_ptr, 65, width, height);
-            monsters.push_back({path, entry.name, entry.data_offset, entry.packed_size,
-                                entry.original_size, width, height});
-        }
-        return monsters;
-    };
-    auto s1 = std::async(std::launch::async, load_monsters, L"s1.obb", &bundle.feathered_map);
-    auto s2 = std::async(std::launch::async, load_monsters, L"s2.obb", nullptr);
+namespace {
 
-    // 1. common.obb UI assets
+std::vector<MonsterRef> LoadStoryAssets(const fs::path& root, const wchar_t* archive,
+                                       const installer::ZlibApi* zlib, DecodedImage* map) {
+    std::vector<MonsterRef> monsters;
+    const std::wstring path = (root / archive).wstring();
+    const auto inspected = installer::inspect_obb(path);
+    if (!inspected.ok) return monsters;
+    const ObbFile file(path);
+    if (map) {
+        const auto found = std::ranges::find(inspected.entries, "S1_map.crn", &installer::ObbEntry::name);
+        std::vector<std::uint8_t> bytes;
+        if (found != inspected.entries.end() && ReadObbEntryBytes(file.handle, *found, zlib, bytes))
+            BuildFeatheredMapFromCrn(bytes, *map);
+        return monsters;
+    }
+    std::unordered_map<std::string_view, const installer::ObbEntry*> by_name;
+    by_name.reserve(inspected.entries.size());
+    for (const auto& entry : inspected.entries) by_name.emplace(entry.name, &entry);
+    for (const auto& entry : inspected.entries) {
+        if (!IsNumericStem(entry.name, ".ktx")) continue;
+        const auto metadata = by_name.find(entry.name.substr(0, entry.name.size() - 4) + ".img");
+        std::uint32_t width = 700, height = 1180;
+        if (metadata != by_name.end() && metadata->second->packed_size >= 20)
+            ReadImgDisplaySize(file.handle, *metadata->second, zlib, 65, width, height);
+        monsters.push_back({path, entry.name, entry.data_offset, entry.packed_size,
+                            entry.original_size, width, height});
+    }
+    return monsters;
+}
+
+template <class Load>
+void WithCommonAssets(const fs::path& root, const installer::ZlibApi* zlib, Load load) {
     const std::wstring common_path = (root / L"common.obb").wstring();
     if (const auto common = installer::inspect_obb(common_path); common.ok) {
         const ObbFile file(common_path);
@@ -620,21 +616,36 @@ void LoadObbAssetBundle(const std::wstring& game_root, ObbAssetBundle& bundle) {
         by_name.reserve(common.entries.size());
         for (const auto& e : common.entries) by_name.emplace(e.name, &e);
 
-        auto load_ui = [&](const char* name, std::uint32_t mip_lvl, DecodedImage& dst) {
+        const auto read = [&](const char* name, std::vector<std::uint8_t>& bytes) {
             const auto it = by_name.find(name);
-            if (it == by_name.end()) return;
+            return it != by_name.end() && ReadObbEntryBytes(file.handle, *it->second, zlib, bytes);
+        };
+        const auto load_ui = [&](const char* name, std::uint32_t mip_lvl, DecodedImage& dst) {
             std::vector<std::uint8_t> bytes;
-            if (!ReadObbEntryBytes(file.handle, *it->second, zlib_ptr, bytes)) return;
+            if (!read(name, bytes)) return;
             if (DecodeCrunchToBgra(bytes, mip_lvl, dst)) PremultiplyBgraInPlace(dst);
         };
         auto load_flag = [&](const char* texture, const char* metadata, DecodedImage& flag) {
             load_ui(texture, 1, flag);
             const auto it = by_name.find(metadata);
             if (flag.valid() && it != by_name.end()) {
-                ReadImgDisplaySize(file.handle, *it->second, zlib_ptr, 1,
+                ReadImgDisplaySize(file.handle, *it->second, zlib, 1,
                                    flag.display_width, flag.display_height);
             }
         };
+        load(read, load_ui, load_flag);
+    }
+}
+
+}  // namespace
+
+void LoadObbHomeAssets(const std::wstring& game_root, ObbAssetBundle& bundle) {
+    const fs::path root(game_root);
+    installer::ZlibApi zlib;
+    std::wstring error;
+    const auto* api = zlib.load(root / L"zlib1.dll", false, error) ? &zlib : nullptr;
+    auto map = std::async(std::launch::async, LoadStoryAssets, root, L"s1.obb", api, &bundle.feathered_map);
+    WithCommonAssets(root, api, [&](const auto&, const auto& load_ui, const auto& load_flag) {
         load_flag("choice-flag-left.ktx", "choice-flag-left.img", bundle.flag_left);
         load_flag("choice-flag-right.ktx", "choice-flag-right.img", bundle.flag_right);
         load_ui("canvas1.ktx", 1, bundle.linen_scrap);
@@ -644,17 +655,47 @@ void LoadObbAssetBundle(const std::wstring& game_root, ObbAssetBundle& bundle) {
             bundle.linen_scrap_pad_y_ratio = pad / static_cast<float>(bundle.linen_scrap.height);
             BakeSoftAlphaShadow(bundle.linen_scrap, pad, 4, 0, 2, 0.18f);
         }
+        load_ui("time-widget-ring.ktx", 0, bundle.brass_ring);
+        load_ui("dot.ktx", 0, bundle.gold_medallion);
+        load_ui("red-button.ktx", 0, bundle.red_seal);
+        load_ui("red-button-highlight.ktx", 0, bundle.red_seal_hi);
+        load_ui("settings-menu-item-separator.png", 0, bundle.separator);
+    });
+    map.get();
+}
+
+void LoadObbSettingsAssets(const std::wstring& game_root, ObbAssetBundle& bundle) {
+    const fs::path root(game_root);
+    installer::ZlibApi zlib;
+    std::wstring error;
+    const auto* api = zlib.load(root / L"zlib1.dll", false, error) ? &zlib : nullptr;
+    WithCommonAssets(root, api, [&](const auto&, const auto& load_ui, const auto&) {
         load_ui("canvas-highlight.ktx", 1, bundle.canvas_highlight);
         load_ui("stitches.ktx", 0, bundle.stitches);
         load_ui("dice-info-bar-bg.ktx", 0, bundle.toggle_track);
         load_ui("dice-info-bar-unit.ktx", 0, bundle.gem_blue);
         load_ui("dice-info-bar-unit-opp.ktx", 0, bundle.gem_red);
         load_ui("dice-info-bar-unit-used.ktx", 0, bundle.gem_off);
-        load_ui("time-widget-ring.ktx", 0, bundle.brass_ring);
-        load_ui("dot.ktx", 0, bundle.gold_medallion);
-        load_ui("red-button.ktx", 0, bundle.red_seal);
-        load_ui("red-button-highlight.ktx", 0, bundle.red_seal_hi);
-        load_ui("settings-menu-item-separator.png", 0, bundle.separator);
+    });
+}
+
+void LoadObbMonsterCatalog(const std::wstring& game_root, ObbAssetBundle& bundle) {
+    if (!bundle.monsters.empty()) return;
+    const fs::path root(game_root);
+    installer::ZlibApi zlib;
+    std::wstring error;
+    const auto* api = zlib.load(root / L"zlib1.dll", false, error) ? &zlib : nullptr;
+    auto s2 = std::async(std::launch::async, LoadStoryAssets, root, L"s2.obb", api, nullptr);
+    bundle.monsters = LoadStoryAssets(root, L"s1.obb", api, nullptr);
+    for (auto& monster : s2.get()) bundle.monsters.push_back(std::move(monster));
+}
+
+void LoadObbSpellbookAssets(const std::wstring& game_root, ObbAssetBundle& bundle) {
+    const fs::path root(game_root);
+    installer::ZlibApi zlib;
+    std::wstring error;
+    const auto* api = zlib.load(root / L"zlib1.dll", false, error) ? &zlib : nullptr;
+    WithCommonAssets(root, api, [&](const auto& read, const auto&, const auto&) {
         constexpr std::array spellbook_entries{
             "spellbook-04-left.ktx", "spellbook-05-right.ktx",
             "spellbook-06-left.ktx", "spellbook-07-right.ktx",
@@ -662,17 +703,22 @@ void LoadObbAssetBundle(const std::wstring& game_root, ObbAssetBundle& bundle) {
         };
         std::array<std::future<void>, spellbook_entries.size()> decode;
         for (size_t i = 0; i < spellbook_entries.size(); ++i) {
-            const auto it = by_name.find(spellbook_entries[i]);
             std::vector<std::uint8_t> bytes;
-            if (it == by_name.end() || !ReadObbEntryBytes(file.handle, *it->second, zlib_ptr, bytes)) continue;
+            if (!read(spellbook_entries[i], bytes)) continue;
             decode[i] = std::async(std::launch::async, [bytes = std::move(bytes), &page = bundle.spellbook_pages[i]] {
                 if (DecodeCrunchToBgra(bytes, 1, page)) PremultiplyBgraInPlace(page);
             });
         }
         for (auto& job : decode) if (job.valid()) job.get();
-    }
-    bundle.monsters = s1.get();
-    for (auto& monster : s2.get()) bundle.monsters.push_back(std::move(monster));
+    });
+}
+
+void LoadObbAssetBundle(const std::wstring& game_root, ObbAssetBundle& bundle) {
+    bundle = {};
+    LoadObbHomeAssets(game_root, bundle);
+    LoadObbSettingsAssets(game_root, bundle);
+    LoadObbMonsterCatalog(game_root, bundle);
+    LoadObbSpellbookAssets(game_root, bundle);
 }
 
 bool LoadMonsterImage(const MonsterRef& ref, const std::wstring& game_root, DecodedImage& out) {

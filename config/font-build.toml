@@ -1,6 +1,8 @@
 schema_version = 1
 
 [font_build]
+# Both font builders use these profiles. The vector builder reads their primary
+# fonts and style flags, and calibrates against the originals in common.obb.
 profile_root = "config/font-profiles"
 release_profiles = [
   "Baskerville",
@@ -14,4 +16,6 @@ release_profiles = [
   "ShangriLaNF",
 ]
 character_sources = [".generated/localization/characters.txt"]
+# The vector builder combines the release character list with the other profile
+# character sources and publishes fonts and font-profiles.json under vector/.
 output_dir = ".generated/fonts"

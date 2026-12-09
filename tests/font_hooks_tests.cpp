@@ -1,7 +1,9 @@
+#include "sfh/dynamic_font_atlas.h"
 #include "sfh/font_hooks.h"
 #include "sfh/hook_control.h"
 #include "sfh/log.h"
 #include "sfh/objc_objects.h"
+#include "native_test_paths.h"
 #include "test_framework.h"
 
 #include <Windows.h>
@@ -14,6 +16,7 @@
 #include <bit>
 #include <memory>
 #include <string>
+#include <thread>
 #include <vector>
 
 namespace {
@@ -48,6 +51,14 @@ int texture_getter_calls{};
 int super_texture_lookup_calls{};
 int texture_retain_count{};
 int proxy_texture_calls_to_emit{};
+bool dynamic_texture_class{};
+uint32_t (*generate_test_texture)(){};
+void (*delete_test_texture)(uint32_t){};
+uint32_t dynamic_texture_name{};
+int dynamic_texture_retain_count{};
+int dynamic_texture_creations{};
+int dynamic_texture_width{};
+int dynamic_texture_height{};
 int method_set_calls{};
 int fail_method_set_call{};
 int font_data_add_calls{};
@@ -68,12 +79,14 @@ const char* utf8_value{"Baskerville"};
 sfh::ObjcId object_argument{};
 sfh::ObjcId font_data_result{};
 sfh::ObjcId run_proxy{};
+sfh::ObjcId second_run_proxy{};
+bool allocate_second_run{};
 sfh::ObjcId super_texture_value{};
 float size_argument{};
 float point_size_value{18.0f};
 float kerning_argument{};
 uint32_t length_argument{};
-std::array<sfh::Imp, 28> hook_methods{};
+std::array<sfh::Imp, 32> hook_methods{};
 float marker_factory_size{};
 bool nested_marker_style{};
 using MarkerFactoryFn = sfh::ObjcId (*)(sfh::ObjcId, sfh::Selector, sfh::ObjcId, float);
@@ -97,6 +110,10 @@ std::array<sfh::Imp, 21> proxy_methods{};
 std::array<sfh::Imp, 21> font_data_methods{};
 std::vector<uintptr_t> method_set_order;
 std::vector<uint32_t> observed_codepoints;
+std::vector<sfh::Glyph> observed_glyphs;
+std::vector<uint8_t> observed_tokens;
+uint16_t observed_atlas_size{};
+float observed_uv_scale{};
 std::vector<std::string> class_lookup_names;
 HANDLE blocked_run_entered{};
 HANDLE blocked_run_release{};
@@ -145,6 +162,10 @@ sfh::Selector object_selector(const char* name) {
     if (std::strcmp(name, "bold") == 0) return pointer_at<sfh::Selector>(25);
     if (std::strcmp(name, "normal") == 0) return pointer_at<sfh::Selector>(26);
     if (std::strcmp(name, "boldItalic") == 0) return pointer_at<sfh::Selector>(27);
+    if (std::strcmp(name, "initWithName:target:") == 0) return pointer_at<sfh::Selector>(28);
+    if (std::strcmp(name, "name") == 0) return pointer_at<sfh::Selector>(29);
+    if (std::strcmp(name, "fixWidth:height:") == 0) return pointer_at<sfh::Selector>(30);
+    if (std::strcmp(name, "init") == 0) return pointer_at<sfh::Selector>(31);
     return nullptr;
 }
 
@@ -157,6 +178,12 @@ sfh::ObjcClass object_class(const char* name) {
     if (std::strcmp(name, "AP_Font_Run") == 0) return pointer_at<sfh::ObjcClass>(113);
     if (std::strcmp(name, "AP_GLProgram") == 0) return pointer_at<sfh::ObjcClass>(114);
     if (std::strcmp(name, "MapMarkerView") == 0) return pointer_at<sfh::ObjcClass>(115);
+    if (dynamic_texture_class && std::strcmp(name, "AP_GLTexture") == 0) {
+        return pointer_at<sfh::ObjcClass>(117);
+    }
+    if (dynamic_texture_class && std::strcmp(name, "NSObject") == 0) {
+        return pointer_at<sfh::ObjcClass>(118);
+    }
     if (hook_methods[24] && std::strcmp(name, "INKMarkupFontSet") == 0) {
         return pointer_at<sfh::ObjcClass>(116);
     }
@@ -168,6 +195,8 @@ sfh::ObjcClass object_get_class(sfh::ObjcId object) {
     if (object == pointer_at<sfh::ObjcId>(402)) return pointer_at<sfh::ObjcClass>(112);
     if (object == pointer_at<sfh::ObjcId>(303)) return pointer_at<sfh::ObjcClass>(103);
     if (object == pointer_at<sfh::ObjcId>(304)) return pointer_at<sfh::ObjcClass>(113);
+    if (object == pointer_at<sfh::ObjcId>(307)) return pointer_at<sfh::ObjcClass>(113);
+    if (object == pointer_at<sfh::ObjcId>(306)) return pointer_at<sfh::ObjcClass>(117);
     return pointer_at<sfh::ObjcClass>(200);
 }
 
@@ -232,6 +261,10 @@ const char* object_encoding(sfh::ObjcMethod method) {
     case 25:
     case 26:
     case 27: return "@8@0:4";
+    case 28: return "@16@0:4@8I12";
+    case 29: return "I8@0:4";
+    case 30: return "v16@0:4i8i12";
+    case 31: return "@8@0:4";
     default: return nullptr;
     }
 }
@@ -247,8 +280,13 @@ sfh::ObjcId return_data(sfh::ObjcId, sfh::Selector, const void*, uint32_t length
 
 sfh::ObjcId return_alloc(sfh::ObjcId receiver, sfh::Selector) {
     if (receiver == reinterpret_cast<sfh::ObjcId>(pointer_at<sfh::ObjcClass>(113))) {
+        if (allocate_second_run) return pointer_at<sfh::ObjcId>(307);
         run_retain_count = 1;
         return pointer_at<sfh::ObjcId>(304);
+    }
+    if (receiver == reinterpret_cast<sfh::ObjcId>(pointer_at<sfh::ObjcClass>(117))) {
+        dynamic_texture_retain_count = 1;
+        return pointer_at<sfh::ObjcId>(306);
     }
     ++proxy_alloc_calls;
     proxy_retain_count = 1;
@@ -262,15 +300,23 @@ sfh::ObjcId return_font_data(sfh::ObjcId self, sfh::Selector, sfh::ObjcId name,
     return font_data_result ? font_data_result : self;
 }
 
+sfh::ObjcId return_init(sfh::ObjcId self, sfh::Selector) { return self; }
+
 sfh::ObjcId return_font_run(sfh::ObjcId self, sfh::Selector, sfh::ObjcId data,
                             float size, float kerning, const char* tokens, uint32_t length) {
     object_argument = data;
-    run_proxy = data;
+    if (self == pointer_at<sfh::ObjcId>(307)) second_run_proxy = data;
+    else run_proxy = data;
     ++proxy_retain_count;
     size_argument = size;
     kerning_argument = kerning;
     length_argument = length;
     if (emit_glyph_calls) {
+        const auto* header = sfh::proxy_header(data, object_selector("header"));
+        observed_atlas_size = header ? header->atlas_size : 0;
+        observed_uv_scale = header ? header->uv_scale : 0.0f;
+        observed_glyphs.clear();
+        observed_tokens.assign(tokens, tokens + length);
         using GlyphFn = const sfh::Glyph* (*)(sfh::ObjcId, sfh::Selector, uint8_t);
         const auto selector = object_selector("dataForGlyph:");
         const auto implementation = proxy_methods[13];
@@ -278,7 +324,10 @@ sfh::ObjcId return_font_run(sfh::ObjcId self, sfh::Selector, sfh::ObjcId data,
             const auto* glyph = std::bit_cast<GlyphFn>(implementation)(
                 data, selector, static_cast<uint8_t>(tokens[index]));
             ++observed_glyph_calls;
-            if (glyph) observed_codepoints.push_back(glyph->codepoint);
+            if (glyph) {
+                observed_codepoints.push_back(glyph->codepoint);
+                observed_glyphs.push_back(*glyph);
+            }
         }
     }
     for (int call = 0; call < proxy_texture_calls_to_emit; ++call) {
@@ -312,6 +361,7 @@ sfh::ObjcId stale_init(sfh::ObjcId self, sfh::Selector, sfh::ObjcId, sfh::ObjcId
 }
 sfh::ObjcId return_retain(sfh::ObjcId self, sfh::Selector) {
     if (self == pointer_at<sfh::ObjcId>(305)) ++texture_retain_count;
+    if (self == pointer_at<sfh::ObjcId>(306)) ++dynamic_texture_retain_count;
     return self;
 }
 sfh::ObjcId return_super_texture(sfh::ObjcId, sfh::Selector) {
@@ -340,6 +390,10 @@ void count_release(sfh::ObjcId self, sfh::Selector) {
             }
         }
         run_proxy = nullptr;
+    } else if (self == pointer_at<sfh::ObjcId>(307)) {
+        const auto proxy = second_run_proxy;
+        second_run_proxy = nullptr;
+        count_release(proxy, object_selector("release"));
     } else if (self == pointer_at<sfh::ObjcId>(303)) {
         --proxy_retain_count;
         if (proxy_retain_count == 0 && hook_methods[10]) {
@@ -353,7 +407,26 @@ void count_release(sfh::ObjcId self, sfh::Selector) {
         }
     } else if (self == pointer_at<sfh::ObjcId>(305)) {
         --texture_retain_count;
+    } else if (self == pointer_at<sfh::ObjcId>(306)) {
+        if (--dynamic_texture_retain_count == 0) {
+            if (dynamic_texture_name && delete_test_texture) delete_test_texture(dynamic_texture_name);
+            dynamic_texture_name = 0;
+        }
     }
+}
+
+sfh::ObjcId return_dynamic_texture(sfh::ObjcId self, sfh::Selector, sfh::ObjcId, uint32_t target) {
+    SFH_REQUIRE(target == 0x0DE1u);
+    ++dynamic_texture_creations;
+    dynamic_texture_name = generate_test_texture ? generate_test_texture() : 0;
+    return self;
+}
+
+uint32_t return_dynamic_texture_name(sfh::ObjcId, sfh::Selector) { return dynamic_texture_name; }
+
+void record_dynamic_texture_size(sfh::ObjcId, sfh::Selector, int width, int height) {
+    dynamic_texture_width = width;
+    dynamic_texture_height = height;
 }
 const char* return_utf8(sfh::ObjcId self, sfh::Selector) {
     return self == pointer_at<sfh::ObjcId>(507) ? "Journal" : utf8_value;
@@ -456,6 +529,9 @@ sfh::Imp object_lookup(sfh::ObjcId receiver, sfh::Selector selector) {
     case 25: return hook_methods[25];
     case 26: return hook_methods[26];
     case 27: return hook_methods[27];
+    case 28: return as_imp(&return_dynamic_texture);
+    case 29: return as_imp(&return_dynamic_texture_name);
+    case 30: return as_imp(&record_dynamic_texture_size);
     default: return nullptr;
     }
 }
@@ -556,6 +632,7 @@ void reset_hook_fake() {
     hook_methods[9] = as_imp(&original_run);
     hook_methods[10] = as_imp(&original_dealloc);
     hook_methods[21] = as_imp(&original_program);
+    hook_methods[31] = as_imp(&return_init);
     object_release_calls = 0;
     original_run_calls = 0;
     original_dealloc_calls = 0;
@@ -572,6 +649,18 @@ void reset_hook_fake() {
     super_texture_lookup_calls = 0;
     texture_retain_count = 0;
     proxy_texture_calls_to_emit = 0;
+    dynamic_texture_class = false;
+    generate_test_texture = nullptr;
+    delete_test_texture = nullptr;
+    dynamic_texture_name = 0;
+    dynamic_texture_retain_count = 0;
+    dynamic_texture_creations = 0;
+    dynamic_texture_width = 0;
+    dynamic_texture_height = 0;
+    second_run_proxy = nullptr;
+    allocate_second_run = false;
+    observed_atlas_size = 0;
+    observed_uv_scale = 0.0f;
     method_set_calls = 0;
     fail_method_set_call = 0;
     font_data_add_calls = 0;
@@ -1908,6 +1997,229 @@ SFH_TEST(font_hook_diagnostic_persistently_replaces_matching_runs_with_phrase) {
 SFH_TEST(font_hook_diagnostic_persistently_replaces_multiple_fonts) {
     if (diagnostic_child_mode()) return;
     SFH_REQUIRE(run_diagnostic_child_process(L"phrases") == 0);
+}
+
+namespace {
+
+template <typename Function>
+Function gl_entry(HMODULE module, const char* name) {
+    const auto entry = GetProcAddress(module, name);
+    SFH_REQUIRE(entry != nullptr);
+    return std::bit_cast<Function>(entry);
+}
+
+constexpr uint32_t texture_2d = 0x0DE1;
+void(WINAPI* test_gl_gen_textures)(int, uint32_t*){};
+void(WINAPI* test_gl_bind_texture)(uint32_t, uint32_t){};
+void(WINAPI* test_gl_delete_textures)(int, const uint32_t*){};
+
+uint32_t generate_game_texture() {
+    uint32_t name{};
+    test_gl_gen_textures(1, &name);
+    test_gl_bind_texture(texture_2d, name);
+    return name;
+}
+
+void delete_game_texture(uint32_t name) { test_gl_delete_textures(1, &name); }
+
+void check_dynamic_draw(sfh::FontHookState& hooks, sfh::HookGate& gate,
+                        const sfh::RuntimeApi& api, sfh::DynamicFontAtlas& atlas) {
+    const auto game = sfh::test::game_directory();
+    const auto egl = LoadLibraryExW((game / L"libEGL.dll").c_str(), nullptr, LOAD_WITH_ALTERED_SEARCH_PATH);
+    const auto gles = LoadLibraryExW((game / L"libGLESv2.dll").c_str(), nullptr, LOAD_WITH_ALTERED_SEARCH_PATH);
+    SFH_REQUIRE(egl && gles);
+    const auto get_display = gl_entry<void*(WINAPI*)(void*)>(egl, "eglGetDisplay");
+    const auto initialize = gl_entry<unsigned(WINAPI*)(void*, int*, int*)>(egl, "eglInitialize");
+    const auto choose_config = gl_entry<unsigned(WINAPI*)(void*, const int*, void**, int, int*)>(egl, "eglChooseConfig");
+    const auto create_surface = gl_entry<void*(WINAPI*)(void*, void*, const int*)>(egl, "eglCreatePbufferSurface");
+    const auto create_context = gl_entry<void*(WINAPI*)(void*, void*, void*, const int*)>(egl, "eglCreateContext");
+    const auto make_current = gl_entry<unsigned(WINAPI*)(void*, void*, void*, void*)>(egl, "eglMakeCurrent");
+    const auto destroy_context = gl_entry<unsigned(WINAPI*)(void*, void*)>(egl, "eglDestroyContext");
+    const auto destroy_surface = gl_entry<unsigned(WINAPI*)(void*, void*)>(egl, "eglDestroySurface");
+    const auto terminate = gl_entry<unsigned(WINAPI*)(void*)>(egl, "eglTerminate");
+    constexpr int config_attrs[]{0x3033, 1, 0x3040, 4, 0x3024, 8, 0x3023, 8, 0x3022, 8, 0x3021, 8, 0x3038};
+    constexpr int pbuffer_attrs[]{0x3057, 1, 0x3056, 1, 0x3038};
+    constexpr int context_attrs[]{0x3098, 2, 0x3038};
+    const auto display = get_display(nullptr);
+    SFH_REQUIRE(display && initialize(display, nullptr, nullptr));
+    void* config{};
+    int count{};
+    SFH_REQUIRE(choose_config(display, config_attrs, &config, 1, &count) && count == 1);
+    const auto surface = create_surface(display, config, pbuffer_attrs);
+    const auto context = create_context(display, config, nullptr, context_attrs);
+    SFH_REQUIRE(surface && context && make_current(display, surface, surface, context));
+
+    test_gl_gen_textures = gl_entry<decltype(test_gl_gen_textures)>(gles, "glGenTextures");
+    test_gl_bind_texture = gl_entry<decltype(test_gl_bind_texture)>(gles, "glBindTexture");
+    test_gl_delete_textures = gl_entry<decltype(test_gl_delete_textures)>(gles, "glDeleteTextures");
+    const auto get_integer = gl_entry<void(WINAPI*)(uint32_t, int*)>(gles, "glGetIntegerv");
+    const auto is_texture = gl_entry<unsigned char(WINAPI*)(uint32_t)>(gles, "glIsTexture");
+    generate_test_texture = &generate_game_texture;
+    delete_test_texture = &delete_game_texture;
+
+    const auto prior = generate_game_texture();
+    const auto selector = object_selector("texture");
+    const auto texture = pointer_at<sfh::ObjcId>(306);
+    SFH_REQUIRE(atlas.pending_uploads(0) > 0);
+    // A stale pre-existing GL error is drained so initial upload still succeeds.
+    test_gl_bind_texture(0, prior);
+    SFH_REQUIRE(sfh::proxy_texture(run_proxy, selector) == texture);
+    SFH_REQUIRE(dynamic_texture_creations == 1);
+    const auto name = dynamic_texture_name;
+    SFH_REQUIRE(is_texture(name) && atlas.pending_uploads(0) == 0);
+    SFH_REQUIRE(dynamic_texture_width == 2048 && dynamic_texture_height == 2048);
+    int binding{};
+    get_integer(0x8069, &binding); // GL_TEXTURE_BINDING_2D
+    SFH_REQUIRE(static_cast<uint32_t>(binding) == prior);
+    const auto other_context = create_context(display, config, nullptr, context_attrs);
+    SFH_REQUIRE(other_context && make_current(display, surface, surface, other_context));
+    SFH_REQUIRE(sfh::proxy_texture(run_proxy, selector) == nullptr);
+    SFH_REQUIRE(make_current(display, surface, surface, context));
+    SFH_REQUIRE(sfh::proxy_texture(run_proxy, selector) == texture);
+    SFH_REQUIRE(dynamic_texture_creations == 1 && dynamic_texture_name == name);
+
+    allocate_second_run = true;
+    uint16_t repeated_text[]{u'A', 0x4E39, u'\r', u'\n', u'A'};
+    const auto first_glyphs = observed_glyphs;
+    const auto first_tokens = observed_tokens;
+    const auto font = pointer_at<sfh::ObjcId>(402);
+    const auto run_selector = object_selector("runForChars:size:kerning:");
+    const auto second_run = pointer_at<sfh::ObjcId>(307);
+    point_size_value = 23.0f;
+    SFH_REQUIRE(sfh::font_run_hook(font, run_selector, repeated_text, 5, 2.5f) == second_run);
+    SFH_REQUIRE(size_argument == 23.0f && kerning_argument == 2.5f);
+    SFH_REQUIRE(observed_tokens == first_tokens && observed_glyphs.size() == first_glyphs.size());
+    for (size_t i = 0; i < first_glyphs.size(); ++i) {
+        SFH_REQUIRE(observed_glyphs[i].codepoint == first_glyphs[i].codepoint);
+        SFH_REQUIRE(observed_glyphs[i].texture_x == first_glyphs[i].texture_x);
+        SFH_REQUIRE(observed_glyphs[i].texture_y == first_glyphs[i].texture_y);
+    }
+    SFH_REQUIRE(second_run_proxy == run_proxy && atlas.pending_uploads(0) == 0);
+
+    const sfh::ObjcObjects objects(api);
+    SFH_REQUIRE(objects.release(second_run));
+    repeated_text[1] = 0x6587;
+    SFH_REQUIRE(sfh::font_run_hook(font, run_selector, repeated_text, 5, 0) == second_run);
+    SFH_REQUIRE(second_run_proxy == run_proxy && atlas.pending_uploads(0) > 0);
+    SFH_REQUIRE(observed_glyphs[2].codepoint == 0x6587);
+    gate.disable();
+    SFH_REQUIRE(gate.wait_idle(1000));
+    SFH_REQUIRE(hooks.release_cached_proxies_after_idle());
+    SFH_REQUIRE(proxy_retain_count == 2 && dynamic_texture_retain_count == 1);
+
+    // A wrong-context call leaves the update dirty and the same wrapper available for retry,
+    // and a stale pre-existing GL error on the owning context is drained before upload.
+    SFH_REQUIRE(make_current(display, surface, surface, other_context));
+    SFH_REQUIRE(sfh::proxy_texture(second_run_proxy, selector) == nullptr);
+    SFH_REQUIRE(atlas.pending_uploads(0) > 0);
+    SFH_REQUIRE(make_current(display, surface, surface, context));
+    test_gl_bind_texture(0, name);
+    SFH_REQUIRE(sfh::proxy_texture(second_run_proxy, selector) == texture);
+    SFH_REQUIRE(dynamic_texture_creations == 1 && dynamic_texture_name == name);
+    SFH_REQUIRE(atlas.pending_uploads(0) == 0);
+
+    SFH_REQUIRE(objects.release(pointer_at<sfh::ObjcId>(304)));
+    SFH_REQUIRE(is_texture(name) && sfh::proxy_texture(second_run_proxy, selector) == texture);
+    SFH_REQUIRE(objects.release(second_run));
+    SFH_REQUIRE(dynamic_texture_retain_count == 0 && !is_texture(name));
+    delete_game_texture(prior);
+    SFH_REQUIRE(make_current(display, nullptr, nullptr, nullptr));
+    SFH_REQUIRE(destroy_context(display, other_context) && destroy_context(display, context));
+    SFH_REQUIRE(destroy_surface(display, surface) && terminate(display));
+}
+
+}
+
+SFH_TEST(font_hook_dynamic_runtime_child) {
+    std::array<wchar_t, 16> mode{};
+    if (!GetEnvironmentVariableW(L"SFH_DYNAMIC_HOOK_CHILD", mode.data(), static_cast<DWORD>(mode.size()))) return;
+    const bool static_fallback = std::wcscmp(mode.data(), L"static") == 0;
+    const bool real_gl = std::wcscmp(mode.data(), L"gl") == 0;
+    reset_hook_fake();
+    dynamic_texture_class = true;
+    const auto root = make_hook_config_root();
+    const auto config = sfh::load_config(root);
+    SFH_REQUIRE(config.config.has_value());
+    const auto western = make_master({u'?', u' ', u'A'});
+    std::vector<uint8_t> coverage(size_t(1024) * 1024, 100);
+    sfh::DynamicFontAtlasOptions options;
+    options.primary.file = sfh::test::fixtures().parent_path().parent_path() / L"config"
+        / L"font-shared" / L"ChillDuanHeiSongPro_Regular.otf";
+    SFH_REQUIRE(std::filesystem::exists(options.primary.file));
+    options.calibration = sfh::DynamicFontCalibration{48.0f, 0.0f};
+    auto atlas = sfh::DynamicFontAtlas::create(options, {*western, coverage});
+    SFH_REQUIRE(atlas);
+    const auto* original_a = western->glyph_for(u'A');
+    auto* atlas_view = atlas.get();
+
+    auto api = object_api();
+    sfh::RuntimeBridge bridge(api);
+    sfh::ProxyRegistry proxies(api);
+    const auto proxy_class = sfh::register_proxy_class(bridge, proxies);
+    SFH_REQUIRE(proxy_class);
+    sfh::HookGate gate;
+    sfh::FontHookState hooks(api, *config.config, proxies, proxy_class, nullptr);
+    SFH_REQUIRE(hooks.bind_dynamic_atlas("Baskerville", western, std::move(atlas)));
+    SFH_REQUIRE(hooks.bind_resource("zh_Baskerville", make_master({u'?', u' ', u'A', 0x4E39, 0x0378})));
+    SFH_REQUIRE(hooks.prepare(bridge, gate));
+    sfh::HookTransaction transaction(api);
+    SFH_REQUIRE(hooks.stage(transaction));
+    gate.enable();
+
+    const auto font = pointer_at<sfh::ObjcId>(402);
+    const auto font_data = pointer_at<sfh::ObjcId>(401);
+    const auto run = pointer_at<sfh::ObjcId>(304);
+    const auto run_selector = object_selector("runForChars:size:kerning:");
+    SFH_REQUIRE(sfh::font_data_init_hook(font_data, object_selector("initWithName:data:"),
+        pointer_at<sfh::ObjcId>(301), pointer_at<sfh::ObjcId>(302)) == font_data);
+    const uint16_t western_only[]{u'A'};
+    SFH_REQUIRE(sfh::font_run_hook(font, run_selector, western_only, 1, 0) == pointer_at<sfh::ObjcId>(500));
+    SFH_REQUIRE(proxy_alloc_calls == 0);
+
+    emit_glyph_calls = true;
+    if (static_fallback) {
+        const uint16_t mixed[]{u'A', 0x4E39, 0x0378};
+        SFH_REQUIRE(sfh::font_run_hook(font, run_selector, mixed, 3, 0) == run);
+        SFH_REQUIRE(observed_atlas_size == 1024 && proxy_init_calls == 1);
+        SFH_REQUIRE(observed_visible_codepoints() == std::vector<uint32_t>({u'A', 0x4E39, 0x0378}));
+        SFH_REQUIRE(sfh::proxy_texture(run_proxy, object_selector("texture")) == super_texture_value);
+        constexpr uint16_t missing_in_both[]{u'A', 0x0379};
+        SFH_REQUIRE(sfh::font_run_hook(font, run_selector, missing_in_both, 2, 0) ==
+                    pointer_at<sfh::ObjcId>(500));
+    } else {
+        const uint16_t mixed[]{u'A', 0x4E39, u'\r', u'\n', u'A'};
+        SFH_REQUIRE(!sfh::DynamicFontAtlas::has_current_context());
+        SFH_REQUIRE(sfh::font_run_hook(font, run_selector, mixed, 5, 0) == run);
+        SFH_REQUIRE(observed_atlas_size == 2048 && observed_uv_scale == western->header().uv_scale);
+        SFH_REQUIRE(observed_codepoints == std::vector<uint32_t>({u'A', 0x200B, 0x4E39, u'\r', u'\n', u'A'}));
+        SFH_REQUIRE(observed_tokens == std::vector<uint8_t>({0, 1, 0, 0, 3, 0}));
+        SFH_REQUIRE(observed_glyphs.front().x_advance == original_a->x_advance);
+        SFH_REQUIRE(observed_glyphs.front().texture_x < 2048 && observed_glyphs[2].texture_x / 2048 == 4);
+        SFH_REQUIRE(proxy_init_calls == 0 && dynamic_texture_creations == 0);
+        SFH_REQUIRE(sfh::proxy_texture(run_proxy, object_selector("texture")) == nullptr);
+        if (real_gl) check_dynamic_draw(hooks, gate, api, *atlas_view);
+    }
+    if (!real_gl) {
+        const sfh::ObjcObjects objects(api);
+        SFH_REQUIRE(objects.release(run));
+        gate.disable();
+        SFH_REQUIRE(gate.wait_idle(1000));
+        SFH_REQUIRE(hooks.release_cached_proxies_after_idle());
+    }
+    SFH_REQUIRE(transaction.rollback());
+    hooks.retire_after_rollback();
+}
+
+SFH_TEST(font_hook_dynamic_routes_without_context_and_falls_back_as_run) {
+    SFH_REQUIRE(run_hook_child_process(L"SFH_DYNAMIC_HOOK_CHILD", L"font_hook_dynamic_runtime_child", L"cpu") == 0);
+    SFH_REQUIRE(run_hook_child_process(L"SFH_DYNAMIC_HOOK_CHILD", L"font_hook_dynamic_runtime_child", L"static") == 0);
+}
+
+SFH_TEST(font_hook_dynamic_draw_uploads_game_texture_and_keeps_it_with_run) {
+    const auto game = sfh::test::game_directory();
+    if (!std::filesystem::exists(game / L"libEGL.dll") ||
+        !std::filesystem::exists(game / L"libGLESv2.dll")) return;
+    SFH_REQUIRE(run_hook_child_process(L"SFH_DYNAMIC_HOOK_CHILD", L"font_hook_dynamic_runtime_child", L"gl") == 0);
 }
 
 SFH_TEST(font_hook_success_external_route_runs_in_isolated_runtime) {
