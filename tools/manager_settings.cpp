@@ -292,6 +292,27 @@ void set_bool_preserving(std::string& text, std::string_view header, std::string
     set(text, header, key, value ? "on" : "off");
 }
 
+std::wstring decode_vector_font_binding(std::string_view value) {
+    if (value.empty()) return {};
+    const auto size = static_cast<int>(value.size());
+    const auto length = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, value.data(), size, nullptr, 0);
+    std::wstring wide(length, L'\0');
+    if (length) MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, value.data(), size, wide.data(), length);
+    return wide;
+}
+
+std::optional<std::string> encode_vector_font_binding(std::wstring_view value) {
+    if (value.size() > main_limit || value.find_first_of(L"\r\n\0", 0, 3) != value.npos) return std::nullopt;
+    if (value.empty()) return std::string{};
+    const auto size = static_cast<int>(value.size());
+    const auto length = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, value.data(), size, nullptr, 0, nullptr, nullptr);
+    if (!length) return std::nullopt;
+    std::string encoded(length, '\0');
+    if (WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, value.data(), size,
+                            encoded.data(), length, nullptr, nullptr) != length) return std::nullopt;
+    return std::string(trim(encoded));
+}
+
 void populate_settings_from_texts(std::string_view general_text, std::string_view language_text,
                                   ManagerSettings& result) {
     const auto general = section(general_text, "[general]");
@@ -301,6 +322,11 @@ void populate_settings_from_texts(std::string_view general_text, std::string_vie
     else result.font_rendering = L"auto";
     const auto body_style = parse_body_italic_style(get(general_text, general, "body_italic_style"));
     result.body_italic_style = body_style.empty() ? L"bold" : body_style;
+    const auto vector_fonts = section(general_text, vector_font_section);
+    for (size_t index = 0; index < vector_font_profiles.size(); ++index) {
+        result.vector_font_bindings[index] = decode_vector_font_binding(
+            get(general_text, vector_fonts, vector_font_profiles[index]));
+    }
 
     const auto lang_sec = section(language_text, "[language]");
     if (get(language_text, lang_sec, "profile") == "original") result.language = L"original";
@@ -382,6 +408,16 @@ bool save_manager_settings(const std::wstring& game_root, const ManagerSettings&
     const auto old_body_style = get(text, section(text, "[general]"), "body_italic_style");
     if ((!old_body_style.empty() || body_style != "bold") && !equals_ascii_ci(old_body_style, body_style)) {
         set(text, "[general]", "body_italic_style", body_style);
+    }
+    for (size_t index = 0; index < vector_font_profiles.size(); ++index) {
+        const auto profile = vector_font_profiles[index];
+        const auto encoded = encode_vector_font_binding(settings.vector_font_bindings[index]);
+        if (!encoded || (!encoded->empty() && !parse_vector_font_binding(*encoded))) {
+            return fail(error, L"矢量字体绑定格式无效：" + std::wstring(profile.begin(), profile.end()));
+        }
+        if (!encoded->empty() || !entries(text, section(text, vector_font_section), profile).empty()) {
+            set(text, vector_font_section, profile, *encoded);
+        }
     }
     set(text, "[language]", "profile", settings.language == L"zh-CN" ? "zh-CN" : "original");
     if (settings.show_selector.has_value()) {
@@ -491,6 +527,16 @@ std::string format_manager_settings_snippet(const ManagerSettings& settings) {
     out += "[language]\r\n";
     out += "profile="; out += lang; out += "\r\n";
     out += "show_selector="; out += sel;
+    out += "\r\n";
+    out += vector_font_section;
+    for (size_t index = 0; index < vector_font_profiles.size(); ++index) {
+        const auto encoded = encode_vector_font_binding(settings.vector_font_bindings[index]);
+        if (!encoded) continue;
+        out += "\r\n";
+        out += vector_font_profiles[index];
+        out += '=';
+        out += *encoded;
+    }
     return out;
 }
 
@@ -500,7 +546,8 @@ bool parse_manager_settings_snippet(std::string_view snippet_utf8, ManagerSettin
     if (snippet_utf8.starts_with(bom)) snippet_utf8.remove_prefix(bom.size());
 
     ManagerSettings parsed = settings;
-    std::string current_section;
+    std::string_view current_section;
+    std::array<bool, vector_font_profiles.size()> seen_vector_fonts{};
     for (size_t pos = 0; pos < snippet_utf8.size();) {
         const size_t eol = snippet_utf8.find('\n', pos);
         const size_t next = (eol == snippet_utf8.npos) ? snippet_utf8.size() : eol + 1;
@@ -510,7 +557,7 @@ bool parse_manager_settings_snippet(std::string_view snippet_utf8, ManagerSettin
         const std::string_view line = trim(raw);
         if (line.empty() || line.starts_with(';') || line.starts_with('#') || line.starts_with("//")) continue;
         if (line.starts_with('[') && line.ends_with(']')) {
-            current_section = std::string(line);
+            current_section = line;
             continue;
         }
         const size_t eq = line.find('=');
@@ -518,7 +565,15 @@ bool parse_manager_settings_snippet(std::string_view snippet_utf8, ManagerSettin
         const std::string_view key = trim(line.substr(0, eq));
         const std::string_view val = trim(line.substr(eq + 1));
 
-        if (equals_ascii_ci(key, "font_scale")) {
+        if (equals_ascii_ci(current_section, vector_font_section)) {
+            const auto index = vector_font_profile_index(key);
+            if (index == vector_font_profiles.size() || seen_vector_fonts[index] ||
+                (!val.empty() && !parse_vector_font_binding(val))) {
+                return fail(error, L"请检查 [vector_fonts] 中的字体绑定。每个字体只能填写一次。");
+            }
+            seen_vector_fonts[index] = true;
+            parsed.vector_font_bindings[index] = decode_vector_font_binding(val);
+        } else if (equals_ascii_ci(key, "font_scale")) {
             float v{};
             const auto r = std::from_chars(val.data(), val.data() + val.size(), v);
             if (r.ec != std::errc{} || r.ptr != val.data() + val.size() || !valid_scale(v, 2.0f)) {

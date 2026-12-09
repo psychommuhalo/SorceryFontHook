@@ -14,3 +14,18 @@ SFH_TEST(font_shader_replaces_only_the_native_monochrome_font_program) {
     SFH_REQUIRE(output.find("color.a * alpha") != output.npos);
     SFH_REQUIRE(output.find("fwidth") != output.npos);
 }
+
+SFH_TEST(font_shader_decodes_dynamic_red_plane_and_keeps_static_rgb) {
+    const auto selected = sfh::distance_font_shader("uniform mat3 transform; _texCoord = texCoord;",
+        "float alpha = TEXTURE_2D_BIAS(tex, _texCoord, -0.25).r; color.a * alpha");
+    SFH_REQUIRE(selected);
+    const std::string_view output{selected->fragment};
+    SFH_REQUIRE(output.find("if (_texCoord.x < 1.0)") != output.npos);
+    SFH_REQUIRE(output.find("float distanceValue = distances.r;") != output.npos);
+    SFH_REQUIRE(output.find("plane == 2.0) distanceValue = distances.g;") != output.npos);
+    SFH_REQUIRE(output.find("plane == 3.0) distanceValue = distances.b;") != output.npos);
+    SFH_REQUIRE(output.find("dynamicPage = plane == 4.0;") != output.npos);
+    SFH_REQUIRE(output.find("_texCoord.y < 1.0 ? 0.5 : (dynamicPage ? 0.4255 : 0.44)") != output.npos);
+    SFH_REQUIRE(output.find("dynamicPage ? 2048.0 : 4096.0") != output.npos);
+    SFH_REQUIRE(output.find("dynamicPage ? 6.0 : 8.0") != output.npos);
+}

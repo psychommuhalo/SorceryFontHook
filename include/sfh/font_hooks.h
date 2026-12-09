@@ -18,6 +18,8 @@
 
 namespace sfh {
 
+class DynamicFontAtlas;
+
 enum class Route {
     original,
     external,
@@ -47,9 +49,15 @@ CarrierFont make_carrier_font(const MasterFont& master, const Glyph& missing) no
 
 class FontIdentityRegistry {
 public:
+    struct Read {
+        std::optional<HookGate::CallToken> guard;
+        std::string_view name;
+    };
+
     FontIdentityRegistry() noexcept;
 
     bool record(ObjcId object, std::string_view name) noexcept;
+    Read read(ObjcId object) const noexcept;
     std::optional<std::string> find(ObjcId object) const noexcept;
     void erase(ObjcId object) noexcept;
 
@@ -68,6 +76,8 @@ public:
 
     bool bind_resource(std::string_view replacement_name,
                        std::shared_ptr<const MasterFont> master) noexcept;
+    bool bind_dynamic_atlas(std::string_view original_name, std::shared_ptr<const MasterFont> western,
+                            std::unique_ptr<DynamicFontAtlas> atlas) noexcept;
     bool prepare(RuntimeBridge& bridge, HookGate& gate) noexcept;
     bool stage(HookTransaction& transaction) noexcept;
     bool release_cached_proxies_after_idle() noexcept;

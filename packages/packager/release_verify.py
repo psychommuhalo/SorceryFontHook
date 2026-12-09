@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import json
 import os
 from pathlib import Path
 import re
@@ -14,7 +15,7 @@ from urllib.parse import unquote
 from zipfile import BadZipFile, ZipFile
 
 from packages.packager import build_obb_install_payload, release_lock
-from packages.packager.build_contracts import _sha256_file, safe_relative
+from packages.packager.build_contracts import _sha256_file, canonical_json_bytes, safe_relative
 from packages.packager.incremental_tasks import LocalizationIdentity
 
 
@@ -28,7 +29,13 @@ ATTESTATION = "SorceryFontHook.attestation.json"
 PLAYER_DIR = "SorceryFontHook"
 INSTALLER = "Install SorceryFontHook.exe"
 UNINSTALLER = "Uninstall SorceryFontHook.exe"
-LOCALIZATION_FILES = ("install.manifest", "runtime-layouts.json", "font-coverage.txt")
+LOCALIZATION_FILES = ("locale.sfhpak",)
+_LEGACY_LOCALIZATION_FILES = ("install.manifest", "runtime-layouts.json", "font-coverage.txt")
+_INSTALL_MANIFEST = "localization/install.manifest"
+_LOCALE_PAK = "localization/locale.sfhpak"
+_VECTOR_FONT_ROOT = "mods/fonts/vector/"
+_VECTOR_FONT_INDEX = _VECTOR_FONT_ROOT + "font-profiles.json"
+_FONT_EXTENSIONS = {".ttf", ".otf", ".ttc", ".otc"}
 CI_FILES = ("SHA256SUMS.txt", release_lock.LOCK_FILE_NAME)
 _NATIVE_FILES = {
     "SorceryFontHook.dll": {"kernel32.dll", "api-ms-win-core-synch-l1-2-0.dll"},
@@ -38,7 +45,7 @@ _NATIVE_FILES = {
     },
     "SorceryFontHookUninstaller.exe": {"user32.dll", "kernel32.dll"},
 }
-_FORBIDDEN_EXTENSIONS = {".obb", ".pdb", ".lib", ".exp", ".ilk", ".py", ".ps1", ".ttf", ".otf"}
+_FORBIDDEN_EXTENSIONS = {".obb", ".pdb", ".lib", ".exp", ".ilk", ".py", ".ps1", *_FONT_EXTENSIONS}
 
 
 def _visual_studio_tool(name: str, pattern: str) -> str:
@@ -82,7 +89,7 @@ def _verify_native(image: Path, dumpbin: str, allowed: set[str]) -> None:
 def build_native(root: Path, game_root: Path) -> Path:
     msbuild = _visual_studio_tool("MSBuild.exe", "MSBuild/Current/Bin/MSBuild.exe")
     dumpbin = _visual_studio_tool("dumpbin.exe", "VC/Tools/MSVC/*/bin/Hostx*/x86/dumpbin.exe")
-    output = root / "out/Win32/Release"
+    output = root / ".generated/release-native/Win32/Release"
     subprocess.run(
         [msbuild, str(root / "SorceryFontHook.sln"), "/t:Build",
          "/p:Configuration=Release", "/p:Platform=Win32", f"/p:OutDir={output}{os.sep}",
@@ -105,7 +112,7 @@ def _copy_files(target: Path, files: dict[str, Path]) -> None:
         shutil.copyfile(source, destination)
 
 
-def _verify_zip(archive: Path, expected: set[str]) -> None:
+def _verify_zip(archive: Path, expected: set[str], *, vector_fonts: set[str] | None = None) -> None:
     try:
         with ZipFile(archive) as package:
             names = package.namelist()
@@ -115,7 +122,9 @@ def _verify_zip(archive: Path, expected: set[str]) -> None:
         raise ValueError(f"unexpected ZIP members in {archive.name}: {sorted(set(names) ^ expected)}")
     for name in names:
         path = safe_relative(name, "ZIP member")
-        if path.as_posix() != name or path.suffix.casefold() in _FORBIDDEN_EXTENSIONS:
+        allowed_vector = (vector_fonts is not None and name in vector_fonts
+                          and path.suffix.casefold() in _FONT_EXTENSIONS)
+        if path.as_posix() != name or (path.suffix.casefold() in _FORBIDDEN_EXTENSIONS and not allowed_vector):
             raise ValueError(f"forbidden ZIP member in {archive.name}: {name}")
 
 
@@ -130,7 +139,7 @@ def _localization_members(root: Path) -> tuple[str, ...]:
         raise ValueError("install manifest has no payload entries")
     optional = ("ui-strings.json",) if (root / "ui-strings.json").is_file() else ()
     return tuple(f"localization/{name}" for name in (
-        *LOCALIZATION_FILES, *optional, *(f"payload/{name}" for name in payload),
+        *_LEGACY_LOCALIZATION_FILES, *optional, *(f"payload/{name}" for name in payload),
     ))
 
 
@@ -143,25 +152,77 @@ def _font_files(font_output: Path, font_names: tuple[str, ...], *, distance: boo
     }
 
 
+def _validate_vector_font_members(files: dict[str, Path]) -> None:
+    if _VECTOR_FONT_INDEX not in files or len(files) < 2:
+        raise ValueError("vector font build did not produce a profile index and fonts")
+    names = set()
+    for name in files:
+        path = safe_relative(name, "vector font member")
+        if (path.as_posix() != name or not name.startswith(_VECTOR_FONT_ROOT)
+                or (name != _VECTOR_FONT_INDEX and path.suffix.casefold() not in _FONT_EXTENSIONS)
+                or any(":" in part for part in path.parts) or name.casefold() in names):
+            raise ValueError(f"invalid vector font member: {name}")
+        names.add(name.casefold())
+
+
+def _build_locale_pak(members: dict[str, bytes], runtime: dict, metadata: dict[str, bytes]) -> bytes:
+    from packages.packager.locale_pak import build_locale_pak
+    from packages.packager.rlb_compiler import compile_rlb
+
+    return build_locale_pak({**members, **metadata, "runtime-layouts.rlb": compile_rlb(runtime)}, all_raw=True)
+
+
+def _release_overlay(game_root: Path, output: Path) -> tuple[dict[str, bytes], dict[str, object]]:
+    records = build_obb_install_payload._localized_files(output / "locale/zh")
+    members = {f"{container}/{name}": path.read_bytes() for container, name, path in records}
+    context = build_obb_install_payload.prepare_payload(game_root, tuple(members))
+    headers = [
+        ("schema", build_obb_install_payload.SCHEMA),
+        ("release", str(build_obb_install_payload.RELEASE)),
+        ("game", "Sorcery!.exe", str(context.game_size), context.game_sha256),
+        ("zlib", "zlib1.dll", str(context.zlib_size), context.zlib_sha256),
+        *[("obb", name, str(size), digest) for name, (size, digest) in sorted(context.obbs.items())],
+    ]
+    # The overlay installer validates original game identities from this manifest.
+    manifest = "".join("\t".join(row) + "\r\n" for row in headers).encode("ascii")
+    archive = _build_locale_pak(members, json.loads((output / "runtime-layouts.json").read_bytes()), {
+        "font-coverage.txt": (output / "characters.txt").read_bytes(),
+        "ui-strings.json": (output / "ui-strings.json").read_bytes(),
+    })
+    build_obb_install_payload.verify_payload_source(context)
+    return {_INSTALL_MANIFEST: manifest, _LOCALE_PAK: archive}, {
+        "status": "verified",
+        "format": "SFHPAK01",
+        "release": build_obb_install_payload.RELEASE,
+        "containers": len(context.obbs),
+        "replacements": len(members),
+        "manifest_sha256": build_obb_install_payload._sha256_bytes(manifest),
+    }
+
+
 def _write_player(
-    root: Path, staged: Path, player: Path, localization: Path, native: Path,
-    font_output: Path, font_names: tuple[str, ...], *,
+    root: Path, staged: Path, player: Path, localization: dict[str, bytes], native: Path,
+    vector_fonts: dict[str, Path], distance_fonts: dict[str, Path], *,
     identity: LocalizationIdentity, ci_evidence: bool, textures: tuple[Path, ...] = (),
 ) -> None:
+    _validate_vector_font_members(vector_fonts)
     assets = {
         "SorceryFontHook.dll": native / "SorceryFontHook.dll",
         "defaults/mods/SorceryFontHook.ini": root / "config/SorceryFontHook.release.ini",
-        **_font_files(font_output, font_names, distance=True),
+        **vector_fonts,
+        **distance_fonts,
         **{f"mods/textures/zh/{path.name}": path for path in textures},
     }
     package_root = player / PLAYER_DIR
     _copy_files(package_root, assets)
-    shutil.copytree(localization, package_root / "localization")
+    (package_root / "localization").mkdir()
+    for name in (_INSTALL_MANIFEST, _LOCALE_PAK):
+        (package_root / name).write_bytes(localization[name])
     _copy_files(player, {
         INSTALLER: native / "SorceryFontHookLauncher.exe",
         UNINSTALLER: native / "SorceryFontHookUninstaller.exe",
     })
-    expected = set(assets) | set(_localization_members(localization))
+    expected = set(assets) | {_INSTALL_MANIFEST, _LOCALE_PAK}
     if ci_evidence:
         lock = release_lock.build_release_lock(package_root, {}, authoritative_localization=identity)
         sums = package_root / "SHA256SUMS.txt"
@@ -174,8 +235,9 @@ def _write_player(
         release_lock.write_canonical_json(package_root / CI_FILES[1], lock)
         expected.update(CI_FILES)
     archive = staged / PLAYER_ARCHIVE
-    release_lock.write_deterministic_zip(player, archive)
-    _verify_zip(archive, {INSTALLER, UNINSTALLER, *(f"{PLAYER_DIR}/{name}" for name in expected)})
+    paths = {INSTALLER, UNINSTALLER, *(f"{PLAYER_DIR}/{name}" for name in expected)}
+    release_lock.write_locale_zip({name: (player / name).read_bytes() for name in paths}, archive)
+    _verify_zip(archive, paths, vector_fonts={f"{PLAYER_DIR}/{name}" for name in vector_fonts})
     if ci_evidence:
         release_lock.build_external_attestation(
             archive, package_root / release_lock.LOCK_FILE_NAME, staged / ATTESTATION
@@ -188,11 +250,11 @@ def _publication_time() -> datetime:
     return datetime.fromtimestamp(int(epoch), timezone.utc) if epoch else datetime.now(timezone.utc)
 
 
-def _write_locale_update(staged: Path, update: Path, localization: Path, version: str,
+def _write_locale_update(staged: Path, files: dict[str, bytes], version: str,
                          textures: tuple[Path, ...] = (), *, paratranz_meta: dict | None = None,
                          generated: datetime | None = None) -> None:
-    texture_files = {f"localization/textures/{path.name}": path for path in textures}
-    paths = sorted((*_localization_members(localization), *texture_files))
+    files = {**files, **{f"localization/textures/{path.name}": path.read_bytes() for path in textures}}
+    paths = sorted(files)
     manifest = {
         "version": version,
         "generated_at": (generated or _publication_time()).isoformat(timespec="seconds"),
@@ -202,12 +264,10 @@ def _write_locale_update(staged: Path, update: Path, localization: Path, version
     if paratranz_meta is not None:
         for key in ("paratranz_fingerprint", "paratranz_updated_at"):
             manifest[key] = paratranz_meta[key]
-    release_lock.write_canonical_json(update / "update.manifest.json", manifest)
-    shutil.move(localization, update / "localization")
-    _copy_files(update, texture_files)
+    files["update.manifest.json"] = canonical_json_bytes(manifest)
     archive = staged / UPDATE_ARCHIVE
-    release_lock.write_deterministic_zip(update, archive)
-    _verify_zip(archive, {"update.manifest.json", *paths})
+    release_lock.write_locale_zip(files, archive)
+    _verify_zip(archive, set(files))
 
 
 def _locale_textures(root: Path) -> tuple[Path, ...]:
@@ -246,7 +306,9 @@ def stage_locale_update(
             game_root, localization_output, payload,
             no_cache=no_cache, game_metadata=game_metadata,
         )
-        _write_locale_update(staged, work / "update", payload / "localization", version,
+        localization = payload / "localization"
+        files = {name: (payload / name).read_bytes() for name in _localization_members(localization)}
+        _write_locale_update(staged, files, version,
                              _locale_textures(root), paratranz_meta=paratranz_meta, generated=generated)
     archive = staged / UPDATE_ARCHIVE
     digest = _sha256_file(archive)
@@ -300,36 +362,35 @@ def _write_font_kit(
 def stage_release(
     root: Path, game_root: Path, staged: Path, localization_output: Path, font_output: Path,
     profile_root: Path, release_profiles: tuple[str, ...], identity: LocalizationIdentity, *,
-    no_cache: bool = False, ci_evidence: bool = False,
-    emit_bitmap_pack: bool = False, emit_font_kit: bool = False,
+    vector_fonts: dict[str, Path], emit_distance_fonts: bool = False,
+    ci_evidence: bool = False, emit_bitmap_pack: bool = False, emit_font_kit: bool = False,
 ) -> dict[str, object]:
     from packages.packager.font_converter.profile_config import _load_profile
 
     native = build_native(root, game_root)
-    profiles = tuple(_load_profile(profile_root / name) for name in release_profiles)
+    profiles = tuple(_load_profile(profile_root / name) for name in release_profiles) if (
+        emit_distance_fonts or emit_bitmap_pack or emit_font_kit
+    ) else ()
     font_names = tuple(profile.output_name for profile in profiles)
+    distance_fonts = _font_files(font_output, font_names, distance=True) if emit_distance_fonts else {}
     characters = localization_output / "characters.txt"
     textures = _locale_textures(root)
-    # The payload builder guards its original game tree against output overlap.
-    with tempfile.TemporaryDirectory(prefix="sfh-release-payload-") as temporary:
-        payload = Path(temporary) / "payload"
-        report = _stage_install_payload(game_root, localization_output, payload, no_cache=no_cache)
-        localization = payload / "localization"
-        with tempfile.TemporaryDirectory(prefix=".release-", dir=staged) as workspace:
-            work = Path(workspace)
-            _write_player(root, staged, work / "player", localization, native, font_output,
-                          font_names, identity=identity, ci_evidence=ci_evidence, textures=textures)
-            version = os.environ.get("GITHUB_REF_NAME") or subprocess.check_output(
-                ["git", "describe", "--tags", "--always"], cwd=root, text=True
-            ).strip()
-            _write_locale_update(staged, work / "update", localization, version, textures)
-            if emit_bitmap_pack:
-                bitmap = work / "bitmap"
-                files = {f"{PLAYER_DIR}/{name}": path for name, path in
-                         _font_files(font_output, font_names, distance=False).items()}
-                _copy_files(bitmap, files)
-                release_lock.write_deterministic_zip(bitmap, staged / BITMAP_ARCHIVE)
-                _verify_zip(staged / BITMAP_ARCHIVE, set(files))
-            if emit_font_kit:
-                _write_font_kit(root, work / "kit", staged / FONT_KIT_ARCHIVE, profiles, characters)
+    localization, report = _release_overlay(game_root, localization_output)
+    with tempfile.TemporaryDirectory(prefix=".release-", dir=staged) as workspace:
+        work = Path(workspace)
+        _write_player(root, staged, work / "player", localization, native, vector_fonts,
+                      distance_fonts, identity=identity, ci_evidence=ci_evidence, textures=textures)
+        version = os.environ.get("GITHUB_REF_NAME") or subprocess.check_output(
+            ["git", "describe", "--tags", "--always"], cwd=root, text=True
+        ).strip()
+        _write_locale_update(staged, {_LOCALE_PAK: localization[_LOCALE_PAK]}, version, textures)
+        if emit_bitmap_pack:
+            bitmap = work / "bitmap"
+            files = {f"{PLAYER_DIR}/{name}": path for name, path in
+                     _font_files(font_output, font_names, distance=False).items()}
+            _copy_files(bitmap, files)
+            release_lock.write_deterministic_zip(bitmap, staged / BITMAP_ARCHIVE)
+            _verify_zip(staged / BITMAP_ARCHIVE, set(files))
+        if emit_font_kit:
+            _write_font_kit(root, work / "kit", staged / FONT_KIT_ARCHIVE, profiles, characters)
     return report

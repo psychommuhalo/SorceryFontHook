@@ -8,6 +8,24 @@ from packages.packager import release_inputs
 
 
 class ReleaseInputsTests(unittest.TestCase):
+    def test_overlay_zip_roundtrips_raw_pak_with_standard_zip_methods(self):
+        from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
+        from packages.packager.locale_pak import build_locale_pak, read_locale_pak
+        from packages.packager.release_lock import write_locale_zip
+
+        entries = {"s1/story.json": b"story" * 1000, "runtime-layouts.rlb": b"RLB01"}
+        pak = build_locale_pak(entries, all_raw=True)
+        self.assertIn(entries["s1/story.json"], pak)
+        files = {"localization/locale.sfhpak": pak, "update.manifest.json": b"{}"}
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "update.zip"
+            write_locale_zip(files, output)
+            with ZipFile(output) as archive:
+                self.assertEqual(set(archive.namelist()), set(files))
+                self.assertTrue(all(i.compress_type in (ZIP_STORED, ZIP_DEFLATED)
+                                    for i in archive.infolist()))
+                self.assertEqual(read_locale_pak(archive.read("localization/locale.sfhpak")), entries)
+
     def test_layered_release_closes_registry_and_lock_tracks_both_trees(self):
         from packages.packager.validate_release_localization import validate_release_localization
         from packages.packager.release_lock import release_localization_identity
@@ -236,6 +254,43 @@ class ReleaseInputsTests(unittest.TestCase):
             result = release_inputs.load_release_inputs(root)
             self.assertEqual(result.effective.relative_paths, ('S1/trans.json.json',))
             self.assertEqual(result.effective.rows[0].translation, '甲')
+
+    def test_stripped_body_hints_are_restored_only_for_the_exact_row(self):
+        from packages.packager.template_contracts import _body_root_source_window
+
+        with tempfile.TemporaryDirectory() as temporary:
+            project = Path(temporary)
+            root = project / 'utf8'
+            (root / '完整句').mkdir(parents=True)
+            route = 'Sorcery1/Sorcery1_Localization.csv.json'
+            key = 's1.stitches.stitches.intro.content.content.0-3.root.__body_template__'
+            source = project / 'localization/source/s1_stub/Sorcery1Reference.json'
+            source.parent.mkdir(parents=True)
+            source.write_text(json.dumps({'stitches': {'intro': {'content': [
+                'Look, ', {'buildingBlock': 'name'}, '!']}}}), encoding='utf-8')
+            original = 'Look, ⟦Name:01⟧!'
+            context = '\n'.join((
+                '上文：阅读注释',
+                'Source owner: s1',
+                'Source pointer: /stitches/intro/content',
+                'Source window: [0, 3]',
+                'Source execution path: root',
+                'Template slot sources: [{"token":"⟦Name:01⟧","source_pointer":"/stitches/intro/content/1"}]',
+            ))
+            fixed = dict(key=key, original=original, translation='旧译文', stage=5, context=context)
+            self.write(project, 'fixed', route, [fixed])
+            compact = dict(key=key, original=original, translation='新译文', stage=3)
+            self.write(root, '模版句', route, [compact, dict(compact, original='Other')])
+            snapshot = release_inputs.load_release_snapshot(
+                root, registry={}, excluded_route='native.json',
+                contexts=release_inputs.load_body_contexts(project / 'fixed'),
+            )
+            rows = {row.original: row for row in snapshot.rows}
+            restored = rows[original]
+            self.assertEqual((restored.translation, restored.stage), ('新译文', 3))
+            self.assertEqual(_body_root_source_window(restored), ('s1', '/stitches/intro/content', (0, 3), 'root'))
+            self.assertNotIn('阅读注释', restored.context)
+            self.assertIsNone(rows['Other'].context)
 
     def test_approved_whitespace_deletion_is_normalized_only_for_runtime(self):
         with tempfile.TemporaryDirectory() as temporary:

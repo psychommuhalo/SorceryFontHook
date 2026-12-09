@@ -48,11 +48,12 @@ std::optional<uint32_t> MasterFont::index_for(uint32_t codepoint) const noexcept
 }
 
 const Glyph* MasterFont::glyph_for(uint32_t codepoint) const noexcept {
-    auto index = index_for(codepoint);
-    if (!index) {
-        index = missing_index_;
-    }
-    return index ? &glyphs_[*index] : nullptr;
+    const auto index = index_for(codepoint);
+    return index ? &glyphs_[*index] : missing_glyph();
+}
+
+const Glyph* MasterFont::missing_glyph() const noexcept {
+    return missing_index_ ? &glyphs_[*missing_index_] : nullptr;
 }
 
 const Ligature* MasterFont::ligature_for(uint32_t left, uint32_t right) const noexcept {

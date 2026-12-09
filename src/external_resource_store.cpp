@@ -3,6 +3,7 @@
 #include <Windows.h>
 #include <algorithm>
 #include <array>
+#include <bit>
 #include <condition_variable>
 #include <cstdint>
 #include <cstring>
@@ -12,6 +13,10 @@
 #include <thread>
 #include <unordered_map>
 #include <utility>
+
+#define CRND_HEADER_FILE_ONLY
+#include "../third_party/crn_decomp.h"
+#undef CRND_HEADER_FILE_ONLY
 
 namespace {
 class UniqueHandle {
@@ -235,6 +240,121 @@ std::uint32_t read_big_endian_u32(std::span<const std::byte> bytes,
         std::to_integer<std::uint32_t>(bytes[offset + 3]);
 }
 
+constexpr std::uint32_t spellbook_width = 1024;
+constexpr std::uint32_t spellbook_height = 2048;
+constexpr std::uint32_t spellbook_max_levels = std::bit_width(spellbook_height);
+constexpr std::string_view ktx1_magic{"\xABKTX 11\xBB\r\n\x1A\n"};
+
+bool has_ktx1_header(std::span<const std::byte> bytes) noexcept {
+    return bytes.size() >= 64 &&
+        std::memcmp(bytes.data(), ktx1_magic.data(), ktx1_magic.size()) == 0;
+}
+
+bool is_spellbook_dxt_ktx(std::span<const std::byte> bytes) noexcept {
+    if (!has_ktx1_header(bytes)) return false;
+    constexpr std::uint32_t little_marker = 0x01020304, big_marker = 0x04030201;
+    const auto marker = read_big_endian_u32(bytes, 12);
+    if (marker != little_marker && marker != big_marker) return false;
+    const auto word = [&](std::size_t offset) {
+        const auto value = read_big_endian_u32(bytes, offset);
+        return marker == big_marker ? value :
+            ((value & 0xff) << 24) | ((value & 0xff00) << 8) |
+            ((value >> 8) & 0xff00) | (value >> 24);
+    };
+    if (word(16) != 0 || word(20) != 1 || word(24) != 0 ||
+        word(36) != spellbook_width || word(40) != spellbook_height ||
+        word(44) != 0 || word(48) != 0 || word(52) != 1) return false;
+
+    constexpr std::uint32_t rgb_dxt1 = 0x83f0, rgba_dxt1 = 0x83f1, rgba_dxt5 = 0x83f3;
+    const auto format = word(28);
+    if (format != rgb_dxt1 && format != rgba_dxt1 && format != rgba_dxt5) return false;
+    if (word(32) != (format == rgb_dxt1 ? 0x1907u : 0x1908u)) return false;
+    const auto block_bytes = format == rgba_dxt5 ? 16u : 8u;
+
+    const auto levels = (std::max)(word(56), 1u);
+    const auto metadata = word(60);
+    if (levels > spellbook_max_levels || metadata > bytes.size() - 64 || metadata % 4)
+        return false;
+    const auto data_start = std::size_t{64} + metadata;
+    std::size_t offset = 64;
+    while (offset < data_start) {
+        const auto length = word(offset);
+        offset += 4;
+        if (!length || length > data_start - offset ||
+            !std::memchr(bytes.data() + offset, 0, length)) return false;
+        const auto padded = (std::size_t{length} + 3) & ~std::size_t{3};
+        if (padded > data_start - offset) return false;
+        offset += padded;
+    }
+    for (std::uint32_t level = 0; level < levels; ++level) {
+        if (bytes.size() - offset < 4) return false;
+        const auto width = (std::max)(spellbook_width >> level, 1u);
+        const auto height = (std::max)(spellbook_height >> level, 1u);
+        const auto expected = ((width + 3) / 4) * ((height + 3) / 4) * block_bytes;
+        if (word(offset) != expected || expected > bytes.size() - offset - 4) return false;
+        offset += 4 + expected;
+    }
+    return offset == bytes.size();
+}
+
+// Crunch's on-disk CRC-16, from the vendored crn_decomp.h.
+std::uint16_t crn_crc16(std::span<const std::byte> bytes) noexcept {
+    std::uint16_t crc = 0xffff;
+    for (const auto byte : bytes) {
+        const auto q = std::to_integer<unsigned>(byte) ^ (crc >> 8);
+        const auto r = (q >> 4) ^ q;
+        crc = static_cast<std::uint16_t>((crc << 8) ^ r ^ (r << 5) ^ (r << 12));
+    }
+    return static_cast<std::uint16_t>(~crc);
+}
+
+bool is_spellbook_crn(std::span<const std::byte> bytes) noexcept {
+    using crnd::crn_header;
+    if (bytes.size() < sizeof(crn_header)) return false;
+    crn_header header;
+    std::memcpy(&header, bytes.data(), sizeof(header));
+    const auto levels = std::uint32_t{header.m_levels};
+    const auto header_size = std::uint32_t{header.m_header_size};
+    constexpr auto mip_table = offsetof(crn_header, m_level_ofs);
+    if (header.m_sig != crn_header::cCRNSigValue || header.m_data_size != bytes.size() ||
+        header.m_width != spellbook_width || header.m_height != spellbook_height ||
+        header.m_faces != 1 || header.m_flags != 0 ||
+        (header.m_format != cCRNFmtDXT1 && header.m_format != cCRNFmtDXT5) ||
+        !levels || levels > spellbook_max_levels ||
+        header_size < mip_table + 4 * levels || header_size >= bytes.size()) return false;
+
+    const auto first_level = read_big_endian_u32(bytes, mip_table);
+    auto offset = first_level;
+    if (offset < header_size || offset >= bytes.size()) return false;
+    for (std::uint32_t level = 1; level < levels; ++level) {
+        const auto next = read_big_endian_u32(bytes, mip_table + 4 * level);
+        if (next <= offset || next >= bytes.size()) return false;
+        offset = next;
+    }
+
+    const auto data_range = [&](unsigned start, unsigned size) {
+        return size && start >= header_size && start <= first_level &&
+            size <= first_level - start;
+    };
+    const auto palette_range = [&](const crnd::crn_palette& palette) {
+        return palette.m_num && palette.m_num <= cCRNMaxPaletteSize &&
+            data_range(palette.m_ofs, palette.m_size);
+    };
+    if (!data_range(header.m_tables_ofs, header.m_tables_size) ||
+        !palette_range(header.m_color_endpoints) || !palette_range(header.m_color_selectors))
+        return false;
+    if (header.m_format == cCRNFmtDXT5) {
+        if (!palette_range(header.m_alpha_endpoints) || !palette_range(header.m_alpha_selectors))
+            return false;
+    } else if (header.m_alpha_endpoints.m_num || header.m_alpha_selectors.m_num) {
+        return false;
+    }
+
+    constexpr auto crc_start = offsetof(crn_header, m_data_size);
+    return crn_crc16(bytes.subspan(crc_start, header_size - crc_start)) == header.m_header_crc16 &&
+        crn_crc16(bytes.subspan(header_size)) == header.m_data_crc16;
+}
+
 std::uint32_t png_crc32(std::span<const std::byte> bytes) noexcept {
     static constexpr auto table = [] {
         std::array<std::array<std::uint32_t, 256>, 8> result{};
@@ -283,7 +403,7 @@ bool chunk_type_equals(std::span<const std::byte> bytes, std::size_t offset,
 
 bool is_strict_spellbook_png(std::span<const std::byte> bytes) noexcept {
     const auto header = sfh::decode_png_atlas_header(bytes);
-    if (!header || header->size.width != 1024 || header->size.height != 2048 ||
+    if (!header || header->size.width != spellbook_width || header->size.height != spellbook_height ||
         header->bit_depth != 8 || (header->color_type != 2 && header->color_type != 6) ||
         bytes[26] != std::byte{0} || bytes[27] != std::byte{0} ||
         (bytes[28] != std::byte{0} && bytes[28] != std::byte{1})) {
@@ -333,6 +453,13 @@ bool is_strict_spellbook_png(std::span<const std::byte> bytes) noexcept {
     }
     return false;
 }
+
+bool is_spellbook_texture(std::span<const std::byte> bytes) noexcept {
+    if (has_ktx1_header(bytes)) return is_spellbook_dxt_ktx(bytes);
+    if (bytes.size() >= 2 && bytes[0] == std::byte{'H'} && bytes[1] == std::byte{'x'})
+        return is_spellbook_crn(bytes);
+    return is_strict_spellbook_png(bytes);
+}
 }
 
 namespace sfh {
@@ -346,17 +473,21 @@ struct ExternalResourceStore::Cache {
         std::shared_ptr<AtlasFlight> flight;
         bool requested{};
     };
-    struct SpellbookPage {
+    struct TextureHit {
         std::string_view key;
         ResourceBytes data;
     };
 
     ResourceIndex ui_png;
     ResourceIndex ui_ktx;
+    std::mutex ui_mutex;
+    std::array<TextureHit, 16> ui_hits{};
+    std::size_t ui_hit_bytes{};
+
     ResourceIndex spellbook_files;
     ResourceIndex locales[2][locale_containers.size()][2];
     std::mutex spellbook_mutex;
-    std::array<SpellbookPage, 4> spellbook_pages{};
+    std::array<TextureHit, 4> spellbook_pages{};
 
     std::mutex prewarm_lifecycle;
     std::mutex prepare_mutex;
@@ -398,7 +529,13 @@ ExternalResourceStore::ExternalResourceStore(const Config& config)
             return;
         }
         filename.resize(filename.size() - 4);
-        if (is_ui_texture_name(filename)) index->try_emplace(std::move(filename), std::move(resolved));
+        if (!is_ui_texture_name(filename)) return;
+        const bool mapped_font = std::any_of(config_.mappings_.begin(), config_.mappings_.end(),
+            [&](const auto& mapping) {
+                return ResourceKeyEqual{}(filename, mapping.original_name) ||
+                    ResourceKeyEqual{}(filename, mapping.replacement_name);
+            });
+        if (!mapped_font) index->try_emplace(std::move(filename), std::move(resolved));
     });
     index_files(config_.spellbook_root_, false, [&](const auto& relative, auto resolved) {
         auto filename = relative.string();
@@ -668,7 +805,7 @@ ResourceBytes ExternalResourceStore::load_spellbook_page(std::string_view resour
             return pages.front().data;
         }
         auto page = read_resource(indexed->second, config_.max_resource_bytes_);
-        if (!page.bytes || !is_strict_spellbook_png(*page.bytes)) return {};
+        if (!page.bytes || !is_spellbook_texture(*page.bytes)) return {};
         std::move_backward(pages.begin(), pages.end() - 1, pages.end());
         pages.front() = {indexed->first, page};
         return page;
@@ -684,35 +821,53 @@ ResourceBytes ExternalResourceStore::load_ui_texture(std::string_view resource,
         (type != "ktx" && type != "png") || !is_ui_texture_name(resource)) return {};
 
     try {
-        const auto matches_resource = [resource](const std::string& name) {
-            return name.size() == resource.size() &&
-                _strnicmp(name.data(), resource.data(), resource.size()) == 0;
-        };
-        for (const auto& mapping : config_.mappings_) {
-            if (matches_resource(mapping.original_name) || matches_resource(mapping.replacement_name)) {
-                return {};
-            }
+        auto& cache = *cache_;
+        const auto png_file = cache.ui_png.find(resource);
+        const auto ktx_file = cache.ui_ktx.find(resource);
+        if (png_file == cache.ui_png.end() && ktx_file == cache.ui_ktx.end()) return {};
+        const auto& key = png_file != cache.ui_png.end() ? png_file->first : ktx_file->first;
+
+        std::lock_guard lock(cache.ui_mutex);
+        auto& hits = cache.ui_hits;
+        const auto cached = std::find_if(hits.begin(), hits.end(), [&](const auto& hit) {
+            return hit.key == key;
+        });
+        if (cached != hits.end()) {
+            std::rotate(hits.begin(), cached, cached + 1);
+            return hits.front().data;
         }
 
-        const auto png_file = cache_->ui_png.find(resource);
-        if (png_file != cache_->ui_png.end()) {
-            auto png = read_resource(png_file->second, config_.max_resource_bytes_);
-            if (png.bytes) {
-                const auto header = decode_png_atlas_header(*png.bytes);
-                if (header && header->bit_depth == 8 &&
-                    (header->color_type == 2 || header->color_type == 6)) return png;
-                return {};
+        ResourceBytes loaded;
+        if (png_file != cache.ui_png.end())
+            loaded = read_resource(png_file->second, config_.max_resource_bytes_);
+        if (loaded.bytes) {
+            const auto header = decode_png_atlas_header(*loaded.bytes);
+            if (!header || header->bit_depth != 8 ||
+                (header->color_type != 2 && header->color_type != 6)) return {};
+        } else {
+            if (ktx_file == cache.ui_ktx.end()) return {};
+            loaded = read_resource(ktx_file->second, config_.max_resource_bytes_);
+            if (!loaded.bytes || !has_ktx1_header(*loaded.bytes)) return {};
+        }
+
+        constexpr std::size_t max_ui_hit_bytes = 16 * 1024 * 1024;
+        const auto size = loaded.bytes->size();
+        if (size > max_ui_hit_bytes) return loaded;
+        // Evict from the least recently used end. Live callers retain their shared bytes.
+        if (hits.back().data.bytes) {
+            cache.ui_hit_bytes -= hits.back().data.bytes->size();
+            hits.back() = {};
+        }
+        for (auto oldest = hits.rbegin(); size > max_ui_hit_bytes - cache.ui_hit_bytes; ++oldest) {
+            if (oldest->data.bytes) {
+                cache.ui_hit_bytes -= oldest->data.bytes->size();
+                *oldest = {};
             }
         }
-        const auto ktx_file = cache_->ui_ktx.find(resource);
-        if (ktx_file == cache_->ui_ktx.end()) return {};
-        auto ktx = read_resource(ktx_file->second, config_.max_resource_bytes_);
-        constexpr std::string_view ktx1_magic{"\xABKTX 11\xBB\r\n\x1A\n"};
-        if (ktx.bytes && ktx.bytes->size() >= 64 &&
-            std::memcmp(ktx.bytes->data(), ktx1_magic.data(), ktx1_magic.size()) == 0) {
-            return ktx;
-        }
-        return {};
+        std::move_backward(hits.begin(), hits.end() - 1, hits.end());
+        hits.front() = {key, loaded};
+        cache.ui_hit_bytes += size;
+        return loaded;
     } catch (...) {
         return {};
     }

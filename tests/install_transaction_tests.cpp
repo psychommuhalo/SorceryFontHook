@@ -1,4 +1,6 @@
 #include "sfh/install_transaction.h"
+#include "sfh/install_state_reader.h"
+#include "sfh/native_archive_io.h"
 #include "../tools/manager_pack_import.h"
 #include "test_framework.h"
 
@@ -9,8 +11,10 @@
 
 #include <array>
 #include <atomic>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -96,6 +100,16 @@ std::string format_hash(const Sha256& hash) {
         result[index * 2 + 1] = upper_hex(hash[index] & 0x0fU);
     }
     return result;
+}
+
+std::string file_record(const InstallFile& file) {
+    return file.relative_path + "\t" + std::to_string(file.size) + "\t" + format_hash(file.hash);
+}
+
+std::string manifest_header(const InstallManifest& manifest) {
+    return "schema\tsorcery-font-hook-obb-install/v1\r\nrelease\t" +
+        std::to_string(manifest.release) + "\r\ngame\t" + file_record(manifest.game) +
+        "\r\nzlib\t" + file_record(manifest.zlib) + "\r\n";
 }
 
 void write_generation_journal(const std::filesystem::path& root,
@@ -264,6 +278,399 @@ struct Fixture {
                read_binary(game.root() / L"s1.obb") == original_obbs[1];
     }
 };
+
+std::string make_overlay_entry(std::string_view key, std::string_view packed,
+                               std::size_t decoded_size, std::uint32_t codec) {
+    const auto offset = static_cast<std::uint32_t>((40 + key.size() + 15) & ~std::size_t{15});
+    std::string bytes("SFHPAK01");
+    for (const std::uint32_t field : {1u, offset, 40u, static_cast<std::uint32_t>(key.size()),
+            offset, static_cast<std::uint32_t>(packed.size()), static_cast<std::uint32_t>(decoded_size), codec}) {
+        bytes.append(reinterpret_cast<const char*>(&field), sizeof(field));
+    }
+    bytes.append(key);
+    bytes.resize(offset, '\0');
+    bytes.append(packed);
+    return bytes;
+}
+
+std::string make_overlay(Fixture& fixture, std::string_view value) {
+    sfh::installer::ZlibApi zlib;
+    std::wstring error;
+    SFH_REQUIRE(zlib.load(fixture.game.root() / L"zlib1.dll", true, error));
+    std::vector<std::byte> compressed;
+    SFH_REQUIRE(zlib.compress(std::as_bytes(std::span(value)), compressed));
+    return make_overlay_entry("common/text/a.json",
+        {reinterpret_cast<const char*>(compressed.data()), compressed.size()}, value.size(), 1);
+}
+
+bool interrupt_overlay_operation(InstallPhase, std::wstring_view step, void* opaque) {
+    return step != *static_cast<const std::wstring_view*>(opaque);
+}
+
+std::uint64_t file_index(const std::filesystem::path& path) {
+    const auto file = CreateFileW(path.c_str(), FILE_READ_ATTRIBUTES, FILE_SHARE_READ | FILE_SHARE_WRITE |
+        FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    SFH_REQUIRE(file != INVALID_HANDLE_VALUE);
+    BY_HANDLE_FILE_INFORMATION info{};
+    const auto ok = GetFileInformationByHandle(file, &info);
+    CloseHandle(file);
+    SFH_REQUIRE(ok);
+    return (static_cast<std::uint64_t>(info.nFileIndexHigh) << 32) | info.nFileIndexLow;
+}
+
+SFH_TEST(install_transaction_overlay_fresh_install_and_uninstall_recovery_preserve_each_obb) {
+    using namespace sfh::installer;
+    Fixture fixture;
+    auto original_manifest = manifest_header(fixture.manifest);
+    for (const auto& obb : fixture.manifest.obbs) {
+        original_manifest += "obb\t" + file_record(obb.original) + "\r\n";
+        for (const auto& replacement : obb.replacements)
+            SFH_REQUIRE(std::filesystem::remove(fixture.game.resource() / replacement.payload.relative_path));
+    }
+    write_bytes(fixture.game.resource() / L"localization/install.manifest", original_manifest);
+    const auto baseline = load_install_manifest(fixture.paths.resource_root);
+    SFH_REQUIRE(baseline.ok);
+    const auto first = fixture.game.root() / L"common.obb";
+    const auto second = fixture.game.root() / L"s1.obb";
+    const auto first_index = file_index(first), second_index = file_index(second);
+    const auto first_stamp = std::filesystem::last_write_time(first);
+    const auto second_stamp = std::filesystem::last_write_time(second);
+    const auto pak = fixture.game.resource() / locale_overlay_path;
+    write_bytes(pak, make_overlay(fixture, "new overlay"));
+    const auto receipt = fixture.game.resource() / locale_update_manifest_path;
+    write_bytes(receipt, R"({"version":"locale-one"})");
+    const auto player = fixture.game.resource() / L"mods/SorceryFontHook.ini";
+    write_bytes(player, "user settings");
+    std::wstring_view stop = L"after:Sorcery!.exe";
+    SFH_REQUIRE(!run_install_transaction(fixture.paths, baseline.manifest, interrupt_overlay_operation, &stop).ok);
+    SFH_REQUIRE(inspect_installation_fast(fixture.paths, baseline.manifest).status == InstallStatus::recoverable);
+    SFH_REQUIRE(recover_installation(fixture.paths, baseline.manifest).final_status == InstallStatus::vanilla);
+    SFH_REQUIRE(fixture.is_vanilla());
+    SFH_REQUIRE(run_install_transaction(fixture.paths, baseline.manifest).ok);
+    SFH_REQUIRE(!std::filesystem::exists(fixture.paths.backup_root));
+    SFH_REQUIRE(inspect_installation_fast(fixture.paths, baseline.manifest).status == InstallStatus::installed);
+    SFH_REQUIRE(select_language_profile(fixture.paths, baseline.manifest, "original").ok);
+    SFH_REQUIRE(sfh::state_reader::read_install_state(fixture.paths.backup_root).state.active_profile == "original");
+    SFH_REQUIRE(select_language_profile(fixture.paths, baseline.manifest, "zh-CN").ok);
+    SFH_REQUIRE(!uninstall_localization(fixture.paths, baseline.manifest, interrupt_overlay_operation, &stop).ok);
+    SFH_REQUIRE(inspect_installation_fast(fixture.paths, baseline.manifest).status == InstallStatus::recoverable);
+    SFH_REQUIRE(recover_installation(fixture.paths, baseline.manifest).ok);
+    SFH_REQUIRE(fixture.is_vanilla());
+    SFH_REQUIRE(file_index(first) == first_index && file_index(second) == second_index);
+    SFH_REQUIRE(std::filesystem::last_write_time(first) == first_stamp);
+    SFH_REQUIRE(std::filesystem::last_write_time(second) == second_stamp);
+    SFH_REQUIRE(!std::filesystem::exists(pak) && !std::filesystem::exists(receipt));
+    SFH_REQUIRE(std::filesystem::exists(player));
+}
+
+SFH_TEST(install_transaction_overlay_legacy_migration_verifies_and_restores_each_obb) {
+    using namespace sfh::installer;
+    Fixture fixture;
+    SFH_REQUIRE(run_install_transaction(fixture.paths, fixture.manifest).ok);
+    const auto first = fixture.game.root() / L"common.obb";
+    const auto second = fixture.game.root() / L"s1.obb";
+    const auto localized_first = read_binary(first);
+    const auto localized_second = read_binary(second);
+    SFH_REQUIRE(localized_first != fixture.original_obbs[0] && localized_second != fixture.original_obbs[1]);
+    write_bytes(fixture.game.resource() / locale_overlay_path, make_overlay(fixture, "new overlay"));
+    write_bytes(second, "third-party OBB");
+    SFH_REQUIRE(!repair_installation(fixture.paths, fixture.manifest).ok);
+    SFH_REQUIRE(read_binary(first) == localized_first);
+    SFH_REQUIRE(std::filesystem::exists(fixture.paths.backup_root));
+    write_binary(second, localized_second);
+    std::wstring_view stop = L"after:common.obb";
+    SFH_REQUIRE(!repair_installation(fixture.paths, fixture.manifest, interrupt_overlay_operation, &stop).ok);
+    SFH_REQUIRE(recover_installation(fixture.paths, fixture.manifest).ok);
+    SFH_REQUIRE(read_binary(first) == localized_first && read_binary(second) == localized_second);
+    const auto migrated = repair_installation(fixture.paths, fixture.manifest);
+    SFH_REQUIRE(migrated.ok && migrated.recovered_originals);
+    SFH_REQUIRE(!std::filesystem::exists(fixture.paths.backup_root));
+    SFH_REQUIRE(read_binary(first) == fixture.original_obbs[0] && read_binary(second) == fixture.original_obbs[1]);
+    SFH_REQUIRE(uninstall_localization(fixture.paths, fixture.manifest).ok && fixture.is_vanilla());
+}
+
+SFH_TEST(install_transaction_overlay_zip_import_replaces_payload_and_receipt_together) {
+    using namespace sfh::installer;
+    Fixture fixture;
+    const auto zip = fixture.game.root() / L"SorceryFontHook-LocaleUpdate.zip";
+    const auto target = fixture.game.resource() / locale_overlay_path;
+    const auto receipt = fixture.game.resource() / locale_update_manifest_path;
+    const auto import = [&](std::string_view overlay, std::string_view metadata, bool deflate) {
+        std::vector<std::pair<std::string, std::string>> files{{std::string(locale_overlay_path), std::string(overlay)}};
+        if (!metadata.empty()) files.emplace_back("update.manifest.json", metadata);
+        write_bytes(zip, sfh::test::make_locale_update_zip(files, deflate));
+        return sfh::launcher::ImportLocalizationPack(fixture.game.root(), zip);
+    };
+    const auto one = make_overlay(fixture, "first translation");
+    const auto two = make_overlay(fixture, "second translation");
+    constexpr std::string_view version = R"({"version":"locale-two"})";
+    const auto first = import(one, {}, false);
+    SFH_REQUIRE(first.ok && first.files_imported == 1 && !std::filesystem::exists(receipt));
+    SFH_REQUIRE(import(two, version, true).ok);
+    const auto current = read_binary(target);
+    const auto metadata = read_binary(receipt);
+    SFH_REQUIRE(std::string_view(reinterpret_cast<const char*>(current.data()), current.size()) == two);
+    SFH_REQUIRE(std::string_view(reinterpret_cast<const char*>(metadata.data()), metadata.size()) == version);
+    const auto staged_overlay = fixture.game.root() / L".overlay-test.staged";
+    const auto staged_receipt = fixture.game.root() / L".receipt-test.staged";
+    write_bytes(staged_overlay, one);
+    write_bytes(staged_receipt, R"({"version":"locale-interrupted"})");
+    const std::vector<GenerationArtifact> artifacts{
+        {std::string(locale_overlay_path), staged_overlay.wstring(),
+            hash_bytes(read_binary(staged_overlay)), GenerationDestination::resource_root},
+        {std::string(locale_update_manifest_path), staged_receipt.wstring(),
+            hash_bytes(read_binary(staged_receipt)), GenerationDestination::resource_root},
+    };
+    const auto interrupt = [](std::wstring_view step, void*) { return step != L"after:localization/locale.sfhpak"; };
+    SFH_REQUIRE(!commit_installation_generation(fixture.paths.game_root, artifacts, interrupt).ok);
+    SFH_REQUIRE(recover_installation_generation(fixture.paths.game_root).ok);
+    SFH_REQUIRE(read_binary(target) == current && read_binary(receipt) == metadata);
+    SFH_REQUIRE(!import(std::string_view(one).substr(0, one.size() - 1), version, true).ok);
+    SFH_REQUIRE(!import(one, R"({"version":4})", false).ok);
+    SFH_REQUIRE(read_binary(target) == current && read_binary(receipt) == metadata);
+    SFH_REQUIRE(import(one, {}, false).ok);
+    const auto cleared = read_binary(receipt);
+    SFH_REQUIRE(std::string_view(reinterpret_cast<const char*>(cleared.data()), cleared.size()) == "{}\n");
+    SFH_REQUIRE(run_install_transaction(fixture.paths, fixture.manifest).ok);
+    SFH_REQUIRE(std::filesystem::remove(target));
+    SFH_REQUIRE(std::filesystem::remove(receipt));
+    SFH_REQUIRE(std::filesystem::remove(target.parent_path()));
+    SFH_REQUIRE(uninstall_localization(fixture.paths, fixture.manifest).ok && fixture.is_vanilla());
+}
+
+SFH_TEST(install_transaction_overlay_zip_import_with_textures_restores_all_files_on_failure) {
+    using namespace sfh::installer;
+    Fixture fixture;
+    const auto zip = fixture.game.root() / L"SorceryFontHook-LocaleUpdate.zip";
+    const auto target = fixture.game.resource() / locale_overlay_path;
+    const auto receipt = fixture.game.resource() / locale_update_manifest_path;
+    const auto png = fixture.game.resource() / L"mods/textures/zh/banner.png";
+    const auto ktx = fixture.game.resource() / L"mods/textures/zh/button.ktx";
+    const auto one = make_overlay(fixture, "first translation");
+    const auto two = make_overlay(fixture, "second translation");
+    const auto import = [&](std::string_view overlay, std::string_view metadata,
+                            std::string_view png_bytes, std::string_view ktx_bytes, bool deflate) {
+        std::vector<std::pair<std::string, std::string>> files{
+            {std::string(locale_overlay_path), std::string(overlay)},
+            {"localization/textures/banner.png", std::string(png_bytes)},
+            {"localization/textures/button.ktx", std::string(ktx_bytes)},
+        };
+        if (!metadata.empty()) files.emplace_back("update.manifest.json", metadata);
+        write_bytes(zip, sfh::test::make_locale_update_zip(files, deflate));
+        return sfh::launcher::ImportLocalizationPack(fixture.game.root(), zip);
+    };
+    const auto first = import(one, {}, "first png", "first ktx", false);
+    SFH_REQUIRE(first.ok && first.files_imported == 3 && !std::filesystem::exists(receipt));
+    const auto second = import(two, R"({"version":"locale-two"})", "second png", "second ktx", true);
+    SFH_REQUIRE(second.ok && second.files_imported == 3);
+    const auto current = read_binary(target);
+    const auto metadata = read_binary(receipt);
+    const auto current_png = read_binary(png);
+    const auto current_ktx = read_binary(ktx);
+    SFH_REQUIRE(std::string_view(reinterpret_cast<const char*>(current.data()), current.size()) == two);
+    SFH_REQUIRE(std::string_view(reinterpret_cast<const char*>(metadata.data()), metadata.size()) == R"({"version":"locale-two"})");
+    SFH_REQUIRE(std::string_view(reinterpret_cast<const char*>(current_png.data()), current_png.size()) == "second png");
+    SFH_REQUIRE(std::string_view(reinterpret_cast<const char*>(current_ktx.data()), current_ktx.size()) == "second ktx");
+
+    // Block removal of the KTX after the batch has preserved the overlay and PNG.
+    const auto locked = CreateFileW(ktx.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+                                    FILE_ATTRIBUTE_NORMAL, nullptr);
+    SFH_REQUIRE(locked != INVALID_HANDLE_VALUE);
+    const auto interrupted = import(one, R"({"version":"locale-interrupted"})", "third png", "third ktx", true);
+    CloseHandle(locked);
+    SFH_REQUIRE(!interrupted.ok);
+    SFH_REQUIRE(interrupted.error.find(L"cannot preserve generation rollback") != std::wstring::npos);
+    SFH_REQUIRE(read_binary(target) == current && read_binary(receipt) == metadata);
+    SFH_REQUIRE(read_binary(png) == current_png && read_binary(ktx) == current_ktx);
+    SFH_REQUIRE(!std::filesystem::exists(fixture.game.root() / L".installation-generation.journal"));
+
+    SFH_REQUIRE(import(one, {}, "third png", "third ktx", false).ok);
+    const auto cleared = read_binary(receipt);
+    SFH_REQUIRE(std::string_view(reinterpret_cast<const char*>(cleared.data()), cleared.size()) == "{}\n");
+}
+
+SFH_TEST(install_transaction_overlay_zip_import_rejects_corrupt_raw_story_crc) {
+    using namespace sfh::installer;
+    Fixture fixture;
+    const auto zip = fixture.game.root() / L"SorceryFontHook-LocaleUpdate.zip";
+    const auto target = fixture.game.resource() / locale_overlay_path;
+    const auto receipt = fixture.game.resource() / locale_update_manifest_path;
+    constexpr std::string_view key = "s1/Sorcery1.inkcontent";
+    constexpr std::string_view story = "The story continues.";
+    constexpr std::string_view old_story = "Old story.";
+    const auto overlay = make_overlay_entry(key, story, story.size(), 0);
+    const auto installed = make_overlay_entry(key, old_story, old_story.size(), 0);
+
+    for (const bool deflate : {false, true}) {
+        write_bytes(target, installed);
+        write_bytes(receipt, R"({"version":"locale-old"})");
+        const auto old_overlay = read_binary(target);
+        const auto old_receipt = read_binary(receipt);
+        auto archive = sfh::test::make_locale_update_zip({
+            {std::string(locale_overlay_path), overlay}, {"update.manifest.json", R"({"version":"locale-new"})"},
+        }, deflate);
+        // The fixture's DEFLATE block stores literal bytes, so this flip also preserves the compressed stream.
+        const auto story_offset = archive.find(story);
+        SFH_REQUIRE(story_offset != std::string::npos);
+        archive[story_offset] ^= 1;
+        write_bytes(zip, archive);
+
+        const auto result = sfh::launcher::ImportLocalizationPack(fixture.game.root(), zip);
+        SFH_REQUIRE(!result.ok && result.error.find(L"CRC32") != std::wstring::npos);
+        SFH_REQUIRE(read_binary(target) == old_overlay && read_binary(receipt) == old_receipt);
+
+        archive[story_offset] ^= 1;
+        write_bytes(zip, archive);
+        SFH_REQUIRE(sfh::launcher::ImportLocalizationPack(fixture.game.root(), zip).ok);
+    }
+}
+
+SFH_TEST(install_transaction_overlay_migrates_real_obbs_if_locale_archives_are_supplied) {
+    using namespace sfh::installer;
+    const auto get_path = [](const wchar_t* name) {
+        std::array<wchar_t, 32768> value{};
+        const auto length = GetEnvironmentVariableW(name, value.data(), static_cast<DWORD>(value.size()));
+        return length && length < value.size() ? std::filesystem::path(value.data()) : std::filesystem::path{};
+    };
+    const auto legacy_zip = get_path(L"SFH_G2_LEGACY_ZIP");
+    const auto overlay_zip = get_path(L"SFH_G2_OVERLAY_ZIP");
+    const auto archived_fonts = get_path(L"SFH_G4_LEGACY_DISTANCE_DIR");
+    if (legacy_zip.empty() && overlay_zip.empty() && archived_fonts.empty()) return;
+    SFH_REQUIRE(!legacy_zip.empty() && !overlay_zip.empty());
+    TemporaryGame game;
+    const auto original_game = sfh::test::game_directory();
+    const auto launcher = game.root() / L"installer.exe";
+    using std::filesystem::copy_file;
+    SFH_REQUIRE(copy_file(current_test_executable(), launcher));
+    SFH_REQUIRE(copy_file(original_game / L"zlib1.dll", game.root() / L"zlib1.dll"));
+    SFH_REQUIRE(sfh::launcher::ImportLocalizationPack(game.root(), legacy_zip).ok);
+    const auto loaded = load_install_manifest(game.resource().wstring());
+    SFH_REQUIRE(loaded.ok && loaded.manifest.obbs.size() == 5);
+    const auto& manifest = loaded.manifest;
+    SFH_REQUIRE(copy_file(original_game / manifest.game.relative_path, game.root() / manifest.game.relative_path));
+    for (const auto& obb : manifest.obbs) {
+        const auto& path = obb.original.relative_path;
+        SFH_REQUIRE(copy_file(original_game / path, game.root() / path));
+    }
+    const InstallPaths paths{game.root().wstring(), launcher.wstring(), game.resource().wstring(),
+                             (game.root() / L"backup").wstring()};
+    const auto distance = game.resource() / L"mods/fonts/distance";
+    const auto custom = distance / L"custom.font";
+    const auto official = distance / L"zh_Baskerville.font";
+    const auto edited = distance / L"zh_Helvetica.font";
+    const auto lookalike = distance / L"zh_Journal.ktx";
+    std::vector<std::filesystem::path> official_names;
+    if (!archived_fonts.empty()) {
+        std::filesystem::create_directories(distance);
+        for (const auto& asset : std::filesystem::directory_iterator(archived_fonts)) {
+            SFH_REQUIRE(asset.is_regular_file());
+            official_names.push_back(asset.path().filename());
+            SFH_REQUIRE(copy_file(asset.path(), distance / asset.path().filename()));
+        }
+        SFH_REQUIRE(official_names.size() == 18);
+        SFH_REQUIRE(copy_file(official, custom));
+        SFH_REQUIRE(copy_file(official, distance.parent_path() / official.filename()));
+    }
+    const auto check_original = [&](const std::filesystem::path& path, const InstallFile& file) {
+        std::uint64_t size{};
+        Sha256 hash{};
+        SFH_REQUIRE(sha256_file(path, size, hash));
+        SFH_REQUIRE(size == file.size && hash == file.hash);
+    };
+    const auto check_obbs = [&] {
+        for (const auto& obb : manifest.obbs)
+            check_original(game.root() / obb.original.relative_path, obb.original);
+    };
+    const auto installed_exe = game.root() / manifest.game.relative_path;
+    const auto original_exe = game.root() / L"Sorcery!.original.exe";
+    const auto check_installed_exe = [&] {
+        SFH_REQUIRE(read_binary(installed_exe) == read_binary(launcher));
+        check_original(original_exe, manifest.game);
+    };
+    const auto check_uninstalled = [&] {
+        check_obbs();
+        check_original(installed_exe, manifest.game);
+        SFH_REQUIRE(!std::filesystem::exists(original_exe));
+        SFH_REQUIRE(!std::filesystem::exists(paths.backup_root));
+    };
+    const auto milliseconds = [](std::chrono::steady_clock::time_point start) {
+        return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
+    };
+    check_obbs();
+    auto start = std::chrono::steady_clock::now();
+    SFH_REQUIRE(run_install_transaction(paths, manifest).ok);
+    const auto legacy_install_ms = milliseconds(start);
+    SFH_REQUIRE(std::filesystem::exists(paths.backup_root));
+    check_installed_exe();
+    check_original(std::filesystem::path(paths.backup_root) / manifest.game.relative_path, manifest.game);
+    for (const auto& obb : manifest.obbs)
+        check_original(std::filesystem::path(paths.backup_root) / obb.original.relative_path, obb.original);
+    for (const auto& name : official_names)
+        SFH_REQUIRE(std::filesystem::exists(distance / name));
+    start = std::chrono::steady_clock::now();
+    SFH_REQUIRE(sfh::launcher::ImportLocalizationPack(game.root(), overlay_zip).ok);
+    const auto overlay_update_ms = milliseconds(start);
+    if (!official_names.empty()) {
+        std::wstring_view stop = L"after:common.obb";
+        SFH_REQUIRE(!repair_installation(paths, manifest, interrupt_overlay_operation, &stop).ok);
+        SFH_REQUIRE(recover_installation(paths, manifest).ok);
+        SFH_REQUIRE(std::filesystem::exists(paths.backup_root));
+        for (const auto& name : official_names)
+            SFH_REQUIRE(std::filesystem::exists(distance / name));
+    }
+    const auto migrated = repair_installation(paths, manifest);
+    SFH_REQUIRE(migrated.ok && migrated.recovered_originals);
+    SFH_REQUIRE(!std::filesystem::exists(paths.backup_root));
+    check_obbs();
+    if (!official_names.empty()) {
+        check_installed_exe();
+        for (const auto& name : official_names)
+            SFH_REQUIRE(!std::filesystem::exists(distance / name));
+        SFH_REQUIRE(read_binary(custom) == read_binary(archived_fonts / official.filename()));
+        SFH_REQUIRE(read_binary(distance.parent_path() / official.filename()) == read_binary(custom));
+        SFH_REQUIRE(copy_file(archived_fonts / official.filename(), official));
+        auto altered = read_binary(archived_fonts / edited.filename());
+        SFH_REQUIRE(!altered.empty());
+        altered.back() ^= std::byte{1};
+        write_binary(edited, altered);
+        write_bytes(lookalike / L"user.txt", "user directory");
+        std::wstring_view stop = L"after:Sorcery!.exe";
+        SFH_REQUIRE(!uninstall_localization(paths, manifest, interrupt_overlay_operation, &stop).ok);
+        SFH_REQUIRE(std::filesystem::exists(official));
+        SFH_REQUIRE(recover_installation(paths, manifest).ok);
+        SFH_REQUIRE(!std::filesystem::exists(official));
+        SFH_REQUIRE(read_binary(edited) == altered);
+        SFH_REQUIRE(read_binary(custom) == read_binary(archived_fonts / official.filename()));
+        SFH_REQUIRE(std::filesystem::is_regular_file(lookalike / L"user.txt"));
+    } else {
+        SFH_REQUIRE(uninstall_localization(paths, manifest).ok);
+    }
+    check_uninstalled();
+    SFH_REQUIRE(sfh::launcher::ImportLocalizationPack(game.root(), overlay_zip).ok);
+    if (!official_names.empty()) SFH_REQUIRE(copy_file(archived_fonts / official.filename(), official));
+    start = std::chrono::steady_clock::now();
+    SFH_REQUIRE(run_install_transaction(paths, manifest).ok);
+    const auto overlay_install_ms = milliseconds(start);
+    SFH_REQUIRE(!std::filesystem::exists(paths.backup_root));
+    check_obbs();
+    if (!official_names.empty()) {
+        check_installed_exe();
+        SFH_REQUIRE(!std::filesystem::exists(official));
+        SFH_REQUIRE(uninstall_localization(paths, manifest).ok);
+        check_uninstalled();
+        SFH_REQUIRE(sfh::launcher::ImportLocalizationPack(game.root(), legacy_zip).ok);
+        SFH_REQUIRE(run_install_transaction(paths, manifest).ok);
+        SFH_REQUIRE(copy_file(archived_fonts / official.filename(), official));
+        SFH_REQUIRE(uninstall_localization(paths, manifest).ok);
+        check_uninstalled();
+        SFH_REQUIRE(!std::filesystem::exists(official));
+        SFH_REQUIRE(std::filesystem::is_regular_file(edited));
+        std::printf("G4: %zu official distance files retired; renamed, edited and out-of-scope files preserved\n",
+                    official_names.size());
+    }
+    std::printf("Five OBBs: legacy install %.3f ms, overlay install %.3f ms, overlay ZIP import %.3f ms\n",
+                legacy_install_ms, overlay_install_ms, overlay_update_ms);
+}
 
 struct FailurePoint {
     std::size_t fail_at{};
@@ -545,12 +952,7 @@ SFH_TEST(install_transaction_repairs_obbs_after_authoritative_zip_import) {
     const auto old_state = sfh::installer::load_install_state(fixture.paths.backup_root);
     SFH_REQUIRE(old_state.ok);
 
-    const auto file_record = [](const InstallFile& file) {
-        return file.relative_path + "\t" + std::to_string(file.size) + "\t" + format_hash(file.hash);
-    };
-    std::string manifest_bytes = "schema\tsorcery-font-hook-obb-install/v1\r\nrelease\t" +
-        std::to_string(fixture.manifest.release) + "\r\ngame\t" + file_record(fixture.manifest.game) +
-        "\r\nzlib\t" + file_record(fixture.manifest.zlib) + "\r\n";
+    std::string manifest_bytes = manifest_header(fixture.manifest);
     std::vector<std::pair<std::string, std::string>> files{{"localization/runtime-layouts.json", "{}"}};
     for (const auto& obb : fixture.manifest.obbs) {
         const auto& original = obb.replacements.front();

@@ -82,11 +82,17 @@ constexpr std::array pronoun_strings{
 
 }
 
+struct CompiledPunctuationRules::State {
+    explicit State(PunctuationRules value) : rules(std::move(value)), table(rules) {}
+    const PunctuationRules rules;
+    const CompiledPunctuationTable table;
+};
+
 struct PunctuationHookState::State {
     State(const RuntimeApi& api_value, const LocaleState* locale_state_value,
           bool static_zh_value, Logger* logger_value, PunctuationRules rules_value)
         : api(api_value), locale_state(locale_state_value), static_zh(static_zh_value),
-          logger(logger_value), rules(std::move(rules_value)), table(rules) {}
+          logger(logger_value), punctuation(std::move(rules_value)) {}
 
     bool is_zh() const noexcept {
         return locale_state ? locale_state->mode() == LocaleMode::zh : static_zh;
@@ -97,8 +103,7 @@ struct PunctuationHookState::State {
     const LocaleState* locale_state{};
     bool static_zh{};
     Logger* logger{};
-    const PunctuationRules rules;
-    const CompiledPunctuationTable table;
+    const CompiledPunctuationRules punctuation;
     ObjcMethod method{};
     OriginalImpSlot original;
     ObjcMethod pronoun_method{};
@@ -246,10 +251,8 @@ bool remove_cjk_spaces(std::string_view input, std::string& output) {
 }
 
 bool repair_plain_boundaries(std::string_view input, std::string& output,
-                             const PunctuationRules& rules, const CompiledPunctuationTable& table) {
-    if (!table.valid || !rules.enabled ||
-        rules.max_passes == 0 || rules.max_passes > 64 ||
-        (!rules.remove_cjk_interword_spaces && rules.replacements.empty())) return false;
+                             const PunctuationRules& rules, const CompiledPunctuationTable& table,
+                             bool* invalid_utf8) {
 
     std::array<std::uint32_t, 512> stack_source;
     std::array<std::uint32_t, 512> stack_target;
@@ -263,18 +266,37 @@ bool repair_plain_boundaries(std::string_view input, std::string& output,
     }
     std::size_t size{};
     bool has_cjk_context{};
+    const auto invalid = [&] {
+        if (invalid_utf8) *invalid_utf8 = true;
+        return false;
+    };
     for (std::size_t i{}; i < input.size();) {
         const auto first = static_cast<unsigned char>(input[i++]);
-        auto value = static_cast<std::uint32_t>(first);
-        if (first >= 0x80) {
-            std::size_t continuation = first < 0xe0 ? 1 : first < 0xf0 ? 2 : 3;
-            value &= 0x7f >> (continuation + 1);
-            for (; continuation != 0; --continuation) {
-                value = (value << 6) | (static_cast<unsigned char>(input[i++]) & 0x3f);
-            }
-            has_cjk_context |= (value >= 0x2e80 && value <= 0x9fff) ||
-                (value >= 0xf900 && value <= 0xfaff) || (value >= 0xff00 && value <= 0xffef);
+        if (first < 0x80) {
+            if (first == 0) return invalid();
+            source[size++] = first;
+            continue;
         }
+        const std::size_t continuation = first < 0xe0 ? 1 : first < 0xf0 ? 2 : 3;
+        if (first < 0xc2 || first > 0xf4 || input.size() - i < continuation) return invalid();
+        const auto bytes = reinterpret_cast<const unsigned char*>(input.data() + i);
+        if ((bytes[0] & 0xc0) != 0x80) return invalid();
+        auto value = static_cast<std::uint32_t>(first & (0x7f >> (continuation + 1)));
+        value = (value << 6) | (bytes[0] & 0x3f);
+        if (continuation >= 2) {
+            if ((bytes[1] & 0xc0) != 0x80) return invalid();
+            value = (value << 6) | (bytes[1] & 0x3f);
+            if (continuation == 2) {
+                if (value < 0x800 || (value >= 0xd800 && value <= 0xdfff)) return invalid();
+            } else {
+                if ((bytes[2] & 0xc0) != 0x80) return invalid();
+                value = (value << 6) | (bytes[2] & 0x3f);
+                if (value < 0x10000 || value > 0x10ffff) return invalid();
+            }
+        }
+        i += continuation;
+        has_cjk_context |= (value >= 0x2e80 && value <= 0x9fff) ||
+            (value >= 0xf900 && value <= 0xfaff) || (value >= 0xff00 && value <= 0xffef);
         source[size++] = value;
     }
     if (rules.cjk_only && !has_cjk_context) return false;
@@ -379,20 +401,43 @@ bool repair_plain_boundaries(std::string_view input, std::string& output,
     return true;
 }
 
+bool starts_tag(char value) noexcept {
+    return (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z') || value == '/';
+}
+
+bool closes_tag(char value, char& quote) noexcept {
+    if (quote) {
+        if (value == quote) quote = 0;
+    } else if (value == '\'' || value == '"') {
+        quote = value;
+    } else {
+        return value == '>';
+    }
+    return false;
+}
+
 bool repair_chinese_boundaries_impl(std::string_view input, std::string& output,
                                     const PunctuationRules& rules,
                                     const CompiledPunctuationTable* table,
-                                    bool validated = false) {
-    if (!table &&
-        (!rules.enabled || !rules.remove_cjk_interword_spaces || rules.max_passes == 0 ||
-         rules.max_passes > 64 || input.find_first_of(" \t") == std::string_view::npos)) return false;
-    if (!validated && (!utf8::valid_utf8(input) || input.find('\0') != std::string_view::npos))
+                                    bool validated = false, bool* invalid_utf8 = nullptr) {
+    const bool applicable = rules.enabled && rules.max_passes != 0 && rules.max_passes <= 64 &&
+        (table ? table->valid && (rules.remove_cjk_interword_spaces || !rules.replacements.empty())
+               : rules.remove_cjk_interword_spaces && input.find_first_of(" \t") != input.npos);
+    if (!applicable) {
+        if (invalid_utf8 && !validated) *invalid_utf8 = !utf8::valid_utf8(input);
         return false;
+    }
+    const auto markup = input.find('<');
+    if (!validated && (!table || markup != input.npos) &&
+        (!utf8::valid_utf8(input) || input.find('\0') != input.npos)) {
+        if (invalid_utf8) *invalid_utf8 = true;
+        return false;
+    }
     const auto repair_text = [&](std::string_view text, std::string& repaired) {
-        return table ? repair_plain_boundaries(text, repaired, rules, *table)
-                                       : remove_cjk_spaces(text, repaired);
+        return table ? repair_plain_boundaries(text, repaired, rules, *table, invalid_utf8)
+                     : remove_cjk_spaces(text, repaired);
     };
-    if (input.find('<') == std::string_view::npos) return repair_text(input, output);
+    if (markup == input.npos) return repair_text(input, output);
     std::string result;
     bool changed = false;
     const auto append_text = [&](std::string_view text) {
@@ -403,17 +448,13 @@ bool repair_chinese_boundaries_impl(std::string_view input, std::string& output,
         } else result += text;
     };
     std::size_t start = 0;
-    for (std::size_t index = 0; index < input.size(); ++index) {
+    for (auto index = markup; index < input.size(); ++index) {
         if (input[index] != '<' || index + 1 == input.size()) continue;
-        const char next = input[index + 1];
-        if (!((next >= 'A' && next <= 'Z') || (next >= 'a' && next <= 'z') || next == '/')) continue;
+        if (!starts_tag(input[index + 1])) continue;
         auto end = index + 1;
         char quote = 0;
         for (; end < input.size(); ++end) {
-            const char value = input[end];
-            if (quote) { if (value == quote) quote = 0; }
-            else if (value == '\'' || value == '"') quote = value;
-            else if (value == '>') break;
+            if (closes_tag(input[end], quote)) break;
         }
         // An unfinished tag is not safe to rewrite, even its apparent text.
         if (end == input.size()) return false;
@@ -469,13 +510,11 @@ ObjcId punctuation_hook(ObjcId self, Selector command, ObjcId value) noexcept {
             log_fallback(*state, "utf8_unavailable");
             return original_result;
         }
-        if (!utf8::valid_utf8(std::string_view{utf8}) ||
-            std::string_view{utf8}.find('\0') != std::string_view::npos) {
-            log_fallback(*state, "invalid_utf8");
-            return original_result;
-        }
+        const std::string_view text{utf8};
         std::string repaired;
-        if (!repair_chinese_boundaries_impl(utf8, repaired, state->rules, &state->table, true)) {
+        bool invalid_utf8{};
+        if (!state->punctuation.repair(text, repaired, false, &invalid_utf8)) {
+            if (invalid_utf8) log_fallback(*state, "invalid_utf8");
             return original_result;
         }
         const auto replacement = objects.string_with_utf8(repaired.c_str());
@@ -637,6 +676,102 @@ bool repair_chinese_boundaries_utf8(
     if (!apply_punctuation_rules) return repair_chinese_boundaries_impl(input, output, rules, nullptr);
     const CompiledPunctuationTable table(rules);
     return repair_chinese_boundaries_impl(input, output, rules, &table);
+}
+
+CompiledPunctuationRules::CompiledPunctuationRules(PunctuationRules rules) {
+    static const auto defaults = std::make_shared<State>(compiled_punctuation_rules());
+    const auto& standard = defaults->rules;
+    if (rules.enabled == standard.enabled && rules.max_passes == standard.max_passes &&
+        rules.cjk_only == standard.cjk_only &&
+        rules.ignore_spaces_between == standard.ignore_spaces_between &&
+        rules.repeat_until_stable == standard.repeat_until_stable &&
+        rules.remove_cjk_interword_spaces == standard.remove_cjk_interword_spaces &&
+        std::ranges::equal(rules.replacements, standard.replacements,
+            [](const PunctuationReplacement& left, const PunctuationReplacement& right) {
+                return left.from == right.from && left.to == right.to;
+            })) {
+        state_ = defaults;
+    } else {
+        state_ = std::make_shared<State>(std::move(rules));
+    }
+}
+
+const PunctuationRules& CompiledPunctuationRules::rules() const noexcept {
+    return state_->rules;
+}
+
+bool CompiledPunctuationRules::repair(std::string_view input, std::string& output,
+                                      bool validated) const {
+    return repair(input, output, validated, nullptr);
+}
+
+bool CompiledPunctuationRules::repair(std::string_view input, std::string& output,
+                                      bool validated, bool* invalid_utf8) const {
+    if (invalid_utf8) *invalid_utf8 = false;
+    return repair_chinese_boundaries_impl(input, output, state_->rules, &state_->table,
+                                          validated, invalid_utf8);
+}
+
+namespace {
+
+std::size_t interword_seam(std::string_view input) noexcept {
+    const auto end = input.find_last_not_of(" \t");
+    if (end == input.npos) return 0;
+    auto seam = end;
+    while (seam != 0 && (static_cast<unsigned char>(input[seam]) & 0xc0) == 0x80) --seam;
+    return seam;
+}
+
+}
+
+bool repair_chinese_interword_append_utf8(
+    std::string_view input, std::size_t boundary, InterwordAppendCursor& cursor,
+    std::string& output, const PunctuationRules& rules) {
+    if (boundary > input.size()) {
+        cursor = {};
+        return false;
+    }
+    if (boundary != cursor.size) {
+        cursor = {};
+        if (input.find('<') == input.npos)
+            cursor.scan = cursor.suffix = interword_seam(input.substr(0, boundary));
+    }
+    const auto new_bytes = input.substr(cursor.size == boundary ? boundary : cursor.suffix);
+    if (!utf8::valid_utf8(new_bytes) || new_bytes.find('\0') != new_bytes.npos) {
+        cursor = {};
+        return false;
+    }
+
+    auto index = cursor.scan;
+    while (index < input.size()) {
+        const char value = input[index];
+        if (cursor.in_tag) {
+            if (closes_tag(value, cursor.quote)) cursor.in_tag = false;
+        } else if (value == '<') {
+            cursor.markup_seen = true;
+            if (index + 1 == input.size()) break;
+            if (starts_tag(input[index + 1])) cursor.in_tag = true;
+        }
+        ++index;
+    }
+    cursor.size = input.size();
+    cursor.scan = index;
+    if (cursor.in_tag) return false;
+
+    std::string repaired;
+    const auto suffix = input.substr(cursor.suffix);
+    const bool changed = repair_chinese_boundaries_impl(suffix, repaired, rules, nullptr, true);
+    if (changed) {
+        cursor.suffix += interword_seam(repaired);
+        const auto prefix = input.size() - suffix.size();
+        repaired.insert(0, input.substr(0, prefix));
+        cursor.size = repaired.size();
+        cursor.scan = repaired.ends_with('<') ? cursor.size - 1 : cursor.size;
+        output = std::move(repaired);
+    } else {
+        cursor.suffix += interword_seam(suffix);
+    }
+    return changed;
 }
 
 PunctuationHookState::PunctuationHookState(const RuntimeApi& api, bool enabled,

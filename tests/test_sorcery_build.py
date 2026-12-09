@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import os
+import struct
 import subprocess
 import sys
 import tempfile
@@ -1028,6 +1029,8 @@ class SorceryBuildTests(unittest.TestCase):
                 patch.object(sorcery_build, "_game_root", return_value=root.parent),
                 patch.object(sorcery_build, "_build", return_value={}) as build,
                 patch.object(sorcery_build, "_translations", return_value=(root / "translations", SimpleNamespace())),
+                patch("packages.packager.build_vector_fonts.build_vector_fonts",
+                      return_value={"mods/fonts/vector/font-profiles.json": root / "font-profiles.json"}) as vector,
                 patch.object(sorcery_build, "_build_distance_fonts_cached") as distance,
                 patch.object(sorcery_build.release_verify, "stage_release", side_effect=ValueError("verifier failed")),
             ):
@@ -1036,31 +1039,35 @@ class SorceryBuildTests(unittest.TestCase):
 
             self.assertEqual((output / "old.txt").read_text(encoding="utf-8"), "old")
             self.assertTrue(build.call_args.kwargs["release_package"])
+            self.assertEqual(vector.call_args.args, (
+                root / sorcery_build._FONT_CONFIG, root / "profiles", root / ".generated/fonts",
+                root.parent / "common.obb", root / sorcery_build._RELEASE_LOCALIZATION / "characters.txt",
+            ))
+            self.assertEqual(vector.call_args.kwargs, {"fallback_font": tool})
             self.assertEqual(distance.call_args.kwargs["character_source_override"],
                              root / sorcery_build._RELEASE_LOCALIZATION / "characters.txt")
 
     def test_player_and_locale_update_archive_contracts(self) -> None:
         from packages.packager import release_verify
         from packages.packager.incremental_tasks import LocalizationIdentity
+        from packages.packager.locale_pak import build_locale_pak
         from packages.packager.release_lock import verify_external_attestation, verify_release_lock
 
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            local = root / "localization"
             fonts = root / "fonts"
             native = root / "native"
-            payload = "localization/payload/common/game.json.zlib"
-            local_files = {name: name.encode() for name in (
-                payload, "localization/font-coverage.txt", "localization/runtime-layouts.json",
-            )}
-            local_files["localization/install.manifest"] = f"replace\tcommon.obb\tgame.json\t{payload}\n".encode()
+            overlay = build_locale_pak({"common/game.json": b"{}"}, all_raw=True)
+            local_files = {"localization/install.manifest": b"baseline\r\n", "localization/locale.sfhpak": overlay}
             fixture = {
-                **local_files,
                 "README.zh-CN.md": b"readme",
                 "config/SorceryFontHook.release.ini": b"defaults",
                 "fonts/distance/zh_One.font": b"sdf font",
                 "fonts/distance/zh_One.ktx": b"sdf atlas",
                 "fonts/zh_One.ktx": b"legacy bitmap atlas",
+                "fonts/vector/font-profiles.json": b"{}",
+                "fonts/vector/One.ttf": b"vector font",
+                "fonts/vector/LICENSE.txt": b"font license",
                 "native/SorceryFontHook.dll": b"hook",
                 "native/SorceryFontHookLauncher.exe": b"install",
                 "native/SorceryFontHookUninstaller.exe": b"uninstall",
@@ -1070,28 +1077,34 @@ class SorceryBuildTests(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(data)
             identity = LocalizationIdentity(root, ("game.json",), "1" * 64)
+            vector_fonts = {f"mods/fonts/vector/{name}": fonts / "vector" / name
+                            for name in ("font-profiles.json", "One.ttf")}
+            distance_fonts = release_verify._font_files(fonts, ("zh_One",), distance=True)
             expected = {f"SorceryFontHook/{path}" for path in local_files} | {
                 "Install SorceryFontHook.exe", "Uninstall SorceryFontHook.exe",
                 "SorceryFontHook/SorceryFontHook.dll",
                 "SorceryFontHook/defaults/mods/SorceryFontHook.ini",
-                "SorceryFontHook/mods/fonts/distance/zh_One.font",
-                "SorceryFontHook/mods/fonts/distance/zh_One.ktx",
+                *(f"SorceryFontHook/{name}" for name in vector_fonts),
             }
             for ci_evidence in (False, True):
                 with self.subTest(ci_evidence=ci_evidence):
                     staged = root / str(ci_evidence)
                     staged.mkdir()
                     release_verify._write_player(
-                        root, staged, staged / "player", local, native, fonts, ("zh_One",),
+                        root, staged, staged / "player", local_files, native, vector_fonts,
+                        distance_fonts if ci_evidence else {},
                         identity=identity, ci_evidence=ci_evidence,
                     )
                     archive = staged / release_verify.PLAYER_ARCHIVE
                     attestation = staged / release_verify.ATTESTATION
                     evidence = {f"SorceryFontHook/{name}" for name in release_verify.CI_FILES}
                     with zipfile.ZipFile(archive) as player:
-                        self.assertEqual(set(player.namelist()), expected | (evidence if ci_evidence else set()))
+                        optional = evidence | {f"SorceryFontHook/{name}" for name in distance_fonts}
+                        self.assertEqual(set(player.namelist()), expected | (optional if ci_evidence else set()))
                         for path, data in local_files.items():
                             self.assertEqual(player.read(f"SorceryFontHook/{path}"), data)
+                        self.assertEqual(player.getinfo("SorceryFontHook/localization/locale.sfhpak").compress_type,
+                                         zipfile.ZIP_DEFLATED)
                     self.assertEqual(attestation.is_file(), ci_evidence)
                     if ci_evidence:
                         package = staged / "SorceryFontHook"
@@ -1099,15 +1112,15 @@ class SorceryBuildTests(unittest.TestCase):
                         verify_release_lock(lock, package)
                         verify_external_attestation(archive, lock, attestation)
 
-            release_verify._write_locale_update(root, root / "update", local, "v2")
+            release_verify._write_locale_update(root, {"localization/locale.sfhpak": overlay}, "v2")
             with zipfile.ZipFile(root / release_verify.UPDATE_ARCHIVE) as update:
-                self.assertEqual(set(update.namelist()), {"update.manifest.json", *local_files})
+                self.assertEqual(set(update.namelist()), {"update.manifest.json", "localization/locale.sfhpak"})
                 manifest = json.loads(update.read("update.manifest.json"))
                 self.assertEqual(manifest["version"], "v2")
-                self.assertEqual(manifest["file_count"], len(local_files))
-                self.assertEqual(manifest["paths"], sorted(local_files))
-                for path, data in local_files.items():
-                    self.assertEqual(update.read(path), data)
+                self.assertEqual(manifest["file_count"], 1)
+                self.assertEqual(manifest["paths"], ["localization/locale.sfhpak"])
+                self.assertEqual(update.read("localization/locale.sfhpak"), overlay)
+                self.assertEqual(update.getinfo("localization/locale.sfhpak").compress_type, zipfile.ZIP_DEFLATED)
 
     def test_locale_update_registry_digest_matches_canonical_json(self) -> None:
         from packages.packager import sorcery_build
@@ -1230,10 +1243,53 @@ class SorceryBuildTests(unittest.TestCase):
                 self.assertEqual(json.loads(update.read("localization/ui-strings.json"))["exact"], {"Cancel": "取消"})
                 self.assertIn("取消"[0], update.read("localization/font-coverage.txt").decode("utf-8"))
                 self.assertEqual(update.read("localization/textures/title.png"), texture.read_bytes())
+                built_locale = root / ".generated/release-localization"
+                translated = built_locale / "locale/zh/common/spellBook.json"
+                translated.parent.mkdir(parents=True)
+                translated.write_bytes(zlib.decompress(update.read(payload)))
+                for name, location in (("runtime-layouts.json", "runtime-layouts.json"),
+                                       ("font-coverage.txt", "characters.txt"),
+                                       ("ui-strings.json", "ui-strings.json")):
+                    (built_locale / location).write_bytes(update.read(f"localization/{name}"))
 
+            player_locale, report = release_verify._release_overlay(game, built_locale)
+            self.assertEqual(set(player_locale), {"localization/install.manifest", "localization/locale.sfhpak"})
+            self.assertEqual(report["replacements"], 1)
+            headers = player_locale["localization/install.manifest"].split(b"\r\n")
+            self.assertEqual([line.split(b"\t")[0] for line in headers],
+                             [b"schema", b"release", b"game", b"zlib", b"obb", b""])
+
+            from packages.packager.locale_pak import read_locale_pak
+
+            pak_output = game / "pak-release"
+            pak_command = [str(pak_output) if arg == str(output) else arg for arg in command]
+            completed = subprocess.run([*pak_command, "--locale-pak"], cwd=repo, capture_output=True,
+                                       encoding="utf-8", errors="replace")
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            with zipfile.ZipFile(pak_output / release_verify.UPDATE_ARCHIVE) as update:
+                self.assertEqual(set(update.namelist()), {
+                    "update.manifest.json", "localization/locale.sfhpak", "localization/textures/title.png",
+                })
+                pak = update.read("localization/locale.sfhpak")
+                count = struct.unpack_from("<I", pak, 8)[0]
+                self.assertEqual({struct.unpack_from("<I", pak, 16 + i * 24 + 20)[0]
+                                  for i in range(count)}, {0})
+                self.assertEqual(update.getinfo("localization/locale.sfhpak").compress_type, zipfile.ZIP_DEFLATED)
+                members = read_locale_pak(pak)
+                self.assertEqual(json.loads(members["common/spellBook.json"])["pages"][0]["bodyText"], "你好")
+                self.assertIn("runtime-layouts.rlb", members)
+                self.assertEqual(pak, player_locale["localization/locale.sfhpak"])
+
+            graph, = (root / ".generated/cache/localization-toolchain/source-graph").rglob("source-graph.bin")
+            graph_stamp = graph.stat().st_mtime_ns
+            translation = templates / "common/spellbook.csv.json"
+            translation.write_text(json.dumps([
+                {"key": "preface", "original": "Hello", "translation": "新译文", "stage": 5},
+            ]), encoding="utf-8")
             completed = subprocess.run(command, cwd=repo,
                                        capture_output=True, encoding="utf-8", errors="replace")
             self.assertEqual(completed.returncode, 0, completed.stderr)
+            self.assertEqual(graph.stat().st_mtime_ns, graph_stamp)
             feed = json.loads((output / release_verify.LOCALE_FEED).read_bytes())
             self.assertEqual(feed["version"], "locale-test")
             self.assertEqual({key: feed[key] for key in meta}, dict.fromkeys(meta))
@@ -1242,6 +1298,27 @@ class SorceryBuildTests(unittest.TestCase):
                 manifest = json.loads(update.read("update.manifest.json"))
                 self.assertNotIn("paratranz_fingerprint", manifest)
                 self.assertNotIn("paratranz_updated_at", manifest)
+                self.assertEqual(json.loads(zlib.decompress(update.read(payload)))["pages"][0]["bodyText"], "新译文")
+
+            translation.write_text(json.dumps([
+                {"key": "preface", "original": "Hello", "translation": "", "stage": 0},
+            ]), encoding="utf-8")
+            fallback = root / "utf8/完整句/common/spellbook.csv.json"
+            fallback.parent.mkdir(parents=True, exist_ok=True)
+            for text in ("甲", "乙"):
+                timestamp = fallback.stat() if fallback.exists() else None
+                fallback.write_text(json.dumps([
+                    {"key": "preface", "original": "Hello", "translation": text, "stage": 5},
+                ]), encoding="utf-8")
+                if timestamp is not None:
+                    self.assertEqual(fallback.stat().st_size, timestamp.st_size)
+                    os.utime(fallback, ns=(timestamp.st_atime_ns, timestamp.st_mtime_ns))
+                completed = subprocess.run([*command, "--no-cache"], cwd=repo,
+                                           capture_output=True, encoding="utf-8", errors="replace")
+                self.assertEqual(completed.returncode, 0, completed.stderr)
+                with zipfile.ZipFile(archive) as update:
+                    self.assertEqual(json.loads(zlib.decompress(update.read(payload)))["pages"][0]["bodyText"], text)
+            self.assertEqual(len(list(graph.parents[1].rglob("source-graph.bin"))), 3)
 
     def test_package_locale_update_validates_paratranz_status_shape(self) -> None:
         from packages.packager.sorcery_build import _read_paratranz_status
@@ -1328,14 +1405,16 @@ class SorceryBuildTests(unittest.TestCase):
                 patch.object(sorcery_build, "_game_root", return_value=root.parent),
                 patch.object(sorcery_build, "_build", return_value=built),
                 patch.object(sorcery_build, "_translations", return_value=(root / "translations", SimpleNamespace())),
+                patch("packages.packager.build_vector_fonts.build_vector_fonts",
+                      return_value={"mods/fonts/vector/font-profiles.json": root / "font-profiles.json"}),
                 patch.object(sorcery_build.release_verify, "stage_release", return_value={}) as verifier,
                 patch.object(sorcery_build, "_build_distance_fonts_cached", return_value={"fonts": []}) as distance,
             ):
-                sorcery_build.package(root, output, fallback_font=tool, distance_font_tool=tool)
+                sorcery_build.package(root, output, fallback_font=tool)
 
             verifier.assert_called_once()
-            distance.assert_called_once()
-            self.assertEqual(distance.call_args.args[3:5], (root.parent / "common.obb", tool))
+            distance.assert_not_called()
+            self.assertFalse(verifier.call_args.kwargs["emit_distance_fonts"])
             self.assertFalse(verifier.call_args.kwargs["ci_evidence"])
             self.assertFalse((output / "SorceryFontHook.attestation.json").exists())
             self.assertFalse((output / "SorceryFontHook" / "SHA256SUMS.txt").exists())

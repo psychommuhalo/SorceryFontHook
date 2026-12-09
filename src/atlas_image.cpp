@@ -1,12 +1,17 @@
 #include "sfh/atlas_image.h"
+#include "sfh/config.h"
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
+#include <algorithm>
 #include <array>
+#include <cstdlib>
 #include <cstring>
 #include <emmintrin.h>
+#include <fstream>
 #include <string>
+#include <utility>
 
 namespace {
 constexpr std::array png_signature{
@@ -96,7 +101,7 @@ struct ScopedZlib {
     HMODULE loaded{};
     Zlib api{nullptr};
 
-    ScopedZlib() {
+    explicit ScopedZlib(const std::filesystem::path& library = {}) {
         auto try_load = [&](const wchar_t* path, DWORD flags) {
             const HMODULE mod = LoadLibraryExW(path, nullptr, flags);
             if (!mod) return;
@@ -107,7 +112,8 @@ struct ScopedZlib {
                 FreeLibrary(mod);
             }
         };
-        try_load(L"zlib1.dll", 0);
+        if (!library.empty()) try_load(library.c_str(), LOAD_WITH_ALTERED_SEARCH_PATH);
+        if (!loaded) try_load(L"zlib1.dll", 0);
         if (!loaded) {
             std::wstring exe_path(MAX_PATH, L'\0');
             const DWORD len = GetModuleFileNameW(nullptr, exe_path.data(), static_cast<DWORD>(exe_path.size()));
@@ -144,6 +150,82 @@ struct InflateStream {
     ZStream stream{};
     ~InflateStream() { if (stream.state) zlib.end(&stream); }
 };
+
+constexpr std::uint32_t obb_header_size = 16;
+constexpr std::uint32_t obb_record_size = 20;
+constexpr std::uint32_t max_obb_entries = 1'000'000;
+constexpr std::uint32_t max_font_entry_size = 32 * 1024 * 1024;
+
+struct ObbFontEntry {
+    std::uint32_t offset{};
+    std::uint32_t packed{};
+    std::uint32_t decoded{};
+};
+
+bool read_obb_bytes(std::ifstream& obb, std::uint32_t offset, void* data, std::size_t size) {
+    return obb.seekg(offset) && obb.read(static_cast<char*>(data), size);
+}
+
+std::optional<std::array<ObbFontEntry, 2>> find_obb_fonts(std::ifstream& obb, std::string_view profile) {
+    const std::streamoff file_size = obb.tellg();
+    std::array<std::byte, obb_header_size> header;
+    if (!read_obb_bytes(obb, 0, header.data(), header.size()) ||
+        std::memcmp(header.data(), "AP_Pack!", 8) != 0) return std::nullopt;
+    const auto size = read_little_endian_u32(header, 8);
+    const auto table_offset = read_little_endian_u32(header, 12);
+    if (size != file_size || table_offset < obb_header_size || table_offset > size ||
+        (size - table_offset) % obb_record_size ||
+        (size - table_offset) / obb_record_size > max_obb_entries) return std::nullopt;
+
+    std::vector<std::byte> table(size - table_offset);
+    if (!read_obb_bytes(obb, table_offset, table.data(), table.size())) return std::nullopt;
+    const std::string stem(profile);
+    const std::array names{stem + ".font", stem + ".ktx"};
+    std::string name(names[0].size(), '\0');
+    std::array<ObbFontEntry, 2> entries{};
+    const auto in_payload = [&](std::uint32_t offset, std::uint32_t length) {
+        return offset >= obb_header_size && offset <= table_offset && length <= table_offset - offset;
+    };
+    for (std::size_t offset = 0; offset < table.size(); offset += obb_record_size) {
+        const auto name_size = read_little_endian_u32(table, offset + 4);
+        if (name_size != names[0].size() && name_size != names[1].size()) continue;
+        const auto name_offset = read_little_endian_u32(table, offset);
+        if (!in_payload(name_offset, name_size) || !read_obb_bytes(obb, name_offset, name.data(), name_size)) {
+            return std::nullopt;
+        }
+        const std::size_t index = name_size == names[0].size() ? 0 : 1;
+        if (names[index] != std::string_view(name.data(), name_size)) continue;
+        const ObbFontEntry entry{read_little_endian_u32(table, offset + 8),
+            read_little_endian_u32(table, offset + 12), read_little_endian_u32(table, offset + 16)};
+        if (entries[index].packed || !entry.packed || !entry.decoded ||
+            entry.packed > max_font_entry_size || entry.decoded > max_font_entry_size ||
+            !in_payload(entry.offset, entry.packed)) return std::nullopt;
+        entries[index] = entry;
+    }
+    if (!entries[0].packed || !entries[1].packed) return std::nullopt;
+    return entries;
+}
+
+std::optional<std::vector<std::byte>> read_obb_font_entry(
+    std::ifstream& obb, ObbFontEntry entry, const Zlib& zlib) {
+    std::vector<std::byte> packed(entry.packed);
+    if (!read_obb_bytes(obb, entry.offset, packed.data(), packed.size())) return std::nullopt;
+    if (entry.packed == entry.decoded) return packed;
+
+    std::vector<std::byte> decoded(entry.decoded);
+    InflateStream inflater{zlib};
+    auto& stream = inflater.stream;
+    if (zlib.init(&stream, zlib.version, static_cast<int>(sizeof(stream))) != 0) return std::nullopt;
+    stream.next_in = reinterpret_cast<const unsigned char*>(packed.data());
+    stream.avail_in = entry.packed;
+    stream.next_out = reinterpret_cast<unsigned char*>(decoded.data());
+    stream.avail_out = entry.decoded;
+    constexpr int z_finish = 4, z_stream_end = 1;
+    if (zlib.inflate(&stream, z_finish) != z_stream_end || stream.avail_in || stream.avail_out) {
+        return std::nullopt;
+    }
+    return decoded;
+}
 
 std::optional<sfh::AtlasSize> rgb8_png_size(std::span<const std::byte> bytes) noexcept {
     const auto header = sfh::decode_png_atlas_header(bytes);
@@ -333,12 +415,58 @@ std::optional<AtlasSize> decode_rgb8_png_atlas_header(std::span<const std::byte>
 }
 
 namespace {
-std::optional<std::vector<std::byte>> inflate_rgb8_png(std::span<const std::byte> bytes,
-                                                      AtlasSize size, const Zlib& zlib) {
+template <typename DecodeRow>
+bool inflate_png_rows(std::span<const std::byte> bytes, std::uint32_t row_bytes,
+                      std::uint32_t height, const Zlib& zlib, DecodeRow decode_row) {
     InflateStream inflater{zlib};
     auto& stream = inflater.stream;
-    if (zlib.init(&stream, zlib.version, static_cast<int>(sizeof(stream))) != 0) return std::nullopt;
+    if (zlib.init(&stream, zlib.version, static_cast<int>(sizeof(stream))) != 0) return false;
 
+    const auto scanline_size = 1u + row_bytes;
+    std::array<std::byte, 1 + max_rgb_dimension * 3 + 3> scanline;
+    std::memset(scanline.data() + scanline_size, 0, (4u - row_bytes % 4u) % 4u);
+    const auto reset_output = [&] {
+        stream.next_out = reinterpret_cast<unsigned char*>(scanline.data());
+        stream.avail_out = scanline_size;
+    };
+    reset_output();
+    constexpr int z_no_flush = 0, z_ok = 0, z_stream_end = 1, z_buf_error = -5;
+    const auto expected_raw_size = scanline_size * height;
+    bool finished = false;
+    std::size_t offset = png_header_size;
+    while (offset < bytes.size()) {
+        std::span<const std::byte> data;
+        bool idat, iend;
+        if (!next_png_chunk(bytes, offset, data, idat, iend)) return false;
+        if (iend) return finished && stream.total_out == expected_raw_size;
+        if (!idat || data.empty() || finished) continue;
+
+        stream.next_in = reinterpret_cast<const unsigned char*>(data.data());
+        stream.avail_in = static_cast<unsigned int>(data.size());
+        do {
+            const int result = zlib.inflate(&stream, z_no_flush);
+            if (result != z_ok && result != z_stream_end && result != z_buf_error) return false;
+            if (stream.total_out > expected_raw_size) return false;
+            const bool row_ready = stream.avail_out == 0;
+            if (row_ready) {
+                if (!decode_row(std::to_integer<unsigned char>(scanline[0]), scanline.data() + 1)) {
+                    return false;
+                }
+                reset_output();
+            }
+            if (result == z_stream_end) {
+                finished = true;
+                break;
+            }
+            if (result == z_buf_error && stream.avail_in != 0) return false;
+            if (stream.avail_in == 0 && !row_ready) break;
+        } while (true);
+    }
+    return false;
+}
+
+std::optional<std::vector<std::byte>> inflate_rgb8_png(std::span<const std::byte> bytes,
+                                                      AtlasSize size, const Zlib& zlib) {
     const auto row_bytes = size.width * 3u;
     const auto stride = (row_bytes + 3u) & ~3u;
     const auto payload_size = stride * size.height;
@@ -353,56 +481,93 @@ std::optional<std::vector<std::byte>> inflate_rgb8_png(std::span<const std::byte
     for (std::size_t i = 0; i < fields.size(); ++i) {
         write_little_endian_u32(ktx.data() + 12 + i * 4, fields[i]);
     }
-
-    const auto scanline_size = 1u + row_bytes;
-    std::array<std::byte, 1 + max_rgb_dimension * 3 + 3> scanline;
-    std::memset(scanline.data() + scanline_size, 0, stride - row_bytes);
-    const auto reset_output = [&] {
-        stream.next_out = reinterpret_cast<unsigned char*>(scanline.data());
-        stream.avail_out = scanline_size;
+    const auto decode_row = [&](unsigned char filter, std::byte* row) {
+        const auto* prev = ktx.size() > ktx_header_size
+            ? reinterpret_cast<const unsigned char*>(ktx.data() + ktx.size() - stride)
+            : nullptr;
+        if (!undo_filter(filter, reinterpret_cast<unsigned char*>(row), prev, row_bytes)) return false;
+        ktx.insert(ktx.end(), row, row + stride);
+        return true;
     };
-    reset_output();
-    constexpr int z_no_flush = 0, z_ok = 0, z_stream_end = 1, z_buf_error = -5;
-    const auto expected_raw_size = scanline_size * size.height;
-    bool finished = false;
-    std::size_t offset = png_header_size;
-    while (offset < bytes.size()) {
-        std::span<const std::byte> data;
-        bool idat, iend;
-        if (!next_png_chunk(bytes, offset, data, idat, iend)) return std::nullopt;
-        if (iend) {
-            if (finished && stream.total_out == expected_raw_size) return ktx;
+    if (!inflate_png_rows(bytes, row_bytes, size.height, zlib, decode_row)) return std::nullopt;
+    return ktx;
+}
+
+int paeth_gray(int left, int up, int corner) noexcept {
+    const int dl = std::abs(up - corner);
+    const int du = std::abs(left - corner);
+    const int dc = std::abs(left + up - 2 * corner);
+    if (dl <= du && dl <= dc) return left;
+    return du <= dc ? up : corner;
+}
+
+bool undo_gray_filter(unsigned char filter, unsigned char* row, const unsigned char* prev,
+                      std::size_t width) noexcept {
+    switch (filter) {
+        case 0: return true;
+        case 1:
+            for (std::size_t i = 1; i < width; ++i) row[i] += row[i - 1];
+            return true;
+        case 2:
+            if (prev) undo_up(row, prev, width);
+            return true;
+        case 3:
+        case 4:
+            for (std::size_t i = 0; i < width; ++i) {
+                const int left = i ? row[i - 1] : 0;
+                const int up = prev ? prev[i] : 0;
+                const int corner = i && prev ? prev[i - 1] : 0;
+                row[i] += static_cast<unsigned char>(filter == 3 ? (left + up) / 2
+                                                               : paeth_gray(left, up, corner));
+            }
+            return true;
+        default: return false;
+    }
+}
+}
+
+std::optional<OriginalWesternFont> load_original_western_font(
+    const std::filesystem::path& game_root, std::string_view profile) noexcept {
+    try {
+        if (std::ranges::find(vector_font_profiles, profile) == vector_font_profiles.end()) {
             return std::nullopt;
         }
-        if (!idat || data.empty() || finished) continue;
+        std::ifstream obb(game_root / L"common.obb", std::ios::binary | std::ios::ate);
+        const auto entries = find_obb_fonts(obb, profile);
+        if (!entries) return std::nullopt;
 
-        stream.next_in = reinterpret_cast<const unsigned char*>(data.data());
-        stream.avail_in = static_cast<unsigned int>(data.size());
-        do {
-            const int result = zlib.inflate(&stream, z_no_flush);
-            if (result != z_ok && result != z_stream_end && result != z_buf_error) return std::nullopt;
-            if (stream.total_out > expected_raw_size) return std::nullopt;
-            const bool row_ready = stream.avail_out == 0;
-            if (row_ready) {
-                const auto* prev = ktx.size() > ktx_header_size
-                    ? reinterpret_cast<const unsigned char*>(ktx.data() + ktx.size() - stride)
-                    : nullptr;
-                if (!undo_filter(std::to_integer<unsigned char>(scanline[0]),
-                                 reinterpret_cast<unsigned char*>(scanline.data() + 1),
-                                 prev, row_bytes)) return std::nullopt;
-                ktx.insert(ktx.end(), scanline.data() + 1, scanline.data() + 1 + stride);
-                reset_output();
-            }
-            if (result == z_stream_end) {
-                finished = true;
-                break;
-            }
-            if (result == z_buf_error && stream.avail_in != 0) return std::nullopt;
-            if (stream.avail_in == 0 && !row_ready) break;
-        } while (true);
+        const ScopedZlib zlib(std::filesystem::absolute(game_root / L"zlib1.dll"));
+        if (!zlib.loaded) return std::nullopt;
+        const auto font = read_obb_font_entry(obb, (*entries)[0], zlib.api);
+        if (!font) return std::nullopt;
+        const auto png = read_obb_font_entry(obb, (*entries)[1], zlib.api);
+        if (!png) return std::nullopt;
+        const auto header = decode_png_atlas_header(*png);
+        if (!header || header->bit_depth != 8 || header->color_type != 0 ||
+            header->size.width > max_rgb_dimension || header->size.height > max_rgb_dimension ||
+            (*png)[26] != std::byte{0} || (*png)[27] != std::byte{0} || (*png)[28] != std::byte{0}) {
+            return std::nullopt;
+        }
+        auto parsed = parse_font_with_atlas_size(*font, {header->size, false});
+        if (!parsed.ok()) return std::nullopt;
+
+        const auto [width, height] = header->size;
+        OriginalWesternFont result;
+        result.coverage.reserve(width * height);
+        const auto decode_row = [&](unsigned char filter, std::byte* bytes) {
+            auto* row = reinterpret_cast<std::uint8_t*>(bytes);
+            const auto* prev = result.coverage.empty() ? nullptr
+                : result.coverage.data() + result.coverage.size() - width;
+            if (!undo_gray_filter(filter, row, prev, width)) return false;
+            result.coverage.insert(result.coverage.end(), row, row + width);
+            return true;
+        };
+        if (!inflate_png_rows(*png, width, height, zlib.api, decode_row)) return std::nullopt;
+        result.master = std::move(parsed.font);
+        return result;
+    } catch (...) {
+        return std::nullopt;
     }
-    return std::nullopt;
-}
 }
 
 std::optional<std::vector<std::byte>> decode_rgb8_png_to_ktx(std::span<const std::byte> bytes) noexcept {

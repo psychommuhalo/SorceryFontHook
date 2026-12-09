@@ -26,6 +26,7 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
     <PlatformToolset>v145</PlatformToolset>
     <DeveloperRules Condition="'$(DeveloperRules)'==''">1</DeveloperRules>
   </PropertyGroup>
@@ -62,6 +63,21 @@
       <ModuleDefinitionFile>$(ProjectDir)SorceryFontHook.def</ModuleDefinitionFile>
     </Link>
   </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <StringPooling>true</StringPooling>
+      <AdditionalOptions>/Gw %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    </Link>
+  </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\include\sfh\locale.h" />
     <ClInclude Include="..\include\sfh\atlas_image.h" />
@@ -95,6 +111,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\src\atlas_image.cpp" />
+    <ClCompile Include="..\src\dynamic_font_atlas.cpp" />
+    <ClCompile Include="..\src\sdf_edt.cpp" />
+    <ClInclude Include="..\include\sfh\dynamic_font_atlas.h" />
+    <ClInclude Include="..\include\sfh\sdf_edt.h" />
     <ClCompile Include="..\src\bootstrap.cpp" />
     <ClCompile Include="..\src\config.cpp" />
     <ClCompile Include="..\src\story_runtime_abi.cpp" />

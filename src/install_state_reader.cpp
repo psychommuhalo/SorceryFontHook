@@ -15,6 +15,7 @@ namespace sfh::state_reader {
 constexpr std::uint64_t maximum_text_file_size = 16ULL * 1024ULL * 1024ULL;
 constexpr std::string_view legacy_state_schema = "sorcery-font-hook-install-state/v1";
 constexpr std::string_view original_base = "original";
+constexpr std::string_view overlay_base = "overlay";
 
 std::wstring windows_error(std::wstring_view operation, DWORD code) {
     return std::wstring(operation) + L" failed (Win32 " + std::to_wstring(code) + L")";
@@ -312,10 +313,19 @@ bool validate_state_journal(const sfh::installer::InstallState& state, std::wstr
         return false;
     }
     if (state.schema_version >= 2) {
-        if (!known_operation(state.operation) || state.base != original_base ||
+        if (!known_operation(state.operation) ||
+            (state.base != original_base && state.base != overlay_base) ||
             !is_token(state.active_profile) || !nonzero_hash(state.active_manifest_sha256) ||
             !nonzero_hash(state.payload_tree_sha256) || state.generation == 0) {
             error = L"state v2 identity is invalid";
+            return false;
+        }
+        if (state.base == overlay_base &&
+            (state.schema_version != 3 || state.phase == "committing_obbs" ||
+             state.installed.size() != 1 || state.installed.front().relative_path != "Sorcery!.exe" ||
+             state.originals.front().relative_path != "Sorcery!.exe" ||
+             state.installed.front().hash != state.proxy_hash)) {
+            error = L"overlay state must bind only the launcher proxy";
             return false;
         }
         if ((state.operation == "recover" || state.operation == "uninstall") &&
@@ -389,7 +399,10 @@ static bool parse_state_rows(const std::vector<std::string_view>& lines,
                 return false;
             }
             if (kind == "base") {
-                if (seen_base || fields[1] != original_base) { error = L"invalid state base"; return false; }
+                if (seen_base || (fields[1] != original_base && fields[1] != overlay_base)) {
+                    error = L"invalid state base";
+                    return false;
+                }
                 state.base.assign(fields[1]);
                 seen_base = true;
             } else if (kind == "active_profile") {
@@ -503,6 +516,12 @@ installer::StateResult read_install_state_with_identity(const std::filesystem::p
 
 installer::StateResult read_install_state(const std::filesystem::path& root) {
     std::string file_identity;
+    if (root.filename() == L"backup") {
+        const auto resources = root.parent_path() / L"SorceryFontHook";
+        std::error_code error;
+        if (std::filesystem::exists(resources / state_file_name, error))
+            return read_install_state_with_identity(resources, file_identity);
+    }
     return read_install_state_with_identity(root, file_identity);
 }
 

@@ -83,6 +83,15 @@ PlanError build_into(const MasterFont& master, std::span<const CodeUnit> input,
         plan.tokens.reserve(input.empty() ? 0 : input.size() * 2 - 1);
         const auto* space = master.glyph_for(uint32_t(u' '));
         const auto glyphs = master.glyphs();
+        bool has_han_ligature = false;
+        if (master.distance_field()) {
+            for (const auto& ligature : master.ligatures()) {
+                if (ligature.right <= 0xffff && is_han(static_cast<char16_t>(ligature.right))) {
+                    has_han_ligature = true;
+                    break;
+                }
+            }
+        }
 
         size_t space_run_end = 0;
         bool protect_space_run = false;
@@ -111,8 +120,9 @@ PlanError build_into(const MasterFont& master, std::span<const CodeUnit> input,
             // The distance companion carries the original Western ligatures.
             // Fold sequentially so f+f+i can become the native ffi glyph; the
             // proxy still supplies glyphs and kerning by the resulting positions.
-            if (master.distance_field() && !plan.positions.empty()) {
-                const auto* ligature = master.ligature_for(plan.positions.back().codepoint,codepoint);
+            if (master.distance_field() && !plan.positions.empty() &&
+                (!is_han(ch) || has_han_ligature)) {
+                const auto* ligature = master.ligature_for(plan.positions.back().codepoint, codepoint);
                 if (ligature) {
                     const auto target = master.index_for(ligature->result);
                     if (!target) return PlanError::missing_glyph;

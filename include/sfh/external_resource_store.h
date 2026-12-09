@@ -27,7 +27,9 @@ public:
     ResourceBytes load_atlas(std::string_view resource, std::string_view type) const noexcept;
     ResourceBytes load_atlas_raw(std::string_view resource) const noexcept;
     ResourceBytes load_font(std::string_view replacement) const noexcept;
+    // Returns validated PNG, KTX1/S3TC, or CRN container bytes for the game's loader.
     ResourceBytes load_spellbook_page(std::string_view resource) const noexcept;
+    // Successful indexed lookups share the cached file bytes across callers.
     ResourceBytes load_ui_texture(std::string_view resource, std::string_view type,
                                   LocaleMode mode) const noexcept;
     ResourceBytes load_locale_json(std::string_view resource, std::string_view type,

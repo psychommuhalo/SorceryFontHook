@@ -23,6 +23,34 @@ bool repair_chinese_boundaries_utf8(
     std::string_view input, std::string& output, const PunctuationRules& rules,
     bool apply_punctuation_rules = true);
 
+class CompiledPunctuationRules {
+public:
+    explicit CompiledPunctuationRules(PunctuationRules rules);
+    const PunctuationRules& rules() const noexcept;
+    bool repair(std::string_view input, std::string& output, bool validated = false) const;
+    bool repair(std::string_view input, std::string& output, bool validated,
+                bool* invalid_utf8) const;
+
+private:
+    struct State;
+    std::shared_ptr<const State> state_;
+};
+
+struct InterwordAppendCursor {
+    std::size_t size{};
+    std::size_t suffix{};
+    std::size_t scan{};
+    bool markup_seen{};
+    bool in_tag{};
+    char quote{};
+};
+
+// The caller supplies an append boundary into the same backing string.
+// Discard the cursor whenever the backing string is replaced or mutated separately.
+bool repair_chinese_interword_append_utf8(
+    std::string_view input, std::size_t boundary, InterwordAppendCursor& cursor,
+    std::string& output, const PunctuationRules& rules);
+
 class PunctuationHookState {
 public:
     struct State;

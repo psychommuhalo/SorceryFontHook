@@ -9,9 +9,14 @@
 
 namespace sfh::installer {
 
+class ZlibApi;
+
 enum class InstallOperation { install, recover, repair, uninstall, switch_profile };
 enum class InstallPhase { backing_up, staged, committing_obbs, committing_proxy, committed, restoring };
 enum class InstallStatus { vanilla, installed, recoverable, steam_restored, invalid };
+
+inline constexpr std::string_view locale_overlay_path = "localization/locale.sfhpak";
+inline constexpr std::string_view locale_update_manifest_path = "localization/update.manifest.json";
 
 using CommitCheckpoint = bool (*)(InstallPhase phase, std::wstring_view relative_path,
                                   void* context);
@@ -122,5 +127,8 @@ GenerationTransactionResult commit_installation_generation(
     void* context = nullptr);
 GenerationTransactionResult recover_installation_generation(
     const std::wstring& destination_root);
+bool validate_locale_overlay(std::string_view bytes, const ZlibApi& zlib, std::wstring& error);
+GenerationTransactionResult publish_locale_overlay(const std::wstring& game_root,
+                                                    const std::vector<GenerationArtifact>& artifacts);
 
 }

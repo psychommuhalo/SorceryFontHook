@@ -13,7 +13,16 @@
 namespace sfh {
 
 class Logger;
+class DynamicFontAtlas;
+class DynamicPageTexture;
 struct ProxyRegistryState;
+
+struct DynamicTextureMethods {
+    ObjcClass cls{};
+    Selector init{};
+    Selector name{};
+    Selector size{};
+};
 
 struct ProxyDiagnostic {
     Logger* logger{};
@@ -36,6 +45,7 @@ struct ProxyState {
     ObjcId texture{};
     Selector texture_release_selector{};
     Imp texture_release_imp{};
+    std::unique_ptr<DynamicPageTexture> dynamic_texture;
     std::optional<ProxyDiagnostic> diagnostic;
     mutable std::atomic<std::uint64_t> texture_calls{};
 };
@@ -49,6 +59,9 @@ public:
     ProxyRegistry& operator=(const ProxyRegistry&) = delete;
 
     bool attach(ObjcId proxy, std::shared_ptr<const MasterFont> master, ObjcId texture) noexcept;
+    bool attach_page(ObjcId proxy, std::shared_ptr<const MasterFont> western, const Header& header,
+                     const Glyph& missing, std::shared_ptr<DynamicFontAtlas> atlas, uint16_t page,
+                     DynamicTextureMethods methods) noexcept;
     bool attach_diagnostic(ObjcId proxy, std::shared_ptr<const MasterFont> master,
                            ObjcId texture, ProxyDiagnostic diagnostic) noexcept;
     std::shared_ptr<const ProxyState> find(ObjcId proxy) const noexcept;
@@ -57,6 +70,7 @@ public:
 private:
     friend ObjcClass register_proxy_class(RuntimeBridge&, ProxyRegistry&) noexcept;
     bool attach(ObjcId proxy, std::shared_ptr<const MasterFont> master, ObjcId texture,
+                const Header& header, const Glyph& missing,
                 std::optional<ProxyDiagnostic> diagnostic) noexcept;
     RuntimeApi api_;
     std::shared_ptr<ProxyRegistryState> state_;

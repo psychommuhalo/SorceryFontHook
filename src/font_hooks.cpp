@@ -1,4 +1,5 @@
 #include "sfh/font_hooks.h"
+#include "sfh/dynamic_font_atlas.h"
 #include "sfh/objc_objects.h"
 #include "sfh/font_shader.h"
 
@@ -26,8 +27,18 @@ struct FontNameHash {
 }
 
 struct FontIdentityRegistry::State {
-    mutable std::mutex mutex;
-    std::unordered_map<ObjcId, std::string> names;
+    using Table = std::unordered_map<ObjcId, std::string>;
+    std::mutex mutex;
+    mutable HookGate readers;
+    Table initial;
+    std::unique_ptr<Table> owner;
+    std::atomic<const Table*> table{&initial};
+
+    void publish(std::unique_ptr<Table> next) noexcept {
+        table.store(next.get(), std::memory_order_release);
+        readers.wait_idle(INFINITE);
+        owner = std::move(next);
+    }
 };
 
 struct FontHookState::State {
@@ -37,10 +48,25 @@ struct FontHookState::State {
     };
 
     struct Resource {
+        explicit Resource(std::shared_ptr<const MasterFont> value, const Glyph& fallback) noexcept
+            : master(std::move(value)), missing(fallback) {}
+
         std::shared_ptr<const MasterFont> master;
         Glyph missing{};
-        std::shared_ptr<ProxyCache> proxy_cache;
-        bool enabled{true};
+        ProxyCache proxy_cache;
+        std::atomic<bool> enabled{true};
+    };
+
+    struct DynamicResource {
+        DynamicResource(std::shared_ptr<const MasterFont> master,
+                        std::unique_ptr<DynamicFontAtlas> value)
+            : western(std::move(master)), atlas(std::move(value)),
+              pages(std::make_unique<std::atomic<ObjcId>[]>(atlas->page_limit())) {}
+
+        std::shared_ptr<const MasterFont> western;
+        std::shared_ptr<DynamicFontAtlas> atlas;
+        std::mutex mutex;
+        std::unique_ptr<std::atomic<ObjcId>[]> pages;
     };
 
     State(const RuntimeApi& api_value, const Config& config_value, ProxyRegistry& proxies_value,
@@ -59,12 +85,8 @@ struct FontHookState::State {
     }
 
     void disable(std::string_view replacement_name) noexcept {
-        try {
-            std::lock_guard lock{resource_mutex};
-            const auto found = resources.find(std::string{replacement_name});
-            if (found != resources.end()) found->second.enabled = false;
-        } catch (...) {
-        }
+        const auto found = resources.find(replacement_name);
+        if (found != resources.end()) found->second.enabled.store(false, std::memory_order_relaxed);
     }
 
     RuntimeApi api;
@@ -87,6 +109,9 @@ struct FontHookState::State {
     ObjcMethod init_method{};
     ObjcMethod run_method{};
     ObjcMethod shader_method{};
+    Selector page_proxy_init_selector{};
+    Imp page_proxy_init{};
+    DynamicTextureMethods texture_methods;
     ObjcMethod marker_style_method{};
     ObjcMethod font_factory_method{};
     ObjcMethod markup_italic_method{};
@@ -106,8 +131,8 @@ struct FontHookState::State {
     std::atomic<std::uint32_t> pending_diagnostic{};
     mutable std::mutex diagnostic_mutex;
     std::optional<DiagnosticObservation> diagnostic_observation;
-    mutable std::mutex resource_mutex;
-    std::unordered_map<std::string, Resource> resources;
+    std::unordered_map<std::string, Resource, FontNameHash, std::equal_to<>> resources;
+    std::unordered_map<std::string, DynamicResource, FontNameHash, std::equal_to<>> dynamic_resources;
     mutable std::mutex missing_glyph_mutex;
     std::unordered_map<std::string, std::unordered_set<uint32_t>> missing_glyph_warnings;
 };
@@ -203,7 +228,7 @@ ObjcId markup_italic_hook(ObjcId self, Selector command) noexcept {
             state->api.object_getIvar(italic_font, state->font_name_ivar)) : nullptr;
         constexpr auto body_italic_name = "Baskerville-Italic";
         const bool is_body_italic = name && *name ? std::strcmp(name, body_italic_name) == 0 :
-            state->identities.find(state->api.object_getIvar(italic_font, state->font_data_ivar)) ==
+            state->identities.read(state->api.object_getIvar(italic_font, state->font_data_ivar)).name ==
                 body_italic_name;
         if (!is_body_italic) return italic_font;
 
@@ -285,6 +310,201 @@ ObjcId font_shader_init_hook(ObjcId self, Selector command, const char* vertex,
     catch (...) { return nullptr; }
 }
 
+ObjcId make_proxy_carrier(const FontHookState::State& state, const std::string& name,
+                          const MasterFont& master, const Glyph& missing,
+                          const char*& failure) noexcept {
+    const auto carrier = make_carrier_font(master, missing);
+    const auto proxy_name = state.objects.string_with_utf8(name.c_str());
+    const auto proxy_data = state.objects.data_with_bytes(carrier);
+    if (!proxy_name || !proxy_data) {
+        failure = "proxy_inputs_failed";
+        return nullptr;
+    }
+    const auto allocated = state.objects.alloc(state.proxy_class);
+    if (!allocated) {
+        failure = "proxy_inputs_failed";
+        return nullptr;
+    }
+    const auto proxy = state.objects.init_font_data(allocated, proxy_name, proxy_data);
+    if (!proxy) failure = "proxy_init_failed";
+    return proxy;
+}
+
+ObjcId dynamic_page_proxy(FontHookState::State& state,
+                          FontHookState::State::DynamicResource& resource, uint16_t index) {
+    auto& page = resource.pages[index];
+    if (const auto proxy = page.load(std::memory_order_acquire)) return proxy;
+
+    const std::lock_guard lock{resource.mutex};
+    if (const auto proxy = page.load(std::memory_order_relaxed)) return proxy;
+    const auto& objects = state.objects;
+    const auto missing = resource.atlas->resolve(resource.western->missing_glyph()->codepoint);
+    if (!missing) return nullptr;
+
+    // The proxy answers the font selectors from its own state. AP_Font_Data's
+    // data initializer would eagerly look up a game texture on this thread.
+    const auto allocated = objects.alloc(state.proxy_class);
+    if (!allocated) return nullptr;
+    const auto proxy = typed_imp<TextureFn>(state.page_proxy_init)(allocated, state.page_proxy_init_selector);
+    if (!proxy) return nullptr;
+    if (!state.proxies->attach_page(proxy, resource.western, resource.atlas->header(), missing->glyph,
+                                    resource.atlas, index, state.texture_methods)) {
+        objects.release(proxy);
+        return nullptr;
+    }
+    page.store(proxy, std::memory_order_release);
+    return proxy;
+}
+
+constexpr auto synthetic_glyph_index = (std::numeric_limits<uint32_t>::max)();
+
+bool is_han(char16_t ch) noexcept {
+    return (ch >= u'\u3400' && ch <= u'\u4DBF') ||
+        (ch >= u'\u4E00' && ch <= u'\u9FFF') || (ch >= u'\uF900' && ch <= u'\uFAFF');
+}
+
+bool is_opening_punctuation(char16_t ch) noexcept {
+    return std::u16string_view{u"([{（［｛〈《「『【〔〖〘〚‘“"}.find(ch) != std::u16string_view::npos;
+}
+
+bool is_closing_punctuation(char16_t ch) noexcept {
+    return std::u16string_view{u")]},.!?;:%）］｝〉》」』】〕〗〙〛’”，．。！？；：、％…—"}.find(ch) !=
+        std::u16string_view::npos;
+}
+
+bool is_alphanumeric(char16_t ch) noexcept {
+    return (ch >= u'A' && ch <= u'Z') || (ch >= u'a' && ch <= u'z') ||
+        (ch >= u'0' && ch <= u'9') || (ch >= u'Ａ' && ch <= u'Ｚ') ||
+        (ch >= u'ａ' && ch <= u'ｚ') || (ch >= u'０' && ch <= u'９');
+}
+
+bool needs_invisible_break(char16_t left, char16_t right) noexcept {
+    if (is_han(left)) return is_han(right) || is_alphanumeric(right) || is_opening_punctuation(right);
+    if (is_han(right)) return is_alphanumeric(left) || is_closing_punctuation(left);
+    return (left > 0x7F || right > 0x7F) && is_closing_punctuation(left) && is_opening_punctuation(right);
+}
+
+bool build_dynamic_run_plan_into(const MasterFont& western, std::span<const uint16_t> input,
+                                 RunPlan& plan) {
+    plan.positions.clear();
+    plan.tokens.clear();
+    if (input.empty() || input.size() > 16383) return false;
+    plan.positions.reserve(input.size() * 2 - 1);
+    plan.tokens.reserve(input.size() * 2 - 1);
+    const auto* space = western.glyph_for(u' ');
+    size_t space_run_end = 0;
+    bool protect_space_run = false;
+
+    // Keep the static planner's break rules while allowing atlas-only codepoints.
+    for (size_t i = 0; i < input.size(); ++i) {
+        const auto ch = static_cast<char16_t>(input[i]);
+        if (ch >= 0xD800 && ch <= 0xDFFF) return false;
+        auto token = classify_break(ch);
+        if (token == BreakToken::both) {
+            if (!space) return false;
+            if (ch == u'\r' && i + 1 < input.size() && input[i + 1] == u'\n') {
+                token = BreakToken::ordinary;
+            }
+            Glyph glyph{ch};
+            glyph.x_advance = space->x_advance;
+            glyph.tail = space->tail;
+            plan.positions.push_back({ch, synthetic_glyph_index, glyph});
+            plan.tokens.push_back(static_cast<uint8_t>(token));
+            continue;
+        }
+
+        if (i > 0 && needs_invisible_break(input[i - 1], ch)) {
+            constexpr uint32_t invisible_break = 0x200B;
+            plan.positions.push_back({invisible_break, synthetic_glyph_index, Glyph{invisible_break}});
+            plan.tokens.push_back(static_cast<uint8_t>(BreakToken::word));
+        }
+        if (!plan.positions.empty()) {
+            auto& previous = plan.positions.back();
+            if (previous.glyph_index != synthetic_glyph_index) {
+                if (const auto* ligature = western.ligature_for(previous.codepoint, ch)) {
+                    const auto target = western.index_for(ligature->result);
+                    if (!target) return false;
+                    previous = {ligature->result, *target, western.glyphs()[*target]};
+                    continue;
+                }
+            }
+        }
+        const auto glyph_index = western.index_for(ch);
+        plan.positions.push_back({ch, glyph_index.value_or(synthetic_glyph_index - 1), Glyph{ch}});
+        if (token == BreakToken::word) {
+            if (i >= space_run_end) {
+                space_run_end = i + 1;
+                while (space_run_end < input.size() && classify_break(input[space_run_end]) == BreakToken::word) {
+                    ++space_run_end;
+                }
+                protect_space_run = (i > 0 && is_opening_punctuation(input[i - 1])) ||
+                    (space_run_end < input.size() && is_closing_punctuation(input[space_run_end]));
+            }
+            if (protect_space_run) token = BreakToken::ordinary;
+        }
+        plan.tokens.push_back(static_cast<uint8_t>(token));
+    }
+    return true;
+}
+
+struct RecentDynamicRun {
+    std::weak_ptr<DynamicFontAtlas> atlas;
+    std::vector<uint16_t> characters;
+    RunPlan plan;
+    uint16_t page{};
+};
+
+std::optional<uint16_t> resolve_dynamic_run(FontHookState::State::DynamicResource& resource,
+                                            std::span<const uint16_t> input, RunPlan& plan) {
+    if (!build_dynamic_run_plan_into(*resource.western, input, plan)) return std::nullopt;
+
+    thread_local std::vector<uint32_t> codepoints;
+    thread_local std::vector<DynamicAtlasGlyph> selected;
+    codepoints.clear();
+    codepoints.reserve(plan.positions.size());
+    for (const auto& position : plan.positions) {
+        if (position.glyph_index != synthetic_glyph_index) codepoints.push_back(position.codepoint);
+    }
+    if (codepoints.empty()) return std::nullopt;
+    selected.resize(codepoints.size());
+    const auto page = resource.atlas->resolve_run(codepoints, selected);
+    if (!page) return std::nullopt;
+
+    size_t i = 0;
+    for (auto& position : plan.positions) {
+        if (position.glyph_index != synthetic_glyph_index) position.glyph = selected[i++].glyph;
+    }
+    return page;
+}
+
+ObjcId construct_run(const FontHookState::State& state, ObjcId proxy, const RunPlan& plan,
+                     float point_size, float kerning, bool temporary_proxy,
+                     const char*& failure) noexcept {
+    const auto& objects = state.objects;
+    auto scope = ConstructionScope::try_enter(proxy, plan);
+    if (!scope) {
+        if (temporary_proxy) objects.release(proxy);
+        failure = "construction_scope_failed";
+        return nullptr;
+    }
+    const auto allocated = objects.alloc(state.run_class);
+    const auto run = allocated ? objects.init_font_run(allocated, proxy, point_size, kerning,
+                                                       plan.tokens) : nullptr;
+    const auto report = scope->finish();
+    const auto proxy_released = !temporary_proxy || objects.release(proxy);
+    if (!proxy_released || !run || !report.complete || report.glyph_calls != plan.positions.size()) {
+        if (run) objects.release(run);
+        failure = !run ? "run_construction_failed" :
+            !report.complete ? "construction_incomplete" :
+            report.glyph_calls != plan.positions.size() ? "glyph_count_mismatch" : "proxy_release_failed";
+        return nullptr;
+    }
+    if (const auto result = objects.autorelease(run)) return result;
+    objects.release(run);
+    failure = "autorelease_failed";
+    return nullptr;
+}
+
 }
 
 template<typename CodeUnit>
@@ -336,30 +556,45 @@ bool FontIdentityRegistry::record(ObjcId object, std::string_view name) noexcept
     if (!state_ || !object || name.empty()) return false;
     try {
         std::lock_guard lock{state_->mutex};
-        state_->names.insert_or_assign(object, name);
+        const auto& current = *state_->table.load(std::memory_order_relaxed);
+        const auto found = current.find(object);
+        if (found != current.end() && found->second == name) return true;
+        auto next = std::make_unique<State::Table>(current);
+        next->insert_or_assign(object, name);
+        state_->publish(std::move(next));
         return true;
     } catch (...) {
         return false;
     }
 }
 
+FontIdentityRegistry::Read FontIdentityRegistry::read(ObjcId object) const noexcept {
+    if (!state_ || !object) return {};
+    Read result{state_->readers.enter(), {}};
+    const auto* table = state_->table.load(std::memory_order_acquire);
+    const auto found = table->find(object);
+    if (found != table->end()) result.name = found->second;
+    return result;
+}
+
 std::optional<std::string> FontIdentityRegistry::find(ObjcId object) const noexcept {
-    if (!state_ || !object) return std::nullopt;
     try {
-        std::lock_guard lock{state_->mutex};
-        const auto found = state_->names.find(object);
-        if (found == state_->names.end()) return std::nullopt;
-        return found->second;
+        const auto found = read(object);
+        if (!found.name.empty()) return std::string{found.name};
     } catch (...) {
-        return std::nullopt;
     }
+    return std::nullopt;
 }
 
 void FontIdentityRegistry::erase(ObjcId object) noexcept {
     if (!state_ || !object) return;
     try {
         std::lock_guard lock{state_->mutex};
-        state_->names.erase(object);
+        const auto& current = *state_->table.load(std::memory_order_relaxed);
+        if (!current.contains(object)) return;
+        auto next = std::make_unique<State::Table>(current);
+        next->erase(object);
+        state_->publish(std::move(next));
     } catch (...) {
     }
 }
@@ -377,14 +612,26 @@ bool FontHookState::bind_resource(std::string_view replacement_name,
                                   std::shared_ptr<const MasterFont> master) noexcept {
     if (!state_ || replacement_name.empty() || !master) return false;
     try {
-        uint32_t absent = (std::numeric_limits<uint32_t>::max)();
-        while (master->index_for(absent) && absent != 0) --absent;
-        const auto* missing = master->glyph_for(absent);
+        const auto* missing = master->missing_glyph();
         if (!missing) return false;
-        auto proxy_cache = std::make_shared<State::ProxyCache>();
-        std::lock_guard lock{state_->resource_mutex};
-        return state_->resources.emplace(std::string{replacement_name},
-            State::Resource{std::move(master), *missing, std::move(proxy_cache), true}).second;
+        std::lock_guard lock{hook_install_mutex};
+        if (state_->prepared || state_->retired) return false;
+        return state_->resources.try_emplace(std::string{replacement_name},
+                                            std::move(master), *missing).second;
+    } catch (...) {
+        return false;
+    }
+}
+
+bool FontHookState::bind_dynamic_atlas(std::string_view original_name,
+                                       std::shared_ptr<const MasterFont> western,
+                                       std::unique_ptr<DynamicFontAtlas> atlas) noexcept {
+    if (!state_ || !western || !western->missing_glyph() || !atlas) return false;
+    try {
+        std::lock_guard lock{hook_install_mutex};
+        if (state_->prepared || state_->retired || !state_->mappings.contains(original_name)) return false;
+        return state_->dynamic_resources.try_emplace(std::string{original_name},
+            std::move(western), std::move(atlas)).second;
     } catch (...) {
         return false;
     }
@@ -520,15 +767,40 @@ bool FontHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
             state_->marker_style_method = style;
             state_->font_factory_method = factory;
         }
+        bool static_shader = false;
         for (const auto& [name, resource] : state_->resources) {
             (void)name;
-            if (!resource.master->distance_field()) continue;
+            static_shader |= resource.master->distance_field();
+        }
+        if (!state_->dynamic_resources.empty()) {
+            auto& state = *state_;
+            const auto texture_class = api.objc_getClass("AP_GLTexture");
+            const auto init = bridge.selector("initWithName:target:");
+            const auto name = bridge.selector("name");
+            const auto size = bridge.selector("fixWidth:height:");
+            const auto proxy_init = bridge.selector("init");
+            const auto object_init = bridge.instance_method("NSObject", proxy_init);
+            const auto valid = [&](Selector sel, std::string_view encoding) {
+                const auto method = sel ? api.class_getInstanceMethod(texture_class, sel) : nullptr;
+                return method && encoding_equals(api.method_getTypeEncoding(method), encoding);
+            };
+            if (texture_class && valid(init, "@16@0:4@8I12") &&
+                valid(name, "I8@0:4") && valid(size, "v16@0:4i8i12") &&
+                object_init && encoding_equals(api.method_getTypeEncoding(object_init), "@8@0:4")) {
+                state.page_proxy_init = api.method_getImplementation(object_init);
+                state.page_proxy_init_selector = proxy_init;
+                state.texture_methods = {texture_class, init, name, size};
+            }
+        }
+        if (static_shader || state_->page_proxy_init) {
             const auto selector = bridge.selector("initWithVertex:fragment:mask:");
             const auto method = bridge.instance_method("AP_GLProgram", selector);
-            if (!method || !encoding_equals(api.method_getTypeEncoding(method),
-                                            "@20@0:4r*8r*12i16")) return false;
-            state_->shader_method = method;
-            break;
+            if (method && encoding_equals(api.method_getTypeEncoding(method), "@20@0:4r*8r*12i16")) {
+                state_->shader_method = method;
+            } else {
+                if (static_shader) return false;
+                state_->page_proxy_init = nullptr;
+            }
         }
         state_->gate = &gate;
         gate.disable();
@@ -596,27 +868,38 @@ RouteDecision decide_route(const MasterFont* master, bool enabled,
 bool FontHookState::release_cached_proxies_after_idle() noexcept {
     if (!state_) return true;
     try {
-        std::vector<std::shared_ptr<State::ProxyCache>> caches;
-        {
-            std::lock_guard lock{state_->resource_mutex};
-            caches.reserve(state_->resources.size());
-            for (const auto& [name, resource] : state_->resources) {
-                (void)name;
-                if (resource.proxy_cache) caches.push_back(resource.proxy_cache);
-            }
-        }
-
         const ObjcObjects objects(state_->api);
         bool released = true;
-        for (const auto& cache : caches) {
-            std::lock_guard lock{cache->mutex};
-            const auto proxy = cache->proxy.load(std::memory_order_relaxed);
+        for (auto& [name, resource] : state_->resources) {
+            (void)name;
+            auto& cache = resource.proxy_cache;
+            std::lock_guard lock{cache.mutex};
+            const auto proxy = cache.proxy.load(std::memory_order_relaxed);
             if (!proxy) continue;
             if (objects.release(proxy)) {
-                cache->proxy.store(nullptr, std::memory_order_release);
+                cache.proxy.store(nullptr, std::memory_order_release);
             } else {
                 released = false;
             }
+        }
+        for (auto& [name, resource] : state_->dynamic_resources) {
+            (void)name;
+            std::lock_guard lock{resource.mutex};
+            if (!resource.atlas) continue;
+            bool pages_released = true;
+            for (uint16_t i = 0; i < resource.atlas->page_limit(); ++i) {
+                auto& page = resource.pages[i];
+                const auto proxy = page.load(std::memory_order_relaxed);
+                if (!proxy) continue;
+                if (objects.release(proxy)) {
+                    page.store(nullptr, std::memory_order_relaxed);
+                } else {
+                    pages_released = false;
+                }
+            }
+            // Surviving runs keep their atlas through their page proxy.
+            if (pages_released) resource.atlas.reset();
+            released &= pages_released;
         }
         return released;
     } catch (...) {
@@ -645,11 +928,12 @@ void FontHookState::retire_after_rollback() noexcept {
 bool FontHookState::mapping_enabled(std::string_view original_name) const noexcept {
     if (!state_) return false;
     try {
+        std::lock_guard lock{hook_install_mutex};
         const auto mapping = state_->mappings.find(original_name);
         if (mapping == state_->mappings.end()) return false;
-        std::lock_guard lock{state_->resource_mutex};
         const auto found = state_->resources.find(mapping->second->replacement_name);
-        return found != state_->resources.end() && found->second.enabled;
+        return (found != state_->resources.end() && found->second.enabled.load(std::memory_order_relaxed)) ||
+            state_->dynamic_resources.contains(original_name);
     } catch (...) {
         return false;
     }
@@ -690,12 +974,10 @@ ObjcId font_data_init_hook(ObjcId self, Selector command, ObjcId name, ObjcId da
         return nullptr;
     }
     if (!result) return result;
-    state->identities.erase(result);
-    if (!name) return result;
     try {
-        const auto& objects = state->objects;
-        const auto* utf8 = objects.utf8_string(name);
-        if (utf8) state->identities.record(result, utf8);
+        const auto* utf8 = name ? state->objects.utf8_string(name) : nullptr;
+        if (utf8 && *utf8 && state->identities.record(result, utf8)) return result;
+        state->identities.erase(result);
     } catch (...) {
     }
     return result;
@@ -745,8 +1027,9 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
     const bool non_ascii_input = contains_non_ascii(characters, length);
     ObjcId observed_font_data{};
     ObjcClass observed_font_data_class{};
-    std::string ordinary_original;
-    std::string ordinary_replacement;
+    std::string unmapped_original;
+    std::string_view ordinary_original;
+    std::string_view ordinary_replacement;
     float observed_point_size{};
     uint32_t observed_failure_codepoint{};
     const auto log_ordinary_failure = [&](const char* reason) noexcept {
@@ -793,55 +1076,45 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
             log_ordinary_failure("font_data_class_mismatch");
             return delegate();
         }
-        auto identity = state->identities.find(font_data);
-        if (!identity && state->font_name_ivar) {
+        const FontMapping* mapping{};
+        bool named{};
+        {
+            const auto identity = state->identities.read(font_data);
+            named = !identity.name.empty();
+            if (const auto found = state->mappings.find(identity.name); found != state->mappings.end()) {
+                mapping = found->second;
+            } else if (named && state->logger) {
+                unmapped_original = identity.name;
+                ordinary_original = unmapped_original;
+            }
+        }
+        if (!named && state->font_name_ivar) {
             const auto font_name = state->api.object_getIvar(self, state->font_name_ivar);
             if (font_name) {
                 const auto& objects = state->objects;
-                if (const auto* recovered = objects.utf8_string(font_name);
-                    recovered && state->mappings.contains(recovered) &&
-                    state->identities.record(font_data, recovered)) {
-                    identity = std::string{recovered};
-                    if (state->logger) {
-                        state->logger->write(
-                            LogSeverity::info,
-                            "font identity original=%s outcome=recovered font_data=%p",
-                            recovered, font_data);
+                if (const auto* recovered = objects.utf8_string(font_name)) {
+                    const auto found = state->mappings.find(recovered);
+                    if (found != state->mappings.end() && state->identities.record(font_data, recovered)) {
+                        mapping = found->second;
+                        if (state->logger) {
+                            state->logger->write(LogSeverity::info,
+                                "font identity original=%s outcome=recovered font_data=%p",
+                                recovered, font_data);
+                        }
                     }
                 }
             }
         }
-        if (!identity) {
-            log_ordinary_failure("identity_missing");
+        if (!mapping) {
+            log_ordinary_failure(named ? "mapping_missing" : "identity_missing");
             return delegate();
         }
-        ordinary_original = *identity;
-        const auto mapped = state->mappings.find(*identity);
-        if (mapped == state->mappings.end()) {
-            log_ordinary_failure("mapping_missing");
-            return delegate();
-        }
-        const auto* mapping = mapped->second;
+        ordinary_original = mapping->original_name;
         ordinary_replacement = mapping->replacement_name;
 
         if (length > 16383) {
             log_ordinary_failure("run_too_long");
             return delegate();
-        }
-
-        FontHookState::State::Resource resource;
-        {
-            std::lock_guard lock{state->resource_mutex};
-            const auto found = state->resources.find(mapping->replacement_name);
-            if (found == state->resources.end()) {
-                log_ordinary_failure("resource_missing");
-                return delegate();
-            }
-            if (!found->second.enabled) {
-                log_ordinary_failure("mapping_disabled");
-                return delegate();
-            }
-            resource = found->second;
         }
 
         float point_size{};
@@ -861,8 +1134,11 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
         }
 
         if (length != 0) {
-            const auto* diagnostic = state->config.diagnostic_replacement_for(*identity);
-            if (diagnostic) {
+            const auto* diagnostic = state->config.diagnostic_replacement_for(ordinary_original);
+            const auto diagnostic_resource = diagnostic ? state->resources.find(ordinary_replacement)
+                                                        : state->resources.end();
+            if (diagnostic_resource != state->resources.end() &&
+                diagnostic_resource->second.enabled.load(std::memory_order_relaxed)) {
                 if (!diagnostic->phrase.empty()) {
                     diagnostic_codepoint = diagnostic->phrase.front();
                     diagnostic_distinct_count = static_cast<std::uint32_t>(diagnostic->phrase.size());
@@ -881,6 +1157,48 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
         }
 
         thread_local RunPlan plan;
+        if (!diagnostic_active && use_external) {
+            const auto found = state->dynamic_resources.find(ordinary_original);
+            if (state->page_proxy_init && found != state->dynamic_resources.end() && found->second.atlas) {
+                auto& resource = found->second;
+                thread_local RecentDynamicRun recent;
+                try {
+                    // Atlas pages retain their positions until the atlas is destroyed.
+                    // The weak owner distinguishes replacements even if addresses are reused.
+                    if (recent.atlas.owner_before(resource.atlas) || resource.atlas.owner_before(recent.atlas) ||
+                        recent.characters.size() != input.size() ||
+                        std::memcmp(recent.characters.data(), input.data(), input.size_bytes()) != 0) {
+                        recent.atlas.reset();
+                        if (const auto page = resolve_dynamic_run(resource, input, recent.plan)) {
+                            recent.characters.assign(input.begin(), input.end());
+                            recent.page = *page;
+                            recent.atlas = resource.atlas;
+                        }
+                    }
+                    if (!recent.atlas.expired()) {
+                        if (const auto proxy = dynamic_page_proxy(*state, resource, recent.page)) {
+                            const char* failure{};
+                            if (const auto run = construct_run(*state, proxy, recent.plan, point_size, kerning,
+                                                               false, failure)) return run;
+                        }
+                    }
+                } catch (...) {
+                    // Retry the complete run with the static resource below.
+                }
+            }
+        }
+
+        const auto found = state->resources.find(ordinary_replacement);
+        if (found == state->resources.end()) {
+            log_ordinary_failure("resource_missing");
+            return delegate();
+        }
+        auto& resource = found->second;
+        if (!resource.enabled.load(std::memory_order_relaxed)) {
+            log_ordinary_failure("mapping_disabled");
+            return delegate();
+        }
+
         PlanError plan_error = PlanError::none;
         if (diagnostic_active) {
             const auto& diagnostic = *diagnostic_config;
@@ -929,7 +1247,7 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
                         break;
                     }
                 }
-                if (!first_missing_glyph_warning(*state, ordinary_replacement, observed_failure_codepoint)) {
+                if (!first_missing_glyph_warning(*state, mapping->replacement_name, observed_failure_codepoint)) {
                     return delegate();
                 }
             }
@@ -940,20 +1258,9 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
         const auto& objects = state->objects;
         const char* proxy_failure{};
         const auto create_proxy = [&]() noexcept -> ObjcId {
-            const auto carrier = make_carrier_font(*resource.master, resource.missing);
-            const auto proxy_name = objects.string_with_utf8(mapping->replacement_name.c_str());
-            const auto proxy_data = objects.data_with_bytes(carrier);
-            const auto allocated_proxy = objects.alloc(state->proxy_class);
-            if (!proxy_name || !proxy_data || !allocated_proxy) {
-                if (allocated_proxy) objects.release(allocated_proxy);
-                proxy_failure = "proxy_inputs_failed";
-                return nullptr;
-            }
-            const auto created = objects.init_font_data(allocated_proxy, proxy_name, proxy_data);
-            if (!created) {
-                proxy_failure = "proxy_init_failed";
-                return nullptr;
-            }
+            const auto created = make_proxy_carrier(*state, mapping->replacement_name,
+                                                    *resource.master, resource.missing, proxy_failure);
+            if (!created) return nullptr;
             ObjcId texture{};
             try {
                 ObjcSuper super{created, state->font_data_class};
@@ -986,8 +1293,8 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
         const bool temporary_proxy = diagnostic_active;
         if (temporary_proxy) {
             proxy = create_proxy();
-        } else if (resource.proxy_cache) {
-            auto& cache = *resource.proxy_cache;
+        } else {
+            auto& cache = resource.proxy_cache;
             proxy = cache.proxy.load(std::memory_order_acquire);
             if (!proxy) {
                 std::lock_guard lock{cache.mutex};
@@ -1011,39 +1318,11 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
             return delegate();
         }
 
-        auto scope = ConstructionScope::try_enter(proxy, plan);
-        if (!scope) {
-            if (temporary_proxy) objects.release(proxy);
-            log_diagnostic_failure("construction_scope_failed");
-            log_ordinary_failure("construction_scope_failed");
-            state->disable(mapping->replacement_name);
-            return delegate();
-        }
-        const auto allocated_run = objects.alloc(state->run_class);
-        const auto run = allocated_run
-            ? objects.init_font_run(allocated_run, proxy, point_size, kerning,
-                                    plan.tokens)
-            : nullptr;
-        const auto report = scope->finish();
-        const auto proxy_released = !temporary_proxy || objects.release(proxy);
-        if (!proxy_released || !run || !report.complete ||
-            report.glyph_calls != plan.positions.size()) {
-            if (run) objects.release(run);
-            const char* const reason = !run ? "run_construction_failed" :
-                !report.complete ? "construction_incomplete" :
-                report.glyph_calls != plan.positions.size() ? "glyph_count_mismatch" :
-                "proxy_release_failed";
-            log_diagnostic_failure(reason);
-            log_ordinary_failure(reason);
-            state->disable(mapping->replacement_name);
-            return delegate();
-        }
-
-        const auto autoreleased = objects.autorelease(run);
+        const auto autoreleased = construct_run(*state, proxy, plan, point_size, kerning,
+                                                 temporary_proxy, proxy_failure);
         if (!autoreleased) {
-            objects.release(run);
-            log_diagnostic_failure("autorelease_failed");
-            log_ordinary_failure("autorelease_failed");
+            log_diagnostic_failure(proxy_failure);
+            log_ordinary_failure(proxy_failure);
             state->disable(mapping->replacement_name);
             return delegate();
         }
@@ -1066,7 +1345,7 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
                     static_cast<unsigned long>(plan.positions.front().glyph_index),
                     static_cast<unsigned long>(plan.positions.size()),
                     static_cast<unsigned long>(diagnostic_distinct_count),
-                    static_cast<unsigned long>(report.glyph_calls));
+                    static_cast<unsigned long>(plan.positions.size()));
             }
         }
         return autoreleased;

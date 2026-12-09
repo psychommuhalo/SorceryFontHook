@@ -11,6 +11,7 @@
 #include <array>
 #include <charconv>
 #include <chrono>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <future>
@@ -36,6 +37,8 @@ constexpr std::wstring_view original_game_name = L"Sorcery!.original.exe";
 constexpr wchar_t install_mutex_name[] = L"Local\\SorceryFontHook.OBB.Install.v2";
 constexpr std::string_view original_profile = "original";
 constexpr std::string_view zh_cn_profile = "zh-CN";
+constexpr std::string_view overlay_base = "overlay";
+constexpr std::wstring_view overlay_state_file = L"install.state";
 constexpr std::wstring_view generation_journal_name = L".installation-generation.journal";
 
 class InstallMutex {
@@ -678,6 +681,85 @@ bool remove_if_exists(const fs::path& path, std::wstring& error) {
     return true;
 }
 
+bool retire_official_distance_fonts(const InstallPaths& paths, std::wstring& error) {
+    // Exact members of the 2026-12-08 SorceryFontHook261208.zip player release.
+    static constexpr struct {
+        const wchar_t* name;
+        std::uint64_t size;
+        std::string_view sha256;
+    } official[] = {
+        {L"zh_Baskerville.font", 151652, "4a63b54014bc834e486cd6a11660b4c551e0758324e137e60d80b86526890dbb"},
+        {L"zh_Baskerville.ktx", 16598721, "a77a8105a627831203ef97a39e06edef2820fe291b1d30fb8e3e0d08a6acbf08"},
+        {L"zh_BaskervilleBold.font", 151460, "17ed260e4083b35b4e4ee474a22dc6c7f566284862a48700a8231316815ee085"},
+        {L"zh_BaskervilleBold.ktx", 16631913, "017009cb8ab1d58622be709772b822bf7c5a2e75cd55ee320ba41e09b1d783f6"},
+        {L"zh_BaskervilleBoldItalic.font", 151880, "093214190159667dc443341054cbdd7b070e6792ee8add557852b51d1859de68"},
+        {L"zh_BaskervilleBoldItalic.ktx", 17651605, "f68d0c2feb0af221f5b743fd0187c3b547717dee23b5c12cd0ddfcb6dca8ffb0"},
+        {L"zh_BaskervilleItalic.font", 151316, "20d20e731ad3ec87e9a5ec5e394a80188edf9c98da771549264ccb1248be4a1c"},
+        {L"zh_BaskervilleItalic.ktx", 12983963, "166340d920e9c5743c2d77c17ffb44deb3e07c2ef4a65cdb0ac4a59ead2e3f82"},
+        {L"zh_Helvetica.font", 147628, "2ca449a9a05fd78530670e9e1a691389977bc1ebd50008c65587b66c5b461430"},
+        {L"zh_Helvetica.ktx", 12513671, "5354137e4385a92e3efc0d9df892f63406003790b483741aa8dfd5c830236078"},
+        {L"zh_HelveticaBold.font", 147628, "6f25d166ec9390b3b93930b23d011cdc92c9bd1cb7acc929b1e03e65d9b47edd"},
+        {L"zh_HelveticaBold.ktx", 13237706, "6698e2ec0dda18b53989f6116db7b8cc2c5d2d3e96e665da1006d596014246ac"},
+        {L"zh_HelveticaOblique.font", 147988, "0a82506b2ad943badee43d62383310397fefb0a20c172c4e4f26f7bd109a8f80"},
+        {L"zh_HelveticaOblique.ktx", 15760278, "fc94cd0cf902ba1b5b895f4aca491eca67a0143021c48bef7569ed68173d14a8"},
+        {L"zh_Journal.font", 155992, "079c7adb75674f52f708373b70445caf5e90d9498978356da05c42a3deff3f9b"},
+        {L"zh_Journal.ktx", 12481388, "e0720b2c690e2f10334f32a97a3669bd7db045abd8b69be019c03aa10595b2a7"},
+        {L"zh_ShangriLaNF.font", 148420, "71e6f070344ce81b58f9632342d6c0e2502e17e1201080198f492c0d443510e5"},
+        {L"zh_ShangriLaNF.ktx", 14451107, "d2220780ee48f305f1ab2c5af698e4daa3b868ebda482ffd27644e6ce6e56aa9"},
+    };
+    struct Handle {
+        HANDLE value{INVALID_HANDLE_VALUE};
+        ~Handle() { if (value != INVALID_HANDLE_VALUE) CloseHandle(value); }
+    };
+    const auto missing = [](DWORD code) { return code == ERROR_FILE_NOT_FOUND || code == ERROR_PATH_NOT_FOUND; };
+    const auto fail = [&](const fs::path& path) {
+        error = L"cannot retire old player font at: " + path.wstring();
+        return false;
+    };
+    auto game = fs::path(paths.game_root).make_preferred();
+    const auto resources = game / L"SorceryFontHook";
+    if (!equals_ignore_case(resources.wstring(), fs::path(paths.resource_root).make_preferred().wstring())) return true;
+    const auto mods = resources / L"mods";
+    const auto fonts = mods / L"fonts";
+    const auto distance = fonts / L"distance";
+    const std::array parents{game, resources, mods, fonts, distance};
+    std::array<Handle, parents.size()> directories;
+    constexpr DWORD open_flags = FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT;
+    // Hold each directory without delete sharing so the path cannot be swapped during cleanup.
+    for (std::size_t index = 0; index < parents.size(); ++index) {
+        const auto& path = parents[index];
+        auto& directory = directories[index].value;
+        directory = CreateFileW(path.c_str(), FILE_READ_ATTRIBUTES, FILE_SHARE_READ | FILE_SHARE_WRITE,
+                                nullptr, OPEN_EXISTING, open_flags, nullptr);
+        if (directory == INVALID_HANDLE_VALUE) return missing(GetLastError()) || fail(path);
+        BY_HANDLE_FILE_INFORMATION info{};
+        if (!GetFileInformationByHandle(directory, &info)) return fail(path);
+        if ((info.dwFileAttributes & (FILE_ATTRIBUTE_REPARSE_POINT | FILE_ATTRIBUTE_DIRECTORY)) !=
+            FILE_ATTRIBUTE_DIRECTORY) return true;
+    }
+    for (const auto& entry : official) {
+        const auto path = distance / entry.name;
+        // Verify and remove through the same handle, denying concurrent writes and replacement.
+        const Handle file{CreateFileW(path.c_str(), GENERIC_READ | DELETE, FILE_SHARE_READ,
+                                      nullptr, OPEN_EXISTING, open_flags, nullptr)};
+        if (file.value == INVALID_HANDLE_VALUE) {
+            if (missing(GetLastError())) continue;
+            return fail(path);
+        }
+        BY_HANDLE_FILE_INFORMATION info{};
+        if (!GetFileInformationByHandle(file.value, &info)) return fail(path);
+        if ((info.dwFileAttributes & (FILE_ATTRIBUTE_REPARSE_POINT | FILE_ATTRIBUTE_DIRECTORY)) != 0) continue;
+        const auto size = (static_cast<std::uint64_t>(info.nFileSizeHigh) << 32) | info.nFileSizeLow;
+        if (size != entry.size) continue;
+        Sha256 hash{};
+        if (!sha256_range(file.value, 0, size, hash)) return fail(path);
+        if (hex_digest(hash) != entry.sha256) continue;
+        FILE_DISPOSITION_INFO remove{TRUE};
+        if (!SetFileInformationByHandle(file.value, FileDispositionInfo, &remove, sizeof(remove))) return fail(path);
+    }
+    return true;
+}
+
 bool restore_one(const InstallPaths& paths, const InstallFile& file,
                  const InstallState& state, std::wstring& error) {
     const fs::path game(paths.game_root);
@@ -706,6 +788,7 @@ bool restore_one(const InstallPaths& paths, const InstallFile& file,
 InstallResult restore_all(const InstallPaths& paths, InstallState state, InstallOperation operation,
                           CommitCheckpoint callback, void* context) {
     std::wstring error;
+    if (state.operation == "uninstall") operation = InstallOperation::uninstall;
     if (!write_operation_phase(paths, state, operation, InstallPhase::restoring, error))
         return failed(InstallStatus::recoverable, std::move(error));
     const auto& original_files = state.originals;
@@ -745,6 +828,8 @@ InstallResult restore_all(const InstallPaths& paths, InstallState state, Install
     if (!verify_original_set(game, state.originals, error))
         return failed(InstallStatus::recoverable, std::move(error));
     if (!checkpoint(callback, InstallPhase::restoring, L"before:backup", context, error))
+        return failed(InstallStatus::recoverable, std::move(error));
+    if (operation == InstallOperation::uninstall && !retire_official_distance_fonts(paths, error))
         return failed(InstallStatus::recoverable, std::move(error));
     std::error_code ec;
     fs::remove_all(paths.backup_root, ec);
@@ -1141,9 +1226,370 @@ InstallInspection inspect_loaded_installation(const InstallPaths& paths,
     return {InstallStatus::invalid, phase, L"committed installation contains conflicting files"};
 }
 
+bool has_overlay_state(const InstallPaths& paths) {
+    return fs::exists(fs::path(paths.resource_root) / overlay_state_file);
+}
+
+bool has_overlay_package(const InstallPaths& paths) {
+    return fs::exists(fs::path(paths.resource_root) / fs::path(locale_overlay_path));
+}
+
+bool verify_overlay_package(const InstallPaths& paths, std::wstring& error) {
+    const auto path = fs::path(paths.resource_root) / fs::path(locale_overlay_path);
+    if (!safe_generation_parent(paths.game_root, GenerationDestination::resource_root,
+                                locale_overlay_path, false, error) ||
+        !safe_component(path, false, error)) return false;
+    std::ifstream file(path, std::ios::binary);
+    std::array<char, 8> magic{};
+    if (!file.read(magic.data(), magic.size()) || std::string_view(magic.data(), magic.size()) != "SFHPAK01") {
+        error = L"invalid locale overlay package";
+        return false;
+    }
+    return true;
+}
+
+bool verify_overlay_contents(const InstallPaths& paths, std::wstring& error) {
+    if (!verify_overlay_package(paths, error)) return false;
+    const auto path = fs::path(paths.resource_root) / fs::path(locale_overlay_path);
+    const auto size = fs::file_size(path);
+    if (size > 128u * 1024 * 1024) {
+        error = L"locale overlay package exceeds size limit";
+        return false;
+    }
+    std::string bytes(static_cast<std::size_t>(size), '\0');
+    std::ifstream file(path, std::ios::binary);
+    if (!file.read(bytes.data(), bytes.size())) {
+        error = L"cannot read locale overlay package";
+        return false;
+    }
+    ZlibApi zlib;
+    return zlib.load(fs::path(paths.game_root) / L"zlib1.dll", false, error) &&
+        validate_locale_overlay(bytes, zlib, error);
+}
+
+bool overlay_baseline(const InstallManifest& manifest, Sha256& digest) {
+    if (manifest.game.relative_path != "Sorcery!.exe" || manifest.zlib.relative_path != "zlib1.dll" ||
+        manifest.obbs.empty()) return false;
+    std::string bytes = "sorcery-font-hook-overlay-baseline/v1\n" + std::to_string(manifest.release) + '\n';
+    append_file_identity(bytes, "game", manifest.game);
+    append_file_identity(bytes, "zlib", manifest.zlib);
+    for (const auto& obb : manifest.obbs) {
+        const fs::path name(obb.original.relative_path);
+        if (name.has_parent_path() || name.extension() != L".obb") return false;
+        append_file_identity(bytes, "obb", obb.original);
+    }
+    return sha256_text(bytes, digest);
+}
+
+bool overlay_state_matches(const InstallState& state, const InstallManifest& manifest) {
+    const auto expected = originals(manifest);
+    Sha256 digest{};
+    return state.base == overlay_base && state.release == manifest.release &&
+        state.installed.size() == 1 && state.installed.front().relative_path == manifest.game.relative_path &&
+        state.installed.front().hash == state.proxy_hash &&
+        std::ranges::equal(state.originals, expected, same_file) &&
+        overlay_baseline(manifest, digest) && state.active_manifest_sha256 == digest;
+}
+
+std::string overlay_disk_identity(const InstallPaths& paths, const InstallState& state) {
+    const fs::path game(paths.game_root);
+    std::string identity = "overlay," + format_hash(state.active_manifest_sha256) + ',';
+    if (!append_disk_identity(game / original_game_name, state.originals.front(), false, identity) ||
+        !append_disk_identity(game / fs::path(state.installed.front().relative_path),
+                              state.installed.front(), false, identity)) return {};
+    for (const auto& obb : std::span(state.originals).subspan(1)) {
+        if (!append_disk_identity(game / fs::path(obb.relative_path), obb, true, identity)) return {};
+    }
+    return identity;
+}
+
+InstallInspection inspect_overlay_installation(const InstallPaths& paths, const InstallManifest& manifest,
+                                                bool fast) {
+    std::string stored;
+    const auto loaded = state_reader::read_install_state_with_identity(paths.resource_root, stored);
+    if (!loaded.ok) return {InstallStatus::invalid, {}, loaded.error};
+    const auto& state = loaded.state;
+    if (!overlay_state_matches(state, manifest))
+        return {InstallStatus::invalid, {}, L"overlay installation identity does not match the manifest"};
+    if (state.phase == "restoring") return {InstallStatus::recoverable, InstallPhase::restoring, {}};
+    if (state.phase != "committed") return {InstallStatus::invalid, {}, L"unexpected overlay state phase"};
+    std::wstring error;
+    if (!verify_overlay_package(paths, error)) return {InstallStatus::invalid, {}, std::move(error)};
+    const auto identity = overlay_disk_identity(paths, state);
+    if (fast && !identity.empty() && identity == stored)
+        return {InstallStatus::installed, InstallPhase::committed, {}};
+
+    const fs::path game(paths.game_root);
+    for (const auto& obb : std::span(state.originals).subspan(1)) {
+        if (!matches(game, obb))
+            return {InstallStatus::invalid, {}, L"original OBB does not match the overlay baseline: " +
+                                                   widen_ascii(obb.relative_path)};
+    }
+    if (!matches_path(game / original_game_name, state.originals.front()))
+        return {InstallStatus::invalid, {}, L"preserved original executable does not match the overlay baseline"};
+    if (matches(game, state.installed.front())) {
+        if (!identity.empty() && identity != stored && identity == overlay_disk_identity(paths, state))
+            write_install_state_with_identity(paths.resource_root, state, identity, error);
+        return {InstallStatus::installed, InstallPhase::committed, {}};
+    }
+    if (matches(game, state.originals.front()))
+        return {InstallStatus::steam_restored, InstallPhase::committed, {}};
+    return {InstallStatus::invalid, {}, L"executable does not match the overlay journal"};
+}
+
+// A migration may have committed the restored originals before retiring its old files.
+bool retire_overlay_legacy_files(const InstallPaths& paths, const InstallManifest& manifest, std::wstring& error) {
+    if (!retire_official_distance_fonts(paths, error)) return false;
+    if (!fs::exists(paths.backup_root)) return true;
+    const fs::path backup(paths.backup_root);
+    if (!fs::exists(backup / overlay_state_file)) return true;
+    const auto legacy = load_install_state(paths.backup_root);
+    if (!legacy.ok || legacy.state.base == overlay_base || legacy.state.release != manifest.release ||
+        !std::ranges::equal(legacy.state.originals, originals(manifest), same_file)) {
+        error = L"cannot retire an unrecognized legacy backup";
+        return false;
+    }
+    for (const auto& file : legacy.state.originals) {
+        const auto path = backup / fs::path(file.relative_path);
+        if (fs::exists(path) && (!safe_component(path, false, error) || !remove_if_exists(path, error)))
+            return false;
+    }
+    if (!remove_if_exists(backup / overlay_state_file, error)) return false;
+    std::error_code ec;
+    fs::remove(backup, ec);
+    return true;
+}
+
+struct OverlayInstallStages {
+    fs::path root;
+    std::string transaction;
+    std::vector<GenerationArtifact> files;
+
+    ~OverlayInstallStages() {
+        // When a journal exists its recovery owns the staged files and hard links.
+        std::error_code ec;
+        if (fs::exists(root / generation_journal_name, ec) || ec) return;
+        for (const auto& file : files) DeleteFileW(file.staged_path.c_str());
+    }
+
+    GenerationArtifact& add(std::string path, const Sha256& digest,
+                            GenerationDestination scope = GenerationDestination::game_root) {
+        auto stage = root / (L".sfh-overlay-" + widen_ascii(transaction) + L"-" +
+                             std::to_wstring(files.size()) + L".staged");
+        return files.emplace_back(GenerationArtifact{std::move(path), stage.wstring(), digest, scope});
+    }
+};
+
+bool write_overlay_stage(const GenerationArtifact& artifact, std::string_view bytes, std::wstring& error) {
+    const HANDLE file = CreateFileW(artifact.staged_path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW,
+                                    FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (file == INVALID_HANDLE_VALUE) {
+        error = L"cannot create overlay transaction file";
+        return false;
+    }
+    DWORD written{};
+    const bool ok = WriteFile(file, bytes.data(), static_cast<DWORD>(bytes.size()), &written, nullptr) &&
+        written == bytes.size() && FlushFileBuffers(file);
+    CloseHandle(file);
+    if (!ok) error = L"cannot write overlay transaction file";
+    return ok;
+}
+
+bool stage_overlay_state(const InstallState& state, OverlayInstallStages& staged, std::wstring& error) {
+    std::string bytes;
+    Sha256 digest{};
+    if (!serialize_install_state(state, bytes, error) || !sha256_text(bytes, digest)) return false;
+    const auto& artifact = staged.add("install.state", digest, GenerationDestination::resource_root);
+    return write_overlay_stage(artifact, bytes, error);
+}
+
+InstallResult install_overlay(const InstallPaths& paths, const InstallManifest& manifest,
+                              CommitCheckpoint callback, void* context) {
+    std::wstring error;
+    if (!verify_overlay_package(paths, error)) return failed(InstallStatus::invalid, std::move(error));
+    const fs::path game(paths.game_root);
+    const auto exe = game / fs::path(manifest.game.relative_path);
+    const auto original_exe = game / original_game_name;
+    const auto baseline = originals(manifest);
+    Sha256 identity{};
+    if (!overlay_baseline(manifest, identity))
+        return failed(InstallStatus::invalid, L"invalid original game identity in overlay install manifest");
+
+    const bool recorded_overlay = has_overlay_state(paths);
+    const auto backup = fs::path(paths.backup_root);
+    if (!recorded_overlay && fs::exists(backup)) {
+        const auto legacy = load_install_state(paths.backup_root);
+        if (legacy.ok && legacy.state.phase != "committed") {
+            const auto recovered = recover_installation(paths, manifest);
+            if (!recovered.ok) return recovered;
+        }
+    }
+    const bool migrating = !recorded_overlay && fs::exists(backup);
+    StateResult previous;
+    std::string profile(zh_cn_profile);
+    if (recorded_overlay) {
+        const auto inspection = inspect_overlay_installation(paths, manifest, !fs::exists(backup));
+        if (inspection.status == InstallStatus::installed) {
+            if (!retire_overlay_legacy_files(paths, manifest, error))
+                return failed(InstallStatus::installed, std::move(error));
+            return {true, false, InstallStatus::installed, {}};
+        }
+        if (inspection.status != InstallStatus::steam_restored)
+            return failed(inspection.status, inspection.error);
+        previous = load_install_state(paths.resource_root);
+        profile = previous.state.active_profile;
+    } else if (migrating) {
+        previous = load_install_state(paths.backup_root);
+        if (!previous.ok || previous.state.phase != "committed" || previous.state.release != manifest.release ||
+            previous.state.base == overlay_base ||
+            !std::ranges::equal(previous.state.originals, baseline, same_file) ||
+            !state_layout_matches_manifest(previous.state, manifest, error) ||
+            previous.state.installed.size() != baseline.size() ||
+            !verify_original_set(backup, baseline, error) ||
+            (!verified_proxy_layout(paths, manifest, previous.state) &&
+             !verified_steam_restored_layout(paths, manifest, &previous.state))) {
+            return failed(InstallStatus::invalid, error.empty() ? L"legacy installation cannot be verified for migration" : error);
+        }
+        if (previous.state.active_profile == original_profile) profile = original_profile;
+    } else if (fs::exists(original_exe) || !matches_path(exe, manifest.game) ||
+               !validate_game_executable(exe, error)) {
+        return failed(InstallStatus::invalid, L"unrecognized original executable");
+    }
+    if (!safe_component(game / fs::path(manifest.zlib.relative_path), false, error) ||
+        !validate_zlib_image(game / fs::path(manifest.zlib.relative_path), error) ||
+        !matches(game, manifest.zlib)) return failed(InstallStatus::invalid, L"zlib runtime does not match the overlay baseline");
+    if (!verify_overlay_contents(paths, error))
+        return failed(InstallStatus::invalid, std::move(error));
+
+    InstallState state;
+    state.schema_version = 3;
+    state.release = manifest.release;
+    state.base = overlay_base;
+    state.active_profile = std::move(profile);
+    state.active_manifest_sha256 = identity;
+    // The overlay payload is replaced independently of this original-file baseline.
+    state.payload_tree_sha256 = identity;
+    if (previous.state.generation == (std::numeric_limits<std::uint64_t>::max)())
+        return failed(InstallStatus::invalid, L"installation state generation is exhausted");
+    state.generation = previous.state.generation + 1;
+    state.operation = recorded_overlay ? "repair" : "install";
+    state.transaction_id = next_transaction_id();
+    state.phase = "committed";
+    state.originals = baseline;
+    OverlayInstallStages staged{game, state.transaction_id, {}};
+    for (std::size_t index = 1; index < baseline.size(); ++index) {
+        const auto& original = baseline[index];
+        const auto target = game / fs::path(original.relative_path);
+        const auto current = describe(target, original.relative_path);
+        if (same_file(current, original)) continue;
+        if (!migrating || !same_file(current, previous.state.installed[index - 1]))
+            return failed(InstallStatus::invalid, L"unrecognized OBB: " + widen_ascii(original.relative_path));
+        auto& artifact = staged.add(original.relative_path, original.hash);
+        artifact.destination_precondition = {GenerationDestinationPrecondition::exists, current.hash};
+        if (!CreateHardLinkW(artifact.staged_path.c_str(), (backup / fs::path(original.relative_path)).c_str(), nullptr))
+            return failed(InstallStatus::invalid, L"cannot stage original OBB: " + widen_ascii(original.relative_path));
+    }
+    const auto proxy_candidate = fs::path(paths.resource_root) / L"SorceryFontHookProxy.exe";
+    const auto proxy_source = fs::exists(proxy_candidate) ? proxy_candidate : fs::path(paths.launcher_path);
+    if (!safe_component(proxy_source, false, error))
+        return failed(InstallStatus::invalid, std::move(error));
+    const auto proxy = describe(proxy_source, manifest.game.relative_path);
+    if (proxy.relative_path.empty() || same_file(proxy, manifest.game))
+        return failed(InstallStatus::invalid, L"cannot identify overlay launcher proxy");
+    if (!recorded_overlay && !migrating) {
+        auto& original = staged.add("Sorcery!.original.exe", manifest.game.hash);
+        original.destination_precondition.kind = GenerationDestinationPrecondition::absent;
+        if (!CreateHardLinkW(original.staged_path.c_str(), exe.c_str(), nullptr))
+            return failed(InstallStatus::invalid, L"cannot preserve original executable");
+    }
+    if (!matches_path(exe, proxy)) {
+        auto& artifact = staged.add(manifest.game.relative_path, proxy.hash);
+        const auto& expected = migrating && !matches_path(exe, manifest.game)
+            ? previous.state.installed.back() : manifest.game;
+        artifact.destination_precondition = {GenerationDestinationPrecondition::exists, expected.hash};
+        if (!CopyFileW(proxy_source.c_str(), artifact.staged_path.c_str(), TRUE))
+            return failed(InstallStatus::invalid, L"cannot stage overlay launcher proxy");
+    }
+    state.installed.push_back(proxy);
+    state.proxy_hash = proxy.hash;
+    state.completed_swaps.push_back(proxy.relative_path);
+    if (!stage_overlay_state(state, staged, error))
+        return failed(InstallStatus::invalid, error.empty() ? L"cannot stage overlay state" : error);
+    struct CheckpointContext { CommitCheckpoint callback; void* context; };
+    CheckpointContext check{callback, context};
+    const auto on_swap = [](std::wstring_view event, void* opaque) {
+        const auto& check = *static_cast<CheckpointContext*>(opaque);
+        const auto phase = event.ends_with(L".obb") ? InstallPhase::restoring : InstallPhase::committing_proxy;
+        return check.callback(phase, event, check.context);
+    };
+    const GenerationCheckpoint swap = callback ? +on_swap : nullptr;
+    const auto committed = commit_installation_generation(paths.game_root, staged.files, swap, &check);
+    if (!committed.ok) return failed(InstallStatus::recoverable, committed.error);
+    const auto result = inspect_overlay_installation(paths, manifest, false);
+    if (result.status != InstallStatus::installed) return failed(result.status, result.error);
+    if (!retire_overlay_legacy_files(paths, manifest, error))
+        return failed(InstallStatus::installed, std::move(error));
+    return {true, migrating, InstallStatus::installed, {}};
+}
+
+InstallResult uninstall_overlay(const InstallPaths& paths, const InstallManifest& manifest,
+                                CommitCheckpoint callback, void* context) {
+    std::wstring error;
+    auto loaded = load_install_state(paths.resource_root);
+    if (!loaded.ok || !overlay_state_matches(loaded.state, manifest))
+        return failed(InstallStatus::invalid, L"unrecognized overlay installation state");
+    auto& state = loaded.state;
+    const fs::path game(paths.game_root);
+    const fs::path resources(paths.resource_root);
+    const auto exe = game / fs::path(manifest.game.relative_path);
+    const auto original = game / original_game_name;
+    const bool vanilla_exe = matches_path(exe, state.originals.front());
+    const bool saved_original = fs::exists(original);
+    if ((saved_original && !matches_path(original, state.originals.front())) ||
+        (!vanilla_exe && (!saved_original || !matches_path(exe, state.installed.front()))))
+        return failed(InstallStatus::invalid, L"cannot verify the original and installed executable");
+    if (fs::exists(paths.backup_root)) {
+        for (const auto& file : std::span(state.originals).subspan(1)) {
+            if (!matches(game, file))
+                return failed(InstallStatus::invalid, L"cannot retire backup while an original OBB is missing or modified");
+        }
+    }
+    state.phase = "restoring";
+    state.operation = "uninstall";
+    if (!write_install_state_atomic(paths.resource_root, state, error) ||
+        !checkpoint(callback, InstallPhase::restoring, L"before:Sorcery!.exe", context, error))
+        return failed(InstallStatus::recoverable, std::move(error));
+    if (!vanilla_exe) {
+        if (!MoveFileExW(original.c_str(), exe.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
+            return failed(InstallStatus::recoverable, L"cannot restore original executable");
+    } else if (saved_original && !remove_if_exists(original, error)) {
+        return failed(InstallStatus::recoverable, std::move(error));
+    }
+    if (!checkpoint(callback, InstallPhase::restoring, L"after:Sorcery!.exe", context, error))
+        return failed(InstallStatus::recoverable, std::move(error));
+    if (!retire_overlay_legacy_files(paths, manifest, error))
+        return failed(InstallStatus::recoverable, std::move(error));
+    const auto package_path = resources / fs::path(locale_overlay_path);
+    if (fs::exists(package_path.parent_path()) &&
+        (!safe_generation_parent(game, GenerationDestination::resource_root, locale_overlay_path, false, error) ||
+         !remove_if_exists(package_path, error) ||
+         !remove_if_exists(resources / fs::path(locale_update_manifest_path), error)))
+        return failed(InstallStatus::recoverable, std::move(error));
+    if (!remove_if_exists(resources / overlay_state_file, error))
+        return failed(InstallStatus::recoverable, std::move(error));
+    return {true, true, InstallStatus::vanilla, {}};
+}
+
 }
 
 InstallInspection inspect_installation(const InstallPaths& paths, const InstallManifest& manifest) {
+    if (fs::exists(fs::path(paths.game_root) / generation_journal_name))
+        return {InstallStatus::recoverable, {}, L"installation generation requires recovery"};
+    if (has_overlay_state(paths)) {
+        std::wstring error;
+        if (!validate_paths(paths, true, error)) return {InstallStatus::invalid, {}, std::move(error)};
+        return inspect_overlay_installation(paths, manifest, false);
+    }
     return inspect_loaded_installation(paths, manifest, load_install_state(paths.backup_root));
 }
 
@@ -1155,6 +1601,7 @@ InstallInspection inspect_installation_fast(const InstallPaths& paths, const Ins
     std::error_code ec;
     if (fs::exists(fs::path(paths.game_root) / generation_journal_name, ec) || ec)
         return {InstallStatus::recoverable, {}, L"installation generation requires recovery"};
+    if (has_overlay_state(paths)) return inspect_overlay_installation(paths, manifest, true);
     std::string stored;
     const auto loaded = state_reader::read_install_state_with_identity(paths.backup_root, stored);
     const auto identity = loaded.ok ? committed_file_identity(paths, manifest, loaded.state) : std::string{};
@@ -1180,6 +1627,13 @@ InstallResult run_install_transaction(const InstallPaths& paths,
             return failed(InstallStatus::vanilla, std::move(error));
         const auto generation = recover_generation(fs::path(paths.game_root));
         if (!generation.ok) return failed(InstallStatus::recoverable, generation.error);
+        if (has_overlay_state(paths)) {
+            const auto overlay = load_install_state(paths.resource_root);
+            if (overlay.ok && overlay.state.phase == "restoring")
+                return uninstall_overlay(paths, manifest, callback, context);
+        }
+        if (has_overlay_state(paths) || has_overlay_package(paths))
+            return install_overlay(paths, manifest, callback, context);
         if (!migrate_legacy_state_if_needed(paths, manifest, error))
             return failed(InstallStatus::invalid, std::move(error));
         const auto inspection = inspect_installation(paths, manifest);
@@ -1487,6 +1941,17 @@ InstallResult recover_installation(const InstallPaths& paths,
     if (!game_stopped(error)) return failed(InstallStatus::invalid, std::move(error));
     const auto generation = recover_generation(fs::path(paths.game_root));
     if (!generation.ok) return failed(InstallStatus::recoverable, generation.error);
+    if (has_overlay_state(paths)) {
+        const auto inspection = inspect_overlay_installation(paths, manifest, false);
+        if (inspection.status == InstallStatus::recoverable)
+            return uninstall_overlay(paths, manifest, nullptr, nullptr);
+        if (inspection.status == InstallStatus::installed || inspection.status == InstallStatus::steam_restored) {
+            if (!retire_overlay_legacy_files(paths, manifest, error))
+                return failed(InstallStatus::recoverable, std::move(error));
+            return {true, false, inspection.status, {}};
+        }
+        return failed(inspection.status, inspection.error);
+    }
     if (!migrate_legacy_state_if_needed(paths, manifest, error))
         return failed(InstallStatus::invalid, std::move(error));
     const auto inspection = inspect_installation(paths, manifest);
@@ -1516,6 +1981,13 @@ InstallResult repair_installation(const InstallPaths& paths,
         return failed(InstallStatus::invalid, std::move(lock_error));
     const auto generation = recover_generation(fs::path(paths.game_root));
     if (!generation.ok) return failed(InstallStatus::recoverable, generation.error);
+    if (has_overlay_state(paths)) {
+        const auto overlay = load_install_state(paths.resource_root);
+        if (overlay.ok && overlay.state.phase == "restoring")
+            return uninstall_overlay(paths, manifest, callback, context);
+    }
+    if (has_overlay_state(paths) || has_overlay_package(paths))
+        return install_overlay(paths, manifest, callback, context);
     if (!migrate_legacy_state_if_needed(paths, manifest, lock_error))
         return failed(InstallStatus::invalid, std::move(lock_error));
     const auto inspection = inspect_installation(paths, manifest);
@@ -1598,6 +2070,7 @@ InstallResult uninstall_localization(const InstallPaths& paths,
     if (!game_stopped(error)) return failed(InstallStatus::invalid, std::move(error));
     const auto generation = recover_generation(fs::path(paths.game_root));
     if (!generation.ok) return failed(InstallStatus::recoverable, generation.error);
+    if (has_overlay_state(paths)) return uninstall_overlay(paths, manifest, callback, context);
     if (!migrate_legacy_state_if_needed(paths, manifest, error))
         return failed(InstallStatus::invalid, std::move(error));
     const auto inspection = inspect_installation(paths, manifest);
@@ -1639,6 +2112,29 @@ InstallResult select_language_profile(const InstallPaths& paths,
         }
         const auto generation = recover_generation(fs::path(paths.game_root));
         if (!generation.ok) return failed(InstallStatus::recoverable, generation.error);
+        if (!has_overlay_state(paths) && has_overlay_package(paths) &&
+            (active_profile == zh_cn_profile || fs::exists(paths.backup_root))) {
+            const auto installed = install_overlay(paths, manifest, callback, context);
+            if (!installed.ok) return installed;
+        }
+        if (has_overlay_state(paths)) {
+            auto inspection = inspect_overlay_installation(paths, manifest, true);
+            if (inspection.status == InstallStatus::steam_restored) {
+                const auto repaired = install_overlay(paths, manifest, callback, context);
+                if (!repaired.ok) return repaired;
+                inspection = inspect_overlay_installation(paths, manifest, true);
+            }
+            if (inspection.status != InstallStatus::installed) return failed(inspection.status, inspection.error);
+            std::string disk_identity;
+            auto overlay = state_reader::read_install_state_with_identity(paths.resource_root, disk_identity);
+            if (!overlay.ok) return failed(InstallStatus::invalid, overlay.error);
+            if (overlay.state.active_profile != active_profile) {
+                overlay.state.active_profile = active_profile;
+                if (!write_install_state_with_identity(paths.resource_root, overlay.state, disk_identity, error))
+                    return failed(InstallStatus::recoverable, std::move(error));
+            }
+            return {true, false, InstallStatus::installed, {}};
+        }
         std::string stored;
         auto loaded = state_reader::read_install_state_with_identity(paths.backup_root, stored);
         auto identity = loaded.ok ? committed_file_identity(paths, manifest, loaded.state) : std::string{};
@@ -2363,6 +2859,125 @@ GenerationTransactionResult recover_installation_generation(
         return recover_generation(root);
     } catch (const std::exception& exception) {
         return {false, L"generation recovery failed: " + widen_ascii(exception.what())};
+    }
+}
+
+bool validate_locale_overlay(std::string_view bytes, const ZlibApi& zlib, std::wstring& error) {
+    constexpr std::uint32_t max_size = 128u * 1024 * 1024;
+    constexpr std::uint32_t header_size = 16, entry_size = 24;
+    const auto fail = [&] {
+        error = L"invalid SFHPAK01 locale archive";
+        return false;
+    };
+    if (bytes.size() < header_size || bytes.size() > max_size || !bytes.starts_with("SFHPAK01"))
+        return fail();
+    const auto read = [&](std::size_t offset) {
+        std::uint32_t value{};
+        std::memcpy(&value, bytes.data() + offset, sizeof(value));
+        return value;
+    };
+    const auto align = [](std::uint32_t value) { return (value + 15u) & ~15u; };
+    const auto count = read(8), data_start = read(12);
+    if (count == 0 || count > 4096) return fail();
+    auto key_cursor = header_size + entry_size * count;
+    if (key_cursor > data_start || data_start > bytes.size()) return fail();
+    auto data_cursor = data_start;
+    std::uint64_t decoded_total = 0;
+    std::string_view previous_key;
+    std::vector<std::byte> decoded;
+    constexpr std::array<std::string_view, 7> containers{
+        "common", "s1", "s2", "s1_stub", "s2_stub", "s3_stub", "s4_stub"};
+    for (std::uint32_t index = 0; index < count; ++index) {
+        const auto row = header_size + entry_size * index;
+        const auto key_size = read(row + 4), offset = read(row + 8);
+        const auto stored_size = read(row + 12), size = read(row + 16), codec = read(row + 20);
+        decoded_total += size;
+        if (read(row) != key_cursor || !key_size || key_size > 255 || key_size > data_start - key_cursor ||
+            offset != align(data_cursor) || offset > bytes.size() || !stored_size ||
+            stored_size > bytes.size() - offset || !size || decoded_total > max_size) return fail();
+        const auto key = bytes.substr(key_cursor, key_size);
+        if (key <= previous_key || key.find_first_not_of(
+                "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.-/") != key.npos) return fail();
+        auto part = key;
+        const auto first_slash = part.find('/');
+        if (first_slash != part.npos && std::ranges::find(containers, part.substr(0, first_slash)) == containers.end())
+            return fail();
+        for (;;) {
+            const auto slash = part.find('/');
+            const auto component = part.substr(0, slash);
+            if (component.empty() || component.front() == '.' || component.back() == '.') return fail();
+            if (slash == part.npos) break;
+            part.remove_prefix(slash + 1);
+        }
+        if (codec == 0) {
+            if (stored_size != size) return fail();
+        } else if (codec != 1 || key.ends_with(".inkcontent") || key == "runtime-layouts.rlb" ||
+                   !zlib.decompress(std::as_bytes(std::span(bytes.substr(offset, stored_size))), size, decoded)) {
+            return fail();
+        }
+        previous_key = key;
+        key_cursor += key_size;
+        data_cursor = offset + stored_size;
+    }
+    return (align(key_cursor) == data_start && data_cursor == bytes.size()) || fail();
+}
+
+GenerationTransactionResult publish_locale_overlay(const std::wstring& game_root,
+                                                    const std::vector<GenerationArtifact>& artifacts) {
+    try {
+        const fs::path root(game_root);
+        std::wstring error;
+        if (!absolute_normal(root) || !safe_component(root, true, error)) return {false, std::move(error)};
+        InstallMutex mutex;
+        if (!mutex.acquire(error)) return {false, std::move(error)};
+        const auto recovered = recover_generation(root);
+        if (!recovered.ok) return recovered;
+        const auto receipt = generation_destination_root(root, GenerationDestination::resource_root) /
+            fs::path(locale_update_manifest_path);
+        const GenerationArtifact* overlay = nullptr;
+        bool has_update_manifest = false;
+        for (const auto& artifact : artifacts) {
+            if (artifact.destination != GenerationDestination::resource_root)
+                return {false, L"invalid locale overlay publication"};
+            if (artifact.relative_path == locale_overlay_path) overlay = &artifact;
+            else if (artifact.relative_path == locale_update_manifest_path) has_update_manifest = true;
+            else if (!artifact.relative_path.starts_with("mods/textures/zh/"))
+                return {false, L"invalid locale overlay publication"};
+        }
+        if (!overlay)
+            return {false, L"invalid locale overlay publication"};
+        if (has_update_manifest) return commit_installation_generation(game_root, artifacts);
+        if (fs::exists(receipt)) {
+            constexpr std::string_view empty_receipt = "{}\n";
+            Sha256 digest{};
+            if (!sha256_text(empty_receipt, digest)) return {false, L"cannot prepare empty update manifest"};
+            OverlayInstallStages staged_receipt{root, next_transaction_id(), {}};
+            const auto& clear = staged_receipt.add(std::string(locale_update_manifest_path), digest,
+                                                  GenerationDestination::resource_root);
+            if (!write_overlay_stage(clear, empty_receipt, error)) return {false, std::move(error)};
+            auto generation = artifacts;
+            generation.push_back(clear);
+            return commit_installation_generation(game_root, generation);
+        }
+        if (artifacts.size() > 1) return commit_installation_generation(game_root, artifacts);
+        const fs::path staged(overlay->staged_path);
+        if (!absolute_normal(staged) || !equals_ignore_case(staged.parent_path().wstring(), root.wstring()) ||
+            !safe_component(staged, false, error) || !safe_generation_parent(
+                root, GenerationDestination::resource_root, locale_overlay_path, true, error))
+            return {false, std::move(error)};
+        const auto installed = receipt.parent_path() / L"locale.sfhpak";
+        if (fs::exists(installed) && !safe_component(installed, false, error)) return {false, std::move(error)};
+        const HANDLE file = CreateFileW(staged.c_str(), GENERIC_WRITE, 0, nullptr, OPEN_EXISTING,
+                                        FILE_ATTRIBUTE_NORMAL, nullptr);
+        if (file == INVALID_HANDLE_VALUE) return {false, L"cannot open staged locale overlay"};
+        const bool flushed = FlushFileBuffers(file) != FALSE;
+        CloseHandle(file);
+        if (!flushed || !MoveFileExW(staged.c_str(), installed.c_str(),
+                                     MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
+            return {false, L"cannot publish locale overlay"};
+        return {true, {}};
+    } catch (const std::exception&) {
+        return {false, L"cannot publish locale overlay"};
     }
 }
 

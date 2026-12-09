@@ -393,7 +393,8 @@ def _save_file_cache_index(cache_dir: Path, entries: dict[str, dict]) -> None:
     tmp.replace(cache_dir / "index.json")
 
 
-def _stage_files(client, project, staged, *, cache_dir: Path | None = None, workers: int = 6):
+def _stage_files(client, project, staged, *, cache_dir: Path | None = None, workers: int = 6,
+                 strip_context: bool = False):
     t_list0 = time.perf_counter()
     files = _files(client, project)
     t_list = time.perf_counter() - t_list0
@@ -415,9 +416,6 @@ def _stage_files(client, project, staged, *, cache_dir: Path | None = None, work
         signatures[name] = sig
         cached_path = (cache_files_root / _route(name)) if cache_files_root is not None else None
         if cached_path is not None and cached_index.get(name) == sig and cached_path.is_file():
-            target = staged / _route(name)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(cached_path, target)
             cached_names.add(name)
         else:
             to_download.append((file["id"], name))
@@ -429,6 +427,10 @@ def _stage_files(client, project, staged, *, cache_dir: Path | None = None, work
         rows = client.get(f"{project}/files/{file_id}/translation")
         if isinstance(rows, dict):
             rows = rows.get("translation", rows.get("strings"))
+        if strip_context and isinstance(rows, list):
+            for row in rows:
+                if isinstance(row, dict):
+                    row.pop("context", None)
         return name, _json_bytes(rows)
 
     if len(to_download) > 1 and workers > 1 and client._use_default_opener:
@@ -504,14 +506,15 @@ def _prepare_routes(staged, payload, selected, *, restore_shards, cached_names: 
             for name in names:
                 target = payload / _route(name)
                 target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(staged / name, target)
+                shutil.copyfile(cache_files_root / name, target)
                 if signatures and name in signatures:
                     updated_index[name] = signatures[name]
             continue
         identities = set()
         combined = []
         for name in names:
-            rows = _load_array(staged / name, name, normalize_unknown=True)
+            source = cache_files_root / name if name in cached else staged / name
+            rows = _load_array(source, name, normalize_unknown=True)
             for row in rows:
                 identity = row["key"], row["original"]
                 if identity in identities:
@@ -522,10 +525,10 @@ def _prepare_routes(staged, payload, selected, *, restore_shards, cached_names: 
             else:
                 normalized_bytes = _json_bytes(rows)
                 _stage_rows(payload, name, normalized_bytes)
-                if cache_files_root is not None:
+                if cache_files_root is not None and name not in cached:
                     _stage_rows(cache_files_root, name, normalized_bytes)
-                    if signatures and name in signatures:
-                        updated_index[name] = signatures[name]
+                if signatures and name in signatures:
+                    updated_index[name] = signatures[name]
         if restore_shards:
             _stage_rows(payload, route, _json_bytes(combined))
     if cache_dir is not None and signatures is not None and not restore_shards:
@@ -547,16 +550,24 @@ def _publish_routes(payload: Path, output_dir: Path) -> int:
             return 0
 
         next_output = payload.parent / "next"
-        shutil.copytree(output_dir, next_output, symlinks=True)
         incoming = {p.relative_to(payload).as_posix(): p for p in payload.rglob("*.json") if p.is_file()}
         routes = {_logical_route(name).casefold() for name in incoming}
         stale = 0
-        for old in next_output.rglob("*.json"):
-            name = old.relative_to(next_output).as_posix()
-            if ((old.is_file() or old.is_symlink()) and name not in incoming
-                    and _logical_route(name).casefold() in routes):
-                old.unlink()
-                stale += 1
+
+        def replaced(directory, names):
+            nonlocal stale
+            skip = []
+            for filename in names:
+                path = Path(directory) / filename
+                if path.suffix.lower() != ".json" or not (path.is_file() or path.is_symlink()):
+                    continue
+                name = path.relative_to(output_dir).as_posix()
+                if _logical_route(name).casefold() in routes:
+                    skip.append(filename)
+                    stale += name not in incoming
+            return skip
+
+        shutil.copytree(output_dir, next_output, symlinks=True, ignore=replaced)
         for name, source in incoming.items():
             target = _path_under(next_output, name, "ParaTranz output path")
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -579,10 +590,14 @@ def _publish_routes(payload: Path, output_dir: Path) -> int:
 def pull_paratranz(client: ParaTranzClient, project_id: int, output_dir: Path, *,
                   mode="artifacts", trigger_export=False, restore_shards=False,
                   manifest=None, baseline_root=None, poll_interval=3, poll_timeout=180,
-                  cache_dir: Path | None = None, workers: int = 6) -> dict:
+                  cache_dir: Path | None = None, workers: int = 6, strip_context: bool = False) -> dict:
     project = _project(project_id)
     if mode not in {"artifacts", "files"} or (mode == "files" and trigger_export):
         raise ParaTranzError("--trigger-export requires --mode artifacts")
+    if strip_context and mode != "files":
+        raise ParaTranzError("--strip-context requires --mode files")
+    if strip_context and cache_dir is not None:
+        cache_dir = cache_dir / "without-context"
     if (manifest is None) != (baseline_root is None) or (manifest is not None and not restore_shards):
         raise ParaTranzError("--manifest and --baseline-root must be used together with --restore-shards")
     if baseline_root is not None and (
@@ -596,7 +611,8 @@ def pull_paratranz(client: ParaTranzClient, project_id: int, output_dir: Path, *
         downloaded = temporary / "download"
         file_stats = None
         if mode == "files":
-            dates, file_stats = _stage_files(client, project, downloaded, cache_dir=cache_dir, workers=workers)
+            dates, file_stats = _stage_files(client, project, downloaded, cache_dir=cache_dir,
+                                            workers=workers, strip_context=strip_context)
         else:
             t_dl0 = time.perf_counter()
             data = _download_artifact(client, project, trigger_export, poll_interval, poll_timeout)
@@ -614,8 +630,17 @@ def pull_paratranz(client: ParaTranzClient, project_id: int, output_dir: Path, *
         t_prep0 = time.perf_counter()
         if manifest is not None:
             parts = temporary / "parts"
-            _prepare_routes(downloaded, parts, selected, restore_shards=False)
+            _prepare_routes(downloaded, parts, selected, restore_shards=False,
+                            cached_names=file_stats["cached_names"], cache_dir=cache_dir,
+                            signatures=file_stats["signatures"])
             restore_paratranz_shards(parts, manifest, baseline_root, payload, lossless=True)
+            if strip_context:
+                for route in selected:
+                    path = payload / route
+                    rows = _load_array(path, route)
+                    for row in rows:
+                        row.pop("context", None)
+                    path.write_bytes(_json_bytes(rows))
         else:
             _prepare_routes(
                 downloaded, payload, selected, restore_shards=restore_shards,
@@ -715,6 +740,7 @@ def add_paratranz_commands(subparsers) -> None:
     pull = subparsers.add_parser("pull-paratranz", help="download and stage ParaTranz translations")
     pull.add_argument("--output-dir", type=Path, required=True)
     pull.add_argument("--mode", choices=("artifacts", "files"), default="artifacts")
+    pull.add_argument("--strip-context", action="store_true", help="omit review context in files mode")
     pull.add_argument("--trigger-export", action="store_true")
     pull.add_argument("--restore-shards", action="store_true")
     pull.add_argument("--manifest", type=Path, help="exchange manifest for baseline-backed shard restoration")
@@ -742,7 +768,7 @@ def _run_paratranz(args: argparse.Namespace) -> int:
         result = pull_paratranz(client, args.project_id, args.output_dir, mode=args.mode,
                                trigger_export=args.trigger_export, restore_shards=args.restore_shards,
                                manifest=args.manifest, baseline_root=args.baseline_root,
-                               cache_dir=args.cache_dir, workers=args.workers)
+                               cache_dir=args.cache_dir, workers=args.workers, strip_context=args.strip_context)
         output = args.report_out
     else:
         result = push_paratranz(client, args.project_id, args.input_dir, mode=args.mode, apply=args.apply)

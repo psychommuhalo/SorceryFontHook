@@ -33,16 +33,16 @@ struct StoryBranchHookState::State {
 
     State(const RuntimeApi& runtime_api, std::shared_ptr<const RuntimeLayouts> runtime_layouts,
           Logger* runtime_logger, PunctuationRules runtime_rules,
-          std::filesystem::path runtime_trace_path) noexcept
+          std::filesystem::path runtime_trace_path)
         : api(runtime_api), layouts(std::move(runtime_layouts)), logger(runtime_logger),
-          rules(std::move(runtime_rules)), trace_path(std::move(runtime_trace_path)) {}
+          punctuation(std::move(runtime_rules)), trace_path(std::move(runtime_trace_path)) {}
 
     RuntimeApi api;
     ObjcObjects objects{api, ObjcObjects::Lookup::cached};
     std::shared_ptr<const RuntimeLayouts> layouts;
     std::unordered_map<std::string_view, std::vector<PreparedWindow>> windows;
     Logger* logger{};
-    PunctuationRules rules;
+    const CompiledPunctuationRules punctuation;
     std::filesystem::path trace_path;
     std::mutex trace_mutex;
     std::ofstream trace_output;
@@ -203,6 +203,14 @@ thread_local UnregisteredCondition* unregistered_condition{};
 thread_local ObjcId active_literal{};
 thread_local std::size_t active_literal_appends{};
 thread_local bool direct_append_guard{};
+
+struct AppendTail {
+    const StoryBranchHookState::State* state{};
+    ObjcId chunk{};
+    ObjcId backing{};
+    InterwordAppendCursor cursor;
+};
+thread_local AppendTail append_tail;
 
 void write_trace(StoryBranchHookState::State& state, std::string_view event,
                  std::string_view identity, const BranchDirections& branches,
@@ -532,6 +540,7 @@ void release_retained(EvaluationFrame& frame) noexcept {
 void base_append(EvaluationFrame& frame, ObjcId text) noexcept {
     const auto original = frame.state->originals[4].wait();
     if (!original || !text) return;
+    append_tail = {};
     direct_append_guard = true;
     typed_imp<VoidObjectFn>(original)(frame.chunk, frame.state->append_selector, text);
     direct_append_guard = false;
@@ -573,8 +582,7 @@ bool commit_flush(EvaluationFrame& frame, StoryAppendAction action) noexcept {
         }
         std::string cleaned;
         const auto& composed = action.append_texts.front();
-        const bool changed = repair_chinese_boundaries_utf8(
-            composed, cleaned, frame.state->rules, true);
+        const bool changed = frame.state->punctuation.repair(composed, cleaned);
         const auto string = frame.state->objects.string_with_utf8(
             changed ? cleaned.c_str() : composed.c_str());
         if (!string) {
@@ -665,13 +673,17 @@ bool seam_can_change(StoryBranchHookState::State& state, ObjcId backing,
 }
 
 void repair_outside_append(StoryBranchHookState::State& state, ObjcId chunk, ObjcId text) noexcept {
-    if (!state.rules.enabled || !state.rules.remove_cjk_interword_spaces) return;
+    const auto& rules = state.punctuation.rules();
+    if (!rules.enabled || !rules.remove_cjk_interword_spaces) return;
     try {
         const auto fragment_utf8 = state.objects.utf8_string(text);
         const std::string_view fragment = fragment_utf8 ? fragment_utf8 : "";
         bool seam_only = false;
         std::size_t first_text{};
-        if (fragment_utf8 && fragment.find_first_of("<>") == std::string_view::npos) {
+        const bool follows_markup = append_tail.state == &state && append_tail.chunk == chunk &&
+            append_tail.cursor.markup_seen;
+        if (fragment_utf8 && !follows_markup &&
+            fragment.find_first_of("<>") == std::string_view::npos) {
             first_text = fragment.find_first_not_of(" \t");
             if (first_text == std::string_view::npos) return;
             const auto body = fragment.substr(first_text);
@@ -691,32 +703,29 @@ void repair_outside_append(StoryBranchHookState::State& state, ObjcId chunk, Obj
         }
         const auto backing = typed_imp<ObjectFn>(state.current_string_imp)(
             chunk, state.current_string_selector);
-        if (!is_kind_of(state.api, backing, state.ns_mutable_string_class)) return;
+        if (!is_kind_of(state.api, backing, state.ns_mutable_string_class)) {
+            append_tail = {};
+            return;
+        }
         if (seam_only && !seam_can_change(state, backing, fragment, first_text)) return;
         const auto utf8 = state.objects.utf8_string(backing);
-        if (!utf8) return;
-        const std::string_view value{utf8};
-        std::size_t start = 0;
-        if (fragment_utf8 && fragment.size() <= value.size() && value.ends_with(fragment)) {
-            const auto boundary = value.size() - fragment.size();
-            start = boundary;
-            while (start > 0 && (value[start - 1] == ' ' || value[start - 1] == '\t')) --start;
-            if (seam_only && start == boundary &&
-                fragment.find_first_of(" \t") == std::string_view::npos)
-                return;
-            if (start > 0) {
-                do { --start; }
-                while (start > 0 && (static_cast<unsigned char>(value[start]) & 0xc0) == 0x80);
-            }
-            if (value.find('<') != std::string_view::npos) start = 0;
+        if (!utf8) {
+            append_tail = {};
+            return;
         }
+        const std::string_view value{utf8};
+        const auto boundary = fragment_utf8 && value.ends_with(fragment)
+            ? value.size() - fragment.size() : 0;
+        if (append_tail.state != &state || append_tail.chunk != chunk ||
+            append_tail.backing != backing || boundary == 0)
+            append_tail = {&state, chunk, backing, {}};
         std::string repaired;
-        if (!repair_chinese_boundaries_utf8(value.substr(start), repaired, state.rules, false)) return;
-        repaired.insert(0, value.substr(0, start));
+        if (!repair_chinese_interword_append_utf8(value, boundary, append_tail.cursor,
+                                                 repaired, rules)) return;
         const auto replacement = state.objects.string_with_utf8(repaired.c_str());
-        if (!replacement) return;
-        state.objects.set_string(backing, replacement);
+        if (!replacement || !state.objects.set_string(backing, replacement)) append_tail = {};
     } catch (...) {
+        append_tail = {};
     }
 }
 
@@ -734,6 +743,7 @@ void append_hook(ObjcId self, Selector command, ObjcId text) noexcept {
     auto token = state->gate->enter();
     if (!token.extension_enabled() || !state->active.load(std::memory_order_acquire) ||
         direct_append_guard) {
+        append_tail = {};
         typed_imp<VoidObjectFn>(original)(self, command, text);
         return;
     }
@@ -748,6 +758,7 @@ void append_hook(ObjcId self, Selector command, ObjcId text) noexcept {
             return;
         }
         if (frame->failed) {
+            append_tail = {};
             typed_imp<VoidObjectFn>(original)(self, command, text);
             return;
         }

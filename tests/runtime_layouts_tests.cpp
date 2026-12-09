@@ -3,6 +3,7 @@
 #include "test_framework.h"
 
 #include <chrono>
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <memory>
@@ -11,8 +12,10 @@
 #include <array>
 #include <filesystem>
 #include <fstream>
+#include <iterator>
 #include <string>
 #include <string_view>
+#include <thread>
 
 namespace {
 
@@ -139,6 +142,7 @@ SFH_TEST(runtime_layouts_loads_strict_schema_and_builds_owned_indexes) {
     SFH_REQUIRE(loaded.ok());
     SFH_REQUIRE(loaded.value->registry_sha256() == registry_sha256);
     SFH_REQUIRE(loaded.value->layouts().size() == 2);
+    SFH_REQUIRE(loaded.value->layout_count() == 2);
     const auto* root = loaded.value->find_by_layout_id("root");
     SFH_REQUIRE(root != nullptr);
     SFH_REQUIRE(root == loaded.value->find_by_runtime_path("/fight/root"));
@@ -508,18 +512,230 @@ SFH_TEST(runtime_layouts_composition_rejects_a_duplicate_slot_operation) {
     SFH_REQUIRE(applied.output.empty());
 }
 
+SFH_TEST(runtime_layouts_rlb_reads_borrowed_unaligned_and_owned_mappings) {
+    // RLB01 emitted by compile_rlb for the mixed concat/branch Python fixture.
+    constexpr std::string_view hex =
+        "524c42303100000001000000010000000e000000240000007f000000000000000100020000000000"
+        "010002000600000001020700040101030502020601070800090a0100010100000b02000102000401"
+        "00010c0d0000004000004600004700004d00005400005a00005f0000650000700000730000750000"
+        "7800007c00007f000030303030303030303030303030303030303030303030303030303030303030"
+        "303030303030303030303030303030303030303030303030303030303030303030612f622f632f64"
+        "2f6368696c64e4bda0e5a5bd206272616e63686368696c64616e7377657270756e6374756174696f"
+        "6ee380826e6f7965736a756d70656e64";
+    const auto digit = [](char value) { return value <= '9' ? value - '0' : value - 'a' + 10; };
+    std::string bytes(1, '\0');
+    for (std::size_t index = 0; index < hex.size(); index += 2)
+        bytes.push_back(static_cast<char>(digit(hex[index]) * 16 + digit(hex[index + 1])));
+    const auto source = std::as_bytes(std::span(bytes)).subspan(1);
+    const auto borrowed = sfh::load_runtime_layouts_rlb(source);
+    SFH_REQUIRE(borrowed.ok());
+    SFH_REQUIRE(borrowed.value->layout_count() == 1);
+    SFH_REQUIRE(borrowed.value->branch_flush_count() == 1);
+    SFH_REQUIRE(!borrowed.value->find_by_runtime_path("a/b/c/d/child"));
+    SFH_REQUIRE(!borrowed.value->find_by_runtime_path("a/b"));
+    SFH_REQUIRE(!borrowed.value->find_branch_flush("a/b/c/d", 2));
+    const auto concat = borrowed.value->find_by_runtime_path("a/b/c/d");
+    SFH_REQUIRE(concat && concat->captures[0].runtime_path == "a/b/c/d/child");
+    const std::array<std::string_view, 1> slots{"分支"};
+    SFH_REQUIRE(sfh::compose_layout(*concat, slots, 64).output == "你好 分支");
+    SFH_REQUIRE(sfh::compose_layout(*concat, {}, 64).error == sfh::LayoutApplyError::missing_slot);
+    SFH_REQUIRE(sfh::compose_layout(*concat, slots, 4).error == sfh::LayoutApplyError::output_too_large);
+
+    RuntimeLayoutsTempDirectory temp;
+    const auto path = temp.path() / L"runtime-layouts.rlb";
+    write_layouts(path, std::string_view(bytes).substr(1));
+    auto mapped = sfh::load_runtime_layouts_rlb(path);
+    SFH_REQUIRE(mapped.ok());
+    auto moved = std::move(*mapped.value);
+    mapped.value.reset();
+    const auto branch = moved.find_branch_flush("a/b/c/d", 1);
+    SFH_REQUIRE(branch && branch->layout_id == "branch" && branch->window_end == 3);
+    SFH_REQUIRE(branch->captures.size() == 2 && branch->branches.size() == 2);
+    SFH_REQUIRE(branch->captures[0].kind == sfh::BranchFlushCaptureKind::slot);
+    SFH_REQUIRE(branch->captures[0].expected_text == "answer");
+    SFH_REQUIRE(branch->captures[1].expected_text == "。");
+    SFH_REQUIRE(branch->branches[0].required_captures.size() == 1);
+    SFH_REQUIRE(branch->branches[1].required_captures[1] == "punctuation");
+    SFH_REQUIRE(branch->branches[1].operations[0].text == "你好 ");
+    SFH_REQUIRE(branch->branches[1].operations[1].capture == "child");
+    SFH_REQUIRE(branch->branches[1].tail_diverts[0].destination == "end");
+    const auto owning = moved.materialize();
+    SFH_REQUIRE(owning.ok());
+    SFH_REQUIRE(owning.value->registry_sha256() == std::string(64, '0'));
+    SFH_REQUIRE(owning.value->find_by_runtime_path("a/b/c/d"));
+    SFH_REQUIRE(owning.value->find_branch_flush("a/b/c/d", 1));
+
+    auto lazy_file = sfh::RuntimeLayouts::from_rlb(std::move(moved));
+    SFH_REQUIRE(lazy_file.ok());
+    SFH_REQUIRE(lazy_file.value->layout_count() == 1 && lazy_file.value->layouts().empty());
+    SFH_REQUIRE(lazy_file.value->branch_flush_layouts().size() == 1);
+    SFH_REQUIRE(lazy_file.value->find_branch_flush("a/b/c/d", 1) ==
+        &lazy_file.value->branch_flush_layouts().front());
+    SFH_REQUIRE(lazy_file.value->find_by_runtime_path("a/b/c/d"));
+
+    auto buffer = std::make_shared<const std::string>(bytes);
+    const std::weak_ptr<const std::string> lifetime = buffer;
+    const auto packed_bytes = std::as_bytes(std::span(*buffer)).subspan(1);
+    auto view = sfh::load_runtime_layouts_rlb(packed_bytes);
+    SFH_REQUIRE(view.ok() && !sfh::RuntimeLayouts::from_rlb(std::move(*view.value)).ok());
+    view = sfh::load_runtime_layouts_rlb(packed_bytes);
+    SFH_REQUIRE(view.ok());
+    auto lazy = sfh::RuntimeLayouts::from_rlb(std::move(*view.value), std::move(buffer));
+    SFH_REQUIRE(lazy.ok() && !lifetime.expired());
+    SFH_REQUIRE(lazy.value->registry_sha256() == std::string(64, '0'));
+    SFH_REQUIRE(!lazy.value->find_by_runtime_path("a/b/c/d/child"));
+    std::array<const sfh::CompiledLayout*, 4> hits{};
+    std::array<std::jthread, hits.size()> threads;
+    for (std::size_t index = 0; index < hits.size(); ++index) {
+        threads[index] = std::jthread([&, index] {
+            hits[index] = lazy.value->find_by_runtime_path("a/b/c/d");
+        });
+    }
+    for (auto& thread : threads) thread.join();
+    SFH_REQUIRE(hits.front());
+    SFH_REQUIRE(std::ranges::all_of(hits, [&](auto* hit) { return hit == hits.front(); }));
+    SFH_REQUIRE(sfh::compose_layout(*hits.front(), slots, 64).output == "你好 分支");
+    lazy.value.reset();
+    SFH_REQUIRE(lifetime.expired());
+
+    sfh::LayoutLimits limits;
+    limits.max_layouts = 1;
+    SFH_REQUIRE(sfh::load_runtime_layouts_rlb(source, limits).error == sfh::RuntimeLayoutsError::limit_exceeded);
+    SFH_REQUIRE(!sfh::load_runtime_layouts_rlb(source.first(source.size() - 1)).ok());
+    bytes[1 + 32 + 4] = 1;  // First offset must be zero.
+    SFH_REQUIRE(!sfh::load_runtime_layouts_rlb(source).ok());
+    bytes[1 + 32 + 4] = 0;
+    bytes[1 + 32 + 16 + 5] = 2;  // The concat has just one capture.
+    auto malformed_record = sfh::load_runtime_layouts_rlb(source);
+    SFH_REQUIRE(malformed_record.ok());
+    SFH_REQUIRE(!malformed_record.value->find_by_runtime_path("a/b/c/d"));
+    SFH_REQUIRE(malformed_record.value->materialize().error == sfh::RuntimeLayoutsError::invalid_capture);
+    auto malformed_buffer = std::make_shared<const std::string>(bytes);
+    malformed_record = sfh::load_runtime_layouts_rlb(std::as_bytes(std::span(*malformed_buffer)).subspan(1));
+    SFH_REQUIRE(malformed_record.ok());
+    const auto lazy_malformed = sfh::RuntimeLayouts::from_rlb(
+        std::move(*malformed_record.value), std::move(malformed_buffer));
+    SFH_REQUIRE(lazy_malformed.ok() && lazy_malformed.value->layout_count() == 1);
+    SFH_REQUIRE(lazy_malformed.value->find_branch_flush("a/b/c/d", 1));
+    SFH_REQUIRE(!lazy_malformed.value->find_by_runtime_path("a/b/c/d"));
+}
+
+SFH_TEST(runtime_layouts_v3_checks_branch_window_overlap_in_path_order) {
+    RuntimeLayoutsTempDirectory temp;
+    const auto path = temp.path() / L"runtime-layouts.json";
+    const auto sample = valid_runtime_layouts_v3();
+    const auto branch_start = sample.find(R"({"backend":"branch-flush-v1")");
+    const auto concat_start = sample.find(R"({"backend":"concat-v2")");
+    SFH_REQUIRE(branch_start != std::string::npos && concat_start != std::string::npos);
+    auto branch = sample.substr(branch_start, concat_start - branch_start);
+    branch = replace_once(std::move(branch), R"("layout_id":"body")", R"("layout_id":"aaa")");
+    branch = replace_once(std::move(branch), R"("window":[1,4])", R"("window":[4,8])");
+    auto two_windows = sample;
+    two_windows.insert(branch_start, branch);
+    const auto adjacent = [&] {
+        write_layouts(path, two_windows);
+        return sfh::load_runtime_layouts_v3(path, {}, {});
+    }();
+    SFH_REQUIRE(adjacent.ok());
+    SFH_REQUIRE(adjacent.value->find_branch_flush("s2/stitches/body/content", 4));
+    write_layouts(path, replace_once(std::move(two_windows), R"("window":[4,8])", R"("window":[3,8])"));
+    SFH_REQUIRE(sfh::load_runtime_layouts_v3(path, {}, {}).error == sfh::RuntimeLayoutsError::malformed);
+}
+
 SFH_TEST(runtime_layouts_perf_real_file) {
     wchar_t* value{};
     SFH_REQUIRE(_wdupenv_s(&value, nullptr, L"SORCERY_PERF_LAYOUTS") == 0);
     const std::unique_ptr<wchar_t, decltype(&std::free)> path(value, &std::free);
     if (!path) return;
-    const auto start = std::chrono::steady_clock::now();
+    using Clock = std::chrono::steady_clock;
+    using Milliseconds = std::chrono::duration<double, std::milli>;
+    auto start = Clock::now();
     const auto result = sfh::load_runtime_layouts_v3(path.get(), {}, sfh::LayoutLimits{});
-    const auto elapsed = std::chrono::steady_clock::now() - start;
+    const auto elapsed = Clock::now() - start;
     SFH_REQUIRE(result.ok());
     std::printf("PERF runtime layouts %zu concat + %zu branch: %.3f ms\n",
                 result.value->layouts().size(), result.value->branch_flush_layouts().size(),
-                std::chrono::duration<double, std::milli>(elapsed).count());
+                Milliseconds(elapsed).count());
+
+    wchar_t* binary_value{};
+    SFH_REQUIRE(_wdupenv_s(&binary_value, nullptr, L"SORCERY_PERF_RLB") == 0);
+    const std::unique_ptr<wchar_t, decltype(&std::free)> binary_path(binary_value, &std::free);
+    if (!binary_path) return;
+    std::ifstream binary(binary_path.get(), std::ios::binary);
+    const auto bytes = std::make_shared<const std::string>(
+        std::istreambuf_iterator<char>(binary), std::istreambuf_iterator<char>{});
+    const auto span = std::as_bytes(std::span(*bytes));
+    const auto median = [](auto operation) {
+        std::array<double, 11> times{};
+        for (auto& time : times) {
+            const auto begin = Clock::now();
+            operation();
+            time = Milliseconds(Clock::now() - begin).count();
+        }
+        std::ranges::sort(times);
+        return times[times.size() / 2];
+    };
+    const auto json_ms = median([&] {
+        const auto sample = sfh::load_runtime_layouts_v3(path.get(), {}, {});
+        SFH_REQUIRE(sample.ok());
+    });
+    const auto mapped_ms = median([&] {
+        const auto mapped = sfh::load_runtime_layouts_rlb(binary_path.get());
+        SFH_REQUIRE(mapped.ok());
+    });
+    const auto view_ms = median([&] {
+        for (int iteration = 0; iteration < 1000; ++iteration) {
+            const auto view = sfh::load_runtime_layouts_rlb(span);
+            SFH_REQUIRE(view.ok());
+        }
+    }) / 1000;
+    const auto mapped = sfh::load_runtime_layouts_rlb(binary_path.get());
+    SFH_REQUIRE(mapped.ok());
+    const auto materialize_ms = median([&] { SFH_REQUIRE(mapped.value->materialize().ok()); });
+    const auto open_lazy = [&] {
+        auto view = sfh::load_runtime_layouts_rlb(span);
+        SFH_REQUIRE(view.ok());
+        return sfh::RuntimeLayouts::from_rlb(std::move(*view.value), bytes);
+    };
+    const auto lazy_ms = median([&] { SFH_REQUIRE(open_lazy().ok()); });
+    const auto& first_path = result.value->layouts().front().runtime_path;
+    const auto lazy_first_ms = median([&] {
+        const auto sample = open_lazy();
+        SFH_REQUIRE(sample.ok() && sample.value->find_by_runtime_path(first_path));
+    });
+    const auto lazy = open_lazy();
+    SFH_REQUIRE(lazy.ok() && lazy.value->layouts().empty());
+    SFH_REQUIRE(lazy.value->layout_count() == result.value->layout_count());
+    SFH_REQUIRE(lazy.value->branch_flush_layouts().size() == result.value->branch_flush_layouts().size());
+    const auto* first_layout = lazy.value->find_by_runtime_path(first_path);
+    SFH_REQUIRE(first_layout);
+    for (const auto& expected : result.value->layouts()) {
+        const auto* actual = lazy.value->find_by_runtime_path(expected.runtime_path);
+        SFH_REQUIRE(actual && actual->captures.size() == expected.captures.size());
+        SFH_REQUIRE(actual->operations.size() == expected.operations.size());
+        std::vector<std::string> values;
+        std::vector<std::string_view> slots;
+        values.reserve(expected.captures.size());
+        for (std::size_t index = 0; index < expected.captures.size(); ++index) {
+            SFH_REQUIRE(actual->captures[index].runtime_path == expected.captures[index].runtime_path);
+            SFH_REQUIRE(actual->captures[index].slot == expected.captures[index].slot);
+            values.push_back("<" + std::to_string(index + 1) + ">");
+            slots.push_back(values.back());
+        }
+        for (std::size_t index = 0; index < expected.operations.size(); ++index) {
+            SFH_REQUIRE(actual->operations[index].kind == expected.operations[index].kind);
+            SFH_REQUIRE(actual->operations[index].text == expected.operations[index].text);
+            SFH_REQUIRE(actual->operations[index].slot == expected.operations[index].slot);
+        }
+        const auto legacy = sfh::compose_layout(expected, slots, 1024 * 1024);
+        const auto rlb = sfh::compose_layout(*actual, slots, 1024 * 1024);
+        SFH_REQUIRE(legacy.ok() && rlb.ok() && legacy.output == rlb.output);
+    }
+    SFH_REQUIRE(lazy.value->find_by_runtime_path(first_path) == first_layout);
+    std::printf("PERF median of 11: JSON %.6f ms, RLB map %.6f ms, "
+                "RLB existing view %.6f ms, RLB materialize %.6f ms, "
+                "RLB production from existing bytes %.6f ms, with first hit %.6f ms, %zu bytes\n",
+        json_ms, mapped_ms, view_ms, materialize_ms, lazy_ms, lazy_first_ms, bytes->size());
 }
 
 SFH_TEST(runtime_layouts_profile_gate_requires_committed_zh_cn) {

@@ -1,4 +1,6 @@
 #include "sfh/bootstrap.h"
+#include "sfh/dynamic_font_atlas.h"
+#include "sfh/native_json.h"
 #include "sfh/install_state_reader.h"
 #include "sfh/runtime_layouts.h"
 #include "../src/pak_route_hook.h"
@@ -14,9 +16,38 @@
 #include <vector>
 
 namespace sfh::detail {
+std::optional<DynamicFontAtlasOptions> vector_profile_options(
+    const native_json::JsonValue&, std::string_view, const VectorFontBinding*,
+    const std::filesystem::path&, const std::filesystem::path&);
 std::unique_ptr<PakRouteObserver> make_pak_routes(
     const RuntimeApi& api, const ExternalResourceStore& store,
     const LocaleState* locale_state, Logger* logger);
+}
+
+SFH_TEST(bootstrap_vector_default_calibration_and_custom_face_fallback) {
+    std::wstring error;
+    const auto manifest = sfh::native_json::parse_json(R"({"profiles":{"Baskerville-Bold":
+        {"source":"body.ttf","bold":true,"pixel_size":86,"baseline_shift_px":-7.46}},
+        "fallbacks":["fallback-ofl.otf","symbols.ttf"]})", error);
+    SFH_REQUIRE(manifest);
+    const std::filesystem::path fonts = L"D:/game/SorceryFontHook/mods/fonts/vector";
+    const std::filesystem::path game = L"D:/game";
+    const auto options = [&](const sfh::VectorFontBinding* custom) {
+        return sfh::detail::vector_profile_options(*manifest, "Baskerville-Bold", custom, fonts, game);
+    };
+    const auto defaults = options(nullptr);
+    SFH_REQUIRE(defaults && defaults->bold && !defaults->italic);
+    SFH_REQUIRE(defaults->primary.file == fonts / L"body.ttf");
+    SFH_REQUIRE(defaults->calibration && defaults->calibration->pixel_size == 86.0f);
+    SFH_REQUIRE(defaults->additional_fallbacks.size() == 2);
+    const auto local = sfh::parse_vector_font_binding("file:custom/book.ttc#2");
+    SFH_REQUIRE(local);
+    const auto customized = options(&*local);
+    SFH_REQUIRE(customized && !customized->calibration);
+    SFH_REQUIRE(customized->primary.file == game / L"custom/book.ttc" && customized->primary.face_index == 2);
+    SFH_REQUIRE(customized->official_fallback.file == defaults->primary.file);
+    const auto system = sfh::parse_vector_font_binding("system:Microsoft YaHei");
+    SFH_REQUIRE(system && options(&*system)->primary.family == L"Microsoft YaHei");
 }
 
 namespace {
@@ -671,6 +702,51 @@ SFH_TEST(bootstrap_dynamic_sentence_generation_prefers_installed_dll_localizatio
     write_generation_file(flat_layouts, valid_layouts);
     write_generation_file(installed_layouts, invalid_layouts);
     SFH_REQUIRE(sfh::detail::load_dynamic_sentence_generation(game_root, dll_path) == nullptr);
+}
+
+SFH_TEST(bootstrap_dynamic_sentence_generation_prefers_packed_then_loose_rlb) {
+    GenerationTempDirectory temp;
+    const auto directory = temp.path() / L"localization";
+    const auto dll = temp.path() / L"SorceryFontHook.dll";
+    const auto pak = directory / L"locale.sfhpak";
+    const auto loose_rlb = directory / L"runtime-layouts.rlb";
+    const auto loose_json = directory / L"runtime-layouts.json";
+    std::filesystem::create_directories(directory);
+    write_generation_file(dll, "hook");
+
+    // Empty RLB from compile_rlb, with a single 64-byte registry ID.
+    const auto registry = std::string(64, '3');
+    const auto rlb = std::string(
+        "RLB01\0\0\0" "\0\0\0\0" "\0\0\0\0" "\1\0\0\0"
+        "\0\0\0\0" "\x40\0\0\0" "\0\0\0\0" "\0\0\0\x40\0\0", 38) + registry;
+    const auto load = [&] { return sfh::detail::load_dynamic_sentence_generation(temp.path(), dll); };
+    write_generation_file(loose_json, "invalid JSON");
+    write_generation_file(loose_rlb, rlb);
+    SFH_REQUIRE(load());
+
+    // The raw RLB starts at offset 64 in this single-entry SFHPAK01.
+    const auto packed = std::string(
+        "SFHPAK01" "\1\0\0\0" "\x40\0\0\0" "\x28\0\0\0" "\x13\0\0\0"
+        "\x40\0\0\0" "\x66\0\0\0" "\x66\0\0\0" "\0\0\0\0"
+        "runtime-layouts.rlb\0\0\0\0\0", 64) + rlb;
+    write_generation_file(pak, packed);
+    write_generation_file(loose_rlb, "invalid RLB");
+    const auto mapped_layouts = load();
+    SFH_REQUIRE(mapped_layouts && mapped_layouts->registry_sha256() == registry);
+
+    std::filesystem::remove(loose_rlb);
+    write_generation_file(loose_json,
+        "{\"schema_version\":3,\"registry_sha256\":\"" + registry + "\",\"layouts\":[]}");
+    const auto staged = directory / L"staged.sfhpak";
+    write_generation_file(staged, std::string_view("SFHPAK01" "\0\0\0\0" "\x10\0\0\0", 16));
+    SFH_REQUIRE(MoveFileExW(staged.c_str(), pak.c_str(), MOVEFILE_REPLACE_EXISTING));
+    SFH_REQUIRE(mapped_layouts->registry_sha256() == registry);
+    SFH_REQUIRE(!load());
+    write_generation_file(loose_rlb, rlb);
+    SFH_REQUIRE(load());
+    std::filesystem::remove(loose_rlb);
+    std::filesystem::remove(pak);
+    SFH_REQUIRE(load());
 }
 
 SFH_TEST(bootstrap_profile_reader_rejects_incomplete_or_corrupt_committed_state) {

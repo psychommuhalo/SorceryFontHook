@@ -43,15 +43,17 @@ jobs:
             --json-out .generated/sync/status.json
           echo "should_publish=$(jq -r '.changed or (env.FORCE == "true")' .generated/sync/status.json)" >> "$GITHUB_OUTPUT"
           echo "fingerprint=$(jq -r '.paratranz_fingerprint' .generated/sync/status.json)" >> "$GITHUB_OUTPUT"
-      - name: 缓存译文与构建中间产物
+      - name: 缓存增量译文和源码图
         if: steps.compare.outputs.should_publish == 'true'
         uses: actions/cache@v4
         with:
-          path: .generated/cache
-          key: locale-sync-v2-${{ hashFiles('config/paratranz-registry.json', 'packages/packager/*.py') }}-${{ steps.compare.outputs.fingerprint }}
+          path: |
+            .generated/cache/paratranz-files
+            .generated/cache/localization-toolchain/source-graph
+          key: locale-sync-v3-${{ hashFiles('config/paratranz-registry.json', 'packages/packager/*.py') }}-${{ steps.compare.outputs.fingerprint }}
           restore-keys: |
-            locale-sync-v2-${{ hashFiles('config/paratranz-registry.json', 'packages/packager/*.py') }}-
-            locale-sync-v2-
+            locale-sync-v3-${{ hashFiles('config/paratranz-registry.json', 'packages/packager/*.py') }}-
+            locale-sync-v3-
       - name: 拉取私有原版输入
         if: steps.compare.outputs.should_publish == 'true'
         uses: actions/checkout@v4
@@ -99,11 +101,12 @@ jobs:
           python -m packages.template_lab pull-paratranz \
             --project-id 14173 \
             --mode files \
+            --strip-context \
             --cache-dir .generated/cache/paratranz-files \
             --workers 6 \
             --output-dir .generated/paratranz-pull
           python - <<'PY'
-          import json, shutil
+          import json
           from pathlib import Path
           from packages.packager.story_io import _shard_info
 
@@ -132,22 +135,32 @@ jobs:
               else:
                   skipped.append(route)
 
-          for old in list(dst.rglob("*.json")):
-              if not old.is_file():
-                  continue
-              old_route = logical(old.relative_to(dst).as_posix())
-              old_canon = allowed.get(old_route.casefold())
-              if old_canon in incoming:
-                  old.unlink()
+          expected_routes = set(allowed.values())
+          if set(incoming) != expected_routes or skipped:
+              raise SystemExit(
+                  f"ParaTranz 路由同步异常：缺少 {sorted(expected_routes - incoming.keys())}，"
+                  f"未匹配 {sorted(set(skipped))}"
+              )
 
+          normalized = pull_root / ".normalized"
+          normalized.mkdir()
           synced_files = 0
           for canon_route, items in sorted(incoming.items()):
               for rel, src_file in items:
                   out_rel = rel if _shard_info(rel) else canon_route
-                  target = dst / out_rel
+                  target = normalized / out_rel
                   target.parent.mkdir(parents=True, exist_ok=True)
-                  shutil.copyfile(src_file, target)
+                  if target.exists():
+                      raise ValueError(f"重复译文目标：{out_rel}")
+                  src_file.rename(target)
                   synced_files += 1
+          previous = pull_root / ".previous"
+          dst.rename(previous)
+          try:
+              normalized.rename(dst)
+          except OSError:
+              previous.rename(dst)
+              raise
 
           print(json.dumps({
               "source_root": src.as_posix(),
@@ -156,11 +169,6 @@ jobs:
               "has_native_ui": "common/native_ui.json" in incoming,
               "skipped_unregistered": sorted(set(skipped)),
           }, ensure_ascii=False, indent=2))
-          expected_routes = len(registry["translation_paths"]) + 1
-          if len(incoming) != expected_routes or skipped:
-              raise SystemExit(
-                  f"ParaTranz 路由同步异常：期望 {expected_routes} 条，实际 {len(incoming)} 条，未匹配 {len(skipped)} 项"
-              )
           PY
       - name: 编译译文包
         if: steps.compare.outputs.should_publish == 'true'
@@ -170,6 +178,8 @@ jobs:
             --project-root . \
             --output-dir .generated/update \
             --version "$version" \
+            --locale-pak \
+            --template-context-root .generated/paratranz-pull/.previous \
             --paratranz-status-json .generated/sync/status.json \
             --game-metadata .generated/locale-inputs/game-metadata.json
       - name: 发布滚动更新

@@ -7,7 +7,7 @@
 
 namespace {
 const DWORD process_id = GetCurrentProcessId();
-constexpr DWORD partial_batch_delay_ms = 50;
+constexpr DWORD partial_batch_delay_ms = 10;
 
 const char* severity_name(sfh::LogSeverity severity) noexcept {
     switch (severity) {
@@ -113,7 +113,8 @@ void CALLBACK Logger::drain(PTP_CALLBACK_INSTANCE, void* context, PTP_TIMER) noe
     }
     logger.draining_ = false;
     if (logger.buffered_bytes_ != 0 && !logger.closing_) {
-        logger.schedule_locked(partial_batch_delay_ms);
+        // Follow up immediately on records that arrived during the write.
+        logger.schedule_locked(logger.enqueue_locked() ? 0 : partial_batch_delay_ms);
     }
     ReleaseSRWLockExclusive(&logger.lock_);
 }
@@ -217,6 +218,8 @@ bool Logger::write(LogSeverity severity, const char* format, ...) noexcept {
         if (immediate) {
             written = flush_locked();
         } else if (buffered_bytes_ == buffer_.size() && enqueue_locked()) {
+            schedule_locked(0);
+        } else if (severity == LogSeverity::warning) {
             schedule_locked(0);
         } else if (was_empty && completed_ == submitted_) {
             schedule_locked(partial_batch_delay_ms);

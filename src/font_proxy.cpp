@@ -1,12 +1,13 @@
 #include "sfh/font_proxy.h"
+#include "sfh/dynamic_font_atlas.h"
 #include "sfh/hook_control.h"
 #include "sfh/log.h"
+#include "sfh/objc_objects.h"
 
 #include <algorithm>
 #include <array>
 #include <atomic>
 #include <bit>
-#include <limits>
 #include <mutex>
 #include <string_view>
 #include <utility>
@@ -154,12 +155,6 @@ const Glyph* fallback_for(ObjcId proxy) noexcept {
     return state ? &state->missing_glyph : nullptr;
 }
 
-const Glyph* find_missing_glyph(const MasterFont& master) noexcept {
-    uint32_t candidate = (std::numeric_limits<uint32_t>::max)();
-    while (master.index_for(candidate)) --candidate;
-    return master.glyph_for(candidate);
-}
-
 struct MethodSpec {
     const char* name;
     const char* encoding;
@@ -184,7 +179,99 @@ private:
     ObjcClass cls_;
 };
 
+// AP_GLTexture's initializer binds its new texture on the current unit.
+class TextureBindingGuard {
+public:
+    ~TextureBindingGuard() {
+        DynamicFontAtlas::bind_texture_2d(previous_);
+    }
+
+    static constexpr uint32_t target = 0x0DE1; // GL_TEXTURE_2D
+
+private:
+    uint32_t previous_{DynamicFontAtlas::bound_texture_2d()};
+};
+
 }
+
+class DynamicPageTexture {
+public:
+    DynamicPageTexture(const RuntimeApi& api, std::shared_ptr<DynamicFontAtlas> atlas,
+                       uint16_t page, DynamicTextureMethods methods) noexcept
+        : api_(api), atlas_(std::move(atlas)), page_(page), methods_(methods) {}
+
+    ~DynamicPageTexture() {
+        if (const auto texture = texture_.load(std::memory_order_relaxed)) objects_.release(texture);
+    }
+
+    ObjcId for_draw() noexcept {
+        if (const auto texture = texture_.load(std::memory_order_acquire)) {
+            return upload(texture);
+        }
+        if (!DynamicFontAtlas::has_current_context()) return nullptr;
+        try {
+            const std::lock_guard lock{mutex_};
+            if (const auto texture = texture_.load(std::memory_order_relaxed)) {
+                return upload(texture);
+            }
+            context_ = DynamicFontAtlas::current_context();
+            if (!context_) return nullptr;
+            const auto texture = create_texture();
+            if (!texture) return nullptr;
+            // The atlas can finish only part of an upload. Keep the same game
+            // texture and context for retries, including the initial upload.
+            texture_.store(texture, std::memory_order_release);
+            return upload(texture);
+        } catch (...) {
+            return nullptr;
+        }
+    }
+
+private:
+    ObjcId upload(ObjcId texture) const noexcept {
+        return DynamicFontAtlas::current_context() == context_ && atlas_->upload_page(page_, gl_name_) ? texture : nullptr;
+    }
+
+    ObjcId create_texture() {
+        using InitTexture = ObjcId (*)(ObjcId, Selector, ObjcId, uint32_t);
+        using TextureName = uint32_t (*)(ObjcId, Selector);
+        using TextureSize = void (*)(ObjcId, Selector, int, int);
+        ObjcId texture{};
+        {
+            TextureBindingGuard restore_binding;
+            const auto allocated = objects_.alloc(methods_.cls);
+            if (!allocated) return nullptr;
+            const auto init = api_.objc_msg_lookup(allocated, methods_.init);
+            if (!init) {
+                objects_.release(allocated);
+                return nullptr;
+            }
+            texture = typed_imp<InitTexture>(init)(allocated, methods_.init, nullptr,
+                                                  TextureBindingGuard::target);
+        }
+        if (!texture) return nullptr;
+        const auto name = api_.objc_msg_lookup(texture, methods_.name);
+        const auto size = api_.objc_msg_lookup(texture, methods_.size);
+        gl_name_ = name ? typed_imp<TextureName>(name)(texture, methods_.name) : 0;
+        if (!gl_name_ || !size) {
+            objects_.release(texture);
+            return nullptr;
+        }
+        const auto side = atlas_->header().atlas_size;
+        typed_imp<TextureSize>(size)(texture, methods_.size, side, side);
+        return texture;
+    }
+
+    RuntimeApi api_;
+    ObjcObjects objects_{api_};
+    std::shared_ptr<DynamicFontAtlas> atlas_;
+    uint16_t page_;
+    DynamicTextureMethods methods_;
+    std::mutex mutex_;
+    void* context_{};
+    uint32_t gl_name_{};
+    std::atomic<ObjcId> texture_{};
+};
 
 ProxyState::ProxyState(std::shared_ptr<const MasterFont> master_value, const Header& header_value,
                        const Glyph& missing_value, ObjcId texture_value,
@@ -223,25 +310,41 @@ ProxyRegistry::~ProxyRegistry() noexcept {
 
 bool ProxyRegistry::attach(ObjcId proxy, std::shared_ptr<const MasterFont> master,
                            ObjcId texture) noexcept {
-    return attach(proxy, std::move(master), texture, std::nullopt);
+    return master && master->missing_glyph() && attach(proxy, master, texture, master->header(),
+                                                        *master->missing_glyph(), std::nullopt);
+}
+
+bool ProxyRegistry::attach_page(ObjcId proxy, std::shared_ptr<const MasterFont> western,
+                                const Header& header, const Glyph& missing,
+                                std::shared_ptr<DynamicFontAtlas> atlas, uint16_t page,
+                                DynamicTextureMethods methods) noexcept {
+    if (!state_ || !proxy || !western || !atlas) return false;
+    try {
+        auto state = std::make_shared<ProxyState>(std::move(western), header, missing,
+                                                  nullptr, nullptr, nullptr);
+        state->dynamic_texture = std::make_unique<DynamicPageTexture>(api_, std::move(atlas), page, methods);
+        return state_->insert(proxy, state, std::nullopt);
+    } catch (...) {
+        return false;
+    }
 }
 
 bool ProxyRegistry::attach_diagnostic(ObjcId proxy,
                                       std::shared_ptr<const MasterFont> master,
                                       ObjcId texture, ProxyDiagnostic diagnostic) noexcept {
-    return attach(proxy, std::move(master), texture, std::move(diagnostic));
+    return master && master->missing_glyph() && attach(proxy, master, texture, master->header(),
+                                                        *master->missing_glyph(), std::move(diagnostic));
 }
 
 bool ProxyRegistry::attach(ObjcId proxy, std::shared_ptr<const MasterFont> master,
-                           ObjcId texture, std::optional<ProxyDiagnostic> diagnostic) noexcept {
+                           ObjcId texture, const Header& header, const Glyph& missing,
+                           std::optional<ProxyDiagnostic> diagnostic) noexcept {
     if (!state_ || !proxy || !master) return false;
-    const auto* missing = find_missing_glyph(*master);
-    if (!missing) return false;
 
     Selector release_selector{};
     Imp release_imp{};
     try {
-        auto state = std::make_shared<ProxyState>(master, master->header(), *missing,
+        auto state = std::make_shared<ProxyState>(std::move(master), header, missing,
                                                   nullptr, nullptr, nullptr);
         if (texture) {
             if (!api_.sel_registerName || !api_.objc_msg_lookup) return false;
@@ -381,6 +484,9 @@ ObjcClass register_proxy_class(RuntimeBridge&, ProxyRegistry& registry) noexcept
 }
 
 const Header* proxy_header(ObjcId self, Selector) noexcept {
+    if (active_context && active_context->proxy == self && active_context->state) {
+        return &active_context->state->header;
+    }
     const auto* callbacks = callback_state.load(std::memory_order_acquire);
     if (!callbacks) return nullptr;
     const auto found = callbacks->registry->read(self);
@@ -391,12 +497,16 @@ const Header* proxy_header(ObjcId self, Selector) noexcept {
 ObjcId proxy_texture(ObjcId self, Selector) noexcept {
     const auto* callbacks = callback_state.load(std::memory_order_acquire);
     if (!callbacks) return nullptr;
-    const auto found = callbacks->registry->read(self);
-    const auto* state = found.get();
-    if (state && state->diagnostic) {
-        state->texture_calls.fetch_add(1, std::memory_order_relaxed);
+    std::shared_ptr<const ProxyState> dynamic;
+    {
+        const auto found = callbacks->registry->read(self);
+        const auto* state = found.get();
+        if (!state) return nullptr;
+        if (state->diagnostic) state->texture_calls.fetch_add(1, std::memory_order_relaxed);
+        if (!state->dynamic_texture) return state->texture;
+        dynamic = found.entry->second;
     }
-    return state ? state->texture : nullptr;
+    return dynamic->dynamic_texture->for_draw();
 }
 
 const Glyph* proxy_data_for_glyph(ObjcId self, Selector, uint8_t) noexcept {

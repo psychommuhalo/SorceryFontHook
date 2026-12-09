@@ -1,4 +1,5 @@
 #include "sfh/ui_text_hook.h"
+#include "pak_route_hook.h"
 
 #include "sfh/locale.h"
 #include "sfh/native_json.h"
@@ -255,14 +256,24 @@ UiTextHookState::UiTextHookState(const RuntimeApi& api, const std::filesystem::p
                                  bool capture, const LocaleState* locale_state) {
     Dictionary exact;
     Dictionary formats;
-    std::ifstream input(dll_directory / L"localization" / L"ui-strings.json",
-                        std::ios::binary | std::ios::ate);
-    if (const auto length = input.tellg(); length >= 0) {
-        std::string text(static_cast<std::size_t>(length), '\0');
-        input.seekg(0);
+    const auto localization = dll_directory / L"localization";
+    const auto pak = open_locale_pak(localization / L"locale.sfhpak");
+    const auto dictionary = read_locale_pak_metadata(pak, "ui-strings.json");
+    std::string loose_text;
+    std::string_view text;
+    if (!dictionary.bytes.empty()) {
+        text = {reinterpret_cast<const char*>(dictionary.bytes.data()), dictionary.bytes.size()};
+    } else if (!pak) {
+        std::ifstream input(localization / L"ui-strings.json", std::ios::binary | std::ios::ate);
+        if (const auto length = input.tellg(); length > 0) {
+            loose_text.resize(static_cast<std::size_t>(length));
+            input.seekg(0);
+            if (input.read(loose_text.data(), length)) text = loose_text;
+        }
+    }
+    if (!text.empty()) {
         std::wstring error;
-        const auto json = input.read(text.data(), static_cast<std::streamsize>(text.size()))
-            ? native_json::parse_json(text, error) : std::nullopt;
+        const auto json = native_json::parse_json(text, error);
         const auto* schema = json ? json->member("schema") : nullptr;
         if (!schema || schema->kind != native_json::JsonValue::Kind::string ||
             schema->string_value != "sorcery-ui-strings/v1" ||

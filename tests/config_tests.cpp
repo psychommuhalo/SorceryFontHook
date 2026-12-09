@@ -1,5 +1,6 @@
 #include "sfh/config.h"
 #include "sfh/external_resource_store.h"
+#include "sfh/manager_settings.h"
 #include "test_framework.h"
 #include <Windows.h>
 #include <array>
@@ -8,6 +9,7 @@
 #include <condition_variable>
 #include <filesystem>
 #include <fstream>
+#include <iterator>
 #include <mutex>
 #include <string>
 #include <string_view>
@@ -129,6 +131,106 @@ SFH_TEST(config_load_outcomes_are_distinct) {
     SFH_REQUIRE(unreadable.status == sfh::ConfigLoadStatus::invalid);
     SFH_REQUIRE(!unreadable.config.has_value());
     SFH_REQUIRE(CloseHandle(locked_file) != 0);
+}
+
+SFH_TEST(config_vector_font_bindings_round_trip_through_manager) {
+    namespace fs = std::filesystem;
+    using namespace sfh::launcher;
+    TempDirectory temp;
+    const auto hook = temp.path() / L"SorceryFontHook";
+    SFH_REQUIRE(fs::create_directories(hook / L"mods" / L"fonts"));
+    const auto player = hook / L"mods" / L"SorceryFontHook.ini";
+    const auto read_player = [&] {
+        std::ifstream file(player, std::ios::binary);
+        SFH_REQUIRE(file.good());
+        return std::string(std::istreambuf_iterator<char>(file), {});
+    };
+    constexpr std::string_view original_font_settings =
+        "; 保留已有字体配置\n[fonts]\nBaskerville=zh_Baskerville\nJournal=zh_Journal\n";
+    const std::string ini = "\xEF\xBB\xBF"
+        "[general]\nfont_root=mods/fonts\nmax_resource_bytes=67108864\n"
+        "font_scale=1.15\nmap_label_scale=1.5\nfont_rendering=bitmap\n"
+        "[language]\nshow_selector=off\nprofile=zh-CN\nselector_default=zh-CN\n" +
+        std::string(original_font_settings);
+    write_config(hook, ini);
+
+    const auto game_root = temp.path().wstring();
+    ManagerSettings settings;
+    std::wstring error;
+    SFH_REQUIRE(load_manager_settings(game_root, settings, error));
+    auto loaded = sfh::load_config(hook);
+    SFH_REQUIRE(loaded.config.has_value());
+    for (std::size_t index = 0; index < sfh::vector_font_profiles.size(); ++index) {
+        SFH_REQUIRE(settings.vector_font_bindings[index].empty());
+        SFH_REQUIRE(!loaded.config->vector_font_binding_for(sfh::vector_font_profiles[index]));
+    }
+    SFH_REQUIRE(save_manager_settings(game_root, settings, error));
+    SFH_REQUIRE(read_player() == ini);
+
+    settings.vector_font_bindings = {
+        L"system:思源宋体", L"file:C:\\字体\\书=楷.ttc#2", L"Bare Font#3", L"file:fonts/Book.otf",
+        L"system:Helvetica#1", L"Helvetica Bold", L"system:Helvetica Oblique",
+        L"C:\\Fonts\\Journal.ttc#0", L"Shangri La",
+    };
+    SFH_REQUIRE(save_manager_settings(game_root, settings, error));
+    const auto saved = read_player();
+    SFH_REQUIRE(saved.starts_with(ini));
+    SFH_REQUIRE(saved.find("[vector_fonts]\nBaskerville=system:思源宋体\n"
+                          "Baskerville-Bold=file:C:\\字体\\书=楷.ttc#2\n") != saved.npos);
+    ManagerSettings reloaded;
+    SFH_REQUIRE(load_manager_settings(game_root, reloaded, error));
+    SFH_REQUIRE(reloaded.vector_font_bindings == settings.vector_font_bindings);
+    SFH_REQUIRE(reloaded.font_rendering == L"bitmap" && reloaded.map_label_scale == 1.5f);
+
+    auto snippet = format_manager_settings_snippet(settings);
+    ManagerSettings parsed;
+    SFH_REQUIRE(parse_manager_settings_snippet(snippet, parsed, error));
+    SFH_REQUIRE(parsed.vector_font_bindings == settings.vector_font_bindings);
+    SFH_REQUIRE(!parse_manager_settings_snippet(
+        "[vector_fonts]\nBaskerville=\nJournal=file:fonts/bad.ttc#-1\n", parsed, error));
+    SFH_REQUIRE(parsed.vector_font_bindings == settings.vector_font_bindings);
+
+    loaded = sfh::load_config(hook);
+    SFH_REQUIRE(loaded.config.has_value());
+    struct ExpectedBinding { sfh::VectorFontSource source; std::string_view value; std::uint32_t index; };
+    using Source = sfh::VectorFontSource;
+    const std::array<ExpectedBinding, sfh::vector_font_profiles.size()> expected = {{
+        {Source::system, "思源宋体", 0}, {Source::file, "C:\\字体\\书=楷.ttc", 2}, {Source::bare, "Bare Font", 3},
+        {Source::file, "fonts/Book.otf", 0}, {Source::system, "Helvetica", 1}, {Source::bare, "Helvetica Bold", 0},
+        {Source::system, "Helvetica Oblique", 0}, {Source::bare, "C:\\Fonts\\Journal.ttc", 0},
+        {Source::bare, "Shangri La", 0},
+    }};
+    for (std::size_t index = 0; index < expected.size(); ++index) {
+        const auto* binding = loaded.config->vector_font_binding_for(sfh::vector_font_profiles[index]);
+        SFH_REQUIRE(binding && binding->source == expected[index].source);
+        SFH_REQUIRE(binding->value == expected[index].value && binding->face_index == expected[index].index);
+    }
+    SFH_REQUIRE(!loaded.config->vector_font_binding_for("Unknown"));
+
+    reloaded.font_scale = 1.25f;
+    reloaded.vector_font_bindings[0] = L"file:bad.ttc#4294967296";
+    SFH_REQUIRE(!save_manager_settings(game_root, reloaded, error));
+    SFH_REQUIRE(!error.empty() && read_player() == saved);
+
+    reloaded.vector_font_bindings[0].clear();
+    SFH_REQUIRE(save_manager_settings(game_root, reloaded, error));
+    SFH_REQUIRE(read_player().find("Baskerville=\nBaskerville-Bold=") != saved.npos);
+    loaded = sfh::load_config(hook);
+    SFH_REQUIRE(loaded.config && loaded.config->font_scale() == 1.25f);
+    SFH_REQUIRE(!loaded.config->vector_font_binding_for("Baskerville"));
+    SFH_REQUIRE(loaded.config->vector_font_binding_for("Baskerville-Bold"));
+}
+
+SFH_TEST(config_vector_font_bindings_reject_invalid_entries) {
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    for (const auto entry : {"Baskerville=file:#2\n", "Baskerville=system:Book#\n",
+                             "Baskerville=Book#-1\n", "Baskerville=Book#4294967296\n",
+                             "NotAProfile=Book\n", "Journal=\nJournal=Book\n",
+                             "Journal=Book\n[vector_fonts]\nBaskerville=Book\n"}) {
+        write_config(root, std::string(valid_ini) + "[vector_fonts]\n" + entry);
+        SFH_REQUIRE(sfh::load_config(root).status == sfh::ConfigLoadStatus::invalid);
+    }
 }
 
 SFH_TEST(config_absent_mods_directory_is_missing) {

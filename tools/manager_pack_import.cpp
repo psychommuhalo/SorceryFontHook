@@ -6,7 +6,10 @@
 
 #include "sfh/install_transaction.h"
 #include "sfh/native_archive_io.h"
+#include "sfh/native_json.h"
 
+#include <algorithm>
+#include <array>
 #include <cstdint>
 #include <fstream>
 #include <map>
@@ -25,6 +28,7 @@ using namespace installer;
 using PackFiles = std::map<std::string, std::string, std::less<>>;
 
 constexpr std::size_t kMaxFileBytes = 64U * 1024U * 1024U;
+constexpr std::size_t kMaxOverlayBytes = 128U * 1024U * 1024U;
 constexpr std::size_t kMaxTotalImportBytes = 256U * 1024U * 1024U;
 constexpr std::size_t kMaxImportFiles = 2048U;
 constexpr std::size_t kMaxZipBytes = 128U * 1024U * 1024U;
@@ -34,7 +38,7 @@ constexpr auto kLayouts = "localization/runtime-layouts.json";
 constexpr auto kCoverage = "localization/font-coverage.txt";
 constexpr auto kUiStrings = "localization/ui-strings.json";
 constexpr auto kUpdateManifest = "update.manifest.json";
-constexpr auto kInstalledUpdateManifest = "localization/update.manifest.json";
+constexpr auto kInstalledUpdateManifest = locale_update_manifest_path;
 constexpr std::string_view kTextures = "localization/textures/";
 constexpr auto kUpdatePrompt = L"请导入作者发布的权威译文更新包（LocaleUpdate.zip）";
 
@@ -47,6 +51,25 @@ constexpr auto kUpdatePrompt = L"请导入作者发布的权威译文更新包�
            (static_cast<std::uint32_t>(p[1]) << 8) |
            (static_cast<std::uint32_t>(p[2]) << 16) |
            (static_cast<std::uint32_t>(p[3]) << 24);
+}
+
+[[nodiscard]] std::uint32_t ZipCrc32(std::string_view payload) noexcept {
+    static constexpr auto table = [] {
+        std::array<std::uint32_t, 256> values{};
+        for (std::uint32_t index = 0; index < values.size(); ++index) {
+            auto crc = index;
+            for (int bit = 0; bit < 8; ++bit) {
+                crc = (crc >> 1) ^ (0xedb88320u & (0u - (crc & 1u)));
+            }
+            values[index] = crc;
+        }
+        return values;
+    }();
+    std::uint32_t crc = 0xffffffffu;
+    for (const unsigned char byte : payload) {
+        crc = (crc >> 8) ^ table[(crc ^ byte) & 0xffu];
+    }
+    return ~crc;
 }
 
 [[nodiscard]] std::wstring AsciiLower(std::wstring_view text) {
@@ -104,7 +127,8 @@ std::string PackPath(const std::vector<std::wstring>& parts) {
             relative += static_cast<char>(ch);
         }
     }
-    if (relative == kManifest || relative == kLayouts || relative == kCoverage || relative == kUiStrings ||
+    if (relative == locale_overlay_path || relative == kManifest || relative == kLayouts ||
+        relative == kCoverage || relative == kUiStrings ||
         payload || texture) return relative;
     return {};
 }
@@ -196,6 +220,7 @@ bool CollectFromZip(const fs::path& zip_path, const fs::path& game_root, const f
         }
         const std::uint16_t flags = ReadLe16(bytes + pos + 8);
         const std::uint16_t method = ReadLe16(bytes + pos + 10);
+        const std::uint32_t crc = ReadLe32(bytes + pos + 16);
         const std::uint32_t comp_size = ReadLe32(bytes + pos + 20);
         const std::uint32_t uncomp_size = ReadLe32(bytes + pos + 24);
         const std::uint16_t name_len = ReadLe16(bytes + pos + 28);
@@ -225,7 +250,8 @@ bool CollectFromZip(const fs::path& zip_path, const fs::path& game_root, const f
             error = L"不支持加密的 ZIP 压缩包。";
             return false;
         }
-        if (out.size() >= kMaxImportFiles || uncomp_size > kMaxFileBytes ||
+        const auto file_limit = relative == locale_overlay_path ? kMaxOverlayBytes : kMaxFileBytes;
+        if (out.size() >= kMaxImportFiles || uncomp_size > file_limit ||
             total_unpacked + uncomp_size > kMaxTotalImportBytes) {
             error = L"汉化包内文件数量或总大小超出限制。";
             return false;
@@ -267,6 +293,10 @@ bool CollectFromZip(const fs::path& zip_path, const fs::path& game_root, const f
             return false;
         }
 
+        if (relative == locale_overlay_path && ZipCrc32(payload) != crc) {
+            error = L"译文覆盖包的 ZIP CRC32 校验失败。";
+            return false;
+        }
         total_unpacked += payload.size();
         if (!out.emplace(relative, std::move(payload)).second) {
             error = L"更新包内存在重复路径：" + fs::path(relative).wstring();
@@ -302,7 +332,8 @@ bool CollectFromDirectory(const fs::path& dir_path, PackFiles& out, std::wstring
             return false;
         }
         std::string payload;
-        if (!ReadRegularFileBytes(it->path(), kMaxFileBytes, payload, error)) return false;
+        const auto file_limit = relative == locale_overlay_path ? kMaxOverlayBytes : kMaxFileBytes;
+        if (!ReadRegularFileBytes(it->path(), file_limit, payload, error)) return false;
         if (total_bytes + payload.size() > kMaxTotalImportBytes) {
             error = L"导入目录总大小超出限制。";
             return false;
@@ -372,19 +403,57 @@ PackImportResult ImportLocalizationPack(const std::filesystem::path& game_root,
         } else if (fs::is_regular_file(st) && AsciiLower(source_path.extension().wstring()) == L".zip") {
             if (!CollectFromZip(source_path, game_root, zlib_path_override, files, result.error)) return result;
         }
-        if (!files.contains(kManifest)) {
+        const auto overlay = files.find(locale_overlay_path);
+        const bool is_overlay = overlay != files.end();
+        const auto receipt = files.find(kUpdateManifest);
+        if (is_overlay && std::ranges::any_of(files, [](const auto& file) {
+                return file.first != locale_overlay_path && file.first != kUpdateManifest &&
+                    !file.first.starts_with(kTextures);
+            })) {
+            result.error = L"单文件更新包只能包含译文覆盖包、更新清单和界面贴图。";
+            return result;
+        }
+        if (!is_overlay && fs::exists(game_root / L"SorceryFontHook" / fs::path(locale_overlay_path))) {
+            result.error = L"当前安装使用单文件译文，请导入新版译文更新包。";
+            return result;
+        }
+        if (!is_overlay && !files.contains(kManifest)) {
             result.error = kUpdatePrompt;
             return result;
         }
-        if (!files.contains(kLayouts)) {
+        if (!is_overlay && !files.contains(kLayouts)) {
             result.error = L"权威译文更新包缺少 localization/runtime-layouts.json。";
             return result;
         }
 
-        const auto loaded = parse_install_manifest(files.at(kManifest));
-        if (!loaded.ok) {
+        ManifestResult loaded;
+        if (!is_overlay) loaded = parse_install_manifest(files.at(kManifest));
+        if (!is_overlay && !loaded.ok) {
             result.error = L"权威译文更新包的安装清单有误：" + loaded.error;
             return result;
+        }
+        if (is_overlay) {
+            ZlibApi zlib;
+            const auto zlib_path = zlib_path_override.empty() ? game_root / L"zlib1.dll" : zlib_path_override;
+            if (!zlib.load(zlib_path, false, result.error) ||
+                !validate_locale_overlay(overlay->second, zlib, result.error)) return result;
+            if (receipt != files.end()) {
+                const auto& text = receipt->second;
+                const auto json = text.size() <= 256u * 1024 ? native_json::parse_json(text, result.error) : std::nullopt;
+                std::string version;
+                if (!json || !native_json::string_member(*json, "version", version, result.error) || version.empty()) {
+                    result.error = L"单文件更新包的 update.manifest.json 缺少有效版本。";
+                    return result;
+                }
+                const auto* fingerprint = json->member("paratranz_fingerprint");
+                Sha256 digest{};
+                using Kind = native_json::JsonValue::Kind;
+                if (fingerprint && fingerprint->kind != Kind::null_value &&
+                    (fingerprint->kind != Kind::string || !parse_hex_digest(fingerprint->string_value, digest))) {
+                    result.error = L"单文件更新包的更新指纹无效。";
+                    return result;
+                }
+            }
         }
 
         const auto prefix = game_root / (L".sfh-import-" + std::to_wstring(GetCurrentProcessId()) + L"-" +
@@ -424,7 +493,6 @@ PackImportResult ImportLocalizationPack(const std::filesystem::path& game_root,
             }
             if (!stage(target, content, hash)) return result;
         }
-
         std::vector<std::wstring> imported_paths;
         imported_paths.reserve(staged.artifacts.size());
         for (const auto& artifact : staged.artifacts) {
@@ -432,7 +500,9 @@ PackImportResult ImportLocalizationPack(const std::filesystem::path& game_root,
             imported_paths.emplace_back(artifact.relative_path.begin(), artifact.relative_path.end());
         }
         const auto root = game_root.wstring();
-        const auto committed = commit_installation_generation(root, staged.artifacts);
+        const auto committed = is_overlay
+            ? publish_locale_overlay(root, staged.artifacts)
+            : commit_installation_generation(root, staged.artifacts);
         if (!committed.ok) {
             const auto recovered = recover_installation_generation(root);
             staged.keep_artifacts = !recovered.ok;

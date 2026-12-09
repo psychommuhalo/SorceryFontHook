@@ -72,12 +72,24 @@ void AppendLe32(std::string& buf, std::uint32_t v) {
     buf.push_back(static_cast<char>((v >> 24) & 0xFFu));
 }
 
+std::uint32_t FixtureZipCrc32(std::string_view content) {
+    std::uint32_t crc = 0xffffffffu;
+    for (const unsigned char byte : content) {
+        crc ^= byte;
+        for (int bit = 0; bit < 8; ++bit) {
+            crc = (crc & 1u) ? (crc >> 1) ^ 0xedb88320u : crc >> 1;
+        }
+    }
+    return ~crc;
+}
+
 }  // namespace
 
 std::string make_locale_update_zip(const std::vector<std::pair<std::string, std::string>>& files, bool deflate) {
     std::string body;
     std::string cd;
     for (const auto& [name, content] : files) {
+        const auto crc = FixtureZipCrc32(content);
         std::string packed;
         if (deflate) {
             SFH_REQUIRE(content.size() <= 0xffff);
@@ -94,7 +106,7 @@ std::string make_locale_update_zip(const std::vector<std::pair<std::string, std:
         AppendLe16(body, deflate ? 8 : 0);
         AppendLe16(body, 0);
         AppendLe16(body, 0);
-        AppendLe32(body, 0);        // CRC unused by stored path
+        AppendLe32(body, crc);
         AppendLe32(body, static_cast<std::uint32_t>(packed.size()));
         AppendLe32(body, static_cast<std::uint32_t>(content.size()));
         AppendLe16(body, static_cast<std::uint16_t>(name.size()));
@@ -109,7 +121,7 @@ std::string make_locale_update_zip(const std::vector<std::pair<std::string, std:
         AppendLe16(cd, deflate ? 8 : 0);
         AppendLe16(cd, 0);
         AppendLe16(cd, 0);
-        AppendLe32(cd, 0);
+        AppendLe32(cd, crc);
         AppendLe32(cd, static_cast<std::uint32_t>(packed.size()));
         AppendLe32(cd, static_cast<std::uint32_t>(content.size()));
         AppendLe16(cd, static_cast<std::uint16_t>(name.size()));
