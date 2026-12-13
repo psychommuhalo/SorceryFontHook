@@ -124,15 +124,27 @@ ObjcId dynamic_sentence_hook(ObjcId self, Selector command, ObjcId value) noexce
 
 struct DynamicSentenceHookState::State {
     State(const RuntimeApi& api_value, std::shared_ptr<const RuntimeLayouts> layouts_value,
-          bool static_zh_value, Logger* logger_value) noexcept
+          bool static_zh_value, Logger* logger_value, const LocaleState* locale_value,
+          bool cleanup_enabled, PunctuationRules rules)
         : api(api_value), layouts(std::move(layouts_value)), static_zh(static_zh_value),
-          logger(logger_value) {}
+          logger(logger_value), locale(locale_value) {
+        if (cleanup_enabled) {
+            if (rules.replacements.empty()) rules = compiled_punctuation_rules();
+            punctuation.emplace(std::move(rules));
+        }
+    }
+
+    bool is_zh() const noexcept {
+        return locale ? locale->mode() == LocaleMode::zh : static_zh;
+    }
 
     RuntimeApi api;
     ObjcObjects objects{api, ObjcObjects::Lookup::cached};
     std::shared_ptr<const RuntimeLayouts> layouts;
     bool static_zh{};
     Logger* logger{};
+    const LocaleState* locale{};
+    std::optional<CompiledPunctuationRules> punctuation;
     ObjcMethod method{};
     ObjcMethod path_method{};
     ObjcClass content_class{};
@@ -270,6 +282,7 @@ bool compose_frame(DynamicSentenceHookState::State& state, const Frame& frame,
 
 ObjcId finalize_root(DynamicSentenceHookState::State& state, ObjcId self,
                      ObjcId original_result, const std::string& effective) noexcept {
+    if (!state.is_zh()) return original_result;
     const auto* original_text = state.objects.utf8_string(original_result);
     if (!original_text || !utf8::valid_utf8(original_text)) {
         log_failure(state, FailureReason::invalid_utf8);
@@ -289,12 +302,17 @@ ObjcId finalize_root(DynamicSentenceHookState::State& state, ObjcId self,
             return original_result;
         }
         FinalizingGuard guard;
-        const auto tidied = typed_imp<TidyFn>(tidy_implementation)(
+        auto tidied = typed_imp<TidyFn>(tidy_implementation)(
             self, state.tidy_selector, temporary);
         const auto* tidied_text = tidied ? objects.utf8_string(tidied) : nullptr;
         if (!tidied_text || !utf8::valid_utf8(tidied_text)) {
             log_failure(state, FailureReason::tidy);
             return original_result;
+        }
+        std::string cleaned;
+        if (state.punctuation && state.punctuation->repair(tidied_text, cleaned, true)) {
+            if (const auto replacement = objects.string_with_utf8(cleaned.c_str()))
+                tidied = replacement;
         }
 
         if (objects.set_string(original_result, tidied)) return original_result;
@@ -332,7 +350,7 @@ ObjcId dynamic_sentence_hook(ObjcId self, Selector command, ObjcId value) noexce
         }
         return original_result;
     };
-    if (!call.extension_enabled() || !state->static_zh || finalizing_root) {
+    if (!call.extension_enabled() || !state->is_zh() || finalizing_root) {
         return call_original_once();
     }
 
@@ -446,10 +464,12 @@ ObjcId dynamic_sentence_hook(ObjcId self, Selector command, ObjcId value) noexce
 
 DynamicSentenceHookState::DynamicSentenceHookState(
     const RuntimeApi& api, std::shared_ptr<const RuntimeLayouts> layouts,
-    bool static_zh, Logger* logger) noexcept {
+    bool static_zh, Logger* logger, const LocaleState* locale, bool cleanup_enabled,
+    PunctuationRules rules) noexcept {
     try {
-        if (static_zh && layouts && layouts->layout_count() != 0) {
-            state_ = std::make_shared<State>(api, std::move(layouts), true, logger);
+        if ((static_zh || locale) && layouts && layouts->layout_count() != 0) {
+            state_ = std::make_shared<State>(api, std::move(layouts), static_zh, logger, locale,
+                                             cleanup_enabled, std::move(rules));
             if (logger) logger->write(LogSeverity::info,
                                       "dynamic sentence layouts loaded count=%u",
                                       static_cast<unsigned>(state_->layouts->layout_count()));

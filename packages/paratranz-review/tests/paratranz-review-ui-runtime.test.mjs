@@ -10,6 +10,7 @@ const panelSource = fs.readFileSync(new URL('../userscript/50-ui-panel.js', impo
 const coreSource = fs.readFileSync(new URL('../userscript/15-core.js', import.meta.url), 'utf8');
 const require = createRequire(import.meta.url);
 const flow = require('../userscript/40-flow.js');
+const routes = require('../userscript/25-routes.js');
 const layout = require('../userscript/46-layout.js');
 const sentences = require('../userscript/30-sentences.js');
 const settingsSource = fs.readFileSync(new URL('../userscript/52-ui-settings.js', import.meta.url), 'utf8');
@@ -26,7 +27,8 @@ function loadPanel(window = {}) {
   return window.SorceryParaTranz.ui;
 }
 
-function panelHarness({ getRows, settings, document = new AssignmentDocument(), initialFile = 17, popout } = {}) {
+function panelHarness({ getRows, settings, document = new AssignmentDocument(), initialFile = 17, popout,
+  getFiles, completeView = sentences.completeSentenceView } = {}) {
   const createElement = document.createElement.bind(document);
   document.createElement = tag => {
     const element = createElement(tag);
@@ -52,7 +54,7 @@ function panelHarness({ getRows, settings, document = new AssignmentDocument(), 
   const fetches = [];
   const fullBuilds = [];
   const deps = {
-    api: { async fileStrings(id, options) { fetches.push([String(id), Boolean(options?.force)]); return getRows(id, options); } },
+    api: { files: getFiles, async fileStrings(id, options) { fetches.push([String(id), Boolean(options?.force)]); return getRows(id, options); } },
     site: {
       currentFileId: location => Number(new URL(location.href).searchParams.get('file')),
       mountPanel(options) { tab = options; return { tab: host, destroy() {} }; },
@@ -60,12 +62,12 @@ function panelHarness({ getRows, settings, document = new AssignmentDocument(), 
     },
     sentences: { ...sentences,
       buildFastIndex(rows) { indexBuilds += 1; return sentences.buildFastIndex(rows); },
-      completeSentenceView(sentence) { completeViews += 1; return sentences.completeSentenceView(sentence); },
+      completeSentenceView(sentence) { completeViews += 1; return completeView(sentence); },
       patchRowTranslation(index, row, translation) { patches.push([row.id, translation]); return sentences.patchRowTranslation(index, row, translation); },
       rebuildFile() { fullBuilds.push('sync'); return []; },
       async rebuildFileAsync() { fullBuilds.push('async'); return []; },
     },
-    flow, layout, popout,
+    flow, layout, popout, routes: getFiles ? routes : undefined,
   };
   const panel = ui.createUI({ document, window, host, deps, settings, deferMount: true });
   const field = name => host.querySelector(`[data-field="${name}"]`);
@@ -415,6 +417,41 @@ test('panel builds one fast index, preserves the sentence and flow on slot switc
   assert.equal(harness.indexBuilds, 1);
   assert.deepEqual(fetches, [['17', false]]);
   assert.deepEqual(fullBuilds, []);
+});
+
+test('single-file ParaTranz responses show and highlight the active owned translation', async t => {
+  const cases = [
+    ['Sorcery1/Sorcery1_Localization.csv.json', 'L4_1_then_0', true],
+    ['Sorcery1/FightScenes/assassin_extract.csv.json', 'Sorcery1.assassin.situationContent.opening.plays.playerLines.defend.0.0.1.then', false],
+    ['Sorcery1/FightScenes/elvin_extract.csv.json', 'Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.1.then', true],
+  ];
+  for (const [path, key, knownPath] of cases) await t.test(path, async t => {
+    const source = JSON.parse(fs.readFileSync(new URL(`../../../utf8/模版句/${path}`, import.meta.url), 'utf8'));
+    const leaf = source.find(row => row.key === key);
+    const owner = leaf.context.match(/所属模板：[^\n]+::([^\n]+)/)[1].trim();
+    const rows = source.filter(row => row.key === owner || row.context?.includes(`::${owner}`))
+      .map((row, index) => ({ ...row, id: 100 + index }));
+    const harness = panelHarness({ getRows: async () => rows,
+      getFiles: async () => knownPath ? [{ id: 17, path: path.toLowerCase() }] : [],
+      settings: { flowLanguage: 'bilingual' },
+      completeView(sentence) {
+        const view = sentences.completeSentenceView(sentence);
+        return { ...view, chinese: `  ${view.chinese}\n` };
+      },
+    });
+    const { panel, field } = harness;
+    t.after(() => panel.destroy());
+    harness.show();
+    harness.select({ ...rows.find(row => row.key === key), ...(knownPath ? { relative_path: path } : {}) });
+    await harness.tick();
+    assert.equal(panel.activeSentence.row.key, owner);
+    assert.equal(panel.resolvedRow.logicalRoute, knownPath ? path.toLowerCase() : '');
+    assert.equal(String(panel.resolvedRow.__fileId), '17');
+    assert.equal(panel.resolvedRow.__rowIndex, rows.findIndex(row => row.key === key));
+    assert.equal(field('translation').textContent, `  ${panel.activeSentence.chineseComplete}\n`);
+    assert.deepEqual(field('translation').querySelectorAll('.is-current-entry').map(mark => mark.textContent), [leaf.translation]);
+    assert.ok(field('flow').querySelectorAll('.pt-flow-node.is-current-entry').length > 0);
+  });
 });
 
 test('panel docks both flow groups between the header and scrolling body', async t => {

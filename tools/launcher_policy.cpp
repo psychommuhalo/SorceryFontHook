@@ -78,7 +78,7 @@ namespace sfh::launcher {
         return {true, DefaultStartupLanguageConfig(), {}};
     }
     return {false, DefaultStartupLanguageConfig(),
-            L"无法读取启动语言配置 startup-language.ini。游戏未启动，也未修改 OBB。错误=" +
+            L"无法读取 SorceryFontHook.ini 中的启动语言配置。Windows 错误码 " +
                 std::to_wstring(error)};
 }
 

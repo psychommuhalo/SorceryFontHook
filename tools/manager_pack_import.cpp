@@ -8,7 +8,6 @@
 #include "sfh/native_archive_io.h"
 #include "sfh/native_json.h"
 
-#include <algorithm>
 #include <array>
 #include <cstdint>
 #include <fstream>
@@ -33,10 +32,6 @@ constexpr std::size_t kMaxTotalImportBytes = 256U * 1024U * 1024U;
 constexpr std::size_t kMaxImportFiles = 2048U;
 constexpr std::size_t kMaxZipBytes = 128U * 1024U * 1024U;
 
-constexpr auto kManifest = "localization/install.manifest";
-constexpr auto kLayouts = "localization/runtime-layouts.json";
-constexpr auto kCoverage = "localization/font-coverage.txt";
-constexpr auto kUiStrings = "localization/ui-strings.json";
 constexpr auto kUpdateManifest = "update.manifest.json";
 constexpr auto kInstalledUpdateManifest = locale_update_manifest_path;
 constexpr std::string_view kTextures = "localization/textures/";
@@ -115,10 +110,9 @@ constexpr auto kUpdatePrompt = L"请导入作者发布的权威译文更新包�
 std::string PackPath(const std::vector<std::wstring>& parts) {
     if (parts.size() == 1 && parts.front() == L"update.manifest.json") return kUpdateManifest;
     if (parts.front() != L"localization") return {};
-    const bool payload = parts.size() > 2 && parts[1] == L"payload";
     const bool texture = parts.size() == 3 && parts[1] == L"textures" &&
         (parts.back().ends_with(L".png") || parts.back().ends_with(L".ktx"));
-    if (parts.size() != 2 && !payload && !texture) return {};
+    if (parts.size() != 2 && !texture) return {};
     std::string relative;
     for (const auto& part : parts) {
         if (!relative.empty()) relative += '/';
@@ -127,9 +121,7 @@ std::string PackPath(const std::vector<std::wstring>& parts) {
             relative += static_cast<char>(ch);
         }
     }
-    if (relative == locale_overlay_path || relative == kManifest || relative == kLayouts ||
-        relative == kCoverage || relative == kUiStrings ||
-        payload || texture) return relative;
+    if (relative == locale_overlay_path || texture) return relative;
     return {};
 }
 
@@ -404,57 +396,34 @@ PackImportResult ImportLocalizationPack(const std::filesystem::path& game_root,
             if (!CollectFromZip(source_path, game_root, zlib_path_override, files, result.error)) return result;
         }
         const auto overlay = files.find(locale_overlay_path);
-        const bool is_overlay = overlay != files.end();
-        const auto receipt = files.find(kUpdateManifest);
-        if (is_overlay && std::ranges::any_of(files, [](const auto& file) {
-                return file.first != locale_overlay_path && file.first != kUpdateManifest &&
-                    !file.first.starts_with(kTextures);
-            })) {
-            result.error = L"单文件更新包只能包含译文覆盖包、更新清单和界面贴图。";
-            return result;
-        }
-        if (!is_overlay && fs::exists(game_root / L"SorceryFontHook" / fs::path(locale_overlay_path))) {
-            result.error = L"当前安装使用单文件译文，请导入新版译文更新包。";
-            return result;
-        }
-        if (!is_overlay && !files.contains(kManifest)) {
+        if (overlay == files.end()) {
             result.error = kUpdatePrompt;
             return result;
         }
-        if (!is_overlay && !files.contains(kLayouts)) {
-            result.error = L"权威译文更新包缺少 localization/runtime-layouts.json。";
+        const auto receipt = files.find(kUpdateManifest);
+        if (receipt == files.end()) {
+            result.error = L"译文更新包缺少 update.manifest.json。";
             return result;
         }
-
-        ManifestResult loaded;
-        if (!is_overlay) loaded = parse_install_manifest(files.at(kManifest));
-        if (!is_overlay && !loaded.ok) {
-            result.error = L"权威译文更新包的安装清单有误：" + loaded.error;
+        const auto& text = receipt->second;
+        const auto json = text.size() <= 256u * 1024 ? native_json::parse_json(text, result.error) : std::nullopt;
+        std::string version;
+        if (!json || !native_json::string_member(*json, "version", version, result.error) || version.empty()) {
+            result.error = L"译文更新包的 update.manifest.json 缺少有效版本。";
             return result;
         }
-        if (is_overlay) {
-            ZlibApi zlib;
-            const auto zlib_path = zlib_path_override.empty() ? game_root / L"zlib1.dll" : zlib_path_override;
-            if (!zlib.load(zlib_path, false, result.error) ||
-                !validate_locale_overlay(overlay->second, zlib, result.error)) return result;
-            if (receipt != files.end()) {
-                const auto& text = receipt->second;
-                const auto json = text.size() <= 256u * 1024 ? native_json::parse_json(text, result.error) : std::nullopt;
-                std::string version;
-                if (!json || !native_json::string_member(*json, "version", version, result.error) || version.empty()) {
-                    result.error = L"单文件更新包的 update.manifest.json 缺少有效版本。";
-                    return result;
-                }
-                const auto* fingerprint = json->member("paratranz_fingerprint");
-                Sha256 digest{};
-                using Kind = native_json::JsonValue::Kind;
-                if (fingerprint && fingerprint->kind != Kind::null_value &&
-                    (fingerprint->kind != Kind::string || !parse_hex_digest(fingerprint->string_value, digest))) {
-                    result.error = L"单文件更新包的更新指纹无效。";
-                    return result;
-                }
-            }
+        const auto* fingerprint = json->member("paratranz_fingerprint");
+        Sha256 digest{};
+        using Kind = native_json::JsonValue::Kind;
+        if (fingerprint && fingerprint->kind != Kind::null_value &&
+            (fingerprint->kind != Kind::string || !parse_hex_digest(fingerprint->string_value, digest))) {
+            result.error = L"译文更新包的更新指纹无效。";
+            return result;
         }
+        ZlibApi zlib;
+        const auto zlib_path = zlib_path_override.empty() ? game_root / L"zlib1.dll" : zlib_path_override;
+        if (!zlib.load(zlib_path, false, result.error) ||
+            !validate_locale_overlay(overlay->second, zlib, result.error)) return result;
 
         const auto prefix = game_root / (L".sfh-import-" + std::to_wstring(GetCurrentProcessId()) + L"-" +
             std::to_wstring(GetCurrentThreadId()) + L"-" + std::to_wstring(GetTickCount64()));
@@ -468,21 +437,7 @@ PackImportResult ImportLocalizationPack(const std::filesystem::path& game_root,
             staged.artifacts.push_back(std::move(artifact));
             return true;
         };
-        for (const auto& obb : loaded.manifest.obbs) {
-            for (const auto& replacement : obb.replacements) {
-                const auto& payload = replacement.payload;
-                const auto found = files.find(payload.relative_path);
-                if (!payload.relative_path.starts_with("localization/payload/") || found == files.end() ||
-                    found->second.size() != payload.size) {
-                    result.error = L"更新包缺少清单所列的完整数据：" + fs::path(payload.relative_path).wstring();
-                    return result;
-                }
-                if (!stage(found->first, found->second, payload.hash)) return result;
-            }
-        }
-        const auto payload_count = staged.artifacts.size();
         for (const auto& [relative, content] : files) {
-            if (relative.starts_with("localization/payload/")) continue;
             auto target = relative;
             if (relative == kUpdateManifest) target = kInstalledUpdateManifest;
             else if (relative.starts_with(kTextures)) target = "mods/textures/zh/" + relative.substr(kTextures.size());
@@ -500,9 +455,7 @@ PackImportResult ImportLocalizationPack(const std::filesystem::path& game_root,
             imported_paths.emplace_back(artifact.relative_path.begin(), artifact.relative_path.end());
         }
         const auto root = game_root.wstring();
-        const auto committed = is_overlay
-            ? publish_locale_overlay(root, staged.artifacts)
-            : commit_installation_generation(root, staged.artifacts);
+        const auto committed = publish_locale_overlay(root, staged.artifacts);
         if (!committed.ok) {
             const auto recovered = recover_installation_generation(root);
             staged.keep_artifacts = !recovered.ok;
@@ -512,7 +465,6 @@ PackImportResult ImportLocalizationPack(const std::filesystem::path& game_root,
         }
         result.ok = true;
         result.files_imported = imported_paths.size();
-        result.routes_updated = payload_count;
         result.imported_relative_paths = std::move(imported_paths);
     } catch (const std::exception&) {
         result.error = L"无法读取或写入权威译文更新包。";

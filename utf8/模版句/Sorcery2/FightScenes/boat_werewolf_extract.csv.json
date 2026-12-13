@@ -2805,5 +2805,797 @@
     "translation": "⟦TheWerewolfStopsTo:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦TheWerewolfStopsTo:01⟧ = {The Werewolf stops, to bare its teeth, dripping with drool and blood.|[The monster's] {hind legs|front paws} {stiffen|tense}, {preparing|making ready} to {pounce|spring|leap|attack}.}"
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1",
+    "original": " whines at his injuries.",
+    "translation": "因伤痛而发出呜咽声。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.3",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.strong.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.weak.0.0.1",
+    "original": " twists and barks at you.",
+    "translation": "扭过身躯，冲着你狂吠。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.damageCaused.plays.monsterLines.weak.1.0.1",
+    "original": " is limping heavily.",
+    "translation": "跛得厉害。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.0.1",
+    "original": " eyes gleam with madness. It is hungry for your flesh, and your very soul",
+    "translation": "的双眼闪烁着疯狂的光芒。它极度渴望着你的血肉，乃至你的灵魂",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.1.1",
+    "original": " licks ",
+    "translation": "舔舐着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.1.3",
+    "original": " and smiles",
+    "translation": "，露出狞笑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.2.1",
+    "original": " makes a deep growling noise, laughing",
+    "translation": "发出一声低沉的咆哮，听起来像是在笑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.formatStrings.1.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.0.1",
+    "original": " springs, knocking you back with its heavy weight.",
+    "translation": "猛扑过来，用它那沉重的身躯将你撞飞。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.3",
+    "original": " at you and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3",
+    "original": " you with ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.0",
+    "original": "cutting flesh from your ",
+    "translation": "生生挖下一块肉来，从你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2",
+    "original": " is ",
+    "translation": "正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.0",
+    "original": ", and you are knocked ",
+    "translation": "，你被撞得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.0",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.else.0",
+    "original": "It sinks ",
+    "translation": "它将那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.1.else.4",
+    "original": " into your ",
+    "translation": "深深嵌入你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0",
+    "original": "But ",
+    "translation": "然而",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2",
+    "original": " is ",
+    "translation": "已",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4",
+    "original": ", and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8",
+    "original": " aside ",
+    "translation": "将你甩到一旁",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.1.0",
+    "original": "You are pushed back into the crowd of mutating bodies as you swing out, hoping by luck to pierce ",
+    "translation": "你挥剑时被逼退到了正在变异的尸体堆中，只能祈祷这一剑能侥幸刺穿",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.1.2",
+    "original": " armour.",
+    "translation": "的铠甲。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.3.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.3.2",
+    "original": " forward, ",
+    "translation": "上前，嘴里",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.3.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0.0",
+    "original": "Setting your stance, you stab forward, hoping to pierce ",
+    "translation": "你稳住下盘，挺剑前刺，试图直接贯穿",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0.2",
+    "original": " very skull.",
+    "translation": "的头骨。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1",
+    "original": " crouches ",
+    "translation": "趴低身躯",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0.1",
+    "original": " its armour and ",
+    "translation": "盔甲之下，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3",
+    "original": " and ",
+    "translation": "，随后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.5",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.7",
+    "original": " to ",
+    "translation": "着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0.0",
+    "original": "drops to a crouch ",
+    "translation": "伏下身子",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.formatStrings.0.0.0.1",
+    "original": " turns twice in front of you, armour flashing, teeth dripping poison. ",
+    "translation": "在你面前转了两圈，身上的甲胄寒光闪烁，森森利齿间滴落着毒液。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.defend.0.0.0.then.0",
+    "original": "But ",
+    "translation": "然而",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.defend.0.0.0.then.2",
+    "original": " circles around you cautiously",
+    "translation": "小心翼翼地在你周围盘旋",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.defend.0.0.1.then.1",
+    "original": " paces away quickly",
+    "translation": "迅速拉开距离，在不远处徘徊",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.defend.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.dodge.0.0.1",
+    "original": " nips around you",
+    "translation": "在你身侧不断试探",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.dodge.0.0.3.then.0",
+    "original": ", drawing ",
+    "translation": "，却仍被它咬出",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.dodge.0.0.3.then.2",
+    "original": " blood",
+    "translation": "血口",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.strong.0.0.1",
+    "original": " rushes you",
+    "translation": "向你猛冲而来",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.strong.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.strong.0.0.5.then.0",
+    "original": "You scramble back as fast as possible",
+    "translation": "你拼尽全力连滚带爬地后退",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.weak.0.0.4.else.0.else.0",
+    "original": ", and you struggle to parry",
+    "translation": "，你只能苦苦招架",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.playerLines.defend.0.0.0",
+    "original": "You raise your ",
+    "translation": "你举起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.playerLines.defend.0.0.2",
+    "original": " to defend yourself, ",
+    "translation": "护住自己，预判着怪物的扑击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.opening.plays.playerLines.defend.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.else.0.sequence.0.0",
+    "original": ", but you react fast, dropping ",
+    "translation": "，但你反应神速，迅速",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.else.0.sequence.1.0",
+    "original": ". You fling your ",
+    "translation": "。你猛地举起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.else.0.sequence.1.2",
+    "original": " up and knock it away",
+    "translation": "将它击退",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.1.0",
+    "original": "You crouch low",
+    "translation": "你压低身姿",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.0",
+    "original": "You stay ",
+    "translation": "你保持着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.2",
+    "original": ", and ",
+    "translation": "的姿态，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.0",
+    "original": "You are ",
+    "translation": "你虽然",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.2",
+    "original": " but still ",
+    "translation": "，却依然",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.else.1",
+    "original": ", you ",
+    "translation": "，你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.else.2.cycle.1.0",
+    "original": "bring your ",
+    "translation": "迅速举起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.0.else.2.cycle.1.2",
+    "original": " around to defend yourself.",
+    "translation": "自卫。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3",
+    "original": " you, ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.0.0",
+    "original": "at the air ",
+    "translation": "对着空气乱咬",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.3",
+    "original": " for your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.1",
+    "original": " crouches low, then all at once, springs across the heads of the other prisoners, coming for your throat. You fall back, raising ",
+    "translation": "伏低身子，随后猛然暴起，越过其他囚犯的头顶，直取你的咽喉。你踉跄后退，在怪物扑下的瞬间迅速举起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.3",
+    "original": " as the creature comes down. The wolf lands on the blade, screaming.",
+    "translation": "。这头恶狼直直撞在了利刃上，发出凄厉的惨叫。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": "The ",
+    "translation": "这记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.2",
+    "original": " hits ",
+    "translation": "击中了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.4",
+    "original": " armour, and slides away. ",
+    "translation": "的铠甲，却直接滑了开去。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.0",
+    "original": "But your ",
+    "translation": "但你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.2",
+    "original": " cannot penetrate ",
+    "translation": "根本无法刺穿",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.4",
+    "original": " armour.",
+    "translation": "的铠甲。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.2",
+    "original": " is hunched low, and your ",
+    "translation": "身子压得很低，导致你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.4",
+    "original": " cannot ",
+    "translation": "够不着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3",
+    "original": " back, ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.3",
+    "original": " with ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.3",
+    "original": " and ",
+    "translation": "，随后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.2",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.0.0",
+    "original": "Not wanting to leave yourself open, you try a ",
+    "translation": "为了不露破绽，你使出一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.0.2",
+    "original": " stinging strike.",
+    "translation": "刺击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.0",
+    "original": "You lash out quickly",
+    "translation": "你迅速发起猛攻",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.1.then.0",
+    "original": " with your ",
+    "translation": "，挥舞着手中那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.1.then.2",
+    "original": " blade",
+    "translation": "利刃",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": "You put all your ",
+    "translation": "你将所有的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.2",
+    "original": " into a ",
+    "translation": "倾注于",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.4",
+    "original": " of your ",
+    "translation": "出的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.7",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.0",
+    "original": "The ",
+    "translation": "这一",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.12",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.13.else.0",
+    "original": ", and the ",
+    "translation": "，这道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.13.else.6",
+    "original": "deep.",
+    "translation": "—深可见骨。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.2",
+    "original": " your ",
+    "translation": "你那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0.1",
+    "original": "sword",
+    "translation": "长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.boat_werewolf.situationContent.playerLeads.plays.playerLines.weak.0.0.6",
+    "original": " for ",
+    "translation": "，发动了",
+    "stage": 3
   }
 ]

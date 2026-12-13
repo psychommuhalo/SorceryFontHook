@@ -1,27 +1,20 @@
 from __future__ import annotations
 
-from .story_io import Change, join_story, split_story
-
 import copy
-import hashlib
 import json
 import os
-import shutil
 import struct
-import tempfile
 import zlib
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import AbstractSet, Any, Iterable, Mapping
 
 from .primitives import _pointer_tokens, child_pointer
+from .story_io import Change
 from .core import (
     ImportValidationError,
     TranslationRow,
-    TranslationSnapshot,
     _DocumentSpec,
-    _container_record,
-    _document_entry_names,
     _document_for,
     _html_blocks,
     _indexed_stitch_names,
@@ -30,10 +23,8 @@ from .core import (
     _parse_json_bytes,
     _read_source_document,
     _resolve_row,
-    _snapshot_digest,
     canonical_pointer,
     effective_text_stage,
-    load_translation_rows,
     resolve_pointer,
 )
 
@@ -389,23 +380,9 @@ def _align(file, multiple: int = 16) -> None:
         file.write(b"\0" * padding)
 
 
-def _packed_data(path: Path, compressed: bool, *, preserve_json_bytes: bool) -> tuple[bytes, int]:
-    data = path.read_bytes()
-    if not preserve_json_bytes and path.suffix.lower() == ".json":
-        data = json.dumps(
-            json.loads(data.decode("utf-8")), ensure_ascii=False, separators=(",", ":")
-        ).encode("utf-8")
-    original_size = len(data)
-    if compressed:
-        encoded = zlib.compress(data, zlib.Z_BEST_COMPRESSION)
-        if len(encoded) != original_size:
-            return encoded, original_size
-    return data, original_size
+def pack_obb(tree: Path, metadata: dict[str, Any], output: Path) -> None:
+    """Write a synthetic archive for format and packaging tests."""
 
-
-def pack_obb(
-    tree: Path, metadata: dict[str, Any], output: Path, *, preserve_json_names: AbstractSet[str] = frozenset(),
-) -> None:
     records = []
     seen = set()
     for item in metadata.get("extracted_files", []):
@@ -417,14 +394,15 @@ def pack_obb(
         source = _safe_tree_path(tree, safe_name)
         if not source.is_file():
             raise ValueError(f"missing input file: {safe_name}")
-        data, original_size = _packed_data(
-            source, bool(item.get("is_compressed")), preserve_json_bytes=original_name in preserve_json_names,
-        )
+        original = source.read_bytes()
+        data = zlib.compress(original) if item.get("is_compressed") else original
+        if len(data) == len(original):
+            data = original
         records.append({
             "name": original_name,
             "name_bytes": original_name.encode("utf-8"),
             "data": data,
-            "original_size": original_size,
+            "original_size": len(original),
         })
 
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -478,10 +456,6 @@ def _parse_obb_index(header, size, read_at) -> tuple[ObbIndexEntry, ...]:
     return tuple(entries)
 
 
-def _read_obb_index(data: bytes) -> tuple[ObbIndexEntry, ...]:
-    return _parse_obb_index(data[:16], len(data), lambda offset, count: data[offset:offset + count])
-
-
 def read_obb_index(path: Path) -> tuple[ObbIndexEntry, ...]:
     with path.open("rb") as stream:
         size = os.fstat(stream.fileno()).st_size
@@ -494,57 +468,20 @@ def read_obb_index(path: Path) -> tuple[ObbIndexEntry, ...]:
 
 
 def read_obb_index_bytes(data: bytes) -> tuple[ObbIndexEntry, ...]:
-    return _read_obb_index(data)
+    return _parse_obb_index(data[:16], len(data), lambda offset, count: data[offset:offset + count])
 
 
 def read_obb(path: Path) -> dict[str, bytes]:
     data = path.read_bytes()
     files = {}
-    for entry in _read_obb_index(data):
-        name = entry.name
-        packed_size = entry.packed_size
-        original_size = entry.original_size
-        data_offset = entry.data_offset
-        payload = data[data_offset : data_offset + packed_size]
-        if packed_size != original_size:
+    for entry in read_obb_index_bytes(data):
+        payload = data[entry.data_offset : entry.data_offset + entry.packed_size]
+        if entry.compressed:
             payload = zlib.decompress(payload)
-            if len(payload) != original_size:
-                raise ValueError(f"OBB size mismatch: {name}")
-        files[name] = payload
+            if len(payload) != entry.original_size:
+                raise ValueError(f"OBB size mismatch: {entry.name}")
+        files[entry.name] = payload
     return files
-
-
-def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as file:
-        for chunk in iter(lambda: file.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def _write_json(path: Path, value: Any) -> None:
-    path.write_text(
-        json.dumps(value, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8",
-        newline="",
-    )
-
-
-def _verify_tree(
-    files: dict[str, bytes], tree: Path, metadata: dict[str, Any], *, preserve_json_names: AbstractSet[str],
-) -> None:
-    expected_names = {item["original_name"] for item in metadata["extracted_files"]}
-    if set(files) != expected_names:
-        raise ValueError("repacked OBB file set changed")
-    for item in metadata["extracted_files"]:
-        source = _safe_tree_path(tree, item["name"])
-        name = item["original_name"]
-        actual = files[name]
-        if name not in preserve_json_names and source.suffix.lower() == ".json":
-            if json.loads(actual) != json.loads(source.read_bytes()):
-                raise ValueError(f"repacked JSON mismatch: {item['original_name']}")
-        elif actual != source.read_bytes():
-            raise ValueError(f"repacked file mismatch: {item['original_name']}")
 
 
 def _resolve_import_changes(
@@ -597,139 +534,3 @@ def _resolve_import_changes(
             Change(pointer, row.original, row.translation, row.stage, target_kind)
         )
     return document_specs, changes_by_document, sorted(shadowed)
-
-
-def run_import(
-    translations_root: Path,
-    source_root: Path,
-    obb_root: Path,
-    output_dir: Path,
-    *,
-    snapshot: TranslationSnapshot | None = None,
-) -> dict[str, Any]:
-    """Resolve ordinary source rows and publish verified localized OBBs."""
-    translations_root = translations_root.resolve(strict=True)
-    source_root = source_root.resolve(strict=True)
-    obb_root = obb_root.resolve(strict=True)
-    output_dir = output_dir.resolve(strict=False)
-    if output_dir.exists():
-        raise ValueError(f"output directory already exists: {output_dir}")
-    for source_obb in obb_root.glob("*.obb"):
-        if output_dir == source_obb.resolve():
-            raise ValueError("output cannot replace a source OBB")
-
-    if snapshot is None:
-        rows = load_translation_rows(translations_root)
-    else:
-        rows = snapshot.rows
-        if snapshot.canonical_sha256 != _snapshot_digest(rows, snapshot.relative_paths):
-            raise ImportValidationError("import snapshot digest mismatch")
-        identities = [row.exact_identity for row in rows]
-        if identities != sorted(set(identities)) or any(
-            row.relative_path not in snapshot.relative_paths for row in rows
-        ):
-            raise ImportValidationError("import snapshot rows must have unique, canonical and declared identities")
-    documents, changes_by_document, shadowed = _resolve_import_changes(rows, source_root)
-    container_targets: dict[str, set[str]] = {}
-    for spec in documents.values():
-        container_targets.setdefault(spec.container, set()).update(_document_entry_names(spec, source_root))
-    containers = [
-        _container_record(container, obb_root, source_root=source_root,
-                          target_names=tuple(sorted(names)), validate_structure=True)
-        for container, names in sorted(container_targets.items())
-    ]
-    target_count = sum(map(len, changes_by_document.values()))
-
-    output_dir.parent.mkdir(parents=True, exist_ok=True)
-    staging = Path(tempfile.mkdtemp(prefix=f".{output_dir.name}.staging-", dir=output_dir.parent))
-    publish = staging / "publish"
-    publish.mkdir()
-    applied = preserved = cleared = display_name_rows = 0
-    containers_report = []
-    try:
-        for container in containers:
-            tree = staging / container["source_tree"]
-            shutil.copytree(source_root / container["source_tree"], tree)
-            document_count = 0
-            for document in sorted(documents.values(), key=lambda spec: spec.id):
-                if document.container != container["id"]:
-                    continue
-                changes = changes_by_document[document.id]
-                for change in changes:
-                    if change.target_kind == "display-name":
-                        display_name_rows += 1
-                    elif effective_text_stage(change.translation, change.stage) <= 0:
-                        preserved += 1
-                    else:
-                        applied += 1
-                        cleared += change.translation == ""
-
-                document_path = tree.joinpath(*PurePosixPath(document.relative_path).parts)
-                if document.derived_main and document.derived_inkcontent:
-                    main_path = tree / document.derived_main
-                    ink_path = tree / document.derived_inkcontent
-                    main = json.loads(main_path.read_bytes())
-                    reference = join_story(main, ink_path.read_bytes())
-                    apply_changes(reference, changes)
-                    rebuilt_main, rebuilt_ink = split_story(reference, main["indexed-content"])
-                    _write_json(main_path, rebuilt_main)
-                    ink_path.write_bytes(rebuilt_ink)
-                    _write_json(document_path, reference)
-                elif document.adapter == "html-blocks":
-                    text = document_path.read_bytes().decode("utf-8")
-                    document_path.write_bytes(_apply_html_blocks(text, changes).encode("utf-8"))
-                elif document.adapter == "fight-scenes":
-                    document_path.write_bytes(_apply_fight_scene(document_path, changes))
-                else:
-                    value = json.loads(document_path.read_bytes())
-                    apply_changes(value, changes)
-                    _write_json(document_path, value)
-                document_count += 1
-
-            metadata_path = tree / "repack_metadata.json"
-            metadata = json.loads(metadata_path.read_bytes())
-            fight_members = set()
-            if container["id"] in {"s1-data", "s2-data"}:
-                fight_members = {
-                    item["original_name"] for item in metadata["extracted_files"]
-                    if PurePosixPath(item["name"]).parent == PurePosixPath("FightScenes")
-                    and PurePosixPath(item["name"]).suffix == ".json"
-                }
-            localized_name = Path(container["source_obb"]).stem + ".localized.obb"
-            localized_obb = publish / localized_name
-            pack_obb(tree, metadata, localized_obb, preserve_json_names=fight_members)
-            packed_files = read_obb(localized_obb)
-            _verify_tree(packed_files, tree, metadata, preserve_json_names=fight_members)
-            containers_report.append({
-                "source": container["source_obb"],
-                "source_sha256": container.get("source_obb_sha256"),
-                "output": localized_name,
-                "output_sha256": _sha256(localized_obb),
-                "files": len(packed_files),
-                "documents": document_count,
-            })
-
-        report = {
-            "status": "verified",
-            "rows": len(rows),
-            "targets": target_count,
-            "applied": applied,
-            "preserved": preserved,
-            "intentionally_cleared": cleared,
-            "display_name_rows": display_name_rows,
-            "shadowed": shadowed,
-            "containers": containers_report,
-        }
-        (publish / "localization-import-report.json").write_text(
-            json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
-        (publish / "localization-import-report.txt").write_text(
-            f"status=verified\nrows={len(rows)}\ntargets={target_count}\n"
-            f"applied={applied}\npreserved={preserved}\ncleared={cleared}\n"
-            f"display_name_rows={display_name_rows}\n",
-            encoding="utf-8",
-        )
-        os.replace(publish, output_dir)
-        return report
-    finally:
-        shutil.rmtree(staging, ignore_errors=True)

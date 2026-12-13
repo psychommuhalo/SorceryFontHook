@@ -3015,5 +3015,1217 @@
     "translation": "⟦WhenTheCreatureGrowls:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦WhenTheCreatureGrowls:01⟧ = {When the creature growls, its eyes close. You catch it completely unawares.|The creature growls and you drive forward.}"
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.defend.2.0.1",
+    "original": " pats its head, to check that it is still there.",
+    "translation": "摸了摸脑袋，确认头还在脖子上。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.defend.3.0.1",
+    "original": " makes a rude gesture at you.",
+    "translation": "冲你比了个下流的手势。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.strong.0.0.0",
+    "original": "Your blow sends ",
+    "translation": "你的一击打得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.strong.0.0.2",
+    "original": " spinning backwards.",
+    "translation": "身形一歪，踉跄转着圈后退。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.strong.1.0.0",
+    "original": "You force ",
+    "translation": "你逼得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.strong.1.0.2",
+    "original": " crashing backwards into a rack of mining tools, the other Goblins laughing at its misery.",
+    "translation": "撞进身后的矿工工具架里，引来其他地精一阵幸灾乐祸的哄笑。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.0.0.0",
+    "original": "You catch ",
+    "translation": "你击中了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.1.0.0",
+    "original": "You send ",
+    "translation": "你打得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.2.0.1",
+    "original": " blood is thick ",
+    "translation": "的血浆粘稠",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.monsterLines.weak.2.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.2",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.3.cycle.2.0",
+    "original": "eyes on ",
+    "translation": "视线于",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.1.0.0",
+    "original": "The blow draws ",
+    "translation": "这一击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.1.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.0",
+    "original": "The ",
+    "translation": "这",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.6",
+    "original": " the blood off its ",
+    "translation": "着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.dodge.2.0.8",
+    "original": ".",
+    "translation": "上的鲜血。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "这一击打得你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.strong.0.0.2",
+    "original": " from the blow.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.0",
+    "original": "Blood ",
+    "translation": "鲜血",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.strong.1.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.4.1",
+    "original": " an ",
+    "translation": "一",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.5.cycle.4.3",
+    "original": " of ",
+    "translation": "像是",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.damageCaused.plays.playerLines.weak.0.0.6",
+    "original": ".",
+    "translation": "的地方。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.0.0.0",
+    "original": "Then ",
+    "translation": "紧接着，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.0.0.2",
+    "original": " is ",
+    "translation": "的攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.1.0.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.1.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.2.0.0",
+    "original": "Suddenly, you're under attack. ",
+    "translation": "攻势突如其来。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.0.3.0.0",
+    "original": "In the next clash it has you. ",
+    "translation": "在下一次交锋中，它得手了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.0.0.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.0.0.3",
+    "original": ", it overpowers you easily. ",
+    "translation": "着，轻易压制了你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.1.0.3",
+    "original": " its ",
+    "translation": "它那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.formatStrings.1.1.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4",
+    "original": " with a ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4",
+    "original": " lunge ",
+    "translation": "的突刺",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6",
+    "original": " with its pick!",
+    "translation": "，用的正是它那把十字镐！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2",
+    "original": " forward with a ",
+    "translation": "上前，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You try to ",
+    "translation": "你试图",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2",
+    "original": " yourself ",
+    "translation": "自己",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4",
+    "original": ", but you ",
+    "translation": "，脚下却",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4",
+    "original": ", but can't escape ",
+    "translation": "，但终究没能躲过",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.5.cycle.1.1",
+    "original": " blow",
+    "translation": "的一击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.dodge.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.0",
+    "original": "You are ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.2",
+    "original": " open, your sword raised ",
+    "translation": "漏出弱点，长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.1.0.5",
+    "original": " your attack.",
+    "translation": "你的攻势。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.2.0.0",
+    "original": "You have left yourself ",
+    "translation": "你让自己",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.strong.2.0.2",
+    "original": " open.",
+    "translation": "露出破绽。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.2",
+    "original": ", but your sword catches on a nearby ",
+    "translation": "，长剑却卡在了旁边的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.4",
+    "original": " and the ",
+    "translation": "上，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.6",
+    "original": " is lost.",
+    "translation": "顿时全无。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.2",
+    "original": " to ",
+    "translation": "去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.4",
+    "original": " its ",
+    "translation": "它的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.6",
+    "original": ", but ",
+    "translation": "，却",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monsterLeads.plays.playerLines.weak.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1",
+    "original": " spits and hisses, ducking its head.",
+    "translation": "一边啐着唾沫一边嘶声怪叫，脑袋一缩。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3",
+    "original": " over its shoulder.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.defend.2.0.1",
+    "original": " watches your shoulders.",
+    "translation": "死死盯着你的肩膀。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1",
+    "original": " watches you nervously.",
+    "translation": "一脸紧张地盯着你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.1",
+    "original": " creeps to the other side of barrel.",
+    "translation": "溜到了木桶的另一侧。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.1",
+    "original": " hefts its pick with both hands.",
+    "translation": "双手举起十字镐，掂了掂分量。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1",
+    "original": " bares its teeth and hisses.",
+    "translation": "龇牙咧嘴，发出嘶嘶声。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1",
+    "original": " growls and spits.",
+    "translation": "咆哮着啐了一口。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.strong.2.0.0",
+    "original": "Flailing his pick high into the air, ",
+    "translation": "将十字镐高高抡起，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.strong.2.0.2",
+    "original": " issues a great cry!",
+    "translation": "仰天咆哮！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3",
+    "original": " its pick",
+    "translation": "手中的十字镐",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "You fix the first Goblin with an icy stare and ",
+    "translation": "你用冰冷的目光死死盯着第一只地精，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.opening.formatStrings.0.0.0.2",
+    "original": ", before ",
+    "translation": "，随即",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.opening.plays.monsterLines.defend.0.0.1",
+    "original": " drops back, shaking with fear.",
+    "translation": "连连后退，吓得浑身发抖。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.opening.plays.monsterLines.dodge.0.0.1",
+    "original": " ducks to one side, trying to catch you in the ribs with ",
+    "translation": "侧身闪避，手中",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.opening.plays.monsterLines.dodge.0.0.3",
+    "original": " pick.",
+    "translation": "的十字镐顺势钩向你的肋部。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.opening.plays.monsterLines.strong.0.0.1",
+    "original": " snarls and bares its teeth, and swings its pick with all its might for your head!",
+    "translation": "龇出獠牙咆哮着，抡圆了十字镐，狠狠砸向你的脑袋！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.opening.plays.monsterLines.weak.0.0.1",
+    "original": " hisses and goes for your throat with ",
+    "translation": "嘶声怪叫，挥起那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.opening.plays.monsterLines.weak.0.0.3",
+    "original": " pick.",
+    "translation": "的十字镐直取你的咽喉。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.opening.plays.playerLines.strong.0.0.0",
+    "original": "rushing in for a full-on ",
+    "translation": "猛冲上前，挥出一记势大力沉",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.opening.plays.playerLines.strong.0.0.2",
+    "original": " assault.",
+    "translation": "的攻势，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.1",
+    "original": ", you ",
+    "translation": "地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.3",
+    "original": " back ",
+    "translation": "到",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.5",
+    "original": ", ",
+    "translation": "，死死",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.0.0.9",
+    "original": " closely. ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.1.0.1",
+    "original": ", you drop into a crouch. ",
+    "translation": "，你猛地蹲下身。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.1",
+    "original": " is ",
+    "translation": "正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.3",
+    "original": " you towards ",
+    "translation": "着你退向",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.5",
+    "original": ". You drop to a crouch ",
+    "translation": "。你蹲伏在地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.0.2.0.7",
+    "original": " hold your ground. ",
+    "translation": "稳住重心。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You stay ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.1.0.0",
+    "original": "You keep your ",
+    "translation": "你将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.1.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.4",
+    "original": " the other side of a ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.6",
+    "original": " of ",
+    "translation": "巨大的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.formatStrings.1.2.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.0",
+    "original": "But ",
+    "translation": "但那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.2",
+    "original": " does the same. You ",
+    "translation": "也如法炮制。你们",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.4",
+    "original": " each other ",
+    "translation": "着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.1.0.1",
+    "original": " has ",
+    "translation": "也",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.3",
+    "original": " behind ",
+    "translation": "到了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.5",
+    "original": ". ",
+    "translation": "后面。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.7",
+    "original": " its ",
+    "translation": "它",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.defend.2.0.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3",
+    "original": " a ",
+    "translation": "发起一次",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5",
+    "original": " blow but you ",
+    "translation": "突袭，但被你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7",
+    "original": " it.",
+    "translation": "了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.1",
+    "original": " growls",
+    "translation": "咆哮着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.3",
+    "original": ". You ",
+    "translation": "。你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.7",
+    "original": " aside and it ",
+    "translation": "，将其打偏，它",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.1",
+    "original": " swings ",
+    "translation": "挥舞着武器，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.3",
+    "original": ". The pick ",
+    "translation": "。镐尖",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.strong.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.3",
+    "original": " a ",
+    "translation": "了一次",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.5",
+    "original": " attack ",
+    "translation": "的攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.7",
+    "original": ", but you knock it ",
+    "translation": "，却被你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.0.0.0.0",
+    "original": "Then you are on ",
+    "translation": "紧接着你就追上了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.0.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.0.1.0.0",
+    "original": "Then the tables turn, and you dash forwards. ",
+    "translation": "局势逆转，你猛冲向前。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.0.2.0.1",
+    "original": " stumbles and you seize your chance. ",
+    "translation": "脚下一个踉跄，你抓住那一瞬机会。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You don't give the critter a moment to react. ",
+    "translation": "你不给这畜生半点喘息之机。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.1.0.1",
+    "original": " it around ",
+    "translation": "其后绕过",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.1.0.3",
+    "original": " a ",
+    "translation": "一",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.1.0.5",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.2.0.0",
+    "original": "The other goblins ",
+    "translation": "其他地精",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.1.2.0.2",
+    "original": " hissing and spitting as ",
+    "translation": "嘶嘶怪叫、唾沫四溅，此时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.2.0.0.0",
+    "original": "You keep up ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.formatStrings.2.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.3",
+    "original": " down beside a ",
+    "translation": "在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.5",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.6.cycle.1.0",
+    "original": "wails ",
+    "translation": "不断惨叫",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.0",
+    "original": "By sheer luck, ",
+    "translation": "算它走运，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.2",
+    "original": " pick ",
+    "translation": "的十字镐竟",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.1.0.6",
+    "original": " of the blow.",
+    "translation": "攻击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.defend.2.0.1",
+    "original": " turns and runs across the clearing.",
+    "translation": "转身，横穿空地仓皇逃窜。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3",
+    "original": " to ",
+    "translation": "试图",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5",
+    "original": " itself, but too ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": "The creature has its pick ",
+    "translation": "怪物已",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.2",
+    "original": " for a ",
+    "translation": "十字镐准备",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.2.0.0",
+    "original": "You feint for a moment ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.2.0.2",
+    "original": ", then ",
+    "translation": "佯攻，随即",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.2.0.4",
+    "original": " forward",
+    "translation": "向前",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.strong.2.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.1",
+    "original": " own ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.5",
+    "original": " is ",
+    "translation": "被",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.cycle.0.0",
+    "original": "easily ",
+    "translation": "你轻易",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6.cycle.1.0",
+    "original": "no ",
+    "translation": "轻易化解，根本构不成",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.0",
+    "original": "you catch ",
+    "translation": "你赏了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.2",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.6",
+    "original": " cut on the ",
+    "translation": "斩击，正中那怪物的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0.0",
+    "original": "you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0.2",
+    "original": " your ",
+    "translation": "手中",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0.4",
+    "original": " blade out ",
+    "translation": "利刃",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.dodge.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": "you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.0",
+    "original": "bring your ",
+    "translation": "扬起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.0.2",
+    "original": " sword up",
+    "translation": "长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.0",
+    "original": "switch your ",
+    "translation": "变换",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.1.cycle.1.2",
+    "original": " sword grip",
+    "translation": "剑锋",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.2",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.0",
+    "original": "you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.2",
+    "original": " yourself forwards",
+    "translation": "猛冲向前",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.2.0.0",
+    "original": "this ",
+    "translation": "这",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.2.0.2",
+    "original": " had better ",
+    "translation": "最好能",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.strong.2.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.0",
+    "original": "you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.2",
+    "original": " forward and ",
+    "translation": "上前，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.8",
+    "original": " into his ",
+    "translation": "洞穿了他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.1",
+    "original": ", you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.first-goblin.situationContent.playerLeads.plays.playerLines.weak.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
   }
 ]

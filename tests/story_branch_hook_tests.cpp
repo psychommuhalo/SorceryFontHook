@@ -14,6 +14,7 @@
 #include <memory>
 #include <string>
 #include <string_view>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -106,6 +107,12 @@ sfh::ObjcMethod objc(FakeMethod* value) { return reinterpret_cast<sfh::ObjcMetho
 using EvalFn = void (*)(sfh::ObjcId, sfh::Selector, sfh::ObjcId);
 using AppendFn = void (*)(sfh::ObjcId, sfh::Selector, sfh::ObjcId);
 
+void invoke_append(Object* chunk, Object* text) {
+    const auto command = selector("appendString:");
+    const auto* target = inherited_method(chunk->cls, command);
+    std::bit_cast<AppendFn>(target->imp)(objc(chunk), objc(command), objc(text));
+}
+
 void invoke_evaluate(Object* value, Object* chunk) {
     auto* target = inherited_method(value->cls, selector("evaluateInChunk:"));
     std::bit_cast<EvalFn>(target->imp)(objc(value), objc(selector("evaluateInChunk:")), objc(chunk));
@@ -120,9 +127,8 @@ void original_array(sfh::ObjcId self, sfh::Selector, sfh::ObjcId chunk) {
 void original_literal(sfh::ObjcId self, sfh::Selector, sfh::ObjcId chunk) {
     auto* value = object(self);
     ++value->original_calls;
-    auto* target = inherited_method(object(chunk)->cls, selector("appendString:"));
     auto* text = value->emitted ? value->emitted : value->link->link;
-    std::bit_cast<AppendFn>(target->imp)(chunk, objc(selector("appendString:")), objc(text));
+    invoke_append(object(chunk), text);
 }
 
 void original_condition(sfh::ObjcId self, sfh::Selector, sfh::ObjcId chunk) {
@@ -307,7 +313,7 @@ public:
 constexpr std::string_view registry_hash =
     "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
 
-std::shared_ptr<const sfh::RuntimeLayouts> load_layouts() {
+std::shared_ptr<const sfh::RuntimeLayouts> load_layouts(bool punctuated_edges = false) {
     TempDirectory temp;
     const auto path = temp.path_ / L"runtime-layouts.json";
     std::ofstream output(path, std::ios::binary | std::ios::trunc);
@@ -325,7 +331,11 @@ std::shared_ptr<const sfh::RuntimeLayouts> load_layouts() {
         "\"branches\":[{\"id\":\"/content/1/otherwise\",\"required_captures\":[\"/content/0\",\"/content/1/otherwise/0\"],"
         "\"operations\":[{\"kind\":\"slot\",\"capture\":\"/content/1/otherwise/0\"},{\"kind\":\"literal\",\"text\":\"，。\"},{\"kind\":\"slot\",\"capture\":\"/content/0\"}],\"tail_diverts\":[]},"
         "{\"id\":\"/content/1/then\",\"required_captures\":[\"/content/0\",\"/content/1/then/0\"],"
-        "\"operations\":[{\"kind\":\"slot\",\"capture\":\"/content/1/then/0\"},{\"kind\":\"literal\",\"text\":\"，。\"},{\"kind\":\"slot\",\"capture\":\"/content/0\"}],"
+        "\"operations\":["
+        << (punctuated_edges ? "{\"kind\":\"literal\",\"text\":\"。\"}," : "")
+        << "{\"kind\":\"slot\",\"capture\":\"/content/1/then/0\"},{\"kind\":\"literal\",\"text\":\"，。\"},{\"kind\":\"slot\",\"capture\":\"/content/0\"}"
+        << (punctuated_edges ? ",{\"kind\":\"literal\",\"text\":\"她？\"}" : "")
+        << "],"
         "\"tail_diverts\":[{\"path\":\"/content/1/then/1\",\"destination\":\"exit/a\"}]}]}]}";
     output.close();
     auto loaded = sfh::load_runtime_layouts_v3(path, registry_hash, {});
@@ -411,8 +421,9 @@ struct Scene {
 
 struct Installed {
     Installed(std::shared_ptr<const sfh::RuntimeLayouts> layouts,
-              std::filesystem::path trace_path = {}) : api(fake_api()), bridge(api),
-        transaction(api), hook(api, std::move(layouts), true, nullptr, {}, std::move(trace_path)) {
+              std::filesystem::path trace_path = {}, const sfh::LocaleState* locale = nullptr)
+        : api(fake_api()), bridge(api), transaction(api),
+          hook(api, std::move(layouts), true, nullptr, {}, std::move(trace_path), locale) {
         prepared = hook.prepare(bridge, gate);
         staged = prepared && hook.stage(transaction);
         if (staged) gate.enable();
@@ -520,6 +531,34 @@ SFH_TEST(story_branch_hook_flushes_normal_otherwise_branch_at_root_finish) {
     SFH_REQUIRE(appended_objects.size() == 1 && appended_objects[0] == &factory_string);
 }
 
+SFH_TEST(story_branch_hook_cleans_preceding_and_following_flush_seams) {
+    reset_runtime();
+    Scene scene;
+    Installed installed{load_layouts(true)};
+    SFH_REQUIRE(installed.staged);
+    scene.backing.text = "他！";
+    run(scene);
+    SFH_REQUIRE(scene.backing.text == "他！B。A她？");
+    Object suffix{&ns_string, Kind::string, "。还有下文。"};
+    invoke_append(&scene.chunk, &suffix);
+    SFH_REQUIRE(scene.backing.text == "他！B。A她？还有下文。");
+}
+
+SFH_TEST(story_branch_hook_cleans_replay_seam_while_forwarding_original_objects) {
+    reset_runtime();
+    Scene scene;
+    Object unexpected{&ns_string, Kind::string, "。"};
+    objects.push_back(&unexpected);
+    scene.literal_a.emitted = &unexpected;
+    scene.backing.text = "“她说，”";
+    Installed installed{load_layouts()};
+    SFH_REQUIRE(installed.staged);
+    run(scene);
+    SFH_REQUIRE(scene.backing.text == "“她说。”B");
+    SFH_REQUIRE(appended_objects.size() == 2);
+    SFH_REQUIRE(appended_objects[0] == &unexpected && appended_objects[1] == &scene.b);
+}
+
 SFH_TEST(story_branch_hook_replays_exact_objects_on_capture_mismatch_and_repairs_outside_spacing) {
     reset_runtime();
     Scene scene;
@@ -545,7 +584,7 @@ SFH_TEST(story_branch_hook_replays_exact_objects_on_capture_mismatch_and_repairs
     SFH_REQUIRE(set_string_calls == 1);
 }
 
-SFH_TEST(story_branch_hook_cleanup_only_mode_repairs_spacing_with_empty_layouts) {
+SFH_TEST(story_branch_hook_cleanup_only_mode_repairs_spacing_without_layouts) {
     reset_runtime();
     Scene scene;
     Object spaced{&ns_string, Kind::string, "祂以 黑豹"};
@@ -554,7 +593,7 @@ SFH_TEST(story_branch_hook_cleanup_only_mode_repairs_spacing_with_empty_layouts)
     Object storage{&ns_array, Kind::array_storage, {}, {&literal}};
     Object array{&ink_array, Kind::array_element, {}, {}, &storage};
     objects.insert(objects.end(), {&spaced, &logic, &literal, &storage, &array});
-    Installed installed{load_empty_layouts()};
+    Installed installed{nullptr};
     SFH_REQUIRE(installed.prepared && installed.staged);
     invoke_evaluate(&array, &scene.chunk);
     SFH_REQUIRE(scene.backing.text == "祂以黑豹");
@@ -566,6 +605,40 @@ SFH_TEST(story_branch_hook_cleanup_only_mode_repairs_spacing_with_empty_layouts)
     SFH_REQUIRE(direct_method(&ink_literal, selector("evaluateInChunk:"))->imp == as_imp(&original_literal));
     SFH_REQUIRE(direct_method(&ink_condition, selector("evaluateInChunk:"))->imp == as_imp(&original_condition));
     SFH_REQUIRE(direct_method(&ink_divert, selector("evaluateInChunk:"))->imp == as_imp(&original_divert));
+}
+
+SFH_TEST(story_branch_hook_append_only_repairs_punctuation_and_honors_live_language) {
+    reset_runtime();
+    Scene scene;
+    sfh::LocaleState locale({});
+    Installed installed{nullptr, {}, &locale};
+    SFH_REQUIRE(installed.prepared && installed.staged);
+    for (const auto& [prefix, fragment, expected] : std::array{
+             std::tuple{"她说。", "。", "她说。"},
+             std::tuple{"她说，", "。", "她说。"},
+             std::tuple{"她说！", "。", "她说！"},
+             std::tuple{"她说？", "。", "她说？"},
+             std::tuple{"“她说，”", "。", "“她说。”"},
+             std::tuple{"她说——", "。", "她说——"},
+             std::tuple{"<i>刺客。</i>", "。", "<i>刺客。</i>"},
+             std::tuple{"她说，", "\u3000\u00a0。", "她说。"},
+             std::tuple{"<i>刺客</i>", "..", "<i>刺客</i>。"},
+             std::tuple{"她说！", "？", "她说！？"},
+         }) {
+        scene.backing.text.clear();
+        Object first{&ns_string, Kind::string, prefix};
+        Object second{&ns_string, Kind::string, fragment};
+        invoke_append(&scene.chunk, &first);
+        invoke_append(&scene.chunk, &second);
+        SFH_REQUIRE(scene.backing.text == expected);
+    }
+    locale.set_mode(sfh::LocaleMode::en);
+    scene.backing.text = "她说！";
+    Object fragment{&ns_string, Kind::string, "。 刺 客"};
+    const auto reads = scene.backing.utf8_reads;
+    invoke_append(&scene.chunk, &fragment);
+    SFH_REQUIRE(scene.backing.text == "她说！。 刺 客");
+    SFH_REQUIRE(scene.backing.utf8_reads == reads);
 }
 
 SFH_TEST(story_branch_hook_outside_append_timing) {

@@ -3,6 +3,7 @@
 #include "sfh/native_json.h"
 #include "sfh/objc_objects.h"
 
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <bit>
@@ -41,17 +42,30 @@ constexpr int punctuation_index(std::uint32_t value) noexcept {
     case 0xff1a: return 10;
     case ';': return 11;
     case 0xff1b: return 12;
+    case 0x201d: return 13;
+    case 0x2014: return 14;
+    case 0x2019: return 15;
     default: return -1;
     }
 }
 
 struct CompiledPunctuationTable {
-    static constexpr int alphabet_size = 13;
-    std::array<char16_t, alphabet_size * alphabet_size> pairs{};
+    static constexpr int alphabet_size = 16;
+    static constexpr std::size_t no_rule = static_cast<std::size_t>(-1);
+    // A surrogate is unavailable as a replacement, so it can mark a prefix
+    // that needs the ordered matcher. Column zero represents unindexed characters.
+    static constexpr char16_t match_extension = u'\xd800';
+    struct Pair {
+        char16_t replacement{};
+        std::size_t order{no_rule};
+    };
+    std::array<Pair, alphabet_size * alphabet_size> pairs{};
+    std::array<char16_t, alphabet_size * (alphabet_size + 1)> plain_pairs{};
+    std::array<std::vector<std::size_t>, alphabet_size> extensions;
     std::unordered_map<char16_t, std::vector<std::size_t>> buckets;
     bool valid{true};
-    bool pairs_only{true};
     bool shrinking{true};
+    bool only_punctuation{true};
 
     explicit CompiledPunctuationTable(const PunctuationRules& rules) {
         for (const auto& rule : rules.replacements) {
@@ -61,19 +75,37 @@ struct CompiledPunctuationTable {
                 return;
             }
             shrinking &= rule.to.size() < rule.from.size();
-            pairs_only &= rule.from.size() == 2 && rule.to.size() == 1 &&
-                punctuation_index(rule.from[0]) >= 0 && punctuation_index(rule.from[1]) >= 0;
+            only_punctuation &= std::ranges::all_of(rule.from, [](const auto value) {
+                return punctuation_index(value) >= 0 || value == 0x2026;
+            });
         }
         for (std::size_t i = 0; i < rules.replacements.size(); ++i) {
             const auto& rule = rules.replacements[i];
-            if (pairs_only) {
-                auto& value = pairs[punctuation_index(rule.from[0]) * alphabet_size +
-                                    punctuation_index(rule.from[1])];
-                if (value == 0) value = rule.to[0];
+            const auto first = punctuation_index(rule.from[0]);
+            const auto second = punctuation_index(rule.from[1]);
+            if (first >= 0 && second >= 0 && rule.from.size() == 2 && rule.to.size() == 1) {
+                auto& value = pairs[first * alphabet_size + second];
+                if (value.replacement == 0) value = {rule.to[0], i};
+            } else if (first >= 0) {
+                extensions[first].push_back(i);
             } else {
                 buckets[rule.from[0]].push_back(i);
             }
         }
+        for (int first = 0; first < alphabet_size; ++first) {
+            for (int second = 0; second < alphabet_size; ++second) {
+                plain_pairs[plain_index(first, second)] = pairs[first * alphabet_size + second].replacement;
+            }
+            for (const auto index : extensions[first]) {
+                const auto second = punctuation_index(rules.replacements[index].from[1]);
+                if (second < 0 || index < pairs[first * alphabet_size + second].order)
+                    plain_pairs[plain_index(first, second)] = match_extension;
+            }
+        }
+    }
+
+    static constexpr int plain_index(int first, int second) noexcept {
+        return first * (alphabet_size + 1) + (second + 1);
     }
 };
 
@@ -163,6 +195,33 @@ PunctuationRules compiled_punctuation_rules() {
         for (const auto second : {u';', u'\uff1b'}) add(first, second,
             first == u';' && second == u';' ? u';' : u'\uff1b');
     }
+    for (const auto terminal : {u'\uff01', u'\uff1f', u'!', u'?'}) {
+        const auto replacement = terminal == u'\uff01' || terminal == u'!' ? u'\uff01' : u'\uff1f';
+        for (const auto stop : {u'\u3002', u'.'}) add(terminal, stop, replacement);
+    }
+    for (const auto stop : {u'\u3002', u'.'}) {
+        for (const auto terminal : {u'\uff01', u'\uff1f', u'!', u'?'})
+            add(stop, terminal, terminal == u'\uff01' || terminal == u'!' ? u'\uff01' : u'\uff1f');
+    }
+    for (const auto comma : {u'\uff0c', u','}) {
+        add(comma, u'\u3001', u'\uff0c');
+        add(u'\u3001', comma, u'\uff0c');
+    }
+    for (const auto mark : {u'\uff1b', u'\uff1a'}) {
+        add(mark, u'\u3002', u'\u3002');
+        add(mark, u'.', u'\u3002');
+        add(mark == u'\uff1b' ? u';' : u':', u'\u3002', u'\u3002');
+        add(mark, u'\uff0c', u'\uff0c');
+        add(u'\uff0c', mark, u'\uff0c');
+    }
+    for (const auto& rule : {
+        PunctuationReplacement{u"，”。", u"。”"}, {u"，”.", u"。”"},
+        {u"。”。", u"。”"}, {u"。”.", u"。”"}, {u"！”。", u"！”"}, {u"！”.", u"！”"},
+        {u"？”。", u"？”"}, {u"？”.", u"？”"}, {u"？”，", u"？”"}, {u"！”，", u"！”"},
+        {u"。”，", u"。”"}, {u"。””", u"。”"}, {u"””", u"”"},
+        {u"——。", u"——"}, {u"—。", u"—"}}) {
+        rules.replacements.push_back(rule);
+    }
     return rules;
 }
 
@@ -250,9 +309,26 @@ bool remove_cjk_spaces(std::string_view input, std::string& output) {
     return true;
 }
 
+constexpr std::uint32_t first_markup = 0x110000;
+
+bool punctuation_space(std::uint32_t value) noexcept {
+    return value == ' ' || value == '\t' || value == 0x3000 || value == 0x00a0;
+}
+
+bool starts_tag(char value) noexcept;
+bool closes_tag(char value, char& quote) noexcept;
+
+bool inline_tag(std::string_view tag) noexcept {
+    tag.remove_prefix(tag.starts_with("</") ? 2 : 1);
+    const auto name = tag.substr(0, tag.find_first_of(" \t\r\n/>"));
+    return name == "i" || name == "b" || name == "u" || name == "em" ||
+        name == "strong" || name == "font" || name == "span" || name == "color";
+}
+
+template <bool Markup>
 bool repair_plain_boundaries(std::string_view input, std::string& output,
                              const PunctuationRules& rules, const CompiledPunctuationTable& table,
-                             bool* invalid_utf8) {
+                             bool* invalid_utf8, bool has_cjk_context) {
 
     std::array<std::uint32_t, 512> stack_source;
     std::array<std::uint32_t, 512> stack_target;
@@ -265,48 +341,98 @@ bool repair_plain_boundaries(std::string_view input, std::string& output,
         target = {heap.data() + input.size(), input.size()};
     }
     std::size_t size{};
-    bool has_cjk_context{};
+    bool changed_any{};
+    std::vector<std::string_view> tags;
     const auto invalid = [&] {
         if (invalid_utf8) *invalid_utf8 = true;
         return false;
     };
     for (std::size_t i{}; i < input.size();) {
         const auto first = static_cast<unsigned char>(input[i++]);
+        if constexpr (Markup) {
+            if (first == '<' && i < input.size() && starts_tag(input[i])) {
+                auto end = i;
+                char quote = 0;
+                while (end < input.size() && !closes_tag(input[end], quote)) ++end;
+                if (end == input.size()) return false;
+                const auto tag = input.substr(i - 1, end + 2 - i);
+                source[size++] = first_markup + 2 * static_cast<std::uint32_t>(tags.size()) +
+                    (inline_tag(tag) ? 0u : 1u);
+                tags.push_back(tag);
+                i = end + 1;
+                continue;
+            }
+        }
         if (first < 0x80) {
             if (first == 0) return invalid();
+            if constexpr (!Markup) {
+                if ((first == ' ' || first == '\t') && rules.remove_cjk_interword_spaces &&
+                    size != 0 && is_cjk_ideograph(source[size - 1])) {
+                    auto following = i;
+                    while (following < input.size() &&
+                           (input[following] == ' ' || input[following] == '\t')) ++following;
+                    if (cjk_ideograph_at(input, following)) {
+                        i = following;
+                        changed_any = true;
+                        continue;
+                    }
+                }
+            }
             source[size++] = first;
             continue;
         }
-        const std::size_t continuation = first < 0xe0 ? 1 : first < 0xf0 ? 2 : 3;
-        if (first < 0xc2 || first > 0xf4 || input.size() - i < continuation) return invalid();
-        const auto bytes = reinterpret_cast<const unsigned char*>(input.data() + i);
-        if ((bytes[0] & 0xc0) != 0x80) return invalid();
-        auto value = static_cast<std::uint32_t>(first & (0x7f >> (continuation + 1)));
-        value = (value << 6) | (bytes[0] & 0x3f);
-        if (continuation >= 2) {
-            if ((bytes[1] & 0xc0) != 0x80) return invalid();
-            value = (value << 6) | (bytes[1] & 0x3f);
-            if (continuation == 2) {
-                if (value < 0x800 || (value >= 0xd800 && value <= 0xdfff)) return invalid();
-            } else {
-                if ((bytes[2] & 0xc0) != 0x80) return invalid();
-                value = (value << 6) | (bytes[2] & 0x3f);
-                if (value < 0x10000 || value > 0x10ffff) return invalid();
-            }
+        const auto* bytes = reinterpret_cast<const unsigned char*>(input.data() + i);
+        std::uint32_t value;
+        if (first >= 0xe0 && first < 0xf0) {
+            if (input.size() - i < 2 || ((bytes[0] ^ 0x80u) | (bytes[1] ^ 0x80u)) >= 0x40u)
+                return invalid();
+            value = ((first & 0x0fu) << 12) | ((bytes[0] & 0x3fu) << 6) | (bytes[1] & 0x3fu);
+            if (value < 0x800 || (value >= 0xd800 && value <= 0xdfff)) return invalid();
+            i += 2;
+            if (!has_cjk_context)
+                has_cjk_context = (value >= 0x2e80 && value <= 0x9fff) ||
+                    (value >= 0xf900 && value <= 0xfaff) || (value >= 0xff00 && value <= 0xffef);
+        } else if (first < 0xe0) {
+            if (first < 0xc2 || i == input.size() || (bytes[0] & 0xc0) != 0x80) return invalid();
+            value = ((first & 0x1fu) << 6) | (bytes[0] & 0x3fu);
+            ++i;
+        } else {
+            if (first > 0xf4 || input.size() - i < 3 ||
+                ((bytes[0] ^ 0x80u) | (bytes[1] ^ 0x80u) | (bytes[2] ^ 0x80u)) >= 0x40u)
+                return invalid();
+            value = ((first & 7u) << 18) | ((bytes[0] & 0x3fu) << 12) |
+                ((bytes[1] & 0x3fu) << 6) | (bytes[2] & 0x3fu);
+            if (value < 0x10000 || value > 0x10ffff) return invalid();
+            i += 3;
         }
-        i += continuation;
-        has_cjk_context |= (value >= 0x2e80 && value <= 0x9fff) ||
-            (value >= 0xf900 && value <= 0xfaff) || (value >= 0xff00 && value <= 0xffef);
         source[size++] = value;
     }
     if (rules.cjk_only && !has_cjk_context) return false;
 
-    const auto matches = [&rules](std::span<const std::uint32_t> value, std::size_t index,
-                                  const std::u16string& from, std::size_t& end) noexcept {
-        for (std::size_t part{}; part < from.size(); ++part) {
-            if (rules.ignore_spaces_between && part != 0) {
-                while (index < value.size() && (value[index] == ' ' || value[index] == '\t')) ++index;
+    const auto skip_between = [&rules](std::span<const std::uint32_t> value, std::size_t index,
+                                       [[maybe_unused]] bool cross_tags) noexcept {
+        while (index < value.size()) {
+            if constexpr (Markup) {
+                if (cross_tags && value[index] >= first_markup && (value[index] & 1u) == 0) {
+                    ++index;
+                    continue;
+                }
             }
+            if (!rules.ignore_spaces_between || !punctuation_space(value[index])) break;
+            ++index;
+        }
+        return index;
+    };
+    const auto matches = [&skip_between](std::span<const std::uint32_t> value, std::size_t index,
+                                         const std::u16string& from, std::size_t& end) noexcept {
+        bool cross_tags = false;
+        if constexpr (Markup) {
+            cross_tags = std::ranges::all_of(from, [](const auto value) {
+                return punctuation_index(value) >= 0 || value == 0x2026;
+            });
+        }
+        for (std::size_t part{}; part < from.size(); ++part) {
+            if (part != 0) index = skip_between(value, index, cross_tags);
             if (index == value.size() || value[index] != from[part]) return false;
             ++index;
         }
@@ -314,8 +440,7 @@ bool repair_plain_boundaries(std::string_view input, std::string& output,
         return true;
     };
 
-    bool changed_any{};
-    if (rules.remove_cjk_interword_spaces && size >= 3) {
+    if (Markup && rules.remove_cjk_interword_spaces && size >= 3) {
         std::size_t written{};
         for (std::size_t index{}; index < size;) {
             if ((source[index] == ' ' || source[index] == '\t') &&
@@ -341,44 +466,83 @@ bool repair_plain_boundaries(std::string_view input, std::string& output,
         std::size_t written{};
         bool changed{};
         for (std::size_t index{}; index < characters.size();) {
-            bool replaced{};
-            if (table.pairs_only) {
-                const auto first = punctuation_index(characters[index]);
-                if (first >= 0) {
-                    auto next = index + 1;
-                    if (rules.ignore_spaces_between) {
-                        while (next < characters.size() &&
-                               (characters[next] == ' ' || characters[next] == '\t')) ++next;
-                    }
-                    if (next < characters.size()) {
-                        const auto second = punctuation_index(characters[next]);
-                        if (second >= 0) {
-                            const auto value = table.pairs[
-                                first * CompiledPunctuationTable::alphabet_size + second];
-                            if (value != 0) {
-                                target[written++] = value;
-                                index = next + 1;
-                                replaced = true;
-                            }
+            const auto current = characters[index];
+            const auto first = punctuation_index(current);
+            CompiledPunctuationTable::Pair pair;
+            const std::vector<std::size_t>* candidates = nullptr;
+            auto end = index + 1;
+            if (first >= 0) {
+                const auto next = skip_between(characters, end, true);
+                if (next == characters.size()) {
+                    target[written++] = current;
+                    ++index;
+                    continue;
+                }
+                const auto second = punctuation_index(characters[next]);
+                if constexpr (!Markup) {
+                    const auto replacement = table.plain_pairs[
+                        CompiledPunctuationTable::plain_index(first, second)];
+                    if (replacement != CompiledPunctuationTable::match_extension) {
+                        if (replacement) {
+                            target[written++] = replacement;
+                            index = next + 1;
+                            changed = true;
+                        } else {
+                            target[written++] = current;
+                            ++index;
                         }
+                        continue;
                     }
                 }
-            } else if (characters[index] <= 0xffff) {
-                const auto bucket = table.buckets.find(static_cast<char16_t>(characters[index]));
-                if (bucket != table.buckets.end()) {
-                    for (const auto rule_index : bucket->second) {
-                        const auto& rule = rules.replacements[rule_index];
-                        std::size_t end{};
-                        if (!matches(characters, index, rule.from, end)) continue;
-                        for (const auto value : rule.to) target[written++] = value;
-                        index = end;
-                        replaced = true;
-                        break;
-                    }
+                if (second >= 0) {
+                    pair = table.pairs[first * CompiledPunctuationTable::alphabet_size + second];
+                    if (pair.replacement) end = next + 1;
+                }
+                candidates = &table.extensions[first];
+            } else if (!table.buckets.empty() && current <= 0xffff) {
+                const auto bucket = table.buckets.find(static_cast<char16_t>(current));
+                if (bucket != table.buckets.end()) candidates = &bucket->second;
+            }
+            std::u16string_view replacement;
+            if (candidates) {
+                for (const auto rule_index : *candidates) {
+                    if (rule_index >= pair.order) break;
+                    const auto& rule = rules.replacements[rule_index];
+                    if (!matches(characters, index, rule.from, end)) continue;
+                    replacement = rule.to;
+                    break;
                 }
             }
-            if (replaced) changed = true;
-            else target[written++] = characters[index++];
+            if (replacement.empty() && pair.replacement) {
+                if constexpr (!Markup) {
+                    target[written++] = pair.replacement;
+                    index = end;
+                    changed = true;
+                    continue;
+                }
+                replacement = {&pair.replacement, 1};
+            }
+            if (replacement.empty()) {
+                target[written++] = current;
+                ++index;
+                continue;
+            }
+            changed = true;
+            if constexpr (Markup) {
+                // Anchor the replacement at the first mark and keep intervening tags in place.
+                for (; index < end; ++index) {
+                    if (characters[index] >= first_markup) {
+                        target[written++] = characters[index];
+                    } else if (!replacement.empty()) {
+                        target[written++] = replacement.front();
+                        replacement.remove_prefix(1);
+                    }
+                }
+                for (const auto value : replacement) target[written++] = value;
+            } else {
+                index = end;
+                for (const auto value : replacement) target[written++] = value;
+            }
         }
         if (!changed) break;
         changed_any = true;
@@ -396,6 +560,12 @@ bool repair_plain_boundaries(std::string_view input, std::string& output,
     output.clear();
     output.reserve(input.size());
     for (const auto value : source.first(size)) {
+        if constexpr (Markup) {
+            if (value >= first_markup) {
+                output += tags[(value - first_markup) / 2];
+                continue;
+            }
+        }
         if (!utf8::append_utf8(value, output)) return false;
     }
     return true;
@@ -419,7 +589,8 @@ bool closes_tag(char value, char& quote) noexcept {
 bool repair_chinese_boundaries_impl(std::string_view input, std::string& output,
                                     const PunctuationRules& rules,
                                     const CompiledPunctuationTable* table,
-                                    bool validated = false, bool* invalid_utf8 = nullptr) {
+                                    bool validated = false, bool* invalid_utf8 = nullptr,
+                                    bool has_cjk_context = false) {
     const bool applicable = rules.enabled && rules.max_passes != 0 && rules.max_passes <= 64 &&
         (table ? table->valid && (rules.remove_cjk_interword_spaces || !rules.replacements.empty())
                : rules.remove_cjk_interword_spaces && input.find_first_of(" \t") != input.npos);
@@ -428,21 +599,27 @@ bool repair_chinese_boundaries_impl(std::string_view input, std::string& output,
         return false;
     }
     const auto markup = input.find('<');
-    if (!validated && (!table || markup != input.npos) &&
+    if (!validated && !table &&
         (!utf8::valid_utf8(input) || input.find('\0') != input.npos)) {
         if (invalid_utf8) *invalid_utf8 = true;
         return false;
     }
-    const auto repair_text = [&](std::string_view text, std::string& repaired) {
-        return table ? repair_plain_boundaries(text, repaired, rules, *table, invalid_utf8)
-                     : remove_cjk_spaces(text, repaired);
-    };
-    if (markup == input.npos) return repair_text(input, output);
+    if (table) {
+        if (!validated && markup != input.npos &&
+            (!utf8::valid_utf8(input) || input.find('\0') != input.npos)) {
+            if (invalid_utf8) *invalid_utf8 = true;
+            return false;
+        }
+        return markup == input.npos
+            ? repair_plain_boundaries<false>(input, output, rules, *table, invalid_utf8, has_cjk_context)
+            : repair_plain_boundaries<true>(input, output, rules, *table, invalid_utf8, has_cjk_context);
+    }
+    if (markup == input.npos) return remove_cjk_spaces(input, output);
     std::string result;
     bool changed = false;
     const auto append_text = [&](std::string_view text) {
         std::string repaired;
-        if (repair_text(text, repaired)) {
+        if (remove_cjk_spaces(text, repaired)) {
             result += repaired;
             changed = true;
         } else result += text;
@@ -700,6 +877,10 @@ const PunctuationRules& CompiledPunctuationRules::rules() const noexcept {
     return state_->rules;
 }
 
+bool CompiledPunctuationRules::matches_only_punctuation() const noexcept {
+    return state_->table.only_punctuation;
+}
+
 bool CompiledPunctuationRules::repair(std::string_view input, std::string& output,
                                       bool validated) const {
     return repair(input, output, validated, nullptr);
@@ -714,7 +895,50 @@ bool CompiledPunctuationRules::repair(std::string_view input, std::string& outpu
 
 namespace {
 
-std::size_t interword_seam(std::string_view input) noexcept {
+std::uint32_t bmp_at(std::string_view input, std::size_t start) noexcept {
+    const auto lead = static_cast<unsigned char>(input[start]);
+    if (lead < 0x80) return lead;
+    if (lead >= 0xf0 || input.size() - start < (lead < 0xe0 ? 2u : 3u)) return 0;
+    const auto second = static_cast<unsigned char>(input[start + 1]) & 0x3f;
+    if (lead < 0xe0) return ((lead & 0x1f) << 6) | second;
+    const auto third = static_cast<unsigned char>(input[start + 2]) & 0x3f;
+    return ((lead & 0xf) << 12) | (second << 6) | third;
+}
+
+bool cjk_context_at(std::string_view input, std::size_t index) noexcept {
+    const auto lead = static_cast<unsigned char>(input[index]);
+    if (lead < 0xe2 || lead > 0xef) return false;
+    const auto value = bmp_at(input, index);
+    return (value >= 0x2e80 && value <= 0x9fff) ||
+        (value >= 0xf900 && value <= 0xfaff) || (value >= 0xff00 && value <= 0xffef);
+}
+
+std::size_t interword_seam(std::string_view input,
+                           const CompiledPunctuationTable* table) noexcept {
+    if (table) {
+        std::size_t end = input.size();
+        // Preserve a character of context plus the entire trailing run of marks and
+        // style tags. Custom rules can consume up to eight visible codepoints.
+        unsigned context = table->only_punctuation ? 1u : 7u;
+        while (end != 0) {
+            auto start = end - 1;
+            if (input[start] == '>') {
+                const auto open = input.rfind('<', start);
+                if (open != input.npos && start - open <= 8 && open + 1 < start &&
+                    starts_tag(input[open + 1]) && inline_tag(input.substr(open, end - open))) {
+                    end = open;
+                    continue;
+                }
+                return end;
+            }
+            while (start != 0 && (static_cast<unsigned char>(input[start]) & 0xc0) == 0x80) --start;
+            const auto value = bmp_at(input, start);
+            end = start;
+            if (!punctuation_space(value) && punctuation_index(value) < 0 && value != 0x2026 &&
+                --context == 0) return start;
+        }
+        return 0;
+    }
     const auto end = input.find_last_not_of(" \t");
     if (end == input.npos) return 0;
     auto seam = end;
@@ -722,21 +946,30 @@ std::size_t interword_seam(std::string_view input) noexcept {
     return seam;
 }
 
-}
-
-bool repair_chinese_interword_append_utf8(
+bool repair_append(
     std::string_view input, std::size_t boundary, InterwordAppendCursor& cursor,
-    std::string& output, const PunctuationRules& rules) {
+    std::string& output, const PunctuationRules& rules, const CompiledPunctuationTable* table) {
     if (boundary > input.size()) {
         cursor = {};
         return false;
     }
-    if (boundary != cursor.size) {
+    const bool continuing = boundary == cursor.size;
+    if (!continuing) {
         cursor = {};
-        if (input.find('<') == input.npos)
-            cursor.scan = cursor.suffix = interword_seam(input.substr(0, boundary));
+        const auto prefix = input.substr(0, boundary);
+        if (prefix.find('<') == input.npos) {
+            cursor.scan = cursor.suffix = interword_seam(prefix, table);
+            if (table && rules.cjk_only) {
+                for (std::size_t end = cursor.scan; end != 0;) {
+                    if (cjk_context_at(prefix, --end)) {
+                        cursor.has_cjk_context = true;
+                        break;
+                    }
+                }
+            }
+        }
     }
-    const auto new_bytes = input.substr(cursor.size == boundary ? boundary : cursor.suffix);
+    const auto new_bytes = input.substr(continuing ? boundary : cursor.suffix);
     if (!utf8::valid_utf8(new_bytes) || new_bytes.find('\0') != new_bytes.npos) {
         cursor = {};
         return false;
@@ -751,6 +984,8 @@ bool repair_chinese_interword_append_utf8(
             cursor.markup_seen = true;
             if (index + 1 == input.size()) break;
             if (starts_tag(input[index + 1])) cursor.in_tag = true;
+        } else if (table && !cursor.has_cjk_context && cjk_context_at(input, index)) {
+            cursor.has_cjk_context = true;
         }
         ++index;
     }
@@ -760,18 +995,33 @@ bool repair_chinese_interword_append_utf8(
 
     std::string repaired;
     const auto suffix = input.substr(cursor.suffix);
-    const bool changed = repair_chinese_boundaries_impl(suffix, repaired, rules, nullptr, true);
+    const bool changed = repair_chinese_boundaries_impl(
+        suffix, repaired, rules, table, true, nullptr, cursor.has_cjk_context);
     if (changed) {
-        cursor.suffix += interword_seam(repaired);
+        cursor.suffix += interword_seam(repaired, table);
         const auto prefix = input.size() - suffix.size();
         repaired.insert(0, input.substr(0, prefix));
         cursor.size = repaired.size();
         cursor.scan = repaired.ends_with('<') ? cursor.size - 1 : cursor.size;
         output = std::move(repaired);
     } else {
-        cursor.suffix += interword_seam(suffix);
+        cursor.suffix += interword_seam(suffix, table);
     }
     return changed;
+}
+
+}
+
+bool repair_chinese_interword_append_utf8(
+    std::string_view input, std::size_t boundary, InterwordAppendCursor& cursor,
+    std::string& output, const PunctuationRules& rules) {
+    return repair_append(input, boundary, cursor, output, rules, nullptr);
+}
+
+bool repair_chinese_interword_append_utf8(
+    std::string_view input, std::size_t boundary, InterwordAppendCursor& cursor,
+    std::string& output, const CompiledPunctuationRules& rules) {
+    return repair_append(input, boundary, cursor, output, rules.state_->rules, &rules.state_->table);
 }
 
 PunctuationHookState::PunctuationHookState(const RuntimeApi& api, bool enabled,

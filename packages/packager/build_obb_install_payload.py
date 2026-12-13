@@ -1,25 +1,16 @@
 from __future__ import annotations
 
-import argparse
 import hashlib
 import json
 import os
-import shutil
 import stat
-import sys
-import tempfile
 import zlib
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
-from typing import Any, Mapping
-from urllib.parse import quote
+from typing import Mapping
 
-if not __package__:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from packages.packager.build_contracts import _sha256_file, safe_relative
-from packages.packager.incremental_tasks import ContentAddressedCache, localization_identity, materialize_task
-from packages.packager.apply import ObbIndexEntry, read_obb_index
+from .apply import ObbIndexEntry, read_obb_index
+from .build_contracts import _sha256_file, safe_relative
 
 
 SCHEMA = "sorcery-font-hook-obb-install/v1"
@@ -108,28 +99,12 @@ def _verify_target_entry(stream, entry: ObbIndexEntry, obb_name: str) -> None:
         )
 
 
-def _verify_payload_pair(decoded: bytes, packed: bytes, policy: str, member: str) -> None:
-    if policy == "raw":
-        valid = packed == decoded
-    else:
-        valid = _strict_zlib_decode(packed, f"packed payload for {member!r}") == decoded
-    if not valid:
-        raise ValueError(f"packed and decoded payload differ for {member!r}")
-
-
-def _encoded_path(value: str) -> str:
-    return quote(value, safe="/!$&'()+,-.;=@_~")
-
-
 def _ordinal(value: str) -> bytes:
     return value.encode("utf-8")
 
 
-def _paths_overlap(left: Path, right: Path) -> bool:
-    return left == right or left.is_relative_to(right) or right.is_relative_to(left)
-
-
 def _localized_files(localized_root: Path) -> list[tuple[str, str, Path]]:
+    _reject_reparse_components(localized_root, "localized root")
     records: list[tuple[str, str, Path]] = []
     collisions: dict[str, str] = {}
 
@@ -174,49 +149,25 @@ def _entry_map(entries: tuple[ObbIndexEntry, ...], obb_name: str) -> dict[str, O
     return result
 
 
-def _verify_staged_file_set(root: Path, expected: dict[str, int]) -> None:
-    actual = {
-        path.relative_to(root).as_posix()
-        for path in root.rglob("*")
-        if path.is_file()
-    }
-    if actual != set(expected):
-        raise ValueError("staged payload file set changed")
-    for relative, size in expected.items():
-        path = root.joinpath(*PurePosixPath(relative).parts)
-        if path.stat().st_size != size:
-            raise ValueError(f"staged payload verification failed: {relative}")
-
-
-def _member_parts(context: PayloadContext, member: str) -> tuple[str, str, ObbIndexEntry]:
-    safe = safe_relative(member, "localized member")
-    if len(safe.parts) < 2:
-        raise ValueError(f"localized member has no container: {member}")
-    stem = safe.parts[0]
-    entry_name = PurePosixPath(*safe.parts[1:]).as_posix()
-    try:
-        entry = context.entries[stem][entry_name]
-    except KeyError as error:
-        raise ValueError(f"localized entry {entry_name!r} is not in {stem}.obb") from error
-    return stem, entry_name, entry
-
-
-def prepare_payload(original_root: Path, members: tuple[str, ...]) -> PayloadContext:
-    """Validate the game structures once and plan exact localized members."""
-
-    original = _reject_reparse_components(original_root, "original root").resolve(strict=True)
-    game_size, game_sha256 = _file_identity(original / "Sorcery!.exe")
-    planned = tuple(sorted(members, key=_ordinal))
-    if len(set(planned)) != len(planned):
+def _member_targets(members: tuple[str, ...]) -> dict[str, set[str]]:
+    if len(set(members)) != len(members):
         raise ValueError("localized payload members contain duplicates")
     targets: dict[str, set[str]] = {}
-    for member in planned:
+    for member in members:
         safe = safe_relative(member, "localized member")
         if len(safe.parts) < 2:
             raise ValueError(f"localized member has no container: {member}")
         stem = safe.parts[0]
         targets.setdefault(stem, set()).add(PurePosixPath(*safe.parts[1:]).as_posix())
+    return targets
 
+
+def prepare_payload(original_root: Path, members: tuple[str, ...]) -> PayloadContext:
+    """Validate original game files and exact localized members for the overlay."""
+
+    original = _reject_reparse_components(original_root, "original root").resolve(strict=True)
+    game_size, game_sha256 = _file_identity(original / "Sorcery!.exe")
+    targets = _member_targets(members)
     entries: dict[str, dict[str, ObbIndexEntry]] = {}
     obbs: dict[str, tuple[int, str]] = {}
     obb_stats = {}
@@ -239,10 +190,10 @@ def prepare_payload(original_root: Path, members: tuple[str, ...]) -> PayloadCon
             raise ValueError(f"{obb_name} changed during validation")
         obb_stats[obb_name] = before
     zlib_size, zlib_sha256 = _file_identity(original / "zlib1.dll")
-    context = PayloadContext(
+    return PayloadContext(
         original,
         entries,
-        planned,
+        tuple(sorted(members, key=_ordinal)),
         game_size,
         game_sha256,
         obbs,
@@ -250,7 +201,6 @@ def prepare_payload(original_root: Path, members: tuple[str, ...]) -> PayloadCon
         zlib_sha256,
         obb_stats,
     )
-    return context
 
 
 def _metadata_file_identity(record: object, label: str) -> tuple[int, str]:
@@ -273,10 +223,7 @@ def export_game_metadata(original_root: Path, members: tuple[str, ...]) -> dict[
     """Export minimal verified game and OBB member metadata for cloud locale builds."""
 
     context = prepare_payload(original_root, members)
-    targets: dict[str, list[str]] = {}
-    for member in context.members:
-        stem, entry_name, _ = _member_parts(context, member)
-        targets.setdefault(stem, []).append(entry_name)
+    targets = _member_targets(context.members)
     obbs_payload: dict[str, object] = {}
     for stem in sorted(targets, key=_ordinal):
         obb_name = f"{stem}.obb"
@@ -316,16 +263,7 @@ def prepare_payload_from_metadata(metadata_path: Path, members: tuple[str, ...])
     if not isinstance(raw_obbs, Mapping):
         raise ValueError("game metadata obbs table is invalid")
 
-    planned = tuple(sorted(members, key=_ordinal))
-    if len(set(planned)) != len(planned):
-        raise ValueError("localized payload members contain duplicates")
-    targets: dict[str, set[str]] = {}
-    for member in planned:
-        safe = safe_relative(member, "localized member")
-        if len(safe.parts) < 2:
-            raise ValueError(f"localized member has no container: {member}")
-        stem = safe.parts[0]
-        targets.setdefault(stem, set()).add(PurePosixPath(*safe.parts[1:]).as_posix())
+    targets = _member_targets(members)
 
     entries: dict[str, dict[str, ObbIndexEntry]] = {}
     obbs: dict[str, tuple[int, str]] = {}
@@ -359,7 +297,7 @@ def prepare_payload_from_metadata(metadata_path: Path, members: tuple[str, ...])
     return PayloadContext(
         None,
         entries,
-        planned,
+        tuple(sorted(members, key=_ordinal)),
         game_size,
         game_sha256,
         obbs,
@@ -368,100 +306,8 @@ def prepare_payload_from_metadata(metadata_path: Path, members: tuple[str, ...])
     )
 
 
-def payload_member_inputs(context: PayloadContext, member: str) -> dict[str, object]:
-    stem, entry_name, entry = _member_parts(context, member)
-    if member not in context.members:
-        raise ValueError(f"localized member was not planned: {member}")
-    return {
-        "entry": entry_name,
-        "obb": f"{stem}.obb",
-        "original_size": entry.original_size,
-        "packed_size": entry.packed_size,
-        "policy": "zlib" if entry.compressed else "raw",
-        "zlib": zlib.ZLIB_VERSION if entry.compressed else None,
-    }
-
-
-def encode_payload_member(
-    context: PayloadContext,
-    member: str,
-    decoded_path: Path,
-    destination: Path,
-) -> None:
-    inputs = payload_member_inputs(context, member)
-    decoded = Path(decoded_path).read_bytes()
-    packed = zlib.compress(decoded, level=9) if inputs["policy"] == "zlib" else decoded
-    destination = Path(destination)
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(packed)
-
-
-def write_payload_manifest(
-    context: PayloadContext,
-    records: tuple[Mapping[str, Any], ...],
-    destination: Path,
-) -> dict[str, object]:
-    """Compose a fresh install manifest from verified cached member artifacts."""
-
-    replacements: list[list[str]] = []
-    seen: set[str] = set()
-    for record in records:
-        member = record.get("member")
-        decoded_path = record.get("decoded")
-        packed_path = record.get("packed")
-        if not isinstance(member, str) or member in seen:
-            raise ValueError("payload manifest member record is invalid")
-        seen.add(member)
-        stem, entry_name, _ = _member_parts(context, member)
-        inputs = payload_member_inputs(context, member)
-        decoded = Path(decoded_path).read_bytes()
-        packed = Path(packed_path).read_bytes()
-        policy = str(inputs["policy"])
-        _verify_payload_pair(decoded, packed, policy, member)
-        payload_relative = PurePosixPath(
-            "localization", "payload", member + "." + policy
-        ).as_posix()
-        replacements.append(
-            [
-                "replace",
-                f"{stem}.obb",
-                _encoded_path(entry_name),
-                _encoded_path(payload_relative),
-                str(len(packed)),
-                _sha256_bytes(packed),
-                str(len(decoded)),
-                _sha256_bytes(decoded),
-                policy,
-            ]
-        )
-    if seen != set(context.members):
-        raise ValueError("payload manifest member set differs from the plan")
-    lines = [
-        ["schema", SCHEMA],
-        ["release", str(RELEASE)],
-        ["game", "Sorcery!.exe", str(context.game_size), context.game_sha256],
-        ["zlib", "zlib1.dll", str(context.zlib_size), context.zlib_sha256],
-    ]
-    lines.extend(
-        ["obb", name, str(size), digest]
-        for name, (size, digest) in sorted(context.obbs.items())
-    )
-    lines.extend(sorted(replacements, key=lambda fields: (_ordinal(fields[1]), _ordinal(fields[2]))))
-    encoded = "".join("\t".join(fields) + "\r\n" for fields in lines).encode("ascii")
-    destination = Path(destination)
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(encoded)
-    return {
-        "status": "verified",
-        "release": RELEASE,
-        "containers": len(context.obbs),
-        "replacements": len(replacements),
-        "manifest_sha256": _sha256_bytes(encoded),
-    }
-
-
 def verify_payload_source(context: PayloadContext) -> None:
-    """Keep only the OBB prepare-to-publish race check required by replacement offsets."""
+    """Recheck original OBB identities if their file state changed during packaging."""
 
     if context.original_root is None:
         return
@@ -474,244 +320,3 @@ def verify_payload_source(context: PayloadContext) -> None:
             current = None
         if current is None or before != current:
             _verify_unchanged(path, size, digest)
-
-
-def build_locale_payload(
-    original_root: Path | None, game_metadata: Path | None, members: Mapping[str, bytes],
-) -> tuple[dict[str, bytes], dict[str, object]]:
-    """Build the legacy update payload directly from rendered members."""
-    if game_metadata is not None:
-        context = prepare_payload_from_metadata(game_metadata, tuple(members))
-    elif original_root is not None:
-        context = prepare_payload(original_root, tuple(members))
-    else:
-        raise ValueError("original_root or game_metadata is required")
-
-    def encode(member: str):
-        stem, name, entry = _member_parts(context, member)
-        decoded = members[member]
-        policy = "zlib" if entry.compressed else "raw"
-        data = zlib.compress(decoded, level=6) if entry.compressed else decoded
-        path = f"localization/payload/{member}.{policy}"
-        return path, data, [
-            "replace", f"{stem}.obb", _encoded_path(name), _encoded_path(path),
-            str(len(data)), _sha256_bytes(data), str(len(decoded)), _sha256_bytes(decoded), policy,
-        ]
-
-    headers = [
-        ["schema", SCHEMA],
-        ["release", str(RELEASE)],
-        ["game", "Sorcery!.exe", str(context.game_size), context.game_sha256],
-        ["zlib", "zlib1.dll", str(context.zlib_size), context.zlib_sha256],
-        *[["obb", name, str(size), digest] for name, (size, digest) in sorted(context.obbs.items())],
-    ]
-    with ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 1)) as pool:
-        encoded = list(pool.map(encode, context.members))
-    files = {path: data for path, data, _ in encoded}
-    rows = sorted((record for _, _, record in encoded), key=lambda row: (_ordinal(row[1]), _ordinal(row[2])))
-    manifest = "".join("\t".join(row) + "\r\n" for row in (*headers, *rows)).encode("ascii")
-    files["localization/install.manifest"] = manifest
-    verify_payload_source(context)
-    return files, {
-        "status": "verified",
-        "release": RELEASE,
-        "containers": len(context.obbs),
-        "replacements": len(rows),
-        "manifest_sha256": _sha256_bytes(manifest),
-    }
-
-
-def _project_cache_root(localized_root: Path) -> Path | None:
-    for candidate in (localized_root, *localized_root.parents):
-        if (candidate / "config" / "localization-build.toml").is_file():
-            return candidate / ".generated" / "cache" / "localization-toolchain"
-    return None
-
-
-def build_payload(
-    original_root: Path | None,
-    localized_root: Path,
-    output_root: Path,
-    *,
-    cache_root: Path | None = None,
-    no_cache: bool = False,
-    game_metadata: Path | None = None,
-) -> dict[str, object]:
-    """Validate all replacements against original OBB entries and publish atomically."""
-    resolved_original: Path | None = None
-    if game_metadata is None:
-        if original_root is None:
-            raise ValueError("original_root or game_metadata is required")
-        resolved_original = _reject_reparse_components(original_root, "original root").resolve(
-            strict=True
-        )
-    localized_root = _reject_reparse_components(localized_root, "localized root").resolve(
-        strict=True
-    )
-    output_root = _reject_reparse_components(output_root, "output root").resolve(
-        strict=False
-    )
-    if (
-        (resolved_original is not None and _paths_overlap(output_root, resolved_original))
-        or _paths_overlap(output_root, localized_root)
-    ):
-        raise ValueError("output directory overlaps an input root")
-    if output_root.exists():
-        raise ValueError(f"output directory already exists: {output_root}")
-    cache = None
-    if cache_root is None:
-        cache_root = _project_cache_root(localized_root)
-    if cache_root is not None:
-        cache_path = _reject_reparse_components(cache_root, "cache root").resolve(strict=False)
-        if (
-            (
-                resolved_original is not None
-                and (cache_path == resolved_original or resolved_original.is_relative_to(cache_path))
-            )
-            or _paths_overlap(cache_path, localized_root)
-        ):
-            raise ValueError("cache directory overlaps an input root")
-        cache = ContentAddressedCache(cache_path, "obb-payload-v1")
-
-    localized_files = _localized_files(localized_root)
-    planned_members = tuple(f"{stem}/{entry_name}" for stem, entry_name, _ in localized_files)
-    if game_metadata is not None:
-        context = prepare_payload_from_metadata(game_metadata, planned_members)
-    else:
-        assert resolved_original is not None
-        context = prepare_payload(resolved_original, planned_members)
-    obb_entries = context.entries
-    localization = localization_identity(localized_root)
-
-    output_root.parent.mkdir(parents=True, exist_ok=True)
-    staging = Path(
-        tempfile.mkdtemp(prefix=f".{output_root.name}.staging-", dir=output_root.parent)
-    )
-    publish = staging / "publish"
-    publish.mkdir()
-
-    def build_member(localized_file):
-        stem, entry_name, source = localized_file
-        entry = obb_entries[stem][entry_name]
-        decoded = source.read_bytes()
-        policy = "zlib" if entry.compressed else "raw"
-        payload_relative = f"localization/payload/{stem}/{entry_name}.{policy}"
-        payload_parts = PurePosixPath(payload_relative).parts
-        payload_path = publish.joinpath(*payload_parts)
-        decoded_hash = _sha256_bytes(decoded)
-
-        def write_member(staging: Path) -> None:
-            packed = zlib.compress(decoded, level=6) if entry.compressed else decoded
-            staged_path = staging.joinpath(*payload_parts)
-            staged_path.parent.mkdir(parents=True, exist_ok=True)
-            staged_path.write_bytes(packed)
-
-        if cache is None:
-            write_member(publish)
-            hit = None
-        else:
-            result = cache.run(
-                "obb-member",
-                {
-                    "adapter": "sorcery-obb-member/v2",
-                    "decoded_sha256": decoded_hash,
-                    "entry": entry_name,
-                    "obb": f"{stem}.obb",
-                    "policy": policy,
-                    "zlib": zlib.ZLIB_VERSION if entry.compressed else None,
-                },
-                write_member,
-                no_cache=no_cache,
-            )
-            materialize_task(result, publish)
-            hit = result.hit
-        packed_size = payload_path.stat().st_size
-        packed_hash = _sha256_file(payload_path).upper()
-        return payload_relative, packed_size, hit, [
-            "replace",
-            f"{stem}.obb",
-            _encoded_path(entry_name),
-            _encoded_path(payload_relative),
-            str(packed_size),
-            packed_hash,
-            str(len(decoded)),
-            decoded_hash,
-            policy,
-        ]
-
-    expected_files: dict[str, int] = {}
-    replacements: list[list[str]] = []
-    cache_hits = 0
-    cache_misses = 0
-    try:
-        with ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 1)) as executor:
-            for relative, size, hit, record in executor.map(build_member, localized_files):
-                expected_files[relative] = size
-                replacements.append(record)
-                cache_hits += hit is True
-                cache_misses += hit is False
-
-        lines = [
-            ["schema", SCHEMA],
-            ["release", str(RELEASE)],
-            ["game", "Sorcery!.exe", str(context.game_size), context.game_sha256],
-            ["zlib", "zlib1.dll", str(context.zlib_size), context.zlib_sha256],
-        ]
-        lines.extend(
-            ["obb", name, str(size), digest]
-            for name, (size, digest) in sorted(context.obbs.items())
-        )
-        lines.extend(
-            sorted(replacements, key=lambda fields: (_ordinal(fields[1]), _ordinal(fields[2])))
-        )
-        manifest = "".join("\t".join(fields) + "\r\n" for fields in lines).encode("ascii")
-        manifest_relative = "localization/install.manifest"
-        manifest_path = publish / "localization" / "install.manifest"
-        manifest_path.parent.mkdir(parents=True, exist_ok=True)
-        manifest_path.write_bytes(manifest)
-        manifest_hash = _sha256_bytes(manifest)
-        expected_files[manifest_relative] = len(manifest)
-
-        _verify_staged_file_set(publish, expected_files)
-        verify_payload_source(context)
-        os.replace(publish, output_root)
-        return {
-            "status": "verified",
-            "release": RELEASE,
-            "containers": len(context.obbs),
-            "replacements": len(replacements),
-            "manifest_sha256": manifest_hash,
-            "authoritative_localization": localization.manifest(),
-            "cache": {
-                "hits": cache_hits,
-                "misses": cache_misses,
-                "schema": "obb-payload-v1" if cache is not None else None,
-            },
-        }
-    finally:
-        shutil.rmtree(staging, ignore_errors=True)
-
-
-def _main() -> int:
-    parser = argparse.ArgumentParser(
-        description="Build a verified Sorcery! localization install payload."
-    )
-    parser.add_argument("original_root", type=Path)
-    parser.add_argument("localized_root", type=Path)
-    parser.add_argument("output_root", type=Path)
-    parser.add_argument("--cache-root", type=Path)
-    parser.add_argument("--no-cache", action="store_true")
-    arguments = parser.parse_args()
-    report = build_payload(
-        arguments.original_root,
-        arguments.localized_root,
-        arguments.output_root,
-        cache_root=arguments.cache_root,
-        no_cache=arguments.no_cache,
-    )
-    print(json.dumps(report, sort_keys=True))
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(_main())

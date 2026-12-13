@@ -13,9 +13,10 @@
 })(typeof unsafeWindow !== 'undefined' ? unsafeWindow : (typeof window !== 'undefined' ? window : globalThis), function (host) {
   'use strict';
 
-  const { normalizeRoute: canonicalLogicalRoute, physicalRoute, decodeHtmlEntities, matchingBrace, isBranchOpening, compositeKey,
+  const { normalizeRoute, physicalRoute, decodeHtmlEntities, matchingBrace, isBranchOpening, compositeKey,
     parseBraceExpr, serializeBraceExpr, rowIdentity: identityOf, rowIdentityKey, sameRow: compareRows } =
     host.SorceryParaTranz?.core || require('./15-core.js');
+  const canonicalLogicalRoute = value => normalizeRoute(value).toLowerCase();
   const TOKEN_PATTERN = /⟦[^⟦⟧]+⟧/;
   const TOKEN_RE = new RegExp(TOKEN_PATTERN.source, 'g');
   const TOKEN_EXACT_RE = new RegExp(`^${TOKEN_PATTERN.source}$`);
@@ -167,6 +168,7 @@
   function parseSlotLine(line, allowCjk = false) {
     const match = text(line).trim().match(SLOT_LINE_RE);
     if (!match) return null;
+    if (match[2] === '〔动态片段〕') return { token: match[1], expression: match[1], dynamicPlaceholder: true };
     const expression = match[2].trim() === '' ? match[1] : sourceMetadataText(match[2]).replace(/∅/g, '').trim();
     // A copied Chinese rendering in slot metadata is not a source expression.
     // Keep CJK labels inside ⟦…⟧ legal, but reject prose outside the marker so
@@ -182,13 +184,15 @@
     return { start, end: source.length - start, branch };
   }
 
-  function alternativeRanges(value, unwrapBranch = true) {
+  function alternativeRanges(value, unwrapBranch = true, literalRanges = []) {
     const source = text(value);
     const bounds = choiceBounds(source, unwrapBranch);
     if (!bounds) return [{ start: 0, end: source.length, value: source }];
     const result = [];
     let depth = 0, start = bounds.start;
     for (let index = start; index < bounds.end; index++) {
+      const literal = literalRanges.find(range => range.start === index);
+      if (literal) { index = literal.end - 1; continue; }
       if (source[index] === '{') depth++;
       else if (source[index] === '}') depth--;
       else if (source[index] === '|' && depth === 0) {
@@ -584,8 +588,33 @@
     return text(value).replace(/\r\n?/g, '\n').trim();
   }
 
+  // Same whitespace set as packager/core.py and template_compiler.py.
+  const DELETE_WHITESPACE = '[\\t-\\r \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]';
+  const onlyDeleteWhitespace = new RegExp(`^${DELETE_WHITESPACE}*$`);
+  const draftEdges = new RegExp(`^${DELETE_WHITESPACE}+|${DELETE_WHITESPACE}+$`, 'g');
+  const suppliedTranslation = row => field(row, ['translation', 'translated'], null);
+
+  function effectiveStage(row) {
+    const stage = Number(row?.stage ?? 0);
+    return stage === 0 && suppliedTranslation(row) === ' ' ? 1 : stage;
+  }
+
+  function normalizeTargetText(row) {
+    const value = text(suppliedTranslation(row));
+    return effectiveStage(row) > 0 && onlyDeleteWhitespace.test(value) ? '' : value;
+  }
+
+  function rowUsesTranslation(row) {
+    const stage = effectiveStage(row);
+    const supplied = suppliedTranslation(row);
+    if (typeof supplied !== 'string' || !(stage >= 0)) return false;
+    if (stage > 0) return true;
+    const draft = supplied.replace(draftEdges, '');
+    return draft !== '' && draft !== text(field(row, ['original', 'source'], '')).replace(draftEdges, '');
+  }
+
   function rowTranslation(row) {
-    return text(row?.translation ?? row?.translated).trim();
+    return effectiveStage(row) >= 0 ? normalizeTargetText(row).trim() : '';
   }
 
   function rowOriginal(row) {
@@ -593,28 +622,11 @@
   }
 
   function rowIsActive(row) {
-    // Review stage describes approval, not whether the editor has a draft.
-    // Preview every actual translation; writeback leaves stage unchanged.
-    return usefulTranslation(rowTranslation(row), rowOriginal(row));
+    return rowUsesTranslation(row) && !approvedEmpty(row);
   }
 
   function approvedEmpty(row) {
-    const supplied = field(row, ['translation', 'translated'], null);
-    if (!(Number(row?.stage) > 0) || typeof supplied !== 'string' || supplied.trim()) return false;
-    const context = row?.__ptContext || currentRowContext(row);
-    // Stage alone does not bind an empty target to a current occurrence.
-    // Exact structural owners qualify their literal members; standalone
-    // ordinary rows additionally need the producer's exact scalar witness.
-    const literal = context.sourceLiteral;
-    return !!((Number(row?.stage) === 1 || Number(row?.stage) >= 3) && literal && typeof literal.source_pointer === 'string'
-      && literal.source_pointer === context.sourcePointer
-      && typeof literal.source_owner === 'string'
-      && typeof literal.source_node === 'string'
-      && literal.source_node === text(field(row, ['original', 'source'], '')))
-      || !!(isTemplateRow(row) && context.sourcePointer && context.sourceWindow
-        && Array.isArray(context.templateMembers))
-      || !!context.templateOwners?.some(owner => owner.key && owner.original
-        && (owner.source_pointer || context.sourcePointer));
+    return effectiveStage(row) > 0 && typeof suppliedTranslation(row) === 'string' && normalizeTargetText(row) === '';
   }
 
   const TEMPLATE_SUFFIX_RE = /(?:^|\.)__(template|postpositive_template|body(?:_template)?)__$/i;
@@ -632,29 +644,22 @@
   }
 
   function translatedTemplate(row, allowFixed = false) {
+    if (!rowUsesTranslation(row)) return '';
     const value = rowTranslation(row);
     if (!value) return '';
     const context = row && (row.__ptContext || currentRowContext(row));
-    const expected = context && Array.isArray(context.tokens) ? context.tokens : [];
-    if (expected.length) {
-      const actual = tokenList(value);
-      const exactPermutation = actual.length === expected.length
-        && expected.every(token => actual.filter(item => item === token).length === 1)
-        && actual.every(token => expected.includes(token));
-      // A valid target template may intentionally contain only slot markers.
-      // `usefulTranslation` rejects token-only values because they have no
-      // letters, but an exact one-to-one permutation is still meaningful: it
-      // is the user's explicit Chinese slot order.  Keep copied source
-      // skeletons invalid while accepting reordered token-only templates.
-      if (!exactPermutation && !authoredParentOmission(row, context, expected, actual)) return '';
-      if (sourceKey(value) === sourceKey(rowOriginal(row))) return '';
-    } else if (!usefulTranslation(value, rowOriginal(row))) {
-      return '';
-    }
-    if (tokenList(value).length) return value;
-    if ((!expected.length || authoredParentOmission(row, context, expected, []))
-      && (allowFixed || isTemplateRow(row))) return value;
-    return '';
+    const actual = tokenList(value);
+    if (!validTargetTokens(row, context, tokenList(rowOriginal(row)), actual)) return '';
+    return actual.length || allowFixed || isTemplateRow(row) ? value : '';
+  }
+
+  function validTargetTokens(row, context, expected, actual) {
+    if (new Set(actual).size !== actual.length || actual.some(token => !expected.includes(token))) return false;
+    if (actual.length === expected.length) return true;
+    if (!(effectiveStage(row) > 0) || !isTemplateRow(row)) return false;
+    if (!context.sourcePointer && !Array.isArray(context.templateMembers)
+      && (templateAddress(row) || /(?:^|\n)\s*包含槽位[：:]/.test(context.raw))) return true;
+    return authoredParentOmission(row, context, expected, actual);
   }
 
   function authoredParentOmission(row, context, expected, actual) {
@@ -706,15 +711,10 @@
 
   function authorTargetIssue(row) {
     const context=row.__ptContext || currentRowContext(row), target=rowTranslation(row);
-    if (Number(row?.stage)>0 && typeof field(row,['translation','translated'],null)==='string'
-      && !target && !approvedEmpty(row)) return {key:rowKey(row),
-        translation:text(field(row,['translation','translated'],'')), missingTokens:[], reason:'empty-source-proof-required'};
+    if (approvedEmpty(row)) return null;
     const expected=tokenList(rowOriginal(row)), actual=tokenList(target);
-    if (!(Number(row?.stage)>0) || !isTemplateRow(row) || !expected.length
-      || !usefulTranslation(target,rowOriginal(row))) return null;
-    if (actual.length===expected.length && new Set(actual).size===actual.length
-      && actual.every(token=>expected.includes(token))) return null;
-    if (authoredParentOmission(row,context,expected,actual)) return null;
+    if (!(effectiveStage(row)>0) || !rowUsesTranslation(row) || !isTemplateRow(row) || !expected.length
+      || validTargetTokens(row,context,expected,actual)) return null;
     return {key:rowKey(row),translation:text(field(row,['translation','translated'],'')),
       missingTokens:expected.filter(token=>!actual.includes(token)),
       reason:context.sourceSlots?.length ? 'unproven-dynamic-omission' : 'source-proof-required'};
@@ -786,7 +786,10 @@
     if (source === '∅') return '';
     if (!source) return '';
     const seen = stack || new Set();
-    if (seen.has(source)) return '';
+    if (seen.has(source)) {
+      if (fallback?.bodyDisplays) fallback.bodyDisplays = null;
+      return '';
+    }
     seen.add(source);
 
     const child = scope?.childByExpanded instanceof Map
@@ -797,6 +800,7 @@
       // a new body scope, not expression recursion; resolveBody keeps the
       // occurrence-identity guard that still rejects actual body cycles.
       seen.delete(source);
+      if (approvedEmpty(child)) return '';
       const nested = resolveBody(child, index, new Set(seen), fallback, true);
       return nested || (fallback ? source : '');
     }
@@ -810,7 +814,7 @@
       seen.delete(source);
       return wrapped ? edges.prefix + edges.suffix : '';
     }
-    if (direct.found && direct.value && !tokenList(direct.value).length && !hasUntranslatedWords(source, direct.value)) {
+    if (direct.found && direct.value && !tokenList(direct.value).length) {
       seen.delete(source);
       return wrapped ? edges.prefix + direct.value + edges.suffix : direct.value;
     }
@@ -822,13 +826,24 @@
 
     if (child) {
       seen.delete(source);
+      if (approvedEmpty(child)) return '';
       const nested = resolveBody(child, index, new Set(seen), fallback, true);
       return nested || (fallback ? source : '');
     }
 
     if (choiceBounds(source)) {
       let complete = true;
-      const rendered = splitAlternatives(source).map(alternative => {
+      // Match an exact owned scalar before treating its literal pipe as syntax.
+      const literalRanges = (scope?.rows || []).flatMap(row => {
+        const original = rowOriginal(row);
+        if (!original.includes('|') || /[{}]/.test(original)) return [];
+        const start = source.indexOf(original);
+        if (start < 1 || source.indexOf(original, start + 1) >= 0
+          || !/[{|]$/.test(source.slice(0, start).trimEnd())
+          || !/^[}|]/.test(source.slice(start + original.length).trimStart())) return [];
+        return [{ start, end: start + original.length }];
+      });
+      const rendered = alternativeRanges(source, true, literalRanges).map(({ value: alternative }) => {
         if (!alternative.trim()) return '';
         const nested = resolveExpression(alternative, index, new Set(seen), fallback, scope);
         if (!nested) {
@@ -980,7 +995,7 @@
   function fallbackBodyTemplate(body, index, context, values, bindings, fallback) {
     const original = rowOriginal(body);
     if (isCanonicalTemplateRow(body) || Array.isArray(context.templateMembers)
-      || (isTemplateRow(body) && bindings.length && (!rowTranslation(body) || rowTranslation(body) === original))) {
+      || (isTemplateRow(body) && bindings.length && (!rowUsesTranslation(body) || rowTranslation(body) === original))) {
       if (fallback) {
         fallback.used = true;
         fallback.targetTemplate = true;
@@ -1001,11 +1016,36 @@
     return rowTranslation(completeBranchFallbackRow(index, body, fullSentence && fullSentence !== source ? fullSentence : expanded));
   }
 
+  function displayTemplate(body, index, template) {
+    const members = fastRows(index.compactMembers, body).filter(row =>
+      !row.__ptContext.ownerTokens.length && rowUsesTranslation(row) && !index.bodySet.has(row)
+      && !tokenList(rowTranslation(row)).length);
+    if (!members.length) return template;
+    const source = rowOriginal(body);
+    const tokens = tokenList(source);
+    const targetTokens = tokenList(template);
+    const parts = template.split(TOKEN_RE);
+    const fixed = source.split(TOKEN_RE);
+    for (const row of members) {
+      const position = fixed.findIndex(part => part.trim() === rowOriginal(row));
+      if (position < 0 || !rowOriginal(row)) continue;
+      // A fixed leaf may replace only its unchanged gap between the same two slots.
+      const gap = position ? targetTokens.indexOf(tokens[position - 1]) + 1 : 0;
+      if ((position && !gap) || tokens[position] !== targetTokens[gap]
+        || parts[gap].trim() !== rowOriginal(row)) continue;
+      parts[gap] = normalizeTargetText(row);
+    }
+    return parts.map((part, i) => part + (targetTokens[i] || '')).join('');
+  }
+
   function resolveBody(body, index, stack, fallback, preserveEdges = false, target) {
-    if (!body) return '';
+    if (!body || approvedEmpty(body)) return '';
     const context = body.__ptContext || currentRowContext(body);
     const seen = stack || new Set();
-    if (seen.has(body)) return '';
+    if (seen.has(body)) {
+      if (fallback?.bodyDisplays) fallback.bodyDisplays = null;
+      return '';
+    }
     seen.add(body);
     const values = Object.create(null);
     const bindings = bindingsForBody(index, body);
@@ -1026,7 +1066,9 @@
       }
       const directRows = binding.rowsByOriginal.get(sourceKey(token)) || [];
       let replacement = '';
+      let resolvedEmpty = false;
       for (const row of directRows) {
+        if (approvedEmpty(row)) { resolvedEmpty = true; break; }
         const value = rowIsActive(row) ? rowTranslation(row) : '';
         if (value && !tokenList(value).length) { replacement = value; break; }
       }
@@ -1044,13 +1086,15 @@
       const fixedReference = !binding.rows.length && !binding.childBodies.length
         && /^\s*\[[^\[\]]+\]\s*$/u.test(binding.sourceExpression)
         && binding.sourceKey !== binding.tokenKey && !outerBraceExpressions(binding.sourceExpression).length;
-      if (!replacement && !(fixedReference && authoredTargetTemplate && authoredHasFixedTranslation)) {
-        replacement = binding.sourceSlot || binding.childBodyPaths.size || binding.literalBranches?.length
+      if (!replacement && !resolvedEmpty && !(fixedReference && authoredTargetTemplate && authoredHasFixedTranslation)) {
+        replacement = binding.sourceSlot || binding.childBodyPaths.size || binding.childWindows?.size || binding.literalBranches?.length
           || scope.strictOccurrence || /^\s*\{\s*"/.test(binding.sourceExpression)
           ? resolveLiteralBranches(binding, index, seen, fallback, scope)
           : resolveExpression(binding.sourceExpression, index, new Set(seen), fallback, scope);
       }
-      const resolvedEmpty = replacement === '' && !!binding.sourceSlot;
+      resolvedEmpty ||= replacement === '' && (Boolean(binding.sourceSlot) || binding.rows.some(row =>
+        index.originalKey.get(row) === binding.sourceKey && approvedEmpty(row))
+        || binding.childBodies.some(child => !binding.childBodyPaths.get(child)?.length && approvedEmpty(child)));
       if (!replacement && !resolvedEmpty && binding.targetFallbackExpression
           && !(fixedReference && authoredTargetTemplate && authoredHasFixedTranslation)) replacement = binding.targetFallbackExpression;
       const authoredKeepsToken = authoredTargetTokens.has(token);
@@ -1075,7 +1119,7 @@
       seen.delete(body);
       return '';
     }
-    let rendered = replaceTokenIdentity(template, values);
+    let rendered = replaceTokenIdentity(displayTemplate(body, index, template), values);
     for (const token of tokenList(rendered)) {
       if (values[token] !== undefined) rendered = rendered.split(token).join(values[token]);
     }
@@ -1103,16 +1147,20 @@
         rendered = (rawTemplate.match(/^\s*/)?.[0] || '') + rendered + (rawTemplate.match(/\s*$/)?.[0] || '');
       }
     }
+    if (preserveEdges) fallback?.bodyDisplays?.set(body, rendered);
     return rendered;
   }
 
-  function expandedBodySource(body) {
+  function expandedBodySource(body, displayCalls = false) {
     const context = body.context && typeof body.context === 'object'
       ? body.context : (body.__ptContext || currentRowContext(body));
     const sourceExpression = contextSourceExpression(context, rowOriginal(body));
     let source = sourceExpression || (isTemplateRow(body) ? rowOriginal(body) : contextFullSentence(context, rowOriginal(body))) || rowOriginal(body);
     for (const slot of context.slots) {
-      if (source.indexOf(slot.token) >= 0) source = source.split(slot.token).join(slot.expression);
+      // Compact body slots label opaque calls as name(…) in the child
+      // and {BuildingBlock:name} in the surrounding branch.
+      const call = displayCalls && slot.expression.match(/^([\w-]+)\((?:…)?\)$/u);
+      if (source.includes(slot.token)) source = source.split(slot.token).join(call ? `{BuildingBlock:${call[1]}}` : slot.expression);
     }
     return source.replace(/∅/g, '');
   }
@@ -1170,7 +1218,7 @@
     return compatibility;
   }
 
-  function buildResolverIndex(rows, compactOwners) {
+  function buildResolverIndex(rows, compactOwners, compactChildren) {
     const index = {
       rows,
       byOriginal: new Map(),
@@ -1183,8 +1231,9 @@
       fileIdentity: new Map(),
       originalKey: new Map(),
       expandedBodyKey: new Map(),
+      bodyAddresses: new Map(),
       bindingsByBody: new Map(),
-      compactOwners,
+      compactOwners, compactChildren, compactMembers: new Map(),
       nextContentRow: new Map(),
       compatibilityByBody: new Map(),
       exactOccurrences: new Map(), membersByBody: new Map(), ownersByMember: new Map(),
@@ -1204,9 +1253,11 @@
       index.originalKey.set(row, original);
       index.fileIdentity.set(row, rowFileIdentity(row));
       addExactOccurrence(index, row);
+      for (const owner of compactOwners.get(row) || []) addFastRow(index.compactMembers, owner, row);
       add(index.byOriginal, original, row);
       for (const ownerToken of context.ownerTokens || []) add(index.byOwnerToken, ownerToken, row);
       if (context.isBodyTemplate && isTemplateRow(row)) {
+        index.bodyAddresses.set(row, templateAddress(row));
         index.bodyOrdinal.set(row, index.bodies.length);
         index.bodies.push(row);
         index.bodySet.add(row);
@@ -1218,6 +1269,10 @@
         for (const body of pendingBodies) index.nextContentRow.set(body, row);
         pendingBodies = [];
       }
+    }
+    index.uniqueOccurrences = new Set();
+    for (const matches of index.exactOccurrences.values()) {
+      if (matches.length === 1) index.uniqueOccurrences.add(matches[0]);
     }
     for (const body of index.bodies) {
       const compatibility = legacyBodyCompatibility(index, body);
@@ -1243,7 +1298,7 @@
 
   function exactOccurrenceKey(row, reference = row) {
     const { key, original } = reference || {};
-    return compositeKey(canonicalLogicalRoute(physicalRowFile(row)), typeof key, key, typeof original, original);
+    return compositeKey(rowFileIdentity(row), typeof key, key, typeof original, original);
   }
 
   function addExactOccurrence(index, row) {
@@ -1515,14 +1570,47 @@
     // An exact key/original occurrence shared by multiple rows cannot be
     // safely attributed to this slot.  Keep the assignment fail-closed even
     // when one duplicate happens to carry a translated value.
-    binding.rows = binding.rows.filter(row =>
-      (index.exactOccurrences.get(exactOccurrenceKey(row)) || []).length === 1);
+    binding.rows = binding.rows.filter(row => index.uniqueOccurrences.has(row));
     binding.rowsByOriginal = new Map();
     for (const row of binding.rows) {
       if (binding.literalBranchRows?.has(row)) continue;
       const original = index.originalKey.get(row) || sourceKey(rowOriginal(row));
       if (!binding.rowsByOriginal.has(original)) binding.rowsByOriginal.set(original, []);
       binding.rowsByOriginal.get(original).push(row);
+    }
+    // A compact export can name the outer owner even when the scalar is
+    // inside a child selector. Share only the proved occurrence for display.
+    const body = binding.ownerBody;
+    let inherited = index.inheritedCompactLeaves?.get(body);
+    if (!inherited) {
+      index.inheritedCompactLeaves ??= new WeakMap();
+      index.inheritedCompactLeaves.set(body, inherited = []);
+      const address = index.bodyAddresses.get(body);
+      if (address && !body.__ptContext.sourcePointer && !body.__ptContext.templateMembers) {
+        const ancestors = new Set();
+        for (const owner of index.compactMembers.keys()) {
+          const parent = index.bodyAddresses.has(owner) ? index.bodyAddresses.get(owner) : templateAddress(owner);
+          if (addressContains(parent, address)) ancestors.add(owner);
+        }
+        if (ancestors.size) {
+          for (const [row, owners] of index.compactOwners) {
+            if (owners.has(body) || index.bodySet.has(row)) continue;
+            let inheritedOwner = false;
+            for (const owner of owners) if (ancestors.has(owner)) { inheritedOwner = true; break; }
+            if (!inheritedOwner || !compactOwnerContains(body, row)) continue;
+            const [ordinal, ...path] = compactMemberPath(body, row);
+            if (!/^\d+$/.test(ordinal) || !path.length) continue;
+            inherited.push({ row, path: path.join('/') });
+          }
+        }
+      }
+    }
+    const slots = index.bindingsByBody.get(body);
+    for (const { row, path } of inherited) {
+      const key = index.originalKey.get(row);
+      if (binding.rowsByOriginal.has(key) || sourceDisplayLiteralAt(binding.sourceExpression, path, index) !== row.original
+        || slots.some(slot => slot !== binding && sourceDisplayLiteralAt(slot.sourceExpression, path, index) === row.original)) continue;
+      if (legacyOccurrenceCandidates(binding.sourceExpression, rowOriginal(row)).length === 1) binding.rowsByOriginal.set(key, [row]);
     }
     binding.childByExpanded = new Map();
     for (const row of binding.childBodies) {
@@ -1581,10 +1669,20 @@
     return {found:true,value};
   }
 
-  function sourceDisplayLiteralAt(expression, relative) {
+  function sourceDisplayLiteralAt(expression, relative, index) {
     if (!expression) return undefined;
-    let node;
-    try { node = parseBraceExpr(expression); } catch (_) { return undefined; }
+    const trees = index && (index.sourceDisplayTrees ??= new Map());
+    let tree = trees?.get(expression);
+    if (!tree) {
+      try { tree = { root: parseBraceExpr(expression), literals: new Map() }; }
+      catch (_) { return undefined; }
+      trees?.set(expression, tree);
+    }
+    if (!tree.literals.has(relative)) tree.literals.set(relative, displayLiteralAtPath(tree.root, relative));
+    return tree.literals.get(relative);
+  }
+
+  function displayLiteralAtPath(node, relative) {
     const parts = relative.split('/').filter(Boolean);
     for (let offset = 0; offset < parts.length;) {
       const field = parts[offset++];
@@ -1658,12 +1756,10 @@
     };
     const before=execution(parent),after=execution(child);
     if (!before || !after || !afterContext.sourcePointer?.startsWith(beforeContext.sourcePointer + '/')) return true;
-    // BuildingBlock windows use a local execution root for each nested array;
-    // unlike stitch bodies, their JSON branch pointer does not extend that
-    // label. Exact reciprocal members and the child AST path still prove the
-    // occurrence. A non-root supplied execution remains authoritative.
-    if (before === 'root' && after === 'root'
-      && /^\/buildingBlocks\/[^/]+(?:\/|$)/.test(beforeContext.sourcePointer)
+    // A nested array can use its own execution root. The source pointer and
+    // reciprocal member still identify the enclosing branch.
+    if (after === 'root'
+      && /^\/(?:buildingBlocks|stitches)\/[^/]+(?:\/|$)/.test(beforeContext.sourcePointer)
       && Array.isArray(beforeContext.sourceWindow) && Array.isArray(afterContext.sourceWindow)) return true;
     const parts=afterContext.sourcePointer.slice(beforeContext.sourcePointer.length + 1).split('/');
     const selectors=['cycle','sequence','random','tag'];
@@ -1784,7 +1880,7 @@
         if (!sourceOnly && index.bodySet.has(row) && row !== body && (row.__ptContext || currentRowContext(row)).sourcePointer === current)
           return resolveBody(row, index, new Set(seen), fallback, true);
         if (!sourceOnly && typeof value === 'string' && value === exact[0].original) {
-          const target = text(field(row, ['translation', 'translated'], ''));
+          const target = rowUsesTranslation(row) ? normalizeTargetText(row) : '';
           // A scalar author's literal pipe cannot invent a selector arm.
           // Keep the original row/stage editable, but fail closed only here.
           if (scalarTargetChangesCapturedChoice(sourceSlot, current, value, target)) {
@@ -1833,51 +1929,73 @@
   function resolveLiteralBranches(binding, index, seen, fallback, scope) {
     const sourceNode = binding.sourceSlot?.source_node ?? sourceAstExpression(binding.sourceExpression);
     if (sourceNode) return resolveSourceNode(binding, sourceNode, index, seen, fallback, scope);
-    const childPaths = [...(binding.childBodyPaths || new Map()).entries()];
+    const branches = binding.literalBranches || EMPTY_ROWS;
     const unresolved = source => {
       if (!scope?.strictOccurrence) return resolveExpression(source, index, new Set(seen), fallback, scope);
       noteFallback(fallback, source);
       return fallback ? source : '';
     };
-    if (!binding.literalBranches?.length && !childPaths.length) return unresolved(binding.sourceExpression);
-    const visit = (node, path = []) => {
-      const children = childPaths.filter(([, childPath]) => samePath(childPath, path));
-      if (children.length === 1) {
-        const nested = resolveBody(children[0][0], index, new Set(seen), fallback, true);
-        return nested || (fallback ? serializeBraceExpr(node) : '');
+    if (!branches.length && !binding.childBodyPaths?.size && !binding.childWindows?.size) return unresolved(binding.sourceExpression);
+    const root = binding.literalPathTree ??= (() => {
+      const root = {};
+      const at = path => {
+        let current = root;
+        for (const part of path) {
+          current.next ??= new Map();
+          if (!current.next.has(part)) current.next.set(part, {});
+          current = current.next.get(part);
+        }
+        return current;
+      };
+      const addChild = (child, path) => {
+        const node = at(path);
+        (node.bodies ??= []).push(child);
+      };
+      for (const [child, path] of binding.childBodyPaths || []) addChild(child, path);
+      for (const [child, { path }] of binding.childWindows || []) addChild(child, path);
+      for (const branch of branches) at(branch.path).branch ??= branch;
+      return root;
+    })();
+    const visit = (node, proof, insideOption = false) => {
+      if (!proof) return unresolved(serializeBraceExpr(node));
+      if (proof.bodies?.length === 1) {
+        const child = proof.bodies[0];
+        const window = binding.childWindows?.get(child);
+        const prefix = window ? unresolved(window.prefix) : '';
+        if (approvedEmpty(child)) return prefix;
+        const nested = resolveBody(child, index, new Set(seen), fallback, true);
+        return nested ? prefix + nested : fallback ? serializeBraceExpr(node) : '';
       }
-      if (children.length > 1) {
+      if (proof.bodies?.length > 1) {
         noteFallback(fallback, serializeBraceExpr(node));
         return fallback ? serializeBraceExpr(node) : '';
       }
-      const branch = (binding.literalBranches || []).find(item => samePath(item.path, path));
+      const { branch } = proof;
       if (branch) {
         let cursor = 0;
         let result = '';
         for (const segment of branch.segments) {
           result += branch.source.slice(cursor, segment.start);
-          const supplied = text(field(segment.row, ['translation', 'translated'], ''));
-          const value = rowIsActive(segment.row) && supplied.trim() ? supplied : '';
+          const value = rowIsActive(segment.row) ? normalizeTargetText(segment.row) : '';
           // This segment already has an exact occurrence and source pointer.
           // Authored translations may retain names or spell codes (FOG/DOP);
           // shared English words do not make that exact leaf untranslated.
           if ((value || approvedEmpty(segment.row)) && !tokenList(value).length
-            && !(path.includes('options') && value.includes('|') && !rowOriginal(segment.row).includes('|'))) result += value;
+            && !(insideOption && value.includes('|') && !rowOriginal(segment.row).includes('|'))) result += value;
           else { noteFallback(fallback, rowOriginal(segment.row)); result += branch.source.slice(segment.start, segment.end); }
           cursor = segment.end;
         }
         return result + branch.source.slice(cursor);
       }
-      const hasOwnedDescendant = (binding.literalBranches || []).some(item => path.every((value, offset) => item.path[offset] === value))
-        || childPaths.some(([, childPath]) => path.every((value, offset) => childPath[offset] === value));
-      if (!hasOwnedDescendant) {
-        return unresolved(serializeBraceExpr(node));
+      if (node.type === 'sequence') {
+        const children = proof.next?.get('children')?.next;
+        return node.children.map((child, offset) => visit(child, children?.get(offset), insideOption)).join('');
       }
-      if (node.type === 'sequence') return node.children.map((child, offset) => visit(child, [...path, 'children', offset])).join('');
-      const options = node.options.map((child, offset) => visit(child, [...path, 'options', offset]));
+      const children = proof.next?.get('options')?.next;
+      const options = node.options.map((child, offset) => visit(child, children?.get(offset), true));
       return node.type === 'branch' ? '{{' + options.join('|') + '}}' : '{' + options.join('|') + '}';
     };
-    return visit(parseBraceExpr(binding.sourceExpression));
+    return visit(binding.literalSourceTree ??= parseBraceExpr(binding.sourceExpression), root);
   }
 
   function literalMemberPointerMatches(body, rowContext, reference, context) {
@@ -1904,25 +2022,7 @@
   }
 
   function compactTemplateOwner(index, body, row) {
-    const raw = (row.__ptContext || currentRowContext(row)).raw || '';
-    if (!raw.includes('所属模板')) return false;
-    const route = canonicalLogicalRoute(physicalRowFile(body));
-    if (!route || !sameIndexedFile(index, body, row)) return false;
-    const owned = [...raw.matchAll(/(?:^|\n)\s*所属模板\s*[:：]\s*([^\n]*)/g)].some(match => {
-      const separator = match[1].lastIndexOf('::');
-      const ownerRoute = canonicalLogicalRoute(match[1].slice(0, separator));
-      return separator > 0 && ownerRoute && (route === ownerRoute || route.endsWith('/' + ownerRoute))
-        && match[1].slice(separator + 2).trim() === rowKey(body);
-    });
-    if (!owned) return false;
-    if (!index.compactOwnersByKey) {
-      index.compactOwnersByKey = new Map();
-      for (const candidate of index.bodies) {
-        const key = canonicalLogicalRoute(physicalRowFile(candidate)) + '\u0000' + rowKey(candidate);
-        index.compactOwnersByKey.set(key, (index.compactOwnersByKey.get(key) || 0) + 1);
-      }
-    }
-    return index.compactOwnersByKey.get(route + '\u0000' + rowKey(body)) === 1;
+    return Boolean(index.compactOwners.get(row)?.has(body));
   }
 
   function bindBracketBlock(index, body, binding, root) {
@@ -1972,29 +2072,42 @@
       if (context.templateMembers.every(member => member.source_pointer?.startsWith(first + '/sequence/'))) slotPointer = first;
     }
     let root;
-    try { root = parseBraceExpr(binding.sourceExpression); } catch (_) { return; }
+    try { root = binding.literalSourceTree = parseBraceExpr(binding.sourceExpression); } catch (_) { return; }
     if (!slotPointer?.startsWith('/') || !Array.isArray(context.templateMembers)) {
       if (!slotPointer && !context.templateMembers && bindBracketBlock(index, body, binding, root)) return;
-      const rows = binding.rows.filter(row => compactTemplateOwner(index, body, row));
-      const visit = (node, path = []) => {
+      const rows = binding.rows.filter(row => compactTemplateOwner(index, body, row))
+        .map(row => ({ row, original: rowOriginal(row) })).filter(item => item.original);
+      if (rows.length < 2) return;
+      const uniqueOccurrences = new Map();
+      const path = [];
+      const visit = node => {
         if (node.type === 'text' && !node.opaqueReference) {
-          const segments = rows.flatMap(row => {
-            const original = rowOriginal(row), start = node.value.indexOf(original);
-            return original && start >= 0 && legacyOccurrenceCandidates(binding.sourceExpression, original).length === 1
-              ? [{ row, start, end: start + original.length }] : [];
-          }).sort((left, right) => left.start - right.start);
+          const segments = [];
+          for (const { row, original } of rows) {
+            const start = node.value.indexOf(original);
+            if (start < 0) continue;
+            if (!uniqueOccurrences.has(original))
+              uniqueOccurrences.set(original, legacyOccurrenceCandidates(binding.sourceExpression, original).length === 1);
+            if (uniqueOccurrences.get(original)) segments.push({ row, start, end: start + original.length });
+          }
+          if (segments.length < 2) return;
+          segments.sort((left, right) => left.start - right.start);
           let cursor = 0;
           for (const segment of segments) {
             if (segment.start < cursor || !/^(?:\s|<br\s*\/?>)*$/i.test(node.value.slice(cursor, segment.start))) return;
             cursor = segment.end;
           }
-          if (segments.length > 1 && /^(?:\s|<br\s*\/?>)*$/i.test(node.value.slice(cursor))) {
-            binding.literalBranches.push({ path, source: node.value, segments });
+          if (/^(?:\s|<br\s*\/?>)*$/i.test(node.value.slice(cursor))) {
+            binding.literalBranches.push({ path: path.slice(), source: node.value, segments });
             segments.forEach(segment => binding.literalBranchRows.add(segment.row));
           }
         }
         const field = node.type === 'sequence' ? 'children' : 'options';
-        (node[field] || []).forEach((child, offset) => visit(child, [...path, field, offset]));
+        node[field]?.forEach((child, offset) => {
+          path.push(field, offset);
+          visit(child);
+          path.length -= 2;
+        });
       };
       visit(root);
       return;
@@ -2190,11 +2303,12 @@
     }
   }
 
-  function exactChildBranchPath(expression, childSource, pointer, slotPointer, allowUnpointed = false, members = [], childSlotSource = '') {
+  function exactChildBranchPath(expression, childSource, pointer, slotPointer, allowUnpointed = false, members = [], childSlotSource = '', trees) {
     const unpointed = allowUnpointed && !pointer && !slotPointer;
     if (!unpointed && (!pointer || !slotPointer || !slotPointer.startsWith('/'))) return null;
     if (!unpointed && pointer !== slotPointer && !pointer.startsWith(slotPointer + '/')) return null;
     const display = value => {
+      if (!/\{(?:\s*"|BuildingBlock:)/.test(value)) return { value, calls: EMPTY_ROWS };
       let result = ''; const calls = [];
       for (let offset = 0; offset < value.length;) {
         if (/^\{\s*"/.test(value.slice(offset))) {
@@ -2249,7 +2363,7 @@
     // not another occurrence of this child's complete branch.
     // Only the already exact pointer-bound case may compare these two source
     // display forms. Raw invocation/parameter metadata is never rewritten.
-    const childView = display(childSource); const parentView = display(expression);
+    const childView = display(childSource);
     const stable = value => JSON.stringify(value, (_key, node) => node && typeof node === 'object'
       && !Array.isArray(node) ? Object.fromEntries(Object.keys(node).sort().map(key => [key, node[key]])) : node);
     const proofView = display(childSlotSource);
@@ -2258,24 +2372,27 @@
         || proofView.calls.some((call, index) => call != null && childView.calls[index] != null
           && stable(call) !== stable(childView.calls[index])))) return null;
     const source = sourceKey(unpointed ? childSource : childView.value).replace(/∅/g, '');
-    let root;
-    try { root = parseBraceExpr(unpointed ? expression : parentView.value); } catch (_) { return null; }
-    // Keep complete invocation ASTs beside this temporary display tree.
-    // Two known canonical calls must remain equal, including params/type;
-    // only macro-versus-canonical display aliases lack that extra evidence.
-    let callIndex = 0;
-    const annotate = node => {
-      if (node.opaqueReference) node.sourceInvocation = parentView.calls[callIndex++];
-      for (const child of node.children || node.options || []) annotate(child);
-    };
-    if (!unpointed) annotate(root);
-    const matches = [];
-    const visit = (node, path = []) => {
-      if (node.type === 'sequence' && sourceKey(serializeBraceExpr(node)) === source) matches.push(path);
-      const field = node.type === 'sequence' ? 'children' : 'options';
-      (node[field] || []).forEach((child, index) => visit(child, [...path, field, index]));
-    };
-    visit(root);
+    const treeKey = unpointed ? `raw:${expression}` : expression;
+    let tree = trees?.get(treeKey);
+    if (!tree) {
+      const parentView = display(expression);
+      let root;
+      try { root = parseBraceExpr(unpointed ? expression : parentView.value); } catch (_) { return null; }
+      const paths = new Map();
+      // Retain canonical calls, including their parameters, at each occurrence.
+      let callIndex = 0;
+      const visit = (node, path) => {
+        if (!unpointed && node.opaqueReference) node.sourceInvocation = parentView.calls[callIndex++];
+        if (node.type === 'sequence') addFastRow(paths, sourceKey(serializeBraceExpr(node)), { path });
+        const field = node.type === 'sequence' ? 'children' : 'options';
+        node[field]?.forEach((child, index) => visit(child, [...path, field, index]));
+      };
+      visit(root, []);
+      tree = { root, paths };
+      trees?.set(treeKey, tree);
+    }
+    const { root } = tree;
+    const matches = fastRows(tree.paths, source).map(match => match.path);
     if (unpointed) return matches.length === 1 ? matches[0] : null;
     // Identical child source trees may occur under different explicit owner
     // pointers. In that case the pointer steps below disambiguate the AST path.
@@ -2291,7 +2408,8 @@
       if (node.type !== 'sequence') return null;
       const children = (node.children || []).map((child, index) => ({ child, index }))
         .filter(({ child }) => ['choice', 'branch'].includes(child.type));
-      let choice = children.length === 1 && (step.sourceItem == null || step.sourceItem === 0) ? children[0] : null;
+      let choice = children.length === 1 && (step.sourceItem == null || step.sourceItem === 0
+        || (!members.length && matches.length === 1 && node.children.length === 1)) ? children[0] : null;
       if (!choice && step.branchPrefix) {
         // Fixed strings may coalesce in the display grammar. The complete
         // member pointers still give the ordered dynamic AST item positions.
@@ -2375,6 +2493,115 @@
     return true;
   }
 
+  function compactMemberPath(body, row) {
+    const key = rowKey(body);
+    const window = BODY_WINDOW.exec(key);
+    const stem = compactOwnerKey(window ? key.slice(0, window.index) : key.replace(TEMPLATE_SUFFIX_RE, ''));
+    const member = compactOwnerKey(rowKey(row));
+    return member.startsWith(stem + '.') ? member.slice(stem.length + 1).split('.') : [];
+  }
+
+  function bindCompactChild(index, body, child, bindings) {
+    const parent = index.bodyAddresses.get(body);
+    const address = index.bodyAddresses.has(child) ? index.bodyAddresses.get(child) : templateAddress(child);
+    if (!addressContains(parent, address)) return;
+    const relative = address.path.slice(parent.path.length);
+    const ordinal = relative[0];
+    const pointer = '/' + address.path.join('/');
+    const slotPointer = '/' + address.path.slice(0, parent.path.length + 1).join('/');
+    const expanded = index.expandedBodyKey.get(child) || sourceKey(expandedBodySource(child));
+    if (!expanded) return;
+    const childContext = child.__ptContext;
+    const opaqueExpanded = !childContext.sourcePointer && !childContext.templateSlotSources.length
+      ? sourceKey(expandedBodySource(child, true)) : '';
+    const ownedOrdinal = binding => binding.rows.some(row => compactTemplateOwner(index, body, row)
+      && compactMemberPath(body, row)[0] === ordinal);
+    const candidates = bindings.flatMap(binding => {
+      if (binding.dynamicPlaceholder && binding.sourceExpression === binding.token) return [];
+      const trees = index.compactChildTrees ??= new Map();
+      const path = exactChildBranchPath(binding.sourceExpression, expanded, pointer, slotPointer, false, undefined, '', trees)
+        ?? (opaqueExpanded && opaqueExpanded !== expanded
+          ? exactChildBranchPath(binding.sourceExpression, opaqueExpanded, pointer, slotPointer, false, undefined, '', trees) : null);
+      if (path !== null) return [{ binding, path }];
+      return [];
+    });
+    const pointed = candidates.filter(({ binding }) => ownedOrdinal(binding));
+    const match = pointed.length === 1 ? pointed[0] : candidates.length === 1 ? candidates[0] : null;
+    if (match) {
+      match.binding.childBodyPaths.set(child, match.path);
+      match.binding.childBodies.push(child);
+      return;
+    }
+    if (candidates.length || !/^\d+$/.test(ordinal)) return;
+
+    // A window may occupy only the tail of a branch. Keep the preceding
+    // siblings in their own scope and reserve childBodyPaths for whole arms.
+    if (address.window?.[0] > 0 && relative.length === 2 && ['then', 'otherwise'].includes(relative[1])) {
+      const arm = relative[1] === 'then' ? 0 : 1;
+      const windows = bindings.flatMap(binding => {
+        if (!binding.sourceExpression.includes(expanded)) return [];
+        const root = parseBraceExpr(binding.sourceExpression);
+        const choice = root.children.length === 1 && root.children[0];
+        if (choice?.options?.length !== 2) return [];
+        const branch = serializeBraceExpr(choice.options[arm]);
+        if (!branch.endsWith(expanded) || branch.indexOf(expanded) !== branch.length - expanded.length) return [];
+        const prefix = branch.slice(0, -expanded.length);
+        if (!prefix || !ownedOrdinal(binding) && /[^{}|]/.test(prefix)) return [];
+        return [{ binding, prefix }];
+      });
+      if (windows.length === 1) {
+        const { binding, prefix } = windows[0];
+        (binding.childWindows ||= new Map()).set(child, { path: ['children', 0, 'options', arm], prefix });
+        binding.childBodies.push(child);
+        return;
+      }
+    }
+
+    // Placeholder slots have no displayed branch. Reconstruct the immediate
+    // options from child addresses and same-slot scalar rows where available.
+    const dynamic = bindings.filter(binding => binding.dynamicPlaceholder && binding.sourceExpression === binding.token);
+    const byOrdinal = dynamic.filter(binding => ownedOrdinal(binding) || binding.dynamicOrdinal === ordinal);
+    const label = expanded.replace(/<[^>]*>/g, '').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+    const byLabel = dynamic.filter(binding => !binding.rows.length && binding.dynamicOrdinal === undefined
+      && label.startsWith(binding.token.slice(1).split(':')[0].toLowerCase()));
+    const binding = byOrdinal.length === 1 ? byOrdinal[0] : byLabel.length === 1 ? byLabel[0] : null;
+    if (!binding || relative.length % 2 || !relative.every((part, i) =>
+      i % 2 ? ['then', 'otherwise'].includes(part) : /^\d+$/.test(part))) return;
+    binding.dynamicOrdinal = ordinal;
+    (binding.dynamicChildren ||= []).push({ child, relative, expanded });
+    binding.childBodies.push(child);
+  }
+
+  function resolveDynamicSource(body, binding) {
+    if (!binding.dynamicPlaceholder || binding.sourceExpression !== binding.token) return;
+    const items = [...(binding.dynamicChildren || [])];
+    for (const row of binding.rows) {
+      const relative = compactMemberPath(body, row);
+      if (relative.length < 2 || !relative.every((part, i) =>
+        i % 2 ? ['then', 'otherwise'].includes(part) : /^\d+$/.test(part))) continue;
+      if (relative.length % 2) relative.pop();
+      items.push({ relative, expanded: rowOriginal(row) });
+    }
+    if (new Set(items.map(item => item.relative[0])).size !== 1) return;
+    // Compact contexts omit the expression. Recover its conditional arms from
+    // the original array addresses, including nested otherwise/then chains.
+    const render = (members, depth, path) => {
+      const options = ['then', 'otherwise'].map((arm, offset) => {
+        const branch = members.filter(item => item.relative[depth + 1] === arm);
+        const branchPath = [...path, 'children', 0, 'options', offset];
+        const direct = branch.filter(item => item.relative.length === depth + 2);
+        if (direct.length) {
+          if (direct.length === 1 && direct[0].child) binding.childBodyPaths.set(direct[0].child, branchPath);
+          return direct.map(item => item.expanded).join('');
+        }
+        return branch.length ? render(branch, depth + 2, branchPath) : '';
+      });
+      return '{' + options.join('|') + '}';
+    };
+    binding.sourceExpression = render(items, 0, []);
+    binding.sourceKey = sourceKey(binding.sourceExpression);
+  }
+
   function bindingsForBody(index, body) {
     if (index.bindingsByBody.has(body)) return index.bindingsByBody.get(body);
     const context = body.__ptContext || currentRowContext(body);
@@ -2383,6 +2610,7 @@
       token: slot.token,
       sourceExpression: slot.expression,
       targetExpression: '',
+      dynamicPlaceholder: slot.dynamicPlaceholder,
     }));
     const bindings = effectiveSlots.map((slot, sourceIndex) => ({
       token: slot.token,
@@ -2397,7 +2625,8 @@
           ? [sourceKey(variant), sourceKey(renderOnlyEdges(variant).content)] : [sourceKey(variant)])),
       targetExpression: slot.targetExpression || '',
       targetFallbackExpression: slot.targetExpression || '',
-      preferChildBodies: Boolean(compatibility || Array.isArray(context.templateMembers)),
+      preferChildBodies: Boolean(compatibility || Array.isArray(context.templateMembers) || index.bodyAddresses.get(body)),
+      dynamicPlaceholder: slot.dynamicPlaceholder,
       rows: [],
       childBodies: [],
       childBodyPaths: new Map(),
@@ -2432,6 +2661,8 @@
     const ambiguous = new Map();
     const candidates = new Set();
     if (exactMembers) exactMembers.forEach(row => candidates.add(row));
+    fastRows(index.compactMembers, body).forEach(row => candidates.add(row));
+    const addressChildren = index.compactChildren.get(body) || [];
     for (const binding of bindings) {
       for (const row of index.byOriginal.get(binding.tokenKey) || []) candidates.add(row);
       for (const variant of binding.sourceVariants) {
@@ -2453,8 +2684,9 @@
         const position = index.position.get(row) ?? -1;
         if (exactMembers) return exactMembers.includes(row);
         if (context.sourcePointer) return false;
-        if (index.compactOwners.get(row) === body) return true;
         if (compactTemplateOwner(index, body, row)) return true;
+        if (index.compactOwners.has(row)) return false;
+        if (index.bodyAddresses.get(body) && index.bodyAddresses.get(row)) return false;
         const rowContext = row.__ptContext;
         if (rowContext.sourcePointer || Array.isArray(rowContext.templateOwners)) return false;
         const memberKey = rowKey(row);
@@ -2525,7 +2757,9 @@
         ];
       });
     });
+    for (const child of addressChildren) bindCompactChild(index, body, child, bindings);
     bindings.forEach(binding => {
+      resolveDynamicSource(body, binding);
       const compact = binding.rows.some(row => compactTemplateOwner(index, body, row));
       if (compact) {
         const family = legacyTemplateFamily(body);
@@ -2534,10 +2768,11 @@
             ? rowKey(row).slice(family.root.length + 1).replace(/^\d+\./, '') : '';
           const path = '/' + suffix.split('.').map(part => ({ cyc: 'cycle', seq: 'sequence', rnd: 'random' })[part] || part).join('/');
           return [row, suffix && compactTemplateOwner(index, body, row)
-            && sourceDisplayLiteralAt(binding.sourceExpression, path) === rowOriginal(row) ? path : null];
+            && sourceDisplayLiteralAt(binding.sourceExpression, path, index) === rowOriginal(row) ? path : null];
         }));
-        if ([...paths.values()].every(Boolean)) {
-          binding.rows.sort((left, right) => paths.get(left).localeCompare(paths.get(right), 'en', { numeric: true }));
+        if (paths.size > 1 && [...paths.values()].every(Boolean)) {
+          const order = index.compactPathOrder ??= new Intl.Collator('en', { numeric: true });
+          binding.rows.sort((left, right) => order.compare(paths.get(left), paths.get(right)));
         }
       }
       if (compact || compatibility || context.templateSlotSources.length || (context.sourcePointer && exactMembers)) {
@@ -2554,17 +2789,20 @@
       || binding.childViews?.some(child => hasOpaqueSlot(child.slotBindings)));
   }
 
-  function renderOpaqueTemplate(sentence, target) {
+  function renderOpaqueTemplate(sentence, target, rendered = new Map()) {
+    if (rendered.has(sentence)) return rendered.get(sentence);
+    if (target && approvedEmpty(sentence.row)) return { type: 'sequence', children: [] };
     const bindings = new Map(sentence.slotBindings.map(binding => [binding.token, binding]));
-    const valid = candidate => {
+    const valid = (candidate, omissions = false) => {
       const tokens = tokenList(candidate);
-      return tokens.length === bindings.size && new Set(tokens).size === bindings.size
+      return candidate && (omissions || tokens.length === bindings.size) && new Set(tokens).size === tokens.length
         && tokens.every(token => bindings.has(token));
     };
     const source = [sentence.context?.sourceExpression, sentence.sourceTemplate, sentence.row?.original]
-      .map(safeSourceExpression).find(valid);
+      .map(safeSourceExpression).find(candidate => valid(candidate));
     if (!source) return null;
-    const translation = target && [sentence.targetTemplate, sentence.templateTranslation].find(valid);
+    const translation = target && [sentence.displayTemplate, sentence.targetTemplate, sentence.templateTranslation]
+      .find(candidate => valid(candidate, effectiveStage(sentence.row) > 0));
     const template = translation || source;
     const expand = (node, active) => {
       if (node.type === 'token' && !node.opaqueReference) {
@@ -2584,7 +2822,7 @@
           let parent = root;
           for (const part of path.slice(0, -1)) parent = parent?.[part];
           if (path.length && !parent?.[path.at(-1)]) continue;
-          const nested = renderOpaqueTemplate(child, target);
+          const nested = renderOpaqueTemplate(child, target, rendered);
           if (!nested) continue;
           replaced.push(path);
           if (path.length) parent[path.at(-1)] = nested;
@@ -2596,7 +2834,9 @@
       if (node.options) return { ...node, options: node.options.map(child => expand(child, active)) };
       return node;
     };
-    return expand(parseBraceExpr(template), new Set());
+    const display = expand(parseBraceExpr(template), new Set());
+    rendered.set(sentence, display);
+    return display;
   }
 
   function provedBodySource(body, context) {
@@ -2621,7 +2861,7 @@
     return result;
   }
 
-  function preserveBodyCalls(sentence, index, source, reviewOnly) {
+  function preserveBodyCalls(sentence, index, source, reviewOnly, opaqueTargets) {
     const { row: body, context, slotBindings } = sentence;
     const fields = ['englishComplete', 'chineseComplete', 'rawCompleteSource'];
     const typed = context.sourceSlots?.length;
@@ -2647,8 +2887,9 @@
     if (!typed && hasOpaqueSlot(slotBindings)
       && (source.includes('{BuildingBlock:') || sentence.translation.includes('{BuildingBlock:'))) {
       const english = renderOpaqueTemplate(sentence, false);
-      const chinese = renderOpaqueTemplate(sentence, true);
+      const chinese = renderOpaqueTemplate(sentence, true, opaqueTargets);
       if (english && chinese) {
+        sentence.opaqueDisplay = true;
         sentence.englishComplete = serializeBraceExpr(english);
         sentence.chineseComplete = serializeBraceExpr(chinese);
       }
@@ -2673,7 +2914,7 @@
     }
     if (!context.sourcePointer && !Array.isArray(context.templateMembers) && !context.templateSlotSources.length) {
       for (const view of childViews) {
-        if (paths.has(view.row) || view.context.sourcePointer || view.context.templateSlotSources.length) continue;
+        if (paths.has(view.row) || binding.childWindows?.has(view.row) || view.context.sourcePointer || view.context.templateSlotSources.length) continue;
         // An unpointed child needs one complete and unique subtree match.
         const expanded = index.expandedBodyKey.get(view.row) || sourceKey(expandedBodySource(view.row));
         const path = expanded ? exactChildBranchPath(binding.sourceExpression, expanded, '', '', true) : null;
@@ -2688,17 +2929,22 @@
   function reconstructBodyGroup(body, index) {
     const context = body.__ptContext || currentRowContext(body);
     const fullSentence = contextFullSentence(context, rowOriginal(body));
-    const fallback = { used: false, targetTemplate: false, leaves: [] };
+    // Reuse child displays produced while resolving the parent. Any recursion
+    // guard discards these because standalone child resolution has a new stack.
+    const fallback = { used: false, targetTemplate: false, leaves: [], bodyDisplays: new Map() };
+    const deleted = approvedEmpty(body);
     const targetTemplate = translatedTemplate(body, true);
     let rendered = resolveBody(body, index, new Set(), fallback, true, targetTemplate);
+    const bodyDisplays = fallback.bodyDisplays;
+    delete fallback.bodyDisplays;
     // Postpositive/body-review-only roots are source-only rows: unlike normal
     // runtime bodies they intentionally have no leaf rows in ParaTranz. Keep
     // the root visible and editable by exposing its token skeleton instead of
     // dropping the sentence when no runtime translation can be resolved.
     const reviewOnlyRoot = isPostpositiveTemplateRow(body);
-    if (reviewOnlyRoot && (!rendered || tokenList(rendered).length)) {
+    if (!deleted && reviewOnlyRoot && (!rendered || tokenList(rendered).length)) {
       rendered = targetTemplate
-        || rowTranslation(body)
+        || (rowUsesTranslation(body) && rowTranslation(body))
         || rowOriginal(body)
         || contextSourceExpression(context, rowOriginal(body))
         || contextFullSentence(context, rowOriginal(body));
@@ -2715,12 +2961,12 @@
       !context.slots.some(slot => slot.token === token && slot.expression.trim() === token)
       || tokenList(rowOriginal(body)).filter(value => value === token).length !== 1
       || remainingTokens.filter(value => value === token).length !== 1);
-    if (
+    if (!deleted && (
       !rendered
       || unresolvedTokens
       || (!fallback.used && !targetTemplate && hasUntranslatedWords(fullSentence, rendered))
-      || (!fallback.used && !usefulTranslation(rendered, fullSentence))
-    ) return null;
+      || (!fallback.used && !targetTemplate && !usefulTranslation(rendered, fullSentence))
+    )) return null;
     const compatibility = legacyBodyCompatibility(index, body);
     // The complete-sentence view must retain the expanded topology.  The
     // source-expression token skeleton is only the writeback/template form;
@@ -2763,6 +3009,9 @@
         claimedRows.push(member);
         if (index.bodySet.has(member)) collectOwnedRows(member);
       }
+      for (const member of fastRows(index.compactMembers, currentBody)) {
+        if (!index.bodySet.has(member) && !member.__ptContext.ownerTokens.length) claimedRows.push(member);
+      }
     };
     collectOwnedRows(body);
     if (!context.sourcePointer && !Array.isArray(context.templateMembers)) {
@@ -2775,8 +3024,9 @@
     const uniqueClaimedRows = claimedRows
       .filter(row => !seenClaimedRows.has(row) && (seenClaimedRows.add(row), true))
       .sort((left, right) => (index.position.get(left) ?? 0) - (index.position.get(right) ?? 0));
-    const templateTranslation = targetTemplate || (isCanonicalTemplateRow(body) ? rowOriginal(body) : '');
+    const templateTranslation = deleted ? '' : targetTemplate || rowOriginal(body);
     const childViewsByBody = new Map();
+    const opaqueTargets = new Map();
     const activeViews = new Set([body]);
     const publicBindings = (currentBody, template) => {
       const targetOrder = new Map(tokenList(template).map((token, index) => [token, index]));
@@ -2801,8 +3051,10 @@
       if (childViewsByBody.has(child)) return childViewsByBody.get(child);
       activeViews.add(child);
       const sourceTemplate = rowOriginal(child);
-      const targetTemplate = translatedTemplate(child);
-      const templateTranslation = targetTemplate || (isCanonicalTemplateRow(child) ? sourceTemplate : '');
+      const targetTemplate = translatedTemplate(child, true);
+      const templateTranslation = approvedEmpty(child) ? '' : targetTemplate || sourceTemplate;
+      const chineseComplete = bodyDisplays?.get(child)
+        ?? resolveBody(child, index, new Set(), { used: false, targetTemplate: false, leaves: [] }, true, targetTemplate);
       const slotBindings = publicBindings(child, templateTranslation);
       const owned = new Set([child]);
       for (const binding of slotBindings) {
@@ -2813,16 +3065,29 @@
         if (index.bodySet.has(member) && !slotBindings.some(binding => binding.childBodies.includes(member))) continue;
         owned.add(member);
       }
+      for (const member of fastRows(index.compactMembers, child)) {
+        if (!index.bodySet.has(member) && !member.__ptContext.ownerTokens.length) owned.add(member);
+      }
       const view = {
         row: child,
+        displayTemplate: displayTemplate(child, index, templateTranslation),
         sourceTemplate,
         targetTemplate,
         templateTranslation,
+        englishComplete: expandBodyDisplaySource(child, index, sourceTemplate, Boolean(child.__ptContext.sourceSlots?.length)),
+        chineseComplete,
         context: child.__ptContext || currentRowContext(child),
         slotBindings,
         rows: [child, ...[...owned].filter(row => row !== child)
           .sort((left, right) => (index.position.get(left) ?? 0) - (index.position.get(right) ?? 0))],
       };
+      if (!view.context.sourceSlots?.length && hasOpaqueSlot(slotBindings) && chineseComplete.includes('{BuildingBlock:')) {
+        const display = renderOpaqueTemplate(view, true, opaqueTargets);
+        if (display) {
+          view.expandedTarget = chineseComplete;
+          view.chineseComplete = serializeBraceExpr(display);
+        }
+      }
       activeViews.delete(child);
       childViewsByBody.set(child, view);
       return view;
@@ -2833,6 +3098,7 @@
       : fallback.targetTemplate ? 'source-template' : fallback.leaves.length ? 'partial-leaves' : 'none';
     const sentence = {
       kind: 'template',
+      displayTemplate: displayTemplate(body, index, templateTranslation),
       sourceTemplate: rowOriginal(body),
       targetTemplate,
       // Keep englishComplete as the normalized UI/writeback string.  The
@@ -2863,7 +3129,7 @@
     const callSyntax = /\{(?:BuildingBlock:|\s*")/;
     if (typed || index.membersByBody.has(body) || callSyntax.test(completeSource) || callSyntax.test(rendered)
       || callSyntax.test(rawCompleteSource) || context.slots.some(slot => callSyntax.test(slot.expression))) {
-      preserveBodyCalls(sentence, index, source, reviewOnlyRoot);
+    preserveBodyCalls(sentence, index, source, reviewOnlyRoot, opaqueTargets);
     }
     sentence.translation = sentence.chineseComplete;
     sentence.translated = sentence.chineseComplete;
@@ -2930,12 +3196,10 @@
     const represented = [];
     for (const row of members) {
       const original = text(field(row, ['original', 'source'], '')).trim();
-      const translation = text(field(row, ['translation', 'translated'], '')).trim();
+      const translation = rowTranslation(row);
       represented.push(row);
       if (field(row, ['key'], '')) keys.push(text(field(row, ['key'])));
-      // Review stage is approval state. The exact row's existing translation
-      // remains available to the preview and export even at stage zero.
-      if (!usefulTranslation(translation, original)) {
+      if (!rowUsesTranslation(row)) {
         if (original && !untranslated.includes(original)) untranslated.push(original);
         continue;
       }
@@ -2969,8 +3233,8 @@
       }
       for (const pair of plainValues) rendered = replaceFirst(rendered, pair.original, pair.translation);
     }
-    if (!rendered) return null;
     const translatedCount = plainValues.length + candidates.length + Object.keys(tokenValues).length;
+    if (!rendered && !translatedCount) return null;
     const fallbackLeaves = translatedCount ? untranslated.filter(value => value !== source) : [source];
     const fallback = {
       used: translatedCount === 0 || fallbackLeaves.length > 0,
@@ -2979,7 +3243,7 @@
     };
     const fallbackStatus = translatedCount === 0 ? 'untranslated'
       : fallback.used ? 'partial-leaves' : 'none';
-    const primary = candidateRows[0] || represented.find(row => usefulTranslation(field(row, ['translation', 'translated'], ''), field(row, ['original', 'source'], ''))) || first;
+    const primary = candidateRows[0] || represented.find(rowUsesTranslation) || first;
     return preserveExactStandaloneEdges({
       kind: 'plain',
       englishComplete: source,
@@ -3005,7 +3269,7 @@
     const source = rowOriginal(row);
     if (!source) return null;
     const context = row.__ptContext || currentRowContext(row);
-    const translated = rowIsActive(row) ? rowTranslation(row) : '';
+    const translated = rowIsActive(row) ? normalizeTargetText(row) : '';
     const empty = approvedEmpty(row);
     const rendered = empty ? '' : translated || source;
     const fallback = {
@@ -3184,6 +3448,42 @@
   const BLOCK_KEY = /(?:^|\.)buildingBlocks\.([^.[\]]+)/;
   const BODY_WINDOW = /\.(\d+)-(\d+)\.root[^.]*\.__body_template__$/;
   const FIGHT_BOUNDARY = /\.\d+(?:\.|$)/;
+  const PATH_ALIASES = { else: 'otherwise', cyc: 'cycle', seq: 'sequence', rnd: 'random' };
+  const addressSegment = part => Object.hasOwn(PATH_ALIASES, part) ? PATH_ALIASES[part] : part;
+
+  function templateAddress(row) {
+    const key = rowKey(row);
+    const file = rowFileIdentity(row);
+    const context = row.__ptContext || currentRowContext(row);
+    if (context.sourcePointer && isTemplateRow(row)) {
+      return { file, owner: key.match(/^s([12])\./i)?.[1] || key.match(/^Sorcery([12])\./i)?.[1] || '',
+        path: context.sourcePointer.slice(1).split('/').map(part => addressSegment(part.replace(/~1/g, '/').replace(/~0/g, '~'))),
+        window: context.sourceWindow };
+    }
+    return compactAddress(key, file);
+  }
+
+  function compactAddress(key, file) {
+    const body = key.match(/^s([12])\.((?:stitches|buildingBlocks)\..+)\.(\d+)-(\d+)\.root[^.]*\.__body_template__$/);
+    if (body && Number(body[4]) > Number(body[3])) {
+      return { file, owner: body[1], path: body[2].split('.').map(addressSegment), window: [Number(body[3]), Number(body[4])] };
+    }
+    if (!key.endsWith('.__template__')) return null;
+    const stem = key.replace(TEMPLATE_SUFFIX_RE, '');
+    const canonical = stem.match(/^Sorcery([12])\..*?\b(buildingBlocks|stitches)\.(.+)$/);
+    if (canonical) return { file, owner: canonical[1], path: [canonical[2], ...canonical[3].split('.').map(addressSegment)], window: null };
+    const fight = stem.match(/^(?:Sorcery([12])\.(.+?)\.)?situationContent\.(.+)$/);
+    return fight ? { file, owner: fight[1] || '', path: [fight[2] || '', 'situationContent', ...fight[3].split('.').map(addressSegment)], window: null } : null;
+  }
+
+  function addressContains(parent, child) {
+    if (!parent || !child || (parent.file && child.file && parent.file !== child.file)
+      || (parent.owner && child.owner && parent.owner !== child.owner)
+      || parent.path.length >= child.path.length || !parent.path.every((part, i) => part === child.path[i])) return false;
+    if (!parent.window) return true;
+    const ordinal = child.path[parent.path.length];
+    return /^\d+$/.test(ordinal) && Number(ordinal) >= parent.window[0] && Number(ordinal) < parent.window[1];
+  }
 
   function sourceAddress(key) {
     if (key.startsWith('BB.')) return key;
@@ -3251,38 +3551,183 @@
     return raw.includes('Source slots:') || raw.includes('Template slot sources:');
   }
 
-  function indexCompactGroups(index, claims, roots) {
-    if (!claims.size) return;
+  function compactOwnerKey(key) {
+    key = key.replace(/\[(\d+)\]/g, '.$1');
+    const namespace = /^(?:s[12]\.|Sorcery[12]\.(?:.+?\.)?)?(buildingBlocks|stitches)\./.exec(key);
+    if (namespace) {
+      key = key.slice(namespace[0].length);
+      key = namespace[1] === 'buildingBlocks' ? `BB.${key}`
+        : key.replace(/\.stitches\./g, '.').replace(/\.content(?=\.|$)/g, '');
+    }
+    return key.split('.').map(addressSegment).join('.');
+  }
+
+  const compactOwnerStems = new WeakMap();
+  const compactMemberKeys = new WeakMap();
+
+  function compactOwnerContains(owner, member) {
+    if (!owner || !member || typeof owner !== 'object' || typeof member !== 'object') return false;
+    const key = rowKey(owner);
+    let range = compactOwnerStems.get(owner);
+    if (range?.key !== key) {
+      const window = BODY_WINDOW.exec(key);
+      const stem = compactOwnerKey(window ? key.slice(0, window.index) : key.replace(TEMPLATE_SUFFIX_RE, ''));
+      compactOwnerStems.set(owner, range = { key, prefix: `${stem}.`, window });
+    }
+    const memberKey = rowKey(member);
+    let leaf = compactMemberKeys.get(member);
+    if (leaf?.key !== memberKey) compactMemberKeys.set(member, leaf = { key: memberKey, path: compactOwnerKey(memberKey) });
+    if (!leaf.path.startsWith(range.prefix)) return false;
+    if (!range.window) return true;
+    const ordinal = Number(/^\d+(?=\.|$)/.exec(leaf.path.slice(range.prefix.length))?.[0]);
+    return ordinal >= Number(range.window[1]) && ordinal < Number(range.window[2]);
+  }
+
+  function compactOwnerReference(label) {
+    if (!label.includes('::')) return null;
+    const [route, key, ...original] = label.split('::');
+    const wording = original.join('::');
+    return key === undefined ? null : {
+      route: canonicalLogicalRoute(route),
+      key: key.trim(),
+      original: original.length ? sourceKey(wording.includes('&') ? decodeHtmlEntities(wording) : wording) : null,
+    };
+  }
+
+  function indexCompactGroups(index, claims, roots, fixedCandidates, legacyFightLeaves) {
     const routeOf = row => index.routes[index.rowPos.get(row)] || '';
     const rootsByKey = new Map();
-    for (const root of roots) addFastRow(rootsByKey, compositeKey(routeOf(root), rowKey(root)), root);
+    const rootsByOriginal = new Map();
+    const byPath = new Map();
+    const addresses = new Map();
     const membersByRoot = new Map();
+    const ownersByMember = new Map();
+    const connect = (owner, row) => {
+      addFastRow(membersByRoot, owner, row);
+      addFastRow(ownersByMember, row, owner);
+    };
+    for (const root of roots) {
+      const route = routeOf(root);
+      const key = rowKey(root);
+      if (claims.size || legacyFightLeaves.length) addFastRow(rootsByKey, compositeKey(route, key), root);
+      const raw = typeof root.context === 'string' ? root.context : text(root.context?.raw || root.rowContext);
+      if (!/(?:^|[\r\n])[ \t]*(?:Source pointer|Template members)\s*:/i.test(raw)) {
+        const address = compactAddress(key, route);
+        if (address) {
+          const segments = address.path.map(segment => compositeKey(segment));
+          const indexedPath = `${compositeKey(route)}\u0000${segments.join('\u0000')}`;
+          addresses.set(root, { ...address, indexedPath, segments });
+          addFastRow(byPath, indexedPath, root);
+        }
+      }
+    }
+    for (const [child, address] of addresses) {
+      let end = address.indexedPath.length;
+      for (let length = address.path.length - 1; length > 0; length--) {
+        end -= address.segments[length].length + 1;
+        const candidates = byPath.get(address.indexedPath.slice(0, end));
+        if (!candidates) continue;
+        const parents = Array.isArray(candidates) ? candidates.filter(parent => addressContains(addresses.get(parent), address))
+          : addressContains(addresses.get(candidates), address) ? [candidates] : EMPTY_ROWS;
+        if (parents.length === 1) {
+          connect(parents[0], child);
+          addFastRow(index.compactChildren, parents[0], child);
+        }
+        if (parents.length) break;
+      }
+    }
+    let indexedOriginals = false;
+    const decodedSourceKey = value => sourceKey(value.includes('&') ? decodeHtmlEntities(value) : value);
+    const qualifiedReferences = new Map();
+    const ownerByLabel = new Map();
     for (const [row, labels] of claims) {
       const route = routeOf(row);
-      const owners = new Set();
-      index.exactCompactOwners.set(row, owners);
+      let owners;
       for (const label of labels) {
-        const separator = label.lastIndexOf('::');
-        const ownerRoute = separator < 0 ? '' : canonicalLogicalRoute(label.slice(0, separator));
-        if (separator >= 0 && (!ownerRoute || (route !== ownerRoute && !route.endsWith('/' + ownerRoute)))) continue;
-        const key = separator < 0 ? label : label.slice(separator + 2).trim();
-        const owner = rootsByKey.get(compositeKey(route, key));
-        if (!owner || owner === row || Array.isArray(owner) || owners.has(owner)) continue;
-        owners.add(owner);
-        if (!membersByRoot.has(owner)) membersByRoot.set(owner, []);
-        membersByRoot.get(owner).push(row);
+        let reference = qualifiedReferences.get(label);
+        if (reference === undefined) qualifiedReferences.set(label, reference = compactOwnerReference(label));
+        let matches;
+        if (reference) {
+          let indexed = ownerByLabel.get(route);
+          if (!indexed) ownerByLabel.set(route, indexed = new Map());
+          matches = indexed.get(label);
+          if (!matches) {
+            const ownerRoute = reference.route;
+            if (!ownerRoute || (route && route !== ownerRoute && !route.endsWith('/' + ownerRoute)
+              && !/^\d+$/.test(route))) {
+              matches = EMPTY_ROWS;
+            } else {
+              matches = fastRows(rootsByKey, compositeKey(route, reference.key));
+              if (reference.original !== null)
+                matches = matches.filter(root => decodedSourceKey(rowOriginal(root)) === reference.original);
+            }
+            indexed.set(label, matches);
+          }
+        } else {
+          matches = fastRows(rootsByKey, compositeKey(route, label));
+          if (!matches.length) {
+            const raw = typeof row.context === 'string' ? row.context : text(row.context?.raw ?? row.rowContext);
+            const tokens = raw.includes('所属槽位')
+              ? Array.from(raw.matchAll(/所属槽位[^\S\r\n]*[:：][^\S\r\n]*(⟦[^⟦⟧\r\n]+⟧)/g), match => match[1]) : EMPTY_ROWS;
+            const skeleton = decodedSourceKey(label);
+            const skeletonTokens = tokenList(skeleton);
+            if (tokens.some(token => skeletonTokens.includes(token))) {
+              if (!indexedOriginals) {
+                for (const root of roots) addFastRow(rootsByOriginal, compositeKey(routeOf(root), sourceKey(rowOriginal(root))), root);
+                indexedOriginals = true;
+              }
+              matches = fastRows(rootsByOriginal, compositeKey(route, skeleton))
+                .filter(root => compactOwnerContains(root, row));
+            }
+          }
+        }
+        if (matches?.length !== 1 || matches[0] === row || owners?.has(matches[0])) continue;
+        owners ??= new Set();
+        owners.add(matches[0]);
+        connect(matches[0], row);
       }
+      if (owners) index.exactCompactOwners.set(row, owners);
+    }
+    // Older FightScenes exports name the slot but omit the template owner.
+    // Include these leaves in the same sentence scope; the resolver still checks each occurrence.
+    for (const row of legacyFightLeaves) {
+      const context = currentRowContext(row);
+      if (context.sourcePointer || context.templateOwners || context.ownerTokens.length !== 1) continue;
+      const route = routeOf(row);
+      let stem = rowKey(row);
+      while (stem.includes('.')) {
+        stem = stem.slice(0, stem.lastIndexOf('.'));
+        const matches = fastRows(rootsByKey, compositeKey(route, `${stem}.__template__`));
+        if (!matches.length) continue;
+        const owner = matches[0];
+        if (matches.length === 1 && addresses.has(owner)
+          && currentRowContext(owner).slots.some(slot => slot.token === context.ownerTokens[0])) connect(owner, row);
+        break;
+      }
+    }
+    for (const row of fixedCandidates) {
+      const parts = rowKey(row).split('.');
+      if (!/^\d+$/.test(parts.pop())) continue;
+      const stem = parts.join('.');
+      const roots = fastRows(rootsByKey, compositeKey(routeOf(row), `${stem}.__template__`));
+      if (roots.length !== 1 || !addresses.has(roots[0])) continue;
+      const root = roots[0];
+      const original = text(field(row, ['original', 'source'], ''));
+      const fixed = rowOriginal(root).split(TOKEN_RE);
+      if (!original.trim() || fixed.flatMap(part => legacyOccurrenceCandidates(part, original)).length !== 1) continue;
+      index.exactCompactOwners.set(row, new Set([root]));
+      connect(root, row);
     }
     // A nested template can be both a member and an owner. Every row in its
     // connected group points to the same local slice in input order.
-    for (const start of claims.keys()) {
+    for (const start of ownersByMember.keys()) {
       if (index.compactGroups.has(start)) continue;
       const group = new Set([start]);
       const slice = [];
       for (const row of group) {
         index.compactGroups.set(row, slice);
-        for (const owner of index.exactCompactOwners.get(row) || []) group.add(owner);
-        for (const member of membersByRoot.get(row) || []) group.add(member);
+        for (const owner of fastRows(ownersByMember, row)) group.add(owner);
+        for (const member of fastRows(membersByRoot, row)) group.add(member);
       }
     }
     for (const row of index.byPosition) index.compactGroups.get(row)?.push(row);
@@ -3294,20 +3739,24 @@
       keylessByOccurrence: new Map(),
       rootsByOwner: new Map(), bySource: new Map(), anchors: new Map(), compactRows: new Map(),
       compactRoots: new Map(), compactTokens: new WeakMap(),
-      exactCompactOwners: new Map(), compactGroups: new WeakMap(),
+      exactCompactOwners: new Map(), compactChildren: new Map(), compactGroups: new WeakMap(),
       byPosition: new Array(rows.length), scopes: new Array(rows.length), routes: [], runs: new WeakMap(),
       tokenGroups: new WeakMap(), rendered: new WeakMap(), versions: new WeakMap(), valid: true, count: 0, version: 0,
       invalidate() { index.valid = false; },
     };
     const previousByRoute = new Map();
     const routeCache = new Map();
+    const scopesByRoute = new Map();
+    const fileRoute = file ? canonicalLogicalRoute(file) : '';
     const roots = [];
     const compactClaims = new Map();
+    const fixedCandidates = [];
+    const legacyFightLeaves = [];
     const { byId, byKey, rowPos, byOwner, rootsByOwner, byPosition, scopes, routes } = index;
     for (let position = 0; position < rows.length; position += 1) {
       const row = rows[position] && typeof rows[position] === 'object' ? rows[position] : { original: text(rows[position]) };
       const physical = row.__file || row.relative_path || row.relativePath || row.path || (row.file ? rowFile(row) : '');
-      if (file && physical && file !== physicalRoute(physical)) continue;
+      if (file && physical && fileRoute !== canonicalLogicalRoute(physical)) continue;
       const routeValue = row.logicalRoute || physical || file || row.fileId || row.file_id || row.__fileId;
       let route = '';
       if (routeValue) {
@@ -3328,17 +3777,33 @@
       byPosition[position] = row;
       const root = key.endsWith('__') && TEMPLATE_SUFFIX_RE.test(key);
       const scope = ownerScope(key, root);
-      const scopedKey = route ? compositeKey(route, scope) : scope;
+      let scopedKey = scope;
+      if (route) {
+        let keys = scopesByRoute.get(route);
+        if (!keys) scopesByRoute.set(route, keys = new Map());
+        scopedKey = keys.get(scope);
+        if (scopedKey === undefined) keys.set(scope, scopedKey = compositeKey(route, scope));
+      }
       scopes[position] = scopedKey;
       addFastRow(byOwner, scopedKey, row);
       if (root) addFastRow(rootsByOwner, scopedKey, row);
       const raw = typeof row.context === 'string' ? row.context : text(row.context?.raw || row.rowContext);
-      const ownerLabels = raw.includes('所属模板')
-        ? Array.from(raw.matchAll(/(?:^|[\r\n])[ \t]*所属模板[ \t]*[:：][ \t]*([^\r\n]*)/g), match => match[1].trim())
-        : EMPTY_ROWS;
+      let ownerLabels = EMPTY_ROWS;
+      const firstOwner = raw.indexOf('所属模板');
+      if (firstOwner >= 0) {
+        const start = Math.max(raw.lastIndexOf('\n', firstOwner), raw.lastIndexOf('\r', firstOwner)) + 1;
+        ownerLabels = Array.from(raw.slice(start).matchAll(/(?:^|[\r\n])[ \t]*所属模板[ \t]*[:：][ \t]*([^\r\n]*)/g),
+          match => match[1].trim());
+      }
+      const fightLeaf = !root && (key.includes('.situationContent.') || key.startsWith('situationContent.'));
       if (ownerLabels.length) {
         compactClaims.set(row, ownerLabels);
-      } else if (route && raw.includes('所属槽位')) {
+      } else if (fightLeaf && !raw) {
+        fixedCandidates.push(row);
+      } else if (fightLeaf && raw.includes('所属槽位')) {
+        legacyFightLeaves.push(row);
+      }
+      if (!ownerLabels.length && route && raw.includes('所属槽位')) {
         const token = raw.match(/(?:^|[\r\n])[ \t]*所属槽位[ \t]*[:：][ \t]*(⟦[^⟦⟧\r\n]+⟧)/)?.[1];
         if (token) {
           const reference = compositeKey(route, token);
@@ -3390,7 +3855,7 @@
         if (index.compactRows.has(reference)) addFastRow(index.compactRoots, reference, root);
       }
     }
-    indexCompactGroups(index, compactClaims, roots);
+    indexCompactGroups(index, compactClaims, roots, fixedCandidates, legacyFightLeaves);
     return index;
   }
 
@@ -3446,17 +3911,16 @@
 
   function sentenceScope(index, selected) {
     const compact = index.compactGroups.get(selected);
-    if (compact) return compact;
     const position = index.rowPos.get(selected);
     const scope = index.scopes[position];
     const route = index.routes[position] || '';
     const own = parseRowContext(selected);
-    const rows = new Set([selected]);
+    const rows = new Set(compact || [selected]);
     const add = candidates => candidates?.forEach(row => {
       if (!index.compactGroups.has(row)) rows.add(row);
     });
     const exact = own.sourcePointer || Array.isArray(own.templateMembers) || Array.isArray(own.templateOwners);
-    if (!exact) {
+    if (!compact && !exact) {
       const roots = fastRows(index.rootsByOwner, scope);
       if (roots.length) {
         const local = fastRows(index.byOwner, scope);
@@ -3473,7 +3937,8 @@
       if (root) rows.add(root);
     }
     for (const row of rows) {
-      if (!exact && isTemplateRow(row)) {
+      for (const member of index.compactGroups.get(row) || []) rows.add(member);
+      if (!compact && !exact && isTemplateRow(row)) {
         add(index.runs.get(row));
         if (index.compactRows.size) for (const token of tokenList(rowOriginal(row))) {
           const reference = compositeKey(route, token);
@@ -3508,6 +3973,7 @@
   function selectBody(index, active) {
     const candidates = index.bodies.filter(body => body === active
       || bindingsForBody(index, body).some(binding => binding.rows.includes(active) || binding.childBodies.includes(active))
+      || (compactTemplateOwner(index, body, active) && !active.__ptContext.ownerTokens.length)
       || index.membersByBody.get(body)?.includes(active));
     if (!candidates.length) return null;
     const body = candidates.find(candidate => !index.bodies.some(parent => parent !== candidate
@@ -3530,18 +3996,25 @@
     const members = sentenceScope(index, row);
     const originals = new Map();
     const compactOwners = new Map();
+    const compactChildren = new Map();
+    const views = new Map();
     const local = members.map(member => {
       const view = { ...member, __ptContext: parseRowContext(member),
         __rowIndex: rowIndex(member) ?? index.rowPos.get(member) };
       originals.set(view, member);
+      views.set(member, view);
       return view;
     });
-    if (index.compactRows.size || index.exactCompactOwners.size) for (const view of local) {
-      const root = compactOwner(index, originals.get(view));
-      if (root) compactOwners.set(view, local[members.indexOf(root)]);
+    for (const view of local) {
+      const member = originals.get(view);
+      const exact = index.exactCompactOwners.get(member);
+      const root = exact ? null : compactOwner(index, member);
+      if (exact || root) compactOwners.set(view, new Set([...(exact || [root])].map(owner => views.get(owner)).filter(Boolean)));
+      const children = fastRows(index.compactChildren, member);
+      if (children.length) compactChildren.set(view, children.map(child => views.get(child)).filter(Boolean));
     }
     const active = local[members.indexOf(row)];
-    const resolver = local.some(isTemplateRow) ? buildResolverIndex(local, compactOwners) : null;
+    const resolver = local.some(isTemplateRow) ? buildResolverIndex(local, compactOwners, compactChildren) : null;
     let body = null;
     if (resolver) body = resolver.bodies.length === 1 && resolver.bodies[0] === active ? active : selectBody(resolver, active);
     let sentence;
@@ -3687,7 +4160,7 @@
   }
 
   function rowFileIdentity(row) {
-    return identityOf(row).route;
+    return canonicalLogicalRoute(identityOf(row).route);
   }
 
   function sentenceRows(sentence) {
@@ -3696,6 +4169,7 @@
   }
 
   function sameRow(left, right, universe = null, multiplicities = null) {
+    if (left === right) return Boolean(left);
     return compareRows(left, right, { universe,
       count: row => keyMultiplicity(universe, row, multiplicities),
       exactSource: (a, b) => [a, b].some(row => {
@@ -3891,18 +4365,6 @@
     return parts.includes(hint);
   }
 
-  function rawSlotMatch(row, slot, sentence) {
-    const original = sourceKey(rowOriginal(row));
-    const token = sourceKey(slot.token);
-    const sentenceContext = sentence && sentence.context ? sentence.context : currentRowContext(sentence && sentence.row);
-    if (row === sentence?.row && (sentenceContext.isBodyTemplate || isTemplateRow(row))) return false;
-    if (row === sentence?.row && original !== token) return false;
-    const variants = sourceVariants(slot.expression).map(sourceKey);
-    if (original === token || variants.includes(original)) return true;
-    const context = row.__ptContext || currentRowContext(row);
-    return context.slots.some(item => item.token === slot.token || sourceKey(item.expression) === sourceKey(slot.expression));
-  }
-
   /**
    * Infer ownership only inside the sentence's already-established member set.
    * Text describes the template topology here; it is never used to pull a
@@ -3912,11 +4374,26 @@
   function ownedRowsBySlot(sentence) {
     const context = sentence && sentence.context ? sentence.context : currentRowContext(sentence && sentence.row);
     const slots = Array.isArray(context.slots) ? context.slots : [];
+    const criteria = slots.map(slot => ({
+      token: sourceKey(slot.token), expression: sourceKey(slot.expression),
+      variants: new Set(sourceVariants(slot.expression).map(sourceKey)),
+    }));
     const members = sentenceRows(sentence);
     const owned = slots.map(() => []);
     const ambiguous = new Map();
     members.forEach(row => {
-      const eligible = slots.map((slot, index) => rawSlotMatch(row, slot, sentence) ? index : -1).filter(index => index >= 0);
+      if (row === sentence?.row && (context.isBodyTemplate || isTemplateRow(row))) return;
+      const original = sourceKey(rowOriginal(row));
+      let rowSlots;
+      const eligible = [];
+      criteria.forEach(({ token, expression, variants }, index) => {
+        if (original === token || (row !== sentence?.row && variants.has(original))) {
+          eligible.push(index);
+        } else if (row !== sentence?.row) {
+          rowSlots ??= (row.__ptContext || currentRowContext(row)).slots;
+          if (rowSlots.some(item => item.token === slots[index].token || sourceKey(item.expression) === expression)) eligible.push(index);
+        }
+      });
       if (!eligible.length) return;
       if (eligible.length === 1) {
         owned[eligible[0]].push(row);
@@ -3927,13 +4404,13 @@
         owned[hinted[0]].push(row);
         return;
       }
-      const signature = `${sourceKey(rowOriginal(row))}\u0000${eligible.join(',')}`;
+      const signature = `${original}\u0000${eligible.join(',')}`;
       if (!ambiguous.has(signature)) ambiguous.set(signature, { eligible, rows: [] });
       ambiguous.get(signature).rows.push(row);
     });
     // Equal wording and row order are not an occurrence identity. Keep the
     // group visible as ambiguous to callers, but do not attach it to slots.
-    return { slots, owned, ambiguous: [...ambiguous.values()] };
+    return { slots, owned, criteria, ambiguous: [...ambiguous.values()] };
   }
 
   /**
@@ -3995,13 +4472,12 @@
       });
     });
     const sentenceIndex = sentenceStart(sentence);
-    const variants = sourceVariants(slot.expression).map(sourceKey);
-    const token = sourceKey(slot.token);
+    const { variants, token } = ownership.criteria[slotIndex];
     return rows.sort((left, right) => {
       const leftOriginal = sourceKey(rowOriginal(left));
       const rightOriginal = sourceKey(rowOriginal(right));
-      const leftRank = leftOriginal === token ? 0 : variants.includes(leftOriginal) ? 1 : 2;
-      const rightRank = rightOriginal === token ? 0 : variants.includes(rightOriginal) ? 1 : 2;
+      const leftRank = leftOriginal === token ? 0 : variants.has(leftOriginal) ? 1 : 2;
+      const rightRank = rightOriginal === token ? 0 : variants.has(rightOriginal) ? 1 : 2;
       if (leftRank !== rightRank) return leftRank - rightRank;
       const leftIndex = rowIndex(left) ?? Number.MAX_SAFE_INTEGER;
       const rightIndex = rowIndex(right) ?? Number.MAX_SAFE_INTEGER;
@@ -4014,24 +4490,38 @@
     });
   }
 
+  function uniqueSlotRows(rows) {
+    const seen = new Set();
+    return rows.filter(row => {
+      const identity = rowIdentityKey(row);
+      if (seen.has(identity)) return false;
+      seen.add(identity);
+      return true;
+    });
+  }
+
   /** Map every body slot to the concrete ParaTranz rows that can fill it. */
   function mapSentenceSlots(sentence, allRows = []) {
     const context = sentence && sentence.context ? sentence.context : currentRowContext(sentence && sentence.row);
     const slots = Array.isArray(context.slots) ? context.slots : [];
     // Ownership inference walks all sentence members and performs ambiguity
     // resolution. Compute it once for the sentence instead of once per slot.
-    const ownership = ownedRowsBySlot(sentence);
+    let ownership;
     const explicitBindings = Array.isArray(sentence?.slotBindings) ? sentence.slotBindings : [];
+    const bindingsByIndex = new Map();
+    for (const binding of explicitBindings) {
+      const key = compositeKey(binding.sourceIndex, binding.token);
+      if (!bindingsByIndex.has(key)) bindingsByIndex.set(key, binding);
+    }
     let enricher = null;
     const enrich = member => {
       if (!enricher) enricher = createSlotRowEnricher(allRows);
       return enricher(member);
     };
     const mapped = slots.map((slot, sourceIndex) => {
-      const binding = explicitBindings.find(item => item.sourceIndex === sourceIndex && item.token === slot.token);
-      const candidates = binding ? binding.rows.flatMap(enrich)
-        .filter((row, index, values) => values.findIndex(value => sameRow(value, row, values)) === index)
-        : slotRows(sentence, slot, allRows, ownership, enrich);
+      const binding = bindingsByIndex.get(compositeKey(sourceIndex, slot.token));
+      const candidates = binding ? uniqueSlotRows(binding.rows.flatMap(enrich))
+        : slotRows(sentence, slot, allRows, ownership ??= ownedRowsBySlot(sentence), enrich);
       return {
         token: slot.token,
         expression: slot.expression,
@@ -4115,9 +4605,30 @@
     return Array.isArray(allRows) ? allRows.filter(row => sentenceMatchesQuery(sentence, row)) : [];
   }
 
-  function exactRow(rows, current) {
-    if (!current) return null;
-    return (Array.isArray(rows) ? rows : []).find(row => sameRow(row, current, rows)) || null;
+  const flowSlotCache = new WeakMap();
+  const noFlowRows = [];
+
+  function flowSlotState(sentence, allRows) {
+    let byRows = flowSlotCache.get(sentence);
+    if (!byRows) flowSlotCache.set(sentence, byRows = new WeakMap());
+    const members = sentenceRows(sentence);
+    let state = byRows.get(allRows);
+    if (state && state.version === sentence.version && state.memberRows === members && state.memberCount === members.length
+      && state.rowCount === allRows.length) return state;
+    const multiplicities = new Map();
+    for (const member of members) {
+      const key = rowKey(member);
+      if (!key) continue;
+      const route = rowFileIdentity(member);
+      let counts = multiplicities.get(key);
+      if (!counts) multiplicities.set(key, counts = { total: 0, routes: new Map() });
+      counts.total++;
+      counts.routes.set(route, (counts.routes.get(route) || 0) + 1);
+    }
+    state = { version: sentence.version, memberRows: members, memberCount: members.length, rowCount: allRows.length,
+      members: new Set(members), multiplicities, slotMap: null };
+    byRows.set(allRows, state);
+    return state;
   }
 
   function flowSide(entry, language) {
@@ -4131,12 +4642,14 @@
    * resolved before source text is inspected, so equal English fragments in
    * another row can never become active by accident.
    */
-  function flowTargetForRow(sentence, current, model, allRows = [], language = 'english') {
+  function flowTargetForRow(sentence, current, model, allRows = noFlowRows, language = 'english') {
     if (!sentence || !current || !model) return null;
     const members = sentenceRows(sentence);
-    const row = exactRow(members, current);
+    const flowRows = Array.isArray(allRows) ? allRows : noFlowRows;
+    const state = flowSlotState(sentence, flowRows);
+    const matches = (left, right) => sameRow(left, right, members, state.multiplicities);
+    const row = state.members.has(current) ? current : members.find(member => matches(member, current));
     if (!row) return null;
-    const universe = members;
     const selectedLanguage = language === 'chinese' || language === 'zh' ? 'chinese' : 'english';
     const languages = model.mode === 'bilingual'
       ? ['english', 'chinese']
@@ -4149,7 +4662,7 @@
     ]);
     const ownerVisiblePaths = owner => languages.flatMap(targetLanguage => leavesFor(targetLanguage)
       .filter(leaf => Array.isArray(leaf?.node?.templateOwners)
-        && leaf.node.templateOwners.some(item => sameRow(item?.row || item, owner, members)))
+        && leaf.node.templateOwners.some(item => matches(item?.row || item, owner)))
       .map(leaf => `${targetLanguage}:${leaf.path}`));
     const languagePaths = (predicate) => languages.flatMap(targetLanguage => leavesFor(targetLanguage)
       .filter(side => predicate(side, targetLanguage))
@@ -4166,13 +4679,13 @@
     // read from the live overlay so the highlight reflects an in-editor edit.
     const currentOriginal = sourceKey(rowOriginal(row || current));
     const leafOwnedByRow = (leaf, candidate) => Array.isArray(leaf?.node?.templateRows)
-      && leaf.node.templateRows.some(item => sameRow(item, candidate, members));
+      && leaf.node.templateRows.some(item => matches(item, candidate));
     const ownedLeaves = (targetLanguage, tokenName, value) => leavesFor(targetLanguage).filter(item => (
       item.type === 'text'
       && (!tokenName || sourceKey(item.templateToken).replace(/^⟦|⟧$/g, '') === tokenName)
       && (value === undefined || sourceKey(item.value) === value)
     ));
-    if (sameRow(sentence.row || members[0], row, members)) {
+    if (matches(sentence.row || members[0], row)) {
       // Selecting the owning complete sentence represents the whole visible
       // graph: fixed text, every slot/leaf occurrence, and both language
       // labels. Structural choice nodes are not rendered as selectable DOM
@@ -4184,7 +4697,7 @@
     // flow model carries an identity-only owner marker on exactly that
     // expanded subtree; use it to glow the child members without lighting the
     // parent's prefix/suffix or an equal-text sibling elsewhere.
-    const childBody = members.find(candidate => sameRow(candidate, row, members)
+    const childBody = isTemplateRow(row) && members.find(candidate => matches(candidate, row)
       && candidate !== sentence.row
       && isTemplateRow(candidate));
     if (childBody) {
@@ -4196,8 +4709,8 @@
       return { kind: 'template', paths, row };
     }
 
-    const slotMap = mapSentenceSlots(sentence, allRows);
-    const ownedSlots = slotMap.slots.filter(slot => slot.candidates.some(candidate => sameRow(candidate, row, members)));
+    const slotMap = state.slotMap ??= mapSentenceSlots(sentence, flowRows);
+    const ownedSlots = slotMap.slots.filter(slot => slot.candidates.some(candidate => matches(candidate, row)));
     const original = currentOriginal;
     const tokenSlot = ownedSlots.find(slot => sourceKey(slot.token) === original);
     if (tokenSlot) {
@@ -4206,10 +4719,9 @@
       return { kind: 'slot', token: tokenSlot.token, paths, row };
     }
 
-    const ownedCandidates = ownedSlots.flatMap(slot => slot.candidates || [])
-      .filter((candidate, index, values) => values.findIndex(item => sameRow(item, candidate, members)) === index)
+    const ownedCandidates = uniqueSlotRows(ownedSlots.flatMap(slot => slot.candidates))
       .filter(candidate => sourceKey(rowOriginal(candidate)) === currentOriginal);
-    const occurrence = Math.max(0, ownedCandidates.findIndex(candidate => sameRow(candidate, row, members)));
+    const occurrence = Math.max(0, ownedCandidates.findIndex(candidate => matches(candidate, row)));
     const ownedSlot = ownedSlots[Math.min(occurrence, Math.max(0, ownedSlots.length - 1))] || ownedSlots[0];
     const tokenName = sourceKey(ownedSlot?.token).replace(/^⟦|⟧$/g, '');
     const englishOwned = ownedLeaves('english', tokenName, currentOriginal);
@@ -4223,15 +4735,16 @@
       // without searching the complete model by source text.
       const selectedOwned = ownedLeaves(targetLanguage, tokenName)
         .filter(item => leafOwnedByRow(item, current) || leafOwnedByRow(item, row));
+      const expectedLeaves = selectedOwned.length ? EMPTY_ROWS : ownedLeaves(targetLanguage, tokenName, expectedValue);
+      const sourceLeaves = expectedLeaves.length || selectedOwned.length || expectedValue === currentOriginal
+        ? EMPTY_ROWS : ownedLeaves(targetLanguage, tokenName, currentOriginal);
       const selectedMatch = selectedOwned[0]
-        || ownedLeaves(targetLanguage, tokenName, expectedValue)[occurrence]
-        || ownedLeaves(targetLanguage, tokenName, expectedValue)[0]
+        || expectedLeaves[occurrence] || expectedLeaves[0]
         // The live editor may contain a newer translation than the cached
         // Chinese template.  Keep the exact slot/occurrence visible by its
         // source value instead of dropping the Chinese highlight merely
         // because the refreshed value is not present in the stale model.
-        || ownedLeaves(targetLanguage, tokenName, currentOriginal)[occurrence]
-        || ownedLeaves(targetLanguage, tokenName, currentOriginal)[0]
+        || sourceLeaves[occurrence] || sourceLeaves[0]
         || (targetLanguage === 'english' ? sourceLeaf : null);
       const leafPath = selectedMatch?.path;
       return leafPath ? [`${targetLanguage}:${leafPath}`] : [];
@@ -4270,6 +4783,8 @@
     choiceBounds, alternativeRanges, splitAlternatives,
     hasCjkOutsideTokens,
     safeSourceExpression,
+    effectiveStage, normalizeTargetText, rowUsesTranslation, approvedEmpty,
+    templateAddress, addressContains, compactOwnerContains, compactOwnerReference,
     TEMPLATE_SUFFIX_RE, isTemplateRow,
     buildFastIndex,
     patchRowTranslation,

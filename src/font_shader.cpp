@@ -34,22 +34,46 @@ precision highp float;
 uniform vec4 color;
 uniform sampler2D tex;
 varying SFH_HIGHP vec2 _texCoord;
+float mtsdfCoverage(vec2 uv, float screenRange, float contour, float trueDistanceWeight,
+                    float opticalWeight) {
+    vec4 s = texture2D(tex, uv);
+    float median = max(min(s.r, s.g), min(max(s.r, s.g), s.b));
+    float distanceValue = mix(median, s.a, trueDistanceWeight);
+    float coverage = clamp((distanceValue - contour) * screenRange + 0.5, 0.0, 1.0);
+    coverage += opticalWeight * coverage * (1.0 - coverage);
+    // Keep saturated exterior texels transparent at the minimum screen range.
+    return coverage * smoothstep(0.0, 0.125, s.a);
+}
 void main() {
-    vec2 uvWidth = fwidth(_texCoord);
-    float alpha;
+    // Take derivatives before decoding the atlas plane or entering divergent branches.
+    vec2 dx = dFdx(_texCoord);
+    vec2 dy = dFdy(_texCoord);
+    vec2 pxSize = vec2(length(vec2(dx.x, dy.x)), length(vec2(dx.y, dy.y))) * 2048.0;
+    float footprint = max(pxSize.x, pxSize.y);
+    // Empty glyphs at x=2 expand four texels to the left into the pixel atlas gutter.
+    const float pixelPlaneEnd = 2.0 - 4.0 / 2048.0;
+    float alpha = 0.0;
     if (_texCoord.x < 1.0) {
         alpha = TEXTURE_2D_BIAS(tex, _texCoord, -0.25).r;
-    } else {
-        vec3 distances = texture2D(tex, fract(_texCoord)).rgb;
-        float plane = floor(_texCoord.x);
-        bool dynamicPage = plane == 4.0;
-        float distanceValue = distances.r;
-        if (plane == 2.0) distanceValue = distances.g;
-        if (plane == 3.0) distanceValue = distances.b;
-        float contour = _texCoord.y < 1.0 ? 0.5 : (dynamicPage ? 0.4255 : 0.44);
-        vec2 footprint = uvWidth * (dynamicPage ? 2048.0 : 4096.0);
-        float screenRange = (dynamicPage ? 6.0 : 8.0) / max(max(footprint.x, footprint.y), 0.0001);
-        alpha = clamp((distanceValue - contour) * screenRange + 0.5, 0.0, 1.0);
+    } else if (_texCoord.x < pixelPlaneEnd) {
+        alpha = texture2D(tex, fract(_texCoord)).r;
+    } else if (_texCoord.x >= 4.0) {
+        vec2 uv = fract(_texCoord);
+        float screenRange = max(8.0 / max(footprint, 0.0001), 1.0);
+        float contour = _texCoord.y < 1.0 ? 0.5 : 0.4255;
+        float trueDistanceWeight = smoothstep(4.0, 8.0, footprint);
+        float opticalWeight = 0.06 * smoothstep(1.15, 2.5, footprint);
+        if (footprint > 1.15) {
+            vec2 offsetA = 0.125 * dx + 0.375 * dy;
+            vec2 offsetB = 0.375 * dx - 0.125 * dy;
+            alpha = 0.25 * (
+                mtsdfCoverage(uv + offsetA, screenRange, contour, trueDistanceWeight, opticalWeight) +
+                mtsdfCoverage(uv - offsetA, screenRange, contour, trueDistanceWeight, opticalWeight) +
+                mtsdfCoverage(uv + offsetB, screenRange, contour, trueDistanceWeight, opticalWeight) +
+                mtsdfCoverage(uv - offsetB, screenRange, contour, trueDistanceWeight, opticalWeight));
+        } else {
+            alpha = mtsdfCoverage(uv, screenRange, contour, trueDistanceWeight, opticalWeight);
+        }
     }
     vec4 c = vec4(color.rgb, color.a * alpha);
     OUTPUT(c);

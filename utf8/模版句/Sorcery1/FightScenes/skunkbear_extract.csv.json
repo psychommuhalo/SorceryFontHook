@@ -3169,5 +3169,989 @@
     "translation": "⟦Moodily:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦Moodily:01⟧ = {moodily|weakly|feebly}"
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.3",
+    "original": " as it ",
+    "translation": "，同时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.2",
+    "original": " the creature's ",
+    "translation": "那生物的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.defend.2.0.1",
+    "original": " is weakening, little by little.",
+    "translation": "正一点点虚弱下去。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1",
+    "original": " looks ",
+    "translation": "看起来",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.dodge.1.0.1",
+    "original": " black-and-white fur stands up on end.",
+    "translation": "黑白相间的毛发根根竖起。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.strong.0.0.1",
+    "original": " stomps and staggers: it can barely stand.",
+    "translation": "步履蹒跚，它快站不住了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.strong.1.0.1",
+    "original": " is wheezing as it breathes.",
+    "translation": "呼吸急促，喘着粗气。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.strong.2.0.0",
+    "original": "You have cut a deep wound in ",
+    "translation": "你在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.strong.2.0.2",
+    "original": " side.",
+    "translation": "的侧腹砍出了一道深可见骨的伤口。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.strong.3.0.0",
+    "original": "Blood is now coursing freely through ",
+    "translation": "鲜血正顺着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.strong.3.0.2",
+    "original": " fur.",
+    "translation": "的毛皮肆意流淌。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.weak.0.0.1",
+    "original": " fur is thick with blood and scratches.",
+    "translation": "的毛皮上满是血污和伤痕。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.weak.1.0.1",
+    "original": " has lost a claw and limps as it moves.",
+    "translation": "断了一爪，走起路来一瘸一拐。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.weak.2.0.0",
+    "original": "The tip of ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.weak.2.0.2",
+    "original": " tail is no longer attached.",
+    "translation": "的尾尖被削掉了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.weak.3.0.1",
+    "original": " growls in  ",
+    "translation": "发出",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.monsterLines.weak.3.0.3",
+    "original": " pain.",
+    "translation": "痛吼。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0.0",
+    "original": "For a moment, ",
+    "translation": "有一瞬间，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.0.2",
+    "original": " is close enough that the terrible smell that hovers around it fills your nostrils. You retch, almost staggering.",
+    "translation": "离你极近，缭绕在它周围的可怕恶臭直钻你的鼻孔。你一阵干呕，险些站立不稳。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1.2",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.1.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.1",
+    "original": " like that ",
+    "translation": "这样的攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.2.cycle.0.0",
+    "original": "will ",
+    "translation": "就会",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.then.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.0",
+    "original": "The ",
+    "translation": "这只",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.4",
+    "original": " has ",
+    "translation": "已经",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.6",
+    "original": " you.",
+    "translation": "你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.weak.0.0.0",
+    "original": "Blood ",
+    "translation": "鲜血",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.damageCaused.plays.playerLines.weak.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.0",
+    "original": "Then you ",
+    "translation": "紧接着你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.2.0",
+    "original": "and ",
+    "translation": "而",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3.cycle.2.3.then.0",
+    "original": "is ",
+    "translation": "已",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.formatStrings.0.0.0.0.then.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3",
+    "original": ", knocking ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4.cycle.0.0",
+    "original": "you ",
+    "translation": "把你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0",
+    "original": "A quick lash with its ",
+    "translation": "迅疾如风的一记抽击，出自它的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3",
+    "original": " with its ",
+    "translation": "它的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3",
+    "original": ", and ",
+    "translation": "，随即",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6.else.0",
+    "original": "and it is on you",
+    "translation": "它已扑到了你身上",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.0",
+    "original": "roll across the mud, away from ",
+    "translation": "在泥浆中翻滚，远离那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.then.2.cycle.0.0",
+    "original": "afraid ",
+    "translation": "它畏惧了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.then.3",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.defend.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5",
+    "original": " up ",
+    "translation": "了起来，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0.0",
+    "original": "the air with its ",
+    "translation": "周遭的虚空，抡起那条",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.0.2",
+    "original": " tail",
+    "translation": "尾巴",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.1.0",
+    "original": "a nearby ",
+    "translation": "近旁的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4.cycle.1.2",
+    "original": " with its tail. ",
+    "translation": "，挥动长尾发力横扫。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.3",
+    "original": " its tail ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.5",
+    "original": " around ",
+    "translation": "围在了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.monstersPlan.plays.monsterLines.weak.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "The ",
+    "translation": "这",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.formatStrings.0.0.0.2",
+    "original": " creature has two main weapons - its long claws, and its terrible smell. ",
+    "translation": "生物主要有两种武器——它的长爪，和它可怕的气味。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.defend.0.0.0",
+    "original": "But ",
+    "translation": "但那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.defend.0.0.2",
+    "original": ",  ",
+    "translation": "它",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.defend.0.0.4",
+    "original": ". It rears up and waits, trying to stay out of reach. ",
+    "translation": "。它挺起身躯，警惕地对峙着，试图保持在你的攻击范围之外。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.dodge.0.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.dodge.0.0.2",
+    "original": " is  ",
+    "translation": "已",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.dodge.0.0.4",
+    "original": ". It stops and bats with a clawed paw",
+    "translation": "。它停在原地，用利爪试探着拍击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.strong.0.0.0.else.0",
+    "original": "At the last moment, ",
+    "translation": "就在最后一刻，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.strong.0.0.0.else.2",
+    "original": " charges!",
+    "translation": "发起了冲锋！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.strong.0.0.2.else.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.strong.0.0.2.then.0.then.0",
+    "original": "You drop and chop for its legs, cutting them out from underneath its body ",
+    "translation": "你俯身猛砍它的双腿，将其斩断",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.strong.0.0.2.then.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.weak.0.0.3",
+    "original": " a short way away from you and swipes with its enormous paws",
+    "translation": "在离你仅有几步之遥处，挥动巨爪向你扫来",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.opening.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.2",
+    "original": " the creature ",
+    "translation": "那生物",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.4",
+    "original": ", and ",
+    "translation": "，于是迅速",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.0.else.6",
+    "original": " quickly ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.0.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.1.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.10",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.4",
+    "original": " around ",
+    "translation": "绕过",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.2.0.0.6",
+    "original": ", keeping your ",
+    "translation": "，同时让自己的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.defend.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.defend.1.0.3",
+    "original": " the clearing ",
+    "translation": "这片空地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.defend.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1",
+    "original": " stays ",
+    "translation": "压低身形",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11",
+    "original": ", and you are ",
+    "translation": "，熏得你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.13",
+    "original": "!",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5",
+    "original": " to ",
+    "translation": "直直地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7",
+    "original": ". Then ",
+    "translation": "。紧接着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9",
+    "original": " tail ",
+    "translation": "尾巴",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.3",
+    "original": " you. ",
+    "translation": "你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.5",
+    "original": " you dive to one side, ",
+    "translation": "你向侧面猛扑闪避，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.dodge.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.0",
+    "original": "Emitting a  ",
+    "translation": "散发出一股犹如乱葬岗倾覆在周围一般",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.2",
+    "original": " smell like a graveyard had been dumped around you,",
+    "translation": "的恶臭，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.13",
+    "original": " as it comes near.",
+    "translation": "随着其逼近而扑面而来。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.7",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.1.0",
+    "original": "attacking with ",
+    "translation": "在挥动其",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.0.0.8.cycle.1.2",
+    "original": " and",
+    "translation": "发起猛攻的同时，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.11",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.3",
+    "original": " its ",
+    "translation": "它",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.5",
+    "original": " tail, ",
+    "translation": "尾巴，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.7",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.strong.1.0.9",
+    "original": " the ",
+    "translation": "那股",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.1",
+    "original": " makes a  ",
+    "translation": "挥出了一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.15",
+    "original": "!",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.3",
+    "original": " swipe with its claws, but you ",
+    "translation": "的爪击，但你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.5",
+    "original": ". You are ",
+    "translation": "。你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.0.0.7",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.3",
+    "original": " out with its claws, but you leap ",
+    "translation": "出利爪，你纵身",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.5",
+    "original": " - ",
+    "translation": "闪避——",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.6.sequence.3.1",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerDefends.plays.monsterLines.weak.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": ", but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.2",
+    "original": " has ",
+    "translation": "已",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.4",
+    "original": " your ",
+    "translation": "了你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.6",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.0",
+    "original": ", but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.4",
+    "original": " you ",
+    "translation": "，将你震向",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.6",
+    "original": " with ",
+    "translation": "，这势头皆是出自",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.defend.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0",
+    "original": ", catching ",
+    "translation": "，在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2",
+    "original": " a ",
+    "translation": "身上",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.2",
+    "original": " a light ",
+    "translation": "一记轻灵的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.4",
+    "original": " past ",
+    "translation": "，避开了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.dodge.1.0.6",
+    "original": " massive paws.",
+    "translation": "那双厚重的巨掌",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": ", ",
+    "translation": "，正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.4",
+    "original": " as it  ",
+    "translation": "，此时它",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.6",
+    "original": "! ",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.0",
+    "original": "You plunge your ",
+    "translation": "你将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.2",
+    "original": " deep into its thick skin",
+    "translation": "深深刺入了它厚实的皮肉",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.0",
+    "original": "Your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.1.2",
+    "original": " cuts deep",
+    "translation": "砍出一道深可见骨的伤口",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.2.0",
+    "original": "You feel the blade sink into ",
+    "translation": "你感到利刃没入",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.2.2",
+    "original": " fur",
+    "translation": "的毛皮之中",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.strong.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.6",
+    "original": " you! ",
+    "translation": "你之时！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.monsterLines.weak.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.1",
+    "original": ", you ",
+    "translation": "，挥剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.3",
+    "original": " at ",
+    "translation": "向",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.strong.0.0.1",
+    "original": " you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.strong.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.weak.0.0.1",
+    "original": ", you ",
+    "translation": "，朝",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.weak.0.0.3",
+    "original": " a mighty ",
+    "translation": "了一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.skunkbear.situationContent.playerLeads.plays.playerLines.weak.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
   }
 ]

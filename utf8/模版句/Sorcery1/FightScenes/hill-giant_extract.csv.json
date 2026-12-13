@@ -2518,5 +2518,989 @@
     "translation": "⟦CautiousButAngry:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦CautiousButAngry:01⟧ = {Cautious but angry, |Enraged but wary of you, |∅}"
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.defend.0.0.1",
+    "original": " is left breathless",
+    "translation": "上气不接下气",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.defend.1.0.1",
+    "original": " is ",
+    "translation": "只是",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.defend.1.0.3",
+    "original": " by your blade.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0",
+    "original": "A little blood leaks from ",
+    "translation": "一丝鲜血从",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4",
+    "original": ".",
+    "translation": "渗出。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.strong.0.0.1",
+    "original": " doubles over in pain.",
+    "translation": "疼得蜷缩成一团",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.strong.1.0.1",
+    "original": " gasps and heaves at the force of the blow.",
+    "translation": "在这一击的威力下喘息起伏。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.strong.2.0.1",
+    "original": " blood ",
+    "translation": "鲜血",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.strong.2.0.3",
+    "original": " from ",
+    "translation": "，全从",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.strong.2.0.5",
+    "original": ".",
+    "translation": "的躯体上淋漓而下。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.weak.0.0.1",
+    "original": " staggers against the cave wall, and the ground shakes.",
+    "translation": "踉跄撞向洞壁，连地面都随之震动。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.weak.1.0.1",
+    "original": " tumbles to ",
+    "translation": "颓然跪倒在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.monsterLines.weak.1.0.3",
+    "original": " knees, almost crushing you as he goes down.",
+    "translation": "双膝之上，倾倒而下的庞大躯体险些将你压在身下。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.defend.0.0.0",
+    "original": "You are ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.defend.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.dodge.0.0.0",
+    "original": "You are ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.strong.0.0.2",
+    "original": " to the rock floor, stunned by the blow.",
+    "translation": "岩石地面，被这一击打得晕头转向。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.strong.1.0.0",
+    "original": "You are knocked flying by ",
+    "translation": "你被",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.strong.1.0.2",
+    "original": " club.",
+    "translation": "的棍棒打得飞了出去。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你向后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.0.0.2",
+    "original": " backwards.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.1.0.0",
+    "original": "The blow catches ",
+    "translation": "这一击击中了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.1.0.2",
+    "original": " and you ",
+    "translation": "，让你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.1.0.4",
+    "original": ", almost ",
+    "translation": "，险些",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.damageCaused.plays.playerLines.weak.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.0.1",
+    "original": " an attack",
+    "translation": "发起攻击，燃起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.1.cycle.1.1",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.1.0.2",
+    "original": " an ",
+    "translation": "到一个",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.formatStrings.0.1.0.4",
+    "original": ", but misjudge.  ",
+    "translation": "，但判断失误了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1",
+    "original": " swipes for you with its club.",
+    "translation": "挥起棍棒扫向你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1",
+    "original": " punches at you.",
+    "translation": "一拳打向你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1",
+    "original": " raises its ",
+    "translation": "举起它那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3",
+    "original": " club and brings it ",
+    "translation": "棍棒，狠狠地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.else.0",
+    "original": "down ",
+    "translation": "下",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6.then.1",
+    "original": " you",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7",
+    "original": "!",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.1.0.5",
+    "original": " you ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.strong.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1",
+    "original": " kicks out with one ",
+    "translation": "飞起一只",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3",
+    "original": " foot.",
+    "translation": "脚踢了过来。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0",
+    "original": "Your own ",
+    "translation": "你那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2",
+    "original": " thrust is ",
+    "translation": "刺击被",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0",
+    "original": "You try to ",
+    "translation": "你试图",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.1.0.2",
+    "original": " but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.2.0.0",
+    "original": "You try to ",
+    "translation": "你试图",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.2.0.2",
+    "original": ", but you are off-balance ",
+    "translation": "，但重心不稳",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.dodge.2.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.cycle.0.0",
+    "original": "Your sword swings wide",
+    "translation": "你这一剑挥得太偏，招式走样",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.0.0.1",
+    "original": " as the blow ",
+    "translation": "，正撞上敌人的重击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.1.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.1.0.2",
+    "original": " through your own ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.weak.0.0.0",
+    "original": "You are caught off-balance",
+    "translation": "你失去了平衡",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monsterLeads.plays.playerLines.weak.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3",
+    "original": " his club across his body",
+    "translation": "他的棍棒挡在身前",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3",
+    "original": " eyes ",
+    "translation": "双眼",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4",
+    "original": " his club ",
+    "translation": "在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.4",
+    "original": " the ",
+    "translation": "着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6",
+    "original": " with one ",
+    "translation": "，用那只",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.monstersPlan.plays.monsterLines.weak.0.0.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "With a roar that shakes the rock, ",
+    "translation": "随着一声撼天动地的咆哮，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.formatStrings.0.0.0.2",
+    "original": " swings its club and comes for you, determined to crack open your bones! ",
+    "translation": "挥舞棍棒向你杀来，誓要敲碎你的骨头！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.defend.0.0.1",
+    "original": " raises his club defensively",
+    "translation": "举起棍棒防御",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.dodge.0.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.dodge.0.0.2",
+    "original": " tries to push you back with ",
+    "translation": "试图用",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.dodge.0.0.4",
+    "original": " great hand.",
+    "translation": "的巨手将你逼退。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.strong.0.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.strong.0.0.2",
+    "original": " throws ",
+    "translation": "将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.strong.0.0.4",
+    "original": " club with full force towards your skull!",
+    "translation": "手里的棍棒全力砸向你的脑袋！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.weak.0.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.weak.0.0.2",
+    "original": " lunges ",
+    "translation": "向你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.monsterLines.weak.0.0.4",
+    "original": " at you.",
+    "translation": "猛扑而来。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.playerLines.defend.0.0.0",
+    "original": "You raise your ",
+    "translation": "你举起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.playerLines.defend.0.0.2",
+    "original": " to cover your ",
+    "translation": "护住你那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.playerLines.defend.0.0.4",
+    "original": " body.",
+    "translation": "身躯。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.2",
+    "original": " to catch him a ",
+    "translation": "顺势一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.4",
+    "original": " blow",
+    "translation": "斩",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.5.then.0",
+    "original": ", knowing your ",
+    "translation": "，深知你手中的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.5.then.2",
+    "original": " will ",
+    "translation": "将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.playerLines.dodge.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.playerLines.strong.0.0.1",
+    "original": ", you swing your ",
+    "translation": "挥动",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.playerLines.strong.0.0.3",
+    "original": " sword for his neck. ",
+    "translation": "剑斩向他的颈项。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.playerLines.weak.0.0.1",
+    "original": ", you try a deep lunge for his ",
+    "translation": "，你试图一记深刺直取他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.opening.plays.playerLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You drop down, protecting yourself ",
+    "translation": "你蹲下身子保护自己",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.formatStrings.0.1.0.0",
+    "original": "Expecting a storm, you raise your guard. ",
+    "translation": "预料到会有狂风骤雨般的攻击，你架起防御。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You stay low. ",
+    "translation": "你伏下身体。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You keep up your defences. ",
+    "translation": "你维持着防御。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.defend.0.0.1",
+    "original": " watches you stupidly in return.",
+    "translation": "反过来呆头呆脑地看着你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.defend.1.0.1",
+    "original": " spits and waits.",
+    "translation": "啐了一口，等待着时机。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.defend.2.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6",
+    "original": ". You ",
+    "translation": "。你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.0",
+    "original": "Just in time: ",
+    "translation": "千钧一发之际，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.10",
+    "original": "! You ",
+    "translation": "！你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.0.0",
+    "original": "are just in time to ",
+    "translation": "及时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.11.cycle.0.2",
+    "original": " to one side",
+    "translation": "一旁",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.12",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.4",
+    "original": " its club ",
+    "translation": "木棒",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.6",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.strong.0.0.8",
+    "original": " in a single ",
+    "translation": "的一",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.weak.0.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.weak.0.0.4",
+    "original": " its terrible club. You ",
+    "translation": "着它那可怕的棍棒。你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.weak.0.0.5.cycle.2.1",
+    "original": " the rock for cover",
+    "translation": "岩石寻求掩护",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerDefends.plays.monsterLines.weak.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.0.0.0.1",
+    "original": ", you move ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.0.0.0.3.sequence.0.0",
+    "original": ", aiming to trap ",
+    "translation": "，意在把",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.0.0.0.3.sequence.0.2",
+    "original": " against the cave-wall",
+    "translation": "困在洞壁处",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.0.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你再次",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.formatStrings.1.0.0.2",
+    "original": " again. ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.3",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.7",
+    "original": " away",
+    "translation": "令其偏向一旁",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.defend.0.0.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.1",
+    "original": " as well as he can",
+    "translation": "着攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.0.0.1",
+    "original": " is ",
+    "translation": "已",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.0.0.3",
+    "original": ", club ",
+    "translation": "，棍棒",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.0.0.5",
+    "original": ", and cannot ",
+    "translation": "，已无法",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.0.0.7",
+    "original": " itself.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.1.0.0",
+    "original": "You ",
+    "translation": "你与对手",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.1.0.2",
+    "original": " in a mighty clash, but ",
+    "translation": "，在这声势惊人的交锋中，你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.1.0.4",
+    "original": " his blow ",
+    "translation": "了他的攻势",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.strong.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.weak.0.0.2",
+    "original": " swings for your head.",
+    "translation": "挥棒砸向你的脑袋。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.weak.1.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.weak.1.0.4",
+    "original": " and batters the ground.",
+    "translation": "，猛击地面。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.weak.2.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.monsterLines.weak.2.0.2",
+    "original": " swings.",
+    "translation": "挥舞起来。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.0.0.4",
+    "original": " with a ",
+    "translation": "，回敬以",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.1.0.0",
+    "original": "Grabbing a ",
+    "translation": "你抓起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0.1",
+    "original": ", you ",
+    "translation": "，将其",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.1.0.1.cycle.0.3",
+    "original": " it into the monster's eyes",
+    "translation": "怪物的眼睛",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.dodge.1.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.1",
+    "original": " a ",
+    "translation": "着一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.13",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.5",
+    "original": " that could ",
+    "translation": "，这力道足以",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.strong.0.0.9",
+    "original": ", you ",
+    "translation": "，你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.0.else.0",
+    "original": "Moving ",
+    "translation": "，移动",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.1",
+    "original": ", you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.4.cycle.1.0",
+    "original": "a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.7",
+    "original": " his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hill-giant.situationContent.playerLeads.plays.playerLines.weak.0.0.9.cycle.0.0.then.0",
+    "original": " with your ",
+    "translation": "，用你那",
+    "stage": 3
   }
 ]

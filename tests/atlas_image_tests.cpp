@@ -125,7 +125,7 @@ SFH_TEST(atlas_header_prefix_uses_actual_file_size_and_preserves_format) {
     SFH_REQUIRE(!sfh::decode_atlas_header(rgb, 16'000'000));
 }
 
-SFH_TEST(font_atlas_pair_requires_lossless_ktx_for_distance_and_png_for_bitmap) {
+SFH_TEST(font_atlas_pair_requires_native_font_and_grayscale_png) {
     sfh::DiskHeader header{};
     std::memcpy(header.magic, "sfhsdf01", 8);
     header.glyph_count = 1;
@@ -139,12 +139,12 @@ SFH_TEST(font_atlas_pair_requires_lossless_ktx_for_distance_and_png_for_bitmap) 
     std::memcpy(font.data(), &header, sizeof(header));
     std::memcpy(font.data() + sizeof(header), &glyph, sizeof(glyph));
     const auto ktx = rgb8_ktx(4096, 4096);
-    SFH_REQUIRE(sfh::parse_font_with_atlas(font, ktx).ok());
+    SFH_REQUIRE(!sfh::parse_font_with_atlas(font, ktx).ok());
     const auto distance = sfh::decode_atlas_header(std::span{ktx}.first(68), ktx.size());
     const auto bitmap = sfh::decode_atlas_header(grayscale_4096_header, grayscale_4096_header.size());
     SFH_REQUIRE(distance && bitmap);
-    SFH_REQUIRE(sfh::parse_font_with_atlas_size(font, *distance).ok());
-    SFH_REQUIRE(sfh::parse_font_with_atlas_size(font, *bitmap).error == sfh::ParseError::atlas_mismatch);
+    SFH_REQUIRE(!sfh::parse_font_with_atlas_size(font, *distance).ok());
+    SFH_REQUIRE(sfh::parse_font_with_atlas_size(font, *bitmap).error == sfh::ParseError::bad_magic);
     auto png = grayscale_4096_header;
     png[25] = std::byte{2};
     SFH_REQUIRE(!sfh::parse_font_with_atlas(font, png).ok());
@@ -257,27 +257,6 @@ SFH_TEST(rgb8_png_distance_atlas_decodes_all_filters_to_padded_ktx) {
     const auto png = build_test_rgb8_png(w, h, scanlines);
     const auto header = sfh::decode_rgb8_png_atlas_header(png);
     SFH_REQUIRE(header && header->width == w && header->height == h);
-
-    // Distance font accepts valid framed RGB8 PNG; bitmap font rejects it.
-    sfh::DiskHeader dh{};
-    std::memcpy(dh.magic, "sfhsdf01", 8);
-    dh.glyph_count = 1;
-    dh.units_per_em = 1000;
-    dh.atlas_size = 5;
-    dh.uv_scale = .05f;
-    sfh::DiskGlyph dg{};
-    dg.codepoint = 0x6c38;
-    dg.x_advance = 1000;
-    std::array<std::byte, sizeof(dh) + sizeof(dg)> dfont{};
-    std::memcpy(dfont.data(), &dh, sizeof(dh));
-    std::memcpy(dfont.data() + sizeof(dh), &dg, sizeof(dg));
-    // Square 4096x4096 framed RGB8 PNG for parse_font_with_atlas (sfhsdf01 requires atlas_size=4096).
-    const auto framed_4096_png = build_test_rgb8_png(4096, 4096, {0});
-    dh.atlas_size = 4096;
-    std::memcpy(dfont.data(), &dh, sizeof(dh));
-    SFH_REQUIRE(sfh::parse_font_with_atlas(dfont, framed_4096_png).ok());
-    std::memcpy(dfont.data(), "fontex02", 8);
-    SFH_REQUIRE(!sfh::parse_font_with_atlas(dfont, framed_4096_png).ok());
 
     const auto ktx = sfh::decode_rgb8_png_to_ktx(png);
     SFH_REQUIRE(ktx.has_value());

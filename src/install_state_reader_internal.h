@@ -1,7 +1,7 @@
 #pragma once
 
 #include "sfh/install_manifest.h"
-#include <Windows.h>
+#include "sfh/win32_handle.h"
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
@@ -11,27 +11,13 @@
 
 namespace sfh::state_reader {
 
+using sfh::UniqueHandle;
+using sfh::windows_error;
+
 inline constexpr std::wstring_view state_file_name = L"install.state";
 inline constexpr std::string_view current_state_schema = "sorcery-font-hook-install-state/v2";
 inline constexpr std::string_view observed_state_schema = "sorcery-font-hook-install-state/v3";
 
-class UniqueHandle {
-public:
-    explicit UniqueHandle(HANDLE value = INVALID_HANDLE_VALUE) noexcept : value_(value) {}
-    ~UniqueHandle() noexcept { reset(); }
-    UniqueHandle(const UniqueHandle&) = delete;
-    UniqueHandle& operator=(const UniqueHandle&) = delete;
-    HANDLE get() const noexcept { return value_; }
-    explicit operator bool() const noexcept { return value_ != INVALID_HANDLE_VALUE; }
-    void reset(HANDLE value = INVALID_HANDLE_VALUE) noexcept {
-        if (value_ != INVALID_HANDLE_VALUE) CloseHandle(value_);
-        value_ = value;
-    }
-private:
-    HANDLE value_;
-};
-
-std::wstring windows_error(std::wstring_view operation, DWORD code = GetLastError());
 bool read_text_file(const std::filesystem::path& path, std::string& bytes, std::wstring& error);
 bool split_ascii_crlf(std::string_view bytes, std::vector<std::string_view>& lines, std::wstring& error);
 std::vector<std::string_view> split_fields(std::string_view line);

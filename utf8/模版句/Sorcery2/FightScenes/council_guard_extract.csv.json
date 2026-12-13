@@ -4499,5 +4499,1265 @@
     "translation": "⟦Saxsmuth:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦Saxsmuth:01⟧ = {Saxsmuth|The dwarf}"
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.1",
+    "original": " is ",
+    "translation": "被打得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.3",
+    "original": " but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.8",
+    "original": ". ",
+    "translation": "身上。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2",
+    "original": " him.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0",
+    "original": "You ",
+    "translation": "你将他向后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2",
+    "original": " him a ",
+    "translation": "了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.0.0",
+    "original": "few ",
+    "translation": "几",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4",
+    "original": " back",
+    "translation": "步",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你一剑深深地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.2",
+    "original": " him deep in the side. His tunic ",
+    "translation": "了他的侧肋。他的外袍",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.0",
+    "original": "Your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.2",
+    "original": " makes him ",
+    "translation": "打得他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.1",
+    "original": " You have ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.3",
+    "original": " him. ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.0",
+    "original": "You cut a ",
+    "translation": "你划出了一道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.4",
+    "original": " across his ",
+    "translation": "，横贯他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.7.sequence.1.1",
+    "original": " is also ",
+    "translation": "也正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.defend.0.0.7.sequence.1.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.0.0",
+    "original": "For a moment you are ",
+    "translation": "有那么一会儿，你感到",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.cycle.1.0",
+    "original": "You shake your head to clear the ",
+    "translation": "你用力摇了摇头，试图甩脱那股",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.else.0",
+    "original": "<br>Saxsmuth is roaring and ",
+    "translation": "<br>萨卡斯缪萨正咆哮连连，同时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.else.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.then.0",
+    "original": "<br>Flanker is ",
+    "translation": "<br>弗伦柯正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.2.then.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.13",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.3",
+    "original": " you ",
+    "translation": "将你打得连连",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.7",
+    "original": ".<br>",
+    "translation": "。<br>",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.8.cycle.0.0",
+    "original": "Across the ",
+    "translation": "在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.strong.0.0.9",
+    "original": ", you see ",
+    "translation": "，你瞥见",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.0",
+    "original": "The ",
+    "translation": "那股",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.4",
+    "original": " you in the ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.0.0.7.sequence.0.2",
+    "original": " looks over in concern. 'Fight better,' he hisses. ",
+    "translation": "关切地望了过来。“好好打，”他嘶声低吼。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.0",
+    "original": "You ",
+    "translation": "你向后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.2",
+    "original": " back ",
+    "translation": "着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.4",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.damageCaused.plays.playerLines.weak.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.0.1",
+    "original": " is ",
+    "translation": "向你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.0.3",
+    "original": " for you.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.1.1",
+    "original": " is a blur of ",
+    "translation": "化作一团",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.1.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.2.1",
+    "original": " leaps to your ",
+    "translation": "跃向你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.2.3",
+    "original": " and attacks!",
+    "translation": "并发起攻击！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.2.cycle.1.0",
+    "original": "attack is fast, and ",
+    "translation": "的攻势快若闪电，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.3",
+    "original": " makes a ",
+    "translation": "简直是在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.5",
+    "original": " of your own ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.6.cycle.2.2",
+    "original": " attack",
+    "translation": "的攻势",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.else.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.0.0",
+    "original": "Spinning his halberd, ",
+    "translation": "舞动着长戟，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.0.2",
+    "original": " lands a single slicing blow. ",
+    "translation": "劈出一记凌厉的斩击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.1.0",
+    "original": "The second guard cheers as your opponent races forward, using the length of his vicious halberd to attack from the side and sweep your feet out from under you. ",
+    "translation": "伴随着另一名卫兵的喝彩声，你的对手猛冲向前，利用他那把凶残长戟的长度优势从侧面攻来，一招横扫将你绊倒。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.1.2",
+    "original": " The Guard laughs - then drops back into his stance, anticipating revenge.",
+    "translation": "守卫放声大笑——随后又摆出防御架势，等待着你的复仇。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.2",
+    "original": " another ",
+    "translation": "又一次",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.1.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.formatStrings.1.1.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0",
+    "original": ", as he ",
+    "translation": "，因为他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6",
+    "original": " across your cheek.",
+    "translation": "，正中你的脸颊。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0",
+    "original": ", as he ",
+    "translation": "，随着他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2",
+    "original": " at your ",
+    "translation": "，目标直指你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4",
+    "original": " with ",
+    "translation": "，用的是他那长戟的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6",
+    "original": " his halberd.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.6",
+    "original": " is ",
+    "translation": "实在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2.sequence.2.1",
+    "original": " calls out a warning - but it is too late, of course.",
+    "translation": "大声出言警告——但理所当然，已经太迟了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0",
+    "original": "His own ",
+    "translation": "他自己的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2",
+    "original": " is ",
+    "translation": "虽然",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4",
+    "original": ", but ",
+    "translation": "，但已",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6",
+    "original": " to ",
+    "translation": "将你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8",
+    "original": " you ",
+    "translation": "连连",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5",
+    "original": ", you are ",
+    "translation": "，你已",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.2",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.6",
+    "original": ", only to be ",
+    "translation": "，结果却",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.0",
+    "original": "Your ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.2",
+    "original": " is ",
+    "translation": "被",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.sequence.0.0",
+    "original": "<br>Meanwhile, ",
+    "translation": "<br>与此同时，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.5.sequence.0.2",
+    "original": " and the other guard are locked in a close match of sparring blades. Both seem to be tiring.",
+    "translation": "正与另一名守卫短兵相接、打得难解难分。双方似乎都开始体力不支了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.0.1",
+    "original": " his grip to hold his staff more loosely",
+    "translation": "手势，松了松握杖的力道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.sequence.1.1",
+    "original": " spins the staff in his hand once, then back again, sweeping through the air with a swish and clatter.",
+    "translation": "手中的长杖旋了一圈，又倏地转回，带出一阵呼啸的破空声。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.1",
+    "original": " He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1",
+    "original": " You see his ",
+    "translation": "你看到他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5",
+    "original": " tense; he is ",
+    "translation": "紧绷；他正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.9",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.3.1",
+    "original": " looks tense",
+    "translation": "显得极其紧绷",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0",
+    "original": "A ",
+    "translation": "一抹",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6",
+    "original": " the Guard's ",
+    "translation": "守卫的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.8",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.1.0.1",
+    "original": " his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.monstersPlan.plays.monsterLines.weak.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "The Guard raises his halberd. He is ",
+    "translation": "守卫高举长戟。他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.opening.formatStrings.0.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.opening.plays.monsterLines.defend.0.0.0",
+    "original": "The Guard shifts his halberd to cover himself",
+    "translation": "守卫转动长戟，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.opening.plays.monsterLines.defend.0.0.2",
+    "original": ".",
+    "translation": "护住了自己的周身。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.opening.plays.monsterLines.dodge.0.0.1",
+    "original": " turns his weapon about quickly, ",
+    "translation": "迅速调转武器，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.opening.plays.monsterLines.strong.0.0.1",
+    "original": " reacts with his a hefty sweep of his weapon. ",
+    "translation": "予以还击，抡起武器扫出一记势大力沉的横击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.opening.plays.monsterLines.weak.0.0.1",
+    "original": " responds with a tough blow, balancing strength and impact. ",
+    "translation": "回敬了一记势大力沉的猛击，兼具了力量与冲击力。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.formatStrings.0.0.0.3",
+    "original": " into a crouch. ",
+    "translation": "，摆出蹲伏姿态。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.formatStrings.0.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.formatStrings.0.1.0.2",
+    "original": " your defences. ",
+    "translation": "防御。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.formatStrings.0.2.0.0",
+    "original": "You ready yourself to block. ",
+    "translation": "你做好准备，随时准备格挡。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": " and keep up your defence.",
+    "translation": "，死死维持着防守姿态。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.formatStrings.1.1.0.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You ",
+    "translation": "你绕着他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.2",
+    "original": " around him",
+    "translation": "着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.formatStrings.2.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.0",
+    "original": ", and he ",
+    "translation": "，随后他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.2",
+    "original": " and watches you in return. ",
+    "translation": "，转而死死地盯着你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.3.sequence.0.0",
+    "original": "On the other side of the hall, ",
+    "translation": "在大厅的另一端，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.1.0.0",
+    "original": ", and he ",
+    "translation": "，随后他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.defend.1.0.2",
+    "original": " away.",
+    "translation": "退开了些许。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0",
+    "original": "His ",
+    "translation": "他这记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.0",
+    "original": ", as the Guard ",
+    "translation": "，因为守卫正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.2",
+    "original": " forward ",
+    "translation": "向前",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.4",
+    "original": ". It ",
+    "translation": "。这番猛攻",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.0",
+    "original": ", as he ",
+    "translation": "，此时他正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.2",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.4",
+    "original": " stroke. ",
+    "translation": "挥砍。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.0",
+    "original": ", as he tries a ",
+    "translation": "，因为他正试图发起一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.4",
+    "original": ". You ",
+    "translation": "。你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.7",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.else.1",
+    "original": ", you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.else.3",
+    "original": ", keeping the Guard ",
+    "translation": "，将守卫",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.else.5",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.then.3",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.0.0.0.then.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.0",
+    "original": "Your next ",
+    "translation": "你的下一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.0",
+    "original": "is a ",
+    "translation": "堪称",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.4",
+    "original": " swordplay",
+    "translation": "剑术",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.0.0",
+    "original": "You send him plunging backwards across the flagstones and into the door, which booms at the impact. ",
+    "translation": "你将他击退，让他踉跄着倒退走过石板地，重重撞在门上发出一声巨响。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.0.2",
+    "original": " laughs with amusement.",
+    "translation": "被逗得哈哈大笑。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.1.0",
+    "original": "For a moment, the Guard is distracted by the other fight across the room. An easy error to turn to your advantage: ",
+    "translation": "有那么一瞬，守卫被房间另一头的战斗分了神。这是一个能轻易转化为你优势的致命破绽：",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.2.0",
+    "original": "The fight has been going on too long for your liking. ",
+    "translation": "这场战斗拖延得实在太久，令你渐渐失去耐心。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.1",
+    "original": " is ",
+    "translation": "已",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.0",
+    "original": "poised to ",
+    "translation": "摆好了架势",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.3",
+    "original": " as you ",
+    "translation": "，面对你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.0",
+    "original": ", and so he ",
+    "translation": "，他也顺势",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.2",
+    "original": " your attack",
+    "translation": "你的攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.formatStrings.1.1.0.0.then.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.0",
+    "original": "But the ",
+    "translation": "但这股",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.12",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.4",
+    "original": " his ",
+    "translation": "他那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.6",
+    "original": " and you only ",
+    "translation": "上，你只给他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.8",
+    "original": " a ",
+    "translation": "一道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.0",
+    "original": "His ",
+    "translation": "他将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.2",
+    "original": " is ",
+    "translation": "猛地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.1",
+    "original": " He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.random.1.0",
+    "original": "smiles ",
+    "translation": "露出了一丝微笑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0",
+    "original": "But ",
+    "translation": "但他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.0",
+    "original": "he ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.2",
+    "original": " with a ",
+    "translation": "的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.4",
+    "original": " that",
+    "translation": "显得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2",
+    "original": " is ",
+    "translation": "如此",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": ", catching him ",
+    "translation": "，在他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.0.0.2",
+    "original": ".",
+    "translation": "时抓住了破绽。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.4",
+    "original": " his own ",
+    "translation": "他那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.strong.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.weak.0.0.2",
+    "original": " his own ",
+    "translation": "他那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.monsterLines.weak.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.0",
+    "original": "you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.2",
+    "original": " with your ",
+    "translation": "你那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.4",
+    "original": ", ",
+    "translation": "，动作",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.8",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": "you rush forward with a ",
+    "translation": "你疾冲向前，挥出一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.strong.0.0.2",
+    "original": " slash.",
+    "translation": "斩击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.strong.1.0.0",
+    "original": "you ",
+    "translation": "你的长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.strong.1.0.2",
+    "original": " your sword across his body",
+    "translation": "他的身躯",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.0.0.0",
+    "original": "you ",
+    "translation": "你迅猛地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.0.0.2",
+    "original": " your sword fast",
+    "translation": "长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.1.0.0",
+    "original": "you ",
+    "translation": "你将剑刃",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.1.0.4",
+    "original": " across his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.council_guard.situationContent.playerLeads.plays.playerLines.weak.1.0.6",
+    "original": ".",
+    "translation": "上。",
+    "stage": 3
   }
 ]

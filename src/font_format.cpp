@@ -2,7 +2,6 @@
 
 #include <algorithm>
 #include <cstring>
-#include <cmath>
 #include <limits>
 #include <utility>
 
@@ -78,12 +77,8 @@ ParseResult parse_font(std::span<const std::byte> bytes, AtlasSize atlas) noexce
         if (bytes.size() < sizeof(DiskHeader)) return failure(ParseError::truncated_header);
         DiskHeader header{};
         std::memcpy(&header, bytes.data(), sizeof(header));
-        const bool distance_field = std::memcmp(header.magic, "sfhsdf01", 8) == 0;
-        if (!distance_field && std::memcmp(header.magic, "fontex02", 8) != 0)
+        if (std::memcmp(header.magic, "fontex02", 8) != 0)
             return failure(ParseError::bad_magic);
-        if (distance_field && (header.atlas_size != 4096 ||
-                !std::isfinite(header.uv_scale) || header.uv_scale <= 0.0f || header.uv_scale > 1.0f))
-            return failure(ParseError::invalid_header);
 
         size_t glyph_bytes{}, ligature_bytes{}, kerning_bytes{}, expected{};
         if (!checked_mul(header.glyph_count, sizeof(DiskGlyph), glyph_bytes) ||
@@ -105,8 +100,6 @@ ParseResult parse_font(std::span<const std::byte> bytes, AtlasSize atlas) noexce
 
         auto font = std::unique_ptr<MasterFont>(new MasterFont{});
         std::memcpy(&font->header_, &header, sizeof(header));
-        font->distance_field_ = distance_field;
-        if (distance_field) std::memcpy(font->header_.magic, "fontex02", 8);
         font->glyphs_.reserve(header.glyph_count);
         font->ligatures_.reserve(header.ligature_count);
         font->kernings_.reserve(header.kerning_count);
@@ -124,18 +117,9 @@ ParseResult parse_font(std::span<const std::byte> bytes, AtlasSize atlas) noexce
             const int64_t width64 = int64_t(glyph.box_right) - glyph.offset_x;
             const int64_t height64 = int64_t(glyph.box_bottom) - glyph.offset_y;
             if (width64 < 0 || height64 < 0) return failure(ParseError::negative_rectangle);
-            const uint64_t width = distance_field
-                ? static_cast<uint64_t>(std::ceil(width64 * double(header.uv_scale)))
-                : (uint64_t(width64) + 63u) / 64u;
-            const uint64_t height = distance_field
-                ? static_cast<uint64_t>(std::ceil(height64 * double(header.uv_scale)))
-                : (uint64_t(height64) + 63u) / 64u;
-            // sfhsdf01: native bitmap in [0,1), SDF R/G/B in [1,2)/[2,3)/[3,4).
-            // Only this explicitly tagged format can carry encoded coordinates.
-            const uint64_t texture_x = distance_field
-                ? glyph.texture_x % atlas.width : glyph.texture_x;
-            if ((distance_field && glyph.texture_x / atlas.width > 3) ||
-                texture_x + width > atlas.width ||
+            const uint64_t width = (uint64_t(width64) + 63u) / 64u;
+            const uint64_t height = (uint64_t(height64) + 63u) / 64u;
+            if (uint64_t(glyph.texture_x) + width > atlas.width ||
                 uint64_t(glyph.texture_y) + height > atlas.height) {
                 return failure(ParseError::rectangle_outside_atlas);
             }

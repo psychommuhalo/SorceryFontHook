@@ -3540,5 +3540,1043 @@
     "translation": "⟦TimeToUseYour:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦TimeToUseYour:01⟧ = {Time to use your might.|Now you will show him your strength|∅}"
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.else.1",
+    "original": " with ",
+    "translation": "，带着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.2.then.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3",
+    "original": " his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.dodge.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.strong.0.0.3",
+    "original": " as blood ",
+    "translation": "，鲜血",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0.0",
+    "original": "leaks onto ",
+    "translation": "浸透了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.strong.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.2",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.4",
+    "original": " before ",
+    "translation": "，随即",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.3",
+    "original": " as your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.7",
+    "original": " his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.monsterLines.weak.2.0.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.defend.2.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.defend.2.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.0.0.0",
+    "original": "The wound ",
+    "translation": "伤口",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.0.0.2",
+    "original": " but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.1.0.0",
+    "original": "A ",
+    "translation": "只是",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.dodge.1.0.2",
+    "original": ", only.",
+    "translation": "而已。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.1.0.0",
+    "original": "You are ",
+    "translation": "一道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.1.0.2",
+    "original": " the ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.damageCaused.plays.playerLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.formatStrings.0.0.0.0",
+    "original": "Then ",
+    "translation": "转瞬之间，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.formatStrings.0.0.0.2",
+    "original": " gets the upper hand. ",
+    "translation": "占据了上风。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.formatStrings.0.1.0.0",
+    "original": "A moment later, ",
+    "translation": "片刻之后，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.formatStrings.0.1.0.2",
+    "original": " has you ",
+    "translation": "已将你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.formatStrings.0.1.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.formatStrings.1.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.formatStrings.1.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2",
+    "original": "lands a slight, stinging jab.",
+    "translation": "刺出轻灵而钻心的一剑。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2",
+    "original": " places a quick sword-point on your skin.",
+    "translation": "用剑尖在你皮肤上飞快地点了一下。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0",
+    "original": ", and he ",
+    "translation": "，他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2",
+    "original": " forwards, ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0",
+    "original": ", and he ",
+    "translation": "，而他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2",
+    "original": " forwards, ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.0",
+    "original": "try to ",
+    "translation": "试图",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2",
+    "original": ", but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.0",
+    "original": "he is ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.0",
+    "original": "it is ",
+    "translation": "这一击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.1",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.7",
+    "original": ", you leave yourself ",
+    "translation": "，却让自己",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.0.0.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.1.0.0",
+    "original": "With your sword up and back you ",
+    "translation": "你将长剑高举身后，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.strong.1.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.3",
+    "original": " leaves you ",
+    "translation": "，让你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monsterLeads.plays.playerLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3",
+    "original": " a little way ",
+    "translation": "了一段距离，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5",
+    "original": " the air.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0.0",
+    "original": "narrows his thin eyes ",
+    "translation": "眯起细长的双眼",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.0.2",
+    "original": " for a strong blow",
+    "translation": "准备发动重击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2.cycle.2.0",
+    "original": "glides ",
+    "translation": "滑翔",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "'Now I will teach you why the Elvin have such a fearsome reputation,' the creature declares",
+    "translation": "“这就让你见识一下，埃文灵一族为何威名赫赫，”这生物扬言道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.formatStrings.0.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.monsterLines.strong.0.0.0",
+    "original": "Swinging its two swords in overlapping arcs, he glides forward ",
+    "translation": "他挥舞双剑划出交叠的弧光，向前滑掠",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.monsterLines.strong.0.0.2",
+    "original": "- he is aiming to slice your head clean from its shoulders!",
+    "translation": "——他是想把你的脑袋从肩膀上干脆地削下来！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.playerLines.defend.0.0.0",
+    "original": "You drop into a defensive crouch",
+    "translation": "你迅速下蹲防御",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.playerLines.dodge.0.0.2",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.playerLines.dodge.0.0.3.then.0",
+    "original": "and ",
+    "translation": "并",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.playerLines.dodge.0.0.3.then.2",
+    "original": " deflect his blow",
+    "translation": "格挡开了他的攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.playerLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.0",
+    "original": "You waste no time, and ",
+    "translation": "你毫不迟疑，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.playerLines.strong.0.0.3.else.0.else.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你朝他胸膛",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.2",
+    "original": " for his chest ",
+    "translation": "而去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.3.else.0",
+    "original": "and ",
+    "translation": "，随后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.3.else.1.else.0",
+    "original": "your blade ",
+    "translation": "你的利刃",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.opening.plays.playerLines.weak.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.0.0.1.else.0",
+    "original": "drop back ",
+    "translation": "向后撤退",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.0.0.1.else.2",
+    "original": ", raising your sword to protect your ",
+    "translation": "，举剑尽力护住",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.0.0.1.then.1",
+    "original": " up your shield",
+    "translation": "起盾牌",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.1.0.1.else.1",
+    "original": ", away from ",
+    "translation": "，与",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.formatStrings.0.1.0.2",
+    "original": ". ",
+    "translation": "拉开距离。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.formatStrings.1.0.0.5",
+    "original": ".  ",
+    "translation": "的姿势。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.formatStrings.2.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.0.0.1",
+    "original": " glides back",
+    "translation": "向后滑去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.1.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.1.0.3",
+    "original": " his ",
+    "translation": "起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.1.0.7",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.defend.2.0.1",
+    "original": " hangs back. ",
+    "translation": "畏缩不前。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.0.0",
+    "original": "with a ",
+    "translation": "，剑锋",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.0.2",
+    "original": " blade",
+    "translation": "光",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.12.then.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.12.then.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9",
+    "original": " you ",
+    "translation": "了你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.0.1",
+    "original": " his cutting double-swipe ",
+    "translation": "了他的连环重斩",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.0.3",
+    "original": " aside, leaving him ",
+    "translation": "，逼得他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.1",
+    "original": " out of the ",
+    "translation": "他那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.1.cycle.1.3",
+    "original": " of his ",
+    "translation": "出的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.else.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0.0",
+    "original": "With impish arrogance, ",
+    "translation": "带着顽童般的傲慢，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0.2",
+    "original": " tries to slice your head from your shoulder",
+    "translation": "试图削掉你的脑袋",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.0",
+    "original": "Flickering as he moves, ",
+    "translation": "身形闪烁不定，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.2",
+    "original": " goes for your throat",
+    "translation": "直取你的咽喉",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.0.2",
+    "original": " his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.0.cycle.1.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.else.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.formatStrings.0.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.formatStrings.1.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.formatStrings.1.1.0.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": ", but he ",
+    "translation": "，但他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.0.0.4",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.sequence.1.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.1",
+    "original": ", he ",
+    "translation": "地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.7",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.defend.1.0.9",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0",
+    "original": ", but he ",
+    "translation": "，但他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.10",
+    "original": ".",
+    "translation": "的大部分威力。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2",
+    "original": " to ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4",
+    "original": " and ",
+    "translation": "并",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6",
+    "original": " most of the ",
+    "translation": "了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": "You catch him wide-open ",
+    "translation": "趁他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.0.0.2",
+    "original": ", and your blade ",
+    "translation": "，你的利刃",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.strong.1.0.0",
+    "original": "His twin swords are ",
+    "translation": "趁他双剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.10",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.2",
+    "original": " he ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.6",
+    "original": ". He is ",
+    "translation": "之际果断截击。他被",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.monsterLines.weak.0.0.8",
+    "original": " backwards",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.0.0.3",
+    "original": ", you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.1.0.2",
+    "original": " for his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.dodge.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.0.0.0.sequence.0.1",
+    "original": " forward through the shallows, you ready",
+    "translation": "穿过浅滩，蓄起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.0.0.1",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.0.0.3",
+    "original": " swing",
+    "translation": "的挥击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.1.0.2",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.1.0.4",
+    "original": " your sword ",
+    "translation": "长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.2.0.1",
+    "original": ", you strike with a ",
+    "translation": "，挥出",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.strong.2.0.5",
+    "original": " blow.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.4",
+    "original": " a ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.6",
+    "original": " blow at his ",
+    "translation": "的一击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.1.0.0",
+    "original": "You ",
+    "translation": "你向前",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.1.0.2",
+    "original": " forward, ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.elvin.situationContent.playerLeads.plays.playerLines.weak.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
   }
 ]

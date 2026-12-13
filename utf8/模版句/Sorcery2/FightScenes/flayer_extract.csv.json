@@ -3526,5 +3526,1055 @@
     "translation": "⟦Winces:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦Winces:01⟧ = {winces|curses|grimaces|declares}"
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.defend.0.0.3",
+    "original": " the blow",
+    "translation": "这一击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.defend.0.0.4.sequence.2.0",
+    "original": " mostly ",
+    "translation": "，主要凭",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0",
+    "original": "You catch ",
+    "translation": "你在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2",
+    "original": " a ",
+    "translation": "身上留下了一道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.1",
+    "original": " is ",
+    "translation": "身上正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.1.0.3",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.1.0.5",
+    "original": ", almost ",
+    "translation": "，差点用",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.strong.1.0.9",
+    "original": ".",
+    "translation": "自己。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.weak.0.0.3",
+    "original": " at the ",
+    "translation": "，因为这可怖的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.0.0.2",
+    "original": " your grip and ",
+    "translation": "握剑的姿势，并",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.0.0.4",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.1.0.2",
+    "original": " his ",
+    "translation": "他那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.1.0.8",
+    "original": " his next move.",
+    "translation": "他的下一步动作。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.3.0.0",
+    "original": "Sweat ",
+    "translation": "汗水顺着你的额头",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.defend.3.0.2",
+    "original": " your brow.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1.5",
+    "original": " you in the",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.4",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.6",
+    "original": " the ",
+    "translation": "那道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.0",
+    "original": "The ",
+    "translation": "那记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.2",
+    "original": " is enough to send you ",
+    "translation": "的力道足以让你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.0.0.0.sequence.1.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.1.0.0",
+    "original": "You fall back against a table edge and a ",
+    "translation": "你向后倒去，撞在桌子边缘，一把",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.1.0.4",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.2.0.0",
+    "original": "You are ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.damageCaused.plays.playerLines.weak.2.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.formatStrings.0.0.0.0",
+    "original": "Then he catches you off-guard. ",
+    "translation": "紧接着他打了个你猝不及防。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.formatStrings.0.1.0.1",
+    "original": " is fighting for his life, but fighting hard. ",
+    "translation": "为了活命而苦战，而且打得异常凶悍。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.formatStrings.1.0.0.1",
+    "original": " keeps on jabbing at you. ",
+    "translation": "不断向你突刺。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.formatStrings.1.1.0.1",
+    "original": " doesn't let up. ",
+    "translation": "毫不松懈。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3",
+    "original": " quickly. ",
+    "translation": "，动作轻快迅疾。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1",
+    "original": " own ",
+    "translation": "自身的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3",
+    "original": " is ",
+    "translation": "显得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5",
+    "original": ", but ",
+    "translation": "，但却",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5",
+    "original": " and ",
+    "translation": "，接着直奔你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7",
+    "original": " for your ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.0.0.9",
+    "original": "! ",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3",
+    "original": " out ",
+    "translation": "，动作极其",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3",
+    "original": " his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.1.0.5",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.monsterLines.weak.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You try a ",
+    "translation": "你尝试发起一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5.sequence.3.0",
+    "original": "darting into his ",
+    "translation": "如同离弦之箭般冲向他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0",
+    "original": "You stab ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.2",
+    "original": ", then ",
+    "translation": "地刺出，然后将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4",
+    "original": " your ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.6",
+    "original": " back ",
+    "translation": "向后而去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.0.0",
+    "original": "close",
+    "translation": "收近身侧",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.dodge.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.0",
+    "original": ", as you ",
+    "translation": "，此时你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.2",
+    "original": " to ",
+    "translation": "要",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.0",
+    "original": ", as you ",
+    "translation": "，此时你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.2",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.6",
+    "original": ", leaving yourself ",
+    "translation": "，导致自己",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monsterLeads.plays.playerLines.weak.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5",
+    "original": " to ",
+    "translation": "，去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.0.0",
+    "original": "taste his soup",
+    "translation": "品尝他的汤",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.1.0",
+    "original": "chop some ",
+    "translation": "切碎一些",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.1.2",
+    "original": " herbs",
+    "translation": "香草",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.2.0",
+    "original": "stir his pot ",
+    "translation": "搅动他的锅",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.3.0",
+    "original": "add ",
+    "translation": "往他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6.cycle.3.2",
+    "original": " to his ",
+    "translation": "加了点",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.defend.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.sequence.7.0",
+    "original": "I'll ",
+    "translation": "我要",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1.sequence.7.2",
+    "original": " you,",
+    "translation": "你，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2",
+    "original": "' the ",
+    "translation": "”那个",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "The Flayer growls at you, and its tentacles rear up madly! ",
+    "translation": "剥皮者冲你低吼，它的触手疯狂地狂舞着！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.opening.plays.playerLines.dodge.0.0.0",
+    "original": "You dodge away across the kitchen, flicking your sword out to cover your movement. ",
+    "translation": "你穿过厨房抽身躲避，同时挥舞长剑掩护自己的走位。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.opening.plays.playerLines.strong.0.0.0",
+    "original": "You raise your own sword for a brutal attack ",
+    "translation": "你举起自己的剑发起凶狠的攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.opening.plays.playerLines.weak.0.0.0",
+    "original": "You swing hard with your sword",
+    "translation": "你用力挥剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.opening.plays.playerLines.weak.0.0.1.else.0",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": " into a ",
+    "translation": "摆出",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.0.0.5",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.1.0.0",
+    "original": "You drop back",
+    "translation": "你向后退去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.formatStrings.0.1.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.formatStrings.1.0.0.6",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.formatStrings.2.0.0.1.cycle.0.1",
+    "original": " him ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.formatStrings.2.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.0.0.3",
+    "original": " around you",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.0.0",
+    "original": "his ",
+    "translation": "他那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.1.0",
+    "original": "a ",
+    "translation": "一团",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.4.cycle.1.2",
+    "original": " of",
+    "translation": "的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.defend.1.0.7",
+    "original": ".",
+    "translation": "之后。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0",
+    "original": ", as ",
+    "translation": "，此时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.0.1",
+    "original": " at you",
+    "translation": "着你，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.1.1",
+    "original": " a tentacle ",
+    "translation": "一根触手",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.0",
+    "original": "tosses ",
+    "translation": "抓起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.2",
+    "original": " into your ",
+    "translation": "撒向你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.4",
+    "original": ", then ",
+    "translation": "，随后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4",
+    "original": ". You ",
+    "translation": "。你顺势将其",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.strong.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.weak.0.0.0",
+    "original": ", as ",
+    "translation": "，此时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerDefends.plays.monsterLines.weak.0.0.4",
+    "original": ". You ",
+    "translation": "。你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.0.0.1",
+    "original": " you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.0.0.3",
+    "original": " the ",
+    "translation": "这个",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.0.0.5",
+    "original": " to strike. ",
+    "translation": "发动攻击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.1.0.1.cycle.0.0",
+    "original": "go on the ",
+    "translation": "发起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.1.0.1.cycle.1.1",
+    "original": " forward",
+    "translation": "上前",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.formatStrings.0.1.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.0.0.2",
+    "original": " the pressure. ",
+    "translation": "步步紧逼。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.1.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.2.0.0",
+    "original": "You are easily the better swordsman",
+    "translation": "你显然是技高一筹的剑客",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.formatStrings.1.2.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.2",
+    "original": " his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.6",
+    "original": " to ",
+    "translation": "，借此来",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.defend.0.0.8",
+    "original": " himself.",
+    "translation": "自己。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.1.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.1.0.2",
+    "original": " you, but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.2.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.2.0.2",
+    "original": " across his ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.dodge.2.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": "His own ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.0.0.2",
+    "original": " is knocked away.",
+    "translation": "被格挡开了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.1.0.0",
+    "original": "His ",
+    "translation": "随着你的攻击命中，他那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.1.0.2",
+    "original": " of ",
+    "translation": "的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.1.0.4",
+    "original": " turns to a curse of pain as your blow lands.",
+    "translation": "变成了一句痛苦的咒骂。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.2.0.0",
+    "original": "Your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.strong.2.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": "His own ",
+    "translation": "他自己那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.0.0.4",
+    "original": " is ",
+    "translation": "被",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1.1",
+    "original": " aside",
+    "translation": "一旁",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.1.0.0",
+    "original": "You catch him beneath his own ",
+    "translation": "你趁他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.monsterLines.weak.1.0.2",
+    "original": ".",
+    "translation": "的空档，从下方击中了他。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.dodge.0.0.1",
+    "original": " cut him as he ",
+    "translation": "在他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "时砍中了他。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.0.0.2",
+    "original": " with ",
+    "translation": "，带着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.0.1",
+    "original": " all of your ",
+    "translation": "你全部的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.0",
+    "original": ", and ",
+    "translation": "，随后向后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.2",
+    "original": " back and bring your ",
+    "translation": "，将你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.6",
+    "original": " his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.strong.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.1.0",
+    "original": "You ",
+    "translation": "你挥舞",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.0.0.0.sequence.1.2",
+    "original": " out with your ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.0.0.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.2.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.2.0.2",
+    "original": " him with your ",
+    "translation": "，用",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.flayer.situationContent.playerLeads.plays.playerLines.weak.2.0.4",
+    "original": ".",
+    "translation": "不断和他缠斗。",
+    "stage": 3
   }
 ]

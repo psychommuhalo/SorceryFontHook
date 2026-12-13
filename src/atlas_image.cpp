@@ -593,22 +593,17 @@ std::optional<AtlasSize> decode_rgb8_ktx_atlas_header(std::span<const std::byte>
 
 ParseResult parse_font_with_atlas(std::span<const std::byte> font,
                                  std::span<const std::byte> atlas) noexcept {
-    auto distance = decode_rgb8_ktx_atlas_header(atlas);
-    if (!distance) distance = decode_rgb8_png_atlas_header(atlas);
     const auto bitmap = decode_png_atlas_header(atlas);
-    if (!distance && (!bitmap || bitmap->bit_depth != 8 || bitmap->color_type != 0)) {
+    if (!bitmap || bitmap->bit_depth != 8 || bitmap->color_type != 0) {
         return {nullptr, ParseError::atlas_mismatch};
     }
-    return parse_font_with_atlas_size(font, {distance ? *distance : bitmap->size, distance.has_value()});
+    return parse_font(font, bitmap->size);
 }
 
 ParseResult parse_font_with_atlas_size(std::span<const std::byte> font,
                                       AtlasHeader atlas) noexcept {
-    auto parsed = parse_font(font, atlas.size);
-    if (parsed.ok() && parsed.font->distance_field() != atlas.distance_field) {
-        return {nullptr, ParseError::atlas_mismatch};
-    }
-    return parsed;
+    if (atlas.distance_field) return {nullptr, ParseError::atlas_mismatch};
+    return parse_font(font, atlas.size);
 }
 
 std::optional<PngAtlasHeader> decode_png_atlas_header(std::span<const std::byte> bytes) noexcept {

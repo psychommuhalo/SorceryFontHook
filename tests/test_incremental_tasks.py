@@ -12,7 +12,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from packages.packager import incremental_tasks
+from packages.packager import build_graph, document_render, incremental_tasks, sorcery_build
 from packages.packager.incremental_tasks import (
     ContentAddressedCache,
     IncrementalTaskGraph,
@@ -24,7 +24,6 @@ from packages.packager.incremental_tasks import (
 
 class IncrementalTaskTests(unittest.TestCase):
     def test_registry_document_keeps_legacy_template_owned_leaf_while_template_is_draft(self) -> None:
-        from packages.packager import sorcery_build
         from packages.packager.core import TranslationRow
 
         with tempfile.TemporaryDirectory() as temporary:
@@ -82,7 +81,7 @@ class IncrementalTaskTests(unittest.TestCase):
             }
 
             output = root / "output"
-            sorcery_build._export_registry_document(
+            document_render._export_registry_document(
                 snapshot, registry, source, "manticore", output
             )
 
@@ -99,7 +98,6 @@ class IncrementalTaskTests(unittest.TestCase):
             self.assertEqual(rendered["content"], ["旧", "tail"])
 
     def test_registry_document_resolves_repeated_key_with_empty_original_sentinel(self) -> None:
-        from packages.packager import sorcery_build
         from packages.packager.core import TranslationRow
 
         with tempfile.TemporaryDirectory() as temporary:
@@ -147,7 +145,7 @@ class IncrementalTaskTests(unittest.TestCase):
             }
 
             output = root / "output"
-            sorcery_build._export_registry_document(
+            document_render._export_registry_document(
                 snapshot, registry, source, "manticore", output
             )
 
@@ -164,7 +162,6 @@ class IncrementalTaskTests(unittest.TestCase):
             self.assertEqual(rendered["content"], ["空译", "tail"])
 
     def test_doctor_coverage_compiles_the_project_registry(self) -> None:
-        from packages.packager import sorcery_build
 
         with tempfile.TemporaryDirectory() as temporary:
             workspace = Path(temporary)
@@ -200,13 +197,12 @@ class IncrementalTaskTests(unittest.TestCase):
                 },
             )
 
-            report = sorcery_build._coverage(project, localization, modules)
+            report = build_graph._coverage(project, localization, modules)
 
             self.assertTrue(report["valid"])
             self.assertEqual(calls, ["compile"])
 
     def test_build_rejects_non_authoritative_project_relative_translation_root(self) -> None:
-        from packages.packager import sorcery_build
 
         with tempfile.TemporaryDirectory() as temporary:
             project = Path(temporary) / "SorceryFontHook"
@@ -214,7 +210,7 @@ class IncrementalTaskTests(unittest.TestCase):
             localization = SimpleNamespace(paratranz_root=Path("translations"))
 
             with self.assertRaisesRegex(ValueError, "must be Localization"):
-                sorcery_build._translations(project, localization)
+                build_graph._translations(project, localization)
 
     def test_linked_worktree_resolves_primary_game_workspace(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -229,7 +225,6 @@ class IncrementalTaskTests(unittest.TestCase):
             self.assertEqual(developer_workspace_root(worktree), game.resolve())
 
     def test_build_cli_exposes_explicit_no_cache_diagnostic(self) -> None:
-        from packages.packager import sorcery_build
 
         with patch.object(sorcery_build, "build", return_value={"status": "ok"}) as build:
             result = sorcery_build.main(["build", "--project-root", ".", "--no-cache"])
@@ -472,31 +467,33 @@ class IncrementalTaskTests(unittest.TestCase):
                 )
 
     def test_template_only_change_rebuilds_only_localization_dependents(self) -> None:
+        from packages.packager import build_localization_charset, core
+
         with tempfile.TemporaryDirectory() as temporary:
             workspace = Path(temporary)
             root = workspace / "SorceryFontHook"
             translations = workspace / "Localization"
             translations.mkdir(parents=True)
-            (root / "profiles").mkdir(parents=True)
-            (root / "localization" / "source").mkdir(parents=True)
             fight_source = root / "localization" / "source" / "s1" / "FightScenes"
             fight_source.mkdir(parents=True)
             (fight_source / "manticore.json").write_text('{"a":"a"}', encoding="utf-8")
             (fight_source / "ogre.json").write_text('{"b":"b"}', encoding="utf-8")
             (root / "config").mkdir()
-            (root / "config" / "font-build.toml").write_text("font", encoding="utf-8")
-            (root / "config" / "localization-build.toml").write_text("locale", encoding="utf-8")
             relatives = (
                 "Sorcery1/FightScenes/manticore_extract.csv.json",
                 "Sorcery1/FightScenes/ogre_extract.csv.json",
             )
-            for relative, value in zip(relatives, ("甲乙", "稳定"), strict=True):
-                path = translations.joinpath(*relative.split("/"))
+
+            def write_translation(index, value):
+                path = translations / relatives[index]
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(
-                    json.dumps([{"translation": value}], ensure_ascii=False),
-                    encoding="utf-8",
-                )
+                key = ("a", "b")[index]
+                path.write_text(json.dumps([{
+                    "key": key, "original": key, "translation": value, "stage": 1,
+                }], ensure_ascii=False), encoding="utf-8")
+
+            write_translation(0, "甲乙")
+            write_translation(1, "稳定")
             registry = {
                 "schema": "sorcery-localization-import-manifest/v3",
                 "translation_paths": list(relatives),
@@ -518,34 +515,15 @@ class IncrementalTaskTests(unittest.TestCase):
             registry_path = root / "config" / "paratranz-registry.json"
             registry_path.write_text(json.dumps(registry), encoding="utf-8")
             calls: list[str] = []
-            font_charsets: list[str | None] = []
-            from packages.packager.core import TranslationRow
 
             class Modules:
-                def load_translation_snapshot(self, _root, *, allowlist):
-                    self.assert_allowlist = tuple(allowlist)
-                    def translation(relative):
-                        return json.loads(
-                            (translations / relative).read_text(encoding="utf-8")
-                        )[0]["translation"]
+                load_translation_snapshot = staticmethod(core.load_translation_snapshot)
+                collect_translation_characters = staticmethod(build_localization_charset.collect_translation_characters)
 
-                    return SimpleNamespace(
-                        rows=(
-                            TranslationRow(
-                                relatives[0], "a", "a", translation(relatives[0]), 1,
-                            ),
-                            TranslationRow(
-                                relatives[1], "b", "b", translation(relatives[1]), 1,
-                            ),
-                        ),
-                        relative_paths=relatives,
-                        canonical_sha256="c" * 64,
-                    )
-
-                def export_registry_document(self, current_snapshot, _registry, source, document_id, output):
+                def export_registry_document(self, current_snapshot, current_registry, source, document_id, output):
                     calls.append(f"export:{document_id}")
-                    sorcery_build._export_registry_document(
-                        current_snapshot, registry, source, document_id, output
+                    document_render._export_registry_document(
+                        current_snapshot, current_registry, source, document_id, output
                     )
 
                 def build_coverage_report(self, _rows, _registry):
@@ -557,11 +535,6 @@ class IncrementalTaskTests(unittest.TestCase):
                     output.with_suffix(".json").write_text(json.dumps(report), encoding="utf-8")
                     output.with_suffix(".txt").write_text("report", encoding="utf-8")
 
-                def collect_translation_characters(self, current_root):
-                    from packages.packager.build_localization_charset import collect_translation_characters
-
-                    return collect_translation_characters(current_root)
-
                 def compile_template_artifacts(self, _snapshot, _registry, _source, output):
                     calls.append("templates")
                     (output / "reports").mkdir(parents=True, exist_ok=True)
@@ -570,168 +543,55 @@ class IncrementalTaskTests(unittest.TestCase):
                     (output / "reports" / "templates.json").write_text(digest, encoding="ascii")
                     (output / "reports" / "templates.txt").write_text(digest, encoding="ascii")
 
-                def build_font_batch(self, _profiles, output, **kwargs):
-                    calls.append("fonts")
-                    override = kwargs.get("character_source_override")
-                    font_charsets.append(
-                        Path(override).read_text(encoding="utf-8")
-                        if override is not None
-                        else None
-                    )
-                    output.mkdir(parents=True, exist_ok=True)
-                    (output / "default.font").write_bytes(b"font")
-                    (output / "default.ktx").write_bytes(b"ktx")
-                    return {"status": "ok"}
-
-                def prepare_payload(self, _game, members):
-                    return {member: {"policy": "zlib", "obb_sha256": "1" * 64} for member in members}
-
-                def payload_member_inputs(self, context, member):
-                    return context[member]
-
-                def encode_payload_member(self, _context, member, decoded, destination):
-                    calls.append(f"encode:{Path(member).stem}")
-                    destination.parent.mkdir(parents=True, exist_ok=True)
-                    destination.write_bytes(b"packed:" + decoded.read_bytes())
-
-                def write_payload_manifest(self, _context, members, destination):
-                    calls.append("manifest")
-                    destination.parent.mkdir(parents=True, exist_ok=True)
-                    destination.write_text(
-                        "\n".join(
-                            sorted(
-                                item["member"] + ":" + hashlib.sha256(
-                                    item["packed"].read_bytes()
-                                ).hexdigest()
-                                for item in members
-                            )
-                        ),
-                        encoding="ascii",
-                    )
-                    return {"status": "verified", "replacements": len(members), "containers": 1}
-
-                def verify_payload_source(self, _context):
-                    return None
-
             modules = Modules()
-            font = SimpleNamespace(profile_root=Path("profiles"), release_profiles=("One",), output_dir=Path(".generated/fonts"))
+            font = SimpleNamespace(release_profiles=("One",))
             localization = SimpleNamespace(
                 schema_version=1,
                 paratranz_root=Path("Localization"),
                 registry_path=Path("config/paratranz-registry.json"),
                 output_dir=Path(".generated/localization"),
             )
-            input_snapshot = {
-                "font_build_config": "f" * 64,
-                "profiles": "p" * 64,
-                "registry": hashlib.sha256(registry_path.read_bytes()).hexdigest(),
-            }
+            first = build_graph._build(root, font, localization, modules, {})
+            output = root / localization.output_dir
+            characters = output / "characters.txt"
+            ogre = output / "locale/zh/s1/FightScenes/ogre.json"
+            stable = {path: (path.stat().st_mtime_ns, path.read_bytes()) for path in (characters, ogre)}
+            manticore = output / "locale/zh/s1/FightScenes/manticore.json"
+            templates = output / "reports/templates.json"
+            layouts = output / "runtime-layouts.json"
+            previous_reports = {path: path.read_bytes() for path in (templates, layouts)}
 
-            from packages.packager import sorcery_build
-
-            with patch.object(sorcery_build, "_assert_snapshot"):
-                first = sorcery_build._build(root, font, localization, modules, input_snapshot)
-
-            stable_paths = (
-                root / ".generated" / "fonts" / "default.font",
-                root / ".generated" / "fonts" / "default.ktx",
-                root / ".generated" / "localization" / "characters.txt",
-                root / ".generated" / "localization" / "payload" / "localization" / "payload" / "s1" / "FightScenes" / "ogre.json.zlib",
-            )
-            before = {
-                path: (path.stat().st_mtime_ns, hashlib.sha256(path.read_bytes()).hexdigest())
-                for path in stable_paths
-            }
-            affected_paths = (
-                root / ".generated" / "localization" / "locale" / "zh" / "s1" / "FightScenes" / "manticore.json",
-                root / ".generated" / "localization" / "payload" / "localization" / "payload" / "s1" / "FightScenes" / "manticore.json.zlib",
-                root / ".generated" / "localization" / "runtime-layouts.json",
-                root / ".generated" / "localization" / "reports" / "templates.json",
-                root / ".generated" / "localization" / "payload" / "localization" / "install.manifest",
-            )
-            affected_before = {
-                path: hashlib.sha256(path.read_bytes()).hexdigest()
-                for path in affected_paths
-            }
             calls.clear()
-            (translations / relatives[0]).write_text(
-                json.dumps([{"translation": "乙甲"}], ensure_ascii=False),
-                encoding="utf-8",
-            )
-            with patch.object(sorcery_build, "_assert_snapshot"):
-                second = sorcery_build._build(root, font, localization, modules, input_snapshot)
-            after = {
-                path: (path.stat().st_mtime_ns, hashlib.sha256(path.read_bytes()).hexdigest())
-                for path in stable_paths
-            }
-            affected_after = {
-                path: hashlib.sha256(path.read_bytes()).hexdigest()
-                for path in affected_paths
-            }
+            write_translation(0, "乙甲")
+            second = build_graph._build(root, font, localization, modules, {})
 
-            self.assertEqual(before, after)
-            self.assertTrue(all(affected_before[path] != affected_after[path] for path in affected_paths))
+            self.assertEqual(json.loads(manticore.read_bytes())["a"], "乙甲")
+            self.assertTrue(all(path.read_bytes() != data for path, data in previous_reports.items()))
+            self.assertEqual(stable, {path: (path.stat().st_mtime_ns, path.read_bytes()) for path in stable})
             self.assertIn("export:manticore", calls)
-            self.assertIn("encode:manticore", calls)
             self.assertIn("templates", calls)
-            self.assertIn("manifest", calls)
+            self.assertIn("coverage", calls)
             self.assertNotIn("export:ogre", calls)
-            self.assertNotIn("encode:ogre", calls)
-            self.assertNotIn("fonts", calls)
+            self.assertEqual(first["incremental"]["localization_misses"], 2)
+            self.assertEqual(second["incremental"]["localization_hits"], 1)
+            self.assertNotEqual(first["incremental"]["localization_keys"]["manticore"],
+                                second["incremental"]["localization_keys"]["manticore"])
             self.assertFalse(first["incremental"]["charset"]["hit"])
             self.assertTrue(second["incremental"]["charset"]["hit"])
-            self.assertEqual(
-                first["incremental"]["charset"]["key"],
-                second["incremental"]["charset"]["key"],
-            )
-            self.assertEqual(first["incremental"]["localization_misses"], 2)
-            self.assertEqual(first["incremental"]["payload_misses"], 2)
-            self.assertNotEqual(
-                first["incremental"]["localization_keys"]["manticore"],
-                second["incremental"]["localization_keys"]["manticore"],
-            )
-            self.assertEqual(
-                first["incremental"]["localization_keys"]["ogre"],
-                second["incremental"]["localization_keys"]["ogre"],
-            )
-            self.assertNotEqual(
-                first["incremental"]["payload_keys"]["s1/FightScenes/manticore.json"],
-                second["incremental"]["payload_keys"]["s1/FightScenes/manticore.json"],
-            )
-            self.assertEqual(
-                first["incremental"]["payload_keys"]["s1/FightScenes/ogre.json"],
-                second["incremental"]["payload_keys"]["s1/FightScenes/ogre.json"],
-            )
-            self.assertEqual(second["incremental"]["localization_hits"], 1)
-            self.assertEqual(second["incremental"]["payload_hits"], 1)
+            self.assertEqual(first["incremental"]["charset"]["key"], second["incremental"]["charset"]["key"])
 
             calls.clear()
-            (translations / relatives[0]).write_text(
-                json.dumps([{"translation": "乙汉"}], ensure_ascii=False),
-                encoding="utf-8",
-            )
-            with patch.object(sorcery_build, "_assert_snapshot"):
-                third = sorcery_build._build(
-                    root, font, localization, modules, input_snapshot
-                )
+            write_translation(0, "乙汉")
+            third = build_graph._build(root, font, localization, modules, {})
 
+            self.assertEqual(json.loads(manticore.read_bytes())["a"], "乙汉")
+            self.assertIn("汉", characters.read_text(encoding="utf-8"))
             self.assertFalse(third["incremental"]["charset"]["hit"])
-            self.assertNotEqual(
-                second["incremental"]["charset"]["key"],
-                third["incremental"]["charset"]["key"],
-            )
-            self.assertIn("fonts", calls)
-            self.assertIn("汉", font_charsets[-1] or "")
+            self.assertNotEqual(second["incremental"]["charset"]["key"], third["incremental"]["charset"]["key"])
             self.assertEqual(third["incremental"]["localization_hits"], 1)
-            self.assertEqual(third["incremental"]["payload_hits"], 1)
-            self.assertEqual(
-                second["incremental"]["localization_keys"]["ogre"],
-                third["incremental"]["localization_keys"]["ogre"],
-            )
-            self.assertEqual(
-                second["incremental"]["payload_keys"]["s1/FightScenes/ogre.json"],
-                third["incremental"]["payload_keys"]["s1/FightScenes/ogre.json"],
-            )
+            self.assertNotIn("export:ogre", calls)
+            self.assertEqual(len({result["incremental"]["localization_keys"]["ogre"]
+                                  for result in (first, second, third)}), 1)
 
 
 if __name__ == "__main__":

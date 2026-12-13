@@ -567,7 +567,7 @@ test('an explicit empty-slot expression removes only its token', () => {
   assert.equal(sentence.translation, '甲乙');
 });
 
-test('untranslated, empty, and copied skeleton rows remain visible as source fallbacks', () => {
+test('only the draft skeleton falls back, approved identical and empty targets take effect', () => {
   const rows = [
     { original: '⟦Name:01⟧', translation: '⟦Name:01⟧', stage: 0, context: '完整句子：Hello ⟦Name:01⟧' },
     { original: 'Hello', translation: 'Hello', stage: 2, context: '完整句子：Hello' },
@@ -575,8 +575,9 @@ test('untranslated, empty, and copied skeleton rows remain visible as source fal
   ];
   const result = rebuildFile(rows);
   assert.equal(result.length, 3);
-  assert.deepEqual(result.map(sentence => sentence.chineseComplete), ['⟦Name:01⟧', 'Hello', 'World']);
-  assert.ok(result.every(sentence => sentence.fallbackStatus === 'untranslated' && sentence.fallback.used));
+  assert.deepEqual(result.map(sentence => sentence.chineseComplete), ['⟦Name:01⟧', 'Hello', '']);
+  assert.deepEqual(result.map(sentence => sentence.fallbackStatus), ['untranslated', 'none', 'none']);
+  assert.deepEqual(result.map(sentence => sentence.fallback.used), [true, false, false]);
 });
 
 test('rebuildFile accepts API wrappers and groups by file', () => {

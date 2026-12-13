@@ -1,5 +1,5 @@
 #include "sfh/dynamic_font_atlas.h"
-#include "sfh/sdf_edt.h"
+#include "sfh/msdf_generator.h"
 
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
@@ -20,11 +20,12 @@ namespace {
 
 using Microsoft::WRL::ComPtr;
 constexpr int side = DynamicFontAtlas::page_size;
-// The game extends its quads by four texels. Keep a fifth for bilinear sampling.
-constexpr int border = 5;
+// AP_Font_Run adds four texels on each side before linear filtering.
+constexpr int border = 6;
 constexpr int raster_em = DynamicFontAtlas::raster_em;
 constexpr float distance_range = DynamicFontAtlas::distance_range;
-constexpr size_t page_bytes = size_t(side) * side;
+constexpr size_t page_area = size_t(side) * side;
+constexpr size_t rgba_channels = 4;
 
 template<class T>
 T procedure(HMODULE module, const char* name) noexcept {
@@ -33,7 +34,7 @@ T procedure(HMODULE module, const char* name) noexcept {
 
 ComPtr<IDWriteFactory> dwrite_factory() noexcept {
     static const auto create = [] {
-        const auto module = LoadLibraryW(L"dwrite.dll");
+        const auto module = LoadLibraryExW(L"dwrite.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
         return module ? procedure<decltype(&DWriteCreateFactory)>(module, "DWriteCreateFactory") : nullptr;
     }();
     ComPtr<IDWriteFactory> factory;
@@ -44,11 +45,24 @@ ComPtr<IDWriteFactory> dwrite_factory() noexcept {
 
 struct Face {
     ComPtr<IDWriteFontFace> font;
+    ComPtr<IDWriteFontFace> pixel_bold;
     DWRITE_FONT_METRICS metrics{};
     DynamicFontCalibration calibration{};
     bool faux_bold{};
     bool faux_italic{};
 };
+
+ComPtr<IDWriteFontFace> simulated_face(IDWriteFactory& factory, IDWriteFontFace& face,
+                                     DWRITE_FONT_SIMULATIONS simulations) noexcept {
+    UINT32 count = 1;
+    ComPtr<IDWriteFontFile> file;
+    ComPtr<IDWriteFontFace> result;
+    if (SUCCEEDED(face.GetFiles(&count, &file)) && count == 1) {
+        auto* files = file.Get();
+        factory.CreateFontFace(face.GetType(), 1, &files, face.GetIndex(), simulations, &result);
+    }
+    return result;
+}
 
 bool design_metrics(const Face& face, uint32_t cp, UINT16& index,
                     DWRITE_GLYPH_METRICS& metrics) noexcept {
@@ -88,13 +102,12 @@ ComPtr<IDWriteFont> family_font(IDWriteFontCollection* collection, const wchar_t
     return font;
 }
 
-bool finish_face(Face& result, IDWriteFactory& factory, bool bold, bool italic,
+bool finish_face(Face& result, IDWriteFactory& factory, bool bold, bool italic, bool pixel_coverage,
                  IDWriteFont* font = nullptr) noexcept {
     if (font && FAILED(font->CreateFontFace(&result.font))) return false;
     if (!result.font) return false;
 
     const auto simulated = result.font->GetSimulations();
-    const auto type = result.font->GetType();
     bool is_bold = font && font->GetWeight() >= DWRITE_FONT_WEIGHT_DEMI_BOLD;
     bool is_italic = font && font->GetStyle() != DWRITE_FONT_STYLE_NORMAL;
     if (!font) {
@@ -121,14 +134,13 @@ bool finish_face(Face& result, IDWriteFactory& factory, bool bold, bool italic,
     result.faux_bold = bold && (!is_bold || (simulated & DWRITE_FONT_SIMULATIONS_BOLD));
     result.faux_italic = italic && (!is_italic || (simulated & DWRITE_FONT_SIMULATIONS_OBLIQUE));
     if (simulated != DWRITE_FONT_SIMULATIONS_NONE) {
-        UINT32 count = 1;
-        ComPtr<IDWriteFontFile> file;
-        if (FAILED(result.font->GetFiles(&count, &file)) || count != 1) return false;
-        auto* files = file.Get();
-        ComPtr<IDWriteFontFace> regular;
-        if (FAILED(factory.CreateFontFace(type, 1, &files, result.font->GetIndex(),
-                                         DWRITE_FONT_SIMULATIONS_NONE, &regular))) return false;
+        auto regular = simulated_face(factory, *result.font.Get(), DWRITE_FONT_SIMULATIONS_NONE);
+        if (!regular) return false;
         result.font = std::move(regular);
+    }
+    if (pixel_coverage && result.faux_bold) {
+        result.pixel_bold = simulated_face(factory, *result.font.Get(), DWRITE_FONT_SIMULATIONS_BOLD);
+        if (!result.pixel_bold) return false;
     }
     result.font->GetMetrics(&result.metrics);
     return result.metrics.designUnitsPerEm != 0;
@@ -191,52 +203,6 @@ private:
     std::atomic<ULONG> references_{1};
 };
 
-struct Mask {
-    RECT bounds{};
-    std::vector<uint8_t> coverage;
-};
-
-std::optional<Mask> rasterize(IDWriteFactory& factory, IDWriteFactory2* modern,
-                              const Face& face, UINT16 index) {
-    const DWRITE_GLYPH_RUN run{face.font.Get(), 2.0f * raster_em, 1, &index, nullptr, nullptr,
-                              FALSE, 0};
-    const DWRITE_MATRIX shear{1.0f, 0.0f, -0.20f, 1.0f, 0.0f, 0.0f};
-    const auto transform = face.faux_italic ? &shear : nullptr;
-    ComPtr<IDWriteGlyphRunAnalysis> analysis;
-    if (modern) modern->CreateGlyphRunAnalysis(&run, transform,
-        DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC, DWRITE_MEASURING_MODE_NATURAL,
-        DWRITE_GRID_FIT_MODE_DISABLED, DWRITE_TEXT_ANTIALIAS_MODE_GRAYSCALE, 0, 0, &analysis);
-    if (!analysis && FAILED(factory.CreateGlyphRunAnalysis(&run, 1.0f, transform,
-        DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC, DWRITE_MEASURING_MODE_NATURAL, 0, 0, &analysis)))
-        return std::nullopt;
-
-    Mask mask;
-    auto format = DWRITE_TEXTURE_CLEARTYPE_3x1;
-    if (FAILED(analysis->GetAlphaTextureBounds(format, &mask.bounds))) return std::nullopt;
-    if (mask.bounds.right <= mask.bounds.left || mask.bounds.bottom <= mask.bounds.top) {
-        format = DWRITE_TEXTURE_ALIASED_1x1;
-        if (FAILED(analysis->GetAlphaTextureBounds(format, &mask.bounds))) return std::nullopt;
-    }
-    const long width = mask.bounds.right - mask.bounds.left;
-    const long height = mask.bounds.bottom - mask.bounds.top;
-    if (width <= 0 || height <= 0) return mask;
-    if (width > side || height > side) return std::nullopt;
-    const auto pixels = size_t(width) * height;
-    const unsigned channels = format == DWRITE_TEXTURE_CLEARTYPE_3x1 ? 3u : 1u;
-    mask.coverage.resize(pixels * channels);
-    if (FAILED(analysis->CreateAlphaTexture(format, &mask.bounds, mask.coverage.data(),
-                                            static_cast<UINT32>(mask.coverage.size()))))
-        return std::nullopt;
-    if (channels == 3) {
-        for (size_t i = 0; i < pixels; ++i) {
-            const auto* sample = mask.coverage.data() + 3 * i;
-            mask.coverage[i] = static_cast<uint8_t>((sample[0] + sample[1] + sample[2] + 1) / 3);
-        }
-        mask.coverage.resize(pixels);
-    }
-    return mask;
-}
-
 template<size_t N>
 float median(std::array<float, N>& values, size_t count) noexcept {
     std::sort(values.begin(), values.begin() + count);
@@ -268,8 +234,7 @@ CalibrationTarget calibration_target(const MasterFont& western) noexcept {
     return {line, height, center, count != 0};
 }
 
-DynamicFontCalibration calibrate(IDWriteFactory& factory, IDWriteFactory2* modern,
-                                CalibrationTarget target, const Face& face) {
+DynamicFontCalibration calibrate(CalibrationTarget target, const Face& face) {
     const auto& metrics = face.metrics;
     const float em = static_cast<float>(metrics.designUnitsPerEm);
     const float span = (std::max)(1.0f, static_cast<float>(metrics.ascent + metrics.descent));
@@ -282,22 +247,16 @@ DynamicFontCalibration calibrate(IDWriteFactory& factory, IDWriteFactory2* moder
         UINT16 index{};
         DWRITE_GLYPH_METRICS glyph{};
         if (!design_metrics(face, cp, index, glyph)) continue;
-        const auto mask = rasterize(factory, modern, face, index);
-        if (!mask || mask->coverage.empty()) continue;
-        const auto width = static_cast<size_t>(mask->bounds.right - mask->bounds.left);
-        const auto visible = [](uint8_t value) { return value >= 128; };
-        const auto top = std::find_if(mask->coverage.begin(), mask->coverage.end(), visible);
-        if (top == mask->coverage.end()) continue;
-        const auto bottom = std::find_if(mask->coverage.rbegin(), mask->coverage.rend(), visible);
-        const auto first = mask->bounds.top + static_cast<long>((top - mask->coverage.begin()) / width);
-        const auto last = mask->bounds.bottom - static_cast<long>((bottom - mask->coverage.rbegin()) / width);
-        ink_height[count] = static_cast<float>(last - first) * 0.5f;
-        ink_center[count++] = static_cast<float>(last + first) * 0.25f;
+        const float top = static_cast<float>(glyph.topSideBearing - glyph.verticalOriginY);
+        const float height = static_cast<float>(glyph.advanceHeight) - glyph.topSideBearing - glyph.bottomSideBearing;
+        if (height <= 0.0f) continue;
+        ink_height[count] = height;
+        ink_center[count++] = top + 0.5f * height;
     }
     if (count) {
         const float source_height = median(ink_height, count);
         const float scale = 1.05f * target.height / source_height;
-        return {raster_em * scale, target.center - median(ink_center, count) * scale};
+        return {em * scale, target.center - median(ink_center, count) * scale};
     }
     const float pixels = target.has_capitals ? target.height * em / cap : target.line * em / span;
     return {pixels, target.center + 0.5f * cap * pixels / em};
@@ -307,15 +266,17 @@ struct Rect { int x{}, y{}, w{}, h{}; };
 struct Shelf { int x{}, y{}, height{}; };
 
 std::optional<Rect> place(std::vector<Shelf>& shelves, int w, int h) {
-    if (w > side || h > side) return std::nullopt;
+    // Zero-ink quads can sample the last few columns of the preceding plane.
+    constexpr int right_guard = side - border;
+    if (w >= right_guard || h >= side) return std::nullopt;
     Shelf* best{};
     for (auto& shelf : shelves) {
-        if (shelf.x + w <= side && h <= shelf.height &&
+        if (shelf.x + w < right_guard && h <= shelf.height &&
             (!best || shelf.height < best->height)) best = &shelf;
     }
     if (!best) {
         const auto y = shelves.empty() ? 0 : shelves.back().y + shelves.back().height;
-        if (y + h > side) return std::nullopt;
+        if (y + h >= side) return std::nullopt;
         shelves.push_back({0, y, h});
         best = &shelves.back();
     }
@@ -324,8 +285,12 @@ std::optional<Rect> place(std::vector<Shelf>& shelves, int w, int h) {
     return result;
 }
 
-struct Tile {
+struct CachedGlyph {
     Glyph glyph{};
+    GlyphMetricsCache metrics{};
+};
+
+struct Tile : CachedGlyph {
     Rect rect{};
     size_t face{};
     UINT16 index{};
@@ -337,10 +302,15 @@ struct WesternStrip {
     std::vector<uint8_t> pixels;
 };
 
-void copy_block(std::span<uint8_t> page, const Rect& rect, const uint8_t* pixels) {
+struct AtlasSource {
+    DynamicFontAtlasOptions options;
+    std::vector<uint8_t> western;
+};
+
+void copy_block(std::span<uint8_t> page, const Rect& rect, const uint8_t* pixels, size_t channels) {
     for (int row = 0; row < rect.h; ++row)
-        std::copy_n(pixels + size_t(row) * rect.w, rect.w,
-                    page.data() + size_t(rect.y + row) * side + rect.x);
+        std::copy_n(pixels + size_t(row) * rect.w * channels, rect.w * channels,
+                    page.data() + (size_t(rect.y + row) * side + rect.x) * channels);
 }
 
 struct GlApi {
@@ -393,10 +363,12 @@ void clear_gl_errors(const GlApi& gl) noexcept {
     for (int i = 0; i < 8 && gl.error(); ++i) {}
 }
 
+constexpr unsigned rgba = 0x1908;
+constexpr unsigned rgba8 = 0x8058;
 constexpr unsigned red = 0x1903;
 constexpr unsigned r8 = 0x8229;
-constexpr unsigned unpack_alignment = 0x0cf5;
 constexpr unsigned luminance = 0x1909;
+constexpr unsigned unpack_alignment = 0x0cf5;
 constexpr unsigned unsigned_byte = 0x1401;
 
 struct GlBinding {
@@ -406,11 +378,11 @@ struct GlBinding {
     static constexpr unsigned unpack_fields[] = {0x0cf2, 0x0cf3, 0x0cf4};
     int unpack_values[3]{};
 
-    GlBinding(const GlApi& api, unsigned name) noexcept : gl(api) {
+    GlBinding(const GlApi& api, unsigned name, int atlas_alignment) noexcept : gl(api) {
         gl.get_integer(0x8069, &texture); // GL_TEXTURE_BINDING_2D
         gl.get_integer(unpack_alignment, &alignment);
         gl.bind(texture_2d, name);
-        gl.store(unpack_alignment, 1);
+        gl.store(unpack_alignment, atlas_alignment);
         if (gl.desktop) for (size_t i = 0; i < 3; ++i) {
             gl.get_integer(unpack_fields[i], &unpack_values[i]);
             gl.store(unpack_fields[i], 0);
@@ -433,8 +405,8 @@ struct Page {
     std::atomic<size_t> dirty_bytes{};
     std::atomic<uint32_t> texture{};
     std::atomic<void*> context{};
+    unsigned texture_format{};
     bool texture_owned{};
-    unsigned pixel_format{};
 };
 
 int16_t glyph_unit(float pixels, float uv) noexcept {
@@ -446,6 +418,16 @@ bool valid_codepoint(uint32_t cp) noexcept {
     return cp <= 0x10ffff && (cp < 0xd800 || cp > 0xdfff);
 }
 
+bool uses_cjk_punctuation(uint32_t cp) noexcept {
+    switch (cp) {
+    case 0x00b7: case 0x2014: case 0x2018: case 0x2019:
+    case 0x201c: case 0x201d: case 0x2026:
+        return true;
+    default:
+        return false;
+    }
+}
+
 }
 
 struct DynamicFontAtlas::State {
@@ -454,7 +436,8 @@ struct DynamicFontAtlas::State {
     std::mutex lock;
     std::vector<std::unique_ptr<Page>> pages;
     std::atomic<size_t> page_count{};
-    std::unordered_map<uint32_t, Glyph> western;
+    std::shared_ptr<const AtlasSource> original;
+    std::unordered_map<uint32_t, CachedGlyph> western;
     std::vector<Shelf> western_shelves;
     std::vector<WesternStrip> western_strips;
     size_t western_shelf_area{};
@@ -467,8 +450,11 @@ struct DynamicFontAtlas::State {
     size_t official_face_count{};
     std::vector<std::wstring> system_names;
     std::unordered_map<std::wstring, size_t> system_faces;
-    bool bold{}, italic{};
-    float scale{1.0f}, shift{};
+    bool bold{}, italic{}, pixel_coverage{};
+    float scale{1.0f}, shift{}, atlas_scale{}, native_uv{};
+    std::array<uint8_t, 256> contrast{};
+
+    size_t channels() const noexcept { return pixel_coverage ? 1 : rgba_channels; }
 
     Page* page_at(uint16_t index) const noexcept {
         return index < page_count.load(std::memory_order_acquire) ? pages[index].get() : nullptr;
@@ -477,8 +463,11 @@ struct DynamicFontAtlas::State {
     bool copy_western(DynamicWesternFont source);
     void load_face(const DynamicFontFace& source, const std::optional<DynamicFontCalibration>& fixed);
     bool add_system_face(const wchar_t* family, IDWriteFont* font = nullptr);
-    std::optional<Tile> raster(uint32_t cp);
-    bool raster_pixels(Tile& tile);
+    std::optional<Tile> prepare_glyph(uint32_t cp);
+    bool raster_coverage(Tile& tile, const Face& face, float em, float baseline) const;
+    bool set_glyph_bounds(Tile& tile, int left, float top, int width, int height) const noexcept;
+    bool raster_pixels(Tile& tile, bool parallel_rows = false) const;
+    bool raster_batch(std::span<Tile*> tiles) const;
     const uint8_t* tile_pixels(const Tile& tile, Tile& rebuilt);
     void update_dirty(Page& page) const noexcept {
         page.dirty_count.store((page.western_uploaded < western_strips.size() ? 1 : 0) +
@@ -488,19 +477,34 @@ struct DynamicFontAtlas::State {
 
 bool DynamicFontAtlas::State::copy_western(DynamicWesternFont source) {
     const auto original_side = source.font.header().atlas_size;
-    if (source.font.distance_field() || !original_side ||
+    if (!original_side ||
         source.coverage.size() != size_t(original_side) * original_side) return false;
     auto page = std::make_unique<Page>();
     const auto uv = header.uv_scale;
-    if (!(uv > 0.0f && uv <= 1.0f)) return false;
+    if (!(native_uv > 0.0f && native_uv <= 1.0f && uv > 0.0f && (pixel_coverage || uv <= 1.0f)))
+        return false;
     std::vector<Tile> tiles;
+    const float western_em_units = source.font.header().units_per_em;
     for (const auto& glyph : source.font.glyphs()) {
-        const auto width = static_cast<int>(std::ceil((glyph.box_right - glyph.offset_x) * uv - 1e-5));
-        const auto height = static_cast<int>(std::ceil((glyph.box_bottom - glyph.offset_y) * uv - 1e-5));
+        if (uses_cjk_punctuation(glyph.codepoint)) continue;
+        const auto width = static_cast<int>(std::ceil((glyph.box_right - glyph.offset_x) * native_uv));
+        const auto height = static_cast<int>(std::ceil((glyph.box_bottom - glyph.offset_y) * native_uv));
+        CachedGlyph cached{glyph, {
+            glyph.offset_x / western_em_units,
+            (glyph.x_advance - glyph.box_right) / western_em_units,
+            glyph.x_advance / western_em_units,
+            western_em_units,
+            jis_class(glyph.codepoint),
+        }};
+        if (width <= 0 || height <= 0) {
+            cached.glyph.texture_x = blank_texture_x;
+            cached.glyph.texture_y = 0;
+            western.emplace(glyph.codepoint, cached);
+            continue;
+        }
         if (width > original_side - glyph.texture_x || height > original_side - glyph.texture_y)
             return false;
-        if (width && height) tiles.push_back({glyph, {glyph.texture_x, glyph.texture_y, width, height}});
-        else western.emplace(glyph.codepoint, glyph);
+        tiles.push_back({cached, {glyph.texture_x, glyph.texture_y, width, height}});
     }
     std::sort(tiles.begin(), tiles.end(), [](const Tile& a, const Tile& b) {
         return a.rect.h > b.rect.h;
@@ -508,14 +512,17 @@ bool DynamicFontAtlas::State::copy_western(DynamicWesternFont source) {
     std::vector<Rect> destinations;
     destinations.reserve(tiles.size());
     for (const auto& tile : tiles) {
-        const auto to = place(western_shelves, tile.rect.w + 2 * border, tile.rect.h + 2 * border);
+        const auto& g = tile.glyph;
+        const int width = static_cast<int>(std::ceil((g.box_right - g.offset_x) * uv));
+        const int height = static_cast<int>(std::ceil((g.box_bottom - g.offset_y) * uv));
+        const auto to = place(western_shelves, width + 2 * border, height + 2 * border);
         if (!to) return false;
         destinations.push_back(*to);
     }
     for (const auto& shelf : western_shelves) {
-        const auto bytes = size_t(shelf.x) * shelf.height;
-        western_shelf_area += bytes;
-        western_strips.push_back({{0, shelf.y, shelf.x, shelf.height}, std::vector<uint8_t>(bytes)});
+        const auto area = size_t(shelf.x) * shelf.height;
+        western_shelf_area += area;
+        western_strips.push_back({{0, shelf.y, shelf.x, shelf.height}, std::vector<uint8_t>(area * channels())});
     }
     for (size_t i = 0; i < tiles.size(); ++i) {
         auto& tile = tiles[i];
@@ -523,17 +530,31 @@ bool DynamicFontAtlas::State::copy_western(DynamicWesternFont source) {
         const auto& to = destinations[i];
         const auto strip = std::find_if(western_strips.begin(), western_strips.end(),
             [&](const WesternStrip& item) { return item.rect.y == to.y; });
-        for (int y = 0; y < to.h; ++y) {
-            const auto sy = std::clamp(from.y + y - border, 0, original_side - 1);
-            for (int x = 0; x < to.w; ++x) {
-                const auto sx = std::clamp(from.x + x - border, 0, original_side - 1);
-                strip->pixels[size_t(y) * strip->rect.w + to.x + x] =
-                    source.coverage[size_t(sy) * original_side + sx];
+        // Integrate each destination footprint over just this glyph. The guard stays transparent.
+        const int width = to.w - 2 * border;
+        const int height = to.h - 2 * border;
+        const float dx = static_cast<float>(from.w) / width;
+        const float dy = static_cast<float>(from.h) / height;
+        for (int y = 0; y < height; ++y) {
+            const float top = y * dy, bottom = (y + 1) * dy;
+            for (int x = 0; x < width; ++x) {
+                const float left = x * dx, right = (x + 1) * dx;
+                float sum = 0;
+                for (int sy = static_cast<int>(top); sy < bottom && sy < from.h; ++sy) {
+                    const float weight = std::min(bottom, sy + 1.0f) - std::max(top, float(sy));
+                    const auto row = size_t(from.y + sy) * original_side + from.x;
+                    for (int sx = static_cast<int>(left); sx < right && sx < from.w; ++sx) {
+                        const float overlap = std::min(right, sx + 1.0f) - std::max(left, float(sx));
+                        sum += source.coverage[row + sx] * overlap * weight;
+                    }
+                }
+                const auto offset = size_t(y + border) * strip->rect.w + to.x + border + x;
+                strip->pixels[offset * channels()] = static_cast<uint8_t>(std::min(255.0f, sum / (dx * dy) + 0.5f));
             }
         }
-        tile.glyph.texture_x = static_cast<uint16_t>(to.x + border);
+        tile.glyph.texture_x = static_cast<uint16_t>((pixel_coverage ? side : 0) + to.x + border);
         tile.glyph.texture_y = static_cast<uint16_t>(to.y + border);
-        western.emplace(tile.glyph.codepoint, tile.glyph);
+        western.emplace(tile.glyph.codepoint, tile);
     }
     page->shelves = western_shelves;
     update_dirty(*page);
@@ -549,8 +570,8 @@ void DynamicFontAtlas::State::load_face(const DynamicFontFace& source,
     if (!source.file.empty()) face.font = file_face(*factory.Get(), source);
     const auto font = source.file.empty() ? family_font(system.Get(), source.family.c_str(), bold, italic)
                                           : ComPtr<IDWriteFont>{};
-    if (!finish_face(face, *factory.Get(), bold, italic, font.Get())) return;
-    face.calibration = fixed ? *fixed : calibrate(*factory.Get(), modern.Get(), calibration, face);
+    if (!finish_face(face, *factory.Get(), bold, italic, pixel_coverage, font.Get())) return;
+    face.calibration = fixed ? *fixed : calibrate(calibration, face);
     faces.push_back(std::move(face));
 }
 
@@ -558,16 +579,24 @@ bool DynamicFontAtlas::State::add_system_face(const wchar_t* family, IDWriteFont
     if (system_faces.contains(family)) return true;
     const auto font = chosen ? ComPtr<IDWriteFont>{chosen} : family_font(system.Get(), family, bold, italic);
     Face face;
-    if (!font || !finish_face(face, *factory.Get(), bold, italic, font.Get())) return false;
-    face.calibration = calibrate(*factory.Get(), modern.Get(), calibration, face);
+    if (!font || !finish_face(face, *factory.Get(), bold, italic, pixel_coverage, font.Get())) return false;
+    face.calibration = calibrate(calibration, face);
     const auto index = faces.size();
     faces.push_back(std::move(face));
     system_faces.emplace(family, index);
     return true;
 }
 
-std::optional<Tile> DynamicFontAtlas::State::raster(uint32_t cp) {
+std::optional<Tile> DynamicFontAtlas::State::prepare_glyph(uint32_t cp) {
     if (!valid_codepoint(cp)) return std::nullopt;
+    if (cp == 0x200b || cp == '\r' || cp == '\n') {
+        Tile blank;
+        blank.glyph.codepoint = cp;
+        blank.glyph.tail = tail;
+        blank.glyph.texture_x = blank_texture_x;
+        blank.metrics.jis_class = jis_class(cp);
+        return blank;
+    }
     UINT16 index{};
     DWRITE_GLYPH_METRICS metrics{};
     const auto official_end = faces.begin() + official_face_count;
@@ -617,97 +646,166 @@ std::optional<Tile> DynamicFontAtlas::State::raster(uint32_t cp) {
     result.index = index;
     result.glyph.codepoint = cp;
     const float calibrated_em = found->calibration.pixel_size * scale;
+    const float design_em = found->metrics.designUnitsPerEm;
+    // Keep unrounded face metrics in em and use native UV for the layout conversion.
+    result.metrics = {
+        metrics.leftSideBearing / design_em,
+        metrics.rightSideBearing / design_em,
+        metrics.advanceWidth / design_em,
+        calibrated_em / native_uv,
+        jis_class(cp),
+    };
     result.glyph.x_advance = glyph_unit(static_cast<float>(metrics.advanceWidth) * calibrated_em /
-        found->metrics.designUnitsPerEm, header.uv_scale);
+        design_em, native_uv);
     result.glyph.tail = tail;
-    if (!raster_pixels(result)) return std::nullopt;
     return result;
 }
 
-bool DynamicFontAtlas::State::raster_pixels(Tile& result) {
-    const auto& face = faces[result.face];
-    const float calibrated_em = face.calibration.pixel_size * scale;
-    const float calibrated_baseline = face.calibration.baseline_shift_px + shift;
-    const float texels_per_layout_unit = header.uv_scale;
-    const float atlas_per_raster = calibrated_em / raster_em;
+bool DynamicFontAtlas::State::set_glyph_bounds(Tile& result, int left, float top, int width, int height) const noexcept {
+    result.rect = {0, 0, width + 2 * border, height + 2 * border};
+    if (result.rect.w >= side || result.rect.h >= side) return false;
+    const float uv = header.uv_scale;
     auto& glyph = result.glyph;
-    const auto mask = rasterize(*factory.Get(), modern.Get(), face, result.index);
-    if (!mask) return false;
-    if (mask->coverage.empty()) return true;
+    glyph.offset_x = glyph_unit(static_cast<float>(left), uv);
+    glyph.offset_y = glyph_unit(top, uv);
+    // AP_Font_Run rounds the product up in float. Bound the extent before adding the origin.
+    const auto extent = [uv](int pixels) {
+        const auto units = static_cast<int>(std::min(65535.0, std::floor(pixels / double(uv))));
+        return units * uv > pixels ? units - 1 : units;
+    };
+    const int right = glyph.offset_x + extent(width);
+    const int bottom = glyph.offset_y + extent(height);
+    if (right > INT16_MAX || bottom > INT16_MAX) return false;
+    glyph.box_right = static_cast<int16_t>(right);
+    glyph.box_bottom = static_cast<int16_t>(bottom);
+    return true;
+}
 
-    const auto& box = mask->bounds;
-    const int ink_width = box.right - box.left;
-    const int ink_height = box.bottom - box.top;
-    constexpr int halo = static_cast<int>(distance_range) + 2;
-    const int width_2x = (ink_width + 2 * halo + 1) & ~1;
-    const int height_2x = (ink_height + 2 * halo + 1) & ~1;
-    std::vector<uint8_t> padded(size_t(width_2x) * height_2x);
-    for (int row = 0; row < ink_height; ++row)
-        std::copy_n(mask->coverage.data() + size_t(row) * ink_width, ink_width,
-                    padded.data() + size_t(row + halo) * width_2x + halo);
-    const auto sdf = make_sdf_edt(padded, width_2x, height_2x, distance_range);
-    if (sdf.empty()) return false;
+bool DynamicFontAtlas::State::raster_coverage(Tile& result, const Face& face, float em, float baseline) const {
+    const DWRITE_GLYPH_RUN run{
+        face.pixel_bold ? face.pixel_bold.Get() : face.font.Get(), em, 1, &result.index,
+        nullptr, nullptr, FALSE, 0,
+    };
+    const DWRITE_MATRIX shear{1.0f, 0.0f, -0.20f, 1.0f, 0.0f, 0.0f};
+    ComPtr<IDWriteGlyphRunAnalysis> analysis;
+    // Apply the baseline after shearing. Its integer position is recovered by
+    // the drawing hook when snapping the run to the physical pixel grid.
+    if (FAILED(modern->CreateGlyphRunAnalysis(&run, face.faux_italic ? &shear : nullptr,
+        DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC, DWRITE_MEASURING_MODE_NATURAL,
+        DWRITE_GRID_FIT_MODE_ENABLED, DWRITE_TEXT_ANTIALIAS_MODE_CLEARTYPE, 0, 0, &analysis)))
+        return false;
+    RECT bounds{};
+    auto texture = DWRITE_TEXTURE_CLEARTYPE_3x1;
+    if (FAILED(analysis->GetAlphaTextureBounds(texture, &bounds))) return false;
+    if (bounds.right <= bounds.left || bounds.bottom <= bounds.top) {
+        texture = DWRITE_TEXTURE_ALIASED_1x1;
+        if (FAILED(analysis->GetAlphaTextureBounds(texture, &bounds))) return false;
+        if (bounds.right <= bounds.left || bounds.bottom <= bounds.top) return true;
+    }
+    const int width = bounds.right - bounds.left;
+    const int height = bounds.bottom - bounds.top;
+    if (!set_glyph_bounds(result, bounds.left, bounds.top + std::round(baseline), width, height)) return false;
+    const auto samples = texture == DWRITE_TEXTURE_CLEARTYPE_3x1 ? 3u : 1u;
+    std::vector<uint8_t> alpha(size_t(width) * height * samples);
+    if (FAILED(analysis->CreateAlphaTexture(texture, &bounds, alpha.data(), static_cast<UINT32>(alpha.size()))))
+        return false;
 
-    const int width = static_cast<int>(std::ceil(ink_width * atlas_per_raster * 0.5f));
-    const int height = static_cast<int>(std::ceil(ink_height * atlas_per_raster * 0.5f));
-    const Rect rect{0, 0, width + 2 * border, height + 2 * border};
-    if (rect.w > side || rect.h > side) return false;
-    result.rect = rect;
-    result.pixels.resize(size_t(rect.w) * rect.h);
-    const int sw = width_2x / 2;
-    const int sh = height_2x / 2;
-    if (atlas_per_raster == 1.0f) {
-        constexpr int gap = border - halo / 2;
-        for (int row = 0; row < sh; ++row)
-            std::copy_n(sdf.data() + size_t(row) * sw, sw,
-                        result.pixels.data() + size_t(row + gap) * rect.w + gap);
-    } else {
-        const float step = 1.0f / atlas_per_raster;
-        const float start = (0.5f - border) * step + halo * 0.5f - 0.5f;
-        const float bias = 128.0f - 127.5f * atlas_per_raster;
-        struct Column { int index; float fraction; };
-        std::vector<Column> columns;
-        columns.reserve(rect.w);
-        int left{};
-        while (left < rect.w && start + left * step < 0.0f) ++left;
-        for (int x = left; x < rect.w; ++x) {
-            const float sx = start + x * step;
-            if (sx >= sw - 1) break;
-            const int ix = static_cast<int>(sx);
-            columns.push_back({ix, sx - ix});
-        }
-        for (int y = 0; y < rect.h; ++y) {
-            const float sy = start + y * step;
-            if (sy < 0.0f || sy >= sh - 1) continue;
-            const int iy = static_cast<int>(sy);
-            const float dy = sy - iy;
-            const auto* upper = sdf.data() + size_t(iy) * sw;
-            const auto* lower = upper + sw;
-            auto* pixel = result.pixels.data() + size_t(y) * rect.w + left;
-            for (const auto [ix, dx] : columns) {
-                const float top = upper[ix] + dx * (upper[ix + 1] - upper[ix]);
-                const float bottom = lower[ix] + dx * (lower[ix + 1] - lower[ix]);
-                const float value = bias + atlas_per_raster * (top + dy * (bottom - top));
-                *pixel++ = static_cast<uint8_t>(std::clamp(value, 0.0f, 255.0f));
+    result.pixels.resize(size_t(result.rect.w) * result.rect.h);
+    int ink_left = width;
+    int ink_right{};
+    for (int y = 0; y < height; ++y) {
+        auto* out = result.pixels.data() + size_t(y + border) * result.rect.w + border;
+        const auto* in = alpha.data() + size_t(y) * width * samples;
+        for (int x = 0; x < width; ++x, in += samples) {
+            const auto gray = samples == 3 ? (unsigned(in[0]) + in[1] + in[2] + 1) / 3 : in[0];
+            out[x] = contrast[gray];
+            if (gray) {
+                ink_left = std::min(ink_left, x);
+                ink_right = std::max(ink_right, x + 1);
             }
         }
     }
-    // AP_Font_Run uses this same scale to derive both axes of UV from the layout box.
-    const float atlas_left = box.left * atlas_per_raster * 0.5f;
-    const float atlas_top = box.top * atlas_per_raster * 0.5f + calibrated_baseline;
-    glyph.offset_x = glyph_unit(atlas_left, texels_per_layout_unit);
-    glyph.offset_y = glyph_unit(atlas_top, texels_per_layout_unit);
-    glyph.box_right = glyph_unit(atlas_left + width, texels_per_layout_unit);
-    glyph.box_bottom = glyph_unit(atlas_top + height, texels_per_layout_unit);
-    glyph.texture_x = 4 * side;
-    glyph.texture_y = face.faux_bold ? side : 0;
+    if (ink_left >= ink_right) {
+        result.rect = {};
+        result.pixels.clear();
+        result.glyph.offset_x = result.glyph.offset_y = result.glyph.box_right = result.glyph.box_bottom = 0;
+        return true;
+    }
+    if (face.faux_italic || face.pixel_bold) {
+        result.metrics.lsb_em = (bounds.left + ink_left) / em;
+        result.metrics.rsb_em = result.metrics.advance_em - (bounds.left + ink_right) / em;
+    }
+    result.glyph.texture_x = side;
     return true;
+}
+
+bool DynamicFontAtlas::State::raster_pixels(Tile& result, bool parallel_rows) const {
+    if (result.glyph.texture_x == blank_texture_x) return true;
+    const auto& face = faces[result.face];
+    const float em = !pixel_coverage && result.face == 0 ? float(raster_em)
+        : face.calibration.pixel_size * scale * atlas_scale;
+    const float baseline = (face.calibration.baseline_shift_px + shift) * atlas_scale;
+    result.glyph.texture_x = blank_texture_x;
+    if (pixel_coverage) return raster_coverage(result, face, em, baseline);
+    auto image = generate_msdf(*face.font.Get(), result.index, em, face.faux_italic, border, distance_range,
+                               parallel_rows);
+    if (!image) return false;
+    if (!image->width || !image->height) return true;
+    if (face.faux_italic) {
+        // The bitmap bounds already include the same shear used to draw the ink.
+        result.metrics.lsb_em = image->left / em;
+        result.metrics.rsb_em = result.metrics.advance_em - (image->left + image->width) / em;
+    }
+    if (!set_glyph_bounds(result, image->left, image->top + baseline, image->width, image->height)) return false;
+    result.pixels = std::move(image->rgba);
+    result.glyph.texture_x = 4 * side;
+    result.glyph.texture_y = face.faux_bold ? side : 0;
+    return true;
+}
+
+bool DynamicFontAtlas::State::raster_batch(std::span<Tile*> tiles) const {
+    // Face discovery has finished under the atlas lock. Workers write disjoint tiles.
+    if (tiles.size() < 8) {
+        return std::all_of(tiles.begin(), tiles.end(), [this](Tile* tile) { return raster_pixels(*tile, true); });
+    }
+    struct Batch {
+        const State& atlas;
+        std::span<Tile*> tiles;
+        std::atomic<size_t> next{};
+        std::atomic<bool> failed{};
+
+        static void CALLBACK run(PTP_CALLBACK_INSTANCE, void* context, PTP_WORK) noexcept {
+            auto& batch = *static_cast<Batch*>(context);
+            try {
+                while (!batch.failed.load(std::memory_order_relaxed)) {
+                    const auto i = batch.next.fetch_add(1, std::memory_order_relaxed);
+                    if (i >= batch.tiles.size()) return;
+                    if (!batch.atlas.raster_pixels(*batch.tiles[i])) batch.failed = true;
+                }
+            } catch (...) {
+                batch.failed = true;
+            }
+        }
+    } batch{*this, tiles};
+    const auto work = CreateThreadpoolWork(Batch::run, &batch, nullptr);
+    if (work) {
+        const auto workers = std::min<size_t>({pixel_coverage ? 7u : 15u, tiles.size() / 4,
+            GetActiveProcessorCount(ALL_PROCESSOR_GROUPS) - 1u});
+        for (size_t i = 0; i < workers; ++i) SubmitThreadpoolWork(work);
+    }
+    Batch::run(nullptr, &batch, nullptr);
+    if (work) {
+        WaitForThreadpoolWorkCallbacks(work, TRUE);
+        CloseThreadpoolWork(work);
+    }
+    return !batch.failed;
 }
 
 const uint8_t* DynamicFontAtlas::State::tile_pixels(const Tile& tile, Tile& rebuilt) {
     if (!tile.pixels.empty()) return tile.pixels.data();
     rebuilt.face = tile.face;
     rebuilt.index = tile.index;
+    rebuilt.metrics = tile.metrics;
     if (!raster_pixels(rebuilt) || rebuilt.rect.w != tile.rect.w || rebuilt.rect.h != tile.rect.h)
         return nullptr;
     return rebuilt.pixels.data();
@@ -746,6 +844,28 @@ DynamicFontAtlas::~DynamicFontAtlas() { release_textures(); }
 
 std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create(const DynamicFontAtlasOptions& options,
                                                            DynamicWesternFont source) noexcept {
+    auto atlas = create_atlas(options, source, std::nullopt);
+    if (!atlas) return {};
+    try {
+        atlas->state_->original = std::make_shared<AtlasSource>(AtlasSource{
+            options, {source.coverage.begin(), source.coverage.end()},
+        });
+    } catch (...) {
+        return {};
+    }
+    return atlas;
+}
+
+std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create_pixel_atlas(const MasterFont& western,
+                                                                     float physical_uv_scale) const noexcept {
+    const auto& source = state_->original;
+    auto atlas = create_atlas(source->options, {western, source->western}, physical_uv_scale);
+    if (atlas) atlas->state_->original = source;
+    return atlas;
+}
+
+std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create_atlas(const DynamicFontAtlasOptions& options,
+        DynamicWesternFont source, std::optional<float> pixel_uv) noexcept {
     try {
         if (!options.max_pages || !std::isfinite(options.scale) || options.scale <= 0.0f ||
             options.scale > 8.0f || !std::isfinite(options.baseline_shift_px)) return {};
@@ -753,16 +873,31 @@ std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create(const DynamicFontAtla
             options.calibration->pixel_size <= 0.0f || options.calibration->pixel_size > 128.0f ||
             !std::isfinite(options.calibration->baseline_shift_px))) return {};
         auto state = std::make_unique<State>();
+        if (pixel_uv && (!std::isfinite(*pixel_uv) || *pixel_uv <= 0.0f ||
+            *pixel_uv * source.font.header().units_per_em > 40.0f)) return {};
+        state->pixel_coverage = pixel_uv.has_value();
         state->factory = dwrite_factory();
         if (!state->factory) return {};
         state->factory.As(&state->modern);
+        if (state->pixel_coverage && !state->modern) return {};
+        if (state->pixel_coverage) {
+            ComPtr<IDWriteRenderingParams> params;
+            ComPtr<IDWriteRenderingParams1> grayscale;
+            float contrast = 0.35f;
+            if (SUCCEEDED(state->factory->CreateRenderingParams(&params)) && SUCCEEDED(params.As(&grayscale)))
+                contrast = std::max(contrast, grayscale->GetGrayscaleEnhancedContrast());
+            for (size_t i = 0; i < state->contrast.size(); ++i) {
+                const float coverage = static_cast<float>(i) / 255.0f;
+                state->contrast[i] = static_cast<uint8_t>(std::lround(255 *
+                    (coverage * (1 + contrast) / (1 + contrast * coverage))));
+            }
+        }
         state->factory->GetSystemFontCollection(&state->system, FALSE);
         if (state->modern) state->modern->GetSystemFontFallback(&state->fallback);
         state->header = source.font.header();
         state->header.atlas_size = side;
         if (const auto* regular = source.font.glyph_for('A')) state->tail = regular->tail;
         state->pages.resize(options.max_pages);
-        if (!state->copy_western(source)) return {};
         state->bold = options.bold;
         state->italic = options.italic;
         state->scale = options.scale;
@@ -775,6 +910,21 @@ std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create(const DynamicFontAtla
         state->system_names = {L"Microsoft YaHei", L"SimSun", L"Microsoft JhengHei", L"Yu Gothic",
                                L"Malgun Gothic", L"Segoe UI Symbol", L"Segoe UI"};
         if (state->faces.empty() && !state->system) return {};
+        if (state->faces.empty()) {
+            for (const auto& family : state->system_names)
+                if (state->add_system_face(family.c_str())) break;
+            if (state->faces.empty()) return {};
+        }
+        state->native_uv = state->header.uv_scale;
+        if (!(state->native_uv > 0.0f && state->native_uv <= 1.0f)) return {};
+        if (pixel_uv) {
+            state->header.uv_scale = *pixel_uv;
+            state->atlas_scale = *pixel_uv / state->native_uv;
+        } else {
+            state->atlas_scale = raster_em / (state->faces.front().calibration.pixel_size * state->scale);
+            state->header.uv_scale *= state->atlas_scale;
+        }
+        if (!state->copy_western(source)) return {};
         return std::unique_ptr<DynamicFontAtlas>(new DynamicFontAtlas(std::move(state)));
     } catch (...) {
         return {};
@@ -782,6 +932,7 @@ std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create(const DynamicFontAtla
 }
 
 const Header& DynamicFontAtlas::header() const noexcept { return state_->header; }
+bool DynamicFontAtlas::uses_pixel_coverage() const noexcept { return state_->pixel_coverage; }
 size_t DynamicFontAtlas::page_count() const noexcept {
     return state_->page_count.load(std::memory_order_acquire);
 }
@@ -805,8 +956,9 @@ std::optional<uint16_t> DynamicFontAtlas::resolve_run(std::span<const uint32_t> 
             const auto& page = *state.pages[i];
             for (size_t j = 0; j < codepoints.size(); ++j) {
                 const auto western = state.western.find(codepoints[j]);
-                glyphs[j] = {i, western != state.western.end() ? western->second :
-                               page.tiles.at(codepoints[j]).glyph};
+                const auto& cached = western != state.western.end() ? western->second :
+                    static_cast<const CachedGlyph&>(page.tiles.at(codepoints[j]));
+                glyphs[j] = {i, cached.glyph, cached.metrics};
             }
         };
         const auto count = static_cast<uint16_t>(page_count());
@@ -826,22 +978,32 @@ std::optional<uint16_t> DynamicFontAtlas::resolve_run(std::span<const uint32_t> 
         };
         std::vector<Pending> pending;
         std::unordered_map<uint32_t, size_t> unique;
-        size_t total_area{};
         for (const auto cp : codepoints) {
             if (state.western.contains(cp) || !unique.try_emplace(cp, pending.size()).second) continue;
             const auto from = std::find_if(state.pages.begin(), state.pages.begin() + count,
                 [cp](const auto& page) { return page->tiles.contains(cp); });
             if (from != state.pages.begin() + count) {
                 const auto& tile = (*from)->tiles.at(cp);
-                pending.push_back({{tile.glyph, tile.rect, tile.face, tile.index, {}}, &tile});
+                pending.push_back({{tile, tile.rect, tile.face, tile.index, {}}, &tile});
             } else {
-                auto raster = state.raster(cp);
-                if (!raster) return std::nullopt;
-                pending.push_back({std::move(*raster), nullptr});
+                auto tile = state.prepare_glyph(cp);
+                if (!tile) return std::nullopt;
+                pending.push_back({std::move(*tile), nullptr});
             }
-            const auto& rect = pending.back().tile.rect;
-            total_area += size_t(rect.w) * rect.h;
-            if (total_area > page_bytes - state.western_shelf_area) return std::nullopt;
+        }
+        size_t total_area = state.western_shelf_area;
+        std::array<Tile*, 128> cold;
+        for (auto rest = std::span(pending); !rest.empty();) {
+            const auto batch = rest.first(std::min(cold.size(), rest.size()));
+            size_t n{};
+            for (auto& item : batch)
+                if (!item.source) cold[n++] = &item.tile;
+            if (!state.raster_batch(std::span(cold).first(n))) return std::nullopt;
+            for (const auto& item : batch) {
+                total_area += size_t(item.tile.rect.w) * item.tile.rect.h;
+                if (total_area > page_area) return std::nullopt;
+            }
+            rest = rest.subspan(batch.size());
         }
         std::sort(pending.begin(), pending.end(), [](const Pending& a, const Pending& b) {
             return a.tile.rect.h > b.tile.rect.h;
@@ -885,9 +1047,9 @@ std::optional<uint16_t> DynamicFontAtlas::resolve_run(std::span<const uint32_t> 
                         Tile rebuilt;
                         const auto* pixels = state.tile_pixels(*item.source, rebuilt);
                         if (!pixels) return std::nullopt;
-                        tile.pixels.assign(pixels, pixels + size_t(to.w) * to.h);
+                        tile.pixels.assign(pixels, pixels + size_t(to.w) * to.h * state.channels());
                     }
-                    tile.glyph.texture_x = static_cast<uint16_t>(4 * side + to.x + border);
+                    tile.glyph.texture_x = static_cast<uint16_t>(tile.glyph.texture_x / side * side + to.x + border);
                     tile.glyph.texture_y = static_cast<uint16_t>(tile.glyph.texture_y / side * side +
                                                                 to.y + border);
                     bytes += tile.pixels.size();
@@ -928,7 +1090,7 @@ size_t DynamicFontAtlas::pending_pixel_bytes(uint16_t index) const noexcept {
 }
 
 size_t DynamicFontAtlas::western_template_bytes() const noexcept {
-    return state_->western_shelf_area;
+    return state_->western_shelf_area * state_->channels();
 }
 
 std::optional<std::vector<uint8_t>> DynamicFontAtlas::copy_page_coverage(uint16_t index) const noexcept {
@@ -936,14 +1098,15 @@ std::optional<std::vector<uint8_t>> DynamicFontAtlas::copy_page_coverage(uint16_
         const std::lock_guard guard(state_->lock);
         const auto page = state_->page_at(index);
         if (!page) return std::nullopt;
-        std::vector<uint8_t> coverage(page_bytes);
+        const auto channels = state_->channels();
+        std::vector<uint8_t> coverage(page_area * channels);
         for (const auto& strip : state_->western_strips)
-            copy_block(coverage, strip.rect, strip.pixels.data());
+            copy_block(coverage, strip.rect, strip.pixels.data(), channels);
         for (const auto* tile : page->upload_order) {
             Tile rebuilt;
             const auto* pixels = state_->tile_pixels(*tile, rebuilt);
             if (!pixels) return std::nullopt;
-            copy_block(coverage, tile->rect, pixels);
+            copy_block(coverage, tile->rect, pixels, channels);
         }
         return coverage;
     } catch (...) {}
@@ -957,6 +1120,12 @@ void* DynamicFontAtlas::current_context() noexcept {
 
 bool DynamicFontAtlas::has_current_context() noexcept {
     return gl_api() != nullptr;
+}
+
+int DynamicFontAtlas::viewport_height() noexcept {
+    int viewport[4]{};
+    if (const auto* gl = gl_api()) gl->get_integer(0x0ba2, viewport); // GL_VIEWPORT
+    return viewport[3];
 }
 
 uint32_t DynamicFontAtlas::bound_texture_2d() noexcept {
@@ -991,23 +1160,29 @@ uint32_t DynamicFontAtlas::upload_page(uint16_t index, uint32_t existing_texture
         if (!texture) return 0;
         if (create) {
             bool allocated{};
+            auto format = state.pixel_coverage ? (gl->desktop ? red : luminance) : rgba;
             {
-                const GlBinding binding(*gl, texture);
+                const GlBinding binding(*gl, texture, state.pixel_coverage ? 1 : 4);
                 if (!gl->error()) {
                     gl->parameter(texture_2d, 0x2801, 0x2601); // GL_TEXTURE_MIN_FILTER, GL_LINEAR
                     gl->parameter(texture_2d, 0x2800, 0x2601); // GL_TEXTURE_MAG_FILTER, GL_LINEAR
                     gl->parameter(texture_2d, 0x2802, 0x812f); // GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE
                     gl->parameter(texture_2d, 0x2803, 0x812f); // GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE
-                    if (gl->desktop) {
-                        gl->image(texture_2d, 0, r8, side, side, 0, red, unsigned_byte, nullptr);
-                        allocated = !gl->error();
-                        if (allocated) page->pixel_format = red;
-                        else clear_gl_errors(*gl);
-                    }
-                    if (!allocated) {
-                        gl->image(texture_2d, 0, luminance, side, side, 0, luminance, unsigned_byte, nullptr);
-                        allocated = !gl->error();
-                        if (allocated) page->pixel_format = luminance;
+                    const auto allocate = [&] {
+                        const auto internal = format == red ? r8 : (format == rgba && gl->desktop ? rgba8 : format);
+                        static constexpr std::array<uint8_t, size_t(side) * border * rgba_channels> clear{};
+                        gl->image(texture_2d, 0, internal, side, side, 0, format, unsigned_byte, nullptr);
+                        if (gl->error()) return false;
+                        // The engine's 4-texel quad extrusion crosses from the
+                        // empty plane back into the coverage plane at its left edge.
+                        gl->sub_image(texture_2d, 0, side - border, 0, border, side,
+                                      format, unsigned_byte, clear.data());
+                        return !gl->error();
+                    };
+                    allocated = allocate();
+                    if (!allocated && format != rgba) {
+                        format = rgba;
+                        allocated = allocate();
                     }
                 }
             }
@@ -1019,15 +1194,23 @@ uint32_t DynamicFontAtlas::upload_page(uint16_t index, uint32_t existing_texture
             page->western_uploaded = page->glyphs_uploaded = 0;
             state.update_dirty(*page);
             page->texture_owned = !existing_texture;
+            page->texture_format = format;
             page->context = context;
             page->texture.store(texture, std::memory_order_relaxed);
         }
 
         if (page->dirty_count.load(std::memory_order_relaxed)) {
-            const GlBinding binding(*gl, texture);
+            const GlBinding binding(*gl, texture, state.pixel_coverage ? 1 : 4);
             if (gl->error()) return 0;
+            std::vector<uint8_t> expanded;
             const auto upload = [&](const Rect& rect, const uint8_t* pixels) {
-                gl->sub_image(texture_2d, 0, rect.x, rect.y, rect.w, rect.h, page->pixel_format,
+                if (state.pixel_coverage && page->texture_format == rgba) {
+                    const auto count = size_t(rect.w) * rect.h;
+                    expanded.assign(count * rgba_channels, 0);
+                    for (size_t i = 0; i < count; ++i) expanded[i * rgba_channels] = pixels[i];
+                    pixels = expanded.data();
+                }
+                gl->sub_image(texture_2d, 0, rect.x, rect.y, rect.w, rect.h, page->texture_format,
                               unsigned_byte, pixels);
                 return !gl->error();
             };

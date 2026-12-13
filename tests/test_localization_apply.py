@@ -8,11 +8,11 @@ from pathlib import Path
 from packages.packager.apply import (
     _published_layout_pointers,
     _published_layout_windows,
+    _resolve_import_changes,
     _row_for_entry,
     apply_changes,
     pack_obb,
     read_obb,
-    run_import,
 )
 from packages.packager.story_io import Change, join_story, split_story
 from packages.packager.core import TranslationRow, load_translation_rows
@@ -239,15 +239,13 @@ class LocalizationApplyTests(unittest.TestCase):
                 (Change("/spirits/Ape", "Wrong", "猿", 3, "display-name"),),
             )
 
-    def test_import_reports_validated_display_names_without_applying_them(self) -> None:
+    def test_resolved_spirit_display_name_preserves_identifier(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             translations = root / "Localization" / "common"
             source = root / "unpacked" / "common"
-            obbs = root / "obbs"
             translations.mkdir(parents=True)
             source.mkdir(parents=True)
-            obbs.mkdir()
             (translations / "spirits.csv.json").write_text(
                 json.dumps(
                     [
@@ -261,42 +259,16 @@ class LocalizationApplyTests(unittest.TestCase):
             (source / "spirits.json").write_text(
                 json.dumps({"spirits": {"Ape": "old"}}), encoding="utf-8"
             )
-            (source / "repack_metadata.json").write_text(
-                json.dumps(
-                    {
-                        "extracted_files": [
-                            {
-                                "name": "spirits.json",
-                                "original_name": "spirits.json",
-                                "is_compressed": True,
-                            }
-                        ]
-                    }
-                ),
-                encoding="utf-8",
+            _, changes, _ = _resolve_import_changes(
+                load_translation_rows(root / "Localization"), root / "unpacked",
             )
-            pack_obb(
-                root / "unpacked" / "common",
-                {
-                    "extracted_files": [
-                        {
-                            "name": "spirits.json",
-                            "original_name": "spirits.json",
-                            "is_compressed": True,
-                        }
-                    ]
-                },
-                obbs / "common.obb",
-            )
-
-            output = root / "output"
-            report = run_import(root / "Localization", root / "unpacked", obbs, output)
-            spirits = json.loads(read_obb(output / "common.localized.obb")["spirits.json"])
+            spirit_changes = changes["common-spirits"]
+            display_names = [change for change in spirit_changes if change.target_kind == "display-name"]
+            self.assertEqual(display_names, [Change("/spirits/Ape", "Ape", "猿", 3, "display-name")])
+            spirits = json.loads((source / "spirits.json").read_bytes())
+            apply_changes(spirits, spirit_changes)
 
             self.assertEqual(spirits, {"spirits": {"Ape": "旧描述"}})
-            self.assertEqual(report["applied"], 1)
-            self.assertEqual(report["display_name_rows"], 1)
-            self.assertIn("display_name_rows=1", (output / "localization-import-report.txt").read_text())
 
     def test_pack_and_read_obb_preserve_complete_file_set(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -324,8 +296,10 @@ class LocalizationApplyTests(unittest.TestCase):
             pack_obb(tree, metadata, output)
             files = read_obb(output)
 
-            self.assertEqual(json.loads(files["data.json"]), {"text": "中文"})
-            self.assertEqual(files["asset.bin"], b"asset")
+            self.assertEqual(files, {
+                "data.json": (tree / "data.json").read_bytes(),
+                "asset.bin": b"asset",
+            })
             (tree / "asset.bin").unlink()
             with self.assertRaisesRegex(ValueError, "missing input file"):
                 pack_obb(tree, metadata, root / "invalid.obb")

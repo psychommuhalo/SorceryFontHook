@@ -1,6 +1,6 @@
 #pragma once
 
-#include "sfh/config.h"
+#include "sfh/vector_font_binding.h"
 
 #include <optional>
 #include <string>
@@ -11,7 +11,9 @@ namespace sfh::launcher {
 struct ManagerSettings {
     float font_scale = 1.0f;
     float map_label_scale = 1.0f;
-    std::wstring font_rendering = L"auto";
+    std::wstring kinsoku_mode = L"strict";
+    std::wstring typography_mode = L"standard";
+    bool cjk_latin_spacing = true;
     std::wstring language = L"zh-CN";
     std::optional<bool> show_selector;
     std::optional<bool> punctuation_cleanup;
@@ -23,6 +25,9 @@ struct ManagerSettings {
 
 bool load_manager_settings(const std::wstring& game_root, ManagerSettings& settings, std::wstring& error);
 bool save_manager_settings(const std::wstring& game_root, const ManagerSettings& settings, std::wstring& error);
+bool save_font_bindings(const std::wstring& game_root,
+                        const decltype(ManagerSettings::vector_font_bindings)& bindings,
+                        const decltype(ManagerSettings::vector_font_bindings)& previous, std::wstring& error);
 bool materialize_and_save_manager_settings(const std::wstring& game_root, const ManagerSettings& settings,
                                            std::wstring& error);
 bool load_default_manager_settings(const std::wstring& game_root, ManagerSettings& settings, std::wstring& error);

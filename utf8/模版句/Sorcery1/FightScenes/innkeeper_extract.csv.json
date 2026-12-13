@@ -2707,5 +2707,719 @@
     "translation": "⟦TheMonsterSwearsAnd:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterSwearsAnd:01⟧ = {[The monster] swears and curses as blood drips from his lip.|The other villagers watch, stunned for a moment into silence.|[The monster] is cursing you with vigour.|[The monster] is limping and staggering.|∅}"
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.3",
+    "original": " with ",
+    "translation": "，带着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.defend.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3",
+    "original": " his ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.0.1",
+    "original": " swears and curses as blood drips from his lip.",
+    "translation": "咬牙切齿地咒骂着，鲜血滴滴答答地从他的唇角滑落。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.2.1",
+    "original": " is cursing you with vigour.",
+    "translation": "精力充沛地对着你咒骂不休",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.3.1",
+    "original": " is limping and staggering.",
+    "translation": "一瘸一拐，踉跄而行。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.0.0.1",
+    "original": " is badly ",
+    "translation": "伤势极重，已",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.1.0.3",
+    "original": " backwards into ",
+    "translation": "，向后撞在了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.monsterLines.weak.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.0.0",
+    "original": "'You'll have to ",
+    "translation": "“你就",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.0.2",
+    "original": ",'",
+    "translation": "吗，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.1.0",
+    "original": "'Are you hoping to ",
+    "translation": "“你是想",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.1.2",
+    "original": " to death?'",
+    "translation": "吗？”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.2.0",
+    "original": "'Don't worry, you'll get ",
+    "translation": "“别急，你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.2.2",
+    "original": ",'",
+    "translation": "，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.3.0",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.3.2",
+    "original": ", Grandpa,'",
+    "translation": "，老头子，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.4.0",
+    "original": "'Put some ",
+    "translation": "“下一拳",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.4.2",
+    "original": " into the next one,'",
+    "translation": "，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.0",
+    "original": "'You ",
+    "translation": "“你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.2",
+    "original": " like a ",
+    "translation": "像个",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.0.cycle.5.4",
+    "original": ",'",
+    "translation": "，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.1",
+    "original": " you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.0.0.0",
+    "original": "You shake your head to clear the ",
+    "translation": "你晃了晃脑袋，试图驱散",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.2.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.2.0.2",
+    "original": " from the ",
+    "translation": "，皆因受了那一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.dodge.2.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.2",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.4",
+    "original": " your ",
+    "translation": "得你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.6",
+    "original": " on ",
+    "translation": "在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.0.0.0.sequence.1.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.1.0.0",
+    "original": "You are ",
+    "translation": "一道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.1.0.2",
+    "original": " the ",
+    "translation": "浮现在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.0.0.0",
+    "original": "Blood ",
+    "translation": "鲜血",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.0.0.2",
+    "original": " from ",
+    "translation": "自",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.0",
+    "original": "You are ",
+    "translation": "你被",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.damageCaused.plays.playerLines.weak.1.0.10",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.0.0.0.0",
+    "original": "Then the brute gets the upper hand. ",
+    "translation": "紧接着，这莽夫占了上风。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.0.1.0.0",
+    "original": "A moment later, he has you dodging back. ",
+    "translation": "片刻之后，他逼得你连连后退。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.0.2.0.1",
+    "original": " dodges around a ",
+    "translation": "闪身绕过一张",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.0.2.0.3",
+    "original": ", then is on you. ",
+    "translation": "，顺势扑到了你身前。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.1.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.1.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.formatStrings.1.1.0.0",
+    "original": "He fights tough and hard. ",
+    "translation": "他打得凶狠顽强。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0",
+    "original": ", and he ",
+    "translation": "，他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2",
+    "original": " with ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0",
+    "original": "With ",
+    "translation": "伴随着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2",
+    "original": ", he ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.0",
+    "original": "try to ",
+    "translation": "试图",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.2",
+    "original": " him from ",
+    "translation": "他，你的攻势自",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2",
+    "original": ", but ",
+    "translation": "而来，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.0",
+    "original": "he is ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.0",
+    "original": "it is ",
+    "translation": "这一招",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.3",
+    "original": " leaves you ",
+    "translation": "，让你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monsterLeads.plays.playerLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0",
+    "original": "The ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2",
+    "original": " in ",
+    "translation": "在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "'Time you learnt you some manners,' the innkeeper declares. ",
+    "translation": "“该教教你怎么做人了，”店主喝道。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.opening.plays.playerLines.defend.0.0.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You drop back, raising your fists to protect your body.  ",
+    "translation": "你向后退去，举起双拳护住身体。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.0.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.0.1.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You stay ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.formatStrings.2.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.1.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.defend.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4",
+    "original": ", then tries to land a ",
+    "translation": "，接着想要打出一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8",
+    "original": ", but you ",
+    "translation": "，但你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.1",
+    "original": " He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.11",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.3",
+    "original": " you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.5",
+    "original": ". You ",
+    "translation": "。你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.7",
+    "original": " his ",
+    "translation": "他那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.strong.0.0.9",
+    "original": " blows",
+    "translation": "重击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.1",
+    "original": ". You ",
+    "translation": "。你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.3",
+    "original": " his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerDefends.plays.monsterLines.weak.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.formatStrings.0.0.0.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.formatStrings.1.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": "He lifts his ",
+    "translation": "他举起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.defend.0.0.2",
+    "original": ", to cover himself.",
+    "translation": "，以护住自己。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": "He's clumsy and wide-open. ",
+    "translation": "他动作笨拙，处处都是破绽。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.weak.3.0.1",
+    "original": " can't keep pace with you.",
+    "translation": "根本跟不上你的速度。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.plays.monsterLines.weak.4.0.1",
+    "original": " throws a flagon at your head, but you knock it aside and punch him twice in the shoulder.",
+    "translation": "朝你的脑袋扔来一个酒壶，但你将其拨开，对着他的肩膀就是两拳。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.0.0.3",
+    "original": ", you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.1.0.2",
+    "original": " for his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.dodge.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": "Picking up a bottle, you smash it across ",
+    "translation": "抄起手边的一个酒瓶，狠狠砸在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.innkeeper.situationContent.playerLeads.plays.playerLines.strong.0.0.2",
+    "original": " face.",
+    "translation": "的脸上。",
+    "stage": 3
   }
 ]

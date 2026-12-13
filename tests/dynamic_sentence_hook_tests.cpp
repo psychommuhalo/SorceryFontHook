@@ -387,9 +387,10 @@ std::string layout(std::string_view id, std::string_view path,
 struct InstalledHook {
     explicit InstalledHook(std::shared_ptr<const sfh::RuntimeLayouts> layouts,
                            sfh::Logger* logger = nullptr, bool static_zh = true,
-                           bool stage_sentinel = false)
+                           bool stage_sentinel = false, const sfh::LocaleState* locale = nullptr,
+                           bool cleanup_enabled = false)
         : api(fake_api()), bridge(api), transaction(api),
-          hook(api, std::move(layouts), static_zh, logger) {
+          hook(api, std::move(layouts), static_zh, logger, locale, cleanup_enabled) {
         prepared = hook.prepare(bridge, gate);
         if (prepared && stage_sentinel) {
             sentinel_staged = transaction.stage(method_at(8), "v12@0:4@8",
@@ -422,6 +423,29 @@ sfh::ObjcId invoke(Node& root) {
     return std::bit_cast<ConstructFn>(method_imps[1])(
         combat_self(), selector_at(construct_selector_value),
         reinterpret_cast<sfh::ObjcId>(&root));
+}
+
+SFH_TEST(dynamic_sentence_hook_normalizes_finalized_root_in_chinese_only_when_enabled) {
+    Node root{"/root", "EnglishRoot"};
+    reset_fake({&root});
+    const auto layouts = load_layouts(layout(
+        "root", "/root", "", "{\"kind\":\"literal\",\"text\":\"<i>刺客！</i>。\"}"));
+    sfh::LocaleState locale({});
+    {
+        InstalledHook installed{layouts, nullptr, false, false, &locale, true};
+        SFH_REQUIRE(installed.staged);
+        SFH_REQUIRE(invoke(root) == reinterpret_cast<sfh::ObjcId>(&factory_string));
+        SFH_REQUIRE(factory_string.value == "<i>刺客！</i>|tidy");
+        SFH_REQUIRE(tidy_calls == 1);
+        locale.set_mode(sfh::LocaleMode::en);
+        SFH_REQUIRE(invoke(root) == reinterpret_cast<sfh::ObjcId>(&root.original));
+        SFH_REQUIRE(root.original.value == "EnglishRoot" && tidy_calls == 1);
+    }
+    locale.set_mode(sfh::LocaleMode::zh);
+    InstalledHook disabled{layouts, nullptr, false, false, &locale, false};
+    SFH_REQUIRE(disabled.staged);
+    SFH_REQUIRE(invoke(root) == reinterpret_cast<sfh::ObjcId>(&tidy_string));
+    SFH_REQUIRE(tidy_string.value == "<i>刺客！</i>。|tidy");
 }
 
 std::size_t count_text(std::string_view text, std::string_view needle) {

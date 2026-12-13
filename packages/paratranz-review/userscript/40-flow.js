@@ -2,7 +2,8 @@
 
 (function installFlow(host) {
   'use strict';
-  const { TOKEN_RE, SLOT_LINE_RE, hasCjkOutsideTokens, safeSourceExpression } =
+  const { TOKEN_RE, SLOT_LINE_RE, hasCjkOutsideTokens, safeSourceExpression, effectiveStage, approvedEmpty,
+    rowUsesTranslation, normalizeTargetText } =
     host.SorceryParaTranz?.sentences || require('./30-sentences.js');
   const { parseBraceExpr: parse, serializeBraceExpr: serialize, rowIdentity, sameRow, compositeKey } =
     host.SorceryParaTranz?.core || require('./15-core.js');
@@ -51,16 +52,8 @@
     return overlayText(rowIdentity(row).original);
   }
 
-  function overlayTranslation(row) {
-    if (!row || typeof row !== 'object') return '';
-    if (Object.prototype.hasOwnProperty.call(row, 'translation')) return overlayText(row.translation);
-    return overlayText(row.translated);
-  }
-
   function rowTargetValue(row) {
-    const original = overlayOriginal(row);
-    const translation = overlayTranslation(row);
-    return translation === '' ? original : translation;
+    return rowUsesTranslation(row) ? overlayText(normalizeTargetText(row)) : overlayOriginal(row);
   }
 
   function exactOverlayRow(left, right, universe = null) {
@@ -150,10 +143,7 @@
       }
     }
     if (!targetRecord || targetRecord.node.type !== 'text') return targetExpression;
-    // An empty translation is still a visible, untranslated leaf.  The target
-    // tree therefore shows its source value rather than disappearing or
-    // borrowing another equal-English row.
-    targetRecord.node.value = overlayTranslation(overlay) === '' ? original : overlayTranslation(overlay);
+    targetRecord.node.value = rowTargetValue({ ...selectedRow, ...overlay });
     return serialize(targetAst);
   }
 
@@ -211,17 +201,16 @@
     return e || c || '[空]';
   }
 
-  function synchronizedLeaves(english, chinese) {
-    const source = collectLeaves(english);
-    const target = collectLeaves(chinese);
+  function synchronizedLeaves(source, target) {
     // Paths are language-local layout coordinates.  Once a translator moves a
     // slot or an alternative, equal paths point at different leaves.  The
     // template expansion marks both trees with the same exact row object (or
     // its stable API identity); use that binding identity and never a
     // cross-language path/index fallback.
     const objectIds = new WeakMap();
+    const rowKeys = new WeakMap();
     let nextObjectId = 1;
-    const rowKey = row => {
+    const computeRowKey = row => {
       if (!row || typeof row !== 'object') return '';
       const { route: file, id: identifier, index: occurrence, key, original } = rowIdentity(row);
       // A key/source pair without an occurrence locator is not enough for an
@@ -235,6 +224,11 @@
       }
       if (!objectIds.has(row)) objectIds.set(row, nextObjectId++);
       return `object:${objectIds.get(row)}`;
+    };
+    const rowKey = row => {
+      if (!row || typeof row !== 'object') return '';
+      if (!rowKeys.has(row)) rowKeys.set(row, computeRowKey(row));
+      return rowKeys.get(row);
     };
     const leafKey = leaf => {
       const rows = Array.isArray(leaf?.node?.templateRows) ? leaf.node.templateRows : [];
@@ -263,7 +257,7 @@
     })).concat(source.length ? [] : target.map((leaf) => ({ english: null, chinese: leaf })));
   }
 
-  function templateTopology(options, ancestors = new Set()) {
+  function templateTopology(options, ancestors = new Set(), topologyCache = new Map()) {
     if (options?.row && ancestors.has(options.row)) return null;
     const nestedAncestors = new Set(ancestors);
     if (options?.row) nestedAncestors.add(options.row);
@@ -295,9 +289,9 @@
         // markTemplate can annotate the refreshed target leaf; using that
         // clone to discover the old target value would lose the binding.
         __overlayRows: originalRows,
-        rows: originalRows.map(row => (
-          exactOverlayRow(row, overlay, options.rows) ? { ...row, ...overlay, translation: overlayTranslation(overlay) } : row
-        )),
+        rows: overlay ? originalRows.map(row => (
+          exactOverlayRow(row, overlay, options.rows) ? { ...row, ...overlay } : row
+        )) : originalRows,
       };
     });
     if (!bindings.length) return null;
@@ -317,31 +311,36 @@
         },
       };
     }
-    const validTemplate = (value) => {
-      const text = String(value || '');
-      if (!text) return false;
+    const validTemplate = (value, allowOmitted = false) => {
+      if (value == null) return false;
+      const text = String(value);
       const found = text.match(TOKEN_RE) || [];
-      return found.length === tokens.length && tokens.every((token) => found.filter((item) => item === token).length === 1);
+      return (allowOmitted || found.length === tokens.length) && new Set(found).size === found.length
+        && found.every(token => tokens.includes(token));
     };
     const templateDuplicates = value => {
       const found = String(value || '').match(TOKEN_RE) || [];
       return [...new Set(found.filter((token, index) => found.indexOf(token) !== index))];
     };
-    const sourceCandidates = [
+    const sourceCandidates = [...new Set([
       context?.sourceExpression,
       options.sourceTemplate,
       options.row?.original,
       options.originalTemplate,
       options.original,
-    ].map(candidate => safeSourceExpression(candidate)).filter(Boolean);
-    const targetCandidates = [
-      overlay && exactOverlayRow(options.row, overlay, options.rows)
-        ? (overlayTranslation(overlay) === '' ? overlayOriginal(overlay) : overlayTranslation(overlay))
-        : '',
+    ])].map(candidate => safeSourceExpression(candidate)).filter(Boolean);
+    const rootOverlay = overlay && exactOverlayRow(options.row, overlay, options.rows) ? overlay : null;
+    const targetRow = rootOverlay ? { ...options.row, ...rootOverlay } : options.row;
+    const approved = effectiveStage(targetRow) > 0;
+    const sourceTemplate = sourceCandidates.find(value => validTemplate(value));
+    const targetCandidates = [...new Set([
+      rootOverlay && (rowUsesTranslation(targetRow) ? normalizeTargetText(targetRow) : sourceTemplate),
+      options.displayTemplate,
       options.targetTemplate,
       options.templateTranslation,
       options.slotTemplate,
-    ];
+    ])].filter(Boolean);
+    if (approvedEmpty(targetRow)) targetCandidates.unshift('');
     const duplicateTemplateTokens = [...sourceCandidates, ...targetCandidates]
       .flatMap(templateDuplicates)
       .filter((token, index, values) => values.indexOf(token) === index);
@@ -354,11 +353,11 @@
         },
       };
     }
-    const sourceTemplate = sourceCandidates.find(validTemplate);
-    const targetTemplate = targetCandidates.find(validTemplate);
-    const translatedTemplate = targetTemplate ? String(targetTemplate) : String(sourceTemplate || '');
+    const targetTemplate = targetCandidates.find(value => validTemplate(value, approved));
+    const translatedTemplate = String(targetTemplate ?? sourceTemplate ?? '');
     if (!sourceTemplate) return null;
     const slotMap = new Map();
+    const literalValue = value => String(value ?? '').replace(/^(?:\s*<br\s*\/?>)+|(?:<br\s*\/?>\s*)+$/gi, '').trim();
     bindings.forEach((binding, bindingIndex) => {
       const token = canonicalToken(binding.token);
       if (!token || slotMap.has(token)) return;
@@ -369,10 +368,12 @@
       slotMap.set(token, {
         token,
         sourceExpression,
-        targetExpression: overlayBindingTarget({ ...binding, sourceExpression, targetExpression }, overlay, options.rows),
+        targetExpression: overlay
+          ? overlayBindingTarget({ ...binding, sourceExpression, targetExpression }, overlay, options.rows) : targetExpression,
         sourceIndex,
         name: token.replace(/^⟦|⟧$/g, ''),
         rows: Array.isArray(binding.rows) ? binding.rows : [],
+        literalRows: new Map(),
         childBodies: Array.isArray(binding.childBodies) ? binding.childBodies : [],
         childBodyPaths: binding.childBodyPaths,
         childTargetBodyPaths: binding.childTargetBodyPaths,
@@ -385,28 +386,29 @@
       return '';
     }
 
-    function markTemplate(node, slotToken, expressionField, rowCursors = new Map()) {
+    function markTemplate(node, metadata, expressionField, rowCursors = new Map()) {
       if (!node || typeof node !== 'object') return node;
-      const metadata = slotMap.get(slotToken);
-      if (!metadata) return node;
       // A nested template has already attached its physical leaf identity.
       // The parent supplies color/token styling, not a replacement identity.
       let templateRows = Array.isArray(node.templateRows) ? node.templateRows : [];
-      if (node.type === 'text' && !templateRows.length) {
+      if (node.type === 'text' && !templateRows.length && metadata.rows.length) {
         // Conditional line breaks belong to the branch, not the API literal.
         // Keep them in the graph text while matching the already-bound row.
-        const literalValue = value => String(value ?? '').replace(/^(?:\s*<br\s*\/?>)+|(?:<br\s*\/?>\s*)+$/gi, '').trim();
         const value = literalValue(node.value);
-        const candidates = metadata.rows.filter((row) => {
-          const source = literalValue(rowText(row, ['original', 'source']));
-          const translation = literalValue(rowText(row, ['translation', 'translated']));
-          const target = translation === '' ? source : translation;
-          return value === (expressionField === 'targetExpression' ? target : source);
-        });
-        const cursorKey = compositeKey(expressionField, value);
-        const cursor = rowCursors.get(cursorKey) || 0;
-        if (candidates[cursor]) templateRows = [candidates[cursor]];
-        rowCursors.set(cursorKey, cursor + 1);
+        let rowsByValue = metadata.literalRows.get(expressionField);
+        if (!rowsByValue) {
+          metadata.literalRows.set(expressionField, rowsByValue = new Map());
+          for (const row of metadata.rows) {
+            const wording = expressionField === 'targetExpression' ? rowTargetValue(row) : rowText(row, ['original', 'source']);
+            const key = literalValue(wording);
+            if (!rowsByValue.has(key)) rowsByValue.set(key, []);
+            rowsByValue.get(key).push(row);
+          }
+        }
+        const candidates = rowsByValue.get(value);
+        const cursor = rowCursors.get(value) || 0;
+        if (candidates?.[cursor]) templateRows = [candidates[cursor]];
+        rowCursors.set(value, cursor + 1);
       }
       const marked = {
         ...node,
@@ -415,8 +417,8 @@
         templateColor: templateColor(metadata.sourceIndex),
         templateRows,
       };
-      if (node.type === 'sequence') marked.children = (node.children || []).map(child => markTemplate(child, slotToken, expressionField, rowCursors));
-      if (node.type === 'choice' || node.type === 'branch') marked.options = (node.options || []).map(option => markTemplate(option, slotToken, expressionField, rowCursors));
+      if (node.type === 'sequence') marked.children = (node.children || []).map(child => markTemplate(child, metadata, expressionField, rowCursors));
+      if (node.type === 'choice' || node.type === 'branch') marked.options = (node.options || []).map(option => markTemplate(option, metadata, expressionField, rowCursors));
       return marked;
     }
 
@@ -425,11 +427,19 @@
     // its parent slot. Preserve an identity-only owner annotation on the
     // matching child subtree; consumers use row identity, never display text,
     // to decide which nodes to glow.
+    const shapes = new WeakMap();
+    const shapeIds = new Map([['text', 1], ['token', 2]]);
+    const knownChildren = new Map();
     const nodeShape = node => {
-      if (!node || typeof node !== 'object') return '';
-      if (node.type === 'text' || node.type === 'token') return node.type;
+      if (!node || typeof node !== 'object') return 0;
+      const cached = shapes.get(node);
+      if (cached !== undefined) return cached;
       const children = node.type === 'sequence' ? node.children : node.options;
-      return `${node.type}(${(children || []).map(nodeShape).join(',')})`;
+      const key = children ? `${node.type}:${children.map(nodeShape).join(',')}` : node.type;
+      let shape = shapeIds.get(key);
+      if (shape === undefined) shapeIds.set(key, shape = shapeIds.size + 1);
+      shapes.set(node, shape);
+      return shape;
     };
     const expandedBodySource = row => {
       const context = row?.__ptContext || (row?.context && typeof row.context === 'object' ? row.context : null) || (() => {
@@ -459,8 +469,9 @@
     };
     const childToken = row => {
       const context = row?.__ptContext || (row?.context && typeof row.context === 'object' ? row.context : null);
-      const rawToken = String(row?.context || '').split('\n').map(line => line.trim().match(SLOT_LINE_RE)).find(Boolean)?.[1] || '';
-      return String(context?.tokens?.[0] || context?.slots?.[0]?.token || rawToken).replace(/^⟦|⟧$/g, '');
+      const token = context?.tokens?.[0] || context?.slots?.[0]?.token
+        || String(row?.context || '').split('\n').map(line => line.trim().match(SLOT_LINE_RE)).find(Boolean)?.[1] || '';
+      return String(token).replace(/^⟦|⟧$/g, '');
     };
     const ownerIdentity = row => row || null;
     const markOwnerSubtree = (node, owner) => {
@@ -471,45 +482,50 @@
       };
       if (node.type === 'sequence') marked.children = (node.children || []).map(child => markOwnerSubtree(child, owner));
       if (node.type === 'choice' || node.type === 'branch') marked.options = (node.options || []).map(option => markOwnerSubtree(option, owner));
+      if (shapes.has(node)) shapes.set(marked, shapes.get(node));
       return marked;
     };
     const annotateChildOwner = (root, child, owner) => {
-      const source = expandedBodySource(child);
-      if (!source) return root;
-      let sourceAst;
-      try { sourceAst = parse(source); } catch (_) { return root; }
-      const sourceShape = nodeShape(sourceAst);
-      let matches = 0;
+      if (!knownChildren.has(child)) {
+        const source = expandedBodySource(child);
+        let shape = 0;
+        try { if (source) shape = nodeShape(parse(source)); } catch (_) { /* malformed child source */ }
+        knownChildren.set(child, { source, shape });
+      }
+      const { source, shape } = knownChildren.get(child);
+      if (!shape) return root;
+      let match;
+      let ambiguous = false;
+      const path = [];
       const visit = node => {
         if (!node || typeof node !== 'object') return;
-        if (nodeShape(node) === sourceShape && serialize(node) === source) matches += 1;
-        const children = node.type === 'sequence' ? node.children : node.options;
-        (children || []).forEach(visit);
+        if (nodeShape(node) === shape && serialize(node) === source) {
+          if (match) ambiguous = true;
+          else match = path.slice();
+        }
+        const field = node.type === 'sequence' ? 'children' : 'options';
+        node[field]?.forEach((child, index) => {
+          if (ambiguous) return;
+          path.push(field, index);
+          visit(child);
+          path.length -= 2;
+        });
       };
       visit(root);
-      let translatedMatches = 0;
-      const countShape = node => {
-        if (!node || typeof node !== 'object') return;
-        if (nodeShape(node) === sourceShape) translatedMatches += 1;
-        const children = node.type === 'sequence' ? node.children : node.options;
-        (children || []).forEach(countShape);
+      if (!match || ambiguous) return root;
+      const mark = (node, depth) => {
+        if (depth === match.length) return markOwnerSubtree(node, owner);
+        const field = match[depth];
+        const index = match[depth + 1];
+        const children = node[field].slice();
+        children[index] = mark(children[index], depth + 2);
+        const marked = { ...node, [field]: children };
+        shapes.set(marked, nodeShape(node));
+        return marked;
       };
-      countShape(root);
-      // Source text is authoritative for the English tree. For a translated
-      // tree, shape is the stable structural identity while literal values may
-      // differ; reject ambiguous shapes rather than glowing a wrong sibling.
-      const mark = (node, translated = false) => {
-        if (!node || typeof node !== 'object') return node;
-        const exact = nodeShape(node) === sourceShape && (!translated ? serialize(node) === source : true);
-        if (exact && (translated ? translatedMatches === 1 : matches === 1)) return markOwnerSubtree(node, owner);
-        const copy = { ...node };
-        if (node.type === 'sequence') copy.children = (node.children || []).map(childNode => mark(childNode, translated));
-        if (node.type === 'choice' || node.type === 'branch') copy.options = (node.options || []).map(option => mark(option, translated));
-        return copy;
-      };
-      return mark(root, false);
+      return mark(root, 0);
     };
-    const annotateChildren = (root, children, translated = false) => {
+    const annotateChildren = (root, children) => {
       let result = root;
       for (const child of Array.isArray(children) ? children : []) {
         const token = childToken(child);
@@ -519,25 +535,68 @@
       return result;
     };
 
+    function exactSubtreePath(root, value, normalized) {
+      const wanted = overlayText(value);
+      if (!wanted) return null;
+      const matches = [];
+      const path = [];
+      const visit = node => {
+        const field = node.type === 'sequence' ? 'children' : 'options';
+        const count = matches.length;
+        node[field]?.forEach((nested, index) => {
+          path.push(field, index);
+          visit(nested);
+          path.length -= 2;
+        });
+        if (count !== matches.length) return;
+        let value = normalized?.get(node);
+        if (value === undefined) {
+          value = overlayText(serialize(node));
+          normalized?.set(node, value);
+        }
+        if (value === wanted) matches.push(path.slice());
+      };
+      visit(root);
+      return matches.length === 1 ? matches[0] : null;
+    }
+
+    const childPath = (node, metadata, row, target, value, normalized) => {
+      const paths = target ? metadata.childTargetBodyPaths : metadata.childBodyPaths;
+      if (target && options.opaqueDisplay && !paths?.has(row)) {
+        const path = metadata.childBodyPaths?.get(row);
+        const subtree = path?.reduce((current, part) => current?.[part], node);
+        if (subtree) return path;
+      }
+      return paths?.get(row) ?? exactSubtreePath(node, value, normalized);
+    };
+
+    function retainBoundaryWhitespace(replacement, subtree) {
+      const shown = serialize(subtree);
+      const rebuilt = serialize(replacement);
+      if (shown === rebuilt || shown.trim() !== rebuilt.trim() || !shown.trim()) return replacement;
+      const children = replacement.type === 'sequence' ? [...replacement.children] : [replacement];
+      const prefix = shown.slice(0, shown.length - shown.trimStart().length);
+      const suffix = shown.slice(shown.trimEnd().length);
+      const first = children[0];
+      if (first.type === 'text') children[0] = { ...first, value: prefix + first.value.trimStart() };
+      else if (prefix) children.unshift({ type: 'text', value: prefix });
+      const last = children.at(-1);
+      if (last.type === 'text') children[children.length - 1] = { ...last, value: last.value.trimEnd() + suffix };
+      else if (suffix) children.push({ type: 'text', value: suffix });
+      return { type: 'sequence', children };
+    }
+
     function restoreChildReferences(root, metadata, expressionField) {
       if (!metadata.childBodies.length) return root;
-      const sourceRoot = parse(metadata.sourceExpression);
+      const target = expressionField === 'targetExpression';
       for (const child of metadata.childBodies) {
-        const source = expandedBodySource(child).replace(/∅/g, '').trim();
-        const paths = [];
-        const locate = (node, path = []) => {
-          if (serialize(node).trim() === source) paths.push(path);
-          const field = node.type === 'sequence' ? 'children' : 'options';
-          (node[field] || []).forEach((nested, index) => locate(nested, [...path, field, index]));
-        };
-        // Exact-member bindings carry the same branch path that admitted the
-        // child in sentence reconstruction. Reuse it for both language trees.
-        if (metadata.childBodyPaths instanceof Map && metadata.childBodyPaths.has(child)) {
-          paths.push(metadata.childBodyPaths.get(child));
-        } else locate(sourceRoot);
-        if (paths.length !== 1) continue;
+        const view = metadata.childBindings?.get(child);
+        const paths = target ? metadata.childTargetBodyPaths : metadata.childBodyPaths;
+        const path = paths?.get(child) ?? childPath(root, metadata, child, target,
+          target ? view?.expandedTarget ?? view?.chineseComplete : expandedBodySource(child).replace(/∅/g, ''));
+        if (!path) continue;
         let subtree = root;
-        for (const part of paths[0]) subtree = subtree?.[part];
+        for (const part of path) subtree = subtree?.[part];
         if (!subtree || subtree.type !== 'sequence') continue;
         const context = child.__ptContext || (typeof child.context === 'object' ? child.context : null);
         const slots = context?.slots || String(child.context || '').split('\n').map(line => line.trim().match(SLOT_LINE_RE)).filter(Boolean)
@@ -556,7 +615,7 @@
           if (node.opaqueReference) counts.set(node.value, (counts.get(node.value) || 0) + 1);
           [...(node.children || []), ...(node.options || [])].forEach(count);
         };
-        count(subtree);
+        if (references.size) count(subtree);
         const cursors = new Map();
         const restore = node => {
           const tokens = references.get(node.value);
@@ -570,12 +629,13 @@
           if (node.options) copy.options = node.options.map(restore);
           return copy;
         };
-        const restored = markOwnerSubtree(restore(subtree), { row: ownerIdentity(child), token: childToken(child) });
-        if (!paths[0].length) root = restored;
+        const restored = markOwnerSubtree(references.size ? restore(subtree) : subtree,
+          { row: ownerIdentity(child), token: childToken(child) });
+        if (!path.length) root = restored;
         else {
           let parent = root;
-          for (const part of paths[0].slice(0, -1)) parent = parent[part];
-          parent[paths[0].at(-1)] = restored;
+          for (const part of path.slice(0, -1)) parent = parent[part];
+          parent[path.at(-1)] = restored;
         }
       }
       return root;
@@ -589,14 +649,34 @@
     function expandChildBindings(root, metadata, expressionField) {
       if (!(metadata.childBindings instanceof Map)) return root;
       const target = expressionField === 'targetExpression';
-      const paths = target && metadata.childTargetBodyPaths instanceof Map
-        ? metadata.childTargetBodyPaths : metadata.childBodyPaths;
-      if (!(paths instanceof Map)) return root;
       const covered = [];
-      const children = [...metadata.childBindings.entries()]
-        .map(([row, sentence]) => ({ row, sentence, path: paths.get(row) }))
-        .filter(child => Array.isArray(child.path))
-        .sort((left, right) => left.path.length - right.path.length);
+      const children = [];
+      const deferred = [];
+      const originalRoot = root;
+      const normalized = metadata.childBindings.size > 1 ? new WeakMap() : undefined;
+      const topologyFor = sentence => {
+        if (nestedAncestors.has(sentence.row)) return null;
+        if (!topologyCache.has(sentence)) {
+          topologyCache.set(sentence, templateTopology(
+            { ...sentence, opaqueDisplay: options.opaqueDisplay, currentRowOverlay: overlay }, nestedAncestors, topologyCache));
+        }
+        const topology = topologyCache.get(sentence);
+        return topology && !topology.invalid ? (target ? topology.chinese : topology.english) : null;
+      };
+      for (const [row, sentence] of metadata.childBindings) {
+        const value = target ? sentence.chineseComplete : sentence.englishComplete;
+        const path = childPath(root, metadata, row, target, value, normalized);
+        const child = { row, sentence, path, order: children.length + deferred.length };
+        (path ? children : deferred).push(child);
+      }
+      // Visit shallow paths first. An unresolved text fallback could still
+      // match an ancestor of a known path, so preserve its original ordering.
+      for (const child of deferred) {
+        const subtree = topologyFor(child.sentence);
+        const path = subtree && exactSubtreePath(originalRoot, serialize(subtree), normalized);
+        if (path) children.push({ ...child, path });
+      }
+      children.sort((left, right) => left.path.length - right.path.length || left.order - right.order);
       for (const child of children) {
         // Rebuilding an ancestor includes its own nested bindings. Do not
         // overwrite those identities with a second parent-level traversal.
@@ -604,9 +684,11 @@
         let subtree = root;
         for (const part of child.path) subtree = subtree?.[part];
         if (!subtree) continue;
-        const topology = templateTopology({ ...child.sentence, currentRowOverlay: overlay }, nestedAncestors);
-        if (!topology || topology.invalid) continue;
-        const replacement = markOwnerSubtree(target ? topology.chinese : topology.english,
+        const replacementBody = topologyFor(child.sentence);
+        if (!replacementBody) continue;
+        if (!target && !options.opaqueDisplay && serialize(subtree).includes('{BuildingBlock:')
+          && serialize(subtree).trim() !== serialize(replacementBody).trim()) continue;
+        const replacement = markOwnerSubtree(options.opaqueDisplay ? replacementBody : retainBoundaryWhitespace(replacementBody, subtree),
           { row: child.row, token: childToken(child.row) });
         if (!child.path.length) root = replacement;
         else {
@@ -622,6 +704,7 @@
     function collapseSlotPlaceholders(node, expressionField, resolving = new Set()) {
       if (!node || typeof node !== 'object') return node;
       if (node.type === 'token') {
+        if (node.opaqueReference) return { ...node };
         const token = `⟦${node.value}⟧`;
         const nested = slotMap.get(token);
         if (!nested) return { ...node };
@@ -651,15 +734,15 @@
         const metadata = slotMap.get(token);
         const expression = metadata[expressionField];
         if (isOpaqueBinding(metadata)) {
-          return markTemplate({ ...node, opaqueReference: true }, token, expressionField);
+          return markTemplate({ ...node, opaqueReference: true }, metadata, expressionField);
         }
         if (!expression || expression.trim() === '∅') {
-          return markTemplate({ type: 'sequence', children: [] }, token, expressionField);
+          return markTemplate({ type: 'sequence', children: [] }, metadata, expressionField);
         }
         const restoredExpression = expandChildBindings(
           restoreChildReferences(parse(expression), metadata, expressionField), metadata, expressionField);
         const expandedExpression = collapseSlotPlaceholders(restoredExpression, expressionField, new Set([token]));
-        return markTemplate(expandedExpression, token, expressionField);
+        return markTemplate(expandedExpression, metadata, expressionField);
       }
       if (node.type === 'sequence') return { ...node, children: (node.children || []).map(child => expand(child, expressionField)) };
       if (node.type === 'choice' || node.type === 'branch') return { ...node, options: (node.options || []).map(option => expand(option, expressionField)) };
@@ -671,14 +754,10 @@
     let english = expand(parse(String(sourceTemplate)), 'sourceExpression');
     let chinese = expand(parse(translatedTemplate), 'targetExpression');
     const children = bindings.flatMap(binding => Array.isArray(binding.childBodies) ? binding.childBodies : []);
-    // Child body rows are supplied by the sentence reconstruction layer. The
-    // identity annotations are intentionally additive and do not alter text,
-    // paths, or the established parent slot colors.
+    // Supplement the structural bindings with unique exact source matches.
     if (children.length) {
       english = annotateChildren(english, children);
-      // Chinese literals are translated/reordered, so annotate only an
-      // unambiguous structural match; ambiguous matches fail closed.
-      chinese = annotateChildren(chinese, children, true);
+      chinese = annotateChildren(chinese, children);
     }
     return { english, chinese, template: translatedTemplate, sourceTemplate };
   }
@@ -703,7 +782,10 @@
    if (cached && cached.version === version) {
      modelCache.delete(sentence);
      modelCache.set(sentence, cached);
-     return { ...cached.model, mode, selection: createSelectionState(options.selection) };
+     const descriptors = Object.getOwnPropertyDescriptors(cached.model);
+     descriptors.mode.value = mode;
+     descriptors.selection.value = createSelectionState(options.selection);
+     return Object.defineProperties({}, descriptors);
    }
    const topology = templateTopology(options);
    const englishSource = safeSourceExpression(
@@ -714,17 +796,25 @@
    // For a non-template row the selected API value is authoritative even if
    // the cached sentence carries an older translation.  Empty means visible
    // untranslated source, rather than an empty graph or an unrelated value.
-   if (overlay && exactOverlayRow(options.row, overlay, options.rows)) {
-     chineseValue = overlayTranslation(overlay) === '' ? overlayOriginal(overlay) : overlayTranslation(overlay);
-   }
-   const chinese = topology?.chinese || asAst(chineseValue === '' ? englishSource : chineseValue);
-   const leaves = synchronizedLeaves(english, chinese);
-   const byPath = new Map(leaves.filter((entry) => entry.english).map((entry) => [entry.english.path, entry]));
-   const flows = { english: buildFlowModel(english), chinese: buildFlowModel(chinese) };
+   const targetRow = overlay && exactOverlayRow(options.row, overlay, options.rows) ? { ...options.row, ...overlay } : options.row;
+   if (targetRow !== options.row) chineseValue = rowTargetValue(targetRow);
+   const chinese = topology?.chinese || asAst(chineseValue === '' && !approvedEmpty(targetRow) ? englishSource : chineseValue);
    const languageLeaves = { english: collectLeaves(english), chinese: collectLeaves(chinese) };
+   let leaves;
+   let byPath;
+   const pairedLeaves = () => leaves ??= synchronizedLeaves(languageLeaves.english, languageLeaves.chinese);
+   let englishFlow;
+   let chineseFlow;
+   const flows = {
+     get english() { return englishFlow ??= buildFlowModel(english); },
+     get chinese() { return chineseFlow ??= buildFlowModel(chinese); },
+   };
     const diagnostics = topology?.invalid ? [topology.invalid] : [];
     const model = {
-      english, chinese, mode, leaves, byPath, flows, languageLeaves, flow: flows.english,
+      english, chinese, mode, flows, languageLeaves,
+      get leaves() { return pairedLeaves(); },
+      get byPath() { return byPath ??= new Map(pairedLeaves().filter(entry => entry.english).map(entry => [entry.english.path, entry])); },
+      get flow() { return flows.english; },
       selection: createSelectionState(options.selection),
       ok: diagnostics.length === 0,
       valid: diagnostics.length === 0,
@@ -867,23 +957,17 @@
     return copy;
   }
 
-  function buildFlowModel(value) {
-    const root = annotateFlow(asAst(value));
-    const nodes = [];
-    const edges = [];
-    const byPath = new Map();
+  function mermaidDefinition(root) {
     const definition = ['flowchart TB',
       'classDef textNode fill:#FFFFFF,stroke:#8A9690,color:#17211D,stroke-width:1.25px;',
       'classDef junction fill:#17211D,stroke:#17211D,color:#17211D,stroke-width:1px;'];
     let mermaidNode = 0;
     let junction = 0;
-    const mermaidIds = new Map();
     const mermaidLabel = (record) => escape(record?.node?.type === 'token' ? `⟦${record.node.value}⟧` : record?.node?.value || '[空]').replace(/\r?\n/g, '<br/>');
     function emit(node) {
       if (!node) return null;
       if (node.type === 'text' || node.type === 'token') {
         const id = `text_${mermaidNode++}`;
-        mermaidIds.set(node.path, id);
         definition.push(`${id}["${mermaidLabel(node)}"]:::textNode`);
         return id;
       }
@@ -903,6 +987,14 @@
       return null;
     }
     emit(root);
+    return definition.join('\n');
+  }
+
+  function buildFlowModel(value) {
+    const root = annotateFlow(asAst(value));
+    const nodes = [];
+    const edges = [];
+    const byPath = new Map();
     function visit(node, depth, lane) {
       if (!node) return;
       const record = {
@@ -928,7 +1020,9 @@
       });
     }
     visit(root, 0, 0);
-    return { root, nodes, edges, byPath, orientation: 'vertical', forkDirection: 'horizontal', definition: definition.join('\n') };
+    let definition;
+    return { root, nodes, edges, byPath, orientation: 'vertical', forkDirection: 'horizontal',
+      get definition() { return definition ??= mermaidDefinition(root); } };
   }
 
   function createSelectionState(initial = {}) {

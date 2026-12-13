@@ -78,6 +78,11 @@ def main() -> None:
         worker.subset(font)
         complete_subset(font, requested)
         font.save(args.output)
+    with TTFont(args.output) as font:
+        missing = sorted(requested - font.getBestCmap().keys())
+    if missing:
+        parser.error("output is missing " + ", ".join(f"U+{point:04X}" for point in missing))
+    print(f"{args.output}: {len(requested)} manager code points, 0 missing")
 
 
 if __name__ == "__main__":

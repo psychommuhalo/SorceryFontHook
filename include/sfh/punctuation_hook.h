@@ -27,11 +27,15 @@ class CompiledPunctuationRules {
 public:
     explicit CompiledPunctuationRules(PunctuationRules rules);
     const PunctuationRules& rules() const noexcept;
+    bool matches_only_punctuation() const noexcept;
     bool repair(std::string_view input, std::string& output, bool validated = false) const;
     bool repair(std::string_view input, std::string& output, bool validated,
                 bool* invalid_utf8) const;
 
 private:
+    friend bool repair_chinese_interword_append_utf8(
+        std::string_view, std::size_t, struct InterwordAppendCursor&, std::string&,
+        const CompiledPunctuationRules&);
     struct State;
     std::shared_ptr<const State> state_;
 };
@@ -42,6 +46,7 @@ struct InterwordAppendCursor {
     std::size_t scan{};
     bool markup_seen{};
     bool in_tag{};
+    bool has_cjk_context{};
     char quote{};
 };
 
@@ -50,6 +55,9 @@ struct InterwordAppendCursor {
 bool repair_chinese_interword_append_utf8(
     std::string_view input, std::size_t boundary, InterwordAppendCursor& cursor,
     std::string& output, const PunctuationRules& rules);
+bool repair_chinese_interword_append_utf8(
+    std::string_view input, std::size_t boundary, InterwordAppendCursor& cursor,
+    std::string& output, const CompiledPunctuationRules& rules);
 
 class PunctuationHookState {
 public:

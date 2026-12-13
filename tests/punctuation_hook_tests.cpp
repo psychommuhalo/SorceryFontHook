@@ -428,6 +428,44 @@ SFH_TEST(punctuation_transform_preserves_markup_attributes_and_paragraph_breaks)
     SFH_REQUIRE(unchanged == "sentinel");
 }
 
+SFH_TEST(punctuation_transform_matches_through_inline_tags_and_fullwidth_spaces) {
+    const sfh::CompiledPunctuationRules rules(sfh::compiled_punctuation_rules());
+    for (const auto& [input, expected] : std::array{
+             std::pair{"<i>刺客</i>..", "<i>刺客</i>。"},
+             std::pair{"<i>他</i>,.", "<i>他</i>。"},
+             std::pair{"<i>……，</i>。", "<i>……。</i>"},
+             std::pair{"<i>……。</i>。", "<i>……。</i>"},
+             std::pair{"<i>他，</i><b>”。</b>", "<i>他。</i><b>”</b>"},
+             std::pair{"他，　\xc2\xa0。", "他。"},
+             std::pair{"他——。她？”，他说；。", "他——她？”他说。"},
+             std::pair{"他，、她、，他说：。", "他，她，他说。"},
+         }) {
+        std::string output;
+        SFH_REQUIRE(rules.repair(input, output));
+        SFH_REQUIRE(output == expected);
+        std::string unchanged;
+        SFH_REQUIRE(!rules.repair(output, unchanged));
+    }
+    std::string output;
+    for (const auto input : {"他！？她？！", "他。<br>。", "他。<t>。", "他。<p>。",
+                             "<i title='刺客..'>English</i>.."})
+        SFH_REQUIRE(!rules.repair(input, output));
+}
+
+SFH_TEST(punctuation_transform_append_keeps_context_after_ascii_tail) {
+    const sfh::CompiledPunctuationRules rules(sfh::compiled_punctuation_rules());
+    sfh::InterwordAppendCursor cursor;
+    std::string output;
+    std::string backing = "刺客 DOP";
+    auto boundary = backing.size();
+    backing += "<i>.</i>";
+    SFH_REQUIRE(!sfh::repair_chinese_interword_append_utf8(backing, boundary, cursor, output, rules));
+    boundary = backing.size();
+    backing += ".";
+    SFH_REQUIRE(sfh::repair_chinese_interword_append_utf8(backing, boundary, cursor, output, rules));
+    SFH_REQUIRE(output == "刺客 DOP<i>。</i>");
+}
+
 SFH_TEST(punctuation_hook_perf_100k) {
     reset_fake();
     result_utf8 = "你 拔出长剑，!怪物退后。 ，你 再次进攻？？";

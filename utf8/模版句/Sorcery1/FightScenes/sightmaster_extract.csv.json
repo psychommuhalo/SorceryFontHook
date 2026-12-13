@@ -4408,5 +4408,1259 @@
     "translation": "⟦YouNickHimA:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦YouNickHimA:01⟧ = {You nick him a light wound. He puts two fingers to it, and lifts blood to his mouth. 'I would gladly spill a lake of this,' he says, 'if it would make me believe you are ready for your journey.'|You {have scored|cut|tear} a {tear in|slash down} his {tunic|shirt}.}"
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.0.0.0",
+    "original": "He is ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.0.0.2",
+    "original": " but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.0",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.0.0",
+    "original": "I saw ",
+    "translation": "我看穿了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.1.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.1.2",
+    "original": " me your ",
+    "translation": "了我你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.1.cycle.2.0",
+    "original": "You are too ",
+    "translation": "你实在太",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.10",
+    "original": " only a ",
+    "translation": "一道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.14",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.2",
+    "original": ",' he ",
+    "translation": "，”他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.4",
+    "original": ", as he ",
+    "translation": "，同时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.defend.1.0.8",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2",
+    "original": " him. ",
+    "translation": "他。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.1.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.1.2",
+    "original": " a ",
+    "translation": "一道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.1.4",
+    "original": " his ",
+    "translation": "，顺着他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0.sequence.1.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.2.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.2.0.2",
+    "original": " him a few paces back ",
+    "translation": "他向后退了几步，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.dodge.2.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.0.0.2",
+    "original": " him deep in the side. His tunic ",
+    "translation": "了他的侧腹，伤口极深。他的外袍",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.1.0.0",
+    "original": "Your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.1.0.2",
+    "original": " makes him ",
+    "translation": "让他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.strong.1.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.0.0.1",
+    "original": " You have ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.0.0.3",
+    "original": " him. ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.1.0.2",
+    "original": " him staggering",
+    "translation": "他踉跄后退",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.2.0.0",
+    "original": "You cut a deep ",
+    "translation": "你在他脸颊上划出了一道深深的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.monsterLines.weak.2.0.2",
+    "original": " across his cheek.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.defend.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.defend.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.11",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.3",
+    "original": " is ",
+    "translation": "的却",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.5",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.7",
+    "original": " you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.strong.0.0.9",
+    "original": " across the ",
+    "translation": "摔过",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.0",
+    "original": "The ",
+    "translation": "这股",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.4",
+    "original": " you in the ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.0.0.7.sequence.0.0",
+    "original": "<br>A mutter goes through the crowd: 'The King is truly weak to send such a champion.' ",
+    "translation": "<br>人群中传出一阵低语：“国王真是昏庸，竟派这样的勇士来。”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.0",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.2",
+    "original": ",' he ",
+    "translation": "，”他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.4",
+    "original": ", '",
+    "translation": "，“",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.6",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.1.0.8",
+    "original": ".'",
+    "translation": "。”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.0",
+    "original": "You ",
+    "translation": "你向后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.2",
+    "original": " back ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.4",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.damageCaused.plays.playerLines.weak.2.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.0.1",
+    "original": " is ",
+    "translation": "向你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.0.3",
+    "original": " for you.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.1.1",
+    "original": " is a blur of ",
+    "translation": "化作了一道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.1.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.2.1",
+    "original": " leaps to your ",
+    "translation": "跃向你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2.random.2.3",
+    "original": " and attacks!",
+    "translation": "发起攻击！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.0.0.0.0.then.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.2.cycle.2.0",
+    "original": "attack is fast, and ",
+    "translation": "攻势迅捷，且",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.3",
+    "original": " makes a ",
+    "translation": "彻底",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.5",
+    "original": " of your own ",
+    "translation": "你那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.6.cycle.2.2",
+    "original": " attack",
+    "translation": "进攻",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.else.7",
+    "original": ".",
+    "translation": "沦为了笑柄。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.0.2",
+    "original": " lands not one blow but three - at your head, your stomach, and your knees. ",
+    "translation": "旋转着长杖，接连三击袭来——一击直取你的头颅，一击攻向你的腹部，还有一击扫向你的膝盖。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.1.0",
+    "original": "The onlooking guards cheer as the Sightmaster races forward, using all his speed and height, and the length of his vicious staff, to come around you from the side and sweep your feet out from under you. ",
+    "translation": "围观的守卫们齐声喝彩，只见观士冲上前来，借着速度、高度的优势，以及那凶狠长杖的攻击距离，绕到侧面将你扫倒在地。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.1.2",
+    "original": " The Sergeant laughs - then drops back into his stance, anticipating revenge!",
+    "translation": "士长大笑了起来——随后立刻恢复架势，准备迎接复仇！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.0",
+    "original": "He ",
+    "translation": "他又",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.2",
+    "original": " another ",
+    "translation": "了一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.0.0.0.then.0.sequence.2.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.1.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.formatStrings.1.1.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0",
+    "original": ", as he ",
+    "translation": "，他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6",
+    "original": " across your cheek.",
+    "translation": "，扫过你的脸颊。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0",
+    "original": ", as he ",
+    "translation": "，他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4",
+    "original": " with ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6",
+    "original": " his staff.",
+    "translation": "他那把长杖。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.else.9.random.0.5",
+    "original": ". ",
+    "translation": "之时。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.6",
+    "original": " is ",
+    "translation": "用力",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0.then.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0",
+    "original": "His own ",
+    "translation": "他这",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2",
+    "original": " is ",
+    "translation": "如此",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4",
+    "original": ", but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6",
+    "original": " to ",
+    "translation": "，足以",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8",
+    "original": " you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.5",
+    "original": ", you are ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.6",
+    "original": ", only to be ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.strong.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.weak.0.0.0",
+    "original": "Your ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.weak.0.0.2",
+    "original": " is ",
+    "translation": "被",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monsterLeads.plays.playerLines.weak.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1.cycle.0.1",
+    "original": " his grip to hold his staff more loosely",
+    "translation": "手势，松了松握杖的力道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.0.sequence.1.1",
+    "original": " spins the staff in his hand once, then back again, sweeping through the air with a swish and clatter.",
+    "translation": "手中的长杖旋了一圈，又倏地转回，带出一阵呼啸的破空声。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.1",
+    "original": " He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1",
+    "original": " You see his ",
+    "translation": "你注意到他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5",
+    "original": " tense; he is ",
+    "translation": "绷紧了起来；",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.0.0.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.3.1",
+    "original": " looks tense",
+    "translation": "周身都透出着紧张的态势",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.0",
+    "original": "'Perhaps I should kill you now and save you the pain of your journey,' ",
+    "translation": "“也许我现在就该杀了你，免得你承受路上的更多痛苦。”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.2",
+    "original": " growls grimly.",
+    "translation": "低沉地咆哮道。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.0",
+    "original": "A ",
+    "translation": "一抹",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.6",
+    "original": " his ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.2.0.1",
+    "original": " his ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.monstersPlan.plays.monsterLines.weak.2.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "The Sightmaster ",
+    "translation": "观士",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.opening.formatStrings.0.0.0.2",
+    "original": " you, ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.opening.formatStrings.0.0.0.4",
+    "original": ", and ",
+    "translation": "，随后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.opening.formatStrings.0.0.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.defend.0.0.0",
+    "original": "The Sergeant covers himself",
+    "translation": "士长摆出防御姿态",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.defend.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.dodge.0.0.1",
+    "original": " turns his staff about quickly, ",
+    "translation": "手中的长杖急速旋转，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.strong.0.0.1",
+    "original": " comes in with his strongest, most forceful attack. ",
+    "translation": "带着压倒性的力道攻了上来",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.opening.plays.monsterLines.weak.0.0.1",
+    "original": " comes in with a tough blow, balancing his strength and his impact. ",
+    "translation": "带着一记重击而来，劲力内敛，同时又势大力沉。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.opening.plays.playerLines.strong.0.0.0",
+    "original": "You feel the weight of your sword, then bring it up to deliver a mighty stroke",
+    "translation": "你感受到剑身的沉重，随即挥臂上举，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.opening.plays.playerLines.strong.0.0.2",
+    "original": ".",
+    "translation": "斩出一记重击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": " into a crouch. ",
+    "translation": "蹲伏在地。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.0.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.0.1.0.2",
+    "original": " your defences. ",
+    "translation": "防御。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.0.2.0.0",
+    "original": "You ready yourself to block. ",
+    "translation": "你做好了格挡的准备。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": " and keep up your defence.",
+    "translation": "，维持着防御姿态。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.1.1.0.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.3.cycle.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.formatStrings.2.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.defend.0.0.0",
+    "original": ", and he ",
+    "translation": "。他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.defend.0.0.2",
+    "original": " and watches you in return.",
+    "translation": "，警惕地注视着你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.defend.1.0.0",
+    "original": ", and he ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.defend.1.0.2",
+    "original": " away.",
+    "translation": "与你拉开了距离。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0",
+    "original": "His ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.dodge.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.0.0.0",
+    "original": ", as he ",
+    "translation": "。只见他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.0.0.2",
+    "original": " forward ",
+    "translation": "，攻势迅猛",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.0.0.4",
+    "original": ". It only ",
+    "translation": "。当然，这只会让他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.1.0.0",
+    "original": ", as he ",
+    "translation": "。只见他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.strong.1.0.4",
+    "original": " stroke. ",
+    "translation": "，却徒劳无功。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.0",
+    "original": ", as he tries a ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.4",
+    "original": ", but you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerDefends.plays.monsterLines.weak.0.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.else.1",
+    "original": ", you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.else.3",
+    "original": ", keeping him ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.else.5",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.3",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.4.sequence.2.0",
+    "original": "launch a light, stinging attack. ",
+    "translation": "随即发出一记轻快的刺击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.0.0.0.then.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.0",
+    "original": "Your next ",
+    "translation": "你紧随而至的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.0",
+    "original": "is a ",
+    "translation": "堪称",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.3.cycle.0.4",
+    "original": " swordplay",
+    "translation": "的典范",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.else.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.1.0",
+    "original": "For a moment, the Sightmaster is distracted by something, off in the distance beyond the wall. An easy error to turn to your advantage: ",
+    "translation": "有那么一瞬间，观士的注意力被墙外远处的某样东西所吸引。也许你能把这个低级失误加以利用。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.else.0.then.0.sequence.2.0",
+    "original": "The fight has been going on too long for your liking. ",
+    "translation": "这场战斗拖得实在太久，让你不由得开始心生焦躁。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.2.cycle.0.0",
+    "original": "ready to ",
+    "translation": "已准备好",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.3",
+    "original": " as you ",
+    "translation": "。你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.0",
+    "original": ", and so he ",
+    "translation": "试图发动突袭，结果被他预先看破随后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.6.cycle.2.2",
+    "original": " your charge",
+    "translation": "避开",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.formatStrings.1.1.0.0.then.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.0",
+    "original": "But the ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.12",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.4",
+    "original": " his ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.6",
+    "original": " and you only ",
+    "translation": "，你只",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.else.8",
+    "original": " a ",
+    "translation": "一道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.0",
+    "original": "His ",
+    "translation": "他把",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.then.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.1",
+    "original": " He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.defend.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.0",
+    "original": "he ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1.cycle.3.2",
+    "original": " with a ",
+    "translation": "的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": ", catching him ",
+    "translation": "，正好抓住他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.4",
+    "original": " his own ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.strong.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.weak.0.0.2",
+    "original": " his own ",
+    "translation": "他那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.monsterLines.weak.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.0",
+    "original": "you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.2",
+    "original": " with your ",
+    "translation": "，手中的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.dodge.0.0.8",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": "you rush forward with a ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.strong.0.0.2",
+    "original": " slash.",
+    "translation": "——",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.strong.1.0.0",
+    "original": "you ",
+    "translation": "你挥剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.strong.1.0.2",
+    "original": " your sword across his body",
+    "translation": "他的身躯",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.0.0.0",
+    "original": "you ",
+    "translation": "你迅猛地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.0.0.2",
+    "original": " your sword fast",
+    "translation": "长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.0.0.4",
+    "original": ".",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.1.0.0",
+    "original": "you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.1.0.4",
+    "original": " across his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster.situationContent.playerLeads.plays.playerLines.weak.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
   }
 ]

@@ -1769,5 +1769,515 @@
     "translation": "⟦IWillNowDefend:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦IWillNowDefend:01⟧ = {'I will now defend myself,' [the monster] says. 'Whatever attack you play will damage me, but a strong attack will use up more power. You should choose a weak attack.'<br>&lt;t&gt;To select a weak attack, move your character a small distance to the right of the defending stance.&lt;/t&gt;|'I will defend myself{ again|∅},' [the monster] says.|[The monster] {raises|lifts|moves up} his {defence|guard} {but|and} {says nothing|gives you no other clue|but stays silent|does not speak}.}"
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1",
+    "original": ", so you are hurt. ",
+    "translation": "，所以你为此受了创。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.0",
+    "original": "He ",
+    "translation": "结果他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.2",
+    "original": " your own strong ",
+    "translation": "你那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.4",
+    "original": ". ",
+    "translation": "，给你了一记重创。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.5.sequence.1.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.else.5.sequence.1.2",
+    "original": " in pain!",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.then.0",
+    "original": "Your own attack is ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.then.2",
+    "original": ", and you meet in ",
+    "translation": "，双方武器轰然交击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.then.4",
+    "original": "! ",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.then.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.1",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.1.2",
+    "original": " from the impact.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.0.0",
+    "original": "'I will now defend myself,' ",
+    "translation": "“现在我要防守了，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.0.2",
+    "original": " says. 'Whatever attack you play will damage me, but a strong attack will use up more power. You should choose a weak attack.'<br><t>To select a weak attack, move your character a small distance to the right of the defending stance.</t>",
+    "translation": "提醒道。“你无论怎么攻击都能伤到我，但强力攻击会消耗更多体力。你最好出轻招。”<br><t>要选择轻微攻击，请将你的角色在防御姿态的基础上向右移动一小段距离。</t>",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.0",
+    "original": "'I will defend myself",
+    "translation": "“我会",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.2",
+    "original": ",' ",
+    "translation": "防守一回，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.4",
+    "original": " says.",
+    "translation": "提示道。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.2.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.0.0",
+    "original": "'My next attack will be weak,' ",
+    "translation": "“我的下一次攻击会有所保留，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.0.2",
+    "original": " declares. ",
+    "translation": "提示道。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.0",
+    "original": "'",
+    "translation": "”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.1.cycle.0.0",
+    "original": "My next ",
+    "translation": "我",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.1.cycle.1.0",
+    "original": "This next ",
+    "translation": "我接下来的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.6",
+    "original": ",' says the Sergeant.<br><t>",
+    "translation": "，”士长示意道。<br><t>",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0.0",
+    "original": "'My next attack will be one of my strongest,' ",
+    "translation": "“下一击，我将用上全力，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0.2",
+    "original": " declares. 'If you can perform a full attack you may overpower me - but otherwise, you had best defend yourself.'<br><t>",
+    "translation": "提醒道。“要是你能全力攻击，或许能够压制我的攻势——否则，你最好选择防守。”<br><t>",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.0",
+    "original": "'I will make another strong attack,' ",
+    "translation": "“我会再度发起一次强力攻击，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.2",
+    "original": " declares.<br><t>",
+    "translation": "这么说。<br><t>",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.0",
+    "original": "'Prepare for a strong attack!' ",
+    "translation": "“准备好迎接强力攻击！”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.2",
+    "original": " declares.",
+    "translation": "喝道。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.0",
+    "original": "'My next attack will be of medium strength,' ",
+    "translation": "“我下一次会常规的进攻，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.2",
+    "original": " declares. ",
+    "translation": "告诉你，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.0",
+    "original": "'You ",
+    "translation": "“你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.2",
+    "original": " be able to overpower me, ",
+    "translation": "压制我，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.4",
+    "original": ".'<br><t>",
+    "translation": "。”<br><t>",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.6",
+    "original": ".</t>",
+    "translation": "。</t>",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.0",
+    "original": "'My next attack will be moderate,' ",
+    "translation": "“我的下一次攻击会比较温和，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.2",
+    "original": " says.",
+    "translation": "指导着。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "The Sightmaster is a powerful enemy. By defending, you will receive the minimum damage from any attack he makes. ",
+    "translation": "观士是一个强大的敌人。通过防御，你可以将他任何攻击造成的伤害降至最低。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.dodge.0.0.2.else.0",
+    "original": "chooses a light attack, betting yours will be even lower - ",
+    "translation": "选择了试探性的轻击，赌你的攻势会更弱——",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.dodge.0.0.2.else.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.strong.0.0.0.else.1",
+    "original": " chooses a strong attack! ",
+    "translation": "挥出一记强力的棍击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.strong.0.0.0.else.2.else.0.then.0",
+    "original": "He overpowers you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.strong.0.0.0.else.2.else.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.strong.0.0.0.then.1",
+    "original": " meets your attack perfectly, then laughs - it is a draw! 'I thought you might try to trick me,' he declares.<br>You each step back, unhurt, but with less power for the next clash.",
+    "translation": "完美地招架住了你的攻击，随即大笑——平手！“我就猜到你会使诈，”他大喝道。<br>你们各自后退，毫发无伤，但为了下一次交锋都消耗了些气力。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.opening.plays.monsterLines.weak.0.0.1",
+    "original": " chooses a medium attack, strong, but saving some strength for the next round. ",
+    "translation": "选择了常规的攻击。力道刚猛，却仍为下一回合留有余地。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.formatStrings.1.0.0.4",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.defend.0.0.1",
+    "original": " also defends. ",
+    "translation": "同样选择了防守。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.1",
+    "original": " a ",
+    "translation": "了一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.3",
+    "original": " attack",
+    "translation": "攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.3",
+    "original": " a strong attack",
+    "translation": "发起强力攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.sequence.1.0",
+    "original": ". Your defence ",
+    "translation": "。你的防御",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.3",
+    "original": " a medium attack",
+    "translation": "一记中等强度的攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.1.0",
+    "original": ". Your defence ",
+    "translation": "。你的防御",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.0.0.0.1",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.0.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.1.0.0.1",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.formatStrings.1.0.0.7",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": ", who ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0",
+    "original": ", who tries a ",
+    "translation": "，而他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2",
+    "original": " attack.",
+    "translation": "，很轻易的就被你当场化解了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.0.0",
+    "original": "<br><t>Overpowering a weak attack is easy, ",
+    "translation": "<br><t>压制弱攻击很容易，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.else.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.0.else.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": ", who ",
+    "translation": "，而他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.2",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.4",
+    "original": " attack.",
+    "translation": "击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.2",
+    "original": " a ",
+    "translation": " ",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.4",
+    "original": " attack.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.2",
+    "original": " a medium ",
+    "translation": "了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.sightmaster-tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
   }
 ]

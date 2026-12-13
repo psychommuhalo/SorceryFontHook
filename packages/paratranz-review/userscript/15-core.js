@@ -7,13 +7,14 @@
     for (const name of names) if (row?.[name] != null && row[name] !== '') return row[name];
     return '';
   };
-  const SHARD_RE = /^(.*\.csv)\.__ptpart-(\d+)-of-(\d+)\.json$/i;
+  const SHARD_RE = /^(.+)\.__ptpart-(\d+)-of-(\d+)\.json$/i;
   const physicalRoute = value => text(value).trim().replace(/\\/g, '/');
   function normalizeRoute(value) {
     const route = physicalRoute(value);
     const part = route.match(SHARD_RE);
     return part ? `${part[1]}.json` : route;
   }
+  const routeKey = value => normalizeRoute(text(value).replace(/[?#].*$/, '')).toLowerCase();
 
   function compositeKey(...parts) {
     return parts.map(part => text(part).replace(/[\u0000\u0001]/g, value => '\u0001' + value)).join('\u0000');
@@ -22,15 +23,19 @@
   function rowIdentity(row) {
     const position = field(row, ['rowIndex', '__rowIndex', 'row_index', 'occurrence', 'occurrenceIndex',
       'occurrence_index', 'rootRowIndex', 'root_row_index', 'index']);
-    const physical = physicalRoute(field(row, ['physicalRoute', 'physical_route', '__file', 'relative_path',
-      'relativePath', 'file', 'path', 'fileId', 'file_id', '__fileId']) || text(row?.provenance).replace(/#\d+$/, ''));
+    const file = row?.file;
+    const path = physicalRoute(field(row, ['physicalRoute', 'physical_route', '__file', 'relative_path',
+      'relativePath', 'path']) || (typeof file === 'object'
+      ? field(file, ['relative_path', 'relativePath', 'path', 'filename', 'name']) : file)
+      || text(row?.provenance).replace(/#\d+$/, ''));
+    const physical = path || text(field(row, ['fileId', 'file_id', '__fileId']) || file?.id);
     const logical = field(row, ['logicalRoute', 'logical_route', 'logicalFile', 'logical_file', 'sourceRoute', 'source_route']);
     return {
       key: text(field(row, ['key', 'stringKey', 'string_key', 'relativeKey', 'sentenceKey', 'rootKey'])).trim(),
       id: text(field(row, ['id', 'stringId', 'string_id', 'rowId', 'csv_id'])).trim(),
       index: position !== '' && Number.isFinite(Number(position)) ? Number(position) : null,
       physical,
-      route: normalizeRoute(logical || physical),
+      route: normalizeRoute(logical || path),
       original: text(field(row, ['original', 'source', 'english', 'sourceText'])),
     };
   }
@@ -50,12 +55,13 @@
         ? compositeKey(physical, key, index, pointer, index === null && !pointer ? id : '') : '';
     }
     if (key) {
-      if (index !== null) return compositeKey('key', route, key, 'row', index);
-      if (id) return compositeKey('key', route, key, 'id', id);
-      return compositeKey('key', route, key, 'source', normalizedSource(original));
+      const routeIdentity = routeKey(route);
+      if (id) return compositeKey('key', routeIdentity, key, 'id', id);
+      if (index !== null) return compositeKey('key', routeIdentity, key, 'row', physical.toLowerCase(), index);
+      return compositeKey('key', routeIdentity, key, 'source', normalizedSource(original));
     }
     if (id) return compositeKey('id', id);
-    return index === null ? row : compositeKey('row', route, index);
+    return index === null ? row : compositeKey('row', physical.toLowerCase(), index);
   }
 
   const normalizedSource = value => value.replace(/\r\n?/g, '\n').trim();
@@ -64,7 +70,7 @@
     if (left === right) return true;
     const a = rowIdentity(left);
     const b = rowIdentity(right);
-    if (a.route && b.route && a.route.toLowerCase() !== b.route.toLowerCase()) return false;
+    if (a.route && b.route && routeKey(a.route) !== routeKey(b.route)) return false;
     if (a.key !== b.key || (a.index !== null && b.index !== null && a.index !== b.index)) return false;
     if (options.writeback || options.owner) {
       const leftPointer = sourcePointer(left);
@@ -85,7 +91,7 @@
     if (Array.isArray(universe)) {
       const count = options.count || ((row, identity) => universe.filter(candidate => {
         const other = rowIdentity(candidate);
-        return other.key === identity.key && (!identity.route || !other.route || identity.route === other.route);
+        return other.key === identity.key && (!identity.route || !other.route || routeKey(identity.route) === routeKey(other.route));
       }).length);
       if (count(left, a) > 1 || count(right, b) > 1) {
         if (options.owner && (sourcePointer(left) || sourcePointer(right)))
@@ -190,7 +196,7 @@
     throw new TypeError(`Unknown AST node type: ${ast.type}`);
   }
 
-  const api = { rowIdentity, rowIdentityKey, sameRow, sourcePointer, decodeHtmlEntities, normalizeRoute, physicalRoute,
+  const api = { rowIdentity, rowIdentityKey, sameRow, sourcePointer, decodeHtmlEntities, normalizeRoute, physicalRoute, routeKey,
     compositeKey, SHARD_RE, matchingBrace, isBranchOpening, parseBraceExpr, serializeBraceExpr };
   (root.SorceryParaTranz ||= {}).core = api;
   if (typeof module === 'object' && module.exports) module.exports = api;

@@ -2672,5 +2672,23 @@
     "translation": "⟦FromBehindTheMan:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦FromBehindTheMan:01⟧ = {From behind the man, a woman's voice calls. 'Are you coming?'<br>'In a moment,' the man replies. 'I've just got to flick this fly away first.'|∅}"
+  },
+  {
+    "key": "Sorcery2.mountain_man.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "The Mountain Man raises his stone-like fists. ",
+    "translation": "山地人举起顽石般坚硬的双拳。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mountain_man.situationContent.opening.plays.playerLines.defend.0.0.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mountain_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.4",
+    "original": " you ",
+    "translation": "你",
+    "stage": 3
   }
 ]

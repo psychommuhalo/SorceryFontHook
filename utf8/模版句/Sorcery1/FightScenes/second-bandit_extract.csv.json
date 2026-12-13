@@ -2196,5 +2196,719 @@
     "translation": "⟦TheClashIsMighty:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦TheClashIsMighty:01⟧ = {. The clash is mighty!|, and crash against his defences.}"
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.3",
+    "original": " the blow, mostly ",
+    "translation": "了这一击，多半是",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0",
+    "original": "You catch ",
+    "translation": "你在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2",
+    "original": " a ",
+    "translation": "身上留下了一道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.strong.1.0.1",
+    "original": " staggers and falls, almost stabbing himself with his own sword.",
+    "translation": "踉跄倒地，差点被自己的剑刺中。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.3",
+    "original": " at the ",
+    "translation": "，在这记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "之下。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.0",
+    "original": "Blood ",
+    "translation": "鲜血",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.monsterLines.weak.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.5",
+    "original": " you in the ",
+    "translation": "了你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.4",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.damageCaused.plays.playerLines.strong.0.0.6",
+    "original": " the ",
+    "translation": "那道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.formatStrings.0.0.0.0",
+    "original": "Then he catches you off-guard. ",
+    "translation": "随后他趁你猝不及防时攻了过来。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.formatStrings.0.1.0.1",
+    "original": " is fighting for his life, but fighting hard. ",
+    "translation": "虽是垂死挣扎，却拼尽了全力。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.formatStrings.1.0.0.1",
+    "original": " keeps on hammering you. ",
+    "translation": "持续不断地猛攻。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.formatStrings.1.1.0.1",
+    "original": " doesn't let up. ",
+    "translation": "毫不松懈。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3",
+    "original": " quickly. ",
+    "translation": "，其势迅如疾雷。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1",
+    "original": " own ",
+    "translation": "的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3",
+    "original": " is ",
+    "translation": "虽然",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5",
+    "original": ", but ",
+    "translation": "，却",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3",
+    "original": " in reply and ",
+    "translation": "作为应答，并",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5",
+    "original": " for your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7",
+    "original": "! ",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.strong.2.0.1",
+    "original": " hurls himself into the air and down onto you.",
+    "translation": "纵身跃起，朝你泰山压顶般扑来。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3",
+    "original": " out ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.1.0.1",
+    "original": " fights ",
+    "translation": "的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3",
+    "original": ", like a ",
+    "translation": "，宛如一头",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.2.0.3",
+    "original": " his weapon like a ",
+    "translation": "他的武器，架势活像",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.monsterLines.weak.2.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You try a ",
+    "translation": "你试着使出一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4",
+    "original": ", ",
+    "translation": "，同时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0",
+    "original": "You stab ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.2",
+    "original": ", then ",
+    "translation": "地刺出一剑，随即",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.6",
+    "original": " back ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.0.0",
+    "original": "close",
+    "translation": "紧贴着身侧",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.dodge.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.0",
+    "original": ", as you ",
+    "translation": "，你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.2",
+    "original": " to ",
+    "translation": "将其",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.0",
+    "original": ", as you ",
+    "translation": "，此时你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.2",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.6",
+    "original": ", leaving yourself ",
+    "translation": "，这令你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monsterLeads.plays.playerLines.weak.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3",
+    "original": " is shaking. ",
+    "translation": "在颤抖。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1",
+    "original": " is quivering ",
+    "translation": "早已吓得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.2.0.1",
+    "original": "'s eyes are ",
+    "translation": "恐惧得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3",
+    "original": " with fear.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1",
+    "original": " starts ",
+    "translation": "开始",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1",
+    "original": " shifts ",
+    "translation": "调整了手上的握法",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3",
+    "original": " on his ",
+    "translation": "那柄毫无用处",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5",
+    "original": " sword.",
+    "translation": "的佩剑。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.1.0.1",
+    "original": " turns his little sword sideways",
+    "translation": "将短剑横了过来",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.monstersPlan.plays.monsterLines.weak.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.dodge.0.0.0",
+    "original": "You dodge away quickly, positioning yourself on the other side of his fallen comrade. ",
+    "translation": "你迅速闪身，绕到了他倒下的同伙身侧。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.strong.0.0.0",
+    "original": "You raise your own sword for a brutal attack ",
+    "translation": "你举剑发起一记凶狠的进攻",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.opening.plays.playerLines.weak.0.0.0",
+    "original": "You swing hard with your sword, aiming to cut him down in a stroke. ",
+    "translation": "你猛力挥剑，试图一击将他斩杀。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": " into a ",
+    "translation": "摆出",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.0.0.0.4",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.0.1.0.0",
+    "original": "You drop back. ",
+    "translation": "你后撤几步。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": " your ",
+    "translation": "着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.1.0.0.6",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You watch him fiercely. ",
+    "translation": "你死死盯着他。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.defend.0.0.1",
+    "original": " circles around you",
+    "translation": "绕着你转圈",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.defend.1.0.1",
+    "original": " cowers behind his blade.",
+    "translation": "畏缩在他的剑后。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.defend.2.0.1",
+    "original": " covers himself, looking over his shoulder to see if he can run.",
+    "translation": "护住身体，回头张望看是否能逃跑。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2",
+    "original": " makes a light attack. You knock it away.",
+    "translation": "发起试探性攻击。你将其击退。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.dodge.1.0.0",
+    "original": ", and knock ",
+    "translation": "，并",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.dodge.1.0.4",
+    "original": " light attack.",
+    "translation": "那记轻攻。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.0.0.1",
+    "original": " tries to ",
+    "translation": "试图",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0.0",
+    "original": ", as ",
+    "translation": "，就在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0.2",
+    "original": " comes at you ",
+    "translation": "向你袭来，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0.4",
+    "original": ". You ",
+    "translation": "时。你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.strong.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.weak.0.0.2",
+    "original": " swings with great force. You parry in a flash of sparks!",
+    "translation": "大力挥砍。你举剑格挡，霎时间火星四溅！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.weak.1.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerDefends.plays.monsterLines.weak.1.0.2",
+    "original": " tries to run you through. You turn his blow aside.",
+    "translation": "试图刺穿你。你将那一击格挡开。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.formatStrings.0.0.0.1",
+    "original": " you seize the moment to strike. ",
+    "translation": "你抓住机会发动攻击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.formatStrings.0.1.0.0",
+    "original": "You spy an opening and go on the attack. ",
+    "translation": "你窥见破绽，随即展开攻势。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You keep up the pressure. ",
+    "translation": "你持续施压。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.formatStrings.1.1.0.0",
+    "original": "You batter at his blade. ",
+    "translation": "你猛击他的剑刃。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.formatStrings.1.2.0.0",
+    "original": "You are easily the better swordsman. ",
+    "translation": "你的剑术显然更胜一筹。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.formatStrings.1.3.0.0",
+    "original": "The fight will be yours. ",
+    "translation": "胜利终将属于你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": "His own ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.monsterLines.strong.0.0.2",
+    "original": " is knocked away.",
+    "translation": "被格挡开了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.1",
+    "original": " cut him as he ",
+    "translation": "趁他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "之时砍中了他。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": ", and ",
+    "translation": "，随即运起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.0.0.2",
+    "original": " with ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.0",
+    "original": ", and ",
+    "translation": "，随即",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.2",
+    "original": " back and bring your ",
+    "translation": "蓄力，挥",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.6",
+    "original": " his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.strong.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.0.0.1",
+    "original": " you lash out with your blade.",
+    "translation": "你挥剑猛攻。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.1.0.0",
+    "original": "You thrust",
+    "translation": "你向前突刺",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.1.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.2.0.0",
+    "original": "You ",
+    "translation": "你挥剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-bandit.situationContent.playerLeads.plays.playerLines.weak.2.0.2",
+    "original": " him with your blade.",
+    "translation": "。",
+    "stage": 3
   }
 ]

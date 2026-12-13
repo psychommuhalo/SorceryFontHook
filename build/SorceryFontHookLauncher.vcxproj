@@ -88,15 +88,16 @@
     <ClInclude Include="..\tools\manager_locale_updater.h" />
     <ClInclude Include="..\tools\manager_font_builder.h" />
     <ClInclude Include="..\tools\manager_font_builder_ui.h" />
+    <ClInclude Include="..\tools\manager_ui_layout.h" />
     <ClInclude Include="..\tools\manager_obb_assets.h" />
     <ClInclude Include="..\tools\manager_pack_import.h" />
     <ClInclude Include="..\tools\manager_page_curl.h" />
     <ClInclude Include="..\include\sfh\native_archive_io.h" />
     <ClInclude Include="..\include\sfh\native_json.h" />
-    <ClInclude Include="..\src\install_state_reader_internal.h" />
+    <ClInclude Include="..\include\sfh\vector_font_binding.h" />
+    <ClInclude Include="..\include\sfh\win32_handle.h" />
     <ClInclude Include="..\include\sfh\install_transaction.h" />
     <ClInclude Include="..\include\sfh\obb_archive.h" />
-    <ClInclude Include="..\include\sfh\runtime_layouts.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\src\install_manifest.cpp" />
@@ -106,22 +107,18 @@
     <ClCompile Include="..\tools\launcher_policy.cpp" />
     <ClCompile Include="..\src\install_transaction.cpp" />
     <ClCompile Include="..\src\obb_archive.cpp" />
-    <ClCompile Include="..\src\runtime_layouts.cpp" />
     <ClCompile Include="..\tools\launcher_main.cpp" />
-    <ClCompile Include="..\tools\launcher_manager_ui.cpp" />
+    <ClCompile Include="..\tools\manager_ui_resources.cpp" />
+    <ClCompile Include="..\tools\manager_ui_pages.cpp" />
+    <ClCompile Include="..\tools\manager_ui_curl.cpp" />
+    <ClCompile Include="..\tools\manager_ui_input.cpp" />
+    <ClCompile Include="..\tools\manager_ui_window.cpp" />
     <ClCompile Include="..\tools\manager_glyphs.cpp" />
     <ClCompile Include="..\tools\manager_locale_updater.cpp" />
     <ClCompile Include="..\tools\manager_font_builder.cpp" />
     <ClCompile Include="..\tools\manager_font_builder_ui.cpp" />
     <ClCompile Include="..\tools\manager_obb_assets.cpp" />
     <ClCompile Include="..\tools\manager_pack_import.cpp" />
-    <ClCompile Include="..\src\config.cpp" />
-    <ClCompile Include="..\src\font_format.cpp" />
-    <ClCompile Include="..\src\atlas_image.cpp" />
-    <ClCompile Include="..\src\dynamic_font_atlas.cpp" />
-    <ClCompile Include="..\src\sdf_edt.cpp" />
-    <ClInclude Include="..\include\sfh\dynamic_font_atlas.h" />
-    <ClInclude Include="..\include\sfh\sdf_edt.h" />
     <ClCompile Include="..\tools\manager_settings.cpp" />
   </ItemGroup>
   <ItemGroup>

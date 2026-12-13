@@ -2665,5 +2665,857 @@
     "translation": "⟦TheWerewolfPausesTo:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦TheWerewolfPausesTo:01⟧ = {The Werewolf pauses, to lift its neck to the sky and howl.|[The monster's] {hind legs|front paws} {stiffen|tense}, {preparing|making ready} to {pounce|spring|leap|attack}.}"
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.0.1",
+    "original": " shrugs off the scratch you have given him",
+    "translation": "对你造成的皮肉伤不屑一顾",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.1.1",
+    "original": " fur is wet with blood",
+    "translation": "的毛皮已被鲜血浸湿",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.dodge.2.0.1",
+    "original": " whines at his injuries.",
+    "translation": "因伤痛而发出呜咽声。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.3",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.strong.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.strong.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.weak.0.0.1",
+    "original": " twists and barks at you.",
+    "translation": "扭过身躯，冲着你狂吠。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.damageCaused.plays.monsterLines.weak.1.0.1",
+    "original": " is limping heavily.",
+    "translation": "跛得厉害。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1.0",
+    "original": "You check your wounds, but ",
+    "translation": "你检查伤势，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.damageCaused.plays.playerLines.dodge.0.0.0.sequence.1.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.0.1",
+    "original": " eyes gleam with cruel glory. For a moment, you see a human face beneath the armoured mask. Then the gleam is gone, and the wolf returns.",
+    "translation": "双眼闪烁着残酷的荣光。有一瞬间，你看到了盔甲面具下一张人类的脸。随即便光芒消逝，变回了狼。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.1.1",
+    "original": " licks your blood off its teeth and smiles",
+    "translation": "舔舐着牙齿上的鲜血，露出了微笑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.2.1",
+    "original": " makes a deep growling noise, something like a laugh",
+    "translation": "发出一声低沉的咆哮，听起来像是在笑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.formatStrings.1.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.0.1",
+    "original": " springs, knocking you back with its heavy weight.",
+    "translation": "纵身一扑，借着沉重的身躯将你撞退。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.3",
+    "original": " at you and ",
+    "translation": "向你，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3",
+    "original": " you with ",
+    "translation": "了你，所用的正是",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.0",
+    "original": "cutting flesh from your ",
+    "translation": "削去了你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7",
+    "original": ".",
+    "translation": "的血肉。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2",
+    "original": " is ",
+    "translation": "它",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.0",
+    "original": ", and you are knocked ",
+    "translation": "，你被撞得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.1.random.1.0",
+    "original": "backwards across the mud",
+    "translation": "向后摔在泥地里",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.0",
+    "original": ". It sinks ",
+    "translation": "。它将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.2",
+    "original": " into your ",
+    "translation": "深深嵌入你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2",
+    "original": " is ",
+    "translation": "正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4",
+    "original": ", and ",
+    "translation": "，并",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8",
+    "original": " aside ",
+    "translation": "把你的攻击挡向一旁",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.0.0",
+    "original": "Twisting your grip on the ",
+    "translation": "你反手握紧那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.0.2",
+    "original": " sword, you raise it high, intending to stab down into the creature's thick neck.",
+    "translation": "长剑，高高举起，意图向下刺入生物粗壮的脖颈。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.1.0",
+    "original": "You are pushed back across the field, swinging wildly, hoping a wild stroke might pierce ",
+    "translation": "你被逼得退过半个战场，疯狂挥舞武器，寄希望于乱剑能穿透",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.1.2",
+    "original": " armour.",
+    "translation": "的盔甲。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.2.0",
+    "original": "You ready a wild ",
+    "translation": "你准备发动一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.2.2",
+    "original": " swing.",
+    "translation": "胡乱挥砍。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0.0",
+    "original": "Setting your stance, you ready to stab forward, hoping to skewer ",
+    "translation": "你拉开架势，准备向前一剑刺穿",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0.2",
+    "original": " in its one weak spot - its gaping throat.",
+    "translation": "唯一的弱点——它那敞开的喉咙。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.1.0",
+    "original": "You race back a few paces, then turn and swing. ",
+    "translation": "你疾退几步，随即转身挥砍。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1",
+    "original": " crouches ",
+    "translation": "正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3",
+    "original": " its armour and ",
+    "translation": "盔甲之下，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1",
+    "original": " scratches ",
+    "translation": "抓挠着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.2.0.3",
+    "original": " and ",
+    "translation": "着，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.defend.2.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.5",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.formatStrings.0.0.0.1",
+    "original": " paces the mud before you, its armour flashing in the narrow moonlight. ",
+    "translation": "在你面前的泥地里踱步，身上的甲胄在微弱的月光下寒光闪烁。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.defend.0.0.0.then.0",
+    "original": "But ",
+    "translation": "但这只",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.defend.0.0.0.then.2",
+    "original": " circles around you cautiously",
+    "translation": "只是警惕地绕着你打转",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.defend.0.0.1.then.1",
+    "original": " paces away quickly",
+    "translation": "迅速踱步拉开距离",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.defend.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.dodge.0.0.1",
+    "original": " nips around you",
+    "translation": "在你身侧不断试探",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.strong.0.0.1",
+    "original": " rushes you",
+    "translation": "向你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.strong.0.0.3",
+    "original": ".",
+    "translation": "猛扑而来。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.strong.0.0.4.then.0",
+    "original": ", only to skewer itself ",
+    "translation": "，却一头",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.strong.0.0.4.then.2",
+    "original": " on your blade. It twists and writhes.",
+    "translation": "撞在你的剑尖上。它痛苦地扭曲挣扎着。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.strong.0.0.5.then.0",
+    "original": "You scramble back as fast as possible",
+    "translation": "你尽可能快地手脚并用向后退去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.weak.0.0.4.then.0",
+    "original": ", but your blow lands ",
+    "translation": "，但你的一击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.monsterLines.weak.0.0.4.then.2",
+    "original": " in a spurt of blood and fur.",
+    "translation": "命中，激起一片血水与狼毛。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.defend.0.0.0",
+    "original": "You raise your ",
+    "translation": "你举起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.defend.0.0.2",
+    "original": " to defend yourself, expecting the monster to spring.",
+    "translation": "护住自己，预判着怪物的扑击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.dodge.0.0.0",
+    "original": "You make a cautious stab",
+    "translation": "你握着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.dodge.0.0.2",
+    "original": ", testing the Werewolf's strength.",
+    "translation": "谨慎地刺出一剑，试探这狼人的虚实。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.strong.0.0.0",
+    "original": "Driven by fear, you charge headlong",
+    "translation": "你在恐惧的驱使下闷头猛冲",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.strong.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.weak.0.0.0",
+    "original": "You swing your ",
+    "translation": "你疯狂挥舞",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.opening.plays.playerLines.weak.0.0.2",
+    "original": " sword wildly for the gap between its body-armour and its skull.",
+    "translation": "长剑，砍向它护身甲与头骨之间的缝隙。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.0.0",
+    "original": ", but you react fast, dropping ",
+    "translation": "，但你反应极快，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.1.0",
+    "original": ". You fling your ",
+    "translation": "。你猛地扬起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.else.0.sequence.1.2",
+    "original": " up and knock it away",
+    "translation": "将它击退",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.1.then.0.cycle.1.0",
+    "original": "You crouch low",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.0",
+    "original": "You stay ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.2",
+    "original": ", and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.0",
+    "original": "You are ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.2",
+    "original": " but still ",
+    "translation": "，但依然",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.1",
+    "original": ", you ",
+    "translation": "，你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.cycle.1.0",
+    "original": "bring your ",
+    "translation": "扬起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.formatStrings.1.0.0.4.else.2.cycle.1.2",
+    "original": " around to defend yourself.",
+    "translation": "自卫。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.3",
+    "original": " you, ",
+    "translation": "你身侧，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.defend.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.2.cycle.0.0",
+    "original": "at the air ",
+    "translation": "，对着空气",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.3",
+    "original": " for your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerDefends.plays.monsterLines.strong.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.1",
+    "original": " crouches low, then all at once, springs up. You stumble back and lose your stance, only to ",
+    "translation": "伏低身子，突然弹射而起。你踉跄后退失去平衡，却在那生物落地前",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.3",
+    "original": " the creature lands. You bring your sword up underneath it, catching a gap in its armour. The wolf howls, with almost-human rage.",
+    "translation": "。你由下而上挥剑，刺入它盔甲的缝隙。狼人发出近乎人类愤怒的嚎叫。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": "The ",
+    "translation": "这",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.2",
+    "original": " hits ",
+    "translation": "砍在了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.0.0.4",
+    "original": " armour, and slides away. ",
+    "translation": "的盔甲上，滑向一旁。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.0",
+    "original": "But your ",
+    "translation": "但你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.2",
+    "original": " cannot penetrate ",
+    "translation": "无法穿透",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.1.0.4",
+    "original": " armour.",
+    "translation": "的盔甲。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.2",
+    "original": " is hunched low, and your ",
+    "translation": "伏得很低，你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.4",
+    "original": " cannot ",
+    "translation": "够不着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.defend.2.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3",
+    "original": " back, ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.3",
+    "original": " with ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.3",
+    "original": " and ",
+    "translation": "，随即",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.2",
+    "original": " a ",
+    "translation": "着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.0.0",
+    "original": "Not wanting to leave yourself open, you try a ",
+    "translation": "为了不露破绽，你使出一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.0.2",
+    "original": " stinging strike.",
+    "translation": "刺击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.0",
+    "original": "You lash out quickly",
+    "translation": "你迅速发起猛攻",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.1.then.0",
+    "original": " with your ",
+    "translation": "，挥动你那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.1.then.2",
+    "original": " blade",
+    "translation": "剑刃",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0.sequence.1.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": "You put all your ",
+    "translation": "你将所有的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.else.0",
+    "original": "The ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.10.else.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.2",
+    "original": " into a ",
+    "translation": "灌注于那一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.4",
+    "original": " of your ",
+    "translation": "之中，挥动起你那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.strong.0.0.9",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.0",
+    "original": ", and the ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.6",
+    "original": "deep.",
+    "translation": "—深可见骨。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.2",
+    "original": " your ",
+    "translation": "手中",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.3.cycle.0.1",
+    "original": "sword",
+    "translation": "的长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.armoured_wolf.situationContent.playerLeads.plays.playerLines.weak.0.0.6",
+    "original": " for a ",
+    "translation": "发动一记",
+    "stage": 3
   }
 ]

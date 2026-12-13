@@ -16,12 +16,13 @@ from .structured_templates import SlotSpec, TemplateSpec
 from .template_contracts import _BODY_ROOT_SUFFIXES
 
 
-_FORMAT = b"SFHSG02\n"
+_FORMAT = b"SFHSG04\n"
 _TOPOLOGY_MODULES = (
-    "apply.py", "ast_schema.py", "branch_flush.py", "core.py", "fixed_template_projection.py",
+    "apply.py", "ast_schema.py", "branch_flush.py", "build_graph.py", "core.py",
+    "document_render.py", "fixed_template_projection.py", "locale_update_package.py",
     "primitives.py", "registry_v3.py", "release_inputs.py", "review_only.py", "source_graph.py",
-    "sorcery_build.py", "source_order.py", "story_io.py", "story_routes.py", "structured_templates.py",
-    "template_contracts.py",
+    "source_order.py", "source_window_ir.py", "story_io.py", "story_routes.py",
+    "structured_templates.py", "template_contracts.py",
 )
 _SPEC_FIELDS = tuple(field.name for field in fields(TemplateSpec))
 _SLOT_FIELDS = tuple(field.name for field in fields(SlotSpec))
@@ -85,6 +86,7 @@ class SourceGraph:
     discovery: dict
     source_index: dict
     contexts: dict
+    migrated_rows: dict
     render_sources: dict
 
     @classmethod
@@ -100,15 +102,14 @@ class SourceGraph:
                 data["registry"], data["registry_sha256"],
                 {route: (document, tuple(_decode_spec(spec) for spec in specs))
                  for route, (document, specs) in data["discovery"].items()},
-                data["source_index"], data["contexts"], data["render_sources"],
+                data["source_index"], data["contexts"], data["migrated_rows"], data["render_sources"],
             )
         except (OSError, EOFError, ValueError, KeyError, TypeError, zlib.error):
             return None
 
     def write(self, path: Path, key: bytes) -> None:
-        # The input registry contributes only the allowlist and missing rows
-        # when rehydrating translations. Preserve those independently of the
-        # rebuilt registry, which may contain additional publication entries.
+        # Keep the input registry's synthetic identities independent of the
+        # rebuilt registry, which can discover additional publication entries.
         data = {
             "snapshot": self.snapshot,
             "base_registry": self.base_registry,
@@ -118,6 +119,7 @@ class SourceGraph:
                           for route, (document, specs) in self.discovery.items()},
             "source_index": self.source_index,
             "contexts": self.contexts,
+            "migrated_rows": self.migrated_rows,
             "render_sources": self.render_sources,
         }
         encoded = marshal.dumps(data)

@@ -2,7 +2,7 @@
 #include "sfh/manager_settings.h"
 #include "sfh/install_transaction.h"
 #include "sfh/launcher_policy.h"
-#include "../src/install_state_reader_internal.h"
+#include "sfh/win32_handle.h"
 
 #include <charconv>
 #include <cmath>
@@ -13,11 +13,8 @@
 namespace sfh::launcher {
 namespace {
 namespace fs = std::filesystem;
-using state_reader::UniqueHandle;
 constexpr wchar_t main_ini[] = L"mods\\SorceryFontHook.ini";
-constexpr wchar_t legacy_ini[] = L"startup-language.ini";
 constexpr DWORD main_limit = 65536;
-constexpr DWORD legacy_limit = 8192;
 constexpr std::string_view bom = "\xEF\xBB\xBF";
 
 bool fail(std::wstring& error, std::wstring message) {
@@ -185,38 +182,14 @@ void set(std::string& text, std::string_view header, std::string_view key, std::
     text.replace(first.value_start, first.value_end - first.value_start, value);
 }
 
-struct Sources {
-    IniFile player, packaged, legacy, packaged_legacy;
-    const IniFile* general{};
-    const IniFile* language{};
-};
-
-bool load_sources(const fs::path& root, Sources& source, bool saving, std::wstring& error) {
+bool load_ini(const fs::path& root, IniFile& source, bool saving, std::wstring& error) {
     if (!root.is_absolute() || root.lexically_normal() != root || root.native().find(L'\0') != root.native().npos)
         return fail(error, L"请选择游戏的完整目录。");
     const auto hook = root / L"SorceryFontHook";
-    if (!read_ini(hook / main_ini, main_limit, source.player, error, saving)) return false;
-    if (saving && !source.player.handle) return fail(error, L"请先安装汉化，生成玩家主 INI 后再保存设置。");
-    const auto defaults = hook / L"defaults";
-    source.general = &source.player;
-    if (!source.player.handle) {
-        if (!read_ini(defaults / main_ini, main_limit, source.packaged, error)) return false;
-        source.general = &source.packaged;
-    }
-    if (HasLanguageSection(source.player.text)) source.language = &source.player;
-    else {
-        if (!read_ini(hook / legacy_ini, legacy_limit, source.legacy, error)) return false;
-        if (source.legacy.handle) source.language = &source.legacy;
-        else {
-            if (source.player.handle && !read_ini(defaults / main_ini, main_limit, source.packaged, error)) return false;
-            if (HasLanguageSection(source.packaged.text)) source.language = &source.packaged;
-            else {
-                if (!read_ini(defaults / legacy_ini, legacy_limit, source.packaged_legacy, error)) return false;
-                source.language = &source.packaged_legacy;
-            }
-        }
-    }
-    return true;
+    if (!read_ini(hook / main_ini, main_limit, source, error, saving)) return false;
+    if (source.handle) return true;
+    if (saving) return fail(error, L"请先安装汉化，生成玩家主 INI 后再保存设置。");
+    return read_ini(hook / L"defaults" / main_ini, main_limit, source, error);
 }
 
 bool valid_scale(float value, float upper) {
@@ -276,6 +249,31 @@ std::string_view format_body_italic_style(std::wstring_view value) noexcept {
     return {};
 }
 
+std::wstring_view parse_kinsoku_mode(std::string_view value) noexcept {
+    if (equals_ascii_ci(value, "loose")) return L"loose";
+    if (equals_ascii_ci(value, "strict")) return L"strict";
+    return {};
+}
+
+std::wstring_view parse_typography_mode(std::string_view value) noexcept {
+    if (equals_ascii_ci(value, "off")) return L"off";
+    if (equals_ascii_ci(value, "standard")) return L"standard";
+    if (equals_ascii_ci(value, "strict")) return L"strict";
+    return {};
+}
+
+std::string_view format_typography_mode(std::wstring_view value) noexcept {
+    if (value == L"off") return "off";
+    if (value == L"strict") return "strict";
+    return "standard";
+}
+
+std::optional<bool> parse_cjk_latin_spacing(std::string_view value) noexcept {
+    if (equals_ascii_ci(value, "on")) return true;
+    if (equals_ascii_ci(value, "off")) return false;
+    return std::nullopt;
+}
+
 std::optional<bool> parse_bool_opt(std::string_view value) noexcept {
     if (equals_ascii_ci(value, "on") || equals_ascii_ci(value, "true") || value == "1") return true;
     if (equals_ascii_ci(value, "off") || equals_ascii_ci(value, "false") || value == "0") return false;
@@ -313,13 +311,16 @@ std::optional<std::string> encode_vector_font_binding(std::wstring_view value) {
     return std::string(trim(encoded));
 }
 
-void populate_settings_from_texts(std::string_view general_text, std::string_view language_text,
-                                  ManagerSettings& result) {
+void populate_settings(std::string_view general_text, ManagerSettings& result) {
     const auto general = section(general_text, "[general]");
     result.font_scale = parse_scale(get(general_text, general, "font_scale"), 2.0f);
     result.map_label_scale = parse_scale(get(general_text, general, "map_label_scale"), 3.0f);
-    if (get(general_text, general, "font_rendering") == "bitmap") result.font_rendering = L"bitmap";
-    else result.font_rendering = L"auto";
+    if (const auto mode = parse_kinsoku_mode(get(general_text, general, "kinsoku_mode")); !mode.empty())
+        result.kinsoku_mode = mode;
+    if (const auto mode = parse_typography_mode(get(general_text, general, "typography_mode")); !mode.empty())
+        result.typography_mode = mode;
+    result.cjk_latin_spacing = parse_cjk_latin_spacing(get(general_text, general, "cjk_latin_spacing"))
+        .value_or(result.typography_mode != L"off");
     const auto body_style = parse_body_italic_style(get(general_text, general, "body_italic_style"));
     result.body_italic_style = body_style.empty() ? L"bold" : body_style;
     const auto vector_fonts = section(general_text, vector_font_section);
@@ -328,11 +329,11 @@ void populate_settings_from_texts(std::string_view general_text, std::string_vie
             get(general_text, vector_fonts, vector_font_profiles[index]));
     }
 
-    const auto lang_sec = section(language_text, "[language]");
-    if (get(language_text, lang_sec, "profile") == "original") result.language = L"original";
+    const auto lang_sec = section(general_text, "[language]");
+    if (get(general_text, lang_sec, "profile") == "original") result.language = L"original";
     else result.language = L"zh-CN";
 
-    if (const auto v = parse_bool_opt(get(language_text, lang_sec, "show_selector"))) {
+    if (const auto v = parse_bool_opt(get(general_text, lang_sec, "show_selector"))) {
         result.show_selector = *v;
     }
     if (const auto v = parse_bool_opt(get(general_text, general, "combat_zh_punctuation_cleanup"))) {
@@ -354,7 +355,27 @@ void populate_settings_from_texts(std::string_view general_text, std::string_vie
     }
 }
 
+using FontBindings = decltype(ManagerSettings::vector_font_bindings);
+
+bool update_bindings(std::string& text, const FontBindings& bindings, const FontBindings* previous,
+                     std::wstring& error) {
+    for (size_t index = 0; index < bindings.size(); ++index) {
+        if (previous && bindings[index] == (*previous)[index]) continue;
+        const auto profile = vector_font_profiles[index];
+        const auto encoded = encode_vector_font_binding(bindings[index]);
+        if (!encoded || (!encoded->empty() && !parse_vector_font_binding(*encoded))) {
+            return fail(error, L"矢量字体绑定格式无效：" + std::wstring(profile.begin(), profile.end()));
+        }
+        if (!encoded->empty() || !entries(text, section(text, vector_font_section), profile).empty()) {
+            set(text, vector_font_section, profile, *encoded);
+        }
+    }
+    return true;
+}
+
 bool replace_ini(const fs::path& path, IniFile& original, const std::string& text, std::wstring& error) {
+    if (text.size() > main_limit) return fail(error, L"保存后的主 INI 超过 64 KiB。");
+    if (!original.recoded && original.text == text) return true;
     UniqueHandle file;
     fs::path temp;
     for (unsigned attempt = 0; attempt < 64; ++attempt) {
@@ -377,10 +398,10 @@ bool replace_ini(const fs::path& path, IniFile& original, const std::string& tex
 
 bool load_manager_settings(const std::wstring& game_root, ManagerSettings& settings, std::wstring& error) {
     error.clear();
-    Sources source;
-    if (!load_sources(game_root, source, false, error)) return false;
+    IniFile source;
+    if (!load_ini(game_root, source, false, error)) return false;
     ManagerSettings result;
-    populate_settings_from_texts(source.general->text, source.language->text, result);
+    populate_settings(source.text, result);
     settings = std::move(result);
     return true;
 }
@@ -389,36 +410,34 @@ bool save_manager_settings(const std::wstring& game_root, const ManagerSettings&
     error.clear();
     const auto body_style = format_body_italic_style(settings.body_italic_style);
     if (body_style.empty()) return fail(error, L"body_italic_style 仅支持 bold、bold_italic 或 italic。");
+    if (settings.kinsoku_mode != L"loose" && settings.kinsoku_mode != L"strict")
+        return fail(error, L"kinsoku_mode 仅支持 strict 或 loose。");
+    if (settings.typography_mode != L"off" && settings.typography_mode != L"standard" &&
+        settings.typography_mode != L"strict")
+        return fail(error, L"typography_mode 仅支持 off、standard 或 strict。");
     if (!valid_scale(settings.font_scale, 2.0f) || !valid_scale(settings.map_label_scale, 3.0f) ||
-        (settings.font_rendering != L"auto" && settings.font_rendering != L"bitmap") ||
         (settings.language != L"zh-CN" && settings.language != L"original"))
-        return fail(error, L"请检查字号倍率、渲染方式和语言的取值。");
-    Sources source;
-    if (!load_sources(game_root, source, true, error)) return false;
-    auto text = source.player.text;
-    if (source.language != &source.player) {
-        const auto& old = source.language->text;
-        const auto block = section(old, "[language]");
-        if (block.start != old.npos) insert_lines(text, text.size(), old.substr(block.start, block.end - block.start));
-    }
+        return fail(error, L"请检查字号倍率和语言的取值。");
+    IniFile source;
+    if (!load_ini(game_root, source, true, error)) return false;
+    auto text = source.text;
     if (section(text, "[general]").start == text.npos) return fail(error, L"玩家主 INI 缺少 [general] 节，请先修复安装。");
     set_scale(text, "font_scale", settings.font_scale);
     set_scale(text, "map_label_scale", settings.map_label_scale);
-    set(text, "[general]", "font_rendering", settings.font_rendering == L"auto" ? "auto" : "bitmap");
+    const auto retired = entries(text, section(text, "[general]"), "font_rendering");
+    for (auto entry = retired.rbegin(); entry != retired.rend(); ++entry)
+        text.erase(entry->start, entry->end - entry->start);
+    set(text, "[general]", "kinsoku_mode", settings.kinsoku_mode == L"loose" ? "loose" : "strict");
+    set(text, "[general]", "typography_mode", format_typography_mode(settings.typography_mode));
+    if (!entries(text, section(text, "[general]"), "cjk_latin_spacing").empty() ||
+        settings.cjk_latin_spacing != (settings.typography_mode != L"off")) {
+        set(text, "[general]", "cjk_latin_spacing", settings.cjk_latin_spacing ? "on" : "off");
+    }
     const auto old_body_style = get(text, section(text, "[general]"), "body_italic_style");
     if ((!old_body_style.empty() || body_style != "bold") && !equals_ascii_ci(old_body_style, body_style)) {
         set(text, "[general]", "body_italic_style", body_style);
     }
-    for (size_t index = 0; index < vector_font_profiles.size(); ++index) {
-        const auto profile = vector_font_profiles[index];
-        const auto encoded = encode_vector_font_binding(settings.vector_font_bindings[index]);
-        if (!encoded || (!encoded->empty() && !parse_vector_font_binding(*encoded))) {
-            return fail(error, L"矢量字体绑定格式无效：" + std::wstring(profile.begin(), profile.end()));
-        }
-        if (!encoded->empty() || !entries(text, section(text, vector_font_section), profile).empty()) {
-            set(text, vector_font_section, profile, *encoded);
-        }
-    }
+    if (!update_bindings(text, settings.vector_font_bindings, nullptr, error)) return false;
     set(text, "[language]", "profile", settings.language == L"zh-CN" ? "zh-CN" : "original");
     if (settings.show_selector.has_value()) {
         set_bool_preserving(text, "[language]", "show_selector", *settings.show_selector);
@@ -450,29 +469,43 @@ bool save_manager_settings(const std::wstring& game_root, const ManagerSettings&
         if (entries(text, section(text, "[language]"), key).empty())
             set(text, "[language]", key, std::string_view(key) == "show_selector" ? "off" : "zh-CN");
     }
-    if (text.size() > main_limit) return fail(error, L"保存后的主 INI 超过 64 KiB。");
     const auto language = ParseStartupLanguageConfig(text, true);
     if (!language.ok) return fail(error, language.error);
-    if (!source.player.recoded && source.player.text == text) return true;
-    return replace_ini(fs::path(game_root) / L"SorceryFontHook" / main_ini, source.player, text, error);
+    return replace_ini(fs::path(game_root) / L"SorceryFontHook" / main_ini, source, text, error);
 }
 
-bool materialize_and_save_manager_settings(const std::wstring& game_root, const ManagerSettings& settings,
-                                           std::wstring& error) {
+static bool ensure_player_ini(const std::wstring& game_root, std::wstring& normalized_root, std::wstring& error) {
     if (game_root.empty() || game_root.find(L'\0') != game_root.npos)
         return fail(error, L"请选择游戏的完整目录。");
     std::error_code ec;
     auto root = fs::absolute(fs::path(game_root), ec).lexically_normal();
     if (ec) return fail(error, L"无法确定游戏的完整目录：" + game_root);
     if (!root.has_filename() && root.has_relative_path()) root = root.parent_path();
-    const auto normalized_root = root.wstring();
+    normalized_root = root.wstring();
     const auto hook = root / L"SorceryFontHook";
     if (GetFileAttributesW((hook / main_ini).c_str()) == INVALID_FILE_ATTRIBUTES && missing(GetLastError())) {
-        const installer::InstallPaths paths{normalized_root, {}, hook.wstring(), (root / L"backup").wstring()};
+        const installer::InstallPaths paths{normalized_root, {}, hook.wstring(), {}};
         auto materialized = installer::ensure_user_config_materialized(paths);
         if (!materialized.ok) return fail(error, std::move(materialized.error));
     }
-    return save_manager_settings(normalized_root, settings, error);
+    return true;
+}
+
+bool materialize_and_save_manager_settings(const std::wstring& game_root, const ManagerSettings& settings,
+                                           std::wstring& error) {
+    std::wstring root;
+    return ensure_player_ini(game_root, root, error) && save_manager_settings(root, settings, error);
+}
+
+bool save_font_bindings(const std::wstring& game_root, const FontBindings& bindings,
+                        const FontBindings& previous, std::wstring& error) {
+    error.clear();
+    std::wstring root;
+    IniFile source;
+    if (!ensure_player_ini(game_root, root, error) || !load_ini(root, source, true, error)) return false;
+    auto text = source.text;
+    if (!update_bindings(text, bindings, &previous, error)) return false;
+    return replace_ini(fs::path(root) / L"SorceryFontHook" / main_ini, source, text, error);
 }
 
 bool load_default_manager_settings(const std::wstring& game_root, ManagerSettings& settings, std::wstring& error) {
@@ -481,7 +514,6 @@ bool load_default_manager_settings(const std::wstring& game_root, ManagerSetting
     ManagerSettings result;
     result.font_scale = 1.15f;
     result.map_label_scale = 1.5f;
-    result.font_rendering = L"auto";
     result.language = L"zh-CN";
     result.show_selector = false;
     result.punctuation_cleanup = true;
@@ -492,7 +524,7 @@ bool load_default_manager_settings(const std::wstring& game_root, ManagerSetting
         std::wstring read_err;
         if (read_ini(root / L"SorceryFontHook" / L"defaults" / main_ini, main_limit, packaged, read_err) &&
             packaged.handle) {
-            populate_settings_from_texts(packaged.text, packaged.text, result);
+            populate_settings(packaged.text, result);
             if (!result.show_selector.has_value()) result.show_selector = false;
             if (!result.punctuation_cleanup.has_value()) result.punctuation_cleanup = true;
             if (!result.dynamic_sentence_layout.has_value()) result.dynamic_sentence_layout = true;
@@ -508,7 +540,6 @@ std::string format_manager_settings_snippet(const ManagerSettings& settings) {
     char ms_buf[24]{};
     std::snprintf(fs_buf, sizeof(fs_buf), "%.2f", settings.font_scale);
     std::snprintf(ms_buf, sizeof(ms_buf), "%.2f", settings.map_label_scale);
-    const char* mode = (settings.font_rendering == L"bitmap") ? "bitmap" : "auto";
     const char* lang = (settings.language == L"original") ? "original" : "zh-CN";
     const char* sel = settings.show_selector.value_or(false) ? "on" : "off";
     const char* punct = settings.punctuation_cleanup.value_or(true) ? "on" : "off";
@@ -518,7 +549,9 @@ std::string format_manager_settings_snippet(const ManagerSettings& settings) {
     std::string out;
     out.reserve(240);
     out += "[general]\r\n";
-    out += "font_rendering="; out += mode; out += "\r\n";
+    out += "kinsoku_mode="; out += settings.kinsoku_mode == L"loose" ? "loose" : "strict"; out += "\r\n";
+    out += "typography_mode="; out += format_typography_mode(settings.typography_mode); out += "\r\n";
+    out += "cjk_latin_spacing="; out += settings.cjk_latin_spacing ? "on" : "off"; out += "\r\n";
     out += "font_scale="; out += fs_buf; out += "\r\n";
     out += "map_label_scale="; out += ms_buf; out += "\r\n";
     out += "combat_zh_punctuation_cleanup="; out += punct; out += "\r\n";
@@ -547,6 +580,8 @@ bool parse_manager_settings_snippet(std::string_view snippet_utf8, ManagerSettin
 
     ManagerSettings parsed = settings;
     std::string_view current_section;
+    bool saw_typography_mode = false;
+    std::optional<bool> cjk_latin_spacing;
     std::array<bool, vector_font_profiles.size()> seen_vector_fonts{};
     for (size_t pos = 0; pos < snippet_utf8.size();) {
         const size_t eol = snippet_utf8.find('\n', pos);
@@ -587,10 +622,18 @@ bool parse_manager_settings_snippet(std::string_view snippet_utf8, ManagerSettin
                 return fail(error, L"map_label_scale 取值应在 0.50 到 3.00 之间。");
             }
             parsed.map_label_scale = v;
-        } else if (equals_ascii_ci(key, "font_rendering")) {
-            if (equals_ascii_ci(val, "auto") || equals_ascii_ci(val, "sdf")) parsed.font_rendering = L"auto";
-            else if (equals_ascii_ci(val, "bitmap")) parsed.font_rendering = L"bitmap";
-            else return fail(error, L"font_rendering 仅支持 auto 或 bitmap。");
+        } else if (equals_ascii_ci(key, "kinsoku_mode")) {
+            const auto mode = parse_kinsoku_mode(val);
+            if (mode.empty()) return fail(error, L"kinsoku_mode 仅支持 strict 或 loose。");
+            parsed.kinsoku_mode = mode;
+        } else if (equals_ascii_ci(key, "typography_mode")) {
+            const auto mode = parse_typography_mode(val);
+            if (mode.empty()) return fail(error, L"typography_mode 仅支持 off、standard 或 strict。");
+            parsed.typography_mode = mode;
+            saw_typography_mode = true;
+        } else if (equals_ascii_ci(key, "cjk_latin_spacing")) {
+            cjk_latin_spacing = parse_cjk_latin_spacing(val);
+            if (!cjk_latin_spacing) return fail(error, L"cjk_latin_spacing 仅支持 on 或 off。");
         } else if (equals_ascii_ci(key, "body_italic_style")) {
             const auto body_style = parse_body_italic_style(val);
             if (body_style.empty()) return fail(error, L"body_italic_style 仅支持 bold、bold_italic 或 italic。");
@@ -614,6 +657,8 @@ bool parse_manager_settings_snippet(std::string_view snippet_utf8, ManagerSettin
             parsed.dynamic_sentence_layout = *b;
         }
     }
+    if (cjk_latin_spacing || saw_typography_mode)
+        parsed.cjk_latin_spacing = cjk_latin_spacing.value_or(parsed.typography_mode != L"off");
     settings = std::move(parsed);
     return true;
 }

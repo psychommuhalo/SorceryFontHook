@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from .base import FormatProfile, GeneratedFont, GeneratedKerning, GeneratedLigature
 from .fontex02 import Fontex02Profile
-from .sfhsdf01 import encode_distance_font
 
 
 _PROFILES: tuple[FormatProfile, ...] = (Fontex02Profile(),)
@@ -26,5 +25,4 @@ __all__ = (
     "GeneratedKerning",
     "GeneratedLigature",
     "detect_profile",
-    "encode_distance_font",
 )

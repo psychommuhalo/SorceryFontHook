@@ -6,6 +6,7 @@ import json
 import sys
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
@@ -17,11 +18,14 @@ from packages.packager.branch_flush import (
     branch_flush_template,
 )
 from packages.packager.core import ImportValidationError
+from packages.packager.apply import apply_changes
+from packages.packager.fixed_template_projection import bind_fixed_templates, project_fixed_templates
+from packages.packager.release_lock import release_localization_identity
+from packages.packager.review_only import review_only_entry_for_row
 from packages.packager.registry_v3 import (
     build_registry_v3,
     rebuild_registry_v3_for_snapshot,
 )
-from packages.template_lab.template_export import build_final_render_inventory, build_template_export_inputs
 from packages.packager.branch_bindings import branch_flush_template_key
 from packages.packager.core import (
     TranslationRow,
@@ -30,9 +34,11 @@ from packages.packager.core import (
     load_translation_snapshot,
 )
 from packages.packager.structured_templates import SlotSpec, discover_templates
+from packages.packager.story_io import Change
 from packages.packager.preview_text import (
     PunctuationRules,
     apply_punctuation_rules,
+    diagnose_preview_text,
     compose_runtime_fragments,
     load_punctuation_rules,
 )
@@ -89,6 +95,63 @@ def _mark_fixture_backend_supported(registry: dict) -> None:
 
 
 class TemplateCompilerTests(unittest.TestCase):
+    def test_fixed_template_projects_exact_literals_without_leaf_rows(self):
+        route = 'Sorcery2/Sorcery2.csv.json'
+        pointer = '/stitches/test/content'
+        token = '⟦Person:01⟧'
+        condition = {'condition': 'ok', 'then': ['friend']}
+        content = ['Hello ', condition, 'Hello ', ' again.', '<br><br>']
+        source = {'stitches': {'test': {'content': content}, 'other': {'content': ['Hello ']}}}
+        sources = [{'token': token, 'source_pointer': f'{pointer}/1'}]
+        context = (f'Source owner: s2\nSource pointer: {pointer}\nSource window: [0, 5]\n'
+                   f'Source execution path: root\nTemplate slot sources: {json.dumps(sources)}')
+        row = TranslationRow(route, 's2.stitches.test.content.0-5.root.__body_template__',
+                             f'Hello {token}Hello  again.<br><br>', f'你好{token}再见<br><br>', 3, context)
+        snapshot = TranslationSnapshot((row,), (route,), '')
+        registry, warnings = bind_fixed_templates(snapshot, {
+            'entries': [], 'review_only_entries': [review_only_entry_for_row(row)],
+        }, {'s2-reference': source})
+        self.assertEqual(warnings, [])
+        writes = project_fixed_templates(snapshot, registry)['s2-reference']
+        self.assertEqual(writes, (
+            Change(f'{pointer}/0', 'Hello ', '你好', 3),
+            Change(f'{pointer}/2', 'Hello ', '再见', 3),
+            Change(f'{pointer}/3', ' again.', '', 3),
+        ))
+        apply_changes(source, writes)
+        self.assertEqual(content, ['你好', condition, '再见', '', '<br><br>'])
+        self.assertEqual(source['stitches']['other']['content'], ['Hello '])
+
+        invalid = replace(snapshot, rows=(replace(row, translation=f'你好{token}再见'),))
+        diagnostics = []
+        self.assertEqual(project_fixed_templates(invalid, registry, diagnostics=diagnostics), {})
+        self.assertEqual([warning['identity'] for warning in diagnostics], [row.exact_identity])
+
+    def test_release_lock_reads_migrated_templates_and_ignores_legacy_tree(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            template = root / '模版句' / 'story.json'
+            legacy = root / '完整句' / 'story.json'
+            for path in (template, legacy):
+                path.parent.mkdir()
+            row = dict(key='line', original='Original', translation='回填译文', stage=3)
+            template.write_text(json.dumps([row]), encoding='utf-8')
+            legacy.write_text('[]', encoding='utf-8')
+            registry = root / 'registry.json'
+            registry.write_text(json.dumps(dict(
+                translation_paths=['story.json'], shadowed_entries=[], entries=[dict(
+                    translation_file='story.json', key='line', original_sentinel=dict(
+                        type='string', value='Original', utf8_sha256=hashlib.sha256(b'Original').hexdigest(),
+                    ),
+                )],
+            )), encoding='utf-8')
+            first = release_localization_identity(root, registry)
+            self.assertEqual(first.paths, ('story.json',))
+            legacy.write_text(json.dumps([dict(row, translation='旧译文')]), encoding='utf-8')
+            self.assertEqual(release_localization_identity(root, registry), first)
+            template.write_text(json.dumps([dict(row, translation='更新的译文')]), encoding='utf-8')
+            self.assertNotEqual(release_localization_identity(root, registry).digest, first.digest)
+
     def test_fight_preview_emits_valid_draft_and_reports_invalid_template(self):
         route = "Sorcery2/FightScenes/demo_extract.csv.json"
         document = "s2-fight-demo"
@@ -115,32 +178,20 @@ class TemplateCompilerTests(unittest.TestCase):
                 "schema": "sorcery-localization-import-manifest/v3",
                 "containers": [dict(id="s2-data", source_obb="s2.obb", source_tree="s2")],
             }
-            with (
-                patch("packages.template_lab.template_export.AUTHORITATIVE_TRANSLATION_PATHS", (route,)),
-                patch("packages.packager.registry_v3.AUTHORITATIVE_TRANSLATION_PATHS", (route,)),
-            ):
-                result = build_template_export_inputs(translations, sources, preview_templates=True)
-                snapshot = result.publication_snapshot
+            snapshot = load_translation_snapshot(translations, allowlist=(route,))
+            with patch("packages.packager.registry_v3.AUTHORITATIVE_TRANSLATION_PATHS", (route,)):
                 registry = rebuild_registry_v3_for_snapshot(snapshot, sources, prior, preview_templates=True)
                 strict = rebuild_registry_v3_for_snapshot(snapshot, sources, registry)
             self.assertEqual(compile_publication_groups(snapshot, strict, sources).layouts, ())
-            by_id = {publication.layout_id: publication for publication in result.layout_publications}
             entries = [entry for entry in registry["entries"] if entry.get("target_kind") == "concat-layout"]
             self.assertEqual(len(entries), 2)
-            for entry in entries:
-                self.assertEqual(by_id[entry["layout_id"]].backend_evidence, entry["backend_evidence"])
             compilation = compile_publication_groups(snapshot, registry, sources, preview_templates=True)
             self.assertEqual([item.runtime_path for item in compilation.layouts], [f"{document}/good"])
             issue, = compilation.preview_issues
             self.assertEqual(issue.exact_identity[1], rows[2]["key"])
             self.assertEqual(compilation.skipped_groups, (issue.publication_group,))
-            self.assertEqual(by_id[issue.layout_id].data_reason, "template-tokens")
-            self.assertEqual(by_id[compilation.layouts[0].layout_id].data_reason, "preview-translated-draft")
             receipt = write_runtime_layouts(root / "runtime-layouts.json", compilation, "a" * 64)
-            final = build_final_render_inventory(result.render_inventory_inputs, receipt.emitted_layouts)
-            self.assertEqual({item.source_pointer: item.state for item in final.candidates}, {
-                "/good": "runtime-runnable", "/bad": "draft",
-            })
+            self.assertEqual(len(receipt.emitted_layouts.layouts), 1)
             self.assertEqual(json.loads(path.read_bytes()), rows)
 
     def test_draft_compares_original_slot_text_after_native_whitespace_trim(self):
@@ -522,22 +573,30 @@ class TemplateCompilerTests(unittest.TestCase):
 
     def test_preview_text_loads_and_applies_runtime_rules_to_stability(self):
         with tempfile.TemporaryDirectory() as temp_dir:
-            path = Path(temp_dir) / "punctuation-rules.ini"
+            path = Path(temp_dir) / "defaults/mods/SorceryFontHook.ini"
+            path.parent.mkdir(parents=True)
             path.write_text(
-                "[settings]\n"
+                "[punctuation]\n"
                 "enabled=on\n"
                 "max_passes=64\n"
                 "cjk_only=on\n"
                 "ignore_spaces_between=on\n"
                 "repeat_until_stable=on\n"
                 "remove_cjk_interword_spaces=on\n"
-                "[replace]\n"
+                "[punctuation_replace]\n"
                 "!!=！\n"
                 "！，=！\n",
                 encoding="utf-8",
             )
 
-            rules = load_punctuation_rules(path)
+            rules = load_punctuation_rules(Path(temp_dir))
+            player = Path(temp_dir) / "mods/SorceryFontHook.ini"
+            player.parent.mkdir()
+            player.write_text(path.read_text(encoding="utf-8").replace("enabled=on", "enabled=off"), encoding="utf-8")
+            self.assertFalse(load_punctuation_rules(Path(temp_dir)).enabled)
+            player.write_text("[settings]\n[replace]\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "punctuation rules"):
+                load_punctuation_rules(Path(temp_dir))
 
         self.assertEqual(apply_punctuation_rules("好!!，", rules), "好！")
         self.assertEqual(apply_punctuation_rules("wow!!", rules), "wow!!")
@@ -554,6 +613,43 @@ class TemplateCompilerTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(ValueError, "punctuation rules"):
                 load_punctuation_rules(invalid)
+
+    def test_preview_text_release_rules_cover_tagged_chinese_and_collisions(self):
+        rules = load_punctuation_rules()
+        for source, expected in (
+            ("<i>刺客</i>..", "<i>刺客</i>。"),
+            ("<i>他</i>,.", "<i>他</i>。"),
+            ("<i>……，</i>。", "<i>……。</i>"),
+            ("<i>……。</i>。", "<i>……。</i>"),
+            ("<i>他，</i><b>”。</b>", "<i>他。</i><b>”</b>"),
+            ("他，\u3000\u00a0。", "他。"),
+            ("他！.她？。他！？她？！", "他！她？他！？她？！"),
+            ("她，、他说；。他——。", "她，他说。他——"),
+            ("他。<br>。他。<t>。他。<p>。", "他。<br>。他。<t>。他。<p>。"),
+            ("<i title='刺客..'>English</i>..", "<i title='刺客..'>English</i>.."),
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(apply_punctuation_rules(source, rules), expected)
+
+    def test_preview_diagnostics_share_inline_tag_and_spacing_rules(self):
+        diagnostics = diagnose_preview_text('<i title="。。">他。</i>。好！\u3000。再见。<br>。', load_punctuation_rules())
+        self.assertEqual(diagnostics["duplicate_punctuation"], ["。</i>。", "！\u3000。"])
+
+    def test_preview_text_rule_limit_accepts_192_and_logs_larger_tables(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "punctuation.ini"
+            config = (
+                "[punctuation]\nenabled=on\nmax_passes=64\ncjk_only=on\n"
+                "ignore_spaces_between=on\nrepeat_until_stable=on\n[punctuation_replace]\n"
+                + "".join(f"{number}=。\n" for number in range(100, 292))
+            )
+            path.write_text(config, encoding="utf-8")
+            self.assertEqual(len(load_punctuation_rules(path).replacements), 192)
+            path.write_text(config + "292=。\n", encoding="utf-8")
+            with self.assertLogs("packages.packager.preview_text", "WARNING") as messages:
+                with self.assertRaisesRegex(ValueError, "punctuation rules"):
+                    load_punctuation_rules(path)
+            self.assertIn("exceed limit 192", messages.output[0])
 
     def _compile_shared_runtime_fixture(self, mutate=None, *, preview_templates=False):
         registry_bytes = (

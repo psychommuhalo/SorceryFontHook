@@ -83,6 +83,8 @@
     <ClInclude Include="..\include\sfh\atlas_image.h" />
     <ClInclude Include="..\include\sfh\bootstrap.h" />
     <ClInclude Include="..\include\sfh\config.h" />
+    <ClInclude Include="..\include\sfh\vector_font_binding.h" />
+    <ClInclude Include="..\include\sfh\win32_handle.h" />
     <ClInclude Include="..\include\sfh\story_runtime_abi.h" />
     <ClInclude Include="..\include\sfh\runtime_layouts.h" />
     <ClInclude Include="..\include\sfh\dynamic_sentence_hook.h" />
@@ -103,6 +105,7 @@
     <ClInclude Include="..\src\install_state_reader_internal.h" />
     <ClInclude Include="..\include\sfh\log.h" />
     <ClInclude Include="..\include\sfh\run_plan.h" />
+    <ClInclude Include="..\include\sfh\typography_engine.h" />
     <ClInclude Include="..\include\sfh\runtime_bridge.h" />
     <ClInclude Include="..\src\resource_hook.h" />
     <ClInclude Include="..\src\pak_route_hook.h" />
@@ -112,9 +115,9 @@
   <ItemGroup>
     <ClCompile Include="..\src\atlas_image.cpp" />
     <ClCompile Include="..\src\dynamic_font_atlas.cpp" />
-    <ClCompile Include="..\src\sdf_edt.cpp" />
+    <ClCompile Include="..\src\msdf_generator.cpp" />
     <ClInclude Include="..\include\sfh\dynamic_font_atlas.h" />
-    <ClInclude Include="..\include\sfh\sdf_edt.h" />
+    <ClInclude Include="..\include\sfh\msdf_generator.h" />
     <ClCompile Include="..\src\bootstrap.cpp" />
     <ClCompile Include="..\src\config.cpp" />
     <ClCompile Include="..\src\story_runtime_abi.cpp" />
@@ -136,6 +139,7 @@
     <ClCompile Include="..\src\log.cpp" />
     <ClCompile Include="..\src\locale.cpp" />
     <ClCompile Include="..\src\run_plan.cpp" />
+    <ClCompile Include="..\src\typography_engine.cpp" />
     <ClCompile Include="..\src\runtime_bridge.cpp" />
     <ClCompile Include="..\src\resource_hook.cpp" />
     <ClCompile Include="..\src\pak_route_hook.cpp" />

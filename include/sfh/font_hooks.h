@@ -74,8 +74,6 @@ public:
                   ObjcClass proxy_class, Logger* logger = nullptr,
                   const LocaleState* locale_state = nullptr) noexcept;
 
-    bool bind_resource(std::string_view replacement_name,
-                       std::shared_ptr<const MasterFont> master) noexcept;
     bool bind_dynamic_atlas(std::string_view original_name, std::shared_ptr<const MasterFont> western,
                             std::unique_ptr<DynamicFontAtlas> atlas) noexcept;
     bool prepare(RuntimeBridge& bridge, HookGate& gate) noexcept;

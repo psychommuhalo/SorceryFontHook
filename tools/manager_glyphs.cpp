@@ -1,27 +1,24 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include "manager_glyphs.h"
-#include "sfh/atlas_image.h"
-#include "sfh/config.h"
+#include "manager_font_builder_ui.h"
+#include "sfh/manager_settings.h"
 #include "sfh/native_json.h"
+#include "sfh/vector_font_binding.h"
 
 #include <windows.h>
 #include <algorithm>
-#include <array>
 #include <atomic>
-#include <bitset>
 #include <fstream>
 #include <format>
 #include <future>
-#include <memory>
-#include <mutex>
 #include <tuple>
 #include <unordered_map>
-#include <unordered_set>
 
 namespace sfh::launcher {
 namespace {
 namespace fs = std::filesystem;
+using Microsoft::WRL::ComPtr;
 using native_json::JsonValue;
 
 std::wstring Wide(std::string_view text) {
@@ -34,90 +31,99 @@ std::wstring Wide(std::string_view text) {
     return result;
 }
 
-std::string Read(const fs::path& path) {
+std::string Read(const fs::path& path, std::streamoff limit = 128 * 1024 * 1024) {
     std::ifstream input(path, std::ios::binary | std::ios::ate);
     const auto size = input.tellg();
-    if (size < 0 || size > 128 * 1024 * 1024) throw L"无法读取资源文件　" + path.wstring();
+    if (size < 0 || size > limit) throw L"无法读取资源文件　" + path.wstring();
     std::string data(static_cast<size_t>(size), '\0');
     input.seekg(0);
     if (!input.read(data.data(), size)) throw L"资源文件读取不完整　" + path.wstring();
     return data;
 }
 
-struct FontCoverage {
-    std::bitset<65536> bmp;
-    std::unordered_set<uint32_t> supplementary;
-};
-
-struct FontStamp {
-    fs::path path;
-    uintmax_t size;
-    fs::file_time_type modified;
-    bool operator==(const FontStamp&) const = default;
-};
-
-FontStamp Stamp(const fs::path& path) {
-    std::error_code ec;
-    const auto size = fs::file_size(path, ec);
-    if (ec) throw L"无法读取资源文件　" + path.wstring();
-    const auto modified = fs::last_write_time(path, ec);
-    if (ec) throw L"无法读取资源文件　" + path.wstring();
-    return {path, size, modified};
-}
-
-std::shared_ptr<const FontCoverage> ReadFontCoverage(const fs::path& font_path, const fs::path& atlas_path) {
-    struct Entry { FontStamp font, atlas; std::shared_ptr<const FontCoverage> coverage; };
-    static std::mutex mutex;
-    static std::vector<Entry> cache;
-    auto font_stamp = Stamp(font_path);
-    auto atlas_stamp = Stamp(atlas_path);
-    {
-        std::lock_guard lock(mutex);
-        for (const auto& entry : cache) {
-            if (entry.font == font_stamp && entry.atlas == atlas_stamp) return entry.coverage;
+ComPtr<IDWriteFontFace3> ReadFace(IDWriteFactory3& factory, const VectorFontPreviewSource& source) {
+    ComPtr<IDWriteFontFace3> face;
+    if (!source.file.empty()) {
+        ComPtr<IDWriteFontFile> file;
+        ComPtr<IDWriteFontFaceReference> reference;
+        if (SUCCEEDED(factory.CreateFontFileReference(source.file.c_str(), nullptr, &file)) &&
+            SUCCEEDED(factory.CreateFontFaceReference(file.Get(), source.face_index,
+                                                      DWRITE_FONT_SIMULATIONS_NONE, &reference))) {
+            (void)reference->CreateFontFace(&face);
+        }
+    } else if (!source.system_family.empty()) {
+        ComPtr<IDWriteFontCollection> collection;
+        ComPtr<IDWriteFontFamily> family;
+        ComPtr<IDWriteFont> font;
+        ComPtr<IDWriteFontFace> base;
+        UINT32 index{};
+        BOOL found{};
+        if (SUCCEEDED(static_cast<IDWriteFactory&>(factory).GetSystemFontCollection(&collection, FALSE)) &&
+            SUCCEEDED(collection->FindFamilyName(source.system_family.c_str(), &index, &found)) && found &&
+            SUCCEEDED(collection->GetFontFamily(index, &family)) &&
+            SUCCEEDED(family->GetFirstMatchingFont(
+                source.bold ? DWRITE_FONT_WEIGHT_BOLD : DWRITE_FONT_WEIGHT_NORMAL,
+                DWRITE_FONT_STRETCH_NORMAL, source.italic ? DWRITE_FONT_STYLE_ITALIC : DWRITE_FONT_STYLE_NORMAL,
+                &font)) && SUCCEEDED(font->CreateFontFace(&base))) {
+            (void)base.As(&face);
         }
     }
-    std::array<char, 68> bytes;
-    const auto count = static_cast<std::streamsize>(std::min<uintmax_t>(bytes.size(), atlas_stamp.size));
-    std::ifstream atlas(atlas_path, std::ios::binary);
-    if (!atlas.read(bytes.data(), count)) throw L"资源文件读取不完整　" + atlas_path.wstring();
-    const auto header = decode_atlas_header(std::as_bytes(std::span(bytes).first(static_cast<size_t>(count))), atlas_stamp.size);
-    if (!header) throw L"字体与图集无法配对　" + font_path.wstring();
-    const auto font = Read(font_path);
-    auto parsed = parse_font_with_atlas_size(std::as_bytes(std::span(font)), *header);
-    if (!parsed.ok()) throw L"字体与图集无法配对　" + font_path.wstring();
-    auto result = std::make_shared<FontCoverage>();
-    for (const auto& glyph : parsed.font->glyphs()) {
-        if (glyph.codepoint < result->bmp.size()) result->bmp.set(glyph.codepoint);
-        else result->supplementary.insert(glyph.codepoint);
-    }
-    std::lock_guard lock(mutex);
-    std::erase_if(cache, [&](const auto& entry) { return entry.font.path == font_path; });
-    if (cache.size() == 9) cache.erase(cache.begin());
-    cache.push_back({std::move(font_stamp), std::move(atlas_stamp), result});
-    return result;
+    return face;
 }
 
 struct Coverage {
-    std::vector<std::wstring> names;
-    std::vector<std::shared_ptr<const FontCoverage>> fonts;
+    struct Profile {
+        ComPtr<IDWriteFontFace3> face;
+        bool custom;
+    };
+    std::vector<Profile> profiles;
+    std::vector<ComPtr<IDWriteFontFace3>> bundled_fallbacks;
     std::wstring unavailable;
 };
 
 Coverage ReadFonts(const fs::path& game) {
-    const auto pack = game / L"SorceryFontHook";
-    const auto config = load_config(pack);
-    if (!config.config || config.config->mappings().empty())
-        throw L"无法读取字体映射，请检查配置目录　" + pack.wstring();
+    ManagerSettings settings;
+    std::wstring error;
+    if (!load_manager_settings(game.wstring(), settings, error)) throw error;
+
+    ComPtr<IDWriteFactory3> factory;
+    if (FAILED(DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED, __uuidof(IDWriteFactory3),
+                                  reinterpret_cast<IUnknown**>(factory.GetAddressOf())))) {
+        throw std::wstring(L"无法启动 DirectWrite 字体检查。");
+    }
+
+    const auto vector_root = game / L"SorceryFontHook/mods/fonts/vector";
+    const auto manifest_path = vector_root / L"font-profiles.json";
+    const auto manifest = native_json::parse_json(Read(manifest_path, 1024 * 1024), error);
+    const auto* fallbacks = manifest ? manifest->member("fallbacks") : nullptr;
+    if (!fallbacks || fallbacks->kind != JsonValue::Kind::array) {
+        throw L"矢量字体清单格式无效　" + manifest_path.wstring();
+    }
+
     Coverage coverage;
-    for (const auto& mapping : config.config->mappings()) {
-        try {
-            auto font = ReadFontCoverage(mapping.font_path, mapping.atlas_path);
-            coverage.names.push_back(Wide(mapping.original_name));
-            coverage.fonts.push_back(std::move(font));
-        } catch (const std::wstring& reason) {
-            coverage.unavailable += L"\r\n" + reason;
+    const auto defaults = LoadVectorFontPreviewDefaults(game);
+    for (size_t slot = 0; slot < vector_font_profiles.size(); ++slot) {
+        const auto& configured = settings.vector_font_bindings[slot];
+        const auto utf8 = fs::path(configured).u8string();
+        const auto binding = parse_vector_font_binding({reinterpret_cast<const char*>(utf8.data()), utf8.size()});
+        auto face = configured.empty() || binding
+            ? ReadFace(*factory.Get(), ResolveVectorFontPreviewSource(defaults, slot, game, binding ? &*binding : nullptr))
+            : nullptr;
+        if (face) coverage.profiles.push_back({std::move(face), binding.has_value()});
+        else {
+            coverage.unavailable += L"\r\n无法读取字体　" + Wide(vector_font_profiles[slot]);
+            if (!configured.empty()) coverage.unavailable += L"　" + configured;
         }
+    }
+    for (const auto& fallback : fallbacks->array_value) {
+        const auto binding = parse_vector_font_binding(fallback.string_value);
+        if (!binding) throw L"矢量字体清单格式无效　" + manifest_path.wstring();
+        // Bundled fallbacks are published as file bindings, relative to the manifest.
+        if (binding->source != VectorFontSource::file) throw L"矢量字体清单格式无效　" + manifest_path.wstring();
+        const auto path = vector_root / Wide(binding->value);
+        auto face = ReadFace(*factory.Get(), {path, {}, binding->face_index});
+        if (face) coverage.bundled_fallbacks.push_back(std::move(face));
+        else coverage.unavailable += L"\r\n无法读取随包备用字体　" + path.wstring();
     }
     return coverage;
 }
@@ -185,31 +191,25 @@ bool Usable(const Identity& id, const Row& row) {
     return row.stage > 0 || (row.stage == 0 && (row.text == " " || (!row.text.empty() && row.text != std::get<2>(id))));
 }
 
-Rows CurrentRows(const fs::path& root) {
-    if (!fs::is_directory(root / L"模版句")) return ReadRows(root);
-    auto rows = ReadRows(root / L"模版句");
-    std::unordered_set<std::wstring> routes;
-    for (const auto& [id, row] : rows) routes.insert(std::get<0>(id));
-    auto fallback = ReadRows(root / L"完整句");
-    std::vector<Rows::iterator> order;
-    order.reserve(fallback.size());
-    for (auto it = fallback.begin(); it != fallback.end(); ++it) order.push_back(it);
-    std::sort(order.begin(), order.end(), [](auto a, auto b) { return a->first < b->first; });
-    for (auto it : order) {
-        auto node = fallback.extract(it);
-        auto& route = std::get<0>(node.key());
-        if (!routes.contains(route) && routes.contains(route + L".json")) route += L".json";
-        auto prior = rows.find(node.key());
-        if (prior == rows.end()) rows.insert(std::move(node));
-        else if (!Usable(prior->first, prior->second) && Usable(node.key(), node.mapped())) prior->second = std::move(node.mapped());
-    }
-    return rows;
-}
-
 struct Findings {
     const Coverage& fonts;
     size_t missing{}, partial{}, uncertain{}, scanned{}, shown{};
     std::wstring details;
+    std::unordered_map<uint32_t, size_t> counts;
+
+    size_t CoveredProfiles(uint32_t point) {
+        const auto [it, inserted] = counts.try_emplace(point);
+        if (inserted) {
+            const bool bundled_fallback = std::any_of(fonts.bundled_fallbacks.begin(), fonts.bundled_fallbacks.end(),
+                [point](const auto& face) { return face->HasCharacter(point) != FALSE; });
+            it->second = static_cast<size_t>(std::count_if(fonts.profiles.begin(), fonts.profiles.end(),
+                [&](const auto& profile) {
+                    // Report gaps in a custom face even when the game can fall back to a bundled font.
+                    return (!profile.custom && bundled_fallback) || profile.face->HasCharacter(point);
+                }));
+        }
+        return it->second;
+    }
 
     void Check(std::wstring_view text, const std::wstring& location, bool template_row) {
         size_t line = 1, column = 1;
@@ -233,10 +233,8 @@ struct Findings {
             if (point >= 0xd800 && point <= 0xdfff) throw L"发现不完整的 Unicode 字符　" + location;
             if (point < 32 || point == 127) continue;
             ++scanned;
-            const size_t count = std::count_if(fonts.fonts.begin(), fonts.fonts.end(), [point](const auto& font) {
-                return point < font->bmp.size() ? font->bmp[point] : font->supplementary.contains(point);
-            });
-            if (count == fonts.names.size()) continue;
+            const size_t count = CoveredProfiles(point);
+            if (count == fonts.profiles.size()) continue;
             const bool unknown = count == 0 && !fonts.unavailable.empty();
             if (unknown) ++uncertain; else if (count) ++partial; else ++missing;
             if (shown < 500) {
@@ -257,12 +255,13 @@ std::wstring DiagnoseGlyphs(const std::filesystem::path& game, const std::option
             return L"当前精简包不含明文 JSON，请直接在上方粘贴文本排查缺字";
         }
         const auto fonts = ReadFonts(game);
-        if (fonts.names.empty()) return L"字体覆盖未知，请检查以下资源。" + fonts.unavailable;
+        if (fonts.profiles.empty()) return L"字体覆盖未知，请检查以下资源。" + fonts.unavailable;
         Findings findings{fonts};
         size_t rows = 0;
         if (has_pasted) findings.Check(*pasted, L"", false);
         else {
-            const auto current = CurrentRows(localization);
+            const auto templates = localization / L"模版句";
+            const auto current = ReadRows(fs::is_directory(templates) ? templates : localization);
             if (current.empty()) return L"没有找到可供检查的译文行。\r\n" + localization.wstring();
             std::vector<const Rows::value_type*> ordered;
             ordered.reserve(current.size());
@@ -276,7 +275,7 @@ std::wstring DiagnoseGlyphs(const std::filesystem::path& game, const std::option
                 findings.Check(Wide(row.text), path + L"　" + Wide(key) + L"　", key.ends_with("template__"));
             }
         }
-        std::wstring summary = std::format(L"已读取 {} 款字体，检查 {} 个字符。", fonts.names.size(), findings.scanned);
+        std::wstring summary = std::format(L"已读取 {} 款字体，检查 {} 个字符。", fonts.profiles.size(), findings.scanned);
         if (!has_pasted) summary += std::format(L"共 {} 条有效译文。", rows);
         summary += std::format(L"\r\n缺字 {} 处，部分字体缺字 {} 处，待确认 {} 处。\r\n", findings.missing, findings.partial, findings.uncertain);
         if (findings.missing+findings.partial+findings.uncertain > findings.shown) summary += L"显示前 500 处。\r\n";

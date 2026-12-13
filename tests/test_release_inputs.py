@@ -1,4 +1,4 @@
-import csv
+import hashlib
 import json
 import tempfile
 import unittest
@@ -26,61 +26,56 @@ class ReleaseInputsTests(unittest.TestCase):
                                     for i in archive.infolist()))
                 self.assertEqual(read_locale_pak(archive.read("localization/locale.sfhpak")), entries)
 
-    def test_layered_release_closes_registry_and_lock_tracks_both_trees(self):
+    def test_release_closure_and_lock_use_the_selected_shards(self):
         from packages.packager.validate_release_localization import validate_release_localization
         from packages.packager.release_lock import release_localization_identity
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             row = dict(key='a', original='A', translation='模板', stage=0)
-            self.write(root, '模版句', 'main.json', [row])
-            self.write(root, '完整句', 'main.json', [dict(row, translation='旧译文')])
+            self.write(root, '模版句', 'main.__ptpart-1-of-2.json', [row])
+            self.write(root, '模版句', 'main.__ptpart-2-of-2.json', [])
+            self.write(root, '模版句', 'main.__ptpart-1-of-3.json', [dict(row, translation='旧译文')])
             registry = root / 'registry.txt'
             registry.write_text(json.dumps(dict(translation_paths=['main.json'],
                 entries=[dict(translation_file='main.json', key='a',
                               original_sentinel=dict(type='string', value='A',
-                                utf8_sha256=__import__('hashlib').sha256(b'A').hexdigest()))],
+                                utf8_sha256=hashlib.sha256(b'A').hexdigest()))],
                 template_owned=[], shadowed_entries=[])), encoding='utf-8')
             validate_release_localization(root, registry)
             before = release_localization_identity(root, registry)
-            self.assertEqual(len(before.paths), 2)
-            self.write(root, '完整句', 'main.json', [dict(row, translation='修改备用译文')])
+            self.assertEqual(before.paths, ('main.json',))
+            self.write(root, '模版句', 'main.__ptpart-1-of-3.json', [dict(row, translation='旧分片改动')])
+            self.assertEqual(before, release_localization_identity(root, registry))
+            self.write(root, '模版句', 'main.__ptpart-1-of-2.json', [dict(row, translation='新译文')])
             self.assertNotEqual(before.digest, release_localization_identity(root, registry).digest)
 
     def write(self, root, folder, name, rows):
         path = root / folder / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        if path.suffix == '.csv':
-            with path.open('w', encoding='utf-8', newline='') as stream:
-                csv.writer(stream).writerows(rows)
-        else:
-            path.write_text(json.dumps(rows, ensure_ascii=False), encoding='utf-8')
+        path.write_text(json.dumps(rows, ensure_ascii=False), encoding='utf-8')
 
-    def test_template_first_exact_fallback_and_merged_shard_name(self):
+    def test_single_template_tree_preserves_exact_rows_and_merged_shard_name(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             template = [dict(key='same', original='Same', translation='模板译文', stage=3),
                         dict(key='empty', original='Empty', translation='', stage=0),
                         dict(key='delete', original='Delete', translation='', stage=3),
                         dict(key='same', original='Different', translation='另一出现', stage=1)]
-            self.write(root, '模版句', 'S2/main.csv.__ptpart-001-of-003.json', template)
-            self.write(root, '完整句', 'S2/main.csv', [
-                ['same', 'Same', '完整句旧译文'], ['empty', 'Empty', '缺译回填'],
-                ['delete', 'Delete', '不应复活'], ['fixed', 'Fixed', '固定文字']])
+            self.write(root, '模版句', 'S2/main.csv.__ptpart-1-of-2.json', template[:2])
+            self.write(root, '模版句', 'S2/main.csv.__ptpart-2-of-2.json', template[2:])
             result = release_inputs.load_release_inputs(root)
             rows = {(r.key, r.original): r for r in result.effective.rows}
             self.assertEqual(result.effective.relative_paths, ('S2/main.csv.json',))
             self.assertEqual(rows['same', 'Same'].translation, '模板译文')
             self.assertEqual(rows['same', 'Different'].translation, '另一出现')
-            self.assertEqual(rows['empty', 'Empty'].translation, '缺译回填')
+            self.assertEqual((rows['empty', 'Empty'].translation, rows['empty', 'Empty'].stage), ('', 0))
             self.assertEqual(rows['delete', 'Delete'].translation, '')
-            self.assertEqual(rows['fixed', 'Fixed'].translation, '固定文字')
+            self.assertEqual(rows['delete', 'Delete'].stage, 3)
             self.assertEqual(len(result.templates.rows), 4)
-            self.assertEqual(len(result.fallback.rows), 4)
 
     def test_duplicate_occurrence_across_surviving_parts_is_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            (root / '完整句').mkdir()
             row = [dict(key='a', original='A', translation='甲', stage=1)]
             for n in (1, 2):
                 self.write(root, '模版句', f'main.csv.__ptpart-00{n}-of-002.json', row)
@@ -92,7 +87,6 @@ class ReleaseInputsTests(unittest.TestCase):
             root = Path(temporary)
             row = dict(key='a', original='A', translation='甲', stage=0)
             self.write(root, '模版句', 'main.json', [row])
-            self.write(root, '完整句', 'main.json', [dict(row, translation='乙')])
             self.write(root, '模版句', 'common/native_ui.json', [row])
             effective = release_inputs.load_release_inputs(root, registry={}).effective
             snapshot = release_inputs.load_release_snapshot(
@@ -105,7 +99,6 @@ class ReleaseInputsTests(unittest.TestCase):
     def test_only_complete_shard_set_is_read(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            (root / '完整句').mkdir()
             row = dict(key='a', original='A', translation='新版甲', stage=3)
             prefix = 'S2/main.csv.__ptpart-'
             self.write(root, '模版句', prefix + '001-of-002.json', [row])
@@ -128,7 +121,6 @@ class ReleaseInputsTests(unittest.TestCase):
         for parts, error in cases:
             with self.subTest(parts=parts), tempfile.TemporaryDirectory() as temporary:
                 root = Path(temporary)
-                (root / '完整句').mkdir()
                 for part in parts:
                     self.write(root, '模版句', f'main.csv.__ptpart-{part}.json', [])
                 with self.assertRaisesRegex(ValueError, error):
@@ -137,7 +129,6 @@ class ReleaseInputsTests(unittest.TestCase):
     def test_ordinary_and_sharded_route_collision_is_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            (root / '完整句').mkdir()
             self.write(root, '模版句', 'main.csv.json', [])
             self.write(root, '模版句', 'main.csv.__ptpart-001-of-003.json', [])
             with self.assertRaisesRegex(ValueError, 'duplicate canonical translation route'):
@@ -148,13 +139,12 @@ class ReleaseInputsTests(unittest.TestCase):
             root = Path(temporary)
             self.write(root, '模版句', 'main.csv.json', [
                 dict(key='a', original='A', translation='新模板译文', stage=0)])
-            self.write(root, '完整句', 'main.csv', [['a', 'A', '旧译文']])
             result = release_inputs.load_release_inputs(root)
             self.assertEqual(result.templates.rows[0].stage, 0)
             self.assertEqual((result.effective.rows[0].translation, result.effective.rows[0].stage),
                              ('新模板译文', 1))
 
-    def test_dynamic_template_stages_reach_compiler_after_layer_selection(self):
+    def test_dynamic_template_stages_reach_compiler(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             dynamic = 'fight.content.__template__'
@@ -162,10 +152,8 @@ class ReleaseInputsTests(unittest.TestCase):
             row = dict(key=dynamic, original='A', translation='模板草稿', stage=0)
             body = 'fight.content.__body_template__'
             postpositive = 'fight.content.__postpositive_template__'
-            self.write(root, '模版句', 'main.csv.json', [row, dict(row, key=branch, translation=''),
+            self.write(root, '模版句', 'main.csv.json', [row, dict(row, key=branch, translation='分支草稿'),
                                                        dict(row, key=body), dict(row, key=postpositive)])
-            self.write(root, '完整句', 'main.csv.json', [dict(row, translation='旧译文', stage=3),
-                                                       dict(row, key=branch, translation='分支草稿')])
             result = release_inputs.load_release_inputs(root)
             self.assertEqual({entry.key: (entry.translation, entry.stage) for entry in result.effective.rows},
                              {dynamic: ('模板草稿', 0), branch: ('分支草稿', 0),
@@ -183,8 +171,8 @@ class ReleaseInputsTests(unittest.TestCase):
             concat = 'Sorcery1.assassin.content.__template__'
             branch = '__branch_flush_v1__.' + 'a' * 64 + '.__template__'
             leaf = dict(key='leaf', original='original', translation='旧译', stage=-1)
-            self.write(root, '模版句', route, [leaf])
-            self.write(root, '完整句', route, [dict(key=branch, original='prior', translation='已有译文', stage=0)])
+            prior = dict(key=branch, original='prior', translation='已有译文', stage=0)
+            self.write(root, '模版句', route, [leaf, prior])
             registry = {'entries': [dict(translation_file=route, key=key, target_kind=kind,
                                          original_sentinel=_sentinel(original)) for key, original, kind in (
                 (branch, 'new', 'branch-flush-layout'), (branch, 'prior', 'branch-flush-layout'),
@@ -192,17 +180,16 @@ class ReleaseInputsTests(unittest.TestCase):
                 ('unrelated', 'absent', 'string'))]}
             normalized = release_inputs.load_release_inputs(root, registry=registry)
             expected = {(branch, 'new', '', 0), (concat, '⟦Name:01⟧ first', '', 0),
-                        ('leaf', 'original', '旧译', -1)}
+                        ('leaf', 'original', '旧译', -1), (branch, 'prior', '已有译文', 0)}
             def values(snapshot):
                 return {(row.key, row.original, row.translation, row.stage) for row in snapshot.rows}
             self.assertEqual(values(normalized.templates), expected)
-            self.assertEqual(values(normalized.effective), expected | {(branch, 'prior', '已有译文', 0)})
-            self.assertEqual(json.loads((root / '模版句' / route).read_text(encoding='utf-8')), [leaf])
+            self.assertEqual(values(normalized.effective), expected)
+            self.assertEqual(json.loads((root / '模版句' / route).read_text(encoding='utf-8')), [leaf, prior])
 
     def test_review_rows_include_clipped_body_window_but_keep_ordinary_long_keys(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            (root / '完整句').mkdir()
             prefix = 's2.buildingBlocks.person.' + '0.otherwise.' * 15 + '0.then.0-3.'
             key = (prefix + 'root' + '-otherwise' * 15 + '-then.__body_template__')[:255]
             self.assertEqual(len(key), 255)
@@ -218,7 +205,6 @@ class ReleaseInputsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             project = Path(temporary)
             root = project / 'utf8'
-            (root / '完整句').mkdir(parents=True)
             route = 'Sorcery1/Sorcery1_Localization.csv.json'
             source = project / 'localization/source/s1_stub/Sorcery1Reference.json'
             source.parent.mkdir(parents=True)
@@ -244,12 +230,10 @@ class ReleaseInputsTests(unittest.TestCase):
                     self.assertEqual(entry.context, row['context'])
             self.assertEqual(json.loads((root / '模版句' / route).read_text(encoding='utf-8')), rows)
 
-    def test_json_source_route_maps_to_paratranz_json_json(self):
+    def test_json_source_preserves_paratranz_double_json_route(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             self.write(root, '模版句', 'S1/trans.json.json', [
-                dict(key='a', original='A', translation='', stage=0)])
-            self.write(root, '完整句', 'S1/trans.json', [
                 dict(key='a', original='A', translation='甲', stage=3)])
             result = release_inputs.load_release_inputs(root)
             self.assertEqual(result.effective.relative_paths, ('S1/trans.json.json',))
@@ -261,7 +245,6 @@ class ReleaseInputsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             project = Path(temporary)
             root = project / 'utf8'
-            (root / '完整句').mkdir(parents=True)
             route = 'Sorcery1/Sorcery1_Localization.csv.json'
             key = 's1.stitches.stitches.intro.content.content.0-3.root.__body_template__'
             source = project / 'localization/source/s1_stub/Sorcery1Reference.json'
@@ -281,9 +264,11 @@ class ReleaseInputsTests(unittest.TestCase):
             self.write(project, 'fixed', route, [fixed])
             compact = dict(key=key, original=original, translation='新译文', stage=3)
             self.write(root, '模版句', route, [compact, dict(compact, original='Other')])
+            contexts, migrated_rows = release_inputs.load_template_context(project / 'fixed', {})
+            self.assertEqual(migrated_rows, {})
             snapshot = release_inputs.load_release_snapshot(
                 root, registry={}, excluded_route='native.json',
-                contexts=release_inputs.load_body_contexts(project / 'fixed'),
+                contexts=contexts,
             )
             rows = {row.original: row for row in snapshot.rows}
             restored = rows[original]
@@ -292,23 +277,85 @@ class ReleaseInputsTests(unittest.TestCase):
             self.assertNotIn('阅读注释', restored.context)
             self.assertIsNone(rows['Other'].context)
 
+    def test_online_templates_restore_only_marked_exact_occurrences(self):
+        from packages.packager.registry_v3 import _sentinel
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            route = 'S2/story.json'
+            local_cases = (
+                ('fill', 'Fill', '回填', 3),
+                ('add', 'Add', '补入', 3),
+                ('required', 'Required', '', 0),
+                ('draft', 'Draft', '旧草稿', 3),
+                ('negative', 'Negative', '旧负阶段', 3),
+                ('empty', 'Empty', '旧译文', 3),
+                ('space', 'Space', '旧空格', 3),
+                ('same', 'Same', '旧同文', 3),
+                ('unmarked', 'Unmarked', '其他本地译文', 3),
+            )
+            self.write(root, 'local', 'S2/story.__ptpart-1-of-2.json', [
+                dict(key=key, original=original, translation=text, stage=stage, context='本地注释')
+                for key, original, text, stage in local_cases[:4]])
+            self.write(root, 'local', 'S2/story.__ptpart-2-of-2.json', [
+                dict(key=key, original=original, translation=text, stage=stage)
+                for key, original, text, stage in local_cases[4:]])
+            online_cases = (
+                ('fill', 'Fill', '', 0),
+                ('fill', 'Another occurrence', '', 0),
+                ('draft', 'Draft', '线上草稿', 0),
+                ('negative', 'Negative', '', -1),
+                ('empty', 'Empty', '', 3),
+                ('space', 'Space', ' ', 0),
+                ('same', 'Same', 'Same', 2),
+                ('unmarked', 'Unmarked', '', 0),
+            )
+            self.write(root, '模版句', route, [
+                dict(key=key, original=original, translation=text, stage=stage, context='线上注释')
+                for key, original, text, stage in online_cases])
+            self.write(root, '模版句', 'S1/story.json', [
+                dict(key='fill', original='Fill', translation='', stage=0)])
+
+            marked = [dict(translation_file=route, key=key, original_sentinel=_sentinel(original),
+                           migrated_from_legacy=True) for key, original, _, _ in local_cases[:-1]]
+            registry = dict(entries=marked[:5], template_owned=marked[5:])
+            contexts, migrated_rows = release_inputs.load_template_context(root / 'local', registry)
+            self.assertEqual(len(migrated_rows), 8)
+            for use_migration in (True, False):
+                with self.subTest(use_migration=use_migration):
+                    snapshot = release_inputs.load_release_snapshot(
+                        root, registry=registry, excluded_route='native.json',
+                        cache_dir=root / 'cache', source_digest='source', contexts=contexts,
+                        migrated_rows=migrated_rows if use_migration else None,
+                    )
+                    rows = {row.exact_identity: row for row in snapshot.rows}
+                    expected = {(route, key, original): (text, stage) for key, original, text, stage in online_cases}
+                    expected[route, 'draft', 'Draft'] = ('线上草稿', 1)
+                    expected[route, 'space', 'Space'] = (' ', 1)
+                    expected['S1/story.json', 'fill', 'Fill'] = ('', 0)
+                    if use_migration:
+                        expected[route, 'fill', 'Fill'] = ('回填', 3)
+                        expected[route, 'add', 'Add'] = ('补入', 3)
+                        expected[route, 'required', 'Required'] = ('', 0)
+                        self.assertIsNone(rows[route, 'add', 'Add'].context)
+                    self.assertEqual({i: (row.translation, row.stage) for i, row in rows.items()}, expected)
+                    self.assertEqual(rows[route, 'fill', 'Fill'].context, '线上注释')
+
     def test_approved_whitespace_deletion_is_normalized_only_for_runtime(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            (root / '完整句').mkdir()
             self.write(root, '模版句', 'main.csv.json', [
                 dict(key='a', original=' is ', translation='  ', stage=3)])
             result = release_inputs.load_release_inputs(root)
             self.assertEqual(result.templates.rows[0].translation, '  ')
             self.assertEqual(result.effective.rows[0].translation, '')
 
-    def test_stage_zero_deliberate_space_round_trips_over_fallback(self):
+    def test_stage_zero_deliberate_space_round_trips(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             self.write(root, '模版句', 'main.csv.json', [
                 dict(key='article', original=' a ', translation=' ', stage=0),
                 dict(key='glue', original=' ', translation=' ', stage=0)])
-            self.write(root, '完整句', 'main.csv', [['article', ' a ', '原文回退'], ['glue', ' ', '旧']])
             result = release_inputs.load_release_inputs(root)
             self.assertEqual((result.templates.rows[0].translation, result.templates.rows[0].stage),
                              (' ', 0))
@@ -327,12 +374,11 @@ class ReleaseInputsTests(unittest.TestCase):
             root = project / 'utf8'
             cache_dir = project / 'cache'
             self.write(root, '模版句', 'a.csv.json', [dict(key='k1', original='A', translation='甲', stage=1)])
-            self.write(root, '完整句', 'a.csv.json', [dict(key='k1', original='A', translation='旧', stage=3)])
             first = release_inputs.load_release_snapshot(
                 root, registry={}, excluded_route='common/native_ui.json',
                 cache_dir=cache_dir, source_digest='src-v1',
             )
-            self.assertTrue((cache_dir / 'layers.pkl').is_file())
+            self.assertTrue((cache_dir / 'templates.pkl').is_file())
             second = release_inputs.load_release_snapshot(
                 root, registry={}, excluded_route='common/native_ui.json',
                 cache_dir=cache_dir, source_digest='src-v1',

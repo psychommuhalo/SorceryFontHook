@@ -17,10 +17,6 @@ constexpr std::string_view legacy_state_schema = "sorcery-font-hook-install-stat
 constexpr std::string_view original_base = "original";
 constexpr std::string_view overlay_base = "overlay";
 
-std::wstring windows_error(std::wstring_view operation, DWORD code) {
-    return std::wstring(operation) + L" failed (Win32 " + std::to_wstring(code) + L")";
-}
-
 bool read_text_file(const std::filesystem::path& path, std::string& bytes, std::wstring& error) {
     UniqueHandle file(CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr,
                                   OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr));

@@ -1,14 +1,9 @@
 from __future__ import annotations
 
-import json
-from pathlib import Path
-from tempfile import TemporaryDirectory
-from types import SimpleNamespace
 import unittest
 
 from packages.packager.core import TranslationRow
-from packages.template_lab.review_artifacts import context_contract, project_review_artifacts
-from packages.template_lab.review_context import RowProvenance, translator_context
+from packages.template_lab.review_context import nearest_template_owners, translator_context
 
 
 class ReviewContextTests(unittest.TestCase):
@@ -227,46 +222,7 @@ class ReviewContextTests(unittest.TestCase):
             "包含槽位：", "⟦Name:01⟧ = " + definition,
         )))
 
-    def test_reader_and_writers_restore_hurry_from_exact_source(self) -> None:
-        route = "Sorcery1/Sorcery1_Localization.csv.json"
-        pointer = "/stitches/toTutorialFight/content"
-        token = "⟦Hurry:01⟧"
-        root = {"key": "s1.stitches.toTutorialFight.0-3.root.__body_template__",
-                "original": f"You {token} with the Sergeant.", "translation": "", "stage": 0,
-                "context": f"Slots:\n{token} = {{快步赶往|步行至}}"}
-        member = {"key": "hurry", "original": "hurry", "translation": "快步赶往", "stage": 3}
-        root_id = route, root["key"], root["original"]
-        member_id = route, member["key"], member["original"]
-        provenance = {root_id: RowProvenance(pointer, (0, 3), root["key"], (token,), (member_id,)),
-                      member_id: RowProvenance(pointer + "/1/then/0")}
-        source = {"stitches": {"toTutorialFight": {"content": [
-            "You ", {"condition": "test", "then": ["hurry"], "otherwise": ["walk"]}, " with the Sergeant.",
-        ]}}}
-        for raw in (False, True):
-            with self.subTest(raw=raw), TemporaryDirectory() as directory:
-                candidate = Path(directory)
-                path = candidate / route
-                path.parent.mkdir()
-                path.write_text(json.dumps([root, member], ensure_ascii=False), encoding="utf-8")
-                project_review_artifacts(candidate, [route], provenance_by_identity=provenance,
-                                         source_documents={"s1": source}, source_qualified_primary=raw)
-                rendered_root, rendered_member = json.loads(path.read_text(encoding="utf-8"))
-                contract = context_contract(rendered_root, route)
-                self.assertEqual(contract["slots"], [{"token": token, "expression": "{hurry|walk}"}])
-                display = translator_context(rendered_root, contract=contract)
-                self.assertIn("完整句子：You {hurry|walk} with the Sergeant.", display)
-                self.assertIn(f"包含槽位：\n{token} = {{hurry|walk}}", display)
-                self.assertIn(f"所属模板：{route}::{root['key']}", rendered_member["context"])
-                self.assertIn(f"所属槽位：{token}", rendered_member["context"])
-                self.assertNotIn("Template members:", rendered_root["context"])
-                self.assertNotIn("Template owners:", rendered_member["context"])
-                index = json.loads((candidate / "reports/review-index.json").read_text(encoding="utf-8"))
-                indexed_root, indexed_member = index["rows"]
-                self.assertEqual(indexed_root["members"], [{"key": "hurry", "original": "hurry"}])
-                self.assertEqual(indexed_member["owners"], [{"key": root["key"], "original": root["original"]}])
-                self.assertEqual((rendered_member["translation"], rendered_member["stage"]), ("快步赶往", 3))
-
-    def test_writer_projects_nearest_typed_owners_and_their_slots(self) -> None:
+    def test_nearest_owners_keep_shared_leaves_separate(self) -> None:
         route = "story.json"
         outer = (route, "outer.__template__", "⟦Outer:01⟧")
         middle = (route, "middle.__template__", "⟦Middle:01⟧")
@@ -274,53 +230,11 @@ class ReviewContextTests(unittest.TestCase):
         shared = (route, "shared.__template__", "⟦Share:01⟧")
         left = (route, "left", "word")
         right = (route, "right", "word")
-        proof = {
-            outer: RowProvenance(owner_key=outer[1], members=(middle, right)),
-            middle: RowProvenance(owner_key=middle[1], members=(inner, right)),
-            inner: RowProvenance(owner_key=inner[1], members=(left, right), slot_sources=(
-                ("⟦Wrong:01⟧", "/story/1/then/0"), ("⟦Word:02⟧", "/story/1/then/1"),
-            )),
-            shared: RowProvenance(owner_key=shared[1], members=(right,), slot_sources=(
-                ("⟦Share:01⟧", "/story/1"),
-            )),
-            left: RowProvenance(source_pointer="/story/1/then/0"),
-            right: RowProvenance(source_pointer="/story/1/then/1"),
-        }
-        with TemporaryDirectory() as directory:
-            candidate = Path(directory)
-            path = candidate / route
-            path.write_text(json.dumps([{"key": key, "original": original}
-                                        for _, key, original in proof]), encoding="utf-8")
-            project_review_artifacts(candidate, [route], provenance_by_identity=proof)
-            rows = json.loads(path.read_text(encoding="utf-8"))
-            self.assertTrue(rows[-2]["context"].endswith(
-                "所属模板：story.json::inner.__template__\n所属槽位：⟦Wrong:01⟧"
-            ))
-            self.assertEqual([line for line in rows[-1]["context"].splitlines() if line.startswith("所属")], [
-                "所属模板：story.json::inner.__template__", "所属槽位：⟦Word:02⟧",
-                "所属模板：story.json::shared.__template__", "所属槽位：⟦Share:01⟧",
-            ])
-
-    def test_writer_uses_spec_english_instead_of_translated_slot_context(self) -> None:
-        route = "story.json"
-        token = "⟦Hurry:01⟧"
-        key = "root.__template__"
-        original = f"You {token}."
-        spec = SimpleNamespace(
-            relative_path=route, key=key, canonical_original=original, source_pointer="/story",
-            full_source_sentence="You {hurry|walk}.",
-            slots=(SimpleNamespace(name="Hurry", number=1, source_pointer="/story/1",
-                                   source_expression="{hurry|walk}", representative="hurry"),),
-        )
-        with TemporaryDirectory() as directory:
-            candidate = Path(directory)
-            path = candidate / route
-            path.write_text(json.dumps([{"key": key, "original": original,
-                                        "context": f"Slots:\n{token} = {{快步赶往|步行至}}"}]), encoding="utf-8")
-            project_review_artifacts(candidate, [route], template_specs=(spec,))
-            row, = json.loads(path.read_text(encoding="utf-8"))
-            self.assertIn("完整句子：You {hurry|walk}.", row["context"])
-            self.assertIn(f"包含槽位：\n{token} = {{hurry|walk}}", row["context"])
+        owners = nearest_template_owners({
+            outer: (middle, right), middle: (inner, right), inner: (left, right), shared: (right,),
+        })
+        self.assertEqual(owners[left], (inner,))
+        self.assertEqual(owners[right], (inner, shared))
 
 
 if __name__ == "__main__":

@@ -4,17 +4,15 @@ import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from types import SimpleNamespace
 from unittest.mock import patch
 
 from packages.packager.branch_bindings import branch_flush_leaf_bindings, branch_flush_template_key, branch_flush_template_original
 from packages.packager.branch_flush import audit_branch_flush, build_branch_flush_inventory
 from packages.packager.core import ImportValidationError, TranslationRow, TranslationSnapshot, load_translation_snapshot
 from packages.packager.registry_v3 import HOOK_CONTRACT, build_registry_v3, registry_branch_flush_windows
-from packages.template_lab.reports import build_coverage_report
+from packages.packager.template_compiler import build_coverage_report
 from packages.packager.structured_templates import discover_templates
 from packages.packager.template_compiler import compile_publication_groups, write_runtime_layouts
-from packages.template_lab.utf8_regeneration import _build_registry, _prove_editorial_body_source_row
 
 
 class RegistryV3HookContractTests(unittest.TestCase):
@@ -184,41 +182,6 @@ class RegistryV3RegenerationTests(unittest.TestCase):
                     self.assertEqual(record["captures"], [{"slot": 1, "runtime_path": document_id + pointer}])
                 self.assertEqual(layouts[layout_id]["backend"], "concat-v2")
                 self.assertEqual(layouts[layout_id]["operations"], operations)
-
-    def test_no_prior_empty_windows_keep_exclusions_separate_from_active_targets(self):
-        leaf = TranslationRow(self.route, "intro.0", "Hello", "", 0)
-        review = TranslationRow(self.route, "intro.__body_template__", "Draft", "", 0)
-        snapshot = TranslationSnapshot((leaf, review), (self.route,), "fixture")
-        for audit, excluded in ((None, 0), (SimpleNamespace(accepted=(), excluded=("control",)), 1)):
-            with self.subTest(excluded=excluded):
-                export = SimpleNamespace(template_specs=(), render_inventory_inputs=SimpleNamespace(branch_audit=audit))
-                registry = _build_registry(snapshot, export, Path("."), None, None, None, review_story_documents={})
-                self.assertEqual(registry["schema"], "sorcery-localization-import-manifest/v3")
-                self.assertEqual(registry["exporter_version"], "sorcery-structured-template-registry/3")
-                self.assertEqual(registry_branch_flush_windows(registry), [])
-                self.assertNotIn("branch_flush_inventory_sha256", registry)
-                counts = registry["counts"]
-                self.assertEqual((counts["branch_flush_windows"], counts["branch_flush_template_rows"]), (0, 0))
-                self.assertEqual((counts["branch_flush_excluded"], counts["v3_active_targets"]), (excluded, 1))
-                report = build_coverage_report(snapshot.rows, registry)
-                self.assertTrue(report["valid"])
-                self.assertEqual((report["review_only_rows"], report["total_input_rows"]), (1, 2))
-
-    def test_review_documents_alone_do_not_publish_a_branch_row(self):
-        root = TranslationRow(self.route, "__branch_flush_v1__.demo.__template__", "Before", "", 0)
-        snapshot = TranslationSnapshot((root,), (self.route,), "fixture")
-        export = SimpleNamespace(template_specs=(), branch_flush_rows=(root,))
-        with self.assertRaisesRegex(ImportValidationError, "branch rows require frozen inventory and story documents"):
-            _build_registry(snapshot, export, Path("."), None, None, None, review_story_documents={"s2": {}})
-
-    def test_editorial_binding_rejects_continuation_after_a_called_block_exits(self):
-        document = {"buildingBlocks": {"stop": ["Stop.", {"divert": ":end"}],
-                                       "caller": [{"buildingBlock": "stop"}, "Continue."]}, "stitches": {}}
-        row = TranslationRow(self.route, "s2.buildingBlocks.caller.0-2.root.__body_template__", "⟦Stop:01⟧Continue.", "", 0,
-                             'Source owner: s2\nSource pointer: /buildingBlocks/caller\nSource window: [0, 2]\n'
-                             'Source execution path: root\nTemplate slot sources: [{"token":"⟦Stop:01⟧","source_pointer":"/buildingBlocks/caller/0"}]')
-        with self.assertRaisesRegex(ImportValidationError, "editorial-source-continuation-unproved"):
-            _prove_editorial_body_source_row(row, {"s2": document}, "0" * 64)
 
 
 if __name__ == "__main__":

@@ -2147,5 +2147,41 @@
     "translation": "⟦YouAreShakenBut:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦YouAreShakenBut:01⟧ = {You are shaken but unharmed.|But you cannot hide forever.|∅}"
+  },
+  {
+    "key": "Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.strong.0.0.1",
+    "original": " bounds forward.",
+    "translation": "向前跃出。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.strong.0.0.3.then.0",
+    "original": "You scurry backwards as fast as you can",
+    "translation": "你尽可能快地急退",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.strong.0.0.3.then.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.weak.0.0.1",
+    "original": " snarls at you.",
+    "translation": "对你咆哮。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.weak.0.0.3.then.0",
+    "original": "You scurry backwards as fast as you can",
+    "translation": "你尽可能快地急退",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.wolfhound.situationContent.opening.plays.monsterLines.weak.0.0.3.then.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
   }
 ]

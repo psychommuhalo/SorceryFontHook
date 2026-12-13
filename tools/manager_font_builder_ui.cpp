@@ -1,12 +1,13 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
-#include "manager_font_builder_ui.h"
+#include "manager_ui_layout.h"
 #include "sfh/native_json.h"
 
 #include <shobjidl.h>
 #include <wrl/implements.h>
 
 #include <algorithm>
+#include <cwchar>
 #include <cwctype>
 #include <fstream>
 #include <utility>
@@ -528,6 +529,291 @@ bool LoadVectorFontPreview(IDWriteFactory5* factory, const std::wstring& system_
 bool LoadCustomFontPreview(IDWriteFactory5* factory, IDWriteInMemoryFontFileLoader*,
                            const fs::path& file, ComPtr<IDWriteFontCollection1>& collection, std::wstring& family) {
     return LoadVectorFontPreview(factory, {}, file, 0, collection, family);
+}
+
+
+bool SpellbookApp::FontPickerOpen() const noexcept { return font_picker_target != HitId::none; }
+
+const wchar_t* SpellbookApp::FontPickerTargetLabel() const noexcept {
+    switch (font_picker_target) {
+    case HitId::font_preset_body: return L"正文预设";
+    case HitId::font_preset_ui: return L"界面预设";
+    case HitId::font_preset_choices: return L"选项预设";
+    case HitId::font_preset_all: return L"全部字体";
+    default: return FontProfileCatalog()[font_picker_slot].display_name;
+    }
+}
+
+bool SpellbookApp::FontFaceActionAvailable() const noexcept {
+    if (!font_faces.empty()) return true;
+    if (font_selected < 0) return false;
+    const auto& faces = system_font_faces[font_matches[font_selected]];
+    return faces && faces->size() > 1;
+}
+
+int SpellbookApp::MaxFontScroll() const noexcept {
+    return std::max(0, static_cast<int>(font_matches.size()) - kFontVisibleRows);
+}
+
+RectF SpellbookApp::FontScrollThumb() const noexcept {
+    const float track = kFontScroll.b - kFontScroll.t;
+    const auto rows = std::max(kFontVisibleRows, static_cast<int>(font_matches.size()));
+    const float height = std::max(30.0f, track * kFontVisibleRows / rows);
+    const float top = kFontScroll.t + (MaxFontScroll() ? (track - height) * font_scroll / MaxFontScroll() : 0.0f);
+    return {kFontScroll.l, top, kFontScroll.r, top + height};
+}
+
+std::wstring SpellbookApp::FontPickerBinding() const {
+    if (font_selected < 0) return {};
+    const auto index = font_matches[font_selected];
+    if (font_faces.empty()) return L"system:" + (*system_fonts)[index].family;
+    const auto& face = font_faces[index];
+    return L"file:" + face.file.wstring() + L"#" + std::to_wstring(face.face_index);
+}
+
+void SpellbookApp::RepaintFontPicker() {
+    dirty_p3_right = true;
+    RequestRepaint();
+}
+
+void SpellbookApp::StartFontPickerTransition() {
+    font_picker_transition_until_ms = reduced_motion ? 0 : GetTickCount64() + kFontPickerTransitionMs;
+    RepaintFontPicker();
+}
+
+void SpellbookApp::SelectFontCandidate(int row) {
+    font_selected = font_matches.empty() ? -1 : std::clamp(row, 0, static_cast<int>(font_matches.size()) - 1);
+    if (font_selected >= 0) {
+        font_scroll = std::clamp(font_scroll, std::max(0, font_selected - kFontVisibleRows + 1),
+                                std::min(font_selected, MaxFontScroll()));
+        if (font_faces.empty()) {
+            const auto index = font_matches[font_selected];
+            auto& faces = system_font_faces[index];
+            if (!faces) faces = InspectFontCollectionFaces(dw_factory5.Get(), (*system_fonts)[index]);
+        }
+    }
+    const auto value = FontPickerBinding();
+    SetFontPreview(font_picker_slot, value.empty() ? font_bindings[font_picker_slot] : value);
+    RepaintFontPicker();
+}
+
+void SpellbookApp::FilterFontPicker(std::wstring preferred) {
+    if (preferred.empty()) preferred = FontPickerBinding();
+    wchar_t text[256]{};
+    if (edit_font_search && font_faces.empty()) GetWindowTextW(edit_font_search, text, static_cast<int>(std::size(text)));
+    CharLowerBuffW(text, static_cast<DWORD>(std::wcslen(text)));
+    std::wstring_view query(text);
+    while (!query.empty() && std::iswspace(query.front())) query.remove_prefix(1);
+    while (!query.empty() && std::iswspace(query.back())) query.remove_suffix(1);
+
+    font_matches.clear();
+    font_picker_error.clear();
+    font_hover_row = -1;
+    int row = 0;
+    if (font_faces.empty()) {
+        for (size_t i = 0; i < system_fonts->size(); ++i) {
+            const auto& font = (*system_fonts)[i];
+            if ((font_chinese_only && !font.chinese) || font.search.find(query) == std::wstring::npos) continue;
+            if (preferred.starts_with(L"system:") && std::wstring_view(preferred).substr(7) == font.family) {
+                row = static_cast<int>(font_matches.size());
+            }
+            font_matches.push_back(i);
+        }
+    } else {
+        for (size_t i = 0; i < font_faces.size(); ++i) font_matches.push_back(i);
+    }
+    font_scroll = std::min(font_scroll, MaxFontScroll());
+    SelectFontCandidate(row);
+}
+
+void SpellbookApp::OpenFontPicker(HitId target, size_t slot) {
+    if (!system_fonts) {
+        system_fonts = EnumerateSystemVectorFonts(dw_factory5.Get());
+        system_font_faces.resize(system_fonts->size());
+    }
+    EnsureFontSearchCreated();
+    if (edit_font_search) SetWindowTextW(edit_font_search, L"");
+    font_picker_target = target;
+    font_picker_slot = slot;
+    font_selected = -1;
+    font_system_binding.clear();
+    font_system_scroll = 0;
+    font_hover_row = -1;
+    font_key_focus = HitId::font_candidate;
+    font_scroll = font_wheel_delta = 0;
+    hover_hit = HitId::none;
+    dirty_p3_left = true;
+    FilterFontPicker(font_bindings[slot]);
+    StartFontPickerTransition();
+    ShowFontSearch(true);
+}
+
+void SpellbookApp::CloseFontPicker() {
+    font_picker_target = HitId::none;
+    font_picker_transition_until_ms = 0;
+    font_faces.clear();
+    font_matches.clear();
+    font_selected = -1;
+    font_scroll_grab.reset();
+    if (GetCapture() == hwnd) ReleaseCapture();
+    if (edit_font_search) ShowWindow(edit_font_search, SW_HIDE);
+    SetFocus(hwnd);
+    hover_hit = HitId::none;
+    RefreshFontPreview();
+}
+
+void SpellbookApp::ConfirmFontPicker(std::wstring binding) {
+    if (binding.empty()) return;
+    if (font_picker_target == HitId::font_pick) {
+        font_bindings[font_picker_slot] = std::move(binding);
+    } else {
+        const auto catalog = FontProfileCatalog();
+        for (size_t i = 0; i < catalog.size(); ++i) {
+            const auto& profile = catalog[i];
+            if (font_picker_target == HitId::font_preset_all ||
+                (font_picker_target == HitId::font_preset_body && profile.in_body_preset) ||
+                (font_picker_target == HitId::font_preset_ui && profile.in_ui_preset) ||
+                (font_picker_target == HitId::font_preset_choices && profile.in_choice_preset)) font_bindings[i] = binding;
+        }
+    }
+    font_focus = font_picker_slot;
+    font_status.clear();
+    CloseFontPicker();
+}
+
+void SpellbookApp::ChangeFontPickerSource(bool browse) {
+    if (!browse && !font_faces.empty()) {
+        font_faces.clear();
+        font_selected = -1;
+        font_scroll = font_system_scroll;
+        FilterFontPicker(font_system_binding);
+        StartFontPickerTransition();
+        ShowFontSearch(true);
+        return;
+    }
+    std::vector<VectorFontCollectionFace> faces;
+    if (browse) {
+        fs::path file;
+        if (!PickCustomFontFile(hwnd, file)) return;
+        faces = InspectFontCollectionFaces(dw_factory5.Get(), file);
+    } else if (FontFaceActionAvailable()) {
+        faces = *system_font_faces[font_matches[font_selected]];
+    } else {
+        return;
+    }
+    if (faces.empty()) {
+        font_picker_error = L"无法读取字体字面";
+        RepaintFontPicker();
+        return;
+    }
+    if (font_faces.empty()) {
+        font_system_binding = FontPickerBinding();
+        font_system_scroll = font_scroll;
+    }
+    font_faces = std::move(faces);
+    font_selected = -1;
+    font_scroll = 0;
+    FilterFontPicker();
+    if (browse && font_faces.size() == 1) {
+        ConfirmFontPicker(FontPickerBinding());
+    } else {
+        StartFontPickerTransition();
+        if (edit_font_search) ShowWindow(edit_font_search, SW_HIDE);
+        font_key_focus = HitId::font_candidate;
+        SetFocus(hwnd);
+    }
+}
+
+int SpellbookApp::FontCandidateAt(float y) const noexcept {
+    const int row = font_scroll + static_cast<int>((y - kFontList.t) / kFontCandidateHeight);
+    return row < static_cast<int>(font_matches.size()) ? row : -1;
+}
+
+void SpellbookApp::ScrollFontPicker(int row) {
+    const int offset = std::clamp(row, 0, MaxFontScroll());
+    if (offset == font_scroll) return;
+    font_scroll = offset;
+    font_hover_row = -1;
+    RepaintFontPicker();
+}
+
+void SpellbookApp::HandleFontPickerWheel(short delta) {
+    font_wheel_delta += delta;
+    const int notches = font_wheel_delta / WHEEL_DELTA;
+    font_wheel_delta %= WHEEL_DELTA;
+    if (notches) ScrollFontPicker(font_scroll - 3 * notches);
+}
+
+void SpellbookApp::ActivateFontPickerControl(HitId hit) {
+    switch (hit) {
+    case HitId::font_search: ShowFontSearch(true); break;
+    case HitId::font_filter:
+        font_chinese_only = !font_chinese_only;
+        FilterFontPicker();
+        break;
+    case HitId::font_faces: ChangeFontPickerSource(false); break;
+    case HitId::font_browse: ChangeFontPickerSource(true); break;
+    case HitId::font_cancel: CloseFontPicker(); break;
+    case HitId::font_candidate:
+    case HitId::font_confirm: ConfirmFontPicker(FontPickerBinding()); break;
+    default: break;
+    }
+}
+
+void SpellbookApp::FocusNextFontPickerControl(bool in_search) {
+    const bool system = font_faces.empty();
+    const HitId controls[]{HitId::font_search, HitId::font_filter, HitId::font_candidate,
+        HitId::font_browse, HitId::font_faces, HitId::font_cancel, HitId::font_confirm};
+    const auto current = in_search ? HitId::font_search : font_key_focus;
+    int i = static_cast<int>(std::ranges::find(controls, current) - std::begin(controls));
+    const int count = static_cast<int>(std::size(controls));
+    const int direction = (GetKeyState(VK_SHIFT) & 0x8000) ? -1 : 1;
+    do {
+        i = (i + direction + count) % count;
+        font_key_focus = controls[i];
+    } while (((font_key_focus == HitId::font_search || font_key_focus == HitId::font_filter) && !system) ||
+             (font_key_focus == HitId::font_search && !edit_font_search) ||
+             (font_key_focus == HitId::font_faces && !FontFaceActionAvailable()) ||
+             (font_key_focus == HitId::font_confirm && font_selected < 0));
+    if (font_key_focus == HitId::font_search) ShowFontSearch(true);
+    else SetFocus(hwnd);
+    RepaintFontPicker();
+}
+
+bool SpellbookApp::HandleFontPickerKey(WPARAM key, bool in_search) {
+    switch (key) {
+    case VK_ESCAPE: CloseFontPicker(); return true;
+    case VK_RETURN:
+        ActivateFontPickerControl(in_search ? HitId::font_confirm : font_key_focus);
+        return true;
+    case VK_SPACE:
+        if (in_search || font_key_focus == HitId::font_candidate) return false;
+        ActivateFontPickerControl(font_key_focus);
+        return true;
+    case VK_UP:
+    case VK_DOWN:
+    case VK_PRIOR:
+    case VK_NEXT: {
+        font_key_focus = HitId::font_candidate;
+        const int step = key == VK_PRIOR || key == VK_NEXT ? kFontVisibleRows : 1;
+        SelectFontCandidate(font_selected + (key == VK_UP || key == VK_PRIOR ? -step : step));
+        return true;
+    }
+    case VK_HOME:
+    case VK_END:
+        if (in_search) return false;
+        font_key_focus = HitId::font_candidate;
+        SelectFontCandidate(key == VK_HOME ? 0 : static_cast<int>(font_matches.size()) - 1);
+        return true;
+    case VK_TAB:
+        FocusNextFontPickerControl(in_search);
+        return true;
+    case 'F':
+        if ((GetKeyState(VK_CONTROL) & 0x8000) == 0) return false;
+        ShowFontSearch(true);
+        return true;
+    default: return false;
+    }
 }
 
 }  // namespace sfh::launcher

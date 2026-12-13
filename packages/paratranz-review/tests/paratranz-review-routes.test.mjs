@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import vm from 'node:vm';
 import routes from '../userscript/25-routes.js';
 import fs from 'node:fs';
 import sentences from '../userscript/30-sentences.js';
 import flow from '../userscript/40-flow.js';
+import core from '../userscript/15-core.js';
 
 test('normalizes an exchange shard to its canonical logical route', () => {
   assert.deepEqual(routes.routeInfo('Sorcery2\\Sorcery2.csv.__ptpart-001-of-002.json'), {
@@ -58,6 +60,32 @@ test('ordinary files do not fetch similarly named files and aborted reads are di
     { signal: { aborted: true } }), error => error.name === 'AbortError');
 });
 
+test('non-CSV shard siblings compare routes case-insensitively and retain transport identity', async () => {
+  const input = JSON.parse(fs.readFileSync(new URL('../../../tests/fixtures/paratranz-r170-merged-dream.json', import.meta.url), 'utf8'));
+  const files = [
+    { id: 17, name: 'Sorcery2/Story.__ptpart-001-of-002.json' },
+    { id: 18, name: 'sorcery2/story.__PTPART-002-OF-002.JSON' },
+    { id: 19, name: 'Other/Story.__ptpart-002-of-002.json' },
+  ];
+  const rows = await routes.loadFileGroup({ async fileStrings(id) {
+    assert.equal(id, 18);
+    return [input[3]];
+  } }, 17, input.slice(0, 3), files);
+  assert.deepEqual(rows.map(row => [row.__fileId, row.__rowIndex]), [[17, 0], [17, 1], [17, 2], [18, 0]]);
+  assert.equal(rows[3].__file, files[1].name);
+  assert.equal(core.routeKey(rows[3].logicalRoute), core.routeKey(rows[0].logicalRoute));
+  assert.notEqual(core.rowIdentityKey(rows[0]), core.rowIdentityKey({ ...rows[0], __file: rows[3].__file, __fileId: 18 }));
+});
+
+test('ordinary API responses preserve a row path or file id when the file list is unavailable', async () => {
+  const rows = await routes.loadFileGroup({}, 17, [{ id: 1, file: { id: 17, path: 'Sorcery1/Story.json' } }, { id: 2 }], []);
+  assert.deepEqual(rows.map(row => [row.__file, row.logicalRoute, row.__fileId, row.__rowIndex]), [
+    ['Sorcery1/Story.json', 'Sorcery1/Story.json', 17, 0], ['', '', 17, 1],
+  ]);
+  assert.equal(core.rowIdentity(rows[1]).route, '');
+  assert.equal(core.rowIdentity(rows[1]).physical, '17');
+});
+
 test('large file-group preparation yields to input and can be cancelled between slices', async () => {
   const source = Array.from({ length: 900 }, (_, index) => ({ id: index + 1, key: `line.${index}`, original: 'Source' }));
   const queue = [];
@@ -75,6 +103,46 @@ test('large file-group preparation yields to input and can be cancelled between 
   queue.shift()();
   await assert.rejects(pending, error => error.name === 'AbortError');
   assert.ok(source.every(row => row.__rowIndex === undefined), 'cancelled preparation never annotates API input');
+});
+
+test('default file-group scheduling yields through MessageChannel even with throttled timers', async () => {
+  const source = fs.readFileSync(new URL('../userscript/25-routes.js', import.meta.url), 'utf8');
+  let elapsed = 0;
+  let messages = 0;
+  let timers = 0;
+  const sandbox = {
+    module: { exports: {} }, SorceryParaTranz: { core },
+    MessageChannel: class extends MessageChannel {
+      constructor() {
+        super();
+        const post = this.port2.postMessage.bind(this.port2);
+        this.port2.postMessage = value => { messages++; post(value); };
+      }
+    },
+    performance: { now: () => elapsed += 13 },
+    setTimeout(callback) { timers++; return setTimeout(callback, 1000); },
+  };
+  vm.runInNewContext(source, sandbox);
+  const rows = Array.from({ length: 25_000 }, (_, id) => ({ id, key: `row.${id}` }));
+  const loaded = await sandbox.module.exports.loadFileGroup({}, 1, rows, [{ id: 1, name: 'test.json' }]);
+  assert.equal(loaded.length, rows.length);
+  assert.equal(loaded.at(-1).__rowIndex, rows.length - 1);
+  assert.equal(timers, 0);
+  assert.ok(messages > 0);
+});
+
+test('sibling transport starts before the selected response settles', async () => {
+  const files = [1, 2].map(id => ({ id, name: `story.__ptpart-00${id}-of-002.json` }));
+  let releaseSelected;
+  const selected = new Promise(resolve => { releaseSelected = resolve; });
+  const started = [];
+  const pending = routes.loadFileGroup({ fileStrings: async id => {
+    started.push(id);
+    return [{ id: 20 }];
+  } }, 1, selected, files, { siblings: routes.siblingFiles(files, 1) });
+  assert.deepEqual(started, [2]);
+  releaseSelected([{ id: 10 }]);
+  assert.deepEqual((await pending).map(row => [row.id, row.__fileId]), [[10, 1], [20, 2]]);
 });
 
 test('a merged upload retaining the destination part name reconstructs its complete sentence and graph', async () => {
