@@ -9,6 +9,8 @@ const require = createRequire(import.meta.url);
 const owner = require('../userscript/49-owner.js');
 const core = require('../userscript/15-core.js');
 const writeback = require('../userscript/49-writeback.js');
+const routes = require('../userscript/25-routes.js');
+const sentences = require('../userscript/30-sentences.js');
 const root = path.resolve(fileURLToPath(new URL('../../..', import.meta.url)));
 const fixture = JSON.parse(fs.readFileSync(
   path.join(root, 'tests/fixtures/reverse_mapping_acceptance.json'), 'utf8',
@@ -28,6 +30,30 @@ test('only the last complete key segment marks the writable template owner', () 
     assert.equal(owner.templateBase(root), 'root');
   }
   for (const leaf of leaves) assert.equal(owner.templateBase(leaf), leaf.key);
+});
+
+test('choose_event skeleton ownership maps an exact leaf back to its ParaTranz file and row', async () => {
+  const input = JSON.parse(fs.readFileSync(new URL(
+    '../../../utf8/模版句/Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json', import.meta.url), 'utf8'));
+  const rows = await routes.loadFileGroup({}, 17, input.filter(row => /^(BB\.choose_event\.1\.then\.17\.|s2\.buildingBlocks\.choose_event\.1\.then\.17\.then\.)/.test(row.key))
+    .map((row, index) => ({ ...row, id: 100 + index })), []);
+  const rootRow = rows.find(owner.isTemplateRow);
+  const leaf = rows.find(row => row.original === 'outsmarted');
+  const token = '⟦Outsmarted:01⟧';
+  assert.equal(owner.compactOwnedBy(leaf, rootRow, rows, { token }), true);
+  assert.equal(owner.compactOwnedBy(leaf, rootRow, rows, { token: '⟦Different:02⟧' }), false);
+  const sibling = { ...rootRow, id: 999, key: rootRow.key.replace('.17.', '.15.') };
+  assert.equal(owner.compactOwnedBy(leaf, sibling, [...rows, sibling], { token }), false);
+  const otherFile = { ...rootRow, id: 998, __fileId: 18 };
+  assert.equal(owner.compactOwnedBy(leaf, rootRow, [...rows, otherFile], { token }), true);
+  assert.equal(owner.compactOwnedBy(leaf, otherFile, [...rows, otherFile], { token }), false);
+  const sentence = sentences.rebuildCurrent(rows, rootRow);
+  const edited = '智取了一位谜语人隐士';
+  const plan = writeback.reverseMapInput(sentence, rows, sentence.chineseComplete.replace(leaf.translation, edited), 'complete');
+  assert.ok(plan.ok, JSON.stringify(plan.diagnostics));
+  const changed = plan.updates.filter(update => update.translation !== update.row.translation);
+  assert.deepEqual(changed.map(update => [update.id, update.fileId, update.key, update.translation]),
+    [[String(leaf.id), '17', leaf.key, edited]]);
 });
 
 function writebackModel(spec) {

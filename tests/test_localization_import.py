@@ -3,12 +3,19 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from packages.packager.apply import _resolve_import_changes, pack_obb, read_obb, run_import
+from packages.packager.apply import (
+    _apply_fight_scene,
+    _apply_html_blocks,
+    _resolve_import_changes,
+    apply_changes,
+    pack_obb,
+)
 
 from packages.packager.core import (
     ImportValidationError,
     TranslationRow,
     TranslationSnapshot,
+    _container_record,
     canonical_pointer,
     load_translation_snapshot,
     load_translation_rows,
@@ -142,8 +149,7 @@ class LocalizationImportTests(unittest.TestCase):
             root = Path(temp_dir)
             translations = root / "Localization"
             sources = root / "unpacked"
-            obbs = root / "obbs"
-            self._write_fixture_tree(translations, sources, obbs)
+            self._write_fixture_tree(translations, sources)
 
             _, changes, _ = _resolve_import_changes(load_translation_rows(translations), sources)
             pointers = {(document, change.original): change.pointer
@@ -163,8 +169,7 @@ class LocalizationImportTests(unittest.TestCase):
             root = Path(temp_dir)
             translations = root / "Localization"
             sources = root / "unpacked"
-            obbs = root / "obbs"
-            self._write_fixture_tree(translations, sources, obbs)
+            self._write_fixture_tree(translations, sources)
             path = translations / "Sorcery1" / "story.json"
             rows = json.loads(path.read_text(encoding="utf-8"))
             rows[0]["original"] = "same text with different spacing "
@@ -196,10 +201,10 @@ class LocalizationImportTests(unittest.TestCase):
                     [TranslationRow(route, "_category_clues", "clues", "Clues in Chinese", 3)], sources
                 )
 
-    def test_extract_fight_names_round_trips_through_obb_import(self):
+    def test_extracted_fight_names_render_with_proper_flag(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
-            sources, extracted, obbs = root / "unpacked", root / "extracted", root / "obbs"
+            sources, extracted = root / "unpacked", root / "extracted"
             scene = {"name": "Wolf", "possessive": "Wolf's", "gender": "neuter", "proper": "false",
                      "situationContent": {"name": "Opponent"}}
             no_proper = {key: value for key, value in scene.items() if key != "proper"}
@@ -220,7 +225,7 @@ class LocalizationImportTests(unittest.TestCase):
                     "FightScenes/combat-ai-defs.json": combat_ai,
                 },
             }
-            self._pack_fixture_obbs(sources, obbs, fixture)
+            self._write_source_documents(sources, fixture)
             counts = extract_fight_names(sources, extracted)
             self.assertEqual(len(counts), 9)
             updates = {
@@ -262,28 +267,27 @@ class LocalizationImportTests(unittest.TestCase):
                     destination.write_text(json.dumps(rows), encoding="utf-8")
                 self.assertEqual(json.loads((extracted / summary_route).read_bytes()), all_rows)
 
-            output = root / "installed"
-            run_import(translations, sources, obbs, output)
-            s1 = read_obb(output / "s1.localized.obb")
-            s2 = read_obb(output / "s2.localized.obb")
-            self.assertEqual(json.loads(s1["FightScenes/named.json"]), {**scene, "name": "狼", "proper": True})
-            self.assertEqual(json.loads(s2["FightScenes/possessive.json"]),
+            documents, changes, _ = _resolve_import_changes(load_translation_rows(translations), sources)
+            rendered = {}
+            for document_id, spec in documents.items():
+                source = sources / spec.source_tree / spec.relative_path
+                rendered[source.stem] = _apply_fight_scene(source, changes[document_id])
+            self.assertEqual(set(rendered), set(updates))
+            self.assertEqual(json.loads(rendered["named"]), {**scene, "name": "狼", "proper": True})
+            self.assertEqual(json.loads(rendered["possessive"]),
                              {**no_proper, "possessive": "狼的", "proper": True})
-            self.assertEqual(json.loads(s2["FightScenes/cleared.json"]), {**scene, "name": ""})
-            self.assertEqual(json.loads(s2["FightScenes/spaced.json"]), {**scene, "name": " "})
-            self.assertEqual(json.loads(s2["FightScenes/other.json"]),
+            self.assertEqual(json.loads(rendered["cleared"]), {**scene, "name": ""})
+            self.assertEqual(json.loads(rendered["spaced"]), {**scene, "name": " "})
+            self.assertEqual(json.loads(rendered["other"]),
                              {**scene, "situationContent": {"name": "对手"}})
-            self.assertEqual(s1["settings.json"], b'{"flag":true}')
-            for part, packed, unchanged in ((1, s1, "draft"), (2, s2, "same")):
-                originals = read_obb(obbs / f"s{part}.obb")
-                for stem in (unchanged, "combat-ai-defs"):
-                    entry = f"FightScenes/{stem}.json"
-                    self.assertEqual(packed[entry], originals[entry])
+            for part, stem in ((1, "draft"), (2, "same")):
+                original = (sources / f"s{part}" / "FightScenes" / f"{stem}.json").read_bytes()
+                self.assertEqual(rendered[stem], original)
 
-    def test_extract_extras_round_trips_json_and_credits_in_obb(self):
+    def test_extracted_extras_render_json_and_credits(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
-            sources, extracted, obbs = root / "unpacked", root / "extracted", root / "obbs"
+            sources, extracted = root / "unpacked", root / "extracted"
             credits = (
                 b'<head><link rel="stylesheet" href="credits.css"/></head>\r\n'
                 b'<!-- <p>ignored</p> -->\r\n<h2>Credits</h2><p/><p> </p>\r\n'
@@ -332,7 +336,7 @@ class LocalizationImportTests(unittest.TestCase):
                 "s1": {"credits.html": credits, "credits.css": b"p { color: red }"},
                 "s2": {"credits.html": credits, "credits.css": b"p { color: blue }"},
             }
-            self._pack_fixture_obbs(sources, obbs, fixture)
+            self._write_source_documents(sources, fixture)
 
             counts = extract_extras(sources, extracted)
             self.assertEqual(len(counts), 16)
@@ -365,31 +369,35 @@ class LocalizationImportTests(unittest.TestCase):
                         row.update(translation=translated[row["key"]], stage=3)
                 path.write_text(json.dumps(rows), encoding="utf-8")
 
-            output = root / "installed"
-            report = run_import(extracted, sources, obbs, output)
-            self.assertEqual(report["applied"], 10)
-            common = read_obb(output / "common.localized.obb")
-            spell = json.loads(common["spellBook.json"])["pages"][1]
+            documents, changes, _ = _resolve_import_changes(load_translation_rows(extracted), sources)
+            rendered = {}
+            for document_id, spec in documents.items():
+                source = (sources / spec.source_tree / spec.relative_path).read_bytes()
+                if spec.adapter == "html-blocks":
+                    value = _apply_html_blocks(source.decode("utf-8"), changes[document_id]).encode("utf-8")
+                else:
+                    value = json.loads(source)
+                    apply_changes(value, changes[document_id])
+                rendered[f"{spec.source_tree}/{spec.relative_path}"] = value
+            spell = rendered["common/spellBook.json"]["pages"][1]
             self.assertEqual(spell["summary"], "\u95ea\u7535")
             self.assertEqual(spell["description"], "Long description")
-            s1 = read_obb(output / "s1.localized.obb")
-            self.assertEqual(s1["credits.html"], credits.replace(
+            self.assertEqual(rendered["s1/credits.html"], credits.replace(
                 b'Hello <a href="people.html"><b>team</b></a><br/>!', "<b>\u56e2\u961f</b><br/>".encode("utf-8")
             ))
-            self.assertEqual(s1["credits.css"], fixture["s1"]["credits.css"])
-            s1_catalog = json.loads(read_obb(output / "s1_stub.localized.obb")["inventory.json"])["categories"]
+            self.assertNotIn("s1/credits.css", rendered)
+            s1_catalog = rendered["s1_stub/inventory.json"]["categories"]
             food = s1_catalog["food"]
             self.assertEqual((food["name"], food["items"][0]["usebutton"]["label"]), ("\u98df\u7269", "\u5403"))
             self.assertEqual(s1_catalog["spellbook"]["items"][0]["name"], "法术书")
-            s2 = read_obb(output / "s2_stub.localized.obb")
-            s2_catalog = json.loads(s2["inventory.json"])["categories"]
+            s2_catalog = rendered["s2_stub/inventory.json"]["categories"]
             self.assertEqual(s2_catalog["spellbook"]["items"][0]["name"], "法术书")
             rule, learned_order = s2_catalog["clues"]["items"]
             self.assertEqual(rule, clues[0])
             self.assertEqual(learned_order["name"], "经文的顺序")
             self.assertEqual(learned_order["usebutton"]["resultText"], "第一句交给了西塔勋爵。")
-            self.assertEqual(json.loads(s2["flanker.json"])["thinkingWords"], ["\u55ef"])
-            self.assertEqual(json.loads(s2["savesummary.json"])["inventory-summary"][0]["label"], "\u94a5\u5319")
+            self.assertEqual(rendered["s2_stub/flanker.json"]["thinkingWords"], ["\u55ef"])
+            self.assertEqual(rendered["s2_stub/savesummary.json"]["inventory-summary"][0]["label"], "\u94a5\u5319")
 
             for route, key in (("Sorcery2/DiceOpponents/flanker", "/thinkingWords/0"),
                                ("Sorcery1/credits", "block.001")):
@@ -401,40 +409,34 @@ class LocalizationImportTests(unittest.TestCase):
     def test_live_obb_structure_rejects_missing_target_and_policy_drift(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
-            translations = root / "Localization"
             sources = root / "unpacked"
             obbs = root / "obbs"
-            self._write_fixture_tree(translations, sources, obbs)
             common = sources / "common"
-            metadata = json.loads((common / "repack_metadata.json").read_text(encoding="utf-8"))
-            common_json = json.loads((common / "spirits.json").read_text(encoding="utf-8"))
-            common_json["padding"] = "x" * 200
-            (common / "spirits.json").write_text(json.dumps(common_json), encoding="utf-8")
-            for item in metadata["extracted_files"]:
-                if item["original_name"] == "spirits.json":
-                    item["is_compressed"] = True
-            (common / "repack_metadata.json").write_text(json.dumps(metadata), encoding="utf-8")
+            common.mkdir(parents=True)
+            target = "spirits.json"
+            (common / target).write_text(json.dumps({"padding": "x" * 200}), encoding="utf-8")
+            item = {"name": target, "original_name": target, "is_compressed": True}
+            metadata = {"extracted_files": [item]}
             pack_obb(common, metadata, obbs / "common.obb")
-            for item in metadata["extracted_files"]:
-                if item["original_name"] == "spirits.json":
-                    item["is_compressed"] = False
-            (common / "repack_metadata.json").write_text(json.dumps(metadata), encoding="utf-8")
+            item["is_compressed"] = False
+            metadata_path = common / "repack_metadata.json"
+            metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+            validation = {"source_root": sources, "target_names": (target,), "validate_structure": True}
             with self.assertRaisesRegex(ImportValidationError, "compression policy"):
-                run_import(translations, sources, obbs, root / "output")
+                _container_record("common", obbs, **validation)
 
             empty = {"extracted_files": []}
-            (common / "repack_metadata.json").write_text(json.dumps(empty), encoding="utf-8")
+            metadata_path.write_text(json.dumps(empty), encoding="utf-8")
             pack_obb(common, empty, obbs / "common.obb")
             with self.assertRaisesRegex(ImportValidationError, "target entry"):
-                run_import(translations, sources, obbs, root / "output")
+                _container_record("common", obbs, **validation)
 
     def test_story_resolver_uses_indexed_content_range_order(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             translations = root / "Localization"
             sources = root / "unpacked"
-            obbs = root / "obbs"
-            self._write_fixture_tree(translations, sources, obbs)
+            self._write_fixture_tree(translations, sources)
             source_path = sources / "s1_stub" / "Sorcery1Reference.json"
             source = json.loads(source_path.read_text(encoding="utf-8"))
             source["stitches"] = {"decoy": {"content": ["wrong"]}, **source["stitches"]}
@@ -459,8 +461,7 @@ class LocalizationImportTests(unittest.TestCase):
             root = Path(temp_dir)
             translations = root / "Localization"
             sources = root / "unpacked"
-            obbs = root / "obbs"
-            self._write_fixture_tree(translations, sources, obbs)
+            self._write_fixture_tree(translations, sources)
             stale = {"stitches": {"wrong": {"content": ["stale"]}}}
             (sources / "s1_stub" / "Sorcery1Reference.json").write_text(
                 json.dumps(stale), encoding="utf-8"
@@ -491,8 +492,7 @@ class LocalizationImportTests(unittest.TestCase):
             root = Path(temp_dir)
             translations = root / "Localization"
             sources = root / "unpacked"
-            obbs = root / "obbs"
-            self._write_fixture_tree(translations, sources, obbs)
+            self._write_fixture_tree(translations, sources)
             source_path = sources / "s2_stub" / "Sorcery2Reference.json"
             source = json.loads(source_path.read_text(encoding="utf-8"))
             source["stitches"]["outer"] = {
@@ -514,8 +514,7 @@ class LocalizationImportTests(unittest.TestCase):
             root = Path(temp_dir)
             translations = root / "Localization"
             sources = root / "unpacked"
-            obbs = root / "obbs"
-            self._write_fixture_tree(translations, sources, obbs)
+            self._write_fixture_tree(translations, sources)
             source_path = sources / "s2_stub" / "Sorcery2Reference.json"
             source = json.loads(source_path.read_text(encoding="utf-8"))
             source["stitches"]["one"] = {"stitches": {"same": {"stitches": {"left": {"content": ["left"]}}}}}
@@ -536,8 +535,7 @@ class LocalizationImportTests(unittest.TestCase):
             root = Path(temp_dir)
             translations = root / "Localization"
             sources = root / "unpacked"
-            obbs = root / "obbs"
-            self._write_fixture_tree(translations, sources, obbs)
+            self._write_fixture_tree(translations, sources)
 
             story_path = translations / "Sorcery1" / "story.json"
             story_rows = json.loads(story_path.read_text(encoding="utf-8"))
@@ -573,22 +571,17 @@ class LocalizationImportTests(unittest.TestCase):
             self.assertIn("Sorcery1/story.json::L0_0", shadowed)
 
     @staticmethod
-    def _pack_fixture_obbs(sources: Path, obbs: Path, fixture: dict) -> None:
-        obbs.mkdir()
+    def _write_source_documents(sources: Path, fixture: dict) -> None:
         for tree_name, documents in fixture.items():
             tree = sources / tree_name
-            metadata = {"extracted_files": []}
             for name, data in documents.items():
                 path = tree / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 content = data if isinstance(data, bytes) else (json.dumps(data, indent=2) + "\r\n").encode("utf-8")
                 path.write_bytes(content)
-                metadata["extracted_files"].append({"name": name, "original_name": name, "is_compressed": False})
-            (tree / "repack_metadata.json").write_text(json.dumps(metadata), encoding="utf-8")
-            pack_obb(tree, metadata, obbs / f"{tree_name}.obb", preserve_json_names=documents.keys())
 
     @staticmethod
-    def _write_fixture_tree(translations: Path, sources: Path, obbs: Path) -> None:
+    def _write_fixture_tree(translations: Path, sources: Path) -> None:
         def dump(path: Path, value) -> None:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
@@ -605,27 +598,6 @@ class LocalizationImportTests(unittest.TestCase):
         dump(sources / "common" / "spellBook.json", {"pages": [{"name": "preface", "bodyText": "intro"}, {"name": "ZAP", "description": "zap", "requirements": "focus"}]})
         dump(sources / "common" / "spirits.json", {"spirits": {"Ape": "ape"}})
         dump(sources / "s1_stub" / "inventory.json", {"categories": {"food": {"items": [{"name": "Meal", "usebutton": {"resultText": "eat"}}]}}})
-        for source_tree, name in (
-            ("s1_stub", "s1_stub.obb"),
-            ("s2_stub", "s2_stub.obb"),
-            ("s1", "s1.obb"),
-            ("common", "common.obb"),
-        ):
-            tree = sources / source_tree
-            metadata = {
-                "extracted_files": [
-                    {
-                        "name": path.relative_to(tree).as_posix(),
-                        "original_name": path.relative_to(tree).as_posix(),
-                        "is_compressed": False,
-                    }
-                    for path in tree.rglob("*")
-                    if path.is_file()
-                ]
-            }
-            (tree / "repack_metadata.json").write_text(json.dumps(metadata), encoding="utf-8")
-            (obbs / name).parent.mkdir(parents=True, exist_ok=True)
-            pack_obb(tree, metadata, obbs / name)
         dump(translations / "Sorcery1" / "story.json", [
             {"key": "L0_0", "original": "hello", "translation": "甲", "stage": 3},
             {"key": "L0_1_then_0", "original": "yes", "translation": "乙", "stage": 3},

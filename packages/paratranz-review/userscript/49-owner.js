@@ -19,7 +19,7 @@
   const trim = value => text(value).trim();
   const core = root.SorceryParaTranz?.core || require('./15-core.js');
   const { decodeHtmlEntities, sourcePointer: rowPointer } = core;
-  const { SLOT_LINE_RE, hasCjkOutsideTokens, splitAlternatives, tokenList, TEMPLATE_SUFFIX_RE } =
+  const { SLOT_LINE_RE, hasCjkOutsideTokens, splitAlternatives, tokenList, TEMPLATE_SUFFIX_RE, compactOwnerContains, compactOwnerReference } =
     root.SorceryParaTranz?.sentences || require('./30-sentences.js');
 
   function rowField(row, names) {
@@ -28,7 +28,7 @@
     return undefined;
   }
 
-  const normalizeRoute = value => core.normalizeRoute(text(value).replace(/[?#].*$/, '')).toLocaleLowerCase();
+  const normalizeRoute = core.routeKey;
   const rowLogicalFile = row => core.rowIdentity(row).route;
   const rowKey = row => core.rowIdentity(row).key;
   const rowId = row => core.rowIdentity(row).id;
@@ -38,6 +38,16 @@
   function sameRoute(left, right) {
     if (!left || !right) return true;
     return normalizeRoute(left) === normalizeRoute(right);
+  }
+
+  function sameLogicalFile(left, right) {
+    const a = core.rowIdentity(left);
+    const b = core.rowIdentity(right);
+    if (a.route && b.route) return sameRoute(a.route, b.route);
+    const fileId = row => rowField(row, ['__fileId', 'fileId', 'file_id']) ?? row?.file?.id;
+    const aId = fileId(left);
+    const bId = fileId(right);
+    return aId == null || bId == null || String(aId) === String(bId);
   }
 
   // Template-owner metadata is an explicit occurrence binding emitted by the
@@ -87,28 +97,40 @@
     });
   }
 
-  // Compact contexts name an owner by file::key. That name is safe only
-  // when it resolves to one physical template occurrence in the loaded file.
-  function qualifiedOwnedBy(row, ownerRow, universe) {
-    const route = rowLogicalFile(ownerRow);
-    if (!route || !sameRoute(route, rowLogicalFile(row))) return false;
-    const raw = typeof row?.context === 'string' ? row.context : '';
-    const owned = [...raw.matchAll(/(?:^|\n)\s*所属模板\s*[:：]\s*([^\n]*)/g)].some(match => {
+  // Older compact contexts record the owner skeleton and slot. In either
+  // format, require a single template occurrence inside the loaded file.
+  function compactOwnedBy(row, ownerRow, universe, slot) {
+    if (!sameLogicalFile(row, ownerRow)) return false;
+    const raw = typeof row?.context === 'string' ? row.context : row?.__ptContext?.raw || '';
+    const labels = [...raw.matchAll(/(?:^|\n)\s*所属模板\s*[:：]\s*([^\n]*)/g)];
+    if (!labels.length) return false;
+    const tokens = [...new Set([...raw.matchAll(/(?:^|\n)\s*所属槽位\s*[:：]\s*([^\n]*)/g)]
+      .flatMap(match => tokenList(match[1])))];
+    if (slot && tokens.length && !tokens.includes(slotToken(slot))) return false;
+    const matches = (candidate, match) => {
       const reference = trim(match[1]);
-      const separator = reference.lastIndexOf('::');
-      const referenceRoute = normalizeRoute(reference.slice(0, separator));
-      const uploadedRoute = normalizeRoute(route);
+      const parsed = compactOwnerReference(reference);
+      if (!parsed) {
+        const source = rowOriginal(candidate);
+        return reference === rowKey(candidate) || (trim(decodeHtmlEntities(reference)) === source
+          && tokens.some(token => tokenList(source).includes(token))
+          && compactOwnerContains(candidate, row));
+      }
+      const referenceRoute = parsed.route;
+      const uploadedRoute = normalizeRoute(rowLogicalFile(candidate) || rowLogicalFile(row));
       // ParaTranz may prepend an upload folder such as 模版句/; the full
       // exporter-relative route must still match, never just its basename.
-      return separator > 0 && referenceRoute && (uploadedRoute === referenceRoute
+      return referenceRoute && (!uploadedRoute || uploadedRoute === referenceRoute
         || uploadedRoute.endsWith(`/${referenceRoute}`))
-        && reference.slice(separator + 2) === rowKey(ownerRow);
+        && parsed.key === rowKey(candidate)
+        && (parsed.original === null || parsed.original === trim(decodeHtmlEntities(rowOriginal(candidate))));
+    };
+    const possible = labels.filter(label => matches(ownerRow, label));
+    return possible.some(label => {
+      const owners = universe.filter(candidate => isTemplateRow(candidate)
+        && sameLogicalFile(row, candidate) && matches(candidate, label));
+      return owners.length === 1 && sameRow(owners[0], ownerRow, universe);
     });
-    if (!owned) return false;
-    const owners = (Array.isArray(universe) ? universe : []).filter(candidate =>
-      isTemplateRow(candidate) && rowKey(candidate) === rowKey(ownerRow)
-      && sameRoute(rowLogicalFile(candidate), route));
-    return owners.length === 1 && sameRow(owners[0], ownerRow, universe);
   }
 
   // Older exports have a slot label instead of Template owners. Admit that
@@ -135,7 +157,7 @@
     }
     const targetExpression = trim(slot.targetExpression);
     const declarations = universe.filter(candidate => {
-      if (!isTemplateRow(candidate) || !sameRoute(rowLogicalFile(candidate), rowLogicalFile(ownerRow))
+      if (!isTemplateRow(candidate) || !sameLogicalFile(candidate, ownerRow)
           || !tokenList(rowOriginal(candidate)).includes(token)) return false;
       const context = candidate.context && typeof candidate.context === 'object' ? candidate.context : candidate.__ptContext;
       if (Array.isArray(context?.slots) && context.slots.some(item => slotToken(item) === token
@@ -156,11 +178,9 @@
     if (!Array.isArray(rows)) return 0;
     const key = rowKey(row);
     if (!key) return 0;
-    const route = normalizeRoute(rowLogicalFile(row));
     return rows.filter(candidate => {
       if (!candidate || rowKey(candidate) !== key) return false;
-      const candidateRoute = normalizeRoute(rowLogicalFile(candidate));
-      return !route || !candidateRoute || route === candidateRoute;
+      return sameLogicalFile(row, candidate);
     }).length;
   }
 
@@ -495,14 +515,15 @@
       const pointer = rowPointer(row);
       return Boolean(pointer && (pointer === slotPointer || pointer.startsWith(`${slotPointer}/`)));
     };
-    const routeMatches = row => sameRoute(rowLogicalFile(ownerRow), rowLogicalFile(row));
+    const routeMatches = row => sameLogicalFile(ownerRow, row);
+    const compactProof = row => compactOwnedBy(row, ownerRow, universe, slot);
     const foreignExplicit = explicit.filter(row => {
       if (!row || isTemplateRow(row) || sameRow(row, ownerRow, universe)) return true;
       // Canonical exports may place the exact leaf under a route-less key
       // while its body owner carries the file prefix. Preserve that explicit
       // binding only when Template owners metadata proves this owner.
       if (ownerPrefix && !keyUnder(ownerRow, row) && !explicitlyOwnedBy(row, ownerRow)
-          && !qualifiedOwnedBy(row, ownerRow, universe)
+          && !compactProof(row)
           && !legacySlotOwnedBy(row, ownerRow, slot, universe)) return true;
       // An explicit parent binding can legitimately sit under the same key
       // prefix as its child body. The binding's exact row reference preserves
@@ -521,8 +542,8 @@
     let candidates = explicitMode ? explicit.slice() : universe.filter(row => {
       const identity = rowIdentity(row) || rowKey(row);
       if (!identity || claimed.has(identity) || childIds.has(identity) || sameRow(row, ownerRow, universe)) return false;
-      if (isTemplateRow(row) || !ownerPrefix || !keyUnder(ownerRow, row)) return false;
-      if (childOwns(row) || !routeMatches(row) || !pointerMatches(row)) return false;
+      if (isTemplateRow(row) || !routeMatches(row) || !pointerMatches(row)) return false;
+      if (childOwns(row) || (!keyUnder(ownerRow, row) && !compactProof(row))) return false;
       return Boolean(sourceValue(row));
     });
 
@@ -738,6 +759,7 @@
     sameRow,
     normalizeRoute,
     sameRoute,
+    sameLogicalFile,
     templateBase,
     isTemplateRow,
     potentialUnmarkedRoot,
@@ -749,7 +771,7 @@
     buildOwnerTree,
     descendants,
     assignLeafRows,
-    qualifiedOwnedBy,
+    compactOwnedBy,
     assignImmediateLeafRows,
     assignOwnerTreeLeaves,
   };

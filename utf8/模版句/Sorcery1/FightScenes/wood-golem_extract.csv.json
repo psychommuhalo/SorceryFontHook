@@ -2700,5 +2700,641 @@
     "translation": "⟦AliannaLaughsYouWill:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦AliannaLaughsYouWill:01⟧ = {Alianna laughs. 'You will have to do more than that to stop my beauty.'|The witch has moved back into her kitchen, and is sharpening a meat-cleaver.|[The monster] is defaced but unharmed.|Can anything stop this creature?|∅}"
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.monsterLines.defend.0.0.0.sequence.2.1",
+    "original": " is defaced but unharmed.",
+    "translation": "表面受损，但未受重伤。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.0",
+    "original": "You have left an axe-stroke in ",
+    "translation": "你在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.1.2",
+    "original": " side.",
+    "translation": "的侧面留下了一道斧凿般的伤口。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.2.0",
+    "original": "Your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.2.4",
+    "original": " deep into ",
+    "translation": "了那块",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.sequence.2.6",
+    "original": " wood.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.0",
+    "original": "You have escaped ",
+    "translation": "你逃过一劫",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.defend.0.0.0.sequence.2.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.dodge.0.0.4",
+    "original": " the ",
+    "translation": "那一阵",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.dodge.0.0.6",
+    "original": " of pain.",
+    "translation": "痛楚。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.dodge.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.dodge.1.0.2",
+    "original": " from the ",
+    "translation": "，全拜那记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.dodge.1.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.strong.0.0.0",
+    "original": "You are ",
+    "translation": "一",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.strong.0.0.2",
+    "original": " the ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.strong.0.0.4",
+    "original": ".",
+    "translation": "处。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.strong.1.0.0",
+    "original": "Blood ",
+    "translation": "鲜血",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.strong.1.0.2",
+    "original": " from ",
+    "translation": "——自",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.strong.1.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.weak.0.0.0",
+    "original": "You are ",
+    "translation": "你被",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.weak.0.0.10",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.weak.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.weak.1.0.10",
+    "original": ".",
+    "translation": "之时。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.weak.1.0.2",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.weak.1.0.4",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.damageCaused.plays.playerLines.weak.1.0.8",
+    "original": " as you ",
+    "translation": "，这一切就发生在你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.formatStrings.0.0.0.0.else.0",
+    "original": "Then the ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.formatStrings.0.0.0.0.else.2",
+    "original": " is on you",
+    "translation": "随即扑到了你眼前",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.formatStrings.0.0.0.0.then.0",
+    "original": "The demon ",
+    "translation": "那恶魔",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.formatStrings.0.0.0.0.then.2",
+    "original": " you, ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.formatStrings.0.0.0.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.formatStrings.0.1.0.0",
+    "original": "Then ",
+    "translation": "随后，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.formatStrings.0.1.0.2",
+    "original": " is ",
+    "translation": "发出一阵",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.formatStrings.0.1.0.4",
+    "original": ", as ",
+    "translation": "，眼见着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.formatStrings.0.1.0.6",
+    "original": " reaches you. ",
+    "translation": "已冲杀至你身前。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.formatStrings.0.2.0.3",
+    "original": " around a ",
+    "translation": "，绕过了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.formatStrings.0.2.0.5",
+    "original": ", and is on you. ",
+    "translation": "，随即扑到了你眼前。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.formatStrings.1.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.formatStrings.1.1.0.1",
+    "original": " lashes at you. ",
+    "translation": "猛地抽向你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3",
+    "original": " is ",
+    "translation": "拥有",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3",
+    "original": " as it ",
+    "translation": "，同时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5",
+    "original": "!",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1",
+    "original": ", and you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.plays.playerLines.strong.0.0.0",
+    "original": "With your ",
+    "translation": "由于你将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.plays.playerLines.strong.0.0.4",
+    "original": ", you are ",
+    "translation": "，此时的你已",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.plays.playerLines.strong.0.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.plays.playerLines.weak.0.0.1",
+    "original": ", you are ",
+    "translation": "，你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.plays.playerLines.weak.0.0.11",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.plays.playerLines.weak.0.0.13",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monsterLeads.plays.playerLines.weak.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monstersPlan.plays.monsterLines.strong.0.0.10.cycle.3.0",
+    "original": "as you ",
+    "translation": "，而且这变化就在你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monstersPlan.plays.monsterLines.strong.0.0.11",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monstersPlan.plays.monsterLines.weak.0.0.11",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7",
+    "original": " its ",
+    "translation": "它的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "The Golem lumbers towards you, ",
+    "translation": "木魔像拖着沉重的步伐向你逼近，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.opening.formatStrings.0.0.0.2",
+    "original": ". Behind, Alianna cackles with monstrous glee.  ",
+    "translation": "。身后，阿莲娜发出令人毛骨悚然的怪笑。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.opening.plays.monsterLines.defend.0.0.0",
+    "original": "It ",
+    "translation": "它",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.opening.plays.monsterLines.defend.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You drop back, raising your sword ",
+    "translation": "你向后退去，举起长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.formatStrings.0.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.formatStrings.0.1.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You stay ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.formatStrings.2.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.plays.monsterLines.defend.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.plays.monsterLines.defend.1.0.3",
+    "original": " down opposite you, ",
+    "translation": "在你对面",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.plays.monsterLines.defend.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3",
+    "original": " at you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.1",
+    "original": " dashes forward in a sudden blaze of wood, pushing aside chairs as it goes. ",
+    "translation": "化作一团狂暴的木影猛冲上前，沿途撞开了几把椅子。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.3",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.7",
+    "original": ", but you ",
+    "translation": "，但你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.plays.monsterLines.weak.0.0.3",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.plays.monsterLines.weak.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.then.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerDefends.plays.monsterLines.weak.0.0.8.then.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1.2",
+    "original": " your ",
+    "translation": "于",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.formatStrings.0.0.0.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.formatStrings.1.0.0.2.then.0",
+    "original": " on the ",
+    "translation": "，攻势直指那个",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.formatStrings.1.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.formatStrings.2.0.0.0",
+    "original": "Your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.formatStrings.2.0.0.12",
+    "original": " side. ",
+    "translation": "的侧身。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.formatStrings.2.0.0.8",
+    "original": " the ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": ", as ",
+    "translation": "，只见",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.plays.monsterLines.defend.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": "The ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.plays.monsterLines.strong.0.0.2",
+    "original": " is ",
+    "translation": "此时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.plays.monsterLines.strong.0.0.4",
+    "original": ", as it ",
+    "translation": "，正当它",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.plays.monsterLines.strong.0.0.6",
+    "original": " its ",
+    "translation": "它的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.plays.monsterLines.strong.0.0.8",
+    "original": " for you. ",
+    "translation": "袭向你之际。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": "As ",
+    "translation": "趁",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wood-golem.situationContent.playerLeads.plays.monsterLines.weak.0.0.4",
+    "original": ", your blade ",
+    "translation": "之际，你的利刃",
+    "stage": 3
   }
 ]

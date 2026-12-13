@@ -2770,5 +2770,911 @@
     "translation": "⟦AndHeHitsHimself:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦AndHeHitsHimself:01⟧ = {, and he hits himself in the chin with it|∅}"
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.3",
+    "original": " the blow, mostly ",
+    "translation": "了这一击，多半是",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.3",
+    "original": " the ",
+    "translation": "这",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.defend.1.0.7",
+    "original": " his shield.",
+    "translation": "他的盾牌上。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0",
+    "original": "You catch ",
+    "translation": "你一招得手，在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2",
+    "original": " a ",
+    "translation": "身上留下了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.dodge.0.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.3",
+    "original": " at ",
+    "translation": "，面对",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.strong.1.0.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.0",
+    "original": "Blood ",
+    "translation": "鲜血",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.0",
+    "original": "You knock him ",
+    "translation": "你将他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.monsterLines.weak.1.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.5",
+    "original": " you in the ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.4",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.strong.0.0.6",
+    "original": " the ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.0.0.0",
+    "original": "The impact is enough to send you ",
+    "translation": "这一击足以令你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.1.0.0",
+    "original": "You fall back against the ",
+    "translation": "你向后倒在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.1.0.2",
+    "original": ".",
+    "translation": "上。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.2.0.0",
+    "original": "You can feel blood ",
+    "translation": "你能感觉到鲜血",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.2.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.3.0.0",
+    "original": "You are beginning to ",
+    "translation": "你开始",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.damageCaused.plays.playerLines.weak.3.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.formatStrings.0.0.0.0",
+    "original": "Then he catches you off-guard",
+    "translation": "随即他令你猝不及防",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.formatStrings.0.0.0.1.then.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.formatStrings.0.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.formatStrings.0.1.0.1",
+    "original": " is fighting for his life, but fighting hard. ",
+    "translation": "虽是垂死挣扎，却拼尽了全力。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.formatStrings.1.0.0.1",
+    "original": " keeps on hammering you. ",
+    "translation": "持续不断地猛攻。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.formatStrings.1.1.0.1",
+    "original": " doesn't let up. ",
+    "translation": "毫不松懈。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3",
+    "original": " quickly. ",
+    "translation": "，其势迅如疾雷。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1",
+    "original": " own ",
+    "translation": "的这记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3",
+    "original": " is ",
+    "translation": "虽",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5",
+    "original": ", but ",
+    "translation": "，却",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3",
+    "original": " in reply and ",
+    "translation": "作为回应，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5",
+    "original": " for your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.0.0.7",
+    "original": "! ",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.strong.2.0.3",
+    "original": " into the air and down onto you.",
+    "translation": "入空中，朝你泰山压顶般扑来。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3",
+    "original": " out ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.1.0.1",
+    "original": " fights ",
+    "translation": "打得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3",
+    "original": ", like a ",
+    "translation": "，宛如一头",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.2.0.3",
+    "original": " his weapon like a ",
+    "translation": "他的武器，架势活像",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.monsterLines.weak.2.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You try a ",
+    "translation": "你尝试发起一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4",
+    "original": ", ",
+    "translation": "，同时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0",
+    "original": "You stab ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.2",
+    "original": ", then ",
+    "translation": "刺出一剑，随即",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.6",
+    "original": " back ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.0.0",
+    "original": "close",
+    "translation": "贴近身侧",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.dodge.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.0",
+    "original": ", as you ",
+    "translation": "，就在你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.2",
+    "original": " to ",
+    "translation": "，准备",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.strong.0.0.6",
+    "original": ".",
+    "translation": "之际。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.0",
+    "original": ", as you ",
+    "translation": "，你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.2",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.6",
+    "original": ", leaving yourself ",
+    "translation": "，这也使你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monsterLeads.plays.playerLines.weak.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1",
+    "original": " shield ",
+    "translation": "的盾牌",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3",
+    "original": " his shield. ",
+    "translation": "他的盾牌。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1",
+    "original": " shifts ",
+    "translation": "调整了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3",
+    "original": " on his ",
+    "translation": "，以此握稳他那柄",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5",
+    "original": " sword",
+    "translation": "长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.6.then.0",
+    "original": ", almost ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.monstersPlan.plays.monsterLines.weak.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.opening.formatStrings.0.0.0.1",
+    "original": " stamps forward! ",
+    "translation": "跺着脚向前逼近！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.defend.0.0.0",
+    "original": "Then, an arm's-length away, ",
+    "translation": "随后，在一臂之距外，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.defend.0.0.2",
+    "original": " drops down into a crouch behind his thick little shield.",
+    "translation": "伏低身子，躲在他那厚实的小盾牌后面。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.strong.0.0.0",
+    "original": "Finding you has sent him into a rage! ",
+    "translation": "发现了你让那怪物勃然大怒！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.strong.0.0.2",
+    "original": " starts to scream wildly as he hurtles forward",
+    "translation": "开始疯狂尖叫，向你猛冲过来",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.strong.0.0.4",
+    "original": "!",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.weak.0.0.1",
+    "original": " screams, sending himself into a fit. He comes at you, slashing wildly",
+    "translation": "尖叫着，陷入了癫狂。他朝你扑来，疯狂乱砍",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.opening.plays.monsterLines.weak.0.0.3",
+    "original": "!",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.opening.plays.playerLines.defend.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.opening.plays.playerLines.defend.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.opening.plays.playerLines.strong.0.0.0",
+    "original": "You raise your own sword ready to meet him with a brutal attack ",
+    "translation": "你举起长剑，准备以猛烈的攻势迎击他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": " into a ",
+    "translation": "进入",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.0.0.5",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.1.0.0",
+    "original": "You drop back",
+    "translation": "你向后退去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.0.1.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": " your ",
+    "translation": "手中的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.1.0.0.6",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You watch him ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.formatStrings.2.0.0.2",
+    "original": ". ",
+    "translation": "盯着他。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.5",
+    "original": " you, ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.cycle.1.0",
+    "original": "stamping ",
+    "translation": "不断重重跺脚",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.6.cycle.1.2",
+    "original": " at the ground",
+    "translation": "着脚下的地面",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.1.0.3",
+    "original": " behind his ",
+    "translation": "在他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.defend.1.0.5",
+    "original": ".",
+    "translation": "之后。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2",
+    "original": " makes a light attack. You knock it away.",
+    "translation": "发起试探性攻击。你将其击退。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.dodge.1.0.0",
+    "original": ", and knock ",
+    "translation": "，并",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.dodge.1.0.4",
+    "original": " light attack.",
+    "translation": "那记轻攻。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.1",
+    "original": " tries to ",
+    "translation": "试图",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.2",
+    "original": " comes at you ",
+    "translation": "猛然袭向你，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.4",
+    "original": ". You ",
+    "translation": "。你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.strong.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.weak.0.0.2",
+    "original": " swings with great force. You parry in a flash of sparks!",
+    "translation": "大力挥砍。你举剑格挡，霎时间火星四溅！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.weak.1.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerDefends.plays.monsterLines.weak.1.0.2",
+    "original": " tries to run you through. You turn his blow aside.",
+    "translation": "试图刺穿你。你将那一击格挡开。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.0.0.1",
+    "original": " you seize the moment to strike. ",
+    "translation": "你抓住时机发动攻击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.3.cycle.1.0",
+    "original": "a moment when ",
+    "translation": "一个瞬间",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.3.cycle.2.0",
+    "original": "a vulnerability in his ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.3.cycle.2.2",
+    "original": " side",
+    "translation": "的一处破绽",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.4",
+    "original": " and ",
+    "translation": "，随即",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.0.1.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You keep up the pressure. ",
+    "translation": "你攻势不减。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.1.1.0.0",
+    "original": "You batter at his blade. ",
+    "translation": "你不断重击他的剑锋。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.1.2.0.0",
+    "original": "You are easily the better swordsman. ",
+    "translation": "你的剑术显然更胜一筹。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.formatStrings.1.3.0.0",
+    "original": "The fight must be yours. ",
+    "translation": "胜利非你莫属。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": "He raises his shield quickly to defend himself",
+    "translation": "他急忙举起盾牌护身",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.defend.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.defend.1.0.0",
+    "original": "He grunts as he brings up his sword",
+    "translation": "他哼了一声，举起长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.defend.1.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": "His own ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.monsterLines.strong.0.0.2",
+    "original": " is knocked away.",
+    "translation": "被震开了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.1",
+    "original": " cut him as he ",
+    "translation": "趁他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "之际，一剑砍在他身上。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": ", and ",
+    "translation": "，随即凭借",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.0.0.2",
+    "original": " with ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.0",
+    "original": ", and ",
+    "translation": "，随即",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.2",
+    "original": " back and bring your ",
+    "translation": "蓄力，抡起手中的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.6",
+    "original": " his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.strong.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.0.0.1",
+    "original": " you lash out with your blade.",
+    "translation": "你挥剑猛攻。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.1.0.0",
+    "original": "You thrust",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.1.0.2",
+    "original": ".",
+    "translation": "狠狠突刺。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.2.0.0",
+    "original": "You ",
+    "translation": "你用利刃",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.troll-guard.situationContent.playerLeads.plays.playerLines.weak.2.0.2",
+    "original": " him with your blade.",
+    "translation": "了他。",
+    "stage": 3
   }
 ]

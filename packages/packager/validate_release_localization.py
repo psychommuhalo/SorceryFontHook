@@ -6,7 +6,7 @@ import argparse
 import json
 import sys
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -16,6 +16,10 @@ from packages.packager.review_only import (
     validate_review_only_count,
     validate_review_only_entry,
 )
+from packages.packager.release_inputs import TEMPLATE_DIRECTORY, load_release_inputs
+
+if TYPE_CHECKING:
+    from packages.packager.core import TranslationSnapshot
 
 
 _CATEGORIES = (
@@ -88,7 +92,9 @@ def _registry_identity(entry: object, category: str) -> tuple[str, str, str]:
         raise ValidationError(f"registry {category} entry has invalid exact identity: {exc}") from exc
 
 
-def validate_release_localization(localization_root: Path, registry_path: Path) -> None:
+def validate_release_localization(
+    localization_root: Path, registry_path: Path,
+) -> TranslationSnapshot | None:
     registry = _read_json(registry_path, "registry JSON")
     if not isinstance(registry, dict):
         raise ValidationError("registry root must be an object")
@@ -101,41 +107,38 @@ def validate_release_localization(localization_root: Path, registry_path: Path) 
         raise ValidationError("registry translation_paths contains duplicate or case-colliding routes")
 
     root = localization_root.resolve(strict=True)
-    layered = None
-    if (root / '模版句').is_dir():
-        from packages.packager.release_inputs import load_release_inputs
+    snapshot = None
+    if (root / TEMPLATE_DIRECTORY).is_dir():
         try:
-            layered = load_release_inputs(root).effective
+            snapshot = load_release_inputs(root, registry=registry).templates
         except ValueError as exc:
             raise ValidationError(str(exc)) from exc
-    actual_routes = layered.relative_paths if layered else tuple(
+    actual_routes = snapshot.relative_paths if snapshot is not None else tuple(
         sorted(path.relative_to(root).as_posix() for path in root.rglob("*.json")))
     actual_routes = tuple(route for route in actual_routes if route != "common/native_ui.json")
     if actual_routes != tuple(sorted(routes)):
         raise ValidationError("final Localization JSON route set differs from registry")
 
     row_identities: set[tuple[str, str, str]] = set()
-    layered_documents = {route: [] for route in routes}
-    if layered:
-        for row in layered.rows:
-            if row.relative_path in layered_documents:
-                layered_documents[row.relative_path].append(dict(key=row.key, original=row.original))
-    for relative in routes:
-        document = layered_documents[relative] if layered else _read_json(
-            root.joinpath(*PurePosixPath(relative).parts), "translation JSON")
-        if not isinstance(document, list):
-            raise ValidationError(f"translation root must be an array: {relative}")
-        for index, row in enumerate(document):
-            if not isinstance(row, dict):
-                raise ValidationError(f"translation row must be an object: {relative}[{index}]")
-            key = row.get("key")
-            original = row.get("original")
-            if not isinstance(key, str) or not isinstance(original, str):
-                raise ValidationError(f"translation row exact identity is invalid: {relative}[{index}]")
-            identity = (relative, key, original)
-            if identity in row_identities:
-                raise ValidationError(f"duplicate translation exact identity: {relative}::{key}")
-            row_identities.add(identity)
+    if snapshot is not None:
+        row_identities.update(row.exact_identity for row in snapshot.rows
+                              if row.relative_path != "common/native_ui.json")
+    else:
+        for relative in routes:
+            document = _read_json(root.joinpath(*PurePosixPath(relative).parts), "translation JSON")
+            if not isinstance(document, list):
+                raise ValidationError(f"translation root must be an array: {relative}")
+            for index, row in enumerate(document):
+                if not isinstance(row, dict):
+                    raise ValidationError(f"translation row must be an object: {relative}[{index}]")
+                key = row.get("key")
+                original = row.get("original")
+                if not isinstance(key, str) or not isinstance(original, str):
+                    raise ValidationError(f"translation row exact identity is invalid: {relative}[{index}]")
+                identity = (relative, key, original)
+                if identity in row_identities:
+                    raise ValidationError(f"duplicate translation exact identity: {relative}::{key}")
+                row_identities.add(identity)
 
     review_only_entries_for_count = registry.get("review_only_entries", [])
     classified: dict[tuple[str, str, str], str] = {}
@@ -166,6 +169,7 @@ def validate_release_localization(localization_root: Path, registry_path: Path) 
         raise ValidationError(
             f"final Localization and registry exact triple closure differs: missing={missing} extra={extra}"
         )
+    return snapshot
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)

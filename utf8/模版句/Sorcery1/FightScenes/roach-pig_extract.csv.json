@@ -1909,5 +1909,641 @@
     "translation": "⟦ButItIsBuilt:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦ButItIsBuilt:01⟧ = {- but it is built to survive the impact of collapsing trees: it feels nothing from your blow|but shows no injury}"
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.2.0",
+    "original": "through ",
+    "translation": "浸透了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.2.2",
+    "original": " fur",
+    "translation": "的毛皮",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0",
+    "original": "The ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2",
+    "original": " soaks up ",
+    "translation": "吸饱了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.dodge.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.strong.0.0.7",
+    "original": " blood.",
+    "translation": "鲜血。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.3",
+    "original": " as you ",
+    "translation": "，因为你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.0.0.5",
+    "original": " it.",
+    "translation": "它。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.monsterLines.weak.1.0.1",
+    "original": " wheezes and huffs.",
+    "translation": "呼哧带喘，呼吸粗重。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你痛得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.dodge.0.0.2",
+    "original": " with pain.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.0.0.0",
+    "original": "You have been ",
+    "translation": "你被",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.0",
+    "original": "Blood ",
+    "translation": "鲜血",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.2",
+    "original": " from your ",
+    "translation": "自你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.weak.0.0.0",
+    "original": "You fall",
+    "translation": "你倒了下去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.damageCaused.plays.playerLines.weak.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.formatStrings.0.0.0.0",
+    "original": "Then ",
+    "translation": "随即",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.formatStrings.0.0.0.2",
+    "original": " charges! ",
+    "translation": "发起了冲锋！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.formatStrings.1.0.0.1",
+    "original": " swings it head violently. ",
+    "translation": "猛烈地甩动着脑袋。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.formatStrings.1.1.0.1",
+    "original": " keeps on at you. ",
+    "translation": "紧咬着你不放。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1",
+    "original": " hooves batter at your ",
+    "translation": "蹄子重踏着你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.0.0.9",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1",
+    "original": " drops its head low.",
+    "translation": "低垂下头颅。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.1",
+    "original": " lowers its jaw ",
+    "translation": "压低嘴颚",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1",
+    "original": " begins to paw the ground restlessly.",
+    "translation": "开始焦躁不安地刨地。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1",
+    "original": " braces its back legs.",
+    "translation": "绷紧后腿蓄力。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.monstersPlan.plays.monsterLines.weak.1.0.1",
+    "original": " adopts a thick, heavy stance.",
+    "translation": "摆出沉重敦实的架势。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "The pig ",
+    "translation": "甲壳猪",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.2",
+    "original": " its teeth, ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.formatStrings.0.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.defend.0.0.0",
+    "original": "The pig drops into a defensive crouch under its hardy shell. ",
+    "translation": "甲壳猪蹲伏身子，缩在坚固的甲壳下防御。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.defend.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.monsterLines.strong.0.0.0",
+    "original": "The pig charges forward, tusks levelled for your heart! ",
+    "translation": "甲壳猪猛冲向前，獠牙直指你的心脏！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.playerLines.dodge.0.0.0",
+    "original": "You try to push it away with the ",
+    "translation": "你试图用",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.playerLines.dodge.0.0.2",
+    "original": " edge of your blade.",
+    "translation": "剑刃将其逼退。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.playerLines.strong.0.0.0",
+    "original": "But you do no such thing. You swing your ",
+    "translation": "但你没有死。你将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.playerLines.strong.0.0.2",
+    "original": " sword like an axe.",
+    "translation": "长剑如斧头般挥下。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.playerLines.weak.0.0.0",
+    "original": "But that would be foolish. You stab ",
+    "translation": "但那样做太蠢了。你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.opening.plays.playerLines.weak.0.0.2",
+    "original": " for its throat.",
+    "translation": "直刺它的咽喉。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You drop your guard down low. ",
+    "translation": "你放低防御架势。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You keep your sword raised",
+    "translation": "你高举长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "Your heart is ",
+    "translation": "你的心脏",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.formatStrings.2.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1",
+    "original": " swings its head, slashing its tusks.",
+    "translation": "猛甩脑袋，用獠牙横扫。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.dodge.1.0.1",
+    "original": " stays low, stabbing with its tusks.",
+    "translation": "保持低身位，用獠牙突刺。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.strong.0.0.1",
+    "original": " charges you growling and huffing.",
+    "translation": "咆哮着喘着粗气向你冲来。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.strong.1.0.1",
+    "original": " tries to dig its tusks into your side.",
+    "translation": "试图将獠牙刺入你的侧腹。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.strong.2.0.1",
+    "original": " buffets against your sword.",
+    "translation": "猛烈撞击你的剑。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.weak.0.0.1",
+    "original": " flails at you with its hooves.",
+    "translation": "用蹄子胡乱蹬向你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.weak.1.0.1",
+    "original": " knocks you backwards into a tree.",
+    "translation": "将你向后撞飞，撞到一棵树上。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerDefends.plays.monsterLines.weak.2.0.1",
+    "original": " kicks and jabs at you with its shell.",
+    "translation": "一边猛踢，一边用甲壳顶撞你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.0.0.0.0",
+    "original": "Readying your ",
+    "translation": "你架起那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.0.0.0.2",
+    "original": " sword, you attack. ",
+    "translation": "长剑，发动了攻击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0.0",
+    "original": "batter ",
+    "translation": "将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0.2",
+    "original": " back",
+    "translation": "击退",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.0",
+    "original": "drive towards ",
+    "translation": "再次向",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.2",
+    "original": " once more",
+    "translation": "逼近",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.1.0.0",
+    "original": "You ",
+    "translation": "你再次",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.1.0.4",
+    "original": " again. ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.2",
+    "original": " another",
+    "translation": "另一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.formatStrings.1.2.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": "But ",
+    "translation": "但是，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.10",
+    "original": ".",
+    "translation": "挡在外面。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.defend.0.0.6",
+    "original": " its ",
+    "translation": "，被它那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0",
+    "original": ", as ",
+    "translation": "，正当",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2",
+    "original": " tries to ",
+    "translation": "试图",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "之时。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.1.0.0",
+    "original": ", as ",
+    "translation": "，正当",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.dodge.1.0.2",
+    "original": " turns to knock you aside.",
+    "translation": "转身试图将你撞开之时。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": ", as ",
+    "translation": "，正当",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.10",
+    "original": " itself ",
+    "translation": "将自己",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.12",
+    "original": " onto your ",
+    "translation": "撞进了你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.14",
+    "original": "!",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.4",
+    "original": " you, ",
+    "translation": "你，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.strong.0.0.6",
+    "original": ". The ",
+    "translation": "之际。这头",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": ", as ",
+    "translation": "，此时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.4",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.0",
+    "original": "Your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.4",
+    "original": " between its ",
+    "translation": "了它的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.monsterLines.weak.1.0.6",
+    "original": ".",
+    "translation": "之间。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.dodge.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.2",
+    "original": " forward, ",
+    "translation": "，手中",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.0.0.4",
+    "original": " sword ",
+    "translation": "长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.1",
+    "original": ", you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.1",
+    "original": " your strength",
+    "translation": "力量",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.strong.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.weak.0.0.0",
+    "original": ", cutting ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.weak.0.0.2",
+    "original": " down.",
+    "translation": "劈砍而下。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.weak.1.0.0",
+    "original": ", slicing ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.weak.1.0.2",
+    "original": " into ",
+    "translation": "切入",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.roach-pig.situationContent.playerLeads.plays.playerLines.weak.1.0.4",
+    "original": " hide.",
+    "translation": "皮层。",
+    "stage": 3
   }
 ]

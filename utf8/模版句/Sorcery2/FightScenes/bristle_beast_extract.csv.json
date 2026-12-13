@@ -3421,5 +3421,1061 @@
     "translation": "⟦AsIfToRoot:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦AsIfToRoot:01⟧ = {as if to root in the dust|∅}"
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.0.0",
+    "original": "onto the ",
+    "translation": "，洒在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.1.0",
+    "original": "between the ",
+    "translation": "，淌入",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.2.0",
+    "original": "through ",
+    "translation": "，染透了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.4.cycle.2.2",
+    "original": " fur",
+    "translation": "的皮毛",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0",
+    "original": "The ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3.cycle.1.0",
+    "original": "is wet with ",
+    "translation": "湿漉漉的，沾满了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.dodge.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.strong.0.0.7",
+    "original": " blood. ",
+    "translation": "鲜血。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.weak.0.0.3",
+    "original": " as you ",
+    "translation": "，只因你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.weak.0.0.5",
+    "original": " it.",
+    "translation": "它。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.monsterLines.weak.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "剧烈的疼痛让你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.dodge.0.0.2",
+    "original": " with pain. ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.0.0.0",
+    "original": "You have been ",
+    "translation": "你被",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.0.0.1.cycle.2.0",
+    "original": "knocked ",
+    "translation": "猛力击倒",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.1.0.0",
+    "original": "Blood ",
+    "translation": "鲜血",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.1.0.2",
+    "original": " from your ",
+    "translation": "，染红了你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.weak.0.0.0",
+    "original": "You fall",
+    "translation": "你摔倒在地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0.0",
+    "original": ", catching a ",
+    "translation": "，后脑勺重重磕在了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.weak.0.0.1.cycle.0.2",
+    "original": " on the back of your head",
+    "translation": "上",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.damageCaused.plays.playerLines.weak.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.0.0.0.6",
+    "original": "! ",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.1.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.formatStrings.1.1.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0",
+    "original": ", but it ",
+    "translation": "，但它",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2",
+    "original": " you ",
+    "translation": "将你击向",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0",
+    "original": ", but it turns, catching you with the the ",
+    "translation": "，但它一个转身，用",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0",
+    "original": ", but its ",
+    "translation": "，但它的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4",
+    "original": " your skin and bury themselves deep.",
+    "translation": "你的皮肤，深深扎进血肉之中。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.0.0",
+    "original": "But you ",
+    "translation": "可是你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0.cycle.0.2",
+    "original": ", and its",
+    "translation": "，随即它的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1",
+    "original": " claws batter at your ",
+    "translation": "利爪狠狠拍打在你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3",
+    "original": ".",
+    "translation": "上。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0",
+    "original": ", but you ",
+    "translation": "，但你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2",
+    "original": ", and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6",
+    "original": " are ",
+    "translation": "已经",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7.cycle.0.1",
+    "original": " in",
+    "translation": "刺入",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You try to ",
+    "translation": "你尝试向前",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.1.0.2",
+    "original": " a ",
+    "translation": "一次",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.0.0.2",
+    "original": " for a ",
+    "translation": "，准备蓄力给出",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.1.0.0",
+    "original": "You are ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.1.0.2",
+    "original": ", sword ",
+    "translation": "，手中的长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.0.0.2",
+    "original": " with your ",
+    "translation": "你那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.1.0.0",
+    "original": "You try to ",
+    "translation": "你试图",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.1.0.2",
+    "original": " at its ",
+    "translation": "它的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monsterLeads.plays.playerLines.weak.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.0.0.9",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.sequence.3.0",
+    "original": "is ",
+    "translation": "身躯",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.1.0.2.sequence.3.2",
+    "original": " low",
+    "translation": "，保持低位",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3",
+    "original": " its head ",
+    "translation": "了它的头颅，伏得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.3",
+    "original": " its jaw ",
+    "translation": "了下颚",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.3",
+    "original": " its ",
+    "translation": "它那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.5",
+    "original": " tongue around its ",
+    "translation": "舌头，舔舐着它的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.6.cycle.2.1",
+    "original": " mouth",
+    "translation": "嘴部",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.dodge.2.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3",
+    "original": " the ",
+    "translation": "着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3",
+    "original": " its ",
+    "translation": "它的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5",
+    "original": " legs.",
+    "translation": "腿。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.1.0.3",
+    "original": " a ",
+    "translation": "一种",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.monstersPlan.plays.monsterLines.weak.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "The Bristle Beast bares its teeth, and the spines on its back spike up. ",
+    "translation": "钢鬃兽呲起獠牙，背上的尖刺根根倒竖。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.defend.0.0.0",
+    "original": "The Beast drops into a defensive crouch. ",
+    "translation": "野兽伏下身子，摆出防御姿态。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.defend.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.dodge.0.0.0",
+    "original": "The Beast hunkers low, ",
+    "translation": "野兽压低身姿，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.dodge.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.strong.0.0.0",
+    "original": "Then the creature charges, jaws wide for your neck. ",
+    "translation": "紧接着，怪物猛扑而来，血盆大口直逼你的咽喉。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.weak.0.0.0",
+    "original": "The Beast lashes out with its claws",
+    "translation": "野兽挥舞利爪猛烈反扑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.monsterLines.weak.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.defend.0.0.0",
+    "original": "You ",
+    "translation": "你高举长剑，从那怪物身前",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.defend.0.0.2",
+    "original": " back from the creature, sword raised.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.dodge.0.0.2",
+    "original": " jab at the Beast with the edge of your blade.",
+    "translation": "挥舞剑刃向野兽猛刺。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.strong.0.0.2",
+    "original": " swing your ",
+    "translation": "将手中",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.strong.0.0.4",
+    "original": " sword like an axe, hoping to prune the creature.",
+    "translation": "长剑如战斧般挥砍而出，企图将这头畜生劈成两半。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.weak.0.0.2",
+    "original": " stab ",
+    "translation": "将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.opening.plays.playerLines.weak.0.0.4",
+    "original": " for its throat.",
+    "translation": "刺向它的咽喉。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You keep your sword raised",
+    "translation": "你高举长剑保持戒备",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.2.0.0.0.cycle.0.0",
+    "original": "Your heart is ",
+    "translation": "你的心脏在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.formatStrings.2.0.0.0.cycle.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3",
+    "original": ", biting and snapping.",
+    "translation": "，疯狂地朝你撕咬。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.1.0.3",
+    "original": " low, ",
+    "translation": "低伏着身躯",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.1.0.5",
+    "original": " with its ",
+    "translation": "直逼而来的正是它那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.dodge.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.strong.0.0.1",
+    "original": " charges you, ",
+    "translation": "朝你猛冲而来，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.strong.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.strong.1.0.1",
+    "original": " tries to ",
+    "translation": "试图",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.strong.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.strong.2.0.1",
+    "original": " snaps its jaws against your raised sword.",
+    "translation": "一口咬向你高举的长剑。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.0.0.3",
+    "original": " at you with its ",
+    "translation": "它",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "袭向你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.1.0.3",
+    "original": " you backwards ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.1.0.5",
+    "original": ".",
+    "translation": "上。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.2.0.3",
+    "original": " with its ",
+    "translation": "它那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerDefends.plays.monsterLines.weak.2.0.5",
+    "original": " tail.",
+    "translation": "尾巴，向你袭来。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.0.0.0.1",
+    "original": " your ",
+    "translation": "手中的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.0.0.0.3",
+    "original": ", you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.0.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0.0",
+    "original": "batter ",
+    "translation": "狠狠",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0.1.cycle.0.0",
+    "original": "at ",
+    "translation": "痛击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.0.1.cycle.1.1",
+    "original": " back ",
+    "translation": "逼退",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.0",
+    "original": "drive towards ",
+    "translation": "再次向",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.1.cycle.1.2",
+    "original": " once more",
+    "translation": "发起猛冲",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.1.0.0",
+    "original": "You ",
+    "translation": "你再次",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.1.0.4",
+    "original": " again. ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.0.cycle.0.2",
+    "original": " another",
+    "translation": "又一次",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.formatStrings.1.2.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.6",
+    "original": " its ",
+    "translation": "，阻绝这一切的正是它那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.defend.0.0.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0",
+    "original": ", as ",
+    "translation": "，此时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2",
+    "original": " tries to ",
+    "translation": "正试图",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.1.0.0",
+    "original": ", as ",
+    "translation": "，此时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.1.0.2",
+    "original": " turns to knock you ",
+    "translation": "转身试图将你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.1.0.3.cycle.1.0",
+    "original": "away",
+    "translation": "击退",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.dodge.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": ", as ",
+    "translation": "，正当",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.10",
+    "original": " itself ",
+    "translation": "地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.12",
+    "original": " onto your ",
+    "translation": "撞上了你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.14",
+    "original": "!",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.4",
+    "original": " you, ",
+    "translation": "你时，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.6",
+    "original": ". But ",
+    "translation": "。然而，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.strong.0.0.7.cycle.0.0",
+    "original": "the ",
+    "translation": "这",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": ", as ",
+    "translation": "，正当",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.4",
+    "original": ", ",
+    "translation": "时，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.0",
+    "original": "only to catch your ",
+    "translation": "却反而被你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.0.2",
+    "original": " more ",
+    "translation": "刺得更",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.5.cycle.1.0",
+    "original": "into the path of your ",
+    "translation": "却恰好撞上了你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.0",
+    "original": "Your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.4",
+    "original": " between its ",
+    "translation": "它的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.monsterLines.weak.1.0.6",
+    "original": ".",
+    "translation": "之间。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.dodge.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.dodge.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.2",
+    "original": " forward ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.4",
+    "original": ", sword ",
+    "translation": "，手中的长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.2.0",
+    "original": "into the creature's ",
+    "translation": "，深深砍入这怪物",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.0.0.6.cycle.2.2",
+    "original": " hide!",
+    "translation": "厚皮！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.0.cycle.0.0",
+    "original": "Backed up against a ",
+    "translation": "你背靠着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.0.cycle.1.0",
+    "original": "Caught on the ",
+    "translation": "你被困在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.1",
+    "original": ", you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.4.cycle.0.1",
+    "original": " your strength",
+    "translation": "力量",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.strong.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.weak.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.weak.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.weak.1.0.0",
+    "original": ", slicing into ",
+    "translation": "，切开了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.bristle_beast.situationContent.playerLeads.plays.playerLines.weak.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
   }
 ]

@@ -11,8 +11,7 @@ namespace sfh::installer {
 
 class ZlibApi;
 
-enum class InstallOperation { install, recover, repair, uninstall, switch_profile };
-enum class InstallPhase { backing_up, staged, committing_obbs, committing_proxy, committed, restoring };
+enum class InstallPhase { committing_proxy, committed, restoring };
 enum class InstallStatus { vanilla, installed, recoverable, steam_restored, invalid };
 
 inline constexpr std::string_view locale_overlay_path = "localization/locale.sfhpak";
@@ -66,8 +65,7 @@ struct PreparedUserConfig {
     std::wstring error;
 };
 
-// Append missing shared sections without replacing any existing player values.
-// Publish the returned artifact through the existing generation transaction.
+// Stage the packaged defaults when the player INI is absent.
 PreparedUserConfig prepare_user_config_artifact(const InstallPaths& paths);
 
 using GenerationCheckpoint = bool (*)(std::wstring_view checkpoint, void* context);
@@ -78,12 +76,6 @@ struct GenerationTransactionResult {
 };
 
 GenerationTransactionResult ensure_user_config_materialized(const InstallPaths& paths);
-
-struct PreparedGenerationArtifactResult {
-    bool ok{};
-    GenerationArtifact artifact;
-    std::wstring error;
-};
 
 ManifestResult parse_install_manifest(std::string_view bytes);
 InstallInspection inspect_installation(const InstallPaths& paths,
@@ -100,12 +92,6 @@ InstallResult repair_installation(const InstallPaths& paths,
                                   const InstallManifest& manifest,
                                   CommitCheckpoint checkpoint = nullptr,
                                   void* context = nullptr);
-InstallResult refresh_committed_obb_identity(const InstallPaths& paths,
-                                             const InstallManifest& manifest);
-PreparedGenerationArtifactResult prepare_committed_install_state_artifact(
-    const InstallPaths& paths,
-    const InstallManifest& manifest,
-    const std::vector<GenerationArtifact>& pending_artifacts);
 InstallResult uninstall_localization(const InstallPaths& paths,
                                      const InstallManifest& manifest,
                                      CommitCheckpoint checkpoint = nullptr,
@@ -115,11 +101,6 @@ InstallResult select_language_profile(const InstallPaths& paths,
                                       std::string_view active_profile,
                                       CommitCheckpoint checkpoint = nullptr,
                                       void* context = nullptr);
-InstallResult switch_localization_profile(const InstallPaths& paths,
-                                          const InstallManifest& manifest,
-                                          std::string_view active_profile,
-                                          CommitCheckpoint checkpoint = nullptr,
-                                          void* context = nullptr);
 GenerationTransactionResult commit_installation_generation(
     const std::wstring& destination_root,
     const std::vector<GenerationArtifact>& artifacts,

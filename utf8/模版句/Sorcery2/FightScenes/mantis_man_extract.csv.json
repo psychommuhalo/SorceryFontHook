@@ -2434,5 +2434,587 @@
     "translation": "⟦TheCreatureIsLosing:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦TheCreatureIsLosing:01⟧ = {The creature is losing its spines, but it keeps coming.|∅}"
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.4",
+    "original": " the ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.0.0.6",
+    "original": " of pain.",
+    "translation": "剧痛。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.1.0.0",
+    "original": "You ",
+    "translation": "你痛得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.1.0.2",
+    "original": " from the ",
+    "translation": "，全拜那记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.dodge.1.0.4",
+    "original": ". ",
+    "translation": "所赐。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.0.0.0",
+    "original": "You are ",
+    "translation": "一道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.0.0.2",
+    "original": " the ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.1.0.0",
+    "original": "Blood ",
+    "translation": "鲜血",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.1.0.2",
+    "original": " from ",
+    "translation": "了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.strong.1.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.0.0.0",
+    "original": "You are ",
+    "translation": "你被",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.2",
+    "original": " and ",
+    "translation": "，紧接着便",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.4",
+    "original": " your ",
+    "translation": "了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.damageCaused.plays.playerLines.weak.1.0.8",
+    "original": " as you ",
+    "translation": " ",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.0.0.0",
+    "original": "Then the ",
+    "translation": "紧接着这只",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.0.0.2",
+    "original": " is ",
+    "translation": "就",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.10",
+    "original": " you. ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.0.1.0.8",
+    "original": " as it ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.1.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.formatStrings.1.1.0.1",
+    "original": " lashes at you. ",
+    "translation": "向你发起猛攻。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3",
+    "original": " you.",
+    "translation": "你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1",
+    "original": " is ",
+    "translation": "的力量",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3",
+    "original": " as it ",
+    "translation": "，同时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5",
+    "original": "!",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1",
+    "original": ", and you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.0",
+    "original": "With your ",
+    "translation": "由于你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.4",
+    "original": ", you are ",
+    "translation": "，导致你此时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.strong.0.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.1",
+    "original": ", you are ",
+    "translation": "，你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.11",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.14",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monsterLeads.plays.playerLines.weak.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.3.1",
+    "original": " its arms ",
+    "translation": "它的双臂",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.cycle.0.0",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3.cycle.2.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3",
+    "original": " spines ",
+    "translation": "的骨刺",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.8.cycle.3.0",
+    "original": "as you ",
+    "translation": "，此时你正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.strong.0.0.9",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "The Statue slashes its razor-blade arms through the air.  ",
+    "translation": "雕像挥舞着剃刀般锋利的手臂，撕裂了空气。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.opening.plays.playerLines.defend.0.0.0",
+    "original": "You raise your ",
+    "translation": "面对攻势，你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.opening.plays.playerLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.opening.plays.playerLines.dodge.0.0.0",
+    "original": "You dodge backwards, flicking your sword out in front of you.",
+    "translation": "你抽身向后闪躲，剑锋挥出横在身前。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.opening.plays.playerLines.strong.0.0.0",
+    "original": "You raise your sword and aim to carve the thing in two. ",
+    "translation": "你高举长剑，妄图把这怪物一劈为二。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.opening.plays.playerLines.strong.0.0.1.else.0",
+    "original": "You land a ",
+    "translation": "结果你这一击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.opening.plays.playerLines.strong.0.0.1.else.1.else.1",
+    "original": " blow",
+    "translation": " ",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.opening.plays.playerLines.strong.0.0.1.else.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.opening.plays.playerLines.weak.0.0.0",
+    "original": "You swing your sword with desperate haste. ",
+    "translation": "你匆忙地挥剑反击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You drop back, raising your ",
+    "translation": "你向后退去，举起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.0.0.0.4",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.0.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.0.1.0.4",
+    "original": ". ",
+    "translation": "踱步。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You stay ",
+    "translation": "你保持着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.formatStrings.2.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.3",
+    "original": " down opposite you, ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.defend.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3",
+    "original": " at ",
+    "translation": "着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.1",
+    "original": " dashes forward, bounding across the dirt. You fall over yourself trying to escape of its reach.",
+    "translation": "飞奔向前，在泥地上纵身一跃。为了躲避它的攻击范围，你连滚带爬，狼狈不堪。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.3",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.7",
+    "original": ", but you ",
+    "translation": "，但你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.else.0.sequence.1.0",
+    "original": "keep yourself ",
+    "translation": "让自己",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.else.1",
+    "original": " as ",
+    "translation": "，这已是你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.1.8.else.3",
+    "original": " you can.",
+    "translation": "的极限。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.3",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerDefends.plays.monsterLines.weak.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.1.2",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.0.0.0.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.1.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.0",
+    "original": "Your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.10",
+    "original": " side. ",
+    "translation": "侧身。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.8",
+    "original": " the ",
+    "translation": "于",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.formatStrings.2.0.0.9.cycle.1.0",
+    "original": "Statue's ",
+    "translation": "雕像",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": ", as ",
+    "translation": "，此时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.defend.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": "The ",
+    "translation": " ",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.2",
+    "original": " is ",
+    "translation": " ",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.4",
+    "original": ", as it ",
+    "translation": "，正向你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.6",
+    "original": " its ",
+    "translation": "它那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.strong.0.0.8",
+    "original": " for you. ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": "As ",
+    "translation": "当",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.mantis_man.situationContent.playerLeads.plays.monsterLines.weak.0.0.4",
+    "original": ", your blade ",
+    "translation": "时，你的利刃",
+    "stage": 3
   }
 ]

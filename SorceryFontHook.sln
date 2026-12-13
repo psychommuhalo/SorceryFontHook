@@ -10,12 +10,18 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SorceryFontHookLauncher", "
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SorceryFontHookUninstaller", "build\SorceryFontHookUninstaller.vcxproj", "{C8E2F491-6A31-4B8E-9D15-24A7C3E0B612}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SorceryFontHookVersionProxy", "build\SorceryFontHookVersionProxy.vcxproj", "{974BE5D7-9191-4B72-9E15-7183889F4B73}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
 		Release|Win32 = Release|Win32
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{974BE5D7-9191-4B72-9E15-7183889F4B73}.Debug|Win32.ActiveCfg = Debug|Win32
+		{974BE5D7-9191-4B72-9E15-7183889F4B73}.Debug|Win32.Build.0 = Debug|Win32
+		{974BE5D7-9191-4B72-9E15-7183889F4B73}.Release|Win32.ActiveCfg = Release|Win32
+		{974BE5D7-9191-4B72-9E15-7183889F4B73}.Release|Win32.Build.0 = Release|Win32
 		{6E41D88F-CFE1-4459-A7F5-C7E51F871538}.Debug|Win32.ActiveCfg = Debug|Win32
 		{6E41D88F-CFE1-4459-A7F5-C7E51F871538}.Debug|Win32.Build.0 = Debug|Win32
 		{6E41D88F-CFE1-4459-A7F5-C7E51F871538}.Release|Win32.ActiveCfg = Release|Win32

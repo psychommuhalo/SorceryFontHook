@@ -4646,5 +4646,437 @@
     "translation": "ERROR - reached a return stitch without a recognised return point. (value was⟦Value:01⟧, auto return has become⟦Value:02⟧). ",
     "stage": 1,
     "context": "上文：\n下文：\n包含槽位：\n⟦Value:01⟧ = {BuildingBlock:__value}\n⟦Value:02⟧ = {BuildingBlock:__value}"
+  },
+  {
+    "key": "BB.save_artefacts.12.then.5",
+    "original": ":",
+    "translation": "：",
+    "stage": 9
+  },
+  {
+    "key": "buildingBlocks.YouCastZIP[0]",
+    "original": "The ",
+    "translation": "你手指那枚",
+    "stage": 3
+  },
+  {
+    "key": "buildingBlocks.YouCastZIP[2]",
+    "original": " on your finger begins to ",
+    "translation": "开始",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.YouCastZIP[4]",
+    "original": ". A moment later, the world pops from existence.",
+    "translation": "。片刻之后，整个世界骤然消失。",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.eatprovisions[2].otherwise[0].otherwise[1].otherwise[1]",
+    "original": " of your",
+    "translation": "",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.final_exchange[0].then[0]",
+    "original": "You perform one last transaction before you go, exchanging your",
+    "translation": "临行前，你做了最后一笔交易，用",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.final_exchange[0].then[3]",
+    "original": " with the Chief",
+    "translation": "",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.final_exchange[0].then[5]",
+    "original": ".",
+    "translation": "。",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.final_exchange[0].then[7]",
+    "original": "Then it is time to leave.",
+    "translation": "是时候动身了。",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.gold_carried[0].otherwise[0].then[1]",
+    "original": " Gold Piece",
+    "translation": "枚金币",
+    "stage": 3
+  },
+  {
+    "key": "buildingBlocks.grab_from_box[1]",
+    "original": " you ",
+    "translation": "，",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.grab_from_box[3]",
+    "original": " your hand ",
+    "translation": "",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.grab_from_box[5]",
+    "original": " into the box ",
+    "translation": "",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.grab_from_box[7]",
+    "original": ", to ",
+    "translation": "伸进盒子，",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.save_artefacts[12].then[18]",
+    "original": ".",
+    "translation": "。",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.save_artefacts[12].then[1]",
+    "original": " You have collected ",
+    "translation": "你已收集了",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.save_artefacts[12].then[3]",
+    "original": " magical artefact",
+    "translation": "魔法物品",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.save_friendships_keys[1].then[0]",
+    "original": " you have gained the friendship",
+    "translation": "你结识了",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.save_friendships_keys[1].then[2]",
+    "original": " of",
+    "translation": "",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.side_passage[0]",
+    "original": " a ",
+    "translation": "一",
+    "stage": 3
+  },
+  {
+    "key": "buildingBlocks.side_passage[4]",
+    "original": " on ",
+    "translation": "",
+    "stage": 3
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[0][0]",
+    "original": "You ",
+    "translation": "你",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[0][10]",
+    "original": " as the ",
+    "translation": "，",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[0][14]",
+    "original": ".",
+    "translation": "。",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[0][2]",
+    "original": " to ",
+    "translation": "",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[0][8]",
+    "original": ", and ",
+    "translation": "。",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[1][1]",
+    "original": "The ",
+    "translation": "你选定那道",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[1][3]",
+    "original": " you ",
+    "translation": "",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[1][7]",
+    "original": ", leaving you ",
+    "translation": "，",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[1][9]",
+    "original": ".",
+    "translation": "。",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[2][11]",
+    "original": ".",
+    "translation": "。",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[2][1]",
+    "original": "Your ",
+    "translation": "你",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[2][5]",
+    "original": ", ",
+    "translation": "，",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[2][6].cycle[0][0]",
+    "original": "at a cost of your ",
+    "translation": "白白",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[2][6].cycle[1][0]",
+    "original": "and the ",
+    "translation": "随之而来的",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[2][6].cycle[1][2]",
+    "original": " you ",
+    "translation": "席卷了你，",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[2][7]",
+    "original": ". ",
+    "translation": "。",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[3][11]",
+    "original": " it ",
+    "translation": "",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[3][13]",
+    "original": ".",
+    "translation": "。",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[3][1]",
+    "original": "The ",
+    "translation": "你施展的那道",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[3][7]",
+    "original": ", and then ",
+    "translation": "，",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_goes_wrong[1].cycle[3][9]",
+    "original": ". As it ",
+    "translation": "。",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[0][12].sequence[0][1]",
+    "original": " around you",
+    "translation": "",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[0][13]",
+    "original": ".",
+    "translation": "。",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[0][1]",
+    "original": "You ",
+    "translation": "你",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[0][5]",
+    "original": " the ",
+    "translation": "",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[0][7]",
+    "original": ", but ",
+    "translation": "，",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[0][9]",
+    "original": ", and so the ",
+    "translation": "，",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[1][10].cycle[1][0]",
+    "original": "you do not ",
+    "translation": "",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[1][13]",
+    "original": " for ",
+    "translation": "",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[1][14].cycle[0][0]",
+    "original": "this ",
+    "translation": "作为你",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[1][14].cycle[1][0]",
+    "original": "it to ",
+    "translation": "让",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[1][15]",
+    "original": ".",
+    "translation": "。",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[1][1]",
+    "original": "The ",
+    "translation": "你选定那道",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[1][3]",
+    "original": " you are ",
+    "translation": "",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[1][7]",
+    "original": ". ",
+    "translation": "。",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[1][9]",
+    "original": " which ",
+    "translation": "能够施法的",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[2][11]",
+    "original": " item.",
+    "translation": "物品。",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[2][1]",
+    "original": "You ",
+    "translation": "你",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[2][3]",
+    "original": " your ",
+    "translation": "",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[2][5]",
+    "original": ", but it ",
+    "translation": "，",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[2][7]",
+    "original": ". You are ",
+    "translation": "。看来你",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.spell_missing_something[2].then[0].cycle[2][9]",
+    "original": " a ",
+    "translation": "一件",
+    "stage": 5
+  },
+  {
+    "key": "buildingBlocks.the_last_of[0].otherwise[1]",
+    "original": " of",
+    "translation": "",
+    "stage": 3
+  },
+  {
+    "key": "buildingBlocks.the_last_of[0].then[1]",
+    "original": " of",
+    "translation": "的",
+    "stage": 3
+  },
+  {
+    "key": "buildingBlocks.turn_left[0]",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "buildingBlocks.turn_left[1].cycle[2][3]",
+    "original": " the ",
+    "translation": "左侧墙壁的",
+    "stage": 3
+  },
+  {
+    "key": "buildingBlocks.turn_left[1].cycle[2][5]",
+    "original": " in the left wall",
+    "translation": "",
+    "stage": 3
+  },
+  {
+    "key": "buildingBlocks.turn_right[0]",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "buildingBlocks.turn_right[1].cycle[2][1]",
+    "original": " through the ",
+    "translation": "右侧岩壁的",
+    "stage": 3
+  },
+  {
+    "key": "buildingBlocks.turn_right[1].cycle[2][3]",
+    "original": " in the right wall",
+    "translation": "",
+    "stage": 3
+  },
+  {
+    "key": "buildingBlocks.turn_straight[0]",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
   }
 ]

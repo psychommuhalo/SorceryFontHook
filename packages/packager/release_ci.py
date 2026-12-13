@@ -11,7 +11,6 @@ import re
 import shutil
 import subprocess
 import sys
-from zipfile import ZipFile
 import zlib
 
 from packages.packager.build_contracts import load_font_build_config
@@ -19,7 +18,9 @@ from packages.packager.font_converter.profile_config import _load_profile
 from packages.packager.incremental_tasks import developer_workspace_root
 from packages.packager.apply import read_obb_index_bytes
 from packages.packager.release_lock import verify_external_attestation
-from packages.packager.release_verify import UPDATE_ARCHIVE, _LOCALE_PAK, _VECTOR_FONT_INDEX, _VECTOR_FONT_ROOT
+from packages.packager.release_verify import (
+    PLAYER_ARCHIVE, STEAMDECK_ARCHIVE, UPDATE_ARCHIVE, verify_release_archives,
+)
 
 
 def git(root, *args):
@@ -54,11 +55,6 @@ def prepare(root, tag):
         if version(name) != expected:
             raise ValueError(f'字体依赖版本应为 {requirement}')
     inputs = Path(os.environ['SFH_RELEASE_INPUTS']).resolve(strict=True) / tag
-    generator = Path(os.environ['SFH_MSDF_ATLAS_GEN']).resolve(strict=True)
-    tool = root / '.generated/tools/msdf-atlas-gen/msdf-atlas-gen.exe'
-    tool.parent.mkdir(parents=True)
-    shutil.copyfile(generator, tool)
-    subprocess.run([tool, '-version'], check=True)
     original = inputs / 'game'
     for name in ('Sorcery!.exe', 'zlib1.dll', 'objc2.dll', 'pthreadVC2.dll'):
         shutil.copyfile(original / name, game / name)
@@ -161,22 +157,24 @@ def stage(root, tag, commit):
     prefix = 'SorceryFontHook-' + tag
     archive = delivery / (prefix + '.zip')
     update = delivery / (prefix + '-LocaleUpdate.zip')
+    steamdeck = delivery / (prefix + '-SteamDeck.zip')
     evidence = delivery / (prefix + '.attestation.json')
-    shutil.copyfile(package / 'SorceryFontHook.zip', archive)
+    shutil.copyfile(package / PLAYER_ARCHIVE, archive)
     shutil.copyfile(package / UPDATE_ARCHIVE, update)
+    shutil.copyfile(package / STEAMDECK_ARCHIVE, steamdeck)
     shutil.copyfile(package / 'SorceryFontHook.attestation.json', evidence)
     verified = verify_external_attestation(archive, package / 'SorceryFontHook/release.lock.json', evidence)
-    with ZipFile(archive) as player_zip, ZipFile(update) as locale_zip:
-        manifest = json.loads(player_zip.read('SorceryFontHook/' + _VECTOR_FONT_INDEX))
-        sources = [profile['source'] for profile in manifest['profiles'].values()]
-        for binding in sources + manifest['fallbacks']:
-            player_zip.getinfo('SorceryFontHook/' + _VECTOR_FONT_ROOT + binding.removeprefix('file:'))
-        locale_zip.getinfo('update.manifest.json')
-        locale_zip.getinfo(_LOCALE_PAK)
-    (delivery / 'SHA256SUMS.txt').write_bytes(f'{verified["zip"]["sha256"]}  {archive.name}\n'.encode())
+    sizes = verify_release_archives(archive, update, steamdeck)
+    sums = [(verified['zip']['sha256'], archive), *(
+        (hashlib.sha256(path.read_bytes()).hexdigest(), path) for path in (update, steamdeck)
+    )]
+    (delivery / 'SHA256SUMS.txt').write_text(''.join(
+        f'{digest}  {path.name}\n' for digest, path in sums
+    ), encoding='utf-8', newline='\n')
     (delivery / 'version.json').write_text(json.dumps({
         'tag': tag, 'commit': commit, 'zip': archive.name, 'sha256': verified['zip']['sha256'],
         'locale_update': update.name,
+        'steamdeck': steamdeck.name, 'archives': sizes,
     }, indent=2) + '\n', encoding='utf-8')
     with Path(os.environ['GITHUB_OUTPUT']).open('a', encoding='utf-8') as output:
         print(f'directory={delivery.as_posix()}', file=output)

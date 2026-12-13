@@ -3,8 +3,6 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-#include "native_test_paths.h"
-#include <bcrypt.h>
 
 #include <algorithm>
 #include <array>
@@ -18,13 +16,9 @@
 #include <span>
 #include <string>
 #include <string_view>
-#include <thread>
 #include <vector>
 
 namespace {
-
-using sfh::installer::ObbReplacement;
-using sfh::installer::Sha256;
 
 constexpr std::size_t header_size = 16;
 constexpr std::size_t table_stride = 20;
@@ -130,222 +124,6 @@ void write_file(const std::filesystem::path& path, std::span<const std::byte> by
     SFH_REQUIRE(output.good());
 }
 
-std::vector<std::byte> read_file(const std::filesystem::path& path) {
-    std::ifstream input(path, std::ios::binary | std::ios::ate);
-    SFH_REQUIRE(input.good());
-    const auto size = input.tellg();
-    SFH_REQUIRE(size >= 0);
-    std::vector<std::byte> bytes(static_cast<std::size_t>(size));
-    input.seekg(0);
-    input.read(reinterpret_cast<char*>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
-    SFH_REQUIRE(input.good());
-    return bytes;
-}
-
-Sha256 sha256(std::span<const std::byte> bytes) {
-    BCRYPT_ALG_HANDLE algorithm = nullptr;
-    BCRYPT_HASH_HANDLE hash = nullptr;
-    DWORD object_size = 0;
-    DWORD result_size = 0;
-    Sha256 digest{};
-    SFH_REQUIRE(BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA256_ALGORITHM, nullptr, 0) >= 0);
-    SFH_REQUIRE(BCryptGetProperty(
-        algorithm, BCRYPT_OBJECT_LENGTH, reinterpret_cast<PUCHAR>(&object_size),
-        sizeof(object_size), &result_size, 0) >= 0);
-    std::vector<unsigned char> object(object_size);
-    SFH_REQUIRE(BCryptCreateHash(
-        algorithm, &hash, object.data(), static_cast<ULONG>(object.size()), nullptr, 0, 0) >= 0);
-    SFH_REQUIRE(bytes.size() <= ULONG_MAX);
-    SFH_REQUIRE(BCryptHashData(
-        hash, reinterpret_cast<PUCHAR>(const_cast<std::byte*>(bytes.data())),
-        static_cast<ULONG>(bytes.size()), 0) >= 0);
-    SFH_REQUIRE(BCryptFinishHash(hash, digest.data(), static_cast<ULONG>(digest.size()), 0) >= 0);
-    BCryptDestroyHash(hash);
-    BCryptCloseAlgorithmProvider(algorithm, 0);
-    return digest;
-}
-
-std::filesystem::path zlib_path() {
-    return sfh::test::game_directory() / L"zlib1.dll";
-}
-
-std::vector<std::byte> compress(std::span<const std::byte> decoded) {
-    using Compress2 = int(__cdecl*)(unsigned char*, unsigned long*, const unsigned char*,
-                                    unsigned long, int);
-    const auto path = zlib_path();
-    HMODULE module = LoadLibraryExW(path.c_str(), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR);
-    SFH_REQUIRE(module != nullptr);
-    auto compress2 = reinterpret_cast<Compress2>(GetProcAddress(module, "compress2"));
-    SFH_REQUIRE(compress2 != nullptr);
-    std::vector<std::byte> packed(decoded.size() + decoded.size() / 1000U + 64U);
-    auto packed_size = static_cast<unsigned long>(packed.size());
-    SFH_REQUIRE(decoded.size() <= ULONG_MAX);
-    const int result = compress2(
-        reinterpret_cast<unsigned char*>(packed.data()), &packed_size,
-        reinterpret_cast<const unsigned char*>(decoded.data()),
-        static_cast<unsigned long>(decoded.size()), 9);
-    FreeLibrary(module);
-    SFH_REQUIRE(result == 0);
-    packed.resize(packed_size);
-    return packed;
-}
-
-ObbReplacement replacement(std::string name, std::vector<std::byte> packed,
-                           std::span<const std::byte> decoded, bool compressed) {
-    ObbReplacement value;
-    value.entry_name = std::move(name);
-    value.packed_sha256 = sha256(packed);
-    value.packed_bytes = std::move(packed);
-    value.decoded_size = static_cast<std::uint32_t>(decoded.size());
-    value.decoded_sha256 = sha256(decoded);
-    value.compressed = compressed;
-    return value;
-}
-
-std::vector<std::byte> entry_bytes(const std::filesystem::path& path,
-                                   const sfh::installer::ObbEntry& entry) {
-    const auto archive = read_file(path);
-    SFH_REQUIRE(static_cast<std::uint64_t>(entry.data_offset) + entry.packed_size <= archive.size());
-    return {archive.begin() + entry.data_offset,
-            archive.begin() + entry.data_offset + entry.packed_size};
-}
-
-bool wait_until_zlib_is_loaded(const std::atomic<bool>& finished) {
-    const ULONGLONG deadline = GetTickCount64() + 10000;
-    while (GetModuleHandleW(L"zlib1.dll") == nullptr) {
-        if (finished.load() || GetTickCount64() >= deadline) {
-            return false;
-        }
-        SwitchToThread();
-    }
-    return true;
-}
-
-}
-
-SFH_TEST(obb_rebuild_copies_untouched_packed_bytes_exactly) {
-    TempDirectory temp;
-    const auto source = temp.file(L"source.obb");
-    const auto rebuilt = temp.file(L"rebuilt.obb");
-    const auto untouched = bytes_of("untouched-packed-payload");
-    const auto old_replaced = bytes_of("old");
-    const auto new_replaced = bytes_of("new localized bytes");
-    write_file(source, make_archive({
-        {"assets/untouched.bin", untouched, static_cast<std::uint32_t>(untouched.size())},
-        {"locale/story.json", old_replaced, static_cast<std::uint32_t>(old_replaced.size())},
-    }));
-    const auto change = replacement("locale/story.json", new_replaced, new_replaced, false);
-
-    const auto result = sfh::installer::rebuild_obb(
-        source.wstring(), rebuilt.wstring(), zlib_path().wstring(), {&change, 1});
-    SFH_REQUIRE(result.ok);
-    SFH_REQUIRE(result.entries.size() == 2);
-    const auto rebuilt_bytes = read_file(rebuilt);
-    SFH_REQUIRE(result.output_size == rebuilt_bytes.size());
-    SFH_REQUIRE(result.output_hash == sha256(rebuilt_bytes));
-    SFH_REQUIRE(entry_bytes(rebuilt, result.entries[0]) == untouched);
-    SFH_REQUIRE(sfh::installer::verify_rebuilt_obb(
-        source.wstring(), rebuilt.wstring(), zlib_path().wstring(), {&change, 1}).ok);
-
-    auto corrupt = read_file(rebuilt);
-    corrupt[result.entries[0].data_offset] ^= std::byte{1};
-    write_file(rebuilt, corrupt);
-    SFH_REQUIRE(!sfh::installer::verify_rebuilt_obb(
-        source.wstring(), rebuilt.wstring(), zlib_path().wstring(), {&change, 1}).ok);
-}
-
-SFH_TEST(obb_rebuild_replaces_compressed_and_uncompressed_entries) {
-    TempDirectory temp;
-    const auto source = temp.file(L"source.obb");
-    const auto rebuilt = temp.file(L"rebuilt.obb");
-    const auto old_compressed_decoded = bytes_of("old old old old old old old old old old old old");
-    const auto old_compressed = compress(old_compressed_decoded);
-    const auto old_plain = bytes_of("plain-old");
-    write_file(source, make_archive({
-        {"locale/compressed.json", old_compressed,
-         static_cast<std::uint32_t>(old_compressed_decoded.size())},
-        {"locale/plain.bin", old_plain, static_cast<std::uint32_t>(old_plain.size())},
-    }));
-
-    const auto new_compressed_decoded = bytes_of(
-        "localized localized localized localized localized localized localized localized");
-    const auto new_compressed = compress(new_compressed_decoded);
-    const auto new_plain = bytes_of("plain-new-and-longer");
-    std::array replacements{
-        replacement("locale/compressed.json", new_compressed, new_compressed_decoded, true),
-        replacement("locale/plain.bin", new_plain, new_plain, false),
-    };
-
-    const auto result = sfh::installer::rebuild_obb(
-        source.wstring(), rebuilt.wstring(), zlib_path().wstring(), replacements);
-    SFH_REQUIRE(result.ok);
-    SFH_REQUIRE(result.entries.size() == replacements.size());
-    SFH_REQUIRE(result.entries[0].packed_size != result.entries[0].original_size);
-    SFH_REQUIRE(result.entries[0].original_size == replacements[0].decoded_size);
-    SFH_REQUIRE(result.entries[1].packed_size == result.entries[1].original_size);
-    SFH_REQUIRE(entry_bytes(rebuilt, result.entries[0]) == replacements[0].packed_bytes);
-    SFH_REQUIRE(entry_bytes(rebuilt, result.entries[1]) == replacements[1].packed_bytes);
-    SFH_REQUIRE(sfh::installer::verify_rebuilt_obb(
-        source.wstring(), rebuilt.wstring(), zlib_path().wstring(), replacements).ok);
-
-    auto wrong_decoded_hash = replacements;
-    wrong_decoded_hash[0].decoded_sha256[0] ^= 1;
-    SFH_REQUIRE(!sfh::installer::rebuild_obb(
-        source.wstring(), temp.file(L"wrong-decoded-hash.obb").wstring(),
-        zlib_path().wstring(), wrong_decoded_hash).ok);
-
-    auto wrong_decoded_size = replacements;
-    ++wrong_decoded_size[0].decoded_size;
-    SFH_REQUIRE(!sfh::installer::rebuild_obb(
-        source.wstring(), temp.file(L"wrong-decoded-size.obb").wstring(),
-        zlib_path().wstring(), wrong_decoded_size).ok);
-
-    auto corrupt_compressed = replacements;
-    corrupt_compressed[0].packed_bytes[0] ^= std::byte{1};
-    corrupt_compressed[0].packed_sha256 = sha256(corrupt_compressed[0].packed_bytes);
-    SFH_REQUIRE(!sfh::installer::rebuild_obb(
-        source.wstring(), temp.file(L"corrupt-compressed.obb").wstring(),
-        zlib_path().wstring(), corrupt_compressed).ok);
-
-    SFH_REQUIRE(!sfh::installer::rebuild_obb(
-        source.wstring(), temp.file(L"relative-zlib.obb").wstring(),
-        L"zlib1.dll", replacements).ok);
-}
-
-SFH_TEST(obb_rebuild_rejects_missing_duplicate_or_unsafe_replacements) {
-    TempDirectory temp;
-    const auto source = temp.file(L"source.obb");
-    const auto rebuilt = temp.file(L"rebuilt.obb");
-    const auto original = bytes_of("original");
-    const auto changed = bytes_of("changed");
-    write_file(source, make_archive({
-        {"locale/story.json", original, static_cast<std::uint32_t>(original.size())},
-    }));
-
-    const auto missing = replacement("locale/missing.json", changed, changed, false);
-    SFH_REQUIRE(!sfh::installer::rebuild_obb(
-        source.wstring(), rebuilt.wstring(), zlib_path().wstring(), {&missing, 1}).ok);
-
-    const auto valid = replacement("locale/story.json", changed, changed, false);
-    const std::array duplicates{valid, valid};
-    SFH_REQUIRE(!sfh::installer::rebuild_obb(
-        source.wstring(), rebuilt.wstring(), zlib_path().wstring(), duplicates).ok);
-
-    const auto unsafe = replacement("../locale/story.json", changed, changed, false);
-    SFH_REQUIRE(!sfh::installer::rebuild_obb(
-        source.wstring(), rebuilt.wstring(), zlib_path().wstring(), {&unsafe, 1}).ok);
-
-    auto wrong_policy = valid;
-    wrong_policy.compressed = true;
-    SFH_REQUIRE(!sfh::installer::rebuild_obb(
-        source.wstring(), rebuilt.wstring(), zlib_path().wstring(), {&wrong_policy, 1}).ok);
-
-    auto wrong_hash = valid;
-    wrong_hash.packed_sha256[0] ^= 1;
-    SFH_REQUIRE(!sfh::installer::rebuild_obb(
-        source.wstring(), rebuilt.wstring(), zlib_path().wstring(), {&wrong_hash, 1}).ok);
-}
-
 SFH_TEST(obb_inspection_rejects_truncated_overlapping_and_out_of_bounds_archives) {
     TempDirectory temp;
     const auto first = bytes_of("first-payload");
@@ -354,6 +132,12 @@ SFH_TEST(obb_inspection_rejects_truncated_overlapping_and_out_of_bounds_archives
         {"first.bin", first, static_cast<std::uint32_t>(first.size())},
         {"second.bin", second, static_cast<std::uint32_t>(second.size())},
     });
+    const auto valid_path = temp.file(L"valid.obb");
+    write_file(valid_path, valid);
+    const auto inspected = sfh::installer::inspect_obb(valid_path.wstring());
+    SFH_REQUIRE(inspected.ok && inspected.entries.size() == 2);
+    SFH_REQUIRE(inspected.entries[0].name == "first.bin" && inspected.entries[0].packed_size == first.size());
+    SFH_REQUIRE(inspected.entries[1].name == "second.bin" && inspected.entries[1].original_size == second.size());
     const std::uint32_t table_offset =
         static_cast<std::uint32_t>(std::to_integer<unsigned char>(valid[12])) |
         (static_cast<std::uint32_t>(std::to_integer<unsigned char>(valid[13])) << 8) |
@@ -425,89 +209,4 @@ SFH_TEST(obb_inspection_rejects_truncated_overlapping_and_out_of_bounds_archives
     SFH_REQUIRE(!sfh::installer::inspect_obb(trailing_path.wstring()).ok);
 }
 
-SFH_TEST(obb_rebuild_keeps_one_source_snapshot_during_replacement_validation) {
-    TempDirectory temp;
-    const auto source = temp.file(L"source.obb");
-    const auto attacker = temp.file(L"attacker.obb");
-    const auto parked = temp.file(L"parked.obb");
-    const auto rebuilt = temp.file(L"rebuilt.obb");
-    const auto original_untouched = bytes_of("original-untouched");
-    const auto attacker_untouched = bytes_of("attacker-untouched");
-    const auto old_decoded = bytes_of("old old old old old old old old old old old old");
-    const auto old_packed = compress(old_decoded);
-    write_file(source, make_archive({
-        {"assets/untouched.bin", original_untouched,
-         static_cast<std::uint32_t>(original_untouched.size())},
-        {"locale/story.json", old_packed, static_cast<std::uint32_t>(old_decoded.size())},
-    }));
-    write_file(attacker, make_archive({
-        {"assets/untouched.bin", attacker_untouched,
-         static_cast<std::uint32_t>(attacker_untouched.size())},
-        {"locale/story.json", old_packed, static_cast<std::uint32_t>(old_decoded.size())},
-    }));
-
-    std::vector<std::byte> decoded(64U * 1024U * 1024U, std::byte{'x'});
-    const auto packed = compress(decoded);
-    const auto change = replacement("locale/story.json", packed, decoded, true);
-    SFH_REQUIRE(GetModuleHandleW(L"zlib1.dll") == nullptr);
-    sfh::installer::ObbResult result;
-    std::atomic<bool> finished{};
-    std::thread worker([&] {
-        result = sfh::installer::rebuild_obb(
-            source.wstring(), rebuilt.wstring(), zlib_path().wstring(), {&change, 1});
-        finished = true;
-    });
-    const bool observed = wait_until_zlib_is_loaded(finished);
-    bool swapped = false;
-    if (observed) {
-        if (MoveFileExW(source.c_str(), parked.c_str(), MOVEFILE_WRITE_THROUGH)) {
-            swapped = MoveFileExW(attacker.c_str(), source.c_str(), MOVEFILE_WRITE_THROUGH) != FALSE;
-            if (!swapped) {
-                MoveFileExW(parked.c_str(), source.c_str(), MOVEFILE_WRITE_THROUGH);
-            }
-        }
-    }
-    worker.join();
-    SFH_REQUIRE(observed);
-    SFH_REQUIRE(result.ok);
-    SFH_REQUIRE(entry_bytes(rebuilt, result.entries[0]) == original_untouched);
-}
-
-SFH_TEST(obb_rebuild_removes_stage_if_source_reopen_fails) {
-    TempDirectory temp;
-    const auto source = temp.file(L"source.obb");
-    const auto parked = temp.file(L"parked.obb");
-    const auto rebuilt = temp.file(L"rebuilt.obb");
-    const auto untouched = bytes_of("untouched");
-    const auto old_decoded = bytes_of("old old old old old old old old old old old old");
-    const auto old_packed = compress(old_decoded);
-    write_file(source, make_archive({
-        {"assets/untouched.bin", untouched, static_cast<std::uint32_t>(untouched.size())},
-        {"locale/story.json", old_packed, static_cast<std::uint32_t>(old_decoded.size())},
-    }));
-
-    std::vector<std::byte> decoded(64U * 1024U * 1024U, std::byte{'y'});
-    const auto packed = compress(decoded);
-    const auto change = replacement("locale/story.json", packed, decoded, true);
-    SFH_REQUIRE(GetModuleHandleW(L"zlib1.dll") == nullptr);
-    sfh::installer::ObbResult result;
-    std::atomic<bool> finished{};
-    std::thread worker([&] {
-        result = sfh::installer::rebuild_obb(
-            source.wstring(), rebuilt.wstring(), zlib_path().wstring(), {&change, 1});
-        finished = true;
-    });
-    const bool observed = wait_until_zlib_is_loaded(finished);
-    bool moved = false;
-    if (observed) {
-        moved = MoveFileExW(source.c_str(), parked.c_str(), MOVEFILE_WRITE_THROUGH) != FALSE;
-    }
-    worker.join();
-    SFH_REQUIRE(observed);
-    if (moved) {
-        SFH_REQUIRE(!result.ok);
-        SFH_REQUIRE(!std::filesystem::exists(rebuilt));
-    } else {
-        SFH_REQUIRE(result.ok);
-    }
 }

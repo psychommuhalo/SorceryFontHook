@@ -28,7 +28,8 @@ namespace {
 SFH_TEST(launcher_startup_language_config_and_selection) {
     const auto defaults = DefaultStartupLanguageConfig();
     const auto shared = ParseStartupLanguageConfig(
-        "\xEF\xBB\xBF[general]\nfont_scale=1.2\n[language]\n"
+        "\xEF\xBB\xBF[general]\nfont_scale=1.2\nbody_italic_style=italic\n"
+        "kinsoku_mode=loose\ntypography_mode=off\ncjk_latin_spacing=off\n[language]\n"
         "show_selector=on\nprofile=original\nselector_default=zh-CN\n"
         "[punctuation]\nenabled=on\n[punctuation_replace]\n,,=,\n", true);
     const auto shared_duplicate = ParseStartupLanguageConfig(

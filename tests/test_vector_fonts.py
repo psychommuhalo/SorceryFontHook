@@ -1,4 +1,5 @@
 import json
+import struct
 from pathlib import Path
 import tempfile
 import unittest
@@ -11,8 +12,17 @@ from fontTools.ttLib.tables.ttProgram import Program
 from packages.packager.apply import pack_obb
 from packages.packager.build_symbol_fallback_font import build_symbol_font
 from packages.packager.build_vector_fonts import build_vector_fonts
-from tests.test_font_converter_conversion import _template_bytes
+from packages.packager.font_converter.calibration import REFERENCE_CODEPOINTS
 from tools.subset_manager_font import TOOLS, manager_characters
+
+
+def _template_bytes(codepoints, line_height=1000, baseline=-200, uv_scale=0.032):
+    ordered = tuple(dict.fromkeys((*REFERENCE_CODEPOINTS, *codepoints)))
+    header = struct.pack("<8sHHHhhHHHfhh", b"fontex02", len(ordered), 0, 0, line_height, baseline,
+                         2, 128, 128, uv_scale, 0, 0)
+    return header + b"".join(
+        struct.pack("<IhhhhhHHH", point, 1000, 0, -800, 1000, 200, 0, 0, 7) for point in ordered
+    )
 
 
 def write_font(path, characters):

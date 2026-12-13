@@ -3974,5 +3974,1127 @@
     "translation": "⟦ILlCrushYou:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦ILlCrushYou:01⟧ = {'I'll crush you, yon interloper,' [the monster] growls.|'I'd have all your sort cooked,' [the monster] grumbles.|∅}"
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.3",
+    "original": " with ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.0",
+    "original": ". 'You ",
+    "translation": "。“你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.2",
+    "original": " like a ",
+    "translation": "像个",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.2.4",
+    "original": ",' he declares",
+    "translation": "，”他嘲讽道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.0",
+    "original": ". 'Like fighting ",
+    "translation": "。“打你就像打",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.3.2",
+    "original": ",' he says",
+    "translation": "，”他说道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.4.0",
+    "original": ". 'Too much ",
+    "translation": "。“",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.6.random.4.2",
+    "original": " in you,' he remarks",
+    "translation": "”他讥讽道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.defend.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3",
+    "original": " his ",
+    "translation": "自己的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.0.1",
+    "original": " swears and curses as blood drips from his lip.",
+    "translation": "咬牙切齿地咒骂着，鲜血滴滴答答地从他的唇角滑落。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.0",
+    "original": "The other villagers ",
+    "translation": "其余的村民",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.2",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.1.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.1",
+    "original": " is ",
+    "translation": "正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.2.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.strong.0.0.0.random.3.1",
+    "original": " is ",
+    "translation": "正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.0.0.1",
+    "original": " is ",
+    "translation": "此时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.3",
+    "original": " backwards into ",
+    "translation": "向后倒去，撞在了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.0.0",
+    "original": ", sending ",
+    "translation": "，撞得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.0.2",
+    "original": " flying",
+    "translation": "漫天乱飞",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.1.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.1.4",
+    "original": " a ",
+    "translation": "一",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.1.6",
+    "original": " of ",
+    "translation": "的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.6.random.2.0",
+    "original": ", spilling ",
+    "translation": "，泼洒出的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.monsterLines.weak.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.0.0",
+    "original": "'You'll have to ",
+    "translation": "“你就",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.0.2",
+    "original": ",'",
+    "translation": "吗，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.1.0",
+    "original": "'Are you hoping to ",
+    "translation": "“你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.1.2",
+    "original": " to death?'",
+    "translation": "吗？”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.2.0",
+    "original": "'Don't worry, you'll get ",
+    "translation": "“别急，你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.2.2",
+    "original": ",'",
+    "translation": "，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.0",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.3.4",
+    "original": ",'",
+    "translation": "，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.4.0",
+    "original": "'Put some ",
+    "translation": "“下一拳",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.4.2",
+    "original": " into the next one,'",
+    "translation": "，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.5.0",
+    "original": "'You ",
+    "translation": "“你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.5.2",
+    "original": " like a ",
+    "translation": "像个",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.0.random.5.4",
+    "original": ",'",
+    "translation": "，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.1",
+    "original": " you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.0.0.0",
+    "original": "You shake ",
+    "translation": "你晃了晃",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.0.0.2",
+    "original": " to clear the ",
+    "translation": "，试图驱散",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.1.0.2",
+    "original": " from the ",
+    "translation": "，皆因",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.dodge.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.2",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.4",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.6",
+    "original": " on ",
+    "translation": "在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.1.0.0",
+    "original": "You are ",
+    "translation": "一道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.1.0.2",
+    "original": " the ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.0.0.0",
+    "original": "Blood ",
+    "translation": "鲜血",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.0.0.2",
+    "original": " from ",
+    "translation": "自",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.0",
+    "original": "You are ",
+    "translation": "你被",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.damageCaused.plays.playerLines.weak.1.0.10",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.0.0",
+    "original": "the ",
+    "translation": "更猛，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.6.cycle.1.0",
+    "original": "you ",
+    "translation": "更加危险，逼得你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.0.0.7",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.3",
+    "original": " around ",
+    "translation": "绕过",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.4.random.0.0",
+    "original": "a ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.5",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.7",
+    "original": " is ",
+    "translation": "便",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.0.1.0.9",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.1.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.formatStrings.1.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2",
+    "original": " a ",
+    "translation": "了一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.4",
+    "original": ", ",
+    "translation": "而",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.9.random.2.0",
+    "original": "on your ",
+    "translation": "，落在你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4",
+    "original": " at your ",
+    "translation": "，砸向你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0",
+    "original": ", and he ",
+    "translation": "，他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2",
+    "original": " with ",
+    "translation": "地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0",
+    "original": "With ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2",
+    "original": ", he ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.strong.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.0",
+    "original": "try to ",
+    "translation": "试图以",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.random.2.2",
+    "original": " him from ",
+    "translation": "猛击其",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2",
+    "original": ", but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.1",
+    "original": " is ",
+    "translation": "的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.0",
+    "original": "it is ",
+    "translation": "这一招",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.strong.0.0.1",
+    "original": ", you ",
+    "translation": "，你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.strong.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.3",
+    "original": " leaves you ",
+    "translation": "令你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monsterLeads.plays.playerLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.0",
+    "original": "The ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.2",
+    "original": " in ",
+    "translation": "在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.random.1.3",
+    "original": " his fist.",
+    "translation": "拳头，咔咔作响。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.0.0",
+    "original": "'I'll crush you, yon interloper,' ",
+    "translation": "“我要把你碾成渣，你这哪里来的野种，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.0.2",
+    "original": " growls.",
+    "translation": "咆哮道。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.1.0",
+    "original": "'I'd have all your sort cooked,' ",
+    "translation": "“我要把你们这帮人都扔进锅里，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0.sequence.1.2",
+    "original": " grumbles.",
+    "translation": "嘟囔着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "The first Hill-Dweller to step up is freakishly tall; so much so he has to crook his neck to fit inside the tent. ",
+    "translation": "第一个走上来的山民高得离谱，不得不歪着脖子才能钻进帐篷里。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.defend.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.defend.0.0.2",
+    "original": " his ",
+    "translation": "其",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.defend.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.dodge.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.dodge.0.0.2",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.dodge.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.2",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.4",
+    "original": " punch at your ",
+    "translation": "拳，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.weak.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.weak.0.0.2",
+    "original": " for you ",
+    "translation": "你，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.monsterLines.weak.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.2",
+    "original": " your own ",
+    "translation": "了自己的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.5.else.0",
+    "original": "to ",
+    "translation": "，以求能",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.5.then.0",
+    "original": "and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.defend.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.4",
+    "original": " and ",
+    "translation": "，顺势",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.6",
+    "original": " out with a ",
+    "translation": "给他来了一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.dodge.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.strong.0.0.4",
+    "original": " for his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.weak.0.0.2",
+    "original": ", and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.opening.plays.playerLines.weak.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.10",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.12",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.4",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.6",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.0.0.8",
+    "original": " to ",
+    "translation": "以",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.0.1.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You stay ",
+    "translation": "你保持",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.formatStrings.2.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.1.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.defend.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4",
+    "original": ", then tries to land a ",
+    "translation": "，接着想要打出一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8",
+    "original": ", but you ",
+    "translation": "，但你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.1",
+    "original": " He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.11",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.3",
+    "original": " you ",
+    "translation": "地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.5",
+    "original": ". You ",
+    "translation": "。你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.7",
+    "original": " his ",
+    "translation": "了他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.strong.0.0.9",
+    "original": " blows",
+    "translation": "重拳",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.1",
+    "original": ". You ",
+    "translation": "，你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.3",
+    "original": " his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerDefends.plays.monsterLines.weak.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.formatStrings.0.0.0.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你再次",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.formatStrings.1.0.0.2",
+    "original": " again. ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.5",
+    "original": " his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.7",
+    "original": ", to ",
+    "translation": "，以此",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.defend.0.0.9",
+    "original": " himself.",
+    "translation": "自己。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": "He's ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.strong.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.strong.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.strong.1.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.0.0.3",
+    "original": ", you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.1.0.2",
+    "original": " for his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.hilldweller1.situationContent.playerLeads.plays.playerLines.dodge.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
   }
 ]

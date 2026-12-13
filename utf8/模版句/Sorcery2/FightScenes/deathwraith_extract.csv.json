@@ -3533,5 +3533,1007 @@
     "translation": "⟦Shudders:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦Shudders:01⟧ = {shudders|shivers}"
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.strong.0.0.2.cycle.0.0",
+    "original": "drifts and wavers ",
+    "translation": "飘忽不定，形体泛起涟漪",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.strong.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.weak.0.0.3",
+    "original": ", but seems ",
+    "translation": "，但它的身影似乎",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.dodge.0.0.5",
+    "original": " you in the ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.10",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.11.sequence.0.0",
+    "original": "Your blood colours ",
+    "translation": "你的鲜血染红了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.11.sequence.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.4",
+    "original": ", ",
+    "translation": "，双手死死",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.strong.0.0.6",
+    "original": " the ",
+    "translation": "那道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.0",
+    "original": "The ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.4",
+    "original": " you ",
+    "translation": "连连",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.7.else.0",
+    "original": "across the ",
+    "translation": "退过",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.1.0.0",
+    "original": "You ",
+    "translation": "你向后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.1.0.2",
+    "original": " back against ",
+    "translation": "，重重撞在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.1.0.4",
+    "original": ".",
+    "translation": "上。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.2.0.0",
+    "original": "You can feel blood ",
+    "translation": "你能感觉到鲜血正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.2.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.3.0.0",
+    "original": "You are beginning to ",
+    "translation": "你开始",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.damageCaused.plays.playerLines.weak.3.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.0.0.0.0",
+    "original": "Then ",
+    "translation": "紧接着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.0.0.0.2",
+    "original": " is at your throat. ",
+    "translation": "直逼你的咽喉。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.0.1.0.1",
+    "original": " grins with pleasure as it comes for you. ",
+    "translation": "带着愉悦的狞笑向你扑来。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.1.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.formatStrings.2.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3",
+    "original": " quickly. ",
+    "translation": "向前，动作极快。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1",
+    "original": " own ",
+    "translation": "的这一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3",
+    "original": " is ",
+    "translation": "虽然显得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5",
+    "original": ", but ",
+    "translation": "，但却极其",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.13",
+    "original": " into your ",
+    "translation": "刺向你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.15",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.3.0",
+    "original": "and ",
+    "translation": "，同时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5",
+    "original": " as it ",
+    "translation": "，正当它",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3",
+    "original": " out ",
+    "translation": "向前",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.1.0.3",
+    "original": " at you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.monsterLines.weak.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.0",
+    "original": "You stab ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.2",
+    "original": ", then ",
+    "translation": "刺出一击，随后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.4",
+    "original": " your ",
+    "translation": "你那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.6",
+    "original": " back ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.7.cycle.0.0",
+    "original": "close",
+    "translation": "收近身侧",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.dodge.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.0",
+    "original": "You are ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.2",
+    "original": ", ",
+    "translation": "，向后拉开",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.4",
+    "original": " drawn back, and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.else.0",
+    "original": "you are ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.weak.0.0.0",
+    "original": "Your ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.weak.0.0.4",
+    "original": " is ",
+    "translation": "被",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monsterLeads.plays.playerLines.weak.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4.cycle.0.0",
+    "original": "a ",
+    "translation": "了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.7",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.sequence.0.0",
+    "original": "'This place will be your ",
+    "translation": "“这地方会成为你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.defend.0.0.8.sequence.0.2",
+    "original": ",' the creature hisses.",
+    "translation": "，”怪物嘶声低语。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3",
+    "original": " with ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.9",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.10.sequence.2.0",
+    "original": "its ",
+    "translation": "，它那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.10.sequence.2.4",
+    "original": " in an unholy ",
+    "translation": "，化作一个邪恶至极的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.11",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3",
+    "original": " its ",
+    "translation": "那柄",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.formatStrings.0.0.0.1",
+    "original": " drifts forward, one hand reaching for your neck, the other holding its blade aloft. ",
+    "translation": "向前飘移，一只手伸向你的脖颈，另一只手高高举起利刃。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.monsterLines.defend.0.0.0",
+    "original": "Then it sees your ",
+    "translation": "随后它看见了你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.monsterLines.defend.0.0.2",
+    "original": " and moves back, suddenly wary.",
+    "translation": "，猛地向后退去，突然变得警惕起来。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.monsterLines.strong.0.0.1",
+    "original": " howls with icy rage as it approaches, knife outstretched.",
+    "translation": "满怀冰冷的狂怒咆哮着逼近，直直地伸出了那把致命的利刃。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.monsterLines.weak.0.0.1",
+    "original": " wails, slashing its blade this way and that.",
+    "translation": "发出凄厉的哀嚎，疯狂地挥舞着利刃。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.defend.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.defend.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.dodge.0.0.0",
+    "original": "You dodge back to the other side of the ",
+    "translation": "你闪身退向",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.dodge.0.0.2.then.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.dodge.0.0.2.then.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.strong.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.strong.0.0.3.else.0",
+    "original": "But that leaves you unprotected",
+    "translation": "但这会让你空门大开",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.0",
+    "original": ", as you ",
+    "translation": "，与此同时你正狠厉地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.2",
+    "original": " hard with your ",
+    "translation": "手中的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.5.then.0.then.0",
+    "original": "You place the ",
+    "translation": "你将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.6.then.0",
+    "original": "But you are open ",
+    "translation": "，但你空门大开",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.6.then.2",
+    "original": "and the cruel blade touches your skin",
+    "translation": "任由那残酷的剑锋划破了你的皮肤",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.opening.plays.playerLines.weak.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.1.cycle.0.0",
+    "original": "fall back across the ",
+    "translation": "压低身形，退过",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.1.cycle.0.2",
+    "original": ", staying low",
+    "translation": "，试着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.0.sequence.1.1.cycle.1.1",
+    "original": " into a ",
+    "translation": "，摆出",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.0.0.1",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.1.0.0",
+    "original": "You drop ",
+    "translation": "你向后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.0.0",
+    "original": "back ",
+    "translation": "退去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.1.0.1.cycle.1.0",
+    "original": "away from the ",
+    "translation": "躲避这",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.0.1.0.2",
+    "original": ". ",
+    "translation": "的攻击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": " your ",
+    "translation": "将你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.1.0.0.6",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You watch ",
+    "translation": "你注视着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.formatStrings.2.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.0",
+    "original": ", as ",
+    "translation": "，随着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3.cycle.2.0",
+    "original": "comes for your ",
+    "translation": "直取你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.4",
+    "original": " with its ",
+    "translation": "，挥舞着那对",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.dodge.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.0",
+    "original": ", as ",
+    "translation": "，此时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.10",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.12",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.5.cycle.1.0",
+    "original": "across the cold ",
+    "translation": "穿过冰冷的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.strong.0.0.6",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.3",
+    "original": " as it slashes its blade backwards and forwards. ",
+    "translation": "，疯狂地前后挥砍着利刃。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.else.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.else.3.sequence.2.0",
+    "original": "the blade cutting notches in the soft silver of your ",
+    "translation": "，但那利刃却在你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerDefends.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0.0",
+    "original": "The chill of the ",
+    "translation": "阴冷的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.0.sequence.0.2",
+    "original": " is all around you as you",
+    "translation": "寒气将你层层包裹，与此同时你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.3",
+    "original": " the ",
+    "translation": "这",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.5",
+    "original": " to ",
+    "translation": "发起",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.0.0.7",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.2",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.4",
+    "original": " to ",
+    "translation": "展开",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.6",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.0.1.0.8",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You keep up your desperate attack. ",
+    "translation": "你维持着这不顾一切的亡命攻势。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.1.0.2",
+    "original": " not give in. ",
+    "translation": "屈服。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.2.0.0",
+    "original": "The ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.formatStrings.1.2.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.defend.0.0.5",
+    "original": " across the ",
+    "translation": "横越这片",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.defend.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2",
+    "original": " his ",
+    "translation": "它那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6.sequence.0.0",
+    "original": ", and the wraith moves between the ",
+    "translation": "，随后这缚灵穿梭在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.0.0.2",
+    "original": " its knife ",
+    "translation": "它的匕首",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.2.0.0",
+    "original": ", and your ",
+    "translation": "，你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.2.0.2",
+    "original": " lands ",
+    "translation": "命中目标",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.2.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.3.0.0",
+    "original": "He ",
+    "translation": "当",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.3.0.2",
+    "original": " as ",
+    "translation": "时，它",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.strong.3.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": ", and ",
+    "translation": "，而",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.1.0.6",
+    "original": " its own raised blade.",
+    "translation": "它那高举的利刃之下。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.monsterLines.weak.2.0.3",
+    "original": " as you ",
+    "translation": "，因为你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.2",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.dodge.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.0.0.3.cycle.2.0",
+    "original": "at ",
+    "translation": "，直奔",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.1.0.1.else.1",
+    "original": " the chain",
+    "translation": "锁链",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.1.0.1.then.0",
+    "original": "swing ",
+    "translation": "向前",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.strong.1.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.4",
+    "original": " with ",
+    "translation": "，挥动着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.7.else.1",
+    "original": " chain",
+    "translation": "铁链",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.deathwraith.situationContent.playerLeads.plays.playerLines.weak.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
   }
 ]

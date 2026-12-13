@@ -1,6 +1,7 @@
 #include "sfh/config.h"
 #include "sfh/external_resource_store.h"
 #include "sfh/manager_settings.h"
+#include "sfh/punctuation_hook.h"
 #include "test_framework.h"
 #include <Windows.h>
 #include <array>
@@ -149,7 +150,7 @@ SFH_TEST(config_vector_font_bindings_round_trip_through_manager) {
         "; 保留已有字体配置\n[fonts]\nBaskerville=zh_Baskerville\nJournal=zh_Journal\n";
     const std::string ini = "\xEF\xBB\xBF"
         "[general]\nfont_root=mods/fonts\nmax_resource_bytes=67108864\n"
-        "font_scale=1.15\nmap_label_scale=1.5\nfont_rendering=bitmap\n"
+        "font_scale=1.15\nmap_label_scale=1.5\nkinsoku_mode=strict\ntypography_mode=standard\n"
         "[language]\nshow_selector=off\nprofile=zh-CN\nselector_default=zh-CN\n" +
         std::string(original_font_settings);
     write_config(hook, ini);
@@ -180,7 +181,7 @@ SFH_TEST(config_vector_font_bindings_round_trip_through_manager) {
     ManagerSettings reloaded;
     SFH_REQUIRE(load_manager_settings(game_root, reloaded, error));
     SFH_REQUIRE(reloaded.vector_font_bindings == settings.vector_font_bindings);
-    SFH_REQUIRE(reloaded.font_rendering == L"bitmap" && reloaded.map_label_scale == 1.5f);
+    SFH_REQUIRE(reloaded.map_label_scale == 1.5f);
 
     auto snippet = format_manager_settings_snippet(settings);
     ManagerSettings parsed;
@@ -261,18 +262,15 @@ SFH_TEST(config_player_font_scale_does_not_disable_font_loading) {
 
 SFH_TEST(config_packaged_defaults_are_fallbacks_and_user_files_win) {
     TempDirectory temp;
-    const auto root = prepare_root(temp);
+    const auto& root = temp.path();
     std::error_code error;
     SFH_REQUIRE(std::filesystem::create_directories(root / L"defaults" / L"mods", error));
     SFH_REQUIRE(!error);
-    SFH_REQUIRE(std::filesystem::create_directories(root / L"defaults" / L"dev", error));
-    SFH_REQUIRE(!error);
     write_file(root / L"defaults" / L"mods" / L"SorceryFontHook.ini",
-               with_dynamic_sentence_layout("on"));
-    write_file(root / L"defaults" / L"dev" / L"punctuation-rules.ini",
-               "[settings]\nenabled=on\nmax_passes=9\ncjk_only=on\n"
+               with_dynamic_sentence_layout("on") +
+               "\n[punctuation]\nenabled=on\nmax_passes=9\ncjk_only=on\n"
                "ignore_spaces_between=on\nrepeat_until_stable=on\n\n"
-               "[replace]\n.,=\xEF\xBC\x8C\n");
+               "[punctuation_replace]\n.,=\xEF\xBC\x8C\n");
 
     auto loaded = sfh::load_config(root);
     SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
@@ -280,18 +278,16 @@ SFH_TEST(config_packaged_defaults_are_fallbacks_and_user_files_win) {
     SFH_REQUIRE(loaded.config->dynamic_sentence_layout_enabled());
     SFH_REQUIRE(loaded.config->developer_punctuation_rules().max_passes == 9);
 
+    SFH_REQUIRE(std::filesystem::create_directory(root / L"mods"));
     write_config(root, valid_ini);
-    SFH_REQUIRE(std::filesystem::create_directories(root / L"dev", error));
-    SFH_REQUIRE(!error);
-    write_file(root / L"dev" / L"punctuation-rules.ini",
-               "[settings]\nenabled=on\nmax_passes=7\ncjk_only=on\n"
-               "ignore_spaces_between=on\nrepeat_until_stable=on\n\n"
-               "[replace]\n.,=\xEF\xBC\x8C\n");
     loaded = sfh::load_config(root);
     SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
     SFH_REQUIRE(loaded.config.has_value());
     SFH_REQUIRE(!loaded.config->dynamic_sentence_layout_enabled());
-    SFH_REQUIRE(loaded.config->developer_punctuation_rules().max_passes == 7);
+    SFH_REQUIRE(loaded.config->developer_punctuation_rules().max_passes == 64);
+
+    write_config(root, "[invalid]");
+    SFH_REQUIRE(sfh::load_config(root).status == sfh::ConfigLoadStatus::invalid);
 }
 
 SFH_TEST(config_existing_dangling_ini_is_invalid) {
@@ -479,12 +475,12 @@ SFH_TEST(config_developer_punctuation_ini_is_strict_and_defaults_on_failure) {
     SFH_REQUIRE(!loaded.config->developer_punctuation_rules().replacements.empty());
     SFH_REQUIRE(loaded.config->developer_punctuation_rules().max_passes == 64);
 
-    std::error_code error;
-    SFH_REQUIRE(std::filesystem::create_directories(root / L"dev", error));
-    SFH_REQUIRE(!error);
-    write_file(root / L"dev" / L"punctuation-rules.ini",
-        "\xEF\xBB\xBF# \xE4\xB8\xAD\xE6\x96\x87\xE6\xB3\xA8\xE9\x87\x8A\n"
-        "[settings]\n"
+    const auto write_rules = [&](std::string_view rules) {
+        write_config(root, "\xEF\xBB\xBF" + std::string(valid_ini) + '\n' + std::string(rules));
+    };
+    write_rules(
+        "# \xE4\xB8\xAD\xE6\x96\x87\xE6\xB3\xA8\xE9\x87\x8A\n"
+        "[punctuation]\n"
         "// \xE4\xB8\xAD\xE6\x96\x87\xE6\xB3\xA8\xE9\x87\x8A\n"
         "enabled=on\n"
         "max_passes=7\n"
@@ -492,7 +488,7 @@ SFH_TEST(config_developer_punctuation_ini_is_strict_and_defaults_on_failure) {
         "ignore_spaces_between=on\n"
         "repeat_until_stable=on\n"
         "\n"
-        "[replace]\n"
+        "[punctuation_replace]\n"
         "; \xE4\xB8\xAD\xE6\x96\x87\xE7\xA4\xBA\xE4\xBE\x8B\xEF\xBC\x9A.,=\xEF\xBC\x8C\n"
         ".,=\xEF\xBC\x8C\n"
         "\xEF\xBC\x8C\xE3\x80\x82=\xE3\x80\x82\n"
@@ -517,9 +513,8 @@ SFH_TEST(config_developer_punctuation_ini_is_strict_and_defaults_on_failure) {
     SFH_REQUIRE(rules.replacements[3].from == u";;");
     SFH_REQUIRE(rules.replacements[3].to == u";");
 
-    write_file(root / L"dev" / L"punctuation-rules.ini",
-               "[settings]\nenabled=on\nmax_passes=7\ncjk_only=on\n"
-               "ignore_spaces_between=on\nrepeat_until_stable=on\n\n[replace]\n"
+    write_rules("[punctuation]\nenabled=on\nmax_passes=7\ncjk_only=on\n"
+               "ignore_spaces_between=on\nrepeat_until_stable=on\n\n[punctuation_replace]\n"
                ".,=\xEF\xBC\x8C\n.,=\xEF\xBC\x8C\n");
     loaded = sfh::load_config(root);
     SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
@@ -529,9 +524,8 @@ SFH_TEST(config_developer_punctuation_ini_is_strict_and_defaults_on_failure) {
     SFH_REQUIRE(defaults.max_passes == 64);
     SFH_REQUIRE(!defaults.replacements.empty());
 
-    write_file(root / L"dev" / L"punctuation-rules.ini",
-        "[settings]\nenabled=on\nmax_passes=7\ncjk_only=off\n"
-        "ignore_spaces_between=off\nrepeat_until_stable=off\n\n[replace]\n.,=\xEF\xBC\x8C\n");
+    write_rules("[punctuation]\nenabled=on\nmax_passes=7\ncjk_only=off\n"
+        "ignore_spaces_between=off\nrepeat_until_stable=off\n\n[punctuation_replace]\n.,=\xEF\xBC\x8C\n");
     loaded = sfh::load_config(root);
     SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
     SFH_REQUIRE(loaded.config.has_value());
@@ -540,29 +534,24 @@ SFH_TEST(config_developer_punctuation_ini_is_strict_and_defaults_on_failure) {
     SFH_REQUIRE(!configured.ignore_spaces_between);
     SFH_REQUIRE(!configured.repeat_until_stable);
 
-    write_file(root / L"dev" / L"punctuation-rules.ini",
-        "[settings]\nenabled=on\nmax_passes=7\ncjk_only=on\n"
-        "ignore_spaces_between=on\nrepeat_until_stable=on\n\n[replace]\n,=,,,,,,,,\n");
+    write_rules("[punctuation]\nenabled=on\nmax_passes=7\ncjk_only=on\n"
+        "ignore_spaces_between=on\nrepeat_until_stable=on\n\n[punctuation_replace]\n,=,,,,,,,,\n");
     loaded = sfh::load_config(root);
     SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
     SFH_REQUIRE(loaded.config.has_value());
     SFH_REQUIRE(loaded.config->developer_punctuation_rules().max_passes == 64);
 
-    write_file(root / L"dev" / L"punctuation-rules.ini",
-        "[settings]\nenabled=on\nmax_passes=7\ncjk_only=on\n"
-        "ignore_spaces_between=on\nrepeat_until_stable=on\n\n[replace]\n,=.\n");
+    write_rules("[punctuation]\nenabled=on\nmax_passes=7\ncjk_only=on\n"
+        "ignore_spaces_between=on\nrepeat_until_stable=on\n\n[punctuation_replace]\n,=.\n");
     loaded = sfh::load_config(root);
     SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
     SFH_REQUIRE(loaded.config.has_value());
     SFH_REQUIRE(loaded.config->developer_punctuation_rules().max_passes == 64);
 }
 
-SFH_TEST(config_main_ini_sections_override_legacy_punctuation_and_allow_language) {
+SFH_TEST(config_main_ini_allows_language_and_punctuation_sections) {
     TempDirectory temp;
     const auto root = prepare_root(temp);
-    std::filesystem::create_directory(root / L"dev");
-    write_file(root / L"dev" / L"punctuation-rules.ini",
-        "[settings]\nenabled=on\nmax_passes=7\n[replace]\n,,=,\n");
     const auto main = std::string("\xEF\xBB\xBF") + std::string(valid_ini) +
         "\n[language]\nshow_selector=off\nprofile=zh-CN\nselector_default=zh-CN\n"
         "[punctuation]\nenabled=off\nmax_passes=3\ncjk_only=on\n"
@@ -579,6 +568,58 @@ SFH_TEST(config_main_ini_sections_override_legacy_punctuation_and_allow_language
     const auto invalid_rules = sfh::load_config(root);
     SFH_REQUIRE(invalid_rules.config.has_value());
     SFH_REQUIRE(invalid_rules.config->developer_punctuation_rules().max_passes == 64);
+}
+
+SFH_TEST(config_release_punctuation_rules_match_compiled_order_and_share_cache) {
+    const auto release_path = std::filesystem::path(__FILEW__).parent_path().parent_path() /
+        L"config" / L"SorceryFontHook.release.ini";
+    std::ifstream release_file(release_path, std::ios::binary);
+    SFH_REQUIRE(release_file.good());
+    const std::string installed_bytes((std::istreambuf_iterator<char>(release_file)), {});
+    const auto section = installed_bytes.find("[punctuation]");
+    SFH_REQUIRE(section != std::string::npos);
+    auto tail = installed_bytes.substr(section);
+    const auto pass_limit = tail.find("max_passes=64");
+    SFH_REQUIRE(pass_limit != std::string::npos);
+    tail.replace(pass_limit, sizeof("max_passes=64") - 1, "max_passes=63");
+
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    write_config(root, std::string(valid_ini) + '\n' + tail);
+    auto altered = sfh::load_config(root);
+    SFH_REQUIRE(altered.config);
+    const auto& loaded = altered.config->developer_punctuation_rules();
+    SFH_REQUIRE(loaded.max_passes == 63);
+    const auto expected = sfh::compiled_punctuation_rules();
+    SFH_REQUIRE(loaded.replacements.size() == expected.replacements.size());
+    for (std::size_t i = 0; i < expected.replacements.size(); ++i) {
+        SFH_REQUIRE(loaded.replacements[i].from == expected.replacements[i].from);
+        SFH_REQUIRE(loaded.replacements[i].to == expected.replacements[i].to);
+    }
+
+    write_config(root, std::string(valid_ini) + '\n' + installed_bytes.substr(section));
+    const auto genuine = sfh::load_config(root);
+    SFH_REQUIRE(genuine.config);
+    const sfh::CompiledPunctuationRules installed(genuine.config->developer_punctuation_rules());
+    const sfh::CompiledPunctuationRules compiled(expected);
+    SFH_REQUIRE(&installed.rules() == &compiled.rules());
+}
+
+SFH_TEST(config_punctuation_rule_limit_accepts_192_and_warns_on_fallback) {
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    std::string ini = std::string(valid_ini) + "\n[punctuation]\nenabled=on\nmax_passes=7\n"
+        "cjk_only=on\nignore_spaces_between=on\nrepeat_until_stable=on\n[punctuation_replace]\n";
+    for (int i = 100; i < 292; ++i) ini += std::to_string(i) + "=。\n";
+    write_config(root, ini);
+    auto loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.config && loaded.config->developer_punctuation_rules().replacements.size() == 192);
+    write_config(root, ini + "292=。\n");
+    loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.config && loaded.config->developer_punctuation_rules().max_passes == 64);
+    std::ifstream log(root / L"SorceryFontHook.log");
+    const std::string bytes((std::istreambuf_iterator<char>(log)), {});
+    SFH_REQUIRE(bytes.find("punctuation rules limit=192 exceeded") != std::string::npos);
 }
 
 SFH_TEST(config_map_label_scale_is_bounded_and_independent_of_body_scale) {
@@ -1235,37 +1276,64 @@ SFH_TEST(resource_store_spellbook_pages_are_exact_bounded_rgb_or_rgba_png) {
     SFH_REQUIRE(!fresh.load_spellbook_page("spellbook-01-left").bytes);
 }
 
-SFH_TEST(config_distance_font_pair_and_bitmap_override) {
+SFH_TEST(config_ignores_obsolete_font_rendering_and_distance_files) {
     TempDirectory temp;
     const auto root = prepare_root(temp);
-    const auto distance = root / "mods" / "fonts" / "distance";
+    const auto font_root = root / "mods" / "fonts";
+    const auto distance = font_root / "distance";
     std::filesystem::create_directory(distance);
     write_file(distance / "zh_Baskerville.font", "distance-font");
-    auto ini = std::string(valid_ini);
-    ini.insert(ini.find("font_root="), "font_rendering=auto\n");
-    write_config(root, ini);
-    auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config->mapping_for("Baskerville")->font_path.parent_path() != distance);
     write_file(distance / "zh_Baskerville.ktx", "distance-atlas");
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config->mapping_for("Baskerville")->font_path.parent_path() == distance);
-    SFH_REQUIRE(loaded.config->mapping_for("Baskerville")->atlas_path.parent_path() == distance);
-    ini.replace(ini.find("font_rendering=auto"), 19, "font_rendering=bitmap");
-    write_config(root, ini);
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config->mapping_for("Baskerville")->font_path.parent_path() != distance);
+    for (const auto settings : {"", "font_rendering=auto\n", "font_rendering=bitmap\n",
+            "font_rendering=sdf\nfont_rendering=\nfont_rendering=unknown=[mode]\n"}) {
+        auto ini = std::string(valid_ini);
+        ini.insert(ini.find("font_root="), settings);
+        write_config(root, ini);
+        const auto loaded = sfh::load_config(root);
+        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded && loaded.config);
+        const auto* mapping = loaded.config->mapping_for("Baskerville");
+        SFH_REQUIRE(mapping->font_path.parent_path() == font_root);
+        SFH_REQUIRE(mapping->atlas_path.parent_path() == font_root);
+    }
+}
+
+SFH_TEST(config_typography_defaults_and_independent_spacing_override) {
+    using sfh::KinsokuMode;
+    using sfh::TypographyMode;
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    struct Case {
+        std::string_view settings;
+        KinsokuMode kinsoku;
+        TypographyMode typography;
+        bool spacing;
+    };
+    for (const auto& entry : std::array{
+            Case{"", KinsokuMode::strict, TypographyMode::standard, true},
+            Case{"kinsoku_mode=loose\ntypography_mode=off\n", KinsokuMode::loose, TypographyMode::off, false},
+            Case{"cjk_latin_spacing=ON\ntypography_mode=OFF\n", KinsokuMode::strict, TypographyMode::off, true},
+            Case{"typography_mode=off\ncjk_latin_spacing=on\n", KinsokuMode::strict, TypographyMode::off, true},
+            Case{"typography_mode=Strict\ncjk_latin_spacing=off\n", KinsokuMode::strict, TypographyMode::strict_mode, false},
+            Case{"typography_mode=strict\n", KinsokuMode::strict, TypographyMode::strict_mode, true},
+            Case{"kinsoku_mode=\ntypography_mode=unknown\ncjk_latin_spacing=\n",
+                KinsokuMode::strict, TypographyMode::standard, true},
+            Case{"typography_mode=off\ncjk_latin_spacing=invalid\n", KinsokuMode::strict, TypographyMode::off, false},
+        }) {
+        auto ini = std::string(valid_ini);
+        ini.insert(ini.find("font_root="), entry.settings);
+        write_config(root, ini);
+        const auto loaded = sfh::load_config(root);
+        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded && loaded.config);
+        SFH_REQUIRE(loaded.config->kinsoku_mode() == entry.kinsoku);
+        SFH_REQUIRE(loaded.config->typography_mode() == entry.typography);
+        SFH_REQUIRE(loaded.config->cjk_latin_spacing() == entry.spacing);
+    }
 }
 
 SFH_TEST(config_accepts_update_section_and_shipped_ini_templates) {
     TempDirectory temp;
     const auto root = prepare_root(temp);
-    const auto distance = root / L"mods" / L"fonts" / L"distance";
-    std::filesystem::create_directory(distance);
-    write_file(distance / L"zh_Baskerville.font", "distance-font");
-    write_file(distance / L"zh_Baskerville.ktx", "distance-atlas");
+    const auto font_root = root / L"mods" / L"fonts";
 
     const std::string with_update = std::string(valid_ini) +
         "\n[update]\n; mirror\nmirror_url=\n";
@@ -1273,7 +1341,7 @@ SFH_TEST(config_accepts_update_section_and_shipped_ini_templates) {
     auto loaded = sfh::load_config(root);
     SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
     SFH_REQUIRE(loaded.config.has_value());
-    SFH_REQUIRE(loaded.config->mapping_for("Baskerville")->font_path.parent_path() == distance);
+    SFH_REQUIRE(loaded.config->mapping_for("Baskerville")->font_path.parent_path() == font_root);
 
     const std::string with_mirror = std::string(valid_ini) +
         "\n[update]\nmirror_url=https://mirror.example/locale-update.json\n";
@@ -1283,21 +1351,19 @@ SFH_TEST(config_accepts_update_section_and_shipped_ini_templates) {
     SFH_REQUIRE(loaded.config.has_value());
 
     const auto repo_config = std::filesystem::path(__FILE__).parent_path().parent_path() / L"config";
-    for (const auto* filename : {L"SorceryFontHook.release.ini", L"SorceryFontHook.example.ini"}) {
-        std::ifstream input(repo_config / filename, std::ios::binary);
-        SFH_REQUIRE(input.good());
-        const std::string contents((std::istreambuf_iterator<char>(input)),
-                                   std::istreambuf_iterator<char>());
-        SFH_REQUIRE(!contents.empty());
-        write_config(root, contents);
-        loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-        SFH_REQUIRE(loaded.config.has_value());
-        if (std::wstring_view(filename) == L"SorceryFontHook.release.ini") {
-            const auto* baskerville = loaded.config->mapping_for("Baskerville");
-            SFH_REQUIRE(baskerville != nullptr);
-            SFH_REQUIRE(baskerville->font_path.parent_path() == distance);
-            SFH_REQUIRE(baskerville->atlas_path.parent_path() == distance);
-        }
-    }
+    std::ifstream input(repo_config / L"SorceryFontHook.release.ini", std::ios::binary);
+    SFH_REQUIRE(input.good());
+    const std::string contents((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
+    SFH_REQUIRE(!contents.empty());
+    write_config(root, contents);
+    loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
+    SFH_REQUIRE(loaded.config.has_value());
+    const auto* baskerville = loaded.config->mapping_for("Baskerville");
+    SFH_REQUIRE(baskerville != nullptr);
+    SFH_REQUIRE(baskerville->font_path.parent_path() == font_root);
+    SFH_REQUIRE(baskerville->atlas_path.parent_path() == font_root);
+    SFH_REQUIRE(loaded.config->kinsoku_mode() == sfh::KinsokuMode::strict);
+    SFH_REQUIRE(loaded.config->typography_mode() == sfh::TypographyMode::standard);
+    SFH_REQUIRE(loaded.config->cjk_latin_spacing());
 }

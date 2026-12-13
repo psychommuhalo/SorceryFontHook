@@ -1734,5 +1734,533 @@
     "translation": "⟦TheMonsterPutsHis:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦TheMonsterPutsHis:01⟧ = {[The monster] puts his guard up. A strong attack would be wasteful now: a light jab will do as much damage, and save your power.<br>&lt;t&gt;To select a weak attack, move your character a small distance to the right of the defending stance.&lt;/t&gt;|[The monster] {raises|lifts|moves up} his {fists|guard}.}"
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1",
+    "original": ", so you are hurt. ",
+    "translation": "，所以你为此受了创。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.0",
+    "original": "He ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.2",
+    "original": " your own strong ",
+    "translation": "你那刚猛的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.sequence.1.0",
+    "original": "You ",
+    "translation": "你疼得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.strong.0.0.6.sequence.1.2",
+    "original": " in pain!",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.1",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.1.0",
+    "original": "You ",
+    "translation": "这股冲击力震得你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monsterLeads.plays.playerLines.weak.0.0.4.sequence.1.2",
+    "original": " from the impact.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.0.1",
+    "original": " puts his guard up. A strong attack would be wasteful now: a light jab will do as much damage, and save your power.<br><t>To select a weak attack, move your character a small distance to the right of the defending stance.</t>",
+    "translation": "摆出防御架势。此刻若用强力攻击将得不偿失：轻巧的刺拳同样能造成伤害，还能节省体力。<br><t>要选择轻攻击，请将你的角色在防御姿态的基础上向右移动一小段距离。</t>",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.3",
+    "original": " his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.defend.0.0.0.sequence.1.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.0.1",
+    "original": " is breathless and about to swing with little force. ",
+    "translation": "气喘吁吁，挥击乏力。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.0.2.else.0",
+    "original": "'Now, you just stand there while I hit you,' ",
+    "translation": "“现在你就站在那儿，让我来打。”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.0.2.else.2",
+    "original": " pants.<br><t>Make a medium attack by pulling your character to the right.</t>",
+    "translation": "气喘吁吁。<br><t>通过将你的角色向右拉动来进行中等强度的攻击。</t>",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.1.1",
+    "original": " is wheezing and breathless.<br><t>",
+    "translation": "呼吸急促，喘着粗气。<br><t>",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.2.0",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.2.2",
+    "original": ",' ",
+    "translation": "，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.0.sequence.2.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0.0",
+    "original": "'Prepare to see stars!' ",
+    "translation": "“准备好眼冒金星吧！”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.0.2",
+    "original": " declares. 'You'd better put ‘em up!'<br><t>",
+    "translation": "叫嚣道，“你最好乖乖举起拳头！”<br><t>",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.0",
+    "original": "'This time I'll knock you down,' ",
+    "translation": "“这次我非把你打趴下不可，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.1.2",
+    "original": " declares.<br><t>",
+    "translation": "恶狠狠地说道。<br><t>",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.0",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.2",
+    "original": "' ",
+    "translation": "”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0.sequence.2.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.0",
+    "original": "'Why, you,' ",
+    "translation": "“好你个小兔崽子，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.2",
+    "original": " grumbles, preparing a medium swing. ",
+    "translation": "嘟囔着，正蓄力准备一记中等强度的挥击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.0",
+    "original": "'This time I've got you, ",
+    "translation": "“这回我吃定你了，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.2",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.4",
+    "original": ".'<br><t>",
+    "translation": "。”<br><t>",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.0.3.else.6",
+    "original": ".</t>",
+    "translation": "。</t>",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.0",
+    "original": "'",
+    "translation": "”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.2",
+    "original": ",' ",
+    "translation": "，”",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.monstersPlan.plays.monsterLines.weak.0.0.0.sequence.1.4",
+    "original": " says.",
+    "translation": "说道。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "The Beggar is not a powerful opponent. You should be able to easily overpower him. ",
+    "translation": "这乞丐算不上什么强敌。你应该能轻易将他压倒。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.defend.0.0.1",
+    "original": " lifts his fists in defence ",
+    "translation": "同样举拳架起防御",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.dodge.0.0.2.else.0",
+    "original": "chooses a light attack, expecting yours to be even lower - ",
+    "translation": "选择了一记轻击，以为你的攻势会更弱——",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.dodge.0.0.2.else.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.strong.0.0.1",
+    "original": " swings at you wildly ",
+    "translation": "向你狂乱地挥去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.strong.0.0.2.else.0",
+    "original": " in return! ",
+    "translation": "予以还击！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.strong.0.0.2.else.1.then.0",
+    "original": "His blow overpowers yours ",
+    "translation": "他的猛击彻底压倒了你，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.strong.0.0.2.else.1.then.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.opening.plays.monsterLines.weak.0.0.1",
+    "original": " swings with moderate strength. ",
+    "translation": "蓄力挥出一记中等强度的攻击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.formatStrings.1.0.0.4",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.defend.0.0.1",
+    "original": " also defends. ",
+    "translation": "同样架起防守。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.1",
+    "original": " a ",
+    "translation": "了一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.3",
+    "original": " attack",
+    "translation": "攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.1.0",
+    "original": "attacks ",
+    "translation": "发起了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3",
+    "original": ". ",
+    "translation": "的攻势。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.3",
+    "original": " a strong attack",
+    "translation": "一记强攻",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.4.sequence.1.0",
+    "original": ". Your defence ",
+    "translation": "。你的防御",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.strong.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.3",
+    "original": " a medium attack",
+    "translation": "一记中等强度的攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.4.sequence.1.0",
+    "original": ". Your defence ",
+    "translation": "。你的防御",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerDefends.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.0.0.0.1",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.0.0.0.2.then.1",
+    "original": " for",
+    "translation": "向",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.0.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.1.0.0.1",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.formatStrings.1.0.0.7",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": ", who ",
+    "translation": "，而他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.defend.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0",
+    "original": ", who tries a ",
+    "translation": "，而他试图发动一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2",
+    "original": " attack.",
+    "translation": "攻击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3.sequence.0.0",
+    "original": "<br><t>Overpowering a weak attack is easy, ",
+    "translation": "<br><t>压倒一次弱攻轻而易举，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.strong.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": ", who ",
+    "translation": "，而他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.2",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.4",
+    "original": " attack",
+    "translation": "攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.monsterLines.weak.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.4",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.dodge.0.0.6",
+    "original": " attack.",
+    "translation": "攻击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.3",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.strong.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.3",
+    "original": " a medium ",
+    "translation": "一记中等强度的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.beggar_tutorial.situationContent.playerLeads.plays.playerLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
   }
 ]

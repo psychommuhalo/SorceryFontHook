@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
+import logging
 from pathlib import Path
 import re
 from typing import Iterable
@@ -16,8 +18,13 @@ _CJK_SPACING = re.compile(
     r"(?=([\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff][ \t]+"
     r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]))"
 )
-_MAX_RULE_BYTES = 4096
-_MAX_REPLACEMENTS = 96
+_MAX_REPLACEMENTS = 192
+_LOGGER = logging.getLogger(__name__)
+_PUNCTUATION_SPACES = " \t\u3000\u00A0"
+_INLINE_TAGS = frozenset({"i", "b", "u", "em", "strong", "font", "span", "color"})
+_TAG_START = re.compile(r"<(?=[A-Za-z/])")
+_TAG = re.compile(r"""</?([^\s/>]*)[^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>""")
+_CROSS_TAG_MARKS = frozenset(",、，.。!！?？:：;；”—’…")
 
 
 @dataclass(frozen=True)
@@ -51,9 +58,12 @@ def _valid_rule_text(value: str, minimum: int) -> bool:
 
 
 def load_punctuation_rules(path: Path | None = None) -> PunctuationRules:
-    """Load the explicit developer INI with the native parser's strict schema."""
+    """Read the release INI, an explicit file, or an installed hook directory."""
 
     selected = PUNCTUATION_RULES_PATH if path is None else Path(path)
+    if selected.is_dir():
+        player = selected / "mods/SorceryFontHook.ini"
+        selected = player if player.exists() else selected / "defaults/mods/SorceryFontHook.ini"
     try:
         if not selected.is_file() or selected.is_symlink():
             raise _invalid(selected)
@@ -63,11 +73,7 @@ def load_punctuation_rules(path: Path | None = None) -> PunctuationRules:
         text = raw.decode("utf-8-sig")
         if "\0" in text:
             raise _invalid(selected)
-        unified = any(line.strip() in ('[punctuation]', '[punctuation_replace]')
-                      for line in text.splitlines())
-        if not unified and len(raw) > _MAX_RULE_BYTES:
-            raise _invalid(selected)
-
+        names = {"[punctuation]": "settings", "[punctuation_replace]": "replace"}
         section: str | None = None
         sections: set[str] = set()
         settings: dict[str, object] = {
@@ -96,8 +102,6 @@ def load_punctuation_rules(path: Path | None = None) -> PunctuationRules:
                 or content.startswith("//")
             ):
                 continue
-            names = ({'[punctuation]': 'settings', '[punctuation_replace]': 'replace'}
-                     if unified else {'[settings]': 'settings', '[replace]': 'replace'})
             if content in names:
                 candidate = names[content]
                 if candidate in sections:
@@ -105,12 +109,12 @@ def load_punctuation_rules(path: Path | None = None) -> PunctuationRules:
                 sections.add(candidate)
                 section = candidate
                 continue
-            if unified and content.startswith('[') and content.endswith(']'):
+            if content.startswith('[') and content.endswith(']'):
                 section = None
                 continue
-            if unified and section is None:
+            if section is None:
                 continue
-            if section is None or content.startswith("[") or content.endswith("]"):
+            if content.startswith("[") or content.endswith("]"):
                 raise _invalid(selected)
             key, separator, value = content.partition("=")
             key = key.strip(" \t")
@@ -140,8 +144,10 @@ def load_punctuation_rules(path: Path | None = None) -> PunctuationRules:
                 or len(value) > len(source)
                 or source == value
                 or source in sources
-                or len(replacements) == _MAX_REPLACEMENTS
             ):
+                raise _invalid(selected)
+            if len(replacements) == _MAX_REPLACEMENTS:
+                _LOGGER.warning("punctuation rules exceed limit %d: %s", _MAX_REPLACEMENTS, selected)
                 raise _invalid(selected)
             sources.add(source)
             replacements.append((source, value))
@@ -214,12 +220,18 @@ def compose_runtime_fragments(
 
 
 def _match_rule(
-    text: str, index: int, source: str, ignore_spaces_between: bool
+    text: list[str], index: int, source: str, ignore_spaces_between: bool,
+    inline_tags: set[int],
 ) -> int | None:
     cursor = index
+    cross_tags = inline_tags and all(character in _CROSS_TAG_MARKS for character in source)
     for part, expected in enumerate(source):
-        if ignore_spaces_between and part:
-            while cursor < len(text) and text[cursor] in " \t":
+        if part:
+            while cursor < len(text) and (
+                (cross_tags and cursor in inline_tags)
+                or (ignore_spaces_between and len(text[cursor]) == 1
+                    and text[cursor] in _PUNCTUATION_SPACES)
+            ):
                 cursor += 1
         if cursor == len(text) or text[cursor] != expected:
             return None
@@ -227,21 +239,55 @@ def _match_rule(
     return cursor
 
 
+@lru_cache(maxsize=8)
+def _rules_by_first_character(
+    replacements: tuple[tuple[str, str], ...],
+) -> dict[str, list[tuple[str, str]]]:
+    buckets: dict[str, list[tuple[str, str]]] = {}
+    for source, target in replacements:
+        buckets.setdefault(source[0], []).append((source, target))
+    return buckets
+
+
+def _punctuation_tokens(text: str) -> tuple[list[str], set[int]]:
+    characters: list[str] = []
+    inline_tags: set[int] = set()
+    previous = 0
+    while (start := _TAG_START.search(text, previous)) is not None:
+        tag = _TAG.match(text, start.start())
+        if tag is None:
+            return [text], set()
+        characters.extend(text[previous : tag.start()])
+        if tag[1] in _INLINE_TAGS:
+            inline_tags.add(len(characters))
+        characters.append(tag[0])
+        previous = tag.end()
+    characters.extend(text[previous:])
+    return characters, inline_tags
+
+
 def _punctuation_pass(text: str, rules: PunctuationRules) -> tuple[str, bool]:
+    characters, inline_tags = _punctuation_tokens(text)
     output: list[str] = []
     index = 0
     changed = False
-    while index < len(text):
-        for source, target in rules.replacements:
-            end = _match_rule(text, index, source, rules.ignore_spaces_between)
+    buckets = _rules_by_first_character(rules.replacements)
+    while index < len(characters):
+        for source, target in buckets.get(characters[index], ()):
+            end = _match_rule(characters, index, source, rules.ignore_spaces_between, inline_tags)
             if end is None:
                 continue
-            output.append(target)
+            if inline_tags:
+                remaining = iter(target)
+                for cursor in range(index, end):
+                    output.append(characters[cursor] if cursor in inline_tags else next(remaining, ""))
+            else:
+                output.append(target)
             index = end
             changed = True
             break
         else:
-            output.append(text[index])
+            output.append(characters[index])
             index += 1
     return "".join(output), changed
 
@@ -249,7 +295,7 @@ def _punctuation_pass(text: str, rules: PunctuationRules) -> tuple[str, bool]:
 def apply_punctuation_rules(text: str, rules: PunctuationRules) -> str:
     """Apply one root-level rule-table invocation with native pass semantics."""
 
-    if not rules.enabled or (rules.cjk_only and not _has_cjk_context(text)):
+    if not rules.enabled or (rules.cjk_only and not _has_cjk_context(_TAG.sub("", text))):
         return text
     seen = {text}
     current = text
@@ -308,12 +354,14 @@ def diagnose_preview_text(text: str, rules: PunctuationRules) -> dict[str, list[
     abnormal_cjk_spacing = [match.group(1) for match in _CJK_SPACING.finditer(text)]
 
     duplicate_punctuation: list[str] = []
+    characters, inline_tags = _punctuation_tokens(text)
+    buckets = _rules_by_first_character(rules.replacements)
     index = 0
-    while index < len(text):
-        for source, unused_target in rules.replacements:
-            end = _match_rule(text, index, source, rules.ignore_spaces_between)
+    while index < len(characters):
+        for source, _ in buckets.get(characters[index], ()):
+            end = _match_rule(characters, index, source, rules.ignore_spaces_between, inline_tags)
             if end is not None:
-                duplicate_punctuation.append(text[index:end])
+                duplicate_punctuation.append("".join(characters[index:end]))
                 index = end
                 break
         else:

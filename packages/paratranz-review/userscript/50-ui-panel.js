@@ -88,7 +88,6 @@
     if (index.rowPos?.has(query)) return query;
     const wanted = core.rowIdentity(query);
     const file = fileIdOf(query);
-    const numericRoute = /^\d+$/.test(wanted.route);
     const byId = wanted.id ? index.byId.get(wanted.id) : null;
     const values = byId || (wanted.key ? index.byKey.get(wanted.key) : index.keylessByOccurrence?.get(wanted.index));
     const matches = (Array.isArray(values) ? values : values ? [values] : []).filter(row => {
@@ -99,7 +98,7 @@
       if (wanted.key && actual.key !== wanted.key) return false;
       if (wanted.original && actual.original.trim() !== wanted.original.trim()) return false;
       if (wanted.index !== null && actual.index !== null && actual.index !== wanted.index) return false;
-      return !wanted.route || numericRoute || !actual.route || /^\d+$/.test(actual.route) || actual.route === wanted.route;
+      return !wanted.route || !actual.route || core.routeKey(actual.route) === core.routeKey(wanted.route);
     });
     return matches.length === 1 ? matches[0] : null;
   }
@@ -110,7 +109,7 @@
     const targetTemplate = sentence.targetTemplate ?? sentence.templateTranslation ?? '';
     const source = template ? sourceTemplate : complete.english ?? sentence.englishComplete ?? sentence.source ?? '';
     const translation = template ? targetTemplate || source
-      : (complete.chinese ?? sentence.chineseComplete ?? sentence.translation) || source;
+      : complete.chinese ?? sentence.chineseComplete ?? sentence.translation ?? source;
     return { ...sentence, sentence, version: sentence.version, source, translation, context: sentence.context,
       slotBindings: sentence.slotBindings || [], sourceTemplate: template ? sourceTemplate : undefined,
       targetTemplate: template ? targetTemplate : undefined, currentRowOverlay: null };
@@ -130,12 +129,14 @@
       if (!refs.has(row)) {
         const { id, key, original, index, route, physical } = namespace.core.rowIdentity(row);
         refs.set(row, rows.length);
-        rows.push({ id, key, original, rowIndex: index ?? undefined, logicalRoute: route, __file: physical,
+        rows.push({ id, key, original, stage: row.stage, rowIndex: index ?? undefined, logicalRoute: route,
+          __file: route || !fileIdOf(row) ? physical : '',
           __fileId: fileIdOf(row), translation: translationOf(row), context: context(row.context), __ptContext: context(row.__ptContext) });
       }
       return refs.get(row);
     };
     const pack = value => ({ kind: value.kind, version: value.version, source: value.source, translation: value.translation,
+      displayTemplate: value.displayTemplate, opaqueDisplay: value.opaqueDisplay, expandedTarget: value.expandedTarget,
       englishComplete: value.englishComplete, chineseComplete: value.chineseComplete, sourceTemplate: value.sourceTemplate,
       targetTemplate: value.targetTemplate, context: context(value.context), row: ref(value.row), members: (value.rows || []).map(ref),
       slotBindings: (value.slotBindings || []).map(binding => ({ label: binding.token, sourceIndex: binding.sourceIndex,
@@ -219,7 +220,7 @@
     let lastFlowSentence = null;
     let lastFlowMode = '';
     let complete = null;
-    let targets = new Map();
+    let targets = new WeakMap();
     let highlighted = [];
     let shownRow = null;
     let markNodes = new Map();
@@ -269,14 +270,23 @@
         chunks.push(leaf?.templateToken ? { text, leaf } : text);
       }
       if (model?.[language] && leaves.length) walk(model[language]);
-      if (!chunks.some(chunk => typeof chunk !== 'string')
-        || chunks.map(chunk => typeof chunk === 'string' ? chunk : chunk.text).join('') !== value) {
+      const rendered = chunks.map(chunk => typeof chunk === 'string' ? chunk : chunk.text).join('');
+      if (!chunks.some(chunk => typeof chunk !== 'string') || rendered.trim() !== value.trim()) {
         element.textContent = value;
         return;
       }
+      // The sentence retains the authored boundary whitespace even when its
+      // flow template uses a different amount of padding.
+      const keepBoundary = rendered === value;
+      const start = keepBoundary ? 0 : rendered.length - rendered.trimStart().length;
+      const end = keepBoundary ? rendered.length : rendered.trimEnd().length;
+      let offset = 0;
       const nodes = chunks.map(chunk => {
-        if (typeof chunk === 'string') return chunk;
-        const { leaf, text } = chunk;
+        const raw = typeof chunk === 'string' ? chunk : chunk.text;
+        const text = raw.slice(Math.max(start - offset, 0), Math.max(end - offset, 0));
+        offset += raw.length;
+        if (typeof chunk === 'string' || !text) return text;
+        const { leaf } = chunk;
         const mark = doc.createElement('mark');
         mark.textContent = text;
         mark.dataset.slot = leaf.templateToken;
@@ -292,20 +302,16 @@
         }
         return mark;
       });
-      element.replaceChildren(...nodes);
-    }
-
-    function indexHighlights(sentence) {
-      targets = new Map();
-      if (!state.flowController?.model || !sentences.flowTargetForRow) return;
-      for (const row of sentence.rows || []) {
-        const target = sentences.flowTargetForRow(sentence, row, state.flowController.model, sentence.rows, settings.flowLanguage);
-        if (target) targets.set(core.rowIdentityKey(row), target);
-      }
+      if (keepBoundary) element.replaceChildren(...nodes);
+      else element.replaceChildren(value.match(/^\s*/)[0], ...nodes, value.slice(value.trimEnd().length));
     }
 
     function highlight() {
-      const target = state.resolvedRow && targets.get(core.rowIdentityKey(state.resolvedRow));
+      const { resolvedRow: row, activeSentence: sentence, flowController } = state;
+      if (row && sentence && flowController?.model && !targets.has(row)) {
+        targets.set(row, sentences.flowTargetForRow?.(sentence, row, flowController.model, sentence.rows, settings.flowLanguage));
+      }
+      const target = row && targets.get(row);
       state.flowController?.highlightCurrent?.(target?.paths || []);
       for (const mark of highlighted) mark.classList.toggle('is-current-entry', false);
       highlighted = (target?.paths || []).map(path => markNodes.get(path)).filter(Boolean);
@@ -318,6 +324,7 @@
       const sentence = state.activeSentence;
       const viewChanged = lastRenderKey !== sentence || !complete;
       if (viewChanged) {
+        targets = new WeakMap();
         lastRenderKey = sentence;
         complete = sentence ? sentences.completeSentenceView(sentence) : { english: '等待当前词条', chinese: '' };
         writeback.show(sentence, complete.chinese);
@@ -336,7 +343,7 @@
             if (readOnly) settings.flowLanguage = language;
             else Object.assign(settings, settingsApi.saveSettings({ ...settings, flowLanguage: language }));
             lastFlowMode = core.compositeKey(language, host.dataset.theme);
-            indexHighlights(state.activeSentence);
+            targets = new WeakMap();
             highlight();
           },
           onSelect(_path, hit) {
@@ -354,13 +361,13 @@
         }
         lastFlowSentence = sentence;
         lastFlowMode = mode;
-        indexHighlights(sentence);
+        targets = new WeakMap();
         flowChanged = true;
       } else if ((!sentence || !settings.flowEnabled) && state.flowController) {
         state.flowController.destroy?.();
         state.flowController = null;
         lastFlowSentence = null;
-        targets.clear();
+        targets = new WeakMap();
       }
       if (viewChanged || (flowChanged && !markNodes.size)) {
         markNodes = new Map();
@@ -431,10 +438,15 @@
       const promise = work.promise = (async () => {
         try {
           if (!inventory || options.force) inventory = Promise.resolve(api.files?.()).catch(() => []);
-          const [first, files] = await Promise.all([api.fileStrings(fileId, { signal, force: Boolean(options.force) }), inventory]);
-          if (request !== work || state.destroyed) return { ok: false, cancelled: true };
-          const group = routes?.siblingFiles?.(files, fileId) || [];
-          const rows = group.length > 1 ? await routes.loadFileGroup(api, fileId, first, files, { signal, force: Boolean(options.force) }) : first;
+          const fetchOptions = { signal, force: Boolean(options.force) };
+          const first = api.fileStrings(fileId, fetchOptions);
+          let group = [];
+          const groupRows = inventory.then(files => {
+            if (request !== work || state.destroyed || !routes) return first;
+            group = routes.siblingFiles(files, fileId);
+            return routes.loadFileGroup(api, fileId, first, files, { ...fetchOptions, siblings: group });
+          });
+          const [, rows] = await Promise.all([first, groupRows]);
           if (request !== work || state.destroyed) return { ok: false, cancelled: true };
           if (!Array.isArray(rows)) throw new Error('无法读取当前文件');
           const ids = new Set([fileId, ...group.map(file => String(file.id ?? file.file_id ?? file.fileId))]);

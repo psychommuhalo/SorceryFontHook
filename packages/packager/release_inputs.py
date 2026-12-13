@@ -1,7 +1,6 @@
-"""Template-first player translation sources and exact legacy fallback.
+"""Load the authoritative template translations for player releases.
 
 Physical ParaTranz shard names are transport names, not translation identity.
-The two editable trees stay separate; only the compiler view is overlaid.
 """
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
@@ -25,13 +24,11 @@ from .template_contracts import _BODY_ROOT_SUFFIXES, _BODY_TOKEN, _body_parse_to
 
 
 TEMPLATE_DIRECTORY = "模版句"
-FALLBACK_DIRECTORY = "完整句"
 
 
 @dataclass(frozen=True)
 class ReleaseInputs:
     templates: TranslationSnapshot
-    fallback: TranslationSnapshot
     effective: TranslationSnapshot
     review_only_rows: tuple[TranslationRow, ...] = ()
 
@@ -82,22 +79,6 @@ def _selected_files(root: Path):
             parts = complete[0]
         for index in sorted(parts):
             yield route, parts[index]
-
-
-def _read_tree(root: Path) -> tuple[dict, set[str]]:
-    rows = {}
-    routes = set()
-    for route, path in _selected_files(root):
-        routes.add(route)
-        raw_rows = _read_csv_rows(path) if path.suffix.lower() == '.csv' else _read_json_rows(path)
-        for raw in raw_rows:
-            text = raw.get('translation', '')
-            row = TranslationRow(route, raw['key'], raw['original'], text,
-                                 raw.get('stage', 3 if text else 0), raw.get('context'))
-            if row.exact_identity in rows:
-                raise ValueError(f"duplicate translation identity: {route}::{row.key}")
-            rows[row.exact_identity] = row
-    return rows, routes
 
 
 def usable(row: TranslationRow) -> bool:
@@ -240,22 +221,33 @@ def _matches_window_slots(row, document, window, tokens):
     return True
 
 
-def load_body_contexts(root: Path) -> dict[tuple[str, str, str], tuple[str, ...]]:
-    """Read only binding hints from the checked-in template layer."""
+def load_template_context(root: Path, registry: Mapping) -> tuple[dict, dict]:
+    """Read binding hints and explicitly migrated translations from the local templates."""
     from .source_graph import binding_context
 
+    migrated_identities = {
+        validate_exact_identity(entry)
+        for field in ('entries', 'template_owned') for entry in registry.get(field, ())
+        if entry.get('migrated_from_legacy') is True
+    }
     contexts = {}
+    migrated_rows = {}
     for route, path in _selected_files(root):
         raw_rows = _read_csv_rows(path) if path.suffix.lower() == ".csv" else _read_json_rows(path)
         for row in raw_rows:
+            identity = (route, row['key'], row['original'])
+            if identity in migrated_identities:
+                if identity in migrated_rows:
+                    raise ValueError(f"duplicate migrated translation identity: {route}::{row['key']}")
+                translation = row['translation']
+                migrated_rows[identity] = (translation, row.get('stage', 3 if translation else 0))
             if row["key"].endswith(_BODY_ROOT_SUFFIXES):
                 context = binding_context(row.get("context"))
                 if context:
-                    identity = (route, row["key"], row["original"])
                     if identity in contexts:
                         raise ValueError(f"duplicate template context: {route}::{row['key']}")
                     contexts[identity] = context
-    return contexts
+    return contexts, migrated_rows
 
 
 def _restore_body_context(rows, source_root, documents, contexts=None, body_slots=None):
@@ -322,7 +314,7 @@ _RELEASE_LAYERS_CACHE_MODULES = (
 def _release_layers_cache_tag(source_digest: str) -> str:
     pkg_dir = Path(__file__).resolve().parent
     hasher = hashlib.sha256()
-    hasher.update(f"release-layers/v1|py{sys.version_info[0]}.{sys.version_info[1]}|src={source_digest}|".encode("ascii"))
+    hasher.update(f"release-templates/v1|py{sys.version_info[0]}.{sys.version_info[1]}|src={source_digest}|".encode("ascii"))
     for name in _RELEASE_LAYERS_CACHE_MODULES:
         mod = pkg_dir / name
         if mod.is_file():
@@ -331,26 +323,18 @@ def _release_layers_cache_tag(source_digest: str) -> str:
     return hasher.hexdigest()
 
 
-def _load_release_layers(
+def _load_release_rows(
     root: Path, registry, *, cache_dir: Path | None = None, source_digest: str | None = None,
-    source_index: dict | None = None, contexts: dict | None = None,
+    source_index: dict | None = None, contexts: dict | None = None, migrated_rows: dict | None = None,
 ):
     root = Path(root)
-    template_files = list(_selected_files(root / TEMPLATE_DIRECTORY))
-    fallback_files = list(_selected_files(root / FALLBACK_DIRECTORY))
-    template_routes = {route for route, _ in template_files}
-    fallback_routes_raw = {route for route, _ in fallback_files}
-    route_map = {route: (route + '.json' if route + '.json' in template_routes else route)
-                 for route in fallback_routes_raw}
-    fallback_routes = set(route_map.values())
     source_root = root.parent / 'localization' / 'source'
 
     use_cache = cache_dir is not None and bool(source_digest) and registry is not None
-    cache_path = (Path(cache_dir) / "layers.pkl") if use_cache else None
+    cache_path = (Path(cache_dir) / "templates.pkl") if use_cache else None
     cache_tag = _release_layers_cache_tag(source_digest) if use_cache else ""
     old_files: dict = {}
     concat_cache = source_index.setdefault("concat", {}) if source_index is not None else ({} if use_cache else None)
-    static_fallback = source_index.setdefault("fallback", {}) if source_index is not None else None
     body_slots = source_index.setdefault("body_slots", {}) if source_index is not None else None
     dirty = False
     if use_cache and cache_path is not None and cache_path.is_file():
@@ -368,73 +352,40 @@ def _load_release_layers(
     new_files: dict = {}
     documents: dict = {}
 
-    def _load_layer(layer_name: str, files: list[tuple[str, Path]], remap: dict[str, str] | None):
-        nonlocal dirty
-        by_raw_route: dict[str, set] = {}
-        layer_rows: dict = {}
-        needs_remap = bool(remap and any(k != v for k, v in remap.items()))
-        remapped_items: list[tuple[tuple[str, str, str], TranslationRow]] = []
-        for route, path in files:
-            eff_route = remap[route] if remap is not None else route
-            ckey = None
-            cached_list = None
-            fallback_key = None
-            if static_fallback is not None and layer_name == "f":
-                # The graph key already includes every physical fallback file and its bytes.
-                fallback_key = (eff_route, path.relative_to(root).as_posix())
-                if fallback_key in static_fallback:
-                    cached_list = [TranslationRow(*record) for record in static_fallback[fallback_key]]
-            elif use_cache:
-                file_sha = hashlib.sha256(path.read_bytes()).hexdigest()
-                ckey = (layer_name, route, eff_route, file_sha)
-                cached_list = old_files.get(ckey)
-            if cached_list is not None:
-                if ckey is not None:
-                    new_files[ckey] = cached_list
-                file_rows = cached_list
-            else:
-                raw_rows = _read_csv_rows(path) if path.suffix.lower() == '.csv' else _read_json_rows(path)
-                file_map = {}
-                for raw in raw_rows:
-                    text = raw.get('translation', '')
-                    row = TranslationRow(eff_route, raw['key'], raw['original'], text,
-                                         raw.get('stage', 3 if text else 0), raw.get('context'))
-                    if row.exact_identity in file_map:
-                        raise ValueError(f"duplicate translation identity: {route}::{row.key}")
-                    file_map[row.exact_identity] = row
-                if registry is not None:
-                    _restore_body_context(file_map, source_root, documents,
-                                          contexts if layer_name == "t" else None, body_slots)
-                file_rows = list(file_map.values())
-                if fallback_key is not None:
-                    static_fallback[fallback_key] = [
-                        (*row.exact_identity, row.translation, row.stage, row.context) for row in file_rows
-                    ]
-                elif use_cache:
-                    new_files[ckey] = file_rows
-                    dirty = True
-            seen_raw = by_raw_route.setdefault(route, set())
-            for row in file_rows:
-                raw_id = (route, row.key, row.original)
-                if raw_id in seen_raw:
+    rows = {}
+    routes = set()
+    for route, path in _selected_files(root / TEMPLATE_DIRECTORY):
+        routes.add(route)
+        cache_key = (route, hashlib.sha256(path.read_bytes()).hexdigest()) if use_cache else None
+        file_rows = old_files.get(cache_key)
+        if file_rows is None:
+            raw_rows = _read_csv_rows(path) if path.suffix.lower() == '.csv' else _read_json_rows(path)
+            file_map = {}
+            for raw in raw_rows:
+                text = raw['translation']
+                row = TranslationRow(route, raw['key'], raw['original'], text,
+                                     raw.get('stage', 3 if text else 0), raw.get('context'))
+                if row.exact_identity in file_map:
                     raise ValueError(f"duplicate translation identity: {route}::{row.key}")
-                seen_raw.add(raw_id)
-                if needs_remap:
-                    remapped_items.append((raw_id, row))
-                else:
-                    layer_rows[row.exact_identity] = row
-        if needs_remap:
-            remapped_items.sort(key=lambda item: item[0])
-            layer_rows = {row.exact_identity: row for _, row in remapped_items}
-        return layer_rows
-
-    template_rows = _load_layer("t", template_files, None)
-    fallback_rows = _load_layer("f", fallback_files, route_map)
-    rows = dict(fallback_rows)
-    for identity, row in template_rows.items():
-        old = rows.get(identity)
-        if usable(row) or old is None or not usable(old):
-            rows[identity] = row
+                file_map[row.exact_identity] = row
+            if registry is not None:
+                _restore_body_context(file_map, source_root, documents, contexts, body_slots)
+            file_rows = tuple(file_map.values())
+            dirty = True
+        if cache_key is not None:
+            new_files[cache_key] = file_rows
+        for row in file_rows:
+            if row.exact_identity in rows:
+                raise ValueError(f"duplicate translation identity: {route}::{row.key}")
+            rows[row.exact_identity] = row
+    if migrated_rows:
+        for identity, (translation, stage) in migrated_rows.items():
+            if identity[0] not in routes or stage < 0:
+                continue
+            row = rows.get(identity)
+            migrated = TranslationRow(*identity, translation, stage, row.context if row is not None else None)
+            if row is None or row.stage == 0 and not usable(row) and usable(migrated):
+                rows[identity] = migrated
     if registry is not None:
         prev_concat_keys = set(concat_cache) if concat_cache is not None else set()
         missing = tuple(_missing_runtime_templates(registry, rows, source_root, concat_cache=concat_cache))
@@ -442,12 +393,9 @@ def _load_release_layers(
             dirty = True
         if missing:
             missing_routes = {row.relative_path for row in missing}
-            if missing_routes - template_routes - fallback_routes:
+            if missing_routes - routes:
                 raise ValueError('registered template is missing its translation route')
-            missing_rows = {row.exact_identity: row for row in missing}
-            template_rows.update(missing_rows)
-            template_routes.update(missing_routes)
-            rows.update(missing_rows)
+            rows.update((row.exact_identity, row) for row in missing)
     if use_cache and cache_path is not None and (dirty or len(new_files) != len(old_files) or not cache_path.is_file()):
         try:
             cache_path.parent.mkdir(parents=True, exist_ok=True)
@@ -459,30 +407,29 @@ def _load_release_layers(
             os.replace(tmp_path, cache_path)
         except OSError:
             pass
-    return template_rows, template_routes, fallback_rows, fallback_routes, rows
+    return rows, routes
 
 
 def load_release_snapshot(
     root: Path, *, registry, excluded_route: str,
     cache_dir: Path | None = None, source_digest: str | None = None,
-    source_index: dict | None = None, contexts: dict | None = None, digest: bool = True,
+    source_index: dict | None = None, contexts: dict | None = None, migrated_rows: dict | None = None,
+    digest: bool = True,
 ) -> TranslationSnapshot:
-    _, template_routes, _, fallback_routes, rows = _load_release_layers(
+    rows, routes = _load_release_rows(
         root, registry, cache_dir=cache_dir, source_digest=source_digest,
-        source_index=source_index, contexts=contexts,
+        source_index=source_index, contexts=contexts, migrated_rows=migrated_rows,
     )
     return _snapshot((runtime_row(row) for row in rows.values() if row.relative_path != excluded_route),
-                     (template_routes | fallback_routes) - {excluded_route}, digest=digest)
+                     routes - {excluded_route}, digest=digest)
 
 
 def load_release_inputs(root: Path, *, registry=None) -> ReleaseInputs:
-    template_rows, template_routes, fallback_rows, fallback_routes, rows = _load_release_layers(root, registry)
-    templates = _snapshot(template_rows.values(), template_routes)
-    fallback = _snapshot(fallback_rows.values(), fallback_routes)
-    effective = _snapshot((runtime_row(row) for row in rows.values()),
-                          template_routes | fallback_routes)
+    rows, routes = _load_release_rows(root, registry)
+    templates = _snapshot(rows.values(), routes)
+    effective = _snapshot((runtime_row(row) for row in templates.rows), routes)
     review = release_review_only_rows(effective, registry) if registry is not None else ()
-    return ReleaseInputs(templates, fallback, effective, review)
+    return ReleaseInputs(templates, effective, review)
 
 
 def write_snapshot(snapshot: TranslationSnapshot, destination: Path) -> None:

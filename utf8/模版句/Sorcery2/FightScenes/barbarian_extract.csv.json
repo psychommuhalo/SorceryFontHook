@@ -2336,5 +2336,713 @@
     "translation": "⟦Huge:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦Huge:01⟧ = {huge|stacked}"
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2",
+    "original": " makes a ",
+    "translation": "使出一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.6",
+    "original": " that knocks you back.",
+    "translation": "，将你直接击退。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.2",
+    "original": " own ",
+    "translation": "的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4",
+    "original": " leaves you ",
+    "translation": "同样让你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0",
+    "original": "But Anvar's ",
+    "translation": "但安瓦尔的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2",
+    "original": " is ",
+    "translation": "显得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4",
+    "original": ". You are thrown ",
+    "translation": "。你被狠狠砸",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6",
+    "original": ". The crowd ",
+    "translation": "。观众们",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.1.0.0",
+    "original": "But Anvar attacks with ",
+    "translation": "但安瓦尔用尽了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.1.0.2",
+    "original": " strength, ",
+    "translation": "力气发动攻击，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.1.0.3.cycle.1.0",
+    "original": "punching you in the ",
+    "translation": "一记重拳狠狠砸中你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4",
+    "original": " and ",
+    "translation": "，随后一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.6",
+    "original": " you in the ",
+    "translation": "狠狠打在你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.1.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.1.0.2",
+    "original": " head-butts you, ",
+    "translation": "一记头槌砸中你，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.monsterLines.weak.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.14",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.dodge.0.0.6",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.4",
+    "original": ", trying to ",
+    "translation": "，试图",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.0.0",
+    "original": "grab ",
+    "translation": "擒住",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.5.sequence.0.2",
+    "original": " full weight, and hurl him from the ring",
+    "translation": "庞大的身躯，将他直接丢出擂台",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.2",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monsterLeads.plays.playerLines.weak.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1",
+    "original": " is ",
+    "translation": "正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.0.1",
+    "original": " back",
+    "translation": "不动",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.2.cycle.2.0",
+    "original": "clearly thinking ",
+    "translation": "明显在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3",
+    "original": ". ",
+    "translation": "思考对策。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.3",
+    "original": " to ",
+    "translation": "，以便",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3",
+    "original": " his ",
+    "translation": "自己",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4.sequence.1.0",
+    "original": "broad, ",
+    "translation": "宽阔且",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.7",
+    "original": " and ",
+    "translation": "，并发出",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.0.0.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.0",
+    "original": "The crowd ",
+    "translation": "观众们",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.0",
+    "original": "are ",
+    "translation": "正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.2.0",
+    "original": "clearly ",
+    "translation": "显然",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.0.1.cycle.2.2",
+    "original": " on",
+    "translation": "着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1.cycle.1.1",
+    "original": " you",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.0.0",
+    "original": "'Take ",
+    "translation": "“干掉",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.0.2",
+    "original": " down!' someone calls.",
+    "translation": "！”有人喊道。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.1.0",
+    "original": "'Smash ",
+    "translation": "“把",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3.sequence.1.2",
+    "original": " face in!' one calls out.",
+    "translation": "的脸砸烂！”一个人高呼。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.0.1",
+    "original": " backwards",
+    "translation": "向后退去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.2.cycle.1.1",
+    "original": " away",
+    "translation": "拉开距离",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.monstersPlan.plays.monsterLines.weak.0.0.5.cycle.2.0",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.opening.formatStrings.0.0.0.1",
+    "original": " raises his fists into the air and roars. The crowd roars in return. ",
+    "translation": "双拳高举向天，爆发出怒吼。人群也报以雷鸣般的欢呼。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.opening.plays.monsterLines.defend.0.0.2",
+    "original": " drops back and covers his chest defensively",
+    "translation": "向后退去，架起双臂护住胸前，转为防守态势",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.opening.plays.monsterLines.dodge.0.0.1",
+    "original": " hits out with a lazy swing of its colossal fist. Clearly he thinks you're a light-weight",
+    "translation": "漫不经心地挥出一记巨拳。很显然，他觉得你是个不堪一击的弱者",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.opening.plays.monsterLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.opening.plays.monsterLines.strong.0.0.0",
+    "original": "Anvar charges straight ",
+    "translation": "安瓦尔径直向你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.opening.plays.monsterLines.strong.0.0.2",
+    "original": " at you! ",
+    "translation": "扑来！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.opening.plays.monsterLines.weak.0.0.0",
+    "original": ", as ",
+    "translation": "，因为",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.opening.plays.monsterLines.weak.0.0.2",
+    "original": " lunges at you. ",
+    "translation": "正向你猛扑过来。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You drop ",
+    "translation": "你压低重心",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.formatStrings.1.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You ",
+    "translation": "你绕着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.formatStrings.2.0.0.2",
+    "original": " around the ",
+    "translation": "不断",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.formatStrings.2.0.0.4",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.formatStrings.2.0.0.8",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.defend.0.0.1",
+    "original": " peer at you in return",
+    "translation": "也紧盯着你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.defend.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.defend.2.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3",
+    "original": ", but you ",
+    "translation": "，但你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.0",
+    "original": "Your suspicion is well-founded; a moment later, ",
+    "translation": "你的怀疑十分准确；片刻之后，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.0.2",
+    "original": " stomps forward with all his weight, knocking you back across the ring.",
+    "translation": "将全身重量压上向前猛冲，把你撞飞过擂台。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.strong.0.0.0.sequence.2.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.3",
+    "original": " but you ",
+    "translation": "，但你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.6.cycle.1.1",
+    "original": " unharmed",
+    "translation": "安然无恙",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你再次",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.formatStrings.1.0.0.2",
+    "original": " again. ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.defend.0.0.2.cycle.1.0",
+    "original": "drops into a defensive crouch",
+    "translation": "迅速压低重心转入防守下蹲",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.0",
+    "original": "You ",
+    "translation": "你们在一次",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.2",
+    "original": " in a ",
+    "translation": "中",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.4",
+    "original": ", but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0.0",
+    "original": "you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0.2",
+    "original": " his ",
+    "translation": "他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.5.cycle.0.4",
+    "original": " aside",
+    "translation": "到一旁",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.strong.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": ", as ",
+    "translation": "，此时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.0.0.4",
+    "original": " for your head.",
+    "translation": "，砸向你的脑袋。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.1.0.0",
+    "original": ", as ",
+    "translation": "，此时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.2.0.0",
+    "original": ", as ",
+    "translation": "，此时",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.monsterLines.weak.2.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.dodge.0.0.4",
+    "original": " with a ",
+    "translation": "，给他来了一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.1",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.5",
+    "original": ", you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.8.cycle.2.0",
+    "original": "at ",
+    "translation": "向",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.strong.0.0.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.0",
+    "original": "Moving ",
+    "translation": "你动作",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.2",
+    "original": ", you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.5.cycle.1.0",
+    "original": "a straight ",
+    "translation": "，顺势发出一记笔直的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.6",
+    "original": " for his ",
+    "translation": "，直取他的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.barbarian.situationContent.playerLeads.plays.playerLines.weak.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
   }
 ]

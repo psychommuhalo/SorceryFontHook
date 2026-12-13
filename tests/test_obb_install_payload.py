@@ -1,611 +1,199 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import struct
 import subprocess
 import sys
 import tempfile
 import unittest
-import zlib
-from contextlib import nullcontext
 from pathlib import Path
-from unittest.mock import patch
 
-from packages.packager.incremental_tasks import localization_identity
-
-
-def _sha256(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest().upper()
-
-
-def _write_obb(path: Path, entries: list[tuple[str, bytes, bool]]) -> None:
-    records: list[dict[str, object]] = []
-    output = bytearray(b"AP_Pack!" + b"\0" * 8)
-    for name, decoded, compressed in entries:
-        packed = zlib.compress(decoded, level=9) if compressed else decoded
-        record: dict[str, object] = {
-            "name": name,
-            "name_bytes": name.encode("utf-8"),
-            "data_offset": len(output),
-            "packed": packed,
-            "decoded_size": len(decoded),
-        }
-        output.extend(packed)
-        output.extend(b"\0" * (-len(output) % 16))
-        records.append(record)
-    for record in records:
-        record["name_offset"] = len(output)
-        output.extend(record["name_bytes"])
-    output.extend(b"\0" * (-len(output) % 16))
-    table_offset = len(output)
-    for record in records:
-        output.extend(
-            struct.pack(
-                "<IIIII",
-                record["name_offset"],
-                len(record["name_bytes"]),
-                record["data_offset"],
-                len(record["packed"]),
-                record["decoded_size"],
-            )
-        )
-    struct.pack_into("<II", output, 8, len(output), table_offset)
-    path.write_bytes(output)
+from packages.packager.apply import pack_obb, read_obb_index, read_obb_index_bytes
+from packages.packager.build_obb_install_payload import (
+    _localized_files,
+    export_game_metadata,
+    prepare_payload,
+    prepare_payload_from_metadata,
+    verify_payload_source,
+)
+from packages.packager.locale_pak import read_locale_pak
+from packages.packager.release_verify import _release_overlay
 
 
 class ObbInstallPayloadTests(unittest.TestCase):
-    def test_direct_script_entrypoint_works_outside_repository(self) -> None:
-        script = Path(__file__).resolve().parents[1] / 'packages/packager/build_obb_install_payload.py'
-        with tempfile.TemporaryDirectory() as temporary:
-            result = subprocess.run([sys.executable, str(script), '--help'], cwd=temporary,
-                                    capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('usage:', result.stdout)
-
-    def test_incremental_member_primitives_encode_and_compose_verified_manifest(self) -> None:
-        from packages.packager.build_obb_install_payload import (
-            encode_payload_member,
-            payload_member_inputs,
-            prepare_payload,
-            verify_payload_source,
-            write_payload_manifest,
-        )
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            original, localized, supported = self._fixture(root)
-            decoded = localized / "common" / "folder" / "你好.json"
-            decoded.parent.mkdir(parents=True)
-            decoded.write_bytes(b"incremental member" * 20)
-            packed = root / "member.zlib"
-            manifest = root / "install.manifest"
-            member = "common/folder/你好.json"
-
-            with self._identity_patch(original, supported):
-                context = prepare_payload(original, (member,))
-                self.assertEqual(payload_member_inputs(context, member)["policy"], "zlib")
-                encode_payload_member(context, member, decoded, packed)
-                report = write_payload_manifest(
-                    context,
-                    ({"member": member, "decoded": decoded, "packed": packed},),
-                    manifest,
-                )
-                verify_payload_source(context)
-
-            self.assertEqual(report["status"], "verified")
-            self.assertEqual(report["replacements"], 1)
-            self.assertEqual(zlib.decompress(packed.read_bytes()), decoded.read_bytes())
-            self.assertIn(b"common.obb", manifest.read_bytes())
-
-            packed.write_bytes(zlib.compress(b"different payload", level=9))
-            with self.assertRaisesRegex(ValueError, "packed and decoded payload differ"):
-                write_payload_manifest(
-                    context,
-                    ({"member": member, "decoded": decoded, "packed": packed},),
-                    manifest,
-                )
-
-    def _make_directory_link(self, link: Path, target: Path):
-        if sys.platform != "win32":
-            link.symlink_to(target, target_is_directory=True)
-            return link.unlink
-        result = subprocess.run(
-            ["cmd", "/d", "/u", "/c", "mklink", "/J", str(link), str(target)],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            encoding="utf-16-le",
-            check=False,
-        )
-        self.assertEqual(result.returncode, 0, result.stdout.strip())
-        return link.rmdir
-
-    def _fixture(
-        self,
-        root: Path,
-        common_entries: list[tuple[str, bytes, bool]] | None = None,
-    ) -> tuple[Path, Path, dict[str, tuple[int, str]]]:
-        original = root / "game"
-        localized = root / "localized"
-        original.mkdir()
-        localized.mkdir()
-        (original / "Sorcery!.exe").write_bytes(b"fixture game executable")
-        (original / "zlib1.dll").write_bytes(b"supported zlib")
-        entries_by_obb = {
-            "common.obb": common_entries
-            or [
-                ("folder/\u4f60\u597d.json", b"original compressed" * 16, True),
-                ("plain.bin", b"original raw", False),
-            ],
-            "s1.obb": [("s1.json", b"s1", False)],
-            "s1_stub.obb": [("s1_stub.json", b"s1 stub" * 8, True)],
-            "s2.obb": [("s2.json", b"s2", False)],
-            "s2_stub.obb": [("s2_stub.json", b"s2 stub" * 8, True)],
-        }
-        supported: dict[str, tuple[int, str]] = {}
-        for name, entries in entries_by_obb.items():
-            path = original / name
-            _write_obb(path, entries)
-            data = path.read_bytes()
-            supported[name] = (len(data), _sha256(data))
-        return original, localized, supported
-
-    def _identity_patch(self, original: Path, supported: dict[str, tuple[int, str]]):
-        return nullcontext()
-
-    def test_builds_deterministic_precompressed_payload_without_copying_obbs(self) -> None:
-        from packages.packager.build_obb_install_payload import build_payload
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            original, localized, supported = self._fixture(root)
-            compressed = b"localized compressed \xe4\xb8\xad\xe6\x96\x87" * 20
-            raw = b"localized raw bytes"
-            (localized / "common" / "folder").mkdir(parents=True)
-            (localized / "common" / "folder" / "\u4f60\u597d.json").write_bytes(compressed)
-            (localized / "common" / "plain.bin").write_bytes(raw)
-
-            with self._identity_patch(original, supported):
-                first = build_payload(original, localized, root / "package-a")
-                second = build_payload(original, localized, root / "package-b")
-
-            first_root = root / "package-a"
-            second_root = root / "package-b"
-            first_files = {
-                path.relative_to(first_root).as_posix(): path.read_bytes()
-                for path in first_root.rglob("*")
-                if path.is_file()
-            }
-            second_files = {
-                path.relative_to(second_root).as_posix(): path.read_bytes()
-                for path in second_root.rglob("*")
-                if path.is_file()
-            }
-            self.assertEqual(first_files, second_files)
-            self.assertEqual(first["replacements"], 2)
-            self.assertEqual(first["containers"], 1)
-            self.assertEqual(first["authoritative_localization"], localization_identity(localized).manifest())
-            self.assertFalse(any(path.suffix == ".obb" for path in first_root.rglob("*")))
-
-            compressed_blob = (
-                first_root
-                / "localization"
-                / "payload"
-                / "common"
-                / "folder"
-                / "\u4f60\u597d.json.zlib"
-            ).read_bytes()
-            raw_blob = (
-                first_root / "localization" / "payload" / "common" / "plain.bin.raw"
-            ).read_bytes()
-            self.assertEqual(zlib.decompress(compressed_blob), compressed)
-            self.assertEqual(raw_blob, raw)
-
-            manifest = (first_root / "localization" / "install.manifest").read_bytes()
-            self.assertNotIn(b"\n", manifest.replace(b"\r\n", b""))
-            manifest.decode("ascii")
-            lines = manifest.decode("ascii").splitlines()
-            self.assertEqual(lines[0], "schema\tsorcery-font-hook-obb-install/v1")
-            self.assertEqual(lines[1], "release\t1")
-            self.assertEqual(
-                [line.split("\t")[1] for line in lines if line.startswith("obb\t")],
-                ["common.obb"],
-            )
-            replacements = [line.split("\t") for line in lines if line.startswith("replace\t")]
-            self.assertEqual(
-                [(fields[1], fields[2]) for fields in replacements],
-                [("common.obb", "folder/%E4%BD%A0%E5%A5%BD.json"), ("common.obb", "plain.bin")],
-            )
-            self.assertEqual(replacements[0][3], "localization/payload/common/folder/%E4%BD%A0%E5%A5%BD.json.zlib")
-            self.assertEqual(replacements[0][-1], "zlib")
-            self.assertEqual(replacements[1][-1], "raw")
-            self.assertEqual(replacements[0][4], str(len(compressed_blob)))
-            self.assertEqual(replacements[0][5], _sha256(compressed_blob))
-            self.assertEqual(replacements[0][6], str(len(compressed)))
-            self.assertEqual(replacements[0][7], _sha256(compressed))
-            self.assertEqual(replacements[1][3], "localization/payload/common/plain.bin.raw")
-            self.assertEqual(replacements[1][4], str(len(raw_blob)))
-            self.assertEqual(replacements[1][5], _sha256(raw_blob))
-            self.assertEqual(replacements[1][6], str(len(raw)))
-            self.assertEqual(replacements[1][7], _sha256(raw))
-
-    def test_reuses_per_member_payload_cache_and_only_misses_changed_member(self) -> None:
-        from packages.packager import build_obb_install_payload
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            original, localized, supported = self._fixture(root)
-            (localized / "common" / "folder").mkdir(parents=True)
-            compressed = localized / "common" / "folder" / "你好.json"
-            raw = localized / "common" / "plain.bin"
-            compressed.write_bytes(b"first compressed" * 20)
-            raw.write_bytes(b"stable raw")
-            cache_root = original / "SorceryFontHook" / ".generated" / "cache" / "localization-toolchain"
-            real_compress = zlib.compress
-
-            with self._identity_patch(original, supported), patch.object(
-                build_obb_install_payload.zlib, "compress", wraps=real_compress
-            ) as compress:
-                first = build_obb_install_payload.build_payload(
-                    original, localized, root / "first", cache_root=cache_root
-                )
-                second = build_obb_install_payload.build_payload(
-                    original, localized, root / "second", cache_root=cache_root
-                )
-                compressed.write_bytes(b"second compressed" * 20)
-                third = build_obb_install_payload.build_payload(
-                    original, localized, root / "third", cache_root=cache_root
-                )
-
-            self.assertEqual(first["cache"], {"hits": 0, "misses": 2, "schema": "obb-payload-v1"})
-            self.assertEqual(second["cache"], {"hits": 2, "misses": 0, "schema": "obb-payload-v1"})
-            self.assertEqual(third["cache"], {"hits": 1, "misses": 1, "schema": "obb-payload-v1"})
-            self.assertEqual(compress.call_count, 2)
-
-    def test_member_cache_survives_unrelated_obb_content_update(self) -> None:
-        from packages.packager import build_obb_install_payload
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            original, localized, _ = self._fixture(root)
-            (localized / "common" / "folder").mkdir(parents=True)
-            (localized / "common" / "folder" / "你好.json").write_bytes(
-                b"stable localized content" * 20
-            )
-            cache_root = root / "cache"
-            updated_obb = [
-                ("folder/你好.json", b"original compressed" * 16, True),
-                ("plain.bin", b"updated unrelated bytes", False),
-            ]
-            real_compress = zlib.compress
-
-            with patch.object(
-                build_obb_install_payload.zlib, "compress", wraps=real_compress
-            ) as compress:
-                first = build_obb_install_payload.build_payload(
-                    original, localized, root / "first", cache_root=cache_root
-                )
-                _write_obb(original / "common.obb", updated_obb)
-                second = build_obb_install_payload.build_payload(
-                    original, localized, root / "second", cache_root=cache_root
-                )
-
-            self.assertEqual(first["cache"]["misses"], 1)
-            self.assertEqual(second["cache"]["hits"], 1)
-            self.assertEqual(compress.call_count, 2)
-
-    def test_project_cache_root_uses_generated_directory(self) -> None:
-        from packages.packager import build_obb_install_payload
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            project = Path(temp_dir) / "SorceryFontHook"
-            localized = project / ".generated" / "localization" / "locale"
-            localized.mkdir(parents=True)
-            config = project / "config"
-            config.mkdir()
-            (config / "localization-build.toml").write_text("", encoding="utf-8")
-
-            self.assertEqual(
-                build_obb_install_payload._project_cache_root(localized),
-                project / ".generated" / "cache" / "localization-toolchain",
-            )
-
-    def test_rejects_obb_mutation_after_identity_check_before_publish(self) -> None:
-        from packages.packager import build_obb_install_payload
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            original, localized, supported = self._fixture(root)
-            (localized / "common").mkdir()
-            (localized / "common" / "plain.bin").write_bytes(b"replacement")
-            common = original / "common.obb"
-            verify_staged_file_set = build_obb_install_payload._verify_staged_file_set
-
-            def mutate_after_staging(staged: Path, expected: dict[str, int]) -> None:
-                verify_staged_file_set(staged, expected)
-                mutated = bytearray(common.read_bytes())
-                mutated[16] ^= 1
-                common.write_bytes(mutated)
-
-            with self._identity_patch(original, supported), patch(
-                "packages.packager.build_obb_install_payload._verify_staged_file_set",
-                side_effect=mutate_after_staging,
-            ):
-                with self.assertRaisesRegex(ValueError, "common.obb.*changed"):
-                    build_obb_install_payload.build_payload(
-                        original, localized, root / "mutated-output"
-                    )
-            self.assertFalse((root / "mutated-output").exists())
-
-    def test_rejects_output_ancestor_or_descendant_of_either_input(self) -> None:
-        from packages.packager.build_obb_install_payload import build_payload
-
-        for relation in ("original-child", "localized-child", "shared-parent"):
-            with self.subTest(relation=relation), tempfile.TemporaryDirectory() as temp_dir:
-                root = Path(temp_dir)
-                original, localized, supported = self._fixture(root)
-                if relation == "original-child":
-                    output = original / "package"
-                elif relation == "localized-child":
-                    output = localized / "package"
-                else:
-                    output = root
-                with self._identity_patch(original, supported):
-                    with self.assertRaisesRegex(ValueError, "overlaps an input root"):
-                        build_payload(original, localized, output)
-
-    def test_rejects_junction_at_localized_root_or_below_it(self) -> None:
-        from packages.packager.build_obb_install_payload import build_payload
-
-        for relation in ("root", "child"):
-            with self.subTest(relation=relation), tempfile.TemporaryDirectory() as temp_dir:
-                root = Path(temp_dir)
-                original, localized, supported = self._fixture(root)
-                target = root / "junction-target"
-                target.mkdir()
-                if relation == "root":
-                    localized.rmdir()
-                    (target / "common").mkdir()
-                    (target / "common" / "plain.bin").write_bytes(b"replacement")
-                    junction = localized
-                else:
-                    (target / "plain.bin").write_bytes(b"replacement")
-                    junction = localized / "common"
-                remove_link = self._make_directory_link(junction, target)
-                try:
-                    with self._identity_patch(original, supported):
-                        with self.assertRaisesRegex(ValueError, "reparse point"):
-                            build_payload(original, localized, root / "junction-output")
-                finally:
-                    remove_link()
-
-    def test_rejects_junction_at_original_root(self) -> None:
-        from packages.packager.build_obb_install_payload import build_payload
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            original, localized, supported = self._fixture(root)
-            (localized / "common").mkdir()
-            (localized / "common" / "plain.bin").write_bytes(b"replacement")
-            junction = root / "game-link"
-            remove_link = self._make_directory_link(junction, original)
-            try:
-                with self._identity_patch(original, supported):
-                    with self.assertRaisesRegex(ValueError, "reparse point"):
-                        build_payload(junction, localized, root / "junction-output")
-            finally:
-                remove_link()
-
-    def test_rejects_junction_in_output_parent_chain(self) -> None:
-        from packages.packager.build_obb_install_payload import build_payload
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            original, localized, supported = self._fixture(root)
-            (localized / "common").mkdir()
-            (localized / "common" / "plain.bin").write_bytes(b"replacement")
-            target = root / "output-target"
-            target.mkdir()
-            junction = root / "output-link"
-            remove_link = self._make_directory_link(junction, target)
-            try:
-                with self._identity_patch(original, supported):
-                    with self.assertRaisesRegex(ValueError, "reparse point"):
-                        build_payload(original, localized, junction / "package")
-            finally:
-                remove_link()
-
-    def test_read_obb_index_from_verified_bytes_preserves_policy_metadata(self) -> None:
-        from packages.packager.apply import read_obb_index_bytes
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            original, _, _ = self._fixture(root)
-
-            entries = read_obb_index_bytes((original / "common.obb").read_bytes())
-
-            by_name = {entry.name: entry for entry in entries}
-            self.assertTrue(by_name["folder/\u4f60\u597d.json"].compressed)
-            self.assertFalse(by_name["plain.bin"].compressed)
-            self.assertGreater(by_name["folder/\u4f60\u597d.json"].original_size, 0)
-
-    def test_records_new_game_and_obb_identities_in_manifest(self) -> None:
-        from packages.packager.build_obb_install_payload import build_payload
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            original, localized, supported = self._fixture(root)
-            (localized / "common").mkdir()
-            (localized / "common" / "plain.bin").write_bytes(b"replacement")
-
-            (original / "Sorcery!.exe").write_bytes(b"updated executable")
-            _write_obb(
-                original / "common.obb",
-                [
-                    ("folder/你好.json", b"different compressed source" * 8, True),
-                    ("plain.bin", b"different raw source", False),
-                ],
-            )
-            report = build_payload(original, localized, root / "new-build")
-
-            self.assertEqual(report["status"], "verified")
-            manifest = (root / "new-build" / "localization" / "install.manifest").read_text(
-                encoding="ascii"
-            )
-            game = (original / "Sorcery!.exe").read_bytes()
-            common = (original / "common.obb").read_bytes()
-            self.assertIn(f"game\tSorcery!.exe\t{len(game)}\t{_sha256(game)}", manifest)
-            self.assertIn(f"obb\tcommon.obb\t{len(common)}\t{_sha256(common)}", manifest)
-            self.assertNotEqual(_sha256(common), supported["common.obb"][1])
-
-    def test_rejects_missing_executable_and_invalid_or_missing_obbs(self) -> None:
-        from packages.packager.build_obb_install_payload import build_payload
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            original, localized, _ = self._fixture(root)
-            (localized / "common").mkdir()
-            (localized / "common" / "plain.bin").write_bytes(b"replacement")
-
-            (original / "Sorcery!.exe").unlink()
-            with self.assertRaisesRegex(ValueError, r"missing.*Sorcery!\.exe"):
-                build_payload(original, localized, root / "missing-game")
-
-            (original / "Sorcery!.exe").write_bytes(b"game executable")
-            (original / "common.obb").write_bytes(b"not an AP_Pack archive")
-            with self.assertRaisesRegex(ValueError, "invalid OBB signature"):
-                build_payload(original, localized, root / "bad-obb")
-
-            (original / "common.obb").unlink()
-            with self.assertRaisesRegex(ValueError, "missing.*common.obb"):
-                build_payload(original, localized, root / "missing-obb")
-
-    def test_rejects_invalid_compression_for_a_target_entry(self) -> None:
-        from packages.packager.build_obb_install_payload import build_payload
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            original, localized, _ = self._fixture(root)
-            (localized / "common" / "folder").mkdir(parents=True)
-            (localized / "common" / "folder" / "你好.json").write_bytes(b"replacement")
-            common = original / "common.obb"
-            damaged = bytearray(common.read_bytes())
-            damaged[16] ^= 0xFF
-            common.write_bytes(damaged)
-
-            with self.assertRaisesRegex(ValueError, "target entry.*invalid zlib"):
-                build_payload(original, localized, root / "bad-compression")
-
-    def test_rejects_missing_duplicate_and_case_colliding_entries_without_publish(self) -> None:
-        from packages.packager.build_obb_install_payload import build_payload
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            duplicate_entries = [("duplicate.json", b"one", False), ("duplicate.json", b"two", False)]
-            original, localized, supported = self._fixture(root, duplicate_entries)
-            (localized / "common").mkdir()
-            (localized / "common" / "duplicate.json").write_bytes(b"replacement")
-            with self._identity_patch(original, supported):
-                with self.assertRaisesRegex(ValueError, "duplicate OBB entry"):
-                    build_payload(original, localized, root / "duplicate-output")
-            self.assertFalse((root / "duplicate-output").exists())
-
-            other_root = root / "other"
-            other_root.mkdir()
-            original, localized, supported = self._fixture(
-                other_root,
-                [("Stra\u00dfe.json", b"one", False), ("STRASSE.json", b"two", False)],
-            )
-            (localized / "common").mkdir()
-            (localized / "common" / "Stra\u00dfe.json").write_bytes(b"replacement one")
-            (localized / "common" / "STRASSE.json").write_bytes(b"replacement two")
-            with self._identity_patch(original, supported):
-                with self.assertRaisesRegex(ValueError, "case-colliding"):
-                    build_payload(original, localized, other_root / "collision-output")
-
-            missing_root = root / "missing"
-            missing_root.mkdir()
-            original, localized, supported = self._fixture(missing_root)
-            (localized / "common").mkdir()
-            (localized / "common" / "not-in-archive.json").write_bytes(b"replacement")
-            with self._identity_patch(original, supported):
-                with self.assertRaisesRegex(ValueError, "not in common.obb"):
-                    build_payload(original, localized, missing_root / "missing-output")
-
-    def test_derives_an_unlisted_container_from_the_localized_member(self) -> None:
-        from packages.packager.build_obb_install_payload import build_payload
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            original, localized, _ = self._fixture(root)
-            _write_obb(original / "future.obb", [("new.json", b"original", False)])
-            (localized / "future").mkdir()
-            (localized / "future" / "new.json").write_bytes(b"replacement")
-
-            report = build_payload(original, localized, root / "future-output")
-
-            self.assertEqual(report["containers"], 1)
-            manifest = (
-                root / "future-output" / "localization" / "install.manifest"
-            ).read_text(encoding="ascii")
-            obb_lines = [line for line in manifest.splitlines() if line.startswith("obb\t")]
-            self.assertEqual(len(obb_lines), 1)
-            self.assertTrue(obb_lines[0].startswith("obb\tfuture.obb\t"))
-
-    def test_game_metadata_builds_byte_identical_payload_without_obbs(self) -> None:
-        import json
-        from packages.packager.build_obb_install_payload import (
-            build_payload,
-            export_game_metadata,
-        )
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            original, localized, _ = self._fixture(root)
-            _write_obb(original / "common.obb", [("spellBook.json", b"original-spell", True)])
-            _write_obb(original / "s1.obb", [("credits.html", b"<p>hi</p>", False)])
-            (localized / "common").mkdir()
-            (localized / "common" / "spellBook.json").write_bytes(b"{\"zh\":1}")
-            (localized / "s1").mkdir()
-            (localized / "s1" / "credits.html").write_bytes(b"<p>zh</p>")
-
-            direct_out = root / "direct"
-            direct = build_payload(original, localized, direct_out, no_cache=True)
-
-            meta_path = root / "game-metadata.json"
-            meta = export_game_metadata(original, ("common/spellBook.json", "s1/credits.html"))
-            meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
-
-            meta_out = root / "from-metadata"
-            from_meta = build_payload(None, localized, meta_out, no_cache=True, game_metadata=meta_path)
-
-            self.assertEqual(from_meta["manifest_sha256"], direct["manifest_sha256"])
-            self.assertEqual(
-                (meta_out / "localization" / "install.manifest").read_bytes(),
-                (direct_out / "localization" / "install.manifest").read_bytes(),
-            )
-            self.assertEqual(
-                (meta_out / "localization" / "payload" / "common" / "spellBook.json.zlib").read_bytes(),
-                (direct_out / "localization" / "payload" / "common" / "spellBook.json.zlib").read_bytes(),
-            )
-            self.assertEqual(
-                (meta_out / "localization" / "payload" / "s1" / "credits.html.raw").read_bytes(),
-                (direct_out / "localization" / "payload" / "s1" / "credits.html.raw").read_bytes(),
-            )
-
-    def test_script_entrypoint_loads_when_run_by_path(self) -> None:
-        repository = Path(__file__).resolve().parents[1]
-        result = subprocess.run(
-            [sys.executable, "packages/packager/build_obb_install_payload.py", "--help"],
-            cwd=repository,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            check=False,
-        )
-
-        self.assertEqual(result.returncode, 0, result.stdout)
-        self.assertIn("original_root", result.stdout)
-        self.assertIn("--no-cache", result.stdout)
+    def setUp(self) -> None:
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.game = root / "game"
+        self.game.mkdir()
+        (self.game / "Sorcery!.exe").write_bytes(b"fixture game executable")
+        (self.game / "zlib1.dll").write_bytes(b"fixture zlib")
+        source = root / "original"
+        source.mkdir()
+        (source / "dialogue.json").write_text(json.dumps({"text": "original" * 32}), encoding="utf-8")
+        (source / "plain.bin").write_bytes(b"original raw")
+        self.obb = self.game / "common.obb"
+        pack_obb(source, {"extracted_files": [
+            {"name": "dialogue.json", "original_name": "folder/dialogue.json", "is_compressed": True},
+            {"name": "plain.bin", "original_name": "plain.bin", "is_compressed": False},
+            {"name": "plain.bin", "original_name": "你好.bin", "is_compressed": False},
+        ]}, self.obb)
+        self.members = ("common/folder/dialogue.json", "common/plain.bin")
+        self.output = root / "output"
+        self.localized = self.output / "locale/zh"
+        for member in self.members:
+            path = self.localized / member
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(f"译文 {member}".encode())
+
+    def test_overlay_manifest_records_original_identities_and_packs_localized_bytes(self) -> None:
+        (self.output / "runtime-layouts.json").write_text(json.dumps({
+            "schema_version": 3, "registry_sha256": "a" * 64, "layouts": [],
+        }), encoding="utf-8")
+        (self.output / "characters.txt").write_text("译文", encoding="utf-8")
+        (self.output / "ui-strings.json").write_bytes(b"{}")
+
+        overlay, report = _release_overlay(self.game, self.output)
+
+        self.assertEqual(set(overlay), {"localization/install.manifest", "localization/locale.sfhpak"})
+        manifest = overlay["localization/install.manifest"]
+        expected = ["schema\tsorcery-font-hook-obb-install/v1", "release\t1"]
+        for kind, name in (("game", "Sorcery!.exe"), ("zlib", "zlib1.dll"), ("obb", "common.obb")):
+            data = (self.game / name).read_bytes()
+            digest = hashlib.sha256(data).hexdigest().upper()
+            expected.append(f"{kind}\t{name}\t{len(data)}\t{digest}")
+        self.assertEqual(manifest, ("\r\n".join(expected) + "\r\n").encode("ascii"))
+        self.assertEqual(report["manifest_sha256"], hashlib.sha256(manifest).hexdigest().upper())
+        self.assertEqual((report["status"], report["format"], report["containers"], report["replacements"]),
+                         ("verified", "SFHPAK01", 1, 2))
+        members = read_locale_pak(overlay["localization/locale.sfhpak"])
+        self.assertEqual(set(members), {*self.members, "runtime-layouts.rlb", "font-coverage.txt", "ui-strings.json"})
+        for member in self.members:
+            self.assertEqual(members[member], (self.localized / member).read_bytes())
+
+    def test_metadata_round_trip_preserves_verified_members_without_originals(self) -> None:
+        direct = prepare_payload(self.game, self.members)
+        metadata = export_game_metadata(self.game, self.members)
+        path = self.output / "game-metadata.json"
+        path.write_text(json.dumps(metadata), encoding="utf-8")
+        self.obb.unlink()
+
+        cloud = prepare_payload_from_metadata(path, tuple(reversed(self.members)))
+        self.assertEqual(cloud.members, direct.members)
+        self.assertEqual(cloud.obbs, direct.obbs)
+        self.assertEqual((cloud.game_size, cloud.game_sha256, cloud.zlib_size, cloud.zlib_sha256),
+                         (direct.game_size, direct.game_sha256, direct.zlib_size, direct.zlib_sha256))
+        live_entries = direct.entries["common"]
+        self.assertEqual(set(cloud.entries["common"]), {"folder/dialogue.json", "plain.bin"})
+        for name, remote in cloud.entries["common"].items():
+            entry = live_entries[name]
+            self.assertEqual((remote.original_size, remote.packed_size, remote.compressed),
+                             (entry.original_size, entry.packed_size, entry.compressed))
+        with self.assertRaisesRegex(ValueError, "not in common.obb metadata"):
+            prepare_payload_from_metadata(path, ("common/missing.json",))
+        metadata["obbs"]["common.obb"]["entries"]["plain.bin"]["original_size"] = True
+        path.write_text(json.dumps(metadata), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "game metadata sizes invalid"):
+            prepare_payload_from_metadata(path, self.members)
+
+    def test_file_and_byte_index_readers_preserve_compression_metadata(self) -> None:
+        entries = read_obb_index(self.obb)
+        self.assertEqual(read_obb_index_bytes(self.obb.read_bytes()), entries)
+        policies = {entry.name: entry.compressed for entry in entries}
+        self.assertEqual(policies, {"folder/dialogue.json": True, "plain.bin": False, "你好.bin": False})
+
+    def test_rejects_live_source_mutation_after_preparation(self) -> None:
+        context = prepare_payload(self.game, self.members)
+        with self.obb.open("ab") as stream:
+            stream.write(b"x")
+        with self.assertRaisesRegex(ValueError, r"common\.obb changed after validation"):
+            verify_payload_source(context)
+
+    def test_rejects_invalid_target_compression(self) -> None:
+        target = next(entry for entry in read_obb_index(self.obb) if entry.compressed)
+        damaged = bytearray(self.obb.read_bytes())
+        damaged[target.data_offset] ^= 0xFF
+        self.obb.write_bytes(damaged)
+        with self.assertRaisesRegex(ValueError, "target entry.*invalid zlib"):
+            prepare_payload(self.game, self.members)
+
+    def test_rejects_trailing_bytes_in_target_compression_frame(self) -> None:
+        data = bytearray(self.obb.read_bytes())
+        table = struct.unpack_from("<I", data, 12)[0]
+        for index, entry in enumerate(read_obb_index(self.obb)):
+            if entry.compressed:
+                struct.pack_into("<I", data, table + 20 * index + 12, entry.packed_size + 1)
+                break
+        self.obb.write_bytes(data)
+        with self.assertRaisesRegex(ValueError, "target entry.*invalid zlib framing"):
+            prepare_payload(self.game, self.members)
+
+    def test_rejects_duplicate_archive_entries(self) -> None:
+        data = bytearray(self.obb.read_bytes())
+        table = struct.unpack_from("<I", data, 12)[0]
+        data[table + 20:table + 28] = data[table:table + 8]
+        self.obb.write_bytes(data)
+        with self.assertRaisesRegex(ValueError, "duplicate OBB entry"):
+            prepare_payload(self.game, self.members)
+
+    def test_rejects_missing_target_and_duplicate_member(self) -> None:
+        with self.assertRaisesRegex(ValueError, r"localized entry 'absent.json' is not in common\.obb"):
+            prepare_payload(self.game, ("common/absent.json",))
+        with self.assertRaisesRegex(ValueError, "contain duplicates"):
+            prepare_payload(self.game, (self.members[0],) * 2)
+
+    def test_rejects_missing_game_and_missing_or_invalid_archive(self) -> None:
+        exe = self.game / "Sorcery!.exe"
+        exe.unlink()
+        with self.assertRaisesRegex(ValueError, r"missing.*Sorcery!\.exe"):
+            prepare_payload(self.game, self.members)
+        exe.write_bytes(b"game executable")
+        zlib = self.game / "zlib1.dll"
+        zlib.unlink()
+        with self.assertRaisesRegex(ValueError, r"missing.*zlib1\.dll"):
+            prepare_payload(self.game, self.members)
+        zlib.write_bytes(b"fixture zlib")
+        self.obb.write_bytes(b"not an AP_Pack archive")
+        with self.assertRaisesRegex(ValueError, "invalid OBB signature"):
+            prepare_payload(self.game, self.members)
+        self.obb.unlink()
+        with self.assertRaisesRegex(ValueError, r"missing.*common\.obb"):
+            prepare_payload(self.game, self.members)
+
+    def test_derives_container_from_localized_member(self) -> None:
+        extra = self.game / "future.obb"
+        self.obb.rename(extra)
+        context = prepare_payload(self.game, ("future/plain.bin",))
+        self.assertEqual(set(context.obbs), {"future.obb"})
+
+    def test_rejects_case_colliding_localized_paths(self) -> None:
+        for name in ("Straße.json", "STRASSE.json"):
+            (self.localized / "common" / name).write_bytes(b"replacement")
+        with self.assertRaisesRegex(ValueError, "case-colliding Windows paths"):
+            _localized_files(self.localized)
+
+    def test_rejects_reparse_points_in_original_and_localized_roots(self) -> None:
+        def link_directory(link: Path, target: Path) -> None:
+            if sys.platform == "win32":
+                subprocess.run(["cmd", "/d", "/c", "mklink", "/J", str(link), str(target)],
+                               capture_output=True, check=True)
+                self.addCleanup(link.rmdir)
+            else:
+                link.symlink_to(target, target_is_directory=True)
+                self.addCleanup(link.unlink)
+
+        game_link = self.game.with_name("game-link")
+        link_directory(game_link, self.game)
+        with self.assertRaisesRegex(ValueError, "original root contains a reparse point"):
+            prepare_payload(game_link, self.members)
+        locale_link = self.localized.with_name("locale-link")
+        link_directory(locale_link, self.localized)
+        with self.assertRaisesRegex(ValueError, "localized root contains a reparse point"):
+            _localized_files(locale_link)
+        child_link = self.localized / "other"
+        link_directory(child_link, self.localized / "common")
+        with self.assertRaisesRegex(ValueError, "localized resource contains a reparse point"):
+            _localized_files(self.localized)
 
 
 if __name__ == "__main__":

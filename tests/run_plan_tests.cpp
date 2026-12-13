@@ -1,4 +1,5 @@
 #include "sfh/run_plan.h"
+#include "sfh/typography_engine.h"
 #include "test_framework.h"
 
 #include <cstddef>
@@ -9,6 +10,7 @@
 #include <limits>
 #include <span>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace {
@@ -92,12 +94,8 @@ std::unique_ptr<const sfh::MasterFont> make_master(
     std::memcpy(header.magic, "fontex02", 8);
     header.glyph_count = static_cast<uint16_t>(codepoints.size());
     header.units_per_em = 1000;
-    header.atlas_size = ligatures.size() ? 4096 : 1024;
+    header.atlas_size = 1024;
     header.ligature_count = static_cast<uint16_t>(ligatures.size());
-    if (ligatures.size()) {
-        std::memcpy(header.magic,"sfhsdf01",8);
-        header.uv_scale = .05f;
-    }
 
     Bytes bytes(sizeof(header) + codepoints.size() * sizeof(sfh::DiskGlyph) + ligatures.size()*sizeof(sfh::DiskLigature));
     std::memcpy(bytes.data(), &header, sizeof(header));
@@ -342,4 +340,83 @@ SFH_TEST(run_plan_accepts_empty_input) {
     SFH_REQUIRE(result.ok());
     SFH_REQUIRE(result.plan->positions.empty());
     SFH_REQUIRE(result.plan->tokens.empty());
+}
+
+SFH_TEST(run_plan_static_and_dynamic_share_breaks_ligatures_and_crlf) {
+    const auto master = make_master({u'A', u'B', u'(', u')', u'（', u'）', u'f', u'i', u' ',
+                                     0xFB00, 0xFB03, u'甲'},
+                                    {{'f', 'f', 0xFB00, 0}, {0xFB00, 'i', 0xFB03, 0}});
+    constexpr std::u16string_view input = u"A(ffi)B\r\n甲（A）B";
+    sfh::RunPlan dynamic;
+    const auto stat = sfh::build_run_plan(*master, input);
+    SFH_REQUIRE(stat.ok());
+    SFH_REQUIRE(sfh::plan_text(*master, input, dynamic, sfh::KinsokuMode::strict, true) == sfh::PlanError::none);
+    SFH_REQUIRE(stat.plan->tokens == dynamic.tokens);
+    SFH_REQUIRE(stat.plan->positions.size() == dynamic.positions.size());
+    std::u16string planned;
+    for (size_t i = 0; i < dynamic.positions.size(); ++i) {
+        SFH_REQUIRE(dynamic.positions[i].glyph_index == stat.plan->positions[i].glyph_index);
+        planned.push_back(static_cast<char16_t>(dynamic.positions[i].codepoint));
+    }
+    SFH_REQUIRE(planned == u"A\u200B(ﬃ)\u200BB\r\n甲\u200B（A）\u200BB");
+    const auto missing = u"A龘B";
+    SFH_REQUIRE(sfh::plan_text(*master, std::u16string_view{missing}, dynamic, sfh::KinsokuMode::strict, true)
+        == sfh::PlanError::none);
+    SFH_REQUIRE(dynamic.positions.size() == 5);
+    SFH_REQUIRE(dynamic.positions[2].glyph_index == (std::numeric_limits<uint32_t>::max)()-1);
+    SFH_REQUIRE(sfh::build_run_plan(*master, std::u16string_view{missing}).error == sfh::PlanError::missing_glyph);
+}
+
+SFH_TEST(run_plan_jis_strict_keeps_narrow_kana_iteration_and_joined_clusters) {
+    const auto master = make_master({u'甲', u'乙', u'ぁ', u'々', u'ー', u'・', u'…', u'‥', u'〳', u'〵', u'—',
+                                     u' ', u'Ａ', u'２', u'．', u'￥', u'㎏', u'\u00A0'});
+    for (const std::u16string_view cluster : {u"甲ぁ", u"甲々", u"甲ー", u"甲・", u"甲 ぁ", u"￥２㎏",
+                                              u"甲……‥", u"甲——", u"甲〳〵", u"Ａ２．２", u"甲\u00A0乙"}) {
+        const auto result = sfh::build_run_plan(*master, cluster);
+        SFH_REQUIRE(result.ok());
+        SFH_REQUIRE(result.plan->tokens == std::vector<uint8_t>(cluster.size(), 0));
+    }
+    sfh::RunPlan loose;
+    for (const std::u16string_view cluster : {u"甲ぁ", u"甲々", u"甲ー", u"甲・"}) {
+        SFH_REQUIRE(sfh::plan_text(*master, cluster, loose, sfh::KinsokuMode::loose, false) == sfh::PlanError::none);
+        SFH_REQUIRE(loose.tokens == std::vector<uint8_t>({0, 1, 0}));
+        SFH_REQUIRE(loose.positions[1].codepoint == 0x200B);
+    }
+    SFH_REQUIRE(sfh::plan_text(*master, std::u16string_view{u"甲\u200Bぁ"}, loose, sfh::KinsokuMode::strict, false)
+        == sfh::PlanError::none);
+    SFH_REQUIRE(loose.tokens == std::vector<uint8_t>({0, 0, 0}));
+}
+
+SFH_TEST(run_plan_loose_allows_the_strict_only_jis_nonstarters) {
+    const auto master = make_master({u'甲', u'·', u'・', u'：', u'；', u'～', u'々', u'°', u'℃', u'‰', u'％'});
+    sfh::RunPlan plan;
+    for (const char16_t cp : std::u16string_view{u"·・：；～々°℃‰％"}) {
+        const std::u16string input{u'甲', cp};
+        SFH_REQUIRE(sfh::plan_text(*master, input, plan, sfh::KinsokuMode::strict, false) == sfh::PlanError::none);
+        SFH_REQUIRE(plan.tokens == std::vector<uint8_t>({0, 0}));
+        SFH_REQUIRE(sfh::plan_text(*master, input, plan, sfh::KinsokuMode::loose, false) == sfh::PlanError::none);
+        SFH_REQUIRE(plan.tokens == std::vector<uint8_t>({0, 1, 0}));
+    }
+}
+
+SFH_TEST(run_plan_folds_han_ligatures_before_inserting_break_carriers) {
+    const auto master = make_master({u'甲', u'乙', u'丙', u'丁'}, {{u'甲', u'乙', u'丁', 0}});
+    constexpr std::u16string_view input = u"甲乙丙";
+    for (const bool dynamic : {false, true}) {
+        sfh::RunPlan plan;
+        SFH_REQUIRE(sfh::plan_text(*master, input, plan, sfh::KinsokuMode::strict, dynamic)
+            == sfh::PlanError::none);
+        SFH_REQUIRE(plan.tokens == std::vector<uint8_t>({0, 1, 0}));
+        SFH_REQUIRE(plan.positions[0].codepoint == u'丁');
+        SFH_REQUIRE(plan.positions[0].glyph_index == master->index_for(u'丁'));
+        SFH_REQUIRE(plan.positions[1].codepoint == 0x200B);
+        SFH_REQUIRE(plan.positions[2].codepoint == u'丙');
+    }
+}
+
+SFH_TEST(run_plan_keeps_explicit_zero_width_break_inside_decimal_group_inseparable) {
+    const auto master = make_master({u'１', u'．', u'２'});
+    const auto result = sfh::build_run_plan(*master, std::u16string_view{u"１．\u200B２"});
+    SFH_REQUIRE(result.ok());
+    SFH_REQUIRE(result.plan->tokens == std::vector<uint8_t>({0, 0, 0, 0}));
 }

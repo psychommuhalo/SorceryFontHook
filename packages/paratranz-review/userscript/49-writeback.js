@@ -18,7 +18,7 @@
   const ownerApi = root.SorceryParaTranz?.owner || require('./49-owner.js');
   const sentences = root.SorceryParaTranz?.sentences || require('./30-sentences.js');
   const { TOKEN_RE, TOKEN_ONE_RE, tokenList, hasCjkOutsideTokens, safeSourceExpression, TEMPLATE_SUFFIX_RE,
-    splitAlternatives, alternativeRanges, choiceBounds, parseRowContext } = sentences;
+    splitAlternatives, alternativeRanges, choiceBounds, parseRowContext, templateAddress, addressContains } = sentences;
 
   const text = value => value == null ? '' : String(value);
   const trim = value => text(value).trim();
@@ -48,9 +48,7 @@
   // must be written only to occurrence-level leaf rows.
   const isTemplateRow = row => TEMPLATE_SUFFIX_RE.test(rowKey(row));
   const rowFile = row => trim(rowValue(row, ['fileId', 'file_id', '__fileId', 'relative_path', 'relativePath', 'file', 'path', '__file']));
-  const normalizeRoute = value => core.normalizeRoute(text(value).replace(/[?#].*$/, '')).toLocaleLowerCase();
-  const sameRoute = (left, right) => !left || !right || left === right
-    || normalizeRoute(left) === normalizeRoute(right);
+  const sameLogicalFile = ownerApi.sameLogicalFile;
   const rowIndex = row => core.rowIdentity(row).index;
   const rowId = row => core.rowIdentity(row).id;
   const rowOriginal = row => trim(core.rowIdentity(row).original);
@@ -58,7 +56,7 @@
   const sameRow = (left, right) => {
     if (!left || !right) return false;
     if (left === right) return true;
-    if (!sameRoute(rowFile(left), rowFile(right))) return false;
+    if (!sameLogicalFile(left, right)) return false;
     const a = core.rowIdentity(left);
     const b = core.rowIdentity(right);
     // A shard-local index can repeat in another physical file.
@@ -764,7 +762,7 @@
         const key = rowKey(reference);
         if (!key) return [];
         return (byKey.get(key) || []).filter(row => {
-          if (!sameRoute(rowFile(row), rowFile(reference)) || rowOriginal(row) !== rowOriginal(reference)) return false;
+          if (!sameLogicalFile(row, reference) || rowOriginal(row) !== rowOriginal(reference)) return false;
           if (rowId(reference) && rowId(row) !== rowId(reference)) return false;
           if (rowIndex(reference) !== null && rowIndex(row) !== rowIndex(reference)) return false;
           const pointer = rowPointer(reference), actual = rowPointer(row);
@@ -807,7 +805,7 @@
     // occurrence out of the explicit owner set; a marked/structured root in
     // the same sentence must still be considered below.
     const scopeRows = explicitReferences.filter(reference => typeof reference === 'object').concat(universe);
-    const scopes = [...new Set(scopeRows.map(rowFile).filter(Boolean))];
+    const scopes = scopeRows.filter(row => rowFile(row) || core.rowIdentity(row).route);
     const explicit = [];
     for (const reference of explicitReferences) {
       if (typeof reference === 'object') {
@@ -819,7 +817,7 @@
       // visible in the current sentence. Retain route and cardinality checks:
       // equal keys in another file or another occurrence cannot become owners.
       const candidates = resolver.resolveReference(reference).filter(candidate => canOwnSkeleton(candidate)
-        && (!scopes.length || scopes.some(scope => sameRoute(rowFile(candidate), scope))));
+        && (!scopes.length || scopes.some(scope => sameLogicalFile(candidate, scope))));
       if (candidates.length !== 1) return null;
       explicit.push(candidates[0]);
     }
@@ -1447,9 +1445,9 @@
         if (pointer && reference.source_pointer && reference.source_pointer !== pointer
             && !reference.source_pointer.startsWith(`${pointer}/`)) return [];
         const matches = lookup?.resolveMetadata ? lookup.resolveMetadata(reference).filter(row =>
-          sameRoute(rowFile(child), rowFile(row)))
+          sameLogicalFile(child, row))
           : (Array.isArray(allRows) ? allRows : []).filter(row =>
-            sameRoute(rowFile(child), rowFile(row)) && rowKey(row) === reference.key
+            sameLogicalFile(child, row) && rowKey(row) === reference.key
             && text(rowValue(row, ['original', 'source'])) === text(reference.original));
         if (matches.length !== 1 || isTemplateRow(matches[0])) return [];
         const row = matches[0];
@@ -1464,19 +1462,19 @@
     }
     const qualified = (Array.isArray(allRows) ? allRows : []).filter(row =>
       !isTemplateRow(row) && leafVariants(childSlot.expression).some(source => leafLayout(source, row))
-      && ownerApi?.qualifiedOwnedBy?.(row, child, allRows));
+      && ownerApi.compactOwnedBy(row, child, allRows, childSlot));
     if (qualified.length) return qualified;
     // Legacy exports label leaves with their owning slot token even though
     // child template and leaf keys use different naming systems. Admit these
     // exact member occurrences only when this child is the unique template
     // declaring that slot expression in the supplied sentence member set.
     const declaredOwners = (Array.isArray(allRows) ? allRows : []).filter(row =>
-      isTemplateRow(row) && sameRoute(rowFile(child), rowFile(row))
+      isTemplateRow(row) && sameLogicalFile(child, row)
       && tokenList(rowValue(row, ['original', 'source'])).includes(childSlot.token)
       && contextOf({ row }).slots.some(slot => slot.token === childSlot.token
         && trim(slot.expression) === trim(childSlot.expression)));
     if (declaredOwners.length !== 1 && (Array.isArray(allRows) ? allRows : []).some(row =>
-      !isTemplateRow(row) && sameRoute(rowFile(child), rowFile(row))
+      !isTemplateRow(row) && sameLogicalFile(child, row)
       && contextOf({ row }).ownerTokens?.includes(childSlot.token)
       && leafVariants(childSlot.expression).some(source => leafLayout(source, row)))) {
       childSlot.__unresolvedOwnerProof = true;
@@ -1486,7 +1484,7 @@
       const ownerSource = trim(rowValue(child, ['original', 'source']));
       const expandedSource = trim(childExpandedSource(child));
       const labeled = (Array.isArray(allRows) ? allRows : []).filter(row => {
-        if (isTemplateRow(row) || !sameRoute(rowFile(child), rowFile(row))) return false;
+        if (isTemplateRow(row) || !sameLogicalFile(child, row)) return false;
         const leafContext = contextOf({ row });
         const tokens = leafContext.ownerTokens || [];
         // Slot tokens are local to a body. Two siblings may both declare
@@ -1509,7 +1507,7 @@
     const sourceValues = leafVariants(childSlot.expression).map(normalizedText).filter(Boolean);
     if (!prefix) return [];
     const found = (Array.isArray(allRows) ? allRows : []).filter(row => {
-      if (row === child || !rowKey(row).startsWith(`${prefix}.`)) return false;
+      if (row === child || !sameLogicalFile(child, row) || !rowKey(row).startsWith(`${prefix}.`)) return false;
       const original = normalizedText(rowValue(row, ['original', 'source']));
       return original && !tokenList(original).length && sourceValues.includes(original);
     }).sort((left, right) => {
@@ -1524,10 +1522,10 @@
   // discovered by their own owner during recursive mapping.
   function immediateChildBodies(bodies) {
     const unique = bodies.filter((body, index) => body && bodies.findIndex(other => sameRow(other, body)) === index);
-    const base = body => rowKey(body).replace(TEMPLATE_SUFFIX_RE, '');
-    return unique.filter(body => !unique.some(ancestor => !sameRow(ancestor, body)
-      && sameRoute(rowFile(ancestor), rowFile(body)) && base(ancestor)
-      && rowKey(body).startsWith(base(ancestor) + '.')));
+    const addresses = new Map(unique.map(body => [body, templateAddress(body)]));
+    return unique.filter(body => !unique.some(ancestor => ancestor !== body
+      && sameLogicalFile(ancestor, body)
+      && (addressContains(addresses.get(ancestor), addresses.get(body)) || ownerApi.keyUnder(ancestor, body))));
   }
 
   // Nested template keys encode their owning choice by the odd-numbered
@@ -1537,7 +1535,7 @@
   function childTemplateSlotIndex(owner, child) {
     const ownerBase = rowKey(owner).replace(TEMPLATE_SUFFIX_RE, '');
     const childKey = rowKey(child);
-    if (!ownerBase || !sameRoute(rowFile(owner), rowFile(child)) || !childKey.startsWith(ownerBase + '.')) return null;
+    if (!ownerBase || !sameLogicalFile(owner, child) || !childKey.startsWith(ownerBase + '.')) return null;
     const relative = childKey.slice(ownerBase.length + 1);
     const match = /^(\d+)\./.exec(relative);
     if (!match) return null;
@@ -1791,7 +1789,7 @@
       body, childIndex, source: childExpandedSource(body),
     })).concat((slot.rows || []).flatMap((row, rowIndex) => {
       if (isTemplateRow(row) || descendants.has(rowIdentity(row))
-          || slot.childBodies.some(body => sameRoute(rowFile(body), rowFile(row))
+          || slot.childBodies.some(body => sameLogicalFile(body, row)
             && rowKey(row).startsWith(rowKey(body).replace(TEMPLATE_SUFFIX_RE, '') + '.'))) return [];
       // Admission is restricted to this already-bound occurrence and an exact
       // immediate source branch layout. Descendant text is never promoted to

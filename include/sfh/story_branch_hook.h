@@ -22,7 +22,9 @@ public:
                          std::shared_ptr<const RuntimeLayouts> layouts,
                          bool static_zh, Logger* logger = nullptr,
                          PunctuationRules rules = {},
-                         std::filesystem::path trace_path = {}) noexcept;
+                         std::filesystem::path trace_path = {},
+                         const LocaleState* locale_state = nullptr,
+                         bool cleanup_enabled = true) noexcept;
     bool prepare(RuntimeBridge& bridge, HookGate& gate) noexcept;
     bool stage(HookTransaction& transaction) noexcept;
     void retire_after_rollback() noexcept;

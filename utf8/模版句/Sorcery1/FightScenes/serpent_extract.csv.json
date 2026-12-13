@@ -2448,5 +2448,893 @@
     "translation": "⟦Slowly:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦Slowly:01⟧ = {slowly|lazily}"
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.defend.0.0.1",
+    "original": " sidles away, hissing.",
+    "translation": "嘶嘶作响，向一侧扭身滑开。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.defend.1.0.1",
+    "original": " escapes your blow.",
+    "translation": "躲过了你的一击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.2",
+    "original": " scales from its ",
+    "translation": "那些覆盖在它",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.1.0.0",
+    "original": "The creature ",
+    "translation": "那怪物",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.1.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.0",
+    "original": "Thick blood ",
+    "translation": "浓稠的鲜血",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.dodge.2.0.8",
+    "original": " scales.",
+    "translation": "的鳞片。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.0.0.7",
+    "original": " into the grass.",
+    "translation": "跌入了草丛之中。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.3",
+    "original": " in a ",
+    "translation": "地",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.monsterLines.weak.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.3",
+    "original": " have ",
+    "translation": "曾",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.0.0.5",
+    "original": " worse.",
+    "translation": "比这更重的伤。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.0",
+    "original": "The ",
+    "translation": "脚下的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.2",
+    "original": " below is ",
+    "translation": "已",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.4",
+    "original": " with ",
+    "translation": "，满是",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.dodge.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.0",
+    "original": "Blood is trickling ",
+    "translation": "鲜血正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.0",
+    "original": "The ",
+    "translation": "这",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.2",
+    "original": " is ",
+    "translation": "的却",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.2",
+    "original": " as ",
+    "translation": "，就在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.damageCaused.plays.playerLines.weak.0.0.6",
+    "original": ".",
+    "translation": "之时。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.3",
+    "original": " is ",
+    "translation": "正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.5",
+    "original": " towards you ",
+    "translation": "冲向你，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.7.then.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.0.0.0.8",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.1.0.0.1",
+    "original": " stays close. ",
+    "translation": "紧逼不舍。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.1.1.0.1",
+    "original": " hounds and baffles you. ",
+    "translation": "对你穷追猛打，令你手忙脚乱。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.2",
+    "original": " at ",
+    "translation": "，吼向",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.4",
+    "original": ", but it ",
+    "translation": "，但这",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.formatStrings.2.0.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1",
+    "original": " snatches a taste of your blood.",
+    "translation": "尝到了你的鲜血。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.1",
+    "original": " knocks you sprawling with its coils.",
+    "translation": "用身躯将你撞得四脚朝天。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3",
+    "original": " you with ",
+    "translation": "你，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0.0",
+    "original": "a ",
+    "translation": "借着那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.cycle.0.2",
+    "original": " flick of its tail",
+    "translation": "一记甩尾",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.0",
+    "original": ", and its ",
+    "translation": "，紧接着其",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5.cycle.0.2",
+    "original": " come for your ",
+    "translation": "直取你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3",
+    "original": " you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5",
+    "original": " into the grass. ",
+    "translation": "跌入草丛。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.1",
+    "original": " your ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.3",
+    "original": " you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.4",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.6",
+    "original": " to put ",
+    "translation": "保持一定",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.defend.1.0.8",
+    "original": " between you and ",
+    "translation": "，远离那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You try a ",
+    "translation": "你尝试发起一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4",
+    "original": ", but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.8",
+    "original": " and ",
+    "translation": "，导致",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.dodge.0.0.9.sequence.1.0",
+    "original": "you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.0",
+    "original": "Your own ",
+    "translation": "你那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.4",
+    "original": " is knocked aside by a sweep of the neck",
+    "translation": "被它脖颈的一扫给荡开了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.2",
+    "original": " a cut across ",
+    "translation": "横斩",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.4",
+    "original": " body, but it ",
+    "translation": "的躯干，但它用坚硬的尾尖",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monsterLeads.plays.playerLines.weak.0.0.6",
+    "original": " the blow with its hard tail-tip.",
+    "translation": "了这一击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.defend.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1",
+    "original": " snaps and bites ",
+    "translation": "不断咬合利齿，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3",
+    "original": " at the air between you.",
+    "translation": "咬向你们之间的虚空。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0",
+    "original": "The ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4",
+    "original": " eyes ",
+    "translation": "的双眼",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1",
+    "original": " coils towards you",
+    "translation": "盘绕着身躯向你逼近",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.formatStrings.0.0.0.1",
+    "original": " great coils are winding ",
+    "translation": "巨大的身躯正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.formatStrings.0.0.0.3",
+    "original": " around your feet. In a moment they will tighten and snap your ankles. ",
+    "translation": "缠向你的双脚。顷刻之间它们便会收紧，绞断你的脚踝。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.defend.0.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.defend.0.0.4",
+    "original": " back out of reach.",
+    "translation": "，躲到了攻击范围之外。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.dodge.0.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.dodge.0.0.2",
+    "original": " curls back, ",
+    "translation": "向后卷曲身躯，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.dodge.0.0.4",
+    "original": " with its tail.",
+    "translation": "它的尾巴。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.strong.0.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.strong.0.0.2",
+    "original": " launches forward ",
+    "translation": "猛然发力向前冲去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.weak.0.0.0",
+    "original": ", as ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.monsterLines.weak.0.0.4",
+    "original": " with its razor-sharp fangs.",
+    "translation": "那剃刀般锋利的毒牙。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.playerLines.weak.0.0.0",
+    "original": "You slash out at ",
+    "translation": "你挥剑砍向",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.opening.plays.playerLines.weak.0.0.2",
+    "original": ", hoping to cut off its head.",
+    "translation": "，意图斩下它的头颅。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You stay ",
+    "translation": "你保持",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You keep up your guard.  ",
+    "translation": "你保持防御姿态。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.3",
+    "original": " you, ",
+    "translation": "你，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.5",
+    "original": " but not ",
+    "translation": "却并未",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.defend.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1",
+    "original": " tries to ",
+    "translation": "试图",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3",
+    "original": " you with its ",
+    "translation": "，凭借它那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5",
+    "original": ", but you ",
+    "translation": "，但你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.5",
+    "original": " You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.strong.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.5",
+    "original": ", but you ",
+    "translation": "，但你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.1",
+    "original": " with your ",
+    "translation": "，凭着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.0",
+    "original": "dodge quickly ",
+    "translation": "迅捷的身法，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerDefends.plays.monsterLines.weak.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.11",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.3",
+    "original": " shifts, ",
+    "translation": "移动身躯，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.5",
+    "original": " exposing its ",
+    "translation": "暴露出它的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.7",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.0.0.9",
+    "original": " you attack ",
+    "translation": "你发动攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.0.2.0.1",
+    "original": ", you dive forwards. ",
+    "translation": "向前扑去。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.3",
+    "original": " but you ",
+    "translation": "，但你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.1.0.1",
+    "original": " is now ",
+    "translation": "此刻",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.formatStrings.1.1.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": ", but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.0.0.2",
+    "original": " recoils",
+    "translation": "猛然后缩",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.1.0.0",
+    "original": ", but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.1.0.2",
+    "original": " slithers quickly away",
+    "translation": "飞快地游走",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.defend.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2.cycle.0.1",
+    "original": " away",
+    "translation": "而去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.2",
+    "original": " into the ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.4",
+    "original": " of the snake's ",
+    "translation": "，狠狠砍入大蛇",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": ", catching ",
+    "translation": "，击中",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.0",
+    "original": ", almost ",
+    "translation": "，险些",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.2",
+    "original": " the viper's ",
+    "translation": "那毒蛇的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.monsterLines.weak.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You cut a ",
+    "translation": "你打出一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.1.0.0",
+    "original": "With the point of your blade, you aim to skewer ",
+    "translation": "你剑尖向下，意图将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.dodge.1.0.2",
+    "original": " to the earth.",
+    "translation": "钉死在地上。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.2",
+    "original": " the air with your ",
+    "translation": "遭的阵阵气浪，凭借手中那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.0",
+    "original": "You ",
+    "translation": "你将利刃",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.2",
+    "original": " your blade ",
+    "translation": "狠狠",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.0.0.1",
+    "original": ", you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.1",
+    "original": " from a low ",
+    "translation": "，从低矮的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.3",
+    "original": ", you aim to sever ",
+    "translation": "中突施奇袭，誓要斩下",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.serpent.situationContent.playerLeads.plays.playerLines.weak.1.0.5",
+    "original": " head!",
+    "translation": "的头颅！",
+    "stage": 3
   }
 ]

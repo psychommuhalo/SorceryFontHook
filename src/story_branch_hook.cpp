@@ -33,9 +33,15 @@ struct StoryBranchHookState::State {
 
     State(const RuntimeApi& runtime_api, std::shared_ptr<const RuntimeLayouts> runtime_layouts,
           Logger* runtime_logger, PunctuationRules runtime_rules,
-          std::filesystem::path runtime_trace_path)
+          std::filesystem::path runtime_trace_path, const LocaleState* runtime_locale,
+          bool static_zh_value, bool cleanup_enabled_value)
         : api(runtime_api), layouts(std::move(runtime_layouts)), logger(runtime_logger),
-          punctuation(std::move(runtime_rules)), trace_path(std::move(runtime_trace_path)) {}
+          punctuation(std::move(runtime_rules)), locale(runtime_locale), static_zh(static_zh_value),
+          cleanup_enabled(cleanup_enabled_value), trace_path(std::move(runtime_trace_path)) {}
+
+    bool is_zh() const noexcept {
+        return locale ? locale->mode() == LocaleMode::zh : static_zh;
+    }
 
     RuntimeApi api;
     ObjcObjects objects{api, ObjcObjects::Lookup::cached};
@@ -43,6 +49,9 @@ struct StoryBranchHookState::State {
     std::unordered_map<std::string_view, std::vector<PreparedWindow>> windows;
     Logger* logger{};
     const CompiledPunctuationRules punctuation;
+    const LocaleState* locale{};
+    bool static_zh{};
+    bool cleanup_enabled{};
     std::filesystem::path trace_path;
     std::mutex trace_mutex;
     std::ofstream trace_output;
@@ -537,13 +546,15 @@ void release_retained(EvaluationFrame& frame) noexcept {
     frame.retained.clear();
 }
 
+void repair_outside_append(StoryBranchHookState::State& state, ObjcId chunk, ObjcId text) noexcept;
+
 void base_append(EvaluationFrame& frame, ObjcId text) noexcept {
     const auto original = frame.state->originals[4].wait();
     if (!original || !text) return;
-    append_tail = {};
     direct_append_guard = true;
     typed_imp<VoidObjectFn>(original)(frame.chunk, frame.state->append_selector, text);
     direct_append_guard = false;
+    repair_outside_append(*frame.state, frame.chunk, text);
 }
 
 void replay(EvaluationFrame& frame, std::string_view reason) noexcept {
@@ -576,15 +587,12 @@ bool commit_flush(EvaluationFrame& frame, StoryAppendAction action) noexcept {
             return false;
         }
         if (action.disposition != StoryAppendDisposition::flushed ||
-            action.append_texts.size() != 1 || !backing_is_stable(frame)) {
+            action.append_texts.size() != 1 || !frame.state->is_zh() || !backing_is_stable(frame)) {
             replay(frame, "unstable_flush");
             return false;
         }
-        std::string cleaned;
         const auto& composed = action.append_texts.front();
-        const bool changed = frame.state->punctuation.repair(composed, cleaned);
-        const auto string = frame.state->objects.string_with_utf8(
-            changed ? cleaned.c_str() : composed.c_str());
+        const auto string = frame.state->objects.string_with_utf8(composed.c_str());
         if (!string) {
             replay(frame, "string_creation_failed");
             return false;
@@ -626,6 +634,18 @@ bool cjk_prefix(std::string_view text) noexcept {
     if ((second & 0xc0) != 0x80 || (third & 0xc0) != 0x80) return false;
     return cjk_ideograph(static_cast<std::uint16_t>(
         (first & 15) << 12 | (second & 63) << 6 | (third & 63)));
+}
+
+bool punctuation_prefix(std::string_view text) noexcept {
+    switch (text.front()) {
+    case ',': case '.': case '!': case '?': case ':': case ';':
+        return true;
+    default:
+        return text.starts_with("、") || text.starts_with("。") || text.starts_with("，") ||
+            text.starts_with("！") || text.starts_with("？") || text.starts_with("：") ||
+            text.starts_with("；") || text.starts_with("”") || text.starts_with("’") ||
+            text.starts_with("—") || text.starts_with("…");
+    }
 }
 
 bool seam_can_change(StoryBranchHookState::State& state, ObjcId backing,
@@ -674,21 +694,35 @@ bool seam_can_change(StoryBranchHookState::State& state, ObjcId backing,
 
 void repair_outside_append(StoryBranchHookState::State& state, ObjcId chunk, ObjcId text) noexcept {
     const auto& rules = state.punctuation.rules();
-    if (!rules.enabled || !rules.remove_cjk_interword_spaces) return;
+    if (!state.cleanup_enabled || !rules.enabled || !state.is_zh()) {
+        append_tail = {};
+        return;
+    }
     try {
         const auto fragment_utf8 = state.objects.utf8_string(text);
         const std::string_view fragment = fragment_utf8 ? fragment_utf8 : "";
         bool seam_only = false;
         std::size_t first_text{};
         const bool follows_markup = append_tail.state == &state && append_tail.chunk == chunk &&
-            append_tail.cursor.markup_seen;
-        if (fragment_utf8 && !follows_markup &&
-            fragment.find_first_of("<>") == std::string_view::npos) {
+            (append_tail.cursor.in_tag || append_tail.cursor.scan < append_tail.cursor.size);
+        if (fragment_utf8 && !follows_markup && state.punctuation.matches_only_punctuation() &&
+            fragment.find_first_of("<>") == std::string_view::npos &&
+            fragment.find("　") == fragment.npos && fragment.find("\xc2\xa0") == fragment.npos) {
             first_text = fragment.find_first_not_of(" \t");
             if (first_text == std::string_view::npos) return;
             const auto body = fragment.substr(first_text);
             bool internal_candidate = false;
-            for (auto space = body.find_first_of(" \t"); space != body.npos;) {
+            for (std::size_t mark = 0; mark < body.size(); ++mark) {
+                if (!punctuation_prefix(body.substr(mark))) continue;
+                auto next = mark + (static_cast<unsigned char>(body[mark]) < 0x80 ? 1 : 3);
+                if (rules.ignore_spaces_between) next = body.find_first_not_of(" \t", next);
+                if (next < body.size() && punctuation_prefix(body.substr(next))) {
+                    internal_candidate = true;
+                    break;
+                }
+            }
+            for (auto space = body.find_first_of(" \t");
+                 rules.remove_cjk_interword_spaces && !internal_candidate && space != body.npos;) {
                 const auto end = body.find_first_not_of(" \t", space);
                 if (end == body.npos) break;
                 if (space >= 3 && cjk_prefix(body.substr(space - 3, 3)) &&
@@ -698,8 +732,10 @@ void repair_outside_append(StoryBranchHookState::State& state, ObjcId chunk, Obj
                 }
                 space = body.find_first_of(" \t", end);
             }
-            if (!internal_candidate && !cjk_prefix(body)) return;
-            seam_only = !internal_candidate;
+            if (!internal_candidate && !punctuation_prefix(body)) {
+                if (!rules.remove_cjk_interword_spaces || !cjk_prefix(body)) return;
+                seam_only = true;
+            }
         }
         const auto backing = typed_imp<ObjectFn>(state.current_string_imp)(
             chunk, state.current_string_selector);
@@ -721,7 +757,7 @@ void repair_outside_append(StoryBranchHookState::State& state, ObjcId chunk, Obj
             append_tail = {&state, chunk, backing, {}};
         std::string repaired;
         if (!repair_chinese_interword_append_utf8(value, boundary, append_tail.cursor,
-                                                 repaired, rules)) return;
+                                                 repaired, state.punctuation)) return;
         const auto replacement = state.objects.string_with_utf8(repaired.c_str());
         if (!replacement || !state.objects.set_string(backing, replacement)) append_tail = {};
     } catch (...) {
@@ -758,8 +794,8 @@ void append_hook(ObjcId self, Selector command, ObjcId text) noexcept {
             return;
         }
         if (frame->failed) {
-            append_tail = {};
             typed_imp<VoidObjectFn>(original)(self, command, text);
+            repair_outside_append(*state, self, text);
             return;
         }
         if (self != frame->chunk || !active_literal) {
@@ -904,6 +940,10 @@ void array_hook(ObjcId self, Selector command, ObjcId chunk) noexcept {
         typed_imp<VoidObjectFn>(original)(self, command, chunk);
         return;
     }
+    if (!active_frame && !state->is_zh()) {
+        typed_imp<VoidObjectFn>(original)(self, command, chunk);
+        return;
+    }
     if (active_frame) {
         if (!active_frame->failed) {
             auto& frame = *active_frame;
@@ -1016,14 +1056,16 @@ void log_unavailable(StoryBranchHookState::State& state, const char* reason) noe
 StoryBranchHookState::StoryBranchHookState(
     const RuntimeApi& api, std::shared_ptr<const RuntimeLayouts> layouts,
     bool static_zh, Logger* logger, PunctuationRules rules,
-    std::filesystem::path trace_path) noexcept {
-    if (!static_zh || !layouts) return;
+    std::filesystem::path trace_path, const LocaleState* locale_state,
+    bool cleanup_enabled) noexcept {
+    if ((!static_zh && !locale_state) || (!layouts && !cleanup_enabled)) return;
     try {
         if (rules.replacements.empty()) rules = compiled_punctuation_rules();
         state_ = std::make_shared<State>(api, std::move(layouts), logger,
-                                         std::move(rules), std::move(trace_path));
-        state_->branch_enabled = !state_->layouts->branch_flush_layouts().empty() ||
-                                 !state_->trace_path.empty();
+                                         std::move(rules), std::move(trace_path), locale_state,
+                                         static_zh, cleanup_enabled);
+        state_->branch_enabled = state_->layouts &&
+            (!state_->layouts->branch_flush_layouts().empty() || !state_->trace_path.empty());
     } catch (...) {
     }
 }
@@ -1237,7 +1279,9 @@ bool StoryBranchHookState::stage(HookTransaction& transaction) noexcept {
                             state.branch_enabled
                                 ? "story branch five-hook transaction staged layouts=%u"
                                 : "story branch append-only transaction staged layouts=%u",
-                            static_cast<unsigned>(state.layouts->branch_flush_layouts().size()));
+                            state.layouts
+                                ? static_cast<unsigned>(state.layouts->branch_flush_layouts().size())
+                                : 0u);
     state.active.store(true, std::memory_order_release);
     return true;
 }

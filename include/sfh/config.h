@@ -1,9 +1,11 @@
 #pragma once
+#include "sfh/locale.h"
+#include "sfh/typography_engine.h"
+#include "sfh/vector_font_binding.h"
 #include <array>
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
-#include "sfh/locale.h"
 #include <optional>
 #include <span>
 #include <string>
@@ -20,23 +22,6 @@ enum class ConfigLoadStatus {
 struct ConfigLoadResult;
 
 enum class BodyItalicStyle { bold, bold_italic, italic };
-
-inline constexpr std::string_view vector_font_section = "[vector_fonts]";
-inline constexpr std::array<std::string_view, 9> vector_font_profiles = {
-    "Baskerville", "Baskerville-Bold", "Baskerville-BoldItalic", "Baskerville-Italic",
-    "Helvetica", "Helvetica-Bold", "Helvetica-Oblique", "Journal", "ShangriLaNF",
-};
-
-enum class VectorFontSource { bare, system, file };
-
-struct VectorFontBinding {
-    VectorFontSource source{VectorFontSource::bare};
-    std::string value;
-    std::uint32_t face_index{};
-};
-
-std::size_t vector_font_profile_index(std::string_view profile) noexcept;
-std::optional<VectorFontBinding> parse_vector_font_binding(std::string_view text);
 
 struct FontMapping {
     std::string original_name;
@@ -96,6 +81,9 @@ public:
     BodyItalicStyle body_italic_style() const noexcept;
     float font_scale() const noexcept;
     float map_label_scale() const noexcept;
+    KinsokuMode kinsoku_mode() const noexcept;
+    TypographyMode typography_mode() const noexcept;
+    bool cjk_latin_spacing() const noexcept;
     const PunctuationRules& developer_punctuation_rules() const noexcept;
 
 private:
@@ -112,6 +100,9 @@ private:
     BodyItalicStyle body_italic_style_{BodyItalicStyle::bold};
     float font_scale_{1.0f};
     float map_label_scale_{1.0f};
+    KinsokuMode kinsoku_mode_{KinsokuMode::strict};
+    TypographyMode typography_mode_{TypographyMode::standard};
+    bool cjk_latin_spacing_{true};
     PunctuationRules developer_punctuation_rules_{};
     std::uint64_t max_resource_bytes_{};
     std::vector<FontMapping> mappings_;

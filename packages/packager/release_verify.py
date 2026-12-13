@@ -11,7 +11,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from urllib.parse import unquote
 from zipfile import BadZipFile, ZipFile
 
 from packages.packager import build_obb_install_payload, release_lock
@@ -21,16 +20,20 @@ from packages.packager.incremental_tasks import LocalizationIdentity
 
 PLAYER_ARCHIVE = "SorceryFontHook.zip"
 UPDATE_ARCHIVE = "SorceryFontHook-LocaleUpdate.zip"
+STEAMDECK_ARCHIVE = "SorceryFontHook-SteamDeck.zip"
+_MIB = 1024 * 1024
+_ARCHIVE_SIZES = {
+    PLAYER_ARCHIVE: (18 * _MIB, 25 * _MIB),
+    UPDATE_ARCHIVE: (int(1.70 * _MIB), int(1.70 * _MIB)),
+    STEAMDECK_ARCHIVE: (17 * _MIB, 17 * _MIB),
+}
 LOCALE_FEED = "locale-update.json"
 _LOCALE_ARCHIVE_BASE = "https://github.com/psychommuhalo/SorceryFontHook/releases/download/locale-latest"
-BITMAP_ARCHIVE = "SorceryFontHook-BitmapFonts.zip"
-FONT_KIT_ARCHIVE = "SorceryFontHook-FontModKit.zip"
 ATTESTATION = "SorceryFontHook.attestation.json"
 PLAYER_DIR = "SorceryFontHook"
 INSTALLER = "Install SorceryFontHook.exe"
 UNINSTALLER = "Uninstall SorceryFontHook.exe"
 LOCALIZATION_FILES = ("locale.sfhpak",)
-_LEGACY_LOCALIZATION_FILES = ("install.manifest", "runtime-layouts.json", "font-coverage.txt")
 _INSTALL_MANIFEST = "localization/install.manifest"
 _LOCALE_PAK = "localization/locale.sfhpak"
 _VECTOR_FONT_ROOT = "mods/fonts/vector/"
@@ -38,6 +41,7 @@ _VECTOR_FONT_INDEX = _VECTOR_FONT_ROOT + "font-profiles.json"
 _FONT_EXTENSIONS = {".ttf", ".otf", ".ttc", ".otc"}
 CI_FILES = ("SHA256SUMS.txt", release_lock.LOCK_FILE_NAME)
 _NATIVE_FILES = {
+    "version.dll": {"kernel32.dll"},
     "SorceryFontHook.dll": {"kernel32.dll", "api-ms-win-core-synch-l1-2-0.dll"},
     "SorceryFontHookLauncher.exe": {
         "bcrypt.dll", "user32.dll", "d2d1.dll", "dwrite.dll",
@@ -68,6 +72,8 @@ def _visual_studio_tool(name: str, pattern: str) -> str:
 
 
 def _verify_native(image: Path, dumpbin: str, allowed: set[str]) -> None:
+    if image.name.casefold() == "version.dll" and image.stat().st_size > 32 * 1024:
+        raise ValueError(f"version.dll exceeds 32 KiB: {image}")
     headers = subprocess.check_output(
         [dumpbin, "/nologo", "/headers", str(image)], text=True, errors="replace"
     )
@@ -128,30 +134,6 @@ def _verify_zip(archive: Path, expected: set[str], *, vector_fonts: set[str] | N
             raise ValueError(f"forbidden ZIP member in {archive.name}: {name}")
 
 
-def _localization_members(root: Path) -> tuple[str, ...]:
-    payload = []
-    for line in (root / "install.manifest").read_text(encoding="ascii").splitlines():
-        fields = line.split("\t")
-        if fields[0] == "replace":
-            path = safe_relative(unquote(fields[3]), "install manifest payload")
-            payload.append(path.relative_to("localization/payload").as_posix())
-    if not payload:
-        raise ValueError("install manifest has no payload entries")
-    optional = ("ui-strings.json",) if (root / "ui-strings.json").is_file() else ()
-    return tuple(f"localization/{name}" for name in (
-        *_LEGACY_LOCALIZATION_FILES, *optional, *(f"payload/{name}" for name in payload),
-    ))
-
-
-def _font_files(font_output: Path, font_names: tuple[str, ...], *, distance: bool) -> dict[str, Path]:
-    folder = "mods/fonts/distance" if distance else "mods/fonts"
-    source = font_output / "distance" if distance else font_output
-    return {
-        f"{folder}/{name}{extension}": source / f"{name}{extension}"
-        for name in font_names for extension in (".font", ".ktx")
-    }
-
-
 def _validate_vector_font_members(files: dict[str, Path]) -> None:
     if _VECTOR_FONT_INDEX not in files or len(files) < 2:
         raise ValueError("vector font build did not produce a profile index and fonts")
@@ -202,7 +184,7 @@ def _release_overlay(game_root: Path, output: Path) -> tuple[dict[str, bytes], d
 
 def _write_player(
     root: Path, staged: Path, player: Path, localization: dict[str, bytes], native: Path,
-    vector_fonts: dict[str, Path], distance_fonts: dict[str, Path], *,
+    vector_fonts: dict[str, Path], *,
     identity: LocalizationIdentity, ci_evidence: bool, textures: tuple[Path, ...] = (),
 ) -> None:
     _validate_vector_font_members(vector_fonts)
@@ -210,7 +192,6 @@ def _write_player(
         "SorceryFontHook.dll": native / "SorceryFontHook.dll",
         "defaults/mods/SorceryFontHook.ini": root / "config/SorceryFontHook.release.ini",
         **vector_fonts,
-        **distance_fonts,
         **{f"mods/textures/zh/{path.name}": path for path in textures},
     }
     package_root = player / PLAYER_DIR
@@ -245,6 +226,70 @@ def _write_player(
     package_root.replace(staged / PLAYER_DIR)
 
 
+def _write_steamdeck(staged: Path, native: Path) -> None:
+    evidence = {f"{PLAYER_DIR}/{name}" for name in CI_FILES}
+    with ZipFile(staged / PLAYER_ARCHIVE) as player:
+        members = {
+            name: player.read(name) for name in player.namelist()
+            if name.startswith(PLAYER_DIR + "/") and name not in evidence
+        }
+    members["version.dll"] = (native / "version.dll").read_bytes()
+    release_lock.write_locale_zip(members, staged / STEAMDECK_ARCHIVE)
+
+
+def _verify_archive_size(archive: Path, name: str) -> dict[str, object]:
+    target, limit = _ARCHIVE_SIZES[name]
+    size = archive.stat().st_size
+    if size > limit:
+        raise ValueError(f"{name} exceeds {limit / _MIB:.2f} MiB: {size} bytes")
+    return {"size_bytes": size, "target_bytes": target, "limit_bytes": limit,
+            "within_target": size <= target}
+
+
+def verify_release_archives(player: Path, update: Path, steamdeck: Path) -> dict[str, object]:
+    """Check the downloadable archives using the same rules in package and CI."""
+    sizes = {name: _verify_archive_size(path, name) for name, path in (
+        (PLAYER_ARCHIVE, player), (UPDATE_ARCHIVE, update), (STEAMDECK_ARCHIVE, steamdeck),
+    )}
+    with ZipFile(player) as windows, ZipFile(update) as locale, ZipFile(steamdeck) as deck:
+        shared = {name for name in windows.namelist() if name.startswith(PLAYER_DIR + "/")}
+        shared -= {f"{PLAYER_DIR}/{name}" for name in CI_FILES}
+        fonts = {name for name in shared if name.startswith(f"{PLAYER_DIR}/{_VECTOR_FONT_ROOT}")}
+        _verify_zip(steamdeck, shared | {"version.dll"}, vector_fonts=fonts)
+        for name in shared:
+            if deck.read(name) != windows.read(name):
+                raise ValueError(f"SteamDeck member differs from Windows package: {name}")
+            if Path(name).name.casefold() == "install.state" or Path(name).suffix.casefold() == ".exe":
+                raise ValueError(f"forbidden SteamDeck member: {name}")
+        for name in ("SorceryFontHook.dll", "defaults/mods/SorceryFontHook.ini", _INSTALL_MANIFEST):
+            if not deck.read(f"{PLAYER_DIR}/{name}"):
+                raise ValueError(f"empty SteamDeck member: {name}")
+        manifest = json.loads(deck.read(f"{PLAYER_DIR}/{_VECTOR_FONT_INDEX}"))
+        sources = [profile["source"] for profile in manifest["profiles"].values()]
+        if not sources:
+            raise ValueError("vector font manifest has no profiles")
+        for binding in sources + manifest["fallbacks"]:
+            if not binding.startswith("file:"):
+                raise ValueError(f"expected bundled vector font: {binding}")
+            relative = safe_relative(binding.removeprefix("file:"), "vector font binding")
+            name = f"{PLAYER_DIR}/{_VECTOR_FONT_ROOT}{relative.as_posix()}"
+            if name not in fonts or not deck.read(name):
+                raise ValueError(f"missing bundled vector font: {name}")
+        locale.getinfo("update.manifest.json")
+        overlay = locale.read(_LOCALE_PAK)
+        if overlay != deck.read(f"{PLAYER_DIR}/{_LOCALE_PAK}"):
+            raise ValueError("SteamDeck locale differs from LocaleUpdate")
+        from packages.packager.locale_pak import read_locale_pak
+
+        read_locale_pak(overlay)
+        with tempfile.TemporaryDirectory(prefix=".steamdeck-verify-") as directory:
+            proxy = Path(directory) / "version.dll"
+            proxy.write_bytes(deck.read("version.dll"))
+            dumpbin = _visual_studio_tool("dumpbin.exe", "VC/Tools/MSVC/*/bin/Hostx*/x86/dumpbin.exe")
+            _verify_native(proxy, dumpbin, _NATIVE_FILES["version.dll"])
+    return sizes
+
+
 def _publication_time() -> datetime:
     epoch = os.environ.get("SOURCE_DATE_EPOCH")
     return datetime.fromtimestamp(int(epoch), timezone.utc) if epoch else datetime.now(timezone.utc)
@@ -268,6 +313,7 @@ def _write_locale_update(staged: Path, files: dict[str, bytes], version: str,
     archive = staged / UPDATE_ARCHIVE
     release_lock.write_locale_zip(files, archive)
     _verify_zip(archive, set(files))
+    _verify_archive_size(archive, UPDATE_ARCHIVE)
 
 
 def _locale_textures(root: Path) -> tuple[Path, ...]:
@@ -275,122 +321,23 @@ def _locale_textures(root: Path) -> tuple[Path, ...]:
                         if path.is_file() and path.suffix in {".png", ".ktx"}))
 
 
-def _stage_install_payload(game_root: Path | None, localization_output: Path, payload: Path, *,
-                           no_cache: bool, game_metadata: Path | None = None) -> dict[str, object]:
-    report = build_obb_install_payload.build_payload(
-        game_root, localization_output / "locale/zh", payload,
-        no_cache=no_cache, game_metadata=game_metadata,
-    )
-    _copy_files(payload / "localization", {
-        "runtime-layouts.json": localization_output / "runtime-layouts.json",
-        "font-coverage.txt": localization_output / "characters.txt",
-        "ui-strings.json": localization_output / "ui-strings.json",
-    })
-    return report
-
-
-def stage_locale_update(
-    root: Path, game_root: Path | None, staged: Path, localization_output: Path, *,
-    version: str | None, no_cache: bool = False, paratranz_meta: dict | None = None,
-    archive_base_url: str | None = None, game_metadata: Path | None = None,
-) -> dict[str, object]:
-    """Stage the standalone localization ZIP and its rolling-release feed."""
-    generated = _publication_time()
-    published_at = generated.isoformat(timespec="seconds").replace("+00:00", "Z")
-    version = version or generated.strftime("locale-%Y%m%d-%H%M")
-    # The payload builder guards its original game tree against output overlap.
-    with tempfile.TemporaryDirectory(prefix="sfh-release-payload-") as temporary:
-        work = Path(temporary)
-        payload = work / "payload"
-        report = _stage_install_payload(
-            game_root, localization_output, payload,
-            no_cache=no_cache, game_metadata=game_metadata,
-        )
-        localization = payload / "localization"
-        files = {name: (payload / name).read_bytes() for name in _localization_members(localization)}
-        _write_locale_update(staged, files, version,
-                             _locale_textures(root), paratranz_meta=paratranz_meta, generated=generated)
-    archive = staged / UPDATE_ARCHIVE
-    digest = _sha256_file(archive)
-    meta = paratranz_meta or {}
-    feed = {
-        "schema": "sorcery-locale-update-feed/v1",
-        "version": version,
-        "published_at": published_at,
-        "paratranz_project_id": meta.get("paratranz_project_id"),
-        "paratranz_fingerprint": meta.get("paratranz_fingerprint"),
-        "paratranz_updated_at": meta.get("paratranz_updated_at"),
-        "progress": meta.get("progress"),
-        "archive": {
-            "filename": UPDATE_ARCHIVE,
-            "url": f"{(archive_base_url or _LOCALE_ARCHIVE_BASE).rstrip('/')}/{UPDATE_ARCHIVE}",
-            "size": archive.stat().st_size,
-            "sha256": digest.upper(),
-        },
-        "notes": "ParaTranz 自动同步更新" if paratranz_meta else "本地译文构建",
-    }
-    release_lock.write_canonical_json(staged / LOCALE_FEED, feed)
-    return report
-
-
-def _write_font_kit(
-    root: Path, kit: Path, archive: Path, profiles: tuple, characters: Path,
-) -> None:
-    from packages.packager.font_converter.converter import _input_paths
-    from packages.packager.font_converter.profile_config import INI_NAME
-
-    _copy_files(kit, {
-        path.relative_to(root).as_posix(): path
-        for profile in profiles for path in (*_input_paths(profile), profile.directory / INI_NAME)
-        if path.name != "characters.txt"
-    })
-    shared = root / "config/font-shared"
-    _copy_files(kit, {
-        path.relative_to(root).as_posix(): path for path in shared.iterdir() if path.is_file()
-    })
-    _copy_files(kit, {
-        f"{profile.directory.relative_to(root).as_posix()}/characters.txt": characters
-        for profile in profiles
-    })
-    _copy_files(kit, {
-        name: root / name for name in ("packages/packager/__init__.py", "packages/packager/font_converter.py", "requirements-font-converter.txt")
-    })
-    shutil.copytree(root / "packages/packager/font_converter", kit / "packages/packager/font_converter", ignore=shutil.ignore_patterns("__pycache__"))
-    release_lock.write_deterministic_zip(kit, archive)
-
-
 def stage_release(
-    root: Path, game_root: Path, staged: Path, localization_output: Path, font_output: Path,
-    profile_root: Path, release_profiles: tuple[str, ...], identity: LocalizationIdentity, *,
-    vector_fonts: dict[str, Path], emit_distance_fonts: bool = False,
-    ci_evidence: bool = False, emit_bitmap_pack: bool = False, emit_font_kit: bool = False,
+    root: Path, game_root: Path, staged: Path, localization_output: Path, identity: LocalizationIdentity, *,
+    vector_fonts: dict[str, Path], ci_evidence: bool = False,
 ) -> dict[str, object]:
-    from packages.packager.font_converter.profile_config import _load_profile
-
     native = build_native(root, game_root)
-    profiles = tuple(_load_profile(profile_root / name) for name in release_profiles) if (
-        emit_distance_fonts or emit_bitmap_pack or emit_font_kit
-    ) else ()
-    font_names = tuple(profile.output_name for profile in profiles)
-    distance_fonts = _font_files(font_output, font_names, distance=True) if emit_distance_fonts else {}
-    characters = localization_output / "characters.txt"
     textures = _locale_textures(root)
     localization, report = _release_overlay(game_root, localization_output)
     with tempfile.TemporaryDirectory(prefix=".release-", dir=staged) as workspace:
         work = Path(workspace)
         _write_player(root, staged, work / "player", localization, native, vector_fonts,
-                      distance_fonts, identity=identity, ci_evidence=ci_evidence, textures=textures)
+                      identity=identity, ci_evidence=ci_evidence, textures=textures)
+        _write_steamdeck(staged, native)
         version = os.environ.get("GITHUB_REF_NAME") or subprocess.check_output(
             ["git", "describe", "--tags", "--always"], cwd=root, text=True
         ).strip()
         _write_locale_update(staged, {_LOCALE_PAK: localization[_LOCALE_PAK]}, version, textures)
-        if emit_bitmap_pack:
-            bitmap = work / "bitmap"
-            files = {f"{PLAYER_DIR}/{name}": path for name, path in
-                     _font_files(font_output, font_names, distance=False).items()}
-            _copy_files(bitmap, files)
-            release_lock.write_deterministic_zip(bitmap, staged / BITMAP_ARCHIVE)
-            _verify_zip(staged / BITMAP_ARCHIVE, set(files))
-        if emit_font_kit:
-            _write_font_kit(root, work / "kit", staged / FONT_KIT_ARCHIVE, profiles, characters)
+        report["archives"] = verify_release_archives(
+            staged / PLAYER_ARCHIVE, staged / UPDATE_ARCHIVE, staged / STEAMDECK_ARCHIVE,
+        )
     return report

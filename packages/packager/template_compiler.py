@@ -1242,6 +1242,7 @@ def compile_publication_groups(
     review_only_entries = _require_list(
         registry.get("review_only_entries", []), "review_only_entries"
     )
+    fixed_templates = _require_list(registry.get("fixed_templates", []), "fixed_templates")
     validate_review_only_count(
         registry, review_only_entries, ImportValidationError
     )
@@ -1249,7 +1250,7 @@ def compile_publication_groups(
         if not isinstance(raw, Mapping):
             raise ImportValidationError("registry entry must be an object")
         validate_review_only_entry(raw, ImportValidationError)
-    for raw in (*entries, *template_owned, *shadowed_entries, *review_only_entries, *registry.get('fixed_templates', [])):
+    for raw in (*entries, *template_owned, *shadowed_entries, *review_only_entries, *fixed_templates):
         if not isinstance(raw, Mapping):
             raise ImportValidationError("registry entry must be an object")
         identity = _entry_identity(raw)

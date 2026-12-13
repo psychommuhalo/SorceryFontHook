@@ -41,15 +41,14 @@ class LocalizationImportImportTests(unittest.TestCase):
                     graph.add(name, dependency)
         graph.prepare()
 
-    def test_package_import_resolves_body_inventory_in_fresh_interpreter(self) -> None:
+    def test_package_import_resolves_sync_cli_in_fresh_interpreter(self) -> None:
         completed = subprocess.run(
             [
                 sys.executable,
                 "-c",
                 (
-                    "import packages.template_lab; "
-                    "from packages.template_lab.body_render_inventory "
-                    "import _assemble_body_render_inventory"
+                    "from packages.template_lab.__main__ import _parser; "
+                    "_parser().parse_args(['paratranz-status', '--help'])"
                 ),
             ],
             cwd=REPOSITORY_ROOT,

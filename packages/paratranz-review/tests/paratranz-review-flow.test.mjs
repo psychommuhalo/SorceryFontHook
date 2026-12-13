@@ -1,11 +1,46 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { Document } from './fixtures/assignment-document.mjs';
 
 const require = createRequire(import.meta.url);
 const flow = require('../userscript/40-flow.js');
 const sentences = require('../userscript/30-sentences.js');
+
+test('par192 expands the translated child with omitted slots and no target path map', () => {
+  const path = 'Sorcery1/Sorcery1_Localization.csv.json';
+  const source = JSON.parse(fs.readFileSync(new URL(`../../../utf8/模版句/${path}`, import.meta.url), 'utf8'));
+  const roots = source.filter(row => row.key.includes('par192.stitches.__default_paragraph_12'));
+  const rows = [...roots, ...source.filter(row => roots.some(root => row.context?.includes(`::${root.key}`)))]
+    .map((row, index) => ({ ...row, id: index + 1, __file: path }));
+  const [root, child] = rows;
+  const sentence = sentences.rebuildCurrent(rows, root);
+  const binding = sentence.slotBindings.find(slot => slot.childBodies.some(row => row.id === child.id));
+  assert.ok(binding);
+  const options = { ...sentence, slotBindings: sentence.slotBindings.map(slot => ({ ...slot, childTargetBodyPaths: undefined })) };
+  const model = flow.buildModel(options);
+  const chinese = flow.serialize(model.chinese);
+  assert.equal(chinese, sentence.chineseComplete);
+  assert.ok(chinese.includes('{ {她|他}看着正需要来上一杯。|}'));
+  assert.equal(chinese.includes('⟦She:02⟧'), false);
+  const leaf = model.languageLeaves.chinese.find(node => node.templateRows.some(row => row.original === 'She'));
+  assert.equal(leaf?.value, '她');
+  assert.equal(leaf.node.templateOwners.some(item => item.row.id === child.id), true);
+});
+
+test('the flow preserves a deleted ParaTranz target when the English line has content', () => {
+  const path = 'Sorcery1/Sorcery1_Localization.csv.json';
+  const source = JSON.parse(fs.readFileSync(new URL(`../../../utf8/模版句/${path}`, import.meta.url), 'utf8'));
+  const row = source.find(row => row.key === 'talk_to_cantopani_man.stitches.push.content.1.userInfo.message');
+  assert.ok(row.stage > 0);
+  assert.equal(row.translation, '');
+  for (const target of [row, { ...row, stage: 0, translation: ' ' }]) {
+    const model = flow.buildModel({ row: target, source: row.original, translation: '' });
+    assert.equal(flow.serialize(model.english), row.original);
+    assert.equal(flow.serialize(model.chinese), '');
+  }
+});
 
 test('literal paragraph markup stays visible and only real newlines split flow labels', () => {
   const document = new FakeDocument();

@@ -9,6 +9,9 @@ from typing import Literal
 
 BARRIER_KEYS = frozenset({"action", "doFuncs", "set", "get", "divert", "return", "option", "func"})
 RENDER_KEYS = frozenset({"tag", "cycle", "random", "sequence"})
+DYNAMIC_KEYS = RENDER_KEYS | {"condition"}
+CONDITION_BRANCHES = ("then", "otherwise")
+CONDITION_FIELDS = frozenset(("condition", *CONDITION_BRANCHES))
 PURE_EXPRESSION_FUNCS = frozenset({
     "Add", "And", "Divide", "Equals", "FlagIsNotSet", "FlagIsSet",
     "GreaterThan", "GreaterThanOrEqualTo", "HasNotRead", "HasRead",
@@ -25,7 +28,7 @@ def is_condition_node(value: object) -> bool:
         isinstance(value, Mapping)
         and "condition" in value
         and "then" in value
-        and set(value).issubset({"condition", "then", "otherwise"})
+        and set(value).issubset(CONDITION_FIELDS)
     )
 
 
@@ -35,6 +38,25 @@ def is_render_node(value: object) -> str | None:
         return None
     key = next(iter(value))
     return key if key in RENDER_KEYS and isinstance(value[key], list) else None
+
+
+def is_structured_render_node(value: object) -> bool:
+    """Recognize structured slots before the caller proves their purity."""
+    if not isinstance(value, Mapping) or not BARRIER_KEYS.isdisjoint(value):
+        return False
+    if "condition" in value:
+        return is_condition_node(value) and isinstance(value["condition"], str)
+    return len(value) == 1 and next(iter(value)) in RENDER_KEYS
+
+
+def is_control_node(value: object, path: tuple[str | int, ...]) -> bool:
+    """Recognize controls while allowing named containers to use control keywords."""
+    return (
+        isinstance(value, Mapping)
+        and (not path or path[-1] not in {"stitches", "buildingBlocks"})
+        and "buildingBlock" not in value
+        and not BARRIER_KEYS.isdisjoint(value)
+    )
 
 
 def pure_return_body(value: object) -> object | None:
@@ -129,7 +151,7 @@ def is_nullable_node(
         return True
     if condition(value):
         return any(is_nullable_node(value.get(key, ""), condition=condition, silent=silent)
-                   for key in ("then", "otherwise"))
+                   for key in CONDITION_BRANCHES)
     selector = is_render_node(value)
     return selector is not None and any(
         is_nullable_node(item, condition=condition, silent=silent) for item in value[selector]

@@ -2175,5 +2175,611 @@
     "translation": "⟦YouAreShakenBut:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦YouAreShakenBut:01⟧ = {You are shaken but unharmed.|But you cannot hide forever.|∅}"
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.0.1",
+    "original": " shrugs off the scratch you have given him",
+    "translation": "对你造成的皮肉伤不屑一顾",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.damageCaused.plays.monsterLines.dodge.0.0.0.cycle.1.1",
+    "original": " fur is wet with blood",
+    "translation": "的毛皮已被鲜血浸湿",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.damageCaused.plays.monsterLines.dodge.2.0.1",
+    "original": " whines at his injuries.",
+    "translation": "因伤痛而发出呜咽声。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.damageCaused.plays.monsterLines.strong.0.0.3",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.damageCaused.plays.monsterLines.strong.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.damageCaused.plays.monsterLines.strong.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.damageCaused.plays.monsterLines.weak.0.0.1",
+    "original": " twists and barks at you.",
+    "translation": "扭过身躯，冲着你狂吠。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.damageCaused.plays.monsterLines.weak.1.0.1",
+    "original": " is limping heavily.",
+    "translation": "跛得厉害。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.0.1",
+    "original": " eyes are black and dark.",
+    "translation": "的双眼漆黑而深邃。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.1.1",
+    "original": " licks your blood off the ground and grins",
+    "translation": "舔舐着地面上你的鲜血，露齿狞笑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.formatStrings.1.0.0.4.sequence.2.1",
+    "original": " makes a deep growling noise",
+    "translation": "发出一声低沉的咆哮",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.formatStrings.1.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.0.1",
+    "original": " springs, knocking you back with its weight.",
+    "translation": "纵身一扑，借着沉重的身躯将你撞退。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.3",
+    "original": " at you and ",
+    "translation": "你，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0.sequence.1.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.3",
+    "original": " you with ",
+    "translation": "了你，所用的正是",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.5",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6.cycle.1.0",
+    "original": "cutting flesh from your ",
+    "translation": "削去了你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2",
+    "original": " is ",
+    "translation": "却",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.0.0",
+    "original": ", and you are knocked ",
+    "translation": "，你被撞得",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.random.1.0",
+    "original": ". It sinks teeth into your ",
+    "translation": "。它将利齿深深嵌入你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2",
+    "original": " is ",
+    "translation": "却",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4",
+    "original": ", and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.monsterLines.weak.0.0.8",
+    "original": " aside ",
+    "translation": "将你拨到一旁，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.1.0",
+    "original": "You are pushed back against a tree, and swing wildly, hoping a wild stroke will cleave ",
+    "translation": "你被逼退到一棵树上，随即疯狂挥舞武器，希望能一记乱剑将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.playerLines.strong.0.0.0.sequence.1.2",
+    "original": " in two.",
+    "translation": "劈成两半。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0.0",
+    "original": "Setting your stance, you make ready to stab and skewer ",
+    "translation": "你拉开架势，准备向前一剑刺穿",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monsterLeads.plays.playerLines.weak.0.0.0.sequence.0.2",
+    "original": " in its gaping throat.",
+    "translation": "张开的喉咙。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monstersPlan.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1",
+    "original": " scrapes ",
+    "translation": "刨着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monstersPlan.plays.monsterLines.defend.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monstersPlan.plays.monsterLines.strong.0.0.1",
+    "original": " is tensing, ",
+    "translation": "浑身紧绷，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3",
+    "original": " to ",
+    "translation": "着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monstersPlan.plays.monsterLines.strong.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monstersPlan.plays.monsterLines.strong.1.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.opening.formatStrings.0.0.0.1",
+    "original": " creeps towards you, jaws dripping and fur shining wet. ",
+    "translation": "向你潜行逼近，嘴里淌着唾液，皮毛泛着湿冷的油光。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.opening.plays.monsterLines.defend.0.0.0.then.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.opening.plays.monsterLines.defend.0.0.0.then.2",
+    "original": " paces around you, sniffing the air",
+    "translation": "在你周围踱步，嗅着空气",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.opening.plays.monsterLines.defend.0.0.1.then.1",
+    "original": " paces away",
+    "translation": "踱步离开",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.opening.plays.monsterLines.defend.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.opening.plays.monsterLines.dodge.0.0.1",
+    "original": " lashes out with hook-like claws.",
+    "translation": "伸出钩状的利爪猛击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.opening.plays.monsterLines.strong.0.0.1",
+    "original": " bounds forward.",
+    "translation": "向前跃出。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.opening.plays.monsterLines.strong.0.0.3.then.0",
+    "original": "You scurry backwards as fast as you can",
+    "translation": "你尽可能快地急退",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.opening.plays.monsterLines.strong.0.0.3.then.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.opening.plays.monsterLines.weak.0.0.1",
+    "original": " snarls at you.",
+    "translation": "对你咆哮。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.opening.plays.monsterLines.weak.0.0.3.then.0",
+    "original": "You scurry backwards as fast as you can",
+    "translation": "你尽可能快地急退",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.opening.plays.monsterLines.weak.0.0.3.then.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.0",
+    "original": "You stay ",
+    "translation": "你保持",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.2",
+    "original": ", and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.0",
+    "original": "You are ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.2",
+    "original": " but still ",
+    "translation": "，但依然",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.0.cycle.1.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.formatStrings.1.0.0.4.else.1",
+    "original": ", you ",
+    "translation": "，你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.0.0.3",
+    "original": " you, ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.1.0.3.sequence.2.0",
+    "original": "lifts its head to howl. ",
+    "translation": "，昂首长啸。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.plays.monsterLines.defend.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.plays.monsterLines.dodge.0.0.2.cycle.0.0",
+    "original": "snaps ",
+    "translation": "猛咬",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.plays.monsterLines.strong.0.0.3",
+    "original": " for your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerDefends.plays.monsterLines.strong.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.0.1",
+    "original": " crouches low, then springs for your throat. You hurry backwards, stumble, then roll away as the creature lands - deep, onto the blade of your sword. The wolf howls with rage and fury.",
+    "translation": "伏低身形，随即向你的喉咙扑来。你踉跄后退，重心不稳，但在它落地前滚向一旁，顺势将长剑上撩，你手中的利刃深深刺入了那野兽体内。狼人重重落在剑刃上，发出狂怒的嚎叫。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.formatStrings.0.0.0.0.then.0.sequence.2.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.monsterLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.monsterLines.defend.1.0.0",
+    "original": ", but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.monsterLines.defend.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.monsterLines.dodge.0.0.3",
+    "original": " back, ",
+    "translation": "，只",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.monsterLines.dodge.0.0.5",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.monsterLines.strong.0.0.3",
+    "original": " with ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.monsterLines.strong.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.monsterLines.weak.0.0.3",
+    "original": " and ",
+    "translation": "，随即",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.playerLines.dodge.0.0.2",
+    "original": " a ",
+    "translation": "发起一次",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.playerLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.0",
+    "original": "You put all ",
+    "translation": "你将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.2",
+    "original": " into a ",
+    "translation": "灌注进手中",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.4",
+    "original": " of your ",
+    "translation": "的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.7",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.0",
+    "original": "The ",
+    "translation": "这",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.playerLines.strong.0.0.8.else.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.10",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.0",
+    "original": "The ",
+    "translation": "这",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.11.else.4",
+    "original": " deep.",
+    "translation": "极深。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.2",
+    "original": " your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.wolfhound.situationContent.playerLeads.plays.playerLines.weak.0.0.6",
+    "original": " for a ",
+    "translation": "，发起一记",
+    "stage": 3
   }
 ]

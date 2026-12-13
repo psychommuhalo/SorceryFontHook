@@ -1055,5 +1055,425 @@
     "translation": "⟦TheMonster:01⟧挥舞十字镐。",
     "stage": 1,
     "context": "上文：\n下文：\n包含槽位：\n⟦TheMonster:01⟧ = [The monster]"
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.0.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.1.0.0",
+    "original": "But ",
+    "translation": "但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.defend.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1",
+    "original": " almost stumbles, but catches himself.",
+    "translation": "险些跌倒，但他稳住了身形。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.strong.0.0.1",
+    "original": " reels from your blow, coughing blood.",
+    "translation": "被你打得踉跄后退，咳着血。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.damageCaused.plays.monsterLines.weak.0.0.1",
+    "original": " collapses into a tree at the force of your blow.",
+    "translation": "被你的力道打得撞在树上瘫倒。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.0",
+    "original": "The ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.4",
+    "original": " a nearby ",
+    "translation": "身旁的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.damageCaused.plays.playerLines.defend.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monsterLeads.formatStrings.0.0.0.0",
+    "original": "Then suddenly, he erupts, pounding forward. ",
+    "translation": "突然间，他爆发着猛冲向前。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monsterLeads.formatStrings.0.1.0.0",
+    "original": "A moment later he is after your blood. ",
+    "translation": "片刻之后，他便要嗜血伤人。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monsterLeads.formatStrings.0.2.0.1",
+    "original": " You react impulsively - ",
+    "translation": "你本能地做出反应——",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monsterLeads.formatStrings.1.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monsterLeads.formatStrings.1.1.0.0",
+    "original": "Another blow lands. ",
+    "translation": "又一击命中了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0",
+    "original": "Racing away, ",
+    "translation": "疾奔逃开时，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2",
+    "original": " whips out with the axe for a glancing blow.",
+    "translation": "猛挥十字镐试图擦伤你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.1",
+    "original": " swings to crush your skull.",
+    "translation": "挥击意图粉碎你的头骨。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monsterLeads.plays.monsterLines.strong.1.0.1",
+    "original": " hammers down the pick-axe.",
+    "translation": "将十字镐狠狠砸下。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monsterLeads.plays.monsterLines.strong.2.0.1",
+    "original": " seems to carve at the air with the axe.",
+    "translation": "似乎用镐劈开了空气。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.1",
+    "original": " tries to catch you in the side.",
+    "translation": "试图击中你的侧腹。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1",
+    "original": " paces closer.",
+    "translation": "踱步逼近。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1",
+    "original": " swings his pick-axe.",
+    "translation": "挥舞十字镐。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1",
+    "original": " shifts his weight.",
+    "translation": "调整重心。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.1",
+    "original": " watches you carefully.",
+    "translation": "警惕地注视着你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0",
+    "original": "From arm's-length, ",
+    "translation": "在一臂之距外，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2",
+    "original": " hisses and glowers.",
+    "translation": "发出嘶嘶声，怒目而视。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1",
+    "original": " flexes his wrists.",
+    "translation": "活动手腕。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "This third Goblin is bigger than the others, and furious at the death of his comrades. He paces forward, menacingly. ",
+    "translation": "这第三只地精比其他的都要大，因同伴的死而暴怒。他步步逼近，杀气腾腾。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.defend.0.0.0",
+    "original": ", and ",
+    "translation": "，而那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.defend.0.0.2",
+    "original": " jumps quickly back.",
+    "translation": "迅速向后跳开。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.dodge.0.0.0",
+    "original": ", and ",
+    "translation": "，而那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.dodge.0.0.2",
+    "original": " swipes his pick-axe.",
+    "translation": "挥动十字镐横扫。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.strong.0.0.0",
+    "original": ", and ",
+    "translation": "，而那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.strong.0.0.2",
+    "original": " swings at you hard.",
+    "translation": "拿着十字镐向你发出一记猛挥。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.weak.0.0.0",
+    "original": ", and ",
+    "translation": "，而那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.opening.plays.monsterLines.weak.0.0.2",
+    "original": " goes for your legs.",
+    "translation": "攻向你的双腿。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You get ready to defend yourself. ",
+    "translation": "你做好自卫准备。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerDefends.formatStrings.2.0.0.2",
+    "original": " as ",
+    "translation": "，那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.1",
+    "original": " holds back as well, covering his body with his axe.",
+    "translation": "也按兵不动，用镐护住身体。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.defend.1.0.0",
+    "original": "there is a pause. ",
+    "translation": "片刻静默。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.defend.1.0.2",
+    "original": " waits.",
+    "translation": "站在那里。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3",
+    "original": " for your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5",
+    "original": " with his pick-axe.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.1",
+    "original": " batters at you with his pick-axe.",
+    "translation": "挥舞十字镐猛击你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.1",
+    "original": " makes a savage attack.",
+    "translation": "发起一次野蛮的攻击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.weak.1.0.0",
+    "original": "the pick-axe ",
+    "translation": "十字镐",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.weak.1.0.2",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerDefends.plays.monsterLines.weak.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.0.0.0",
+    "original": "Then you are on him ",
+    "translation": "接着你飞身而上",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.1.0.0",
+    "original": "Throwing caution to the wind, you go for him ",
+    "translation": "抛开顾虑冲向他",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.3",
+    "original": " of the ",
+    "translation": "一座",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.0.2.0.5",
+    "original": " you ",
+    "translation": "，你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You strike again ",
+    "translation": "你再次攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.formatStrings.1.1.0.0",
+    "original": "You harry the creature back against the rock-wall of the clearing ",
+    "translation": "你不断骚扰逼迫，将那怪物逼到了空地的岩壁边",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.0.1.cycle.0.0",
+    "original": "all ",
+    "translation": "拼尽了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.0.1.cycle.0.2",
+    "original": " can do",
+    "translation": "的全力",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.0.cycle.1.1",
+    "original": " struggles",
+    "translation": "艰难挣扎",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.1",
+    "original": " to ",
+    "translation": "，才",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1",
+    "original": " tries to parry but his blow is cut down.",
+    "translation": "试图格挡，但攻势被斩断。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.1",
+    "original": " comes at you screaming; you take advantage of his carelessness.",
+    "translation": "尖叫着冲向你；你趁他大意发起了反击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.strong.1.0.1",
+    "original": " charges, clambering over a low wall, but you push him back against it.",
+    "translation": "翻过矮墙冲来，但被你反推撞在墙上。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.1",
+    "original": " own blow is easily knocked away.",
+    "translation": "的攻击被轻易格挡开。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.third-goblin.situationContent.playerLeads.plays.monsterLines.weak.1.0.1",
+    "original": " own blow is knocked aside leaving him open.",
+    "translation": "的攻击被格挡开，导致弱点暴露在外。",
+    "stage": 3
   }
 ]

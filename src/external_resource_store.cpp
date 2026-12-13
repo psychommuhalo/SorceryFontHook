@@ -10,6 +10,7 @@
 #include <filesystem>
 #include <limits>
 #include <mutex>
+#include <set>
 #include <thread>
 #include <unordered_map>
 #include <utility>
@@ -17,6 +18,11 @@
 #define CRND_HEADER_FILE_ONLY
 #include "../third_party/crn_decomp.h"
 #undef CRND_HEADER_FILE_ONLY
+
+namespace sfh::detail {
+bool running_under_wine() noexcept;
+bool wine_symlink_on_path(const std::filesystem::path& path) noexcept;
+}
 
 namespace {
 class UniqueHandle {
@@ -47,6 +53,25 @@ bool is_contained(const std::filesystem::path& root, const std::filesystem::path
         ++candidate_part;
     }
     return true;
+}
+
+bool is_allowed_resolved_path(const std::filesystem::path& root,
+                              const std::filesystem::path& requested,
+                              const std::filesystem::path& resolved) {
+    return is_contained(root, requested.lexically_normal()) &&
+        (is_contained(root, resolved) || sfh::detail::wine_symlink_on_path(requested));
+}
+
+using DirectoryIdentities = std::set<std::array<DWORD, 3>>;
+
+bool enter_directory(const std::filesystem::path& path, DirectoryIdentities& visited) {
+    const UniqueHandle directory(CreateFileW(path.c_str(), 0,
+        FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING,
+        FILE_FLAG_BACKUP_SEMANTICS, nullptr));
+    BY_HANDLE_FILE_INFORMATION identity{};
+    if (!GetFileInformationByHandle(directory.get(), &identity)) return false;
+    return visited.insert({identity.dwVolumeSerialNumber, identity.nFileIndexHigh,
+                           identity.nFileIndexLow}).second;
 }
 
 bool is_spellbook_page_name(std::string_view resource) noexcept {
@@ -142,22 +167,30 @@ template <typename AddFile>
 void index_files(const std::optional<std::filesystem::path>& root, bool recursive, AddFile add) {
     if (!root) return;
     std::error_code error;
+    const bool wine = sfh::detail::running_under_wine();
+    DirectoryIdentities visited;
+    if (wine && recursive && !enter_directory(*root, visited)) return;
+    const auto options = std::filesystem::directory_options::skip_permission_denied |
+        (wine ? std::filesystem::directory_options::follow_directory_symlink
+              : std::filesystem::directory_options::none);
     std::filesystem::recursive_directory_iterator it(
-        *root, std::filesystem::directory_options::skip_permission_denied, error), end;
+        *root, options, error), end;
     while (!error && it != end) {
         const auto& path = it->path();
         const DWORD attributes = GetFileAttributesW(path.c_str());
         if (attributes == INVALID_FILE_ATTRIBUTES ||
-            (attributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) != 0) {
+            (attributes & (FILE_ATTRIBUTE_DIRECTORY | (wine ? 0 : FILE_ATTRIBUTE_REPARSE_POINT))) != 0) {
             if (!recursive || attributes == INVALID_FILE_ATTRIBUTES ||
-                (attributes & FILE_ATTRIBUTE_REPARSE_POINT) != 0) {
+                ((attributes & FILE_ATTRIBUTE_REPARSE_POINT) != 0 && !wine)) {
+                it.disable_recursion_pending();
+            } else if (wine && !enter_directory(path, visited)) {
                 it.disable_recursion_pending();
             }
         } else {
             std::error_code resolve_error;
             auto resolved = std::filesystem::weakly_canonical(path, resolve_error);
-            if (!resolve_error && is_contained(*root, resolved)) {
-                add(path.lexically_relative(*root), std::move(resolved));
+            if (!resolve_error && is_allowed_resolved_path(*root, path, resolved)) {
+                add(path.lexically_relative(*root), wine ? path : std::move(resolved));
             }
         }
         it.increment(error);
@@ -169,7 +202,7 @@ bool opened_at_path(HANDLE file, std::wstring_view expected) {
     // cannot redirect a read outside the path validated during indexing.
     std::array<wchar_t, MAX_PATH> buffer;
     auto count = GetFinalPathNameByHandleW(file, buffer.data(), static_cast<DWORD>(buffer.size()), 0);
-    if (count == 0) return false;
+    if (count == 0) return sfh::detail::wine_symlink_on_path(expected);
     std::wstring long_path;
     std::wstring_view actual;
     if (count < buffer.size()) {
@@ -177,7 +210,7 @@ bool opened_at_path(HANDLE file, std::wstring_view expected) {
     } else {
         long_path.resize(count);
         count = GetFinalPathNameByHandleW(file, long_path.data(), count, 0);
-        if (count == 0 || count >= long_path.size()) return false;
+        if (count == 0 || count >= long_path.size()) return sfh::detail::wine_symlink_on_path(expected);
         actual = {long_path.data(), count};
     }
     if (actual.starts_with(L"\\\\?\\UNC\\") && expected.starts_with(L"\\\\") &&
@@ -187,9 +220,10 @@ bool opened_at_path(HANDLE file, std::wstring_view expected) {
     } else if (actual.starts_with(L"\\\\?\\") && !expected.starts_with(L"\\\\?\\")) {
         actual.remove_prefix(4);
     }
-    return actual.size() == expected.size() &&
+    return (actual.size() == expected.size() &&
         CompareStringOrdinal(actual.data(), static_cast<int>(actual.size()),
-                             expected.data(), static_cast<int>(expected.size()), TRUE) == CSTR_EQUAL;
+                             expected.data(), static_cast<int>(expected.size()), TRUE) == CSTR_EQUAL) ||
+        sfh::detail::wine_symlink_on_path(expected);
 }
 
 bool resource_file_size(HANDLE file, const std::filesystem::path& path,
@@ -198,7 +232,8 @@ bool resource_file_size(HANDLE file, const std::filesystem::path& path,
     LARGE_INTEGER length{};
     if (file == INVALID_HANDLE_VALUE ||
         !GetFileInformationByHandleEx(file, FileAttributeTagInfo, &attributes, sizeof(attributes)) ||
-        (attributes.FileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) != 0 ||
+        (attributes.FileAttributes & (FILE_ATTRIBUTE_DIRECTORY |
+            (sfh::detail::wine_symlink_on_path(path) ? 0 : FILE_ATTRIBUTE_REPARSE_POINT))) != 0 ||
         !GetFileSizeEx(file, &length) || length.QuadPart <= 0 ||
         static_cast<std::uint64_t>(length.QuadPart) > limit || !opened_at_path(file, path.native())) {
         return false;
@@ -209,7 +244,8 @@ bool resource_file_size(HANDLE file, const std::filesystem::path& path,
 
 HANDLE open_resource(const std::filesystem::path& path) noexcept {
     return CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
-        FILE_ATTRIBUTE_NORMAL | FILE_FLAG_SEQUENTIAL_SCAN | FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+        FILE_ATTRIBUTE_NORMAL | FILE_FLAG_SEQUENTIAL_SCAN |
+            (sfh::detail::wine_symlink_on_path(path) ? 0 : FILE_FLAG_OPEN_REPARSE_POINT), nullptr);
 }
 
 bool read_bytes(HANDLE file, std::span<std::byte> bytes) noexcept {
@@ -579,10 +615,13 @@ std::optional<AtlasHeader> ExternalResourceStore::read_atlas_header(
     try {
         for (const auto& mapping : config_.mappings_) {
             if (mapping.replacement_name != replacement_name) continue;
-            if (!is_contained(config_.font_root_, mapping.atlas_path)) return std::nullopt;
-            const UniqueHandle file(open_resource(mapping.atlas_path));
+            if (!is_allowed_resolved_path(config_.font_root_,
+                    config_.font_root_ / (mapping.replacement_name + ".ktx"), mapping.atlas_path)) return std::nullopt;
+            const auto requested = config_.font_root_ / (mapping.replacement_name + ".ktx");
+            const auto& path = sfh::detail::wine_symlink_on_path(requested) ? requested : mapping.atlas_path;
+            const UniqueHandle file(open_resource(path));
             std::uint64_t size{};
-            if (!resource_file_size(file.get(), mapping.atlas_path, config_.max_resource_bytes_, size)) {
+            if (!resource_file_size(file.get(), path, config_.max_resource_bytes_, size)) {
                 return std::nullopt;
             }
             std::array<std::byte, 68> header;
@@ -895,8 +934,10 @@ ResourceBytes ExternalResourceStore::load_mapping_file(const FontMapping& mappin
                                                         bool atlas) const noexcept {
     try {
         const auto& path = atlas ? mapping.atlas_path : mapping.font_path;
-        if (!is_contained(config_.font_root_, path)) return {};
-        return read_resource(path, config_.max_resource_bytes_);
+        const auto requested = config_.font_root_ / (mapping.replacement_name + (atlas ? ".ktx" : ".font"));
+        if (!is_allowed_resolved_path(config_.font_root_, requested, path)) return {};
+        return read_resource(sfh::detail::wine_symlink_on_path(requested) ? requested : path,
+                             config_.max_resource_bytes_);
     } catch (...) {
         return {};
     }

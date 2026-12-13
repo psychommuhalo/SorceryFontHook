@@ -3,10 +3,10 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import replace
 
-from .core import TranslationSnapshot, _document_for, _snapshot_digest, effective_text_stage
-from .primitives import resolve_pointer
+from .core import TranslationSnapshot, _document_for, effective_text_stage
+from .source_window_ir import SourceWindowIR
+from .story_io import Change
 from .structured_templates import _condition_boundary, _is_control_node, _recognized_node
 
 
@@ -17,11 +17,6 @@ def bind_fixed_templates(snapshot, registry, documents):
     """Bind source strings once; neither translation text nor adjacency proves ownership."""
     from .template_contracts import _body_root_source_window
 
-    entries = {}
-    for entry in (*registry['entries'], *registry.get('template_owned', [])):
-        if entry.get('target_kind', 'string') == 'string':
-            key = (entry['translation_file'], entry['document'], entry['json_pointer'])
-            entries.setdefault(key, []).append(entry)
     rows = {row.exact_identity: row for row in snapshot.rows}
     bindings, warnings = [], []
     for raw in registry.get('review_only_entries', []):
@@ -32,28 +27,21 @@ def bind_fixed_templates(snapshot, registry, documents):
             source_identity = _body_root_source_window(row)
             if source_identity is None:
                 raise ValueError('template key/context source identity mismatch')
-            _, pointer, (begin, end), _ = source_identity
+            _, pointer, bounds, _ = source_identity
             document = _document_for(row.relative_path).id
-            node = resolve_pointer(documents[document], pointer)
-            if not isinstance(node, list) or not 0 <= begin < end <= len(node):
-                raise ValueError('source window mismatch')
+            window = SourceWindowIR.from_document(documents[document], pointer, bounds)
             sources = json.loads(context['Template slot sources'])
             slots = {item['source_pointer']: item['token'] for item in sources}
             if len(slots) != len(sources):
                 raise ValueError('duplicate slot source')
             tokens, segments, skeleton = [], [[]], ''
-            for index in range(begin, end):
-                value, path = node[index], pointer+'/'+str(index)
+            for item in window.items:
+                value, path = item.value, item.json_pointer
                 if isinstance(value, str):
-                    carriers = entries.get((row.relative_path, document, path), [])
-                    if not carriers and (not value.strip() or re.fullmatch(r'(?:<br>)+', value)):
-                        segments[-1].append(dict(original=value))
-                        skeleton += value
-                        continue
-                    if len(carriers) != 1 or carriers[0]['original_sentinel']['value'] != value:
-                        raise ValueError('fixed source carrier is missing or ambiguous: '+path)
-                    entry = carriers[0]
-                    segments[-1].append(dict(translation_file=entry['translation_file'], key=entry['key'], original=value))
+                    segment = dict(original=value)
+                    if value.strip() and not re.fullmatch(r'(?:<br>)+', value):
+                        segment['json_pointer'] = path
+                    segments[-1].append(segment)
                     skeleton += value
                 else:
                     recognized = (_recognized_node(value) or _condition_boundary(value) or
@@ -75,10 +63,9 @@ def bind_fixed_templates(snapshot, registry, documents):
     for index, binding in enumerate(bindings):
         for segment in binding['segments']:
             for item in segment:
-                if 'key' not in item:
-                    continue
-                identity = (item['translation_file'], item['key'], item['original'])
-                owners.setdefault(identity, set()).add(index)
+                if 'json_pointer' in item:
+                    target = binding['document'], item['json_pointer']
+                    owners.setdefault(target, set()).add(index)
     conflicts = {index for values in owners.values() if len(values) > 1 for index in values}
     for index in sorted(conflicts):
         binding = bindings[index]
@@ -93,11 +80,13 @@ def bind_fixed_templates(snapshot, registry, documents):
     return result, warnings
 
 
-def project_fixed_templates(snapshot, registry, *, diagnostics=None):
-    if not registry.get('fixed_templates'):
-        return snapshot
+def project_fixed_templates(
+    snapshot: TranslationSnapshot, registry, *, diagnostics=None,
+) -> dict[str, tuple[Change, ...]]:
+    """Plan atomic fixed-literal writes grouped by source document ID."""
+    projected: dict[str, list[Change]] = {}
     rows = {row.exact_identity: row for row in snapshot.rows}
-    for binding in registry['fixed_templates']:
+    for binding in registry.get('fixed_templates', ()):
         root = rows[(binding['translation_file'], binding['key'], binding['original_sentinel']['value'])]
         stage = effective_text_stage(root.translation, root.stage)
         if stage <= 0:
@@ -113,23 +102,23 @@ def project_fixed_templates(snapshot, registry, *, diagnostics=None):
             planned = project_segment(text, segment)
             if planned is None:
                 if diagnostics is not None:
-                    diagnostics.append(dict(identity=root.exact_identity, reason='translated fixed span has no source carrier or changed paragraph boundary'))
+                    diagnostics.append(dict(identity=root.exact_identity, reason='translated fixed span has no source literal or changed paragraph boundary'))
                 break
             changes.extend(planned)
         else:
-            for item, text in changes:
-                identity = (item['translation_file'], item['key'], item['original'])
-                rows[identity] = replace(rows[identity], translation=text, stage=stage)
-    result = tuple(rows[row.exact_identity] for row in snapshot.rows)
-    return TranslationSnapshot(result, snapshot.relative_paths, _snapshot_digest(result, snapshot.relative_paths))
+            projected.setdefault(binding['document'], []).extend(
+                Change(item['json_pointer'], item['original'], text, stage)
+                for item, text in changes
+            )
+    return {document: tuple(changes) for document, changes in projected.items()}
 
 
 def project_segment(text, segment):
-    """Keep unaddressable source break markers; return an atomic carrier update."""
-    changes, carriers = [], []
+    """Keep source break markers while assigning text to literal pointers."""
+    changes, literals = [], []
     for item in [*segment, dict(original='', end=True)]:
-        if 'key' in item:
-            carriers.append(item)
+        if 'json_pointer' in item:
+            literals.append(item)
             continue
         constant = item['original']
         if item.get('end'):
@@ -141,10 +130,10 @@ def project_segment(text, segment):
             if cut < 0:
                 return None
         fragment = text[:cut]
-        if fragment and not carriers and not (not fragment.strip() and any(
-                'key' not in part and part['original'] and not part['original'].strip() for part in segment)):
+        if fragment and not literals and not (not fragment.strip() and any(
+                'json_pointer' not in part and part['original'] and not part['original'].strip() for part in segment)):
             return None
-        changes.extend((carrier, fragment if index == 0 else '') for index, carrier in enumerate(carriers))
-        carriers = []
+        changes.extend((literal, fragment if index == 0 else '') for index, literal in enumerate(literals))
+        literals = []
         text = text[cut+len(constant):]
     return changes

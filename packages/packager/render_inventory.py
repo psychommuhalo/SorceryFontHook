@@ -12,8 +12,8 @@ from collections import Counter
 from dataclasses import dataclass, replace
 from typing import Any, Mapping, Sequence
 
-from .core import _document_for
-from .primitives import child_pointer as _child
+from .ast_schema import BARRIER_KEYS, CONDITION_FIELDS, DYNAMIC_KEYS, RENDER_KEYS
+from .core import ImportValidationError, _document_for
 from .branch_flush import (
     BranchFlushAudit,
     BranchFlushExclusion,
@@ -26,6 +26,7 @@ from .structured_templates import (
     canonical_structure_fingerprint,
     template_spec_allows_publication,
 )
+from .source_window_ir import source_children, walk_source, window_bounds
 
 
 SCHEMA = "sorcery-render-inventory/v1"
@@ -43,15 +44,11 @@ _CONFIRMED_CONCAT_V2_IDENTITIES = frozenset((
         "b686748b87ecc03c8c0c41a981f95dec426cc0a5abffc0752b9aef19cb5e9b85",
     ),
 ))
-_DYNAMIC_KEYS = frozenset(("tag", "cycle", "random", "sequence", "condition"))
 _DYNAMIC_SCHEMA_KEYS = {
-    "tag": frozenset(("tag",)),
-    "cycle": frozenset(("cycle",)),
-    "random": frozenset(("random",)),
-    "sequence": frozenset(("sequence",)),
-    "condition": frozenset(("condition", "then", "otherwise")),
+    **{key: frozenset((key,)) for key in RENDER_KEYS},
+    "condition": CONDITION_FIELDS,
 }
-_BARRIER_KEYS = frozenset(("action", "doFuncs", "set", "get", "divert", "return", "option"))
+_BARRIER_KEYS = BARRIER_KEYS - {"func"}
 _OWNER_DECISION_REASONS = frozenset((
     "legacy-unowned", "duplicate-route-loser", "not-exact-tag-template",
 ))
@@ -511,12 +508,7 @@ def _validate_branch_window(window: object) -> None:
         raise ValueError("branch_audit accepted document is invalid")
     if not isinstance(window.source_pointer, str):
         raise ValueError("branch_audit accepted source pointer is invalid")
-    if (
-        not isinstance(window.window, tuple) or len(window.window) != 2
-        or any(isinstance(value, bool) or not isinstance(value, int) for value in window.window)
-        or window.window[0] < 0 or window.window[1] <= window.window[0]
-    ):
-        raise ValueError("branch_audit accepted window is invalid")
+    _validate_window_bounds(window.window, "accepted")
     if not isinstance(window.source_fingerprint, str) or not window.source_fingerprint:
         raise ValueError("branch_audit accepted fingerprint is invalid")
     if not isinstance(window.leaves, tuple):
@@ -561,14 +553,18 @@ def _validate_branch_exclusion(exclusion: object) -> None:
         raise ValueError("branch_audit excluded document is invalid")
     if not isinstance(exclusion.source_pointer, str) or not isinstance(exclusion.reason, str) or not exclusion.reason:
         raise ValueError("branch_audit excluded entry is invalid")
-    if (
-        not isinstance(exclusion.window, tuple) or len(exclusion.window) != 2
-        or any(isinstance(value, bool) or not isinstance(value, int) for value in exclusion.window)
-        or exclusion.window[0] < 0 or exclusion.window[1] <= exclusion.window[0]
-    ):
-        raise ValueError("branch_audit excluded window is invalid")
+    _validate_window_bounds(exclusion.window, "excluded")
     if exclusion.source_fingerprint is not None and not isinstance(exclusion.source_fingerprint, str):
         raise ValueError("branch_audit excluded fingerprint is invalid")
+
+
+def _validate_window_bounds(window: object, kind: str) -> None:
+    if not isinstance(window, tuple):
+        raise ValueError(f"branch_audit {kind} window is invalid")
+    try:
+        window_bounds(window)
+    except ImportValidationError as exc:
+        raise ValueError(f"branch_audit {kind} window is invalid") from exc
 
 
 def _primary_identity(candidate: RenderInventoryCandidate) -> tuple[str, str]:
@@ -766,7 +762,7 @@ def _direct_dynamic_count(value: object) -> int:
     if not isinstance(value, list):
         return 0
     return sum(
-        isinstance(item, Mapping) and bool(set(item) & _DYNAMIC_KEYS)
+        isinstance(item, Mapping) and not DYNAMIC_KEYS.isdisjoint(item)
         for item in value
     )
 
@@ -781,7 +777,7 @@ def _direct_barriers(value: object) -> tuple[str, ...]:
 
 def _is_render_content(value: object) -> bool:
     return isinstance(value, str) or (
-        isinstance(value, Mapping) and bool(set(value) & (_DYNAMIC_KEYS | _BARRIER_KEYS | {"buildingBlock"}))
+        isinstance(value, Mapping) and not (DYNAMIC_KEYS | _BARRIER_KEYS | {"buildingBlock"}).isdisjoint(value)
     )
 
 
@@ -793,7 +789,7 @@ def _direct_unknown_nodes(value: object) -> tuple[Mapping[str, object], ...]:
         if isinstance(item, Mapping)
         and any(
             key in item and not set(item).issubset(_DYNAMIC_SCHEMA_KEYS[key])
-            for key in _DYNAMIC_KEYS
+            for key in DYNAMIC_KEYS
         )
     )
 
@@ -801,7 +797,7 @@ def _direct_unknown_nodes(value: object) -> tuple[Mapping[str, object], ...]:
 def _has_render_boundary_evidence(value: list[object]) -> bool:
     return any(
         (isinstance(item, str) and item != "")
-        or (isinstance(item, Mapping) and bool(set(item) & _DYNAMIC_KEYS))
+        or (isinstance(item, Mapping) and not DYNAMIC_KEYS.isdisjoint(item))
         for item in value
     )
 
@@ -876,7 +872,12 @@ def _unregistered_document_candidates(
     candidates: list[RenderInventoryCandidate] = []
     definitions = _building_block_definitions(document)
 
-    def visit(value: object, pointer: str, parent_is_list: bool = False) -> None:
+    def container_children(value: object):
+        return ((key, child) for key, child in source_children(value) if isinstance(child, (list, Mapping)))
+
+    for node in walk_source(document, children=container_children):
+        value = node.value
+        pointer = node.json_pointer
         if isinstance(value, list):
             dynamic_count = _direct_dynamic_count(value)
             barriers = _direct_barriers(value)
@@ -916,19 +917,15 @@ def _unregistered_document_candidates(
                         "no-discovered-template-layout",
                         ("multiple direct dynamic nodes",),
                     ))
-            for index, child in enumerate(value):
-                if isinstance(child, (list, Mapping)):
-                    visit(child, _child(pointer, index), True)
-            return
-        if isinstance(value, Mapping):
+        elif isinstance(value, Mapping):
             invocation = _building_block_candidate(document_id, pointer, owner, value, definitions)
             if invocation is not None and pointer not in registered_pointers:
                 candidates.append(invocation)
             elif (
-                not parent_is_list
-                and pointer
+                node.path
+                and not isinstance(node.path[-1], int)
                 and pointer not in registered_pointers
-                and bool(set(value) & _DYNAMIC_KEYS)
+                and not DYNAMIC_KEYS.isdisjoint(value)
             ):
                 candidates.append(RenderInventoryCandidate(
                     document_id, pointer, "excluded", owner, "source-ast",
@@ -936,11 +933,6 @@ def _unregistered_document_candidates(
                     canonical_structure_fingerprint(value), "standalone-dynamic", "not-runnable",
                     "standalone-known-dynamic-object", ("known dynamic object outside concat boundary",),
                 ))
-            for key, child in value.items():
-                if isinstance(child, (list, Mapping)):
-                    visit(child, _child(pointer, key), False)
-
-    visit(document, "")
     return candidates
 
 

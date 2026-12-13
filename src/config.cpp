@@ -1,4 +1,5 @@
 #include "sfh/config.h"
+#include "sfh/log.h"
 #include "sfh/native_json.h"
 #include <Windows.h>
 #include <array>
@@ -9,6 +10,32 @@
 #include <sstream>
 #include <system_error>
 #include <utility>
+
+namespace sfh::detail {
+bool running_under_wine() noexcept {
+    static const bool detected = [] {
+        const auto ntdll = GetModuleHandleW(L"ntdll.dll");
+        return ntdll && GetProcAddress(ntdll, "wine_get_version");
+    }();
+    return detected;
+}
+
+bool wine_symlink_on_path(const std::filesystem::path& path) noexcept {
+    if (!running_under_wine()) return false;
+    try {
+        auto current = path.root_path();
+        for (const auto& component : path.relative_path()) {
+            current /= component;
+            const auto attributes = GetFileAttributesW(current.c_str());
+            if (attributes != INVALID_FILE_ATTRIBUTES && (attributes & FILE_ATTRIBUTE_REPARSE_POINT)) {
+                return true;
+            }
+        }
+    } catch (...) {
+    }
+    return false;
+}
+}
 
 namespace {
 #ifndef SFH_DEVELOPER_RULES
@@ -26,6 +53,10 @@ std::string_view trim(std::string_view value) noexcept {
     }
     const auto last = value.find_last_not_of(" \t");
     return value.substr(first, last - first + 1);
+}
+
+bool equals_ascii_ci(std::string_view value, std::string_view expected) noexcept {
+    return value.size() == expected.size() && _strnicmp(value.data(), expected.data(), value.size()) == 0;
 }
 
 bool is_resource_name(std::string_view value) noexcept {
@@ -54,6 +85,13 @@ bool is_contained(const std::filesystem::path& root, const std::filesystem::path
         ++candidate_part;
     }
     return true;
+}
+
+bool is_allowed_resolved_path(const std::filesystem::path& root,
+                              const std::filesystem::path& requested,
+                              const std::filesystem::path& resolved) {
+    return is_contained(root, requested.lexically_normal()) &&
+        (is_contained(root, resolved) || sfh::detail::wine_symlink_on_path(requested));
 }
 
 bool is_safe_relative_path(const std::filesystem::path& path) noexcept {
@@ -108,18 +146,8 @@ bool parse_positive_decimal(std::string_view value, std::uint32_t& result) noexc
     return parsed.ec == std::errc{} && parsed.ptr == value.data() + value.size() && result != 0;
 }
 
-bool contains_ini_section(std::string_view raw, std::string_view name) {
-    std::istringstream lines{std::string(raw)};
-    std::string line;
-    while (std::getline(lines, line)) {
-        if (!line.empty() && line.back() == '\r') line.pop_back();
-        if (trim(line) == name) return true;
-    }
-    return false;
-}
-
 #if SFH_DEVELOPER_RULES
-constexpr std::size_t maximum_punctuation_rules = 96;
+constexpr std::size_t maximum_punctuation_rules = 192;
 constexpr std::size_t maximum_punctuation_codepoints = 8;
 
 bool parse_on_off(std::string_view value, bool& result) noexcept {
@@ -146,56 +174,9 @@ bool parse_punctuation_string(std::string_view value, std::u16string& result) {
     return !result.empty();
 }
 
-bool load_developer_punctuation_rules(const std::filesystem::path& dll_directory,
-                                      std::string_view main_config, bool user_main_config,
-                                      sfh::PunctuationRules& rules) noexcept {
+bool load_developer_punctuation_rules(const std::string& main_config,
+                                      sfh::PunctuationRules& rules, bool& limit_exceeded) noexcept {
     try {
-        const auto has_rules = [](std::string_view text) {
-            return contains_ini_section(text, "[punctuation]") ||
-                contains_ini_section(text, "[punctuation_replace]");
-        };
-        bool unified = has_rules(main_config);
-        std::string raw(main_config);
-        const auto read_rules = [&](const std::filesystem::path& raw_path,
-                                    std::uint64_t limit, bool& missing) {
-            std::error_code error;
-            const auto entry = std::filesystem::symlink_status(raw_path, error);
-            missing = entry.type() == std::filesystem::file_type::not_found;
-            if (missing) return true;
-            if (error || entry.type() != std::filesystem::file_type::regular) return false;
-            const auto attributes = GetFileAttributesW(raw_path.c_str());
-            if (attributes == INVALID_FILE_ATTRIBUTES ||
-                (attributes & FILE_ATTRIBUTE_REPARSE_POINT) != 0) return false;
-            const auto canonical_path = std::filesystem::weakly_canonical(raw_path, error);
-            if (error || !is_contained(dll_directory, canonical_path)) return false;
-            const auto size = std::filesystem::file_size(canonical_path, error);
-            if (error || size == 0 || size > limit) return false;
-            std::ifstream input(canonical_path, std::ios::binary);
-            raw.assign(static_cast<std::size_t>(size), '\0');
-            if (!input || !input.read(raw.data(), static_cast<std::streamsize>(raw.size()))) return false;
-            if (raw.starts_with("\xEF\xBB\xBF")) raw.erase(0, 3);
-            return sfh::utf8::valid_utf8(raw);
-        };
-        if (!unified || !user_main_config) {
-            bool missing{};
-            if (!read_rules(dll_directory / L"dev" / L"punctuation-rules.ini", 4096, missing))
-                return false;
-            if (!missing) {
-                unified = false;
-            } else if (unified) {
-                raw = main_config;
-            } else {
-                if (!read_rules(dll_directory / L"defaults" / L"mods" / L"SorceryFontHook.ini",
-                                65536, missing)) return false;
-                unified = !missing && has_rules(raw);
-                if (!unified) {
-                    if (!read_rules(dll_directory / L"defaults" / L"dev" / L"punctuation-rules.ini",
-                                    4096, missing)) return false;
-                    if (missing) return true;
-                }
-            }
-        }
-
         enum class Section { none, settings, replace };
         Section section = Section::none;
         bool saw_settings{};
@@ -208,30 +189,30 @@ bool load_developer_punctuation_rules(const std::filesystem::path& dll_directory
         bool saw_remove_cjk_interword_spaces{};
         sfh::PunctuationRules candidate;
         std::string line;
-        std::istringstream lines(raw);
+        std::istringstream lines(main_config);
         while (std::getline(lines, line)) {
             if (!line.empty() && line.back() == '\r') line.pop_back();
             const auto content = trim(line);
             if (content.empty() || content.front() == ';' || content.front() == '#' ||
                 content.starts_with("//")) continue;
-            if (content == (unified ? "[punctuation]" : "[settings]")) {
+            if (content == "[punctuation]") {
                 if (saw_settings) return false;
                 saw_settings = true;
                 section = Section::settings;
                 continue;
             }
-            if (content == (unified ? "[punctuation_replace]" : "[replace]")) {
+            if (content == "[punctuation_replace]") {
                 if (saw_replace) return false;
                 saw_replace = true;
                 section = Section::replace;
                 continue;
             }
-            if (unified && content.front() == '[' && content.back() == ']') {
+            if (content.front() == '[' && content.back() == ']') {
                 section = Section::none;
                 continue;
             }
-            if (unified && section == Section::none) continue;
-            if (section == Section::none || content.front() == '[' || content.back() == ']') return false;
+            if (section == Section::none) continue;
+            if (content.front() == '[' || content.back() == ']') return false;
             const auto equals = content.find('=');
             if (equals == std::string_view::npos) return false;
             const auto key = trim(content.substr(0, equals));
@@ -272,8 +253,11 @@ bool load_developer_punctuation_rules(const std::filesystem::path& dll_directory
                 !parse_punctuation_string(value, replacement.to) ||
                 replacement.from.size() < 2 ||
                 replacement.from == replacement.to ||
-                replacement.to.size() > replacement.from.size() ||
-                candidate.replacements.size() == maximum_punctuation_rules) {
+                replacement.to.size() > replacement.from.size()) {
+                return false;
+            }
+            if (candidate.replacements.size() == maximum_punctuation_rules) {
+                limit_exceeded = true;
                 return false;
             }
             for (const auto& existing : candidate.replacements) {
@@ -346,37 +330,6 @@ bool parse_diagnostic_phrase(std::string_view value,
 }
 
 namespace sfh {
-std::size_t vector_font_profile_index(std::string_view profile) noexcept {
-    for (std::size_t index = 0; index < vector_font_profiles.size(); ++index) {
-        if (vector_font_profiles[index] == profile) return index;
-    }
-    return vector_font_profiles.size();
-}
-
-std::optional<VectorFontBinding> parse_vector_font_binding(std::string_view text) {
-    if (text.find_first_of("\r\n\0", 0, 3) != text.npos) return std::nullopt;
-    text = trim(text);
-    VectorFontBinding binding;
-    if (text.starts_with("system:")) {
-        binding.source = VectorFontSource::system;
-        text.remove_prefix(7);
-    } else if (text.starts_with("file:")) {
-        binding.source = VectorFontSource::file;
-        text.remove_prefix(5);
-    }
-    if (const auto hash = text.rfind('#'); hash != text.npos) {
-        const auto index = text.substr(hash + 1);
-        if (index.empty()) return std::nullopt;
-        const auto parsed = std::from_chars(index.data(), index.data() + index.size(), binding.face_index);
-        if (parsed.ec != std::errc{} || parsed.ptr != index.data() + index.size()) return std::nullopt;
-        text = text.substr(0, hash);
-    }
-    text = trim(text);
-    if (text.empty()) return std::nullopt;
-    binding.value = text;
-    return binding;
-}
-
 const FontMapping* Config::mapping_for(std::string_view original_name) const noexcept {
     for (const auto& mapping : mappings_) {
         if (mapping.original_name == original_name) {
@@ -468,7 +421,7 @@ bool is_non_reparse_directory_path(const std::filesystem::path& root,
             const DWORD error = GetLastError();
             return error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND;
         }
-        if ((attributes & FILE_ATTRIBUTE_REPARSE_POINT) != 0 ||
+        if (((attributes & FILE_ATTRIBUTE_REPARSE_POINT) != 0 && !sfh::detail::running_under_wine()) ||
             (attributes & FILE_ATTRIBUTE_DIRECTORY) == 0) {
             return false;
         }
@@ -556,6 +509,18 @@ float Config::map_label_scale() const noexcept {
     return map_label_scale_;
 }
 
+KinsokuMode Config::kinsoku_mode() const noexcept {
+    return kinsoku_mode_;
+}
+
+TypographyMode Config::typography_mode() const noexcept {
+    return typography_mode_;
+}
+
+bool Config::cjk_latin_spacing() const noexcept {
+    return cjk_latin_spacing_;
+}
+
 const PunctuationRules& Config::developer_punctuation_rules() const noexcept {
     return developer_punctuation_rules_;
 }
@@ -571,43 +536,29 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         if (error || !std::filesystem::is_directory(dll_status)) {
             return {ConfigLoadStatus::invalid, std::nullopt};
         }
-        const auto raw_config_directory = canonical_dll_directory / L"mods";
-        const auto config_directory_entry = std::filesystem::symlink_status(raw_config_directory, error);
-        if (config_directory_entry.type() == std::filesystem::file_type::not_found) {
-            return {ConfigLoadStatus::missing, std::nullopt};
-        }
-        if (error) {
-            return {ConfigLoadStatus::invalid, std::nullopt};
-        }
-        const auto config_directory_status = std::filesystem::status(raw_config_directory, error);
-        if (error || !std::filesystem::is_directory(config_directory_status)) {
-            return {ConfigLoadStatus::invalid, std::nullopt};
-        }
-        const auto canonical_config_directory = std::filesystem::weakly_canonical(raw_config_directory, error);
-        if (error || !is_contained(canonical_dll_directory, canonical_config_directory)) {
-            return {ConfigLoadStatus::invalid, std::nullopt};
-        }
-
-        bool user_main_config = true;
-        auto raw_config_path = raw_config_directory / L"SorceryFontHook.ini";
-        auto config_entry_status = std::filesystem::symlink_status(raw_config_path, error);
-        if (config_entry_status.type() == std::filesystem::file_type::not_found) {
-            error.clear();
-            user_main_config = false;
-            raw_config_path = canonical_dll_directory / L"defaults" / L"mods" / L"SorceryFontHook.ini";
-            config_entry_status = std::filesystem::symlink_status(raw_config_path, error);
-            if (config_entry_status.type() == std::filesystem::file_type::not_found) {
-                return {ConfigLoadStatus::missing, std::nullopt};
+        std::filesystem::path config_path;
+        for (const auto* relative_directory : {L"mods", L"defaults/mods"}) {
+            const auto directory = canonical_dll_directory / relative_directory;
+            const auto entry = std::filesystem::symlink_status(directory, error);
+            if (entry.type() == std::filesystem::file_type::not_found) continue;
+            if (error || !std::filesystem::is_directory(directory, error) || error) {
+                return {ConfigLoadStatus::invalid, std::nullopt};
             }
+            const auto canonical_directory = std::filesystem::weakly_canonical(directory, error);
+            if (error || !is_allowed_resolved_path(canonical_dll_directory, directory, canonical_directory)) {
+                return {ConfigLoadStatus::invalid, std::nullopt};
+            }
+            const auto path = canonical_directory / L"SorceryFontHook.ini";
+            const auto status = detail::running_under_wine()
+                ? std::filesystem::status(path, error) : std::filesystem::symlink_status(path, error);
+            if (status.type() == std::filesystem::file_type::not_found) continue;
+            if (error || status.type() != std::filesystem::file_type::regular) {
+                return {ConfigLoadStatus::invalid, std::nullopt};
+            }
+            config_path = path;
+            break;
         }
-        if (error || config_entry_status.type() != std::filesystem::file_type::regular) {
-            return {ConfigLoadStatus::invalid, std::nullopt};
-        }
-
-        const auto config_path = std::filesystem::weakly_canonical(raw_config_path, error);
-        if (error || !is_contained(canonical_dll_directory, config_path)) {
-            return {ConfigLoadStatus::invalid, std::nullopt};
-        }
+        if (config_path.empty()) return {ConfigLoadStatus::missing, std::nullopt};
 
         const auto config_size = std::filesystem::file_size(config_path, error);
         if (error || config_size == 0 || config_size > 65536) {
@@ -621,9 +572,10 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         if (!sfh::utf8::valid_utf8(raw_config)) return {ConfigLoadStatus::invalid, std::nullopt};
         std::istringstream input(raw_config);
 
-        enum class Section { none, general, fonts, vector_fonts, diagnostics, spirit_names, other_consumer };
+        enum class Section { none, general, fonts, vector_fonts, diagnostics, spirit_names, language, other_consumer };
         Section section = Section::none;
         bool saw_general = false;
+        bool original_language_profile = false;
         bool saw_fonts = false;
         bool saw_vector_fonts = false;
         std::array<bool, vector_font_profiles.size()> saw_vector_font_binding{};
@@ -642,8 +594,10 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         bool saw_font_scale = false;
         bool saw_body_italic_style = false;
         bool saw_map_label_scale = false;
-        bool saw_font_rendering = false;
-        bool prefer_distance_fonts = true;
+        bool saw_kinsoku_mode = false;
+        bool saw_typography_mode = false;
+        bool saw_cjk_latin_spacing = false;
+        std::optional<bool> cjk_latin_spacing;
         bool saw_max_resource_bytes = false;
         bool saw_diagnostic_entry = false;
         std::filesystem::path relative_font_root;
@@ -690,17 +644,29 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                 saw_spirit_names = true;
                 continue;
             }
-            if (content == "[language]" || content == "[update]" ||
+            if (content == "[language]") {
+                section = Section::language;
+                continue;
+            }
+            if (content == "[update]" ||
                 content == "[punctuation]" || content == "[punctuation_replace]") {
                 section = Section::other_consumer;
                 continue;
             }
+            const auto equals = content.find('=');
+            if (section == Section::language && content.front() != '[') {
+                if (equals != std::string_view::npos && trim(content.substr(0, equals)) == "profile") {
+                    original_language_profile = trim(content.substr(equals + 1)) == "original";
+                }
+                continue;
+            }
+            if (section == Section::general && equals != std::string_view::npos &&
+                trim(content.substr(0, equals)) == "font_rendering") continue;
             if (content.front() == '[' || (section != Section::vector_fonts && content.back() == ']')) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
             if (section == Section::other_consumer) continue;
 
-            const auto equals = content.find('=');
             if (equals == std::string_view::npos || (section != Section::vector_fonts &&
                 content.find('=', equals + 1) != std::string_view::npos)) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
@@ -708,7 +674,8 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
             const auto key = trim(content.substr(0, equals));
             const auto value = trim(content.substr(equals + 1));
             if (key.empty() || (value.empty() && section != Section::vector_fonts &&
-                !(section == Section::general && key == "body_italic_style"))) {
+                !(section == Section::general && (key == "body_italic_style" || key == "kinsoku_mode" ||
+                    key == "typography_mode" || key == "cjk_latin_spacing")))) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
 
@@ -782,11 +749,17 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                         return {ConfigLoadStatus::invalid, std::nullopt};
                     config.ui_text_capture_enabled_ = value == "on";
                     saw_ui_text_capture = true;
-                } else if (key == "font_rendering" && !saw_font_rendering) {
-                    if (value != "auto" && value != "bitmap")
-                        return {ConfigLoadStatus::invalid, std::nullopt};
-                    prefer_distance_fonts = value == "auto";
-                    saw_font_rendering = true;
+                } else if (key == "kinsoku_mode" && !saw_kinsoku_mode) {
+                    if (equals_ascii_ci(value, "loose")) config.kinsoku_mode_ = KinsokuMode::loose;
+                    saw_kinsoku_mode = true;
+                } else if (key == "typography_mode" && !saw_typography_mode) {
+                    if (equals_ascii_ci(value, "off")) config.typography_mode_ = TypographyMode::off;
+                    else if (equals_ascii_ci(value, "strict")) config.typography_mode_ = TypographyMode::strict_mode;
+                    saw_typography_mode = true;
+                } else if (key == "cjk_latin_spacing" && !saw_cjk_latin_spacing) {
+                    if (equals_ascii_ci(value, "on")) cjk_latin_spacing = true;
+                    else if (equals_ascii_ci(value, "off")) cjk_latin_spacing = false;
+                    saw_cjk_latin_spacing = true;
                 } else if (key == "body_italic_style" && !saw_body_italic_style) {
                     if (value.size() == sizeof("bold_italic") - 1 &&
                         _strnicmp(value.data(), "bold_italic", value.size()) == 0) {
@@ -888,6 +861,11 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         if (!input.eof() || !saw_general || !saw_fonts || !saw_font_root || !saw_max_resource_bytes) {
             return {ConfigLoadStatus::invalid, std::nullopt};
         }
+        config.cjk_latin_spacing_ = cjk_latin_spacing.value_or(config.typography_mode_ != TypographyMode::off);
+        if (original_language_profile) {
+            config.dynamic_sentence_layout_enabled_ = false;
+            locale_config.initial_mode = LocaleMode::en;
+        }
         if (saw_diagnostics != saw_diagnostic_entry) {
             return {ConfigLoadStatus::invalid, std::nullopt};
         }
@@ -901,7 +879,8 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         }
 
         config.font_root_ = std::filesystem::weakly_canonical(canonical_dll_directory / relative_font_root, error);
-        if (error || !is_contained(canonical_dll_directory, config.font_root_)) {
+        if (error || !is_allowed_resolved_path(canonical_dll_directory,
+                canonical_dll_directory / relative_font_root, config.font_root_)) {
             return {ConfigLoadStatus::invalid, std::nullopt};
         }
         if (saw_spellbook_root) {
@@ -911,7 +890,8 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
             }
             const auto spellbook_root = std::filesystem::weakly_canonical(
                 canonical_dll_directory / relative_spellbook_root, error);
-            if (error || !is_contained(canonical_dll_directory, spellbook_root)) {
+            if (error || !is_allowed_resolved_path(canonical_dll_directory,
+                    canonical_dll_directory / relative_spellbook_root, spellbook_root)) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
             config.spellbook_root_ = spellbook_root;
@@ -923,7 +903,8 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
             }
             const auto ui_textures_root = std::filesystem::weakly_canonical(
                 canonical_dll_directory / relative_ui_textures_root, error);
-            if (error || !is_contained(canonical_dll_directory, ui_textures_root)) {
+            if (error || !is_allowed_resolved_path(canonical_dll_directory,
+                    canonical_dll_directory / relative_ui_textures_root, ui_textures_root)) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
             config.ui_textures_root_ = ui_textures_root;
@@ -931,7 +912,8 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         if (saw_locale_root) {
             const auto locale_root = std::filesystem::weakly_canonical(
                 canonical_dll_directory / relative_locale_root, error);
-            if (error || !is_contained(canonical_dll_directory, locale_root)) {
+            if (error || !is_allowed_resolved_path(canonical_dll_directory,
+                    canonical_dll_directory / relative_locale_root, locale_root)) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
             config.locale_root_ = locale_root;
@@ -939,39 +921,33 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         } else if (saw_locale_initial || saw_locale_toggle) {
             return {ConfigLoadStatus::invalid, std::nullopt};
         }
-        const auto distance_root = config.font_root_ / "distance";
-        std::filesystem::path canonical_distance_root;
+        if (original_language_profile) config.locale_ = locale_config;
         for (auto& mapping : config.mappings_) {
-            const auto* selected_root = &config.font_root_;
             const auto font_name = mapping.replacement_name + ".font";
             const auto atlas_name = mapping.replacement_name + ".ktx";
-            if (prefer_distance_fonts) {
-                const bool has_font = std::filesystem::is_regular_file(
-                    distance_root / font_name, error);
-                error.clear();
-                const bool has_atlas = std::filesystem::is_regular_file(
-                    distance_root / atlas_name, error);
-                error.clear();
-                if (has_font && has_atlas) {
-                    if (canonical_distance_root.empty()) {
-                        canonical_distance_root = std::filesystem::weakly_canonical(distance_root, error);
-                        if (error) return {ConfigLoadStatus::invalid, std::nullopt};
-                    }
-                    selected_root = &canonical_distance_root;
-                }
-            }
-            mapping.font_path = std::filesystem::weakly_canonical(*selected_root / font_name, error);
-            if (error || !is_contained(config.font_root_, mapping.font_path)) {
+            mapping.font_path = std::filesystem::weakly_canonical(config.font_root_ / font_name, error);
+            if (error || !is_allowed_resolved_path(config.font_root_,
+                    config.font_root_ / font_name, mapping.font_path)) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
-            mapping.atlas_path = std::filesystem::weakly_canonical(*selected_root / atlas_name, error);
-            if (error || !is_contained(config.font_root_, mapping.atlas_path)) {
+            mapping.atlas_path = std::filesystem::weakly_canonical(config.font_root_ / atlas_name, error);
+            if (error || !is_allowed_resolved_path(config.font_root_,
+                    config.font_root_ / atlas_name, mapping.atlas_path)) {
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
         }
 #if SFH_DEVELOPER_RULES
         PunctuationRules developer_rules = compiled_punctuation_rules();
-        (void)load_developer_punctuation_rules(canonical_dll_directory, raw_config, user_main_config, developer_rules);
+        bool limit_exceeded = false;
+        (void)load_developer_punctuation_rules(raw_config, developer_rules, limit_exceeded);
+        if (limit_exceeded) {
+            Logger logger;
+            const auto path = dll_directory / L"SorceryFontHook.log";
+            if (logger.open(path.c_str()))
+                logger.write(LogSeverity::warning,
+                             "punctuation rules limit=%u exceeded, using compiled defaults",
+                             static_cast<unsigned>(maximum_punctuation_rules));
+        }
         config.developer_punctuation_rules_ = std::move(developer_rules);
 #endif
         return {ConfigLoadStatus::loaded, std::move(config)};

@@ -17866,71 +17866,71 @@
   {
     "key": "beggar_dice_beggar_first_bid.top.1.option",
     "original": "How To Play",
-    "translation": "",
-    "stage": 0,
+    "translation": "How To Play",
+    "stage": 3,
     "context": "例句：【How To Play】\n完整句子：[Option] How To Play\n上文：{You roll your dice. The old man peers under his palm, and sucks his teeth.|∅}\n下文：[Dice-AI] 'The game is simple,'  [opponent] explains. 'We roll, and bet on what's come up. So for instance, I might start, and bet that between us we've rolled at least...'<br><br>"
   },
   {
     "key": "beggar_dice_beggar_first_bid.top.2.option",
     "original": "Crime",
-    "translation": "",
-    "stage": 0,
+    "translation": "Crime",
+    "stage": 3,
     "context": "例句：【Crime】\n完整句子：[Option] Crime\n上文：{You roll your dice. The old man peers under his palm, and sucks his teeth.|∅}\n下文：[Dice-AI] 'So? What did they get you for?'<br><br>"
   },
   {
     "key": "beggar_dice_beggar_first_bid.top.3.option",
     "original": "Not always like this",
-    "translation": "",
-    "stage": 0,
+    "translation": "Not always like this",
+    "stage": 3,
     "context": "例句：【Not always like this】\n完整句子：[Option] Not always like this\n上文：{You roll your dice. The old man peers under his palm, and sucks his teeth.|∅}\n下文：[Dice-AI] 'I wasn't always in such a sad state,' the old man remarks sadly. 'I used to be a hero.'<br><br>"
   },
   {
     "key": "beggar_dice_beggar_first_bid.top.4.option",
     "original": "Thing about bik",
-    "translation": "",
-    "stage": 0,
+    "translation": "Thing about bik",
+    "stage": 3,
     "context": "例句：【Thing about bik】\n完整句子：[Option] Thing about bik\n上文：{You roll your dice. The old man peers under his palm, and sucks his teeth.|∅}\n下文：[Dice-AI] 'The thing about Vik and Glandragor was,' the beggar reminisces, 'they were never really friends, more colleagues.'<br><br>"
   },
   {
     "key": "beggar_dice_beggar_first_bid.top.5.option",
     "original": "Sewers",
-    "translation": "",
-    "stage": 0,
+    "translation": "Sewers",
+    "stage": 3,
     "context": "例句：【Sewers】\n完整句子：[Option] Sewers\n上文：{You roll your dice. The old man peers under his palm, and sucks his teeth.|∅}\n下文：[Dice-AI] 'It's better here than where I spent last night,' the old man remarks.<br><br>"
   },
   {
     "key": "beggar_dice_beggar_first_bid.top.6.option",
     "original": "North gate",
-    "translation": "",
-    "stage": 0,
+    "translation": "North gate",
+    "stage": 3,
     "context": "例句：【North gate】\n完整句子：[Option] North gate\n上文：{You roll your dice. The old man peers under his palm, and sucks his teeth.|∅}\n下文：[Dice-AI] 'So?' he asks, raising his eyebrow (his <i>only</i> eyebrow; the other is just a jagged scar). 'Where are you headed when you get out of here?'<br><br>"
   },
   {
     "key": "beggar_dice_beggar_first_bid.top.7.option",
     "original": "Locked Gate",
-    "translation": "",
-    "stage": 0,
+    "translation": "Locked Gate",
+    "stage": 3,
     "context": "例句：【Locked Gate】\n完整句子：[Option] Locked Gate\n上文：{You roll your dice. The old man peers under his palm, and sucks his teeth.|∅}\n下文：[Dice-AI] 'So you think you can just walk across town and out the other side, do you?' The old man cackles with laughter, while watching you to see your reaction.<br><br>"
   },
   {
     "key": "beggar_dice_beggar_first_bid.top.8.option",
     "original": "Locked Gate part 2",
-    "translation": "",
-    "stage": 0,
+    "translation": "Locked Gate part 2",
+    "stage": 3,
     "context": "例句：【Locked Gate part 2】\n完整句子：[Option] Locked Gate part 2\n上文：{You roll your dice. The old man peers under his palm, and sucks his teeth.|∅}\n下文：[Dice-AI] 'You know the North Gate is locked, don't you? Not been opened in years.'<br><br>"
   },
   {
     "key": "beggar_dice_beggar_first_bid.top.9.option",
     "original": "Sorcerer",
-    "translation": "",
-    "stage": 0,
+    "translation": "Sorcerer",
+    "stage": 3,
     "context": "例句：【Sorcerer】\n完整句子：[Option] Sorcerer\n上文：{You roll your dice. The old man peers under his palm, and sucks his teeth.|∅}\n下文：1. [Dice-AI] 'I used to be a Sorcerer, you know.'<br><br>\n2. [Dice-AI] 'You're playing an ex-Sorcerer, did you know that?'"
   },
   {
     "key": "beggar_dice_beggar_first_bid.top.10.option",
     "original": "Lorag",
-    "translation": "",
-    "stage": 0,
+    "translation": "Lorag",
+    "stage": 3,
     "context": "例句：【Lorag】\n完整句子：[Option] Lorag\n上文：{You roll your dice. The old man peers under his palm, and sucks his teeth.|∅}\n下文：1. [Dice-AI] The beggar shrugs. 'I'll tell you what I know, for what good it'll do. One Noble, he's a scholar.'<br><br>\n2. [Dice-call] 'Nothing,' the old man answers.<br><br>"
   },
   {
@@ -19049,78 +19049,78 @@
   {
     "key": "beggar_dice_player_first_bid.top.1.option",
     "original": "player default",
-    "translation": "",
-    "stage": 0,
+    "translation": "player default",
+    "stage": 3,
     "context": "例句：【player default】\n完整句子：[Option] player default\n上文：{You pick up the dice and throw them into your other palm, keeping your hand cupped.|<br><br>[player_rolls_dice]}\n下文：You {take a moment to consider your first bid|make your bid quickly}. [lets_begin] <br><br>"
   },
   {
     "key": "beggar_dice_player_first_bid.top.2.option",
     "original": "player - your name",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - your name",
+    "stage": 3,
     "context": "例句：【player - your name】\n完整句子：[Option] player - your name\n上文：{You pick up the dice and throw them into your other palm, keeping your hand cupped.|<br><br>[player_rolls_dice]}\n下文：'{So what's your name?|You'd better tell me your name.}'"
   },
   {
     "key": "beggar_dice_player_first_bid.top.3.option",
     "original": "player - food round here",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - food round here",
+    "stage": 3,
     "context": "例句：【player - food round here】\n完整句子：[Option] player - food round here\n上文：{You pick up the dice and throw them into your other palm, keeping your hand cupped.|<br><br>[player_rolls_dice]}\n下文：'So, tell me. What do they serve for food in here?'<br><br>"
   },
   {
     "key": "beggar_dice_player_first_bid.top.4.option",
     "original": "player - your arm",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - your arm",
+    "stage": 3,
     "context": "例句：【player - your arm】\n完整句子：[Option] player - your arm\n上文：{You pick up the dice and throw them into your other palm, keeping your hand cupped.|<br><br>[player_rolls_dice]}\n下文：'What happened to your arm?'"
   },
   {
     "key": "beggar_dice_player_first_bid.top.5.option",
     "original": "player escape",
-    "translation": "",
-    "stage": 0,
+    "translation": "player escape",
+    "stage": 3,
     "context": "例句：【player escape】\n完整句子：[Option] player escape\n上文：{You pick up the dice and throw them into your other palm, keeping your hand cupped.|<br><br>[player_rolls_dice]}\n下文：A rat runs across your shoe and under the bench. 'Don't you want to get out of here?' you ask. 'Instead of just playing dice?'"
   },
   {
     "key": "beggar_dice_player_first_bid.top.6.option",
     "original": "player - northgate",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - northgate",
+    "stage": 3,
     "context": "例句：【player - northgate】\n完整句子：[Option] player - northgate\n上文：{You pick up the dice and throw them into your other palm, keeping your hand cupped.|<br><br>[player_rolls_dice]}\n下文：'Do you know Kharé well?'"
   },
   {
     "key": "beggar_dice_player_first_bid.top.7.option",
     "original": "player - locked gate",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - locked gate",
+    "stage": 3,
     "context": "例句：【player - locked gate】\n完整句子：[Option] player - locked gate\n上文：{You pick up the dice and throw them into your other palm, keeping your hand cupped.|<br><br>[player_rolls_dice]}\n下文：'What do you know about the North Gate of the City?'<br><br>"
   },
   {
     "key": "beggar_dice_player_first_bid.top.8.option",
     "original": "player - still not learnt about spell lines!",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - still not learnt about spell lines!",
+    "stage": 3,
     "context": "例句：【player - still not learnt about spell lines!】\n完整句子：[Option] player - still not learnt about spell lines!\n上文：{You pick up the dice and throw them into your other palm, keeping your hand cupped.|<br><br>[player_rolls_dice]}\n下文：'Tell me about the lock on the North Gate.'<br><br>"
   },
   {
     "key": "beggar_dice_player_first_bid.top.9.option",
     "original": "player - first noble",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - first noble",
+    "stage": 3,
     "context": "例句：【player - first noble】\n完整句子：[Option] player - first noble\n上文：{You pick up the dice and throw them into your other palm, keeping your hand cupped.|<br><br>[player_rolls_dice]}\n下文：You lean forward earnestly. 'Where do I find the first Noble?'<br><br>"
   },
   {
     "key": "beggar_dice_player_first_bid.top.10.option",
     "original": "player - lorag",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - lorag",
+    "stage": 3,
     "context": "例句：【player - lorag】\n完整句子：[Option] player - lorag\n上文：{You pick up the dice and throw them into your other palm, keeping your hand cupped.|<br><br>[player_rolls_dice]}\n下文：'You don't know anything more about the Nobles?' you ask.<br><br>"
   },
   {
     "key": "beggar_dice_player_first_bid.top.11.option",
     "original": "player - red-eye",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - red-eye",
+    "stage": 3,
     "context": "例句：【player - red-eye】\n完整句子：[Option] player - red-eye\n上文：{You pick up the dice and throw them into your other palm, keeping your hand cupped.|<br><br>[player_rolls_dice]}\n下文：'What's a Red-Eye?' you ask. '{I've heard them mentioned before|You mentioned them}.'<br><br>"
   },
   {
@@ -20148,43 +20148,43 @@
   {
     "key": "innkeeper_dice_innkeeper_first_bid.top.1.option",
     "original": "How to play",
-    "translation": "",
-    "stage": 0,
+    "translation": "How to play",
+    "stage": 3,
     "context": "例句：【How to play】\n完整句子：[Option] How to play\n上文：{You roll your dice. The innkeeper peers under his palm, and sucks his teeth.}\n下文：[Dice-AI] 'The game is simple,'  [opponent] explains. 'We roll, and bet on what's come up. So for instance, I might start, and bet that between us we've rolled at least...'<br><br>"
   },
   {
     "key": "innkeeper_dice_innkeeper_first_bid.top.2.option",
     "original": "So you're new?",
-    "translation": "",
-    "stage": 0,
+    "translation": "So you're new?",
+    "stage": 3,
     "context": "例句：【So you're new?】\n完整句子：[Option] So you're new?\n上文：{You roll your dice. The innkeeper peers under his palm, and sucks his teeth.}\n下文：[Dice-AI] 'So you're new to our fair city, is you?' he asks.<br><br>"
   },
   {
     "key": "innkeeper_dice_innkeeper_first_bid.top.3.option",
     "original": "You should visit the Fair",
-    "translation": "",
-    "stage": 0,
+    "translation": "You should visit the Fair",
+    "stage": 3,
     "context": "例句：【You should visit the Fair】\n完整句子：[Option] You should visit the Fair\n上文：{You roll your dice. The innkeeper peers under his palm, and sucks his teeth.}\n下文：[Dice-AI] 'You in Kharé for a while, you are?' he asks.<br><br>"
   },
   {
     "key": "innkeeper_dice_innkeeper_first_bid.top.4.option",
     "original": "More about guards",
-    "translation": "",
-    "stage": 0,
+    "translation": "More about guards",
+    "stage": 3,
     "context": "例句：【More about guards】\n完整句子：[Option] More about guards\n上文：{You roll your dice. The innkeeper peers under his palm, and sucks his teeth.}\n下文：[Dice-AI] 'Listen,' he says, under his breath. 'The Guard are afraid, that's what I hear. There's a rumour that something's coming.'<br><br>"
   },
   {
     "key": "innkeeper_dice_innkeeper_first_bid.top.5.option",
     "original": "It's locked",
-    "translation": "",
-    "stage": 0,
+    "translation": "It's locked",
+    "stage": 3,
     "context": "例句：【It's locked】\n完整句子：[Option] It's locked\n上文：{You roll your dice. The innkeeper peers under his palm, and sucks his teeth.}\n下文：[Dice-AI] 'But if you do reach the North Gate - how will you open it?'<br><br>"
   },
   {
     "key": "innkeeper_dice_innkeeper_first_bid.top.6.option",
     "original": "Nobles",
-    "translation": "",
-    "stage": 0,
+    "translation": "Nobles",
+    "stage": 3,
     "context": "例句：【Nobles】\n完整句子：[Option] Nobles\n上文：{You roll your dice. The innkeeper peers under his palm, and sucks his teeth.}\n下文：[Dice-AI] 'Listen,' the innkeeper mutters. 'If you're interested in Nobles, I heard there was one living in Lower Kharé until recently.'<br><br>"
   },
   {
@@ -20848,50 +20848,50 @@
   {
     "key": "innkeeper_dice_player_first_bid.top.1.option",
     "original": "player default",
-    "translation": "",
-    "stage": 0,
+    "translation": "player default",
+    "stage": 3,
     "context": "例句：【player default】\n完整句子：[Option] player default\n上文：{You roll out your dice, and consider your opening bid.}\n下文：You {take a moment to consider your first bid|make your bid quickly}. [lets_begin] <br><br>"
   },
   {
     "key": "innkeeper_dice_player_first_bid.top.2.option",
     "original": "player - gaurd on alert",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - gaurd on alert",
+    "stage": 3,
     "context": "例句：【player - gaurd on alert】\n完整句子：[Option] player - gaurd on alert\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'You said the Guard were on alert? How come?'<br><br>"
   },
   {
     "key": "innkeeper_dice_player_first_bid.top.3.option",
     "original": "player - inn empty",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - inn empty",
+    "stage": 3,
     "context": "例句：【player - inn empty】\n完整句子：[Option] player - inn empty\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'This place seems very empty.'"
   },
   {
     "key": "innkeeper_dice_player_first_bid.top.4.option",
     "original": "player - more about festival",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - more about festival",
+    "stage": 3,
     "context": "例句：【player - more about festival】\n完整句子：[Option] player - more about festival\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Tell me more about this Festival,' you say.<br><br>"
   },
   {
     "key": "innkeeper_dice_player_first_bid.top.5.option",
     "original": "player - north gate",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - north gate",
+    "stage": 3,
     "context": "例句：【player - north gate】\n完整句子：[Option] player - north gate\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I was thinking you could tell me the best way to reach the North Gate,' you ask."
   },
   {
     "key": "innkeeper_dice_player_first_bid.top.6.option",
     "original": "player - spells",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - spells",
+    "stage": 3,
     "context": "例句：【player - spells】\n完整句子：[Option] player - spells\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I've been hearing things about the North Gate,' you begin."
   },
   {
     "key": "innkeeper_dice_player_first_bid.top.7.option",
     "original": "player- baying",
-    "translation": "",
-    "stage": 0,
+    "translation": "player- baying",
+    "stage": 3,
     "context": "例句：【player- baying】\n完整句子：[Option] player- baying\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I heard a baying sound in the fields as I came here.'"
   },
   {
@@ -21569,29 +21569,29 @@
   {
     "key": "flanker_dice_flanker_first_bid.top.1.option",
     "original": "flanker's default (from first bids only)",
-    "translation": "",
-    "stage": 0,
+    "translation": "flanker's default (from first bids only)",
+    "stage": 3,
     "context": "例句：【flanker's default (from first bids only)】\n完整句子：[Option] flanker's default (from first bids only)\n上文：{You roll your dice. Flanker seems to glance for only a second under his palm, and sucks his teeth.}\n下文：[Dice-AI] [flanker_default_opening_bid]<br><br>"
   },
   {
     "key": "flanker_dice_flanker_first_bid.top.2.option",
     "original": "How to play (if you don't already know)",
-    "translation": "",
-    "stage": 0,
+    "translation": "How to play (if you don't already know)",
+    "stage": 3,
     "context": "例句：【How to play (if you don't already know)】\n完整句子：[Option] How to play (if you don't already know)\n上文：{You roll your dice. Flanker seems to glance for only a second under his palm, and sucks his teeth.}\n下文：[Dice-AI] 'The game is simple,'  [opponent] explains. 'We roll, and bet on what's come up. So for instance, I might start, and bet that between us we've rolled at least...'<br><br>"
   },
   {
     "key": "flanker_dice_flanker_first_bid.top.3.option",
     "original": "What",
-    "translation": "",
-    "stage": 0,
+    "translation": "What",
+    "stage": 3,
     "context": "例句：【What】\n完整句子：[Option] What\n上文：{You roll your dice. Flanker seems to glance for only a second under his palm, and sucks his teeth.}\n下文：[Dice-AI] [flanker_default_opening_bid]<br><br>"
   },
   {
     "key": "flanker_dice_flanker_first_bid.top.4.option",
     "original": "inn",
-    "translation": "",
-    "stage": 0,
+    "translation": "inn",
+    "stage": 3,
     "context": "例句：【inn】\n完整句子：[Option] inn\n上文：{You roll your dice. Flanker seems to glance for only a second under his palm, and sucks his teeth.}\n下文：[Dice-AI] 'I had intended to stay in this inn,' Flanker remarks. 'But there are rats.'<br><br>"
   },
   {
@@ -22528,50 +22528,50 @@
   {
     "key": "flanker_dice_player_first_bid.top.1.option",
     "original": "player  - so what are you doing",
-    "translation": "",
-    "stage": 0,
+    "translation": "player  - so what are you doing",
+    "stage": 3,
     "context": "例句：【player  - so what are you doing】\n完整句子：[Option] player  - so what are you doing\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'So what are you doing in Kharé, my friend?' you ask, as you open the bidding."
   },
   {
     "key": "flanker_dice_player_first_bid.top.2.option",
     "original": "player - I'd rather not",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - I'd rather not",
+    "stage": 3,
     "context": "例句：【player - I'd rather not】\n完整句子：[Option] player - I'd rather not\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I'd rather not sit in silence as we play,' you remark."
   },
   {
     "key": "flanker_dice_player_first_bid.top.3.option",
     "original": "player - didn't get to hating khare",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - didn't get to hating khare",
+    "stage": 3,
     "context": "例句：【player - didn't get to hating khare】\n完整句子：[Option] player - didn't get to hating khare\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'It seems to me that this city is not suiting you,' you remark."
   },
   {
     "key": "flanker_dice_player_first_bid.top.4.option",
     "original": "player - why do you hate Khare",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - why do you hate Khare",
+    "stage": 3,
     "context": "例句：【player - why do you hate Khare】\n完整句子：[Option] player - why do you hate Khare\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Why do you hate Kharé?' you ask.<br><br>"
   },
   {
     "key": "flanker_dice_player_first_bid.top.5.option",
     "original": "player - what can you tell me of the other nobles in the city?",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - what can you tell me of the other nobles in the city?",
+    "stage": 3,
     "context": "例句：【player - what can you tell me of the other nobles in the city?】\n完整句子：[Option] player - what can you tell me of the other nobles in the city?\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Will you then be killing off the other Nobles in the City?' you ask, hoping you have riled him enough into talking after all."
   },
   {
     "key": "flanker_dice_player_first_bid.top.6.option",
     "original": "player - why here",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - why here",
+    "stage": 3,
     "context": "例句：【player - why here】\n完整句子：[Option] player - why here\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'So why are you here?' you ask.<br><br>"
   },
   {
     "key": "flanker_dice_player_first_bid.top.7.option",
     "original": "player - can i help",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - can i help",
+    "stage": 3,
     "context": "例句：【player - can i help】\n完整句子：[Option] player - can i help\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Perhaps I can help you with your task.'"
   },
   {
@@ -23361,50 +23361,50 @@
   {
     "key": "monk_dice_monk_first_bid.top.1.option",
     "original": "How to play",
-    "translation": "",
-    "stage": 0,
+    "translation": "How to play",
+    "stage": 3,
     "context": "例句：【How to play】\n完整句子：[Option] How to play\n上文：{You roll your dice. The monk peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'The game is simple,'  [opponent] explains. 'We roll, and bet on what's come up. So for instance, I might start, and bet that between us we've rolled at least...'<br><br>"
   },
   {
     "key": "monk_dice_monk_first_bid.top.2.option",
     "original": "A most elegant game",
-    "translation": "",
-    "stage": 0,
+    "translation": "A most elegant game",
+    "stage": 3,
     "context": "例句：【A most elegant game】\n完整句子：[Option] A most elegant game\n上文：{You roll your dice. The monk peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'This is a most elegant game, is it not?' the monk asks.<br><br>"
   },
   {
     "key": "monk_dice_monk_first_bid.top.3.option",
     "original": "So you are new?",
-    "translation": "",
-    "stage": 0,
+    "translation": "So you are new?",
+    "stage": 3,
     "context": "例句：【So you are new?】\n完整句子：[Option] So you are new?\n上文：{You roll your dice. The monk peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'So. You are new to our city?' the monk begins.<br><br>"
   },
   {
     "key": "monk_dice_monk_first_bid.top.4.option",
     "original": "Pleasure to speak to a woman",
-    "translation": "",
-    "stage": 0,
+    "translation": "Pleasure to speak to a woman",
+    "stage": 3,
     "context": "例句：【Pleasure to speak to a woman】\n完整句子：[Option] Pleasure to speak to a woman\n上文：{You roll your dice. The monk peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] The monk smiles at you. 'I am enjoying our game very much,' he says.<br><br>"
   },
   {
     "key": "monk_dice_monk_first_bid.top.5.option",
     "original": "You asked about rituals",
-    "translation": "",
-    "stage": 0,
+    "translation": "You asked about rituals",
+    "stage": 3,
     "context": "例句：【You asked about rituals】\n完整句子：[Option] You asked about rituals\n上文：{You roll your dice. The monk peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'You asked me about our rituals,' he replies. 'Would you truly like to know what we do to prove our devotion to our Lady?'<br><br>"
   },
   {
     "key": "monk_dice_monk_first_bid.top.6.option",
     "original": "The lines",
-    "translation": "",
-    "stage": 0,
+    "translation": "The lines",
+    "stage": 3,
     "context": "例句：【The lines】\n完整句子：[Option] The lines\n上文：{You roll your dice. The monk peers under his palm, and closes his eyes to think.}\n下文：1. [Dice-AI] 'I will tell you of the spell-lines,' the monk replies. 'They are known only to four of the City Nobles, and only these lines can unlock the Gate.'<br><br>\n2. [Dice-call] 'The lines are only known to the Nobles of our City,' the monk replies. 'Only they can open the Gate.'<br><br>"
   },
   {
     "key": "monk_dice_monk_first_bid.top.7.option",
     "original": "Other places you could try",
-    "translation": "",
-    "stage": 0,
+    "translation": "Other places you could try",
+    "stage": 3,
     "context": "例句：【Other places you could try】\n完整句子：[Option] Other places you could try\n上文：{You roll your dice. The monk peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'If you are truly determined to find the spell-lines for the Gate,' the monk remarks thoughtfully, 'there is one other route you could try.'<br><br>"
   },
   {
@@ -24292,92 +24292,92 @@
   {
     "key": "monk_dice_player_first_bid.top.1.option",
     "original": "player default",
-    "translation": "",
-    "stage": 0,
+    "translation": "player default",
+    "stage": 3,
     "context": "例句：【player default】\n完整句子：[Option] player default\n上文：{You roll out your dice, and consider your opening bid.}\n下文：You {take a moment to consider your first bid|make your bid quickly}. [lets_begin] <br><br>"
   },
   {
     "key": "monk_dice_player_first_bid.top.2.option",
     "original": "player - who are you?",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - who are you?",
+    "stage": 3,
     "context": "例句：【player - who are you?】\n完整句子：[Option] player - who are you?\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Tell me about yourself,' you begin."
   },
   {
     "key": "monk_dice_player_first_bid.top.3.option",
     "original": "Who You 2",
-    "translation": "",
-    "stage": 0,
+    "translation": "Who You 2",
+    "stage": 3,
     "context": "例句：【Who You 2】\n完整句子：[Option] Who You 2\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Do you lead this monastery?'<br><br>"
   },
   {
     "key": "monk_dice_player_first_bid.top.4.option",
     "original": "player - you mentioned practices?",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - you mentioned practices?",
+    "stage": 3,
     "context": "例句：【player - you mentioned practices?】\n完整句子：[Option] player - you mentioned practices?\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'You mentioned rituals you performed to your Goddess,' you begin."
   },
   {
     "key": "monk_dice_player_first_bid.top.5.option",
     "original": "player - find nobles",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - find nobles",
+    "stage": 3,
     "context": "例句：【player - find nobles】\n完整句子：[Option] player - find nobles\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Where are the City Nobles?' you ask.<br><br>"
   },
   {
     "key": "monk_dice_player_first_bid.top.6.option",
     "original": "player - what is this place?",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - what is this place?",
+    "stage": 3,
     "context": "例句：【player - what is this place?】\n完整句子：[Option] player - what is this place?\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'To which God is this monastery dedicated?' you ask{, hoping that perhaps the answer will be {Courga{ or}} {Slangg}}."
   },
   {
     "key": "monk_dice_player_first_bid.top.7.option",
     "original": "player - do you know courga?",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - do you know courga?",
+    "stage": 3,
     "context": "例句：【player - do you know courga?】\n完整句子：[Option] player - do you know courga?\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I've been told to find the Shrine of the God Courga,' you say."
   },
   {
     "key": "monk_dice_player_first_bid.top.8.option",
     "original": "player - north gate",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - north gate",
+    "stage": 3,
     "context": "例句：【player - north gate】\n完整句子：[Option] player - north gate\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Maybe you can help me. I'm travelling to the North Gate.'"
   },
   {
     "key": "monk_dice_player_first_bid.top.9.option",
     "original": "player - who else knows?",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - who else knows?",
+    "stage": 3,
     "context": "例句：【player - who else knows?】\n完整句子：[Option] player - who else knows?\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Who else knows the spell-lines?' you ask.<br><br>"
   },
   {
     "key": "monk_dice_player_first_bid.top.10.option",
     "original": "player - impossible question",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - impossible question",
+    "stage": 3,
     "context": "例句：【player - impossible question】\n完整句子：[Option] player - impossible question\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'You said the God Slangg asks an impossible question. What did you mean?'"
   },
   {
     "key": "monk_dice_player_first_bid.top.11.option",
     "original": "player - find priest of slangg",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - find priest of slangg",
+    "stage": 3,
     "context": "例句：【player - find priest of slangg】\n完整句子：[Option] player - find priest of slangg\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Where is the priest of Slangg?' you ask."
   },
   {
     "key": "monk_dice_player_first_bid.top.12.option",
     "original": "player - So what is the ritual you do?",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - So what is the ritual you do?",
+    "stage": 3,
     "context": "例句：【player - So what is the ritual you do?】\n完整句子：[Option] player - So what is the ritual you do?\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'So what is this test of luck that you take?' you ask."
   },
   {
     "key": "monk_dice_player_first_bid.top.13.option",
     "original": "player - vik",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - vik",
+    "stage": 3,
     "context": "例句：【player - vik】\n完整句子：[Option] player - vik\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Have you heard of a man named Vik?' you ask."
   },
   {
@@ -25363,43 +25363,43 @@
   {
     "key": "creature_dice_creature_first_bid.top.1.option",
     "original": "explorer",
-    "translation": "",
-    "stage": 0,
+    "translation": "explorer",
+    "stage": 3,
     "context": "例句：【explorer】\n完整句子：[Option] explorer\n上文：{You roll your dice. The creature peers under his palm, and bows his head to think.}\n下文：[Dice-AI] 'You are an explorer in our city?' the creature suggests.<br><br>"
   },
   {
     "key": "creature_dice_creature_first_bid.top.2.option",
     "original": "monument",
-    "translation": "",
-    "stage": 0,
+    "translation": "monument",
+    "stage": 3,
     "context": "例句：【monument】\n完整句子：[Option] monument\n上文：{You roll your dice. The creature peers under his palm, and bows his head to think.}\n下文：[Dice-AI] 'Have you been to Fireview Square?' the creature asks.<br><br>"
   },
   {
     "key": "creature_dice_creature_first_bid.top.3.option",
     "original": "arrested",
-    "translation": "",
-    "stage": 0,
+    "translation": "arrested",
+    "stage": 3,
     "context": "例句：【arrested】\n完整句子：[Option] arrested\n上文：{You roll your dice. The creature peers under his palm, and bows his head to think.}\n下文：[Dice-AI] 'I played another creature earlier today.'<br><br>"
   },
   {
     "key": "creature_dice_creature_first_bid.top.4.option",
     "original": "nice weather",
-    "translation": "",
-    "stage": 0,
+    "translation": "nice weather",
+    "stage": 3,
     "context": "例句：【nice weather】\n完整句子：[Option] nice weather\n上文：{You roll your dice. The creature peers under his palm, and bows his head to think.}\n下文：[Dice-AI] 'This is nice weather we are having,' the creature remarks.<br><br>"
   },
   {
     "key": "creature_dice_creature_first_bid.top.5.option",
     "original": "should have seen",
-    "translation": "",
-    "stage": 0,
+    "translation": "should have seen",
+    "stage": 3,
     "context": "例句：【should have seen】\n完整句子：[Option] should have seen\n上文：{You roll your dice. The creature peers under his palm, and bows his head to think.}\n下文：[Dice-AI] 'You should have seen the weather last week,' the creature continues.<br><br>"
   },
   {
     "key": "creature_dice_creature_first_bid.top.6.option",
     "original": "nobles - shinva",
-    "translation": "",
-    "stage": 0,
+    "translation": "nobles - shinva",
+    "stage": 3,
     "context": "例句：【nobles - shinva】\n完整句子：[Option] nobles - shinva\n上文：{You roll your dice. The creature peers under his palm, and bows his head to think.}\n下文：[Dice-AI] 'If you are looking for Nobles,' the creature remarks, 'one is most certainly dead. Lord Shinva was buried months ago.'<br><br>"
   },
   {
@@ -25895,64 +25895,64 @@
   {
     "key": "creature_dice_player_first_bid.top.1.option",
     "original": "player default",
-    "translation": "",
-    "stage": 0,
+    "translation": "player default",
+    "stage": 3,
     "context": "例句：【player default】\n完整句子：[Option] player default\n上文：{You roll out your dice, and consider your opening bid.}\n下文：You {take a moment to consider your first bid|make your bid quickly}. [lets_begin] <br><br>"
   },
   {
     "key": "creature_dice_player_first_bid.top.2.option",
     "original": "player - serious about",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - serious about",
+    "stage": 3,
     "context": "例句：【player - serious about】\n完整句子：[Option] player - serious about\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'You're not serious about the stake for this game, are you?'"
   },
   {
     "key": "creature_dice_player_first_bid.top.3.option",
     "original": "player - so you'll kill",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - so you'll kill",
+    "stage": 3,
     "context": "例句：【player - so you'll kill】\n完整句子：[Option] player - so you'll kill\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'So if I lose this game, you'll kill me?'"
   },
   {
     "key": "creature_dice_player_first_bid.top.4.option",
     "original": "player - you said incarcerated",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - you said incarcerated",
+    "stage": 3,
     "context": "例句：【player - you said incarcerated】\n完整句子：[Option] player - you said incarcerated\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'You said I would be incarcerated. But you are not the Guard.'"
   },
   {
     "key": "creature_dice_player_first_bid.top.5.option",
     "original": "player - north gate",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - north gate",
+    "stage": 3,
     "context": "例句：【player - north gate】\n完整句子：[Option] player - north gate\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I'm heading for the North Gate,' you tell him."
   },
   {
     "key": "creature_dice_player_first_bid.top.6.option",
     "original": "player - nobles",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - nobles",
+    "stage": 3,
     "context": "例句：【player - nobles】\n完整句子：[Option] player - nobles\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I need to find the City Nobles,' you begin."
   },
   {
     "key": "creature_dice_player_first_bid.top.7.option",
     "original": "player - shinva",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - shinva",
+    "stage": 3,
     "context": "例句：【player - shinva】\n完整句子：[Option] player - shinva\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Where can I find Shinva's mausoleum?' you ask."
   },
   {
     "key": "creature_dice_player_first_bid.top.8.option",
     "original": "player - building",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - building",
+    "stage": 3,
     "context": "例句：【player - building】\n完整句子：[Option] player - building\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'What is this building behind you?' you ask. 'It was full of children.'"
   },
   {
     "key": "creature_dice_player_first_bid.top.9.option",
     "original": "player - what do",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - what do",
+    "stage": 3,
     "context": "例句：【player - what do】\n完整句子：[Option] player - what do\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'What happens to the children in this Orphange? Are they put to work?'"
   },
   {
@@ -26469,43 +26469,43 @@
   {
     "key": "girl_dice_girl_first_bid.top.1.option",
     "original": "So what are you in khare for?",
-    "translation": "",
-    "stage": 0,
+    "translation": "So what are you in khare for?",
+    "stage": 3,
     "context": "例句：【So what are you in khare for?】\n完整句子：[Option] So what are you in khare for?\n上文：{You roll your dice. The girl peers under her palm, and closes her eyes to think.}\n下文：[Dice-AI] 'So what are you doing in Kharé?' she asks.<br><br>"
   },
   {
     "key": "girl_dice_girl_first_bid.top.2.option",
     "original": "Somthing up",
-    "translation": "",
-    "stage": 0,
+    "translation": "Somthing up",
+    "stage": 3,
     "context": "例句：【Somthing up】\n完整句子：[Option] Somthing up\n上文：{You roll your dice. The girl peers under her palm, and closes her eyes to think.}\n下文：[Dice-AI] 'There's something up with the Guard today,' the girl remarks.<br><br>"
   },
   {
     "key": "girl_dice_girl_first_bid.top.3.option",
     "original": "Lorag",
-    "translation": "",
-    "stage": 0,
+    "translation": "Lorag",
+    "stage": 3,
     "context": "例句：【Lorag】\n完整句子：[Option] Lorag\n上文：{You roll your dice. The girl peers under her palm, and closes her eyes to think.}\n下文：[Dice-AI] 'You know who taught me Swindlestones?' she asks, out of the blue. {'Since you're askin' about Nobles.'}<br><br>"
   },
   {
     "key": "girl_dice_girl_first_bid.top.4.option",
     "original": "I saw living corpse",
-    "translation": "",
-    "stage": 0,
+    "translation": "I saw living corpse",
+    "stage": 3,
     "context": "例句：【I saw living corpse】\n完整句子：[Option] I saw living corpse\n上文：{You roll your dice. The girl peers under her palm, and closes her eyes to think.}\n下文：[Dice-AI] 'I saw something really disgusting today,' she remarks.<br><br>"
   },
   {
     "key": "girl_dice_girl_first_bid.top.5.option",
     "original": "Slavers",
-    "translation": "",
-    "stage": 0,
+    "translation": "Slavers",
+    "stage": 3,
     "context": "例句：【Slavers】\n完整句子：[Option] Slavers\n上文：{You roll your dice. The girl peers under her palm, and closes her eyes to think.}\n下文：[Dice-AI] 'Where are you {staying|sleeping} tonight?'<br><br>"
   },
   {
     "key": "girl_dice_girl_first_bid.top.6.option",
     "original": "Wolves",
-    "translation": "",
-    "stage": 0,
+    "translation": "Wolves",
+    "stage": 3,
     "context": "例句：【Wolves】\n完整句子：[Option] Wolves\n上文：{You roll your dice. The girl peers under her palm, and closes her eyes to think.}\n下文：[Dice-AI] 'There are other things on the street at night. Things the Guard are afraid of.'<br><br>"
   },
   {
@@ -27113,78 +27113,78 @@
   {
     "key": "girl_dice_player_first_bid.top.1.option",
     "original": "player default",
-    "translation": "",
-    "stage": 0,
+    "translation": "player default",
+    "stage": 3,
     "context": "例句：【player default】\n完整句子：[Option] player default\n上文：{You roll out your dice, and consider your opening bid.}\n下文：You {take a moment to consider your first bid|make your bid quickly}. [lets_begin] <br><br>"
   },
   {
     "key": "girl_dice_player_first_bid.top.2.option",
     "original": "player can't play",
-    "translation": "",
-    "stage": 0,
+    "translation": "player can't play",
+    "stage": 3,
     "context": "例句：【player can't play】\n完整句子：[Option] player can't play\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I don't know how to play this game,' you say."
   },
   {
     "key": "girl_dice_player_first_bid.top.3.option",
     "original": "player you'r good",
-    "translation": "",
-    "stage": 0,
+    "translation": "player you'r good",
+    "stage": 3,
     "context": "例句：【player you'r good】\n完整句子：[Option] player you'r good\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'You're good at this game, then?'<br><br>"
   },
   {
     "key": "girl_dice_player_first_bid.top.4.option",
     "original": "player find shrine",
-    "translation": "",
-    "stage": 0,
+    "translation": "player find shrine",
+    "stage": 3,
     "context": "例句：【player find shrine】\n完整句子：[Option] player find shrine\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I'm looking for a {priest|shrine},' you say. 'I heard there's one nearby.'"
   },
   {
     "key": "girl_dice_player_first_bid.top.5.option",
     "original": "player do you live here?",
-    "translation": "",
-    "stage": 0,
+    "translation": "player do you live here?",
+    "stage": 3,
     "context": "例句：【player do you live here?】\n完整句子：[Option] player do you live here?\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'You're a citizen of Kharé, are you?' you ask."
   },
   {
     "key": "girl_dice_player_first_bid.top.6.option",
     "original": "player - north gate",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - north gate",
+    "stage": 3,
     "context": "例句：【player - north gate】\n完整句子：[Option] player - north gate\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I'm looking for the North Gate.'"
   },
   {
     "key": "girl_dice_player_first_bid.top.7.option",
     "original": "player- nobles",
-    "translation": "",
-    "stage": 0,
+    "translation": "player- nobles",
+    "stage": 3,
     "context": "例句：【player- nobles】\n完整句子：[Option] player- nobles\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I need to find the Nobles of the Cityport.'"
   },
   {
     "key": "girl_dice_player_first_bid.top.8.option",
     "original": "player - lorag",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - lorag",
+    "stage": 3,
     "context": "例句：【player - lorag】\n完整句子：[Option] player - lorag\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I really want to hear about your friend Lorag,' you continue."
   },
   {
     "key": "girl_dice_player_first_bid.top.9.option",
     "original": "player - met lorag",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - met lorag",
+    "stage": 3,
     "context": "例句：【player - met lorag】\n完整句子：[Option] player - met lorag\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I've met Lorag,' you tell her."
   },
   {
     "key": "girl_dice_player_first_bid.top.10.option",
     "original": "player portal",
-    "translation": "",
-    "stage": 0,
+    "translation": "player portal",
+    "stage": 3,
     "context": "例句：【player portal】\n完整句子：[Option] player portal\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'What can you tell me about Portal Traps?'"
   },
   {
     "key": "girl_dice_player_first_bid.top.11.option",
     "original": "portal recog",
-    "translation": "",
-    "stage": 0,
+    "translation": "portal recog",
+    "stage": 3,
     "context": "例句：【portal recog】\n完整句子：[Option] portal recog\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I will be visiting Upper Kharé. How do I avoid these Portal Traps?'"
   },
   {
@@ -27218,8 +27218,8 @@
   {
     "key": "girl_p_portal.__default_paragraph_4.2.option",
     "original": "trap",
-    "translation": "",
-    "stage": 0,
+    "translation": "trap",
+    "stage": 3,
     "context": "例句：【trap】\n完整句子：[Option] trap\n上文：'Why were they moved?'\n下文：She shrugs. 'I suppose the Nobles are more afraid of the Red-Eyes than of anyone else.'"
   },
   {
@@ -28142,29 +28142,29 @@
   {
     "key": "vlada_monk_dice_vlada_monk_first_bid.top.1.option",
     "original": "slang",
-    "translation": "",
-    "stage": 0,
+    "translation": "slang",
+    "stage": 3,
     "context": "例句：【slang】\n完整句子：[Option] slang\n上文：{You roll your dice. The monk peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] The monk frowns for a moment, then nods. 'I sense your God is Slangg, the God of Malice. I am sorry for you.'<br><br>"
   },
   {
     "key": "vlada_monk_dice_vlada_monk_first_bid.top.2.option",
     "original": "asked candle",
-    "translation": "",
-    "stage": 0,
+    "translation": "asked candle",
+    "stage": 3,
     "context": "例句：【asked candle】\n完整句子：[Option] asked candle\n上文：{You roll your dice. The monk peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'I have asked Vlada many times to allow candles in here. It would make the ritual much better.'<br><br>"
   },
   {
     "key": "vlada_monk_dice_vlada_monk_first_bid.top.3.option",
     "original": "throff",
-    "translation": "",
-    "stage": 0,
+    "translation": "throff",
+    "stage": 3,
     "context": "例句：【throff】\n完整句子：[Option] throff\n上文：{You roll your dice. The monk peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'A long time ago, the Baklands were well-populated. Before Kharé was built.'<br><br>"
   },
   {
     "key": "vlada_monk_dice_vlada_monk_first_bid.top.4.option",
     "original": "throff2",
-    "translation": "",
-    "stage": 0,
+    "translation": "throff2",
+    "stage": 3,
     "context": "例句：【throff2】\n完整句子：[Option] throff2\n上文：{You roll your dice. The monk peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'The people of the Baklands worshipped a strange ancient God.'<br><br>"
   },
   {
@@ -28457,36 +28457,36 @@
   {
     "key": "vlada_monk_dice_player_first_bid.top.1.option",
     "original": "player default",
-    "translation": "",
-    "stage": 0,
+    "translation": "player default",
+    "stage": 3,
     "context": "例句：【player default】\n完整句子：[Option] player default\n上文：{You roll out your dice, and consider your opening bid.}\n下文：You {take a moment to consider your first bid|make your bid quickly}. [lets_begin] <br><br>"
   },
   {
     "key": "vlada_monk_dice_player_first_bid.top.2.option",
     "original": "player - meet again",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - meet again",
+    "stage": 3,
     "context": "例句：【player - meet again】\n完整句子：[Option] player - meet again\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Greetings. We meet again.'"
   },
   {
     "key": "vlada_monk_dice_player_first_bid.top.3.option",
     "original": "player- what next",
-    "translation": "",
-    "stage": 0,
+    "translation": "player- what next",
+    "stage": 3,
     "context": "例句：【player- what next】\n完整句子：[Option] player- what next\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'What lies beyond this Hall?' you ask."
   },
   {
     "key": "vlada_monk_dice_player_first_bid.top.4.option",
     "original": "player- how come",
-    "translation": "",
-    "stage": 0,
+    "translation": "player- how come",
+    "stage": 3,
     "context": "例句：【player- how come】\n完整句子：[Option] player- how come\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'What's a monk doing, gambling for money?' you ask."
   },
   {
     "key": "vlada_monk_dice_player_first_bid.top.5.option",
     "original": "player - baklands",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - baklands",
+    "stage": 3,
     "context": "例句：【player - baklands】\n完整句子：[Option] player - baklands\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I'm leaving Kharé for the Baklands tonight, if I can.'"
   },
   {
@@ -28807,36 +28807,36 @@
   {
     "key": "vlada_innkeeper_dice_vlada_innkeeper_first_bid.top.1.option",
     "original": "been before",
-    "translation": "",
-    "stage": 0,
+    "translation": "been before",
+    "stage": 3,
     "context": "例句：【been before】\n完整句子：[Option] been before\n上文：{You roll your dice. The innkeeper peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'So have you been to Vlada before?' the innkeeper asks.<br><br>"
   },
   {
     "key": "vlada_innkeeper_dice_vlada_innkeeper_first_bid.top.2.option",
     "original": "svinn lady",
-    "translation": "",
-    "stage": 0,
+    "translation": "svinn lady",
+    "stage": 3,
     "context": "例句：【svinn lady】\n完整句子：[Option] svinn lady\n上文：{You roll your dice. The innkeeper peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'You see the Svinn lady at the booth?' the innkeeper asks.<br><br>"
   },
   {
     "key": "vlada_innkeeper_dice_vlada_innkeeper_first_bid.top.3.option",
     "original": "wolves",
-    "translation": "",
-    "stage": 0,
+    "translation": "wolves",
+    "stage": 3,
     "context": "例句：【wolves】\n完整句子：[Option] wolves\n上文：{You roll your dice. The innkeeper peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'So you been in Kharé a while?' the innkeeper asks.<br><br>"
   },
   {
     "key": "vlada_innkeeper_dice_vlada_innkeeper_first_bid.top.4.option",
     "original": "let me win",
-    "translation": "",
-    "stage": 0,
+    "translation": "let me win",
+    "stage": 3,
     "context": "例句：【let me win】\n完整句子：[Option] let me win\n上文：{You roll your dice. The innkeeper peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'Listen. You couldn't let me win, could you?'<br><br>"
   },
   {
     "key": "vlada_innkeeper_dice_vlada_innkeeper_first_bid.top.5.option",
     "original": "staying",
-    "translation": "",
-    "stage": 0,
+    "translation": "staying",
+    "stage": 3,
     "context": "例句：【staying】\n完整句子：[Option] staying\n上文：{You roll your dice. The innkeeper peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'Are you staying in Kharé for long?'<br><br>"
   },
   {
@@ -29500,50 +29500,50 @@
   {
     "key": "vlada_innkeeper_dice_player_first_bid.top.1.option",
     "original": "player default",
-    "translation": "",
-    "stage": 0,
+    "translation": "player default",
+    "stage": 3,
     "context": "例句：【player default】\n完整句子：[Option] player default\n上文：{You roll out your dice, and consider your opening bid.}\n下文：You {take a moment to consider your first bid|make your bid quickly}. [lets_begin] <br><br>"
   },
   {
     "key": "vlada_innkeeper_dice_player_first_bid.top.2.option",
     "original": "player: The svinn lady",
-    "translation": "",
-    "stage": 0,
+    "translation": "player: The svinn lady",
+    "stage": 3,
     "context": "例句：【player: The svinn lady】\n完整句子：[Option] player: The svinn lady\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'So what happened with you and your Svinn wife?'<br><br>"
   },
   {
     "key": "vlada_innkeeper_dice_player_first_bid.top.3.option",
     "original": "player : need find nobles",
-    "translation": "",
-    "stage": 0,
+    "translation": "player : need find nobles",
+    "stage": 3,
     "context": "例句：【player : need find nobles】\n完整句子：[Option] player : need find nobles\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Maybe you can help me. I need to find the Nobles of the Cityport.'"
   },
   {
     "key": "vlada_innkeeper_dice_player_first_bid.top.4.option",
     "original": "player  - wolves",
-    "translation": "",
-    "stage": 0,
+    "translation": "player  - wolves",
+    "stage": 3,
     "context": "例句：【player  - wolves】\n完整句子：[Option] player  - wolves\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Wolves? Inside the Walls?'"
   },
   {
     "key": "vlada_innkeeper_dice_player_first_bid.top.5.option",
     "original": "player - you run an inn",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - you run an inn",
+    "stage": 3,
     "context": "例句：【player - you run an inn】\n完整句子：[Option] player - you run an inn\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'So you run an inn here in Kharé?'"
   },
   {
     "key": "vlada_innkeeper_dice_player_first_bid.top.6.option",
     "original": "player - would have",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - would have",
+    "stage": 3,
     "context": "例句：【player - would have】\n完整句子：[Option] player - would have\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I would have thought running an inn was a good business here.'"
   },
   {
     "key": "vlada_innkeeper_dice_player_first_bid.top.7.option",
     "original": "player - bak",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - bak",
+    "stage": 3,
     "context": "例句：【player - bak】\n完整句子：[Option] player - bak\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I'm travelling into the Baklands.'"
   },
   {
@@ -30242,15 +30242,15 @@
   {
     "key": "vlada_girl_dice_vlada_girl_first_bid.top.1.option",
     "original": "Big break",
-    "translation": "",
-    "stage": 0,
+    "translation": "Big break",
+    "stage": 3,
     "context": "例句：【Big break】\n完整句子：[Option] Big break\n上文：{You roll your dice. The girl sneaks a look under her palm, and smiles.}\n下文：[Dice-AI] 'I hope you don't mind,' the girl says. 'I'm going to beat you as quickly as I can.'<br><br>"
   },
   {
     "key": "vlada_girl_dice_vlada_girl_first_bid.top.2.option",
     "original": "always wanted",
-    "translation": "",
-    "stage": 0,
+    "translation": "always wanted",
+    "stage": 3,
     "context": "例句：【always wanted】\n完整句子：[Option] always wanted\n上文：{You roll your dice. The girl sneaks a look under her palm, and smiles.}\n下文：[Dice-AI] 'I've always wanted to come here,' the girl says excitedly. 'This is where the best players in Kharé come to play.'<br><br>"
   },
   {
@@ -30417,22 +30417,22 @@
   {
     "key": "vlada_girl_dice_player_first_bid.top.1.option",
     "original": "player default",
-    "translation": "",
-    "stage": 0,
+    "translation": "player default",
+    "stage": 3,
     "context": "例句：【player default】\n完整句子：[Option] player default\n上文：{You roll out your dice, and consider your opening bid.}\n下文：You {take a moment to consider your first bid|make your bid quickly}. [lets_begin] <br><br>"
   },
   {
     "key": "vlada_girl_dice_player_first_bid.top.2.option",
     "original": "player - made it across river",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - made it across river",
+    "stage": 3,
     "context": "例句：【player - made it across river】\n完整句子：[Option] player - made it across river\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'So you made it across the river,' you say."
   },
   {
     "key": "vlada_girl_dice_player_first_bid.top.3.option",
     "original": "player -wha next",
-    "translation": "",
-    "stage": 0,
+    "translation": "player -wha next",
+    "stage": 3,
     "context": "例句：【player -wha next】\n完整句子：[Option] player -wha next\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Once you've made your fortune here,' you ask, 'what will you do then?'"
   },
   {
@@ -30613,43 +30613,43 @@
   {
     "key": "inn_sailor_dice_inn_sailor_first_bid.top.1.option",
     "original": "North Gate locked",
-    "translation": "",
-    "stage": 0,
+    "translation": "North Gate locked",
+    "stage": 3,
     "context": "例句：【North Gate locked】\n完整句子：[Option] North Gate locked\n上文：{You roll your dice. The sailor peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'Yoi warnted tha Goit,' he says. He indicates with his pipe. 'Ya knoi its loiked, din ya?'<br><br>"
   },
   {
     "key": "inn_sailor_dice_inn_sailor_first_bid.top.2.option",
     "original": "Nobles all gone",
-    "translation": "",
-    "stage": 0,
+    "translation": "Nobles all gone",
+    "stage": 3,
     "context": "例句：【Nobles all gone】\n完整句子：[Option] Nobles all gone\n上文：{You roll your dice. The sailor peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] He leans in close and whispers. 'S'y'arsk me, oid sa them Noibles af left toin.'<br><br>"
   },
   {
     "key": "inn_sailor_dice_inn_sailor_first_bid.top.3.option",
     "original": "Sansas is gone",
-    "translation": "",
-    "stage": 0,
+    "translation": "Sansas is gone",
+    "stage": 3,
     "context": "例句：【Sansas is gone】\n完整句子：[Option] Sansas is gone\n上文：{You roll your dice. The sailor peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] The sailor sighs thoughtfully. 'Et's tha Sansas goin roog tha's the woirry ya soi.'<br><br>"
   },
   {
     "key": "inn_sailor_dice_inn_sailor_first_bid.top.4.option",
     "original": "More about lines",
-    "translation": "",
-    "stage": 0,
+    "translation": "More about lines",
+    "stage": 3,
     "context": "例句：【More about lines】\n完整句子：[Option] More about lines\n上文：{You roll your dice. The sailor peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'Wai yoi oiskin' bat loins, anyways?'<br><br>"
   },
   {
     "key": "inn_sailor_dice_inn_sailor_first_bid.top.5.option",
     "original": "More-more",
-    "translation": "",
-    "stage": 0,
+    "translation": "More-more",
+    "stage": 3,
     "context": "例句：【More-more】\n完整句子：[Option] More-more\n上文：{You roll your dice. The sailor peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'Loisten,' the sailor says. 'He's wot I ’ard. Sais tha, thoise Noibles bin pickin’ each o' off.'<br><br>"
   },
   {
     "key": "inn_sailor_dice_inn_sailor_first_bid.top.6.option",
     "original": "Courag",
-    "translation": "",
-    "stage": 0,
+    "translation": "Courag",
+    "stage": 3,
     "context": "例句：【Courag】\n完整句子：[Option] Courag\n上文：{You roll your dice. The sailor peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'Wid all yar qoisting an' sach, ya shad try prayin',' he says. 'Lats a gad in prayin'.'<br><br>"
   },
   {
@@ -31460,71 +31460,71 @@
   {
     "key": "inn_sailor_dice_player_first_bid.top.1.option",
     "original": "player: North Gate",
-    "translation": "",
-    "stage": 0,
+    "translation": "player: North Gate",
+    "stage": 3,
     "context": "例句：【player: North Gate】\n完整句子：[Option] player: North Gate\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I need directions to the North Gate. Can you help?'"
   },
   {
     "key": "inn_sailor_dice_player_first_bid.top.2.option",
     "original": "player: The spell",
-    "translation": "",
-    "stage": 0,
+    "translation": "player: The spell",
+    "stage": 3,
     "context": "例句：【player: The spell】\n完整句子：[Option] player: The spell\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Can you tell me anything {more }about the North Gate spell?' you ask."
   },
   {
     "key": "inn_sailor_dice_player_first_bid.top.3.option",
     "original": "player: About him",
-    "translation": "",
-    "stage": 0,
+    "translation": "player: About him",
+    "stage": 3,
     "context": "例句：【player: About him】\n完整句子：[Option] player: About him\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'So do you live in Kharé?' you ask."
   },
   {
     "key": "inn_sailor_dice_player_first_bid.top.4.option",
     "original": "player: So what are you doing here?",
-    "translation": "",
-    "stage": 0,
+    "translation": "player: So what are you doing here?",
+    "stage": 3,
     "context": "例句：【player: So what are you doing here?】\n完整句子：[Option] player: So what are you doing here?\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'So what are you doing in the city?' you ask. 'Stopping over?'"
   },
   {
     "key": "inn_sailor_dice_player_first_bid.top.5.option",
     "original": "player: You mentioned Vik",
-    "translation": "",
-    "stage": 0,
+    "translation": "player: You mentioned Vik",
+    "stage": 3,
     "context": "例句：【player: You mentioned Vik】\n完整句子：[Option] player: You mentioned Vik\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'You mentioned a man named Vik,' you begin."
   },
   {
     "key": "inn_sailor_dice_player_first_bid.top.6.option",
     "original": "player portal",
-    "translation": "",
-    "stage": 0,
+    "translation": "player portal",
+    "stage": 3,
     "context": "例句：【player portal】\n完整句子：[Option] player portal\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Can you tell me anything about Portal Traps?'"
   },
   {
     "key": "inn_sailor_dice_player_first_bid.top.7.option",
     "original": "player: About Vik",
-    "translation": "",
-    "stage": 0,
+    "translation": "player: About Vik",
+    "stage": 3,
     "context": "例句：【player: About Vik】\n完整句子：[Option] player: About Vik\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'What is this Vik like?' you ask. 'He seems important around here.'"
   },
   {
     "key": "inn_sailor_dice_player_first_bid.top.8.option",
     "original": "player: Nobles",
-    "translation": "",
-    "stage": 0,
+    "translation": "player: Nobles",
+    "stage": 3,
     "context": "例句：【player: Nobles】\n完整句子：[Option] player: Nobles\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Do you know where I can find the Nobles of the City?'"
   },
   {
     "key": "inn_sailor_dice_player_first_bid.top.9.option",
     "original": "player: What kind of people are nobles?",
-    "translation": "",
-    "stage": 0,
+    "translation": "player: What kind of people are nobles?",
+    "stage": 3,
     "context": "例句：【player: What kind of people are nobles?】\n完整句子：[Option] player: What kind of people are nobles?\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'{Tell me everything you know about the Nobles.'|Is there anything else you can tell me about the Nobles?'}"
   },
   {
     "key": "inn_sailor_dice_player_first_bid.top.10.option",
     "original": "player: You mentioned Undead",
-    "translation": "",
-    "stage": 0,
+    "translation": "player: You mentioned Undead",
+    "stage": 3,
     "context": "例句：【player: You mentioned Undead】\n完整句子：[Option] player: You mentioned Undead\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'You mentioned the undead,' you say. 'What else can you tell me?'"
   },
   {
@@ -32573,22 +32573,22 @@
   {
     "key": "vlada_sailor_dice_vlada_sailor_first_bid.top.1.option",
     "original": "land lubber",
-    "translation": "",
-    "stage": 0,
+    "translation": "land lubber",
+    "stage": 3,
     "context": "例句：【land lubber】\n完整句子：[Option] land lubber\n上文：{You roll your dice. The sailor peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'Toil ya wit,' the sailor remarks. 'Droi lan' aint na goid foir ma.'<br><br>"
   },
   {
     "key": "vlada_sailor_dice_vlada_sailor_first_bid.top.2.option",
     "original": "feel sick",
-    "translation": "",
-    "stage": 0,
+    "translation": "feel sick",
+    "stage": 3,
     "context": "例句：【feel sick】\n完整句子：[Option] feel sick\n上文：{You roll your dice. The sailor peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'Ugh.' The sailor seems to be turning green. 'Bleugh.'<br><br>"
   },
   {
     "key": "vlada_sailor_dice_vlada_sailor_first_bid.top.3.option",
     "original": "been to sa",
-    "translation": "",
-    "stage": 0,
+    "translation": "been to sa",
+    "stage": 3,
     "context": "例句：【been to sa】\n完整句子：[Option] been to sa\n上文：{You roll your dice. The sailor peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'Yoi eva boint'a say?'<br><br>"
   },
   {
@@ -32853,43 +32853,43 @@
   {
     "key": "vlada_sailor_dice_player_first_bid.top.1.option",
     "original": "player default",
-    "translation": "",
-    "stage": 0,
+    "translation": "player default",
+    "stage": 3,
     "context": "例句：【player default】\n完整句子：[Option] player default\n上文：{You roll out your dice, and consider your opening bid.}\n下文：You {take a moment to consider your first bid|make your bid quickly}.  [lets_begin] <br><br>"
   },
   {
     "key": "vlada_sailor_dice_player_first_bid.top.2.option",
     "original": "player - hello again",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - hello again",
+    "stage": 3,
     "context": "例句：【player - hello again】\n完整句子：[Option] player - hello again\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Hello again,' you nod to the sailor.<br><br>"
   },
   {
     "key": "vlada_sailor_dice_player_first_bid.top.3.option",
     "original": "player - you're a sailor?",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - you're a sailor?",
+    "stage": 3,
     "context": "例句：【player - you're a sailor?】\n完整句子：[Option] player - you're a sailor?\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'So you're a sailor?'"
   },
   {
     "key": "vlada_sailor_dice_player_first_bid.top.4.option",
     "original": "player - often here",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - often here",
+    "stage": 3,
     "context": "例句：【player - often here】\n完整句子：[Option] player - often here\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Do you often come here?'"
   },
   {
     "key": "vlada_sailor_dice_player_first_bid.top.5.option",
     "original": "player-what's your boat",
-    "translation": "",
-    "stage": 0,
+    "translation": "player-what's your boat",
+    "stage": 3,
     "context": "例句：【player-what's your boat】\n完整句子：[Option] player-what's your boat\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'What's your boat called?'"
   },
   {
     "key": "vlada_sailor_dice_player_first_bid.top.6.option",
     "original": "player - nobles",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - nobles",
+    "stage": 3,
     "context": "例句：【player - nobles】\n完整句子：[Option] player - nobles\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I'm looking for the Nobles of the City.'"
   },
   {
@@ -33287,22 +33287,22 @@
   {
     "key": "vlada_old_man_dice_vlada_old_man_first_bid.top.1.option",
     "original": "you new",
-    "translation": "",
-    "stage": 0,
+    "translation": "you new",
+    "stage": 3,
     "context": "例句：【you new】\n完整句子：[Option] you new\n上文：{You roll your dice. The old man peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'You're new to the Halls of Vlada, are you?'<br><br>"
   },
   {
     "key": "vlada_old_man_dice_vlada_old_man_first_bid.top.2.option",
     "original": "fight with statue",
-    "translation": "",
-    "stage": 0,
+    "translation": "fight with statue",
+    "stage": 3,
     "context": "例句：【fight with statue】\n完整句子：[Option] fight with statue\n上文：{You roll your dice. The old man peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'I saw you outside,' the old man says. 'You're the idiot having a fight with the Statue.'<br><br>"
   },
   {
     "key": "vlada_old_man_dice_vlada_old_man_first_bid.top.3.option",
     "original": "market",
-    "translation": "",
-    "stage": 0,
+    "translation": "market",
+    "stage": 3,
     "context": "例句：【market】\n完整句子：[Option] market\n上文：{You roll your dice. The old man peers under his palm, and closes his eyes to think.}\n下文：[Dice-AI] 'I used to run a stall in the Artists' Quarter, you know,' the man says, idly.<br><br>"
   },
   {
@@ -33574,50 +33574,50 @@
   {
     "key": "vlada_old_man_dice_player_first_bid.top.1.option",
     "original": "player default",
-    "translation": "",
-    "stage": 0,
+    "translation": "player default",
+    "stage": 3,
     "context": "例句：【player default】\n完整句子：[Option] player default\n上文：{You roll out your dice, and consider your opening bid.}\n下文：You {take a moment to consider your first bid|make your bid quickly}. [lets_begin] <br><br>"
   },
   {
     "key": "vlada_old_man_dice_player_first_bid.top.2.option",
     "original": "player: You again",
-    "translation": "",
-    "stage": 0,
+    "translation": "player: You again",
+    "stage": 3,
     "context": "例句：【player: You again】\n完整句子：[Option] player: You again\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'Hello again, old man.' You smile across the table. 'They haven't locked you up again, then.'<br><br>"
   },
   {
     "key": "vlada_old_man_dice_player_first_bid.top.3.option",
     "original": "player: Why do you pretend",
-    "translation": "",
-    "stage": 0,
+    "translation": "player: Why do you pretend",
+    "stage": 3,
     "context": "例句：【player: Why do you pretend】\n完整句子：[Option] player: Why do you pretend\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'So why are you pretending you don't know me?'<br><br>"
   },
   {
     "key": "vlada_old_man_dice_player_first_bid.top.4.option",
     "original": "player - I'm looking for nobles",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - I'm looking for nobles",
+    "stage": 3,
     "context": "例句：【player - I'm looking for nobles】\n完整句子：[Option] player - I'm looking for nobles\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I'm looking for the Nobles of the city,' you tell the man. 'But they seem hard to find.'"
   },
   {
     "key": "vlada_old_man_dice_player_first_bid.top.5.option",
     "original": "player - undead",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - undead",
+    "stage": 3,
     "context": "例句：【player - undead】\n完整句子：[Option] player - undead\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I've been told I need to go into the Necropolis. What do you know of it?'"
   },
   {
     "key": "vlada_old_man_dice_player_first_bid.top.6.option",
     "original": "player - undead2",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - undead2",
+    "stage": 3,
     "context": "例句：【player - undead2】\n完整句子：[Option] player - undead2\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'If I do encounter undead creatures, is there anything I should know?'"
   },
   {
     "key": "vlada_old_man_dice_player_first_bid.top.7.option",
     "original": "player - stole",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - stole",
+    "stage": 3,
     "context": "例句：【player - stole】\n完整句子：[Option] player - stole\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'You stole something from me, when we were in prison!'"
   },
   {
@@ -34127,15 +34127,15 @@
   {
     "key": "vlada_redeye_dice_vlada_redeye_first_bid.top.1.option",
     "original": "not often here",
-    "translation": "",
-    "stage": 0,
+    "translation": "not often here",
+    "stage": 3,
     "context": "例句：【not often here】\n完整句子：[Option] not often here\n上文：{You roll your dice. The Red-Eye does not even seem to move his palm.}\n下文：[Dice-AI] 'I do not often come here,' the Red-Eye confesses.<br><br>"
   },
   {
     "key": "vlada_redeye_dice_vlada_redeye_first_bid.top.2.option",
     "original": "revolution",
-    "translation": "",
-    "stage": 0,
+    "translation": "revolution",
+    "stage": 3,
     "context": "例句：【revolution】\n完整句子：[Option] revolution\n上文：{You roll your dice. The Red-Eye does not even seem to move his palm.}\n下文：[Dice-AI] 'I have heard it said there is a revolution planned,' your opponent announces, quite calmly. 'As though things in this Cityport could ever be better.'<br><br>"
   },
   {
@@ -34330,36 +34330,36 @@
   {
     "key": "vlada_redeye_dice_player_first_bid.top.1.option",
     "original": "player default",
-    "translation": "",
-    "stage": 0,
+    "translation": "player default",
+    "stage": 3,
     "context": "例句：【player default】\n完整句子：[Option] player default\n上文：{You roll out your dice, and consider your opening bid.}\n下文：You {take a moment to consider your first bid|make your bid quickly}. [lets_begin] <br><br>"
   },
   {
     "key": "vlada_redeye_dice_player_first_bid.top.2.option",
     "original": "player - red-eye, how do you see?",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - red-eye, how do you see?",
+    "stage": 3,
     "context": "例句：【player - red-eye, how do you see?】\n完整句子：[Option] player - red-eye, how do you see?\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I've been wondering. Can you see?'"
   },
   {
     "key": "vlada_redeye_dice_player_first_bid.top.3.option",
     "original": "player  - what do you think of others?",
-    "translation": "",
-    "stage": 0,
+    "translation": "player  - what do you think of others?",
+    "stage": 3,
     "context": "例句：【player  - what do you think of others?】\n完整句子：[Option] player  - what do you think of others?\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'What do you think of the other players here?'"
   },
   {
     "key": "vlada_redeye_dice_player_first_bid.top.4.option",
     "original": "player - was locked up",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - was locked up",
+    "stage": 3,
     "context": "例句：【player - was locked up】\n完整句子：[Option] player - was locked up\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'I was locked up in a cell by some of your kind,' you tell the Red-Eye."
   },
   {
     "key": "vlada_redeye_dice_player_first_bid.top.5.option",
     "original": "player - right to lock",
-    "translation": "",
-    "stage": 0,
+    "translation": "player - right to lock",
+    "stage": 3,
     "context": "例句：【player - right to lock】\n完整句子：[Option] player - right to lock\n上文：{You roll out your dice, and consider your opening bid.}\n下文：'What gives you the right to lock people up?'"
   },
   {
@@ -34620,5 +34620,2405 @@
     "translation": "",
     "stage": 0,
     "context": "例句：【'You are an imbecile,' the Red-Eye replies. 'I will not explain myself to the likes of you.'】\n完整句子：'You are an imbecile,' the Red-Eye replies. 'I will not explain myself to the likes of you.'\n上文：1. [Dice-call] 'But can you see?'<br><br>\n2. [Dice-call] 'I'm glad you can't see through my palm,' you reply.<br><br>\n下文："
+  },
+  {
+    "key": "BB.YouCastZIP.0",
+    "original": "The ",
+    "translation": "你手指上那枚",
+    "stage": 3
+  },
+  {
+    "key": "BB.YouCastZIP.2",
+    "original": " on your finger begins to ",
+    "translation": "开始",
+    "stage": 3
+  },
+  {
+    "key": "BB.YouCastZIP.4",
+    "original": ". A moment later, the world pops from existence.",
+    "translation": "。片刻之后，整个世界骤然消失。",
+    "stage": 3
+  },
+  {
+    "key": "BB.any_of_your_pictures.0.then.0",
+    "original": " any of your pictures of the Nobles",
+    "translation": "卡雷贵族",
+    "stage": 3
+  },
+  {
+    "key": "BB.but_pray_cost.0.then.0.seq.2.0",
+    "original": " You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "BB.but_pray_cost.0.then.0.seq.2.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "BB.close_day_start_next.0.then.1.then.0.cyc.0.0",
+    "original": "The ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "BB.close_day_start_next.0.then.1.then.0.cyc.0.2",
+    "original": " in your",
+    "translation": "又",
+    "stage": 3
+  },
+  {
+    "key": "BB.close_day_start_next.0.then.1.then.6.cyc.0.1",
+    "original": " at you",
+    "translation": "着你",
+    "stage": 3
+  },
+  {
+    "key": "BB.close_day_start_next.0.then.1.then.6.cyc.1.0",
+    "original": "makes you ",
+    "translation": "让你",
+    "stage": 3
+  },
+  {
+    "key": "BB.close_day_start_next.0.then.1.then.6.cyc.2.0",
+    "original": "is ",
+    "translation": "让你感觉",
+    "stage": 3
+  },
+  {
+    "key": "BB.close_day_start_next.0.then.1.then.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "BB.compass_points_to.0.cyc.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "BB.compass_points_to.0.cyc.0.3.cyc.1.0",
+    "original": "the compass ",
+    "translation": "你的小袋，",
+    "stage": 3
+  },
+  {
+    "key": "BB.compass_points_to.0.cyc.1.1",
+    "original": " the compass, you",
+    "translation": "了指南针，准备",
+    "stage": 3
+  },
+  {
+    "key": "BB.compass_points_to.10.cyc.0.0",
+    "original": "then ",
+    "translation": "随后",
+    "stage": 3
+  },
+  {
+    "key": "BB.compass_points_to.10.cyc.1.0",
+    "original": "before ",
+    "translation": "安定了下来，",
+    "stage": 3
+  },
+  {
+    "key": "BB.compass_points_to.12.cyc.4.0",
+    "original": "in the ",
+    "translation": "指向了",
+    "stage": 3
+  },
+  {
+    "key": "BB.compass_points_to.12.cyc.4.2",
+    "original": " direction of",
+    "translation": "方位的",
+    "stage": 3
+  },
+  {
+    "key": "BB.compass_points_to.2.cyc.0.0",
+    "original": "consult ",
+    "translation": "辨认",
+    "stage": 3
+  },
+  {
+    "key": "BB.compass_points_to.2.cyc.1.1",
+    "original": " a bearing",
+    "translation": "辨认当前的方位",
+    "stage": 3
+  },
+  {
+    "key": "BB.compass_points_to.3",
+    "original": ". It ",
+    "translation": "。它",
+    "stage": 3
+  },
+  {
+    "key": "BB.compass_points_to.9",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "BB.ctomas.0.else.2",
+    "original": " soldier",
+    "translation": "士兵",
+    "stage": 3
+  },
+  {
+    "key": "BB.drop_provision.1.else.0.then.1",
+    "original": " of bread and cheese",
+    "translation": "面包和奶酪",
+    "stage": 3
+  },
+  {
+    "key": "BB.lorag_is_spirit.0.else.0.else.1",
+    "original": "You feel ",
+    "translation": "你感到你的守护灵——",
+    "stage": 3
+  },
+  {
+    "key": "BB.lorag_is_spirit.0.else.0.else.3",
+    "original": " drifting further from you than ever before, as another spirit takes its place...",
+    "translation": "——正以前所未有的速度离你远去，仿佛被抽离开来——与此同时，另一个灵魂正悄然占据了祂的位置……",
+    "stage": 3
+  },
+  {
+    "key": "BB.loseanitem.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.then.3",
+    "original": " lump of beeswax",
+    "translation": "团蜂蜡",
+    "stage": 3
+  },
+  {
+    "key": "BB.loseanitem.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.then.3",
+    "original": " Goblin teeth",
+    "translation": "颗地精牙齿",
+    "stage": 3
+  },
+  {
+    "key": "BB.loseanitem.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.then.3",
+    "original": " Sun Jewel",
+    "translation": "颗日曜石",
+    "stage": 3
+  },
+  {
+    "key": "BB.loseanitem.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.then.0",
+    "original": " your pebble",
+    "translation": "鹅卵石",
+    "stage": 3
+  },
+  {
+    "key": "BB.loseanitem.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.then.3",
+    "original": " vial of glue",
+    "translation": "瓶胶水",
+    "stage": 3
+  },
+  {
+    "key": "BB.loseanitem.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.else.0.then.3",
+    "original": " pouch of sand",
+    "translation": "袋沙",
+    "stage": 3
+  },
+  {
+    "key": "BB.person.1.else.0.else.0.else.0.else.0.else.0.else.0.else.0.then.2",
+    "original": " little girl ",
+    "translation": "小姑娘",
+    "stage": 3
+  },
+  {
+    "key": "BB.person.3.then.2",
+    "original": " ghost ",
+    "translation": "鬼魂",
+    "stage": 3
+  },
+  {
+    "key": "BB.progress_fight.2.else.5.then.1.cyc.0.0",
+    "original": "to everyone's ",
+    "translation": "令所有人",
+    "stage": 3
+  },
+  {
+    "key": "BB.progress_fight.2.else.5.then.4",
+    "original": " the Ogre ",
+    "translation": "食人魔",
+    "stage": 3
+  },
+  {
+    "key": "BB.progress_fight.2.else.5.then.7.cyc.0.0",
+    "original": "with a ",
+    "translation": "——用一记",
+    "stage": 3
+  },
+  {
+    "key": "BB.progress_fight.2.then.8.cyc.0.3",
+    "original": "!",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "BB.progress_fight.2.then.8.cyc.1.0",
+    "original": "cracking his ",
+    "translation": "砸裂了他的",
+    "stage": 3
+  },
+  {
+    "key": "BB.progress_fight.2.then.8.cyc.1.2",
+    "original": "!",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "BB.progress_fight.2.then.8.cyc.2.1",
+    "original": "!",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "BB.progress_fight.5.else.0.then.2.cyc.0.0",
+    "original": "Anvar is looking ",
+    "translation": "安瓦尔显得",
+    "stage": 3
+  },
+  {
+    "key": "BB.progress_fight.5.else.0.then.2.cyc.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "BB.progress_fight.5.else.0.then.2.cyc.1.0",
+    "original": "Anvar's ",
+    "translation": "安瓦尔",
+    "stage": 3
+  },
+  {
+    "key": "BB.progress_fight.5.else.0.then.2.cyc.2.0",
+    "original": "Anvar is ",
+    "translation": "安瓦尔",
+    "stage": 3
+  },
+  {
+    "key": "BB.progress_fight.5.then.1.then.0.else.1",
+    "original": ",",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "BB.progress_fight.5.then.1.then.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "BB.save_artefacts.18.then.12.then.2",
+    "original": " nose plugs",
+    "translation": "鼻塞",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.0.10",
+    "original": " as the ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.0.14",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.0.8",
+    "original": ", and ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.1.1",
+    "original": "The ",
+    "translation": "你选定那道",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.1.7",
+    "original": ", leaving you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.1.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.2.1",
+    "original": "Your ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.2.11",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.2.5",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.2.6.cyc.0.0",
+    "original": "at a cost of your ",
+    "translation": "白白",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.2.6.cyc.1.0",
+    "original": "and the ",
+    "translation": "随之而来的",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.2.6.cyc.1.2",
+    "original": " you ",
+    "translation": "席卷了你，",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.2.7",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.3.1",
+    "original": "The ",
+    "translation": "你施展的那道",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.3.13",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.3.7",
+    "original": ", and then ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_goes_wrong.1.cyc.3.9",
+    "original": ". As it ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_missing_something.2.then.0.cyc.0.1",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_missing_something.2.then.0.cyc.0.13",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_missing_something.2.then.0.cyc.0.7",
+    "original": ", but ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_missing_something.2.then.0.cyc.0.9",
+    "original": ", and so the ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_missing_something.2.then.0.cyc.1.1",
+    "original": "The ",
+    "translation": "你选定那道",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_missing_something.2.then.0.cyc.1.14.cyc.0.0",
+    "original": "this ",
+    "translation": "作为你",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_missing_something.2.then.0.cyc.1.14.cyc.1.0",
+    "original": "it to ",
+    "translation": "让",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_missing_something.2.then.0.cyc.1.15",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_missing_something.2.then.0.cyc.1.7",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_missing_something.2.then.0.cyc.1.9",
+    "original": " which ",
+    "translation": "能够施法的",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_missing_something.2.then.0.cyc.2.1",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_missing_something.2.then.0.cyc.2.11",
+    "original": " item.",
+    "translation": "物品。",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_missing_something.2.then.0.cyc.2.5",
+    "original": ", but it ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_missing_something.2.then.0.cyc.2.7",
+    "original": ". You are ",
+    "translation": "。看来你",
+    "stage": 3
+  },
+  {
+    "key": "BB.spell_missing_something.2.then.0.cyc.2.9",
+    "original": " a ",
+    "translation": "一件",
+    "stage": 3
+  },
+  {
+    "key": "BB.the_last_of.0.then.1",
+    "original": " of",
+    "translation": "的",
+    "stage": 3
+  },
+  {
+    "key": "BB.theetah_completes_line.1.then.0",
+    "original": "You have heard the other half of the line, however.",
+    "translation": "……但你知道，你知道那个神是谁。",
+    "stage": 3
+  },
+  {
+    "key": "BB.theetah_completes_line.1.then.2",
+    "original": "'Fourga?'",
+    "translation": "“弗尔嘉？”",
+    "stage": 3
+  },
+  {
+    "key": "BB.theetah_completes_line.1.then.4",
+    "original": "'That's it,' Theetah exclaims. 'Or was it Tenga? No, I think it was Fourga.'",
+    "translation": "“对对对，”西塔喊道。“还是说叫滕嘉？呃，不，应该就是弗尔嘉没错。”",
+    "stage": 3
+  },
+  {
+    "key": "BB.tomas.0.else.2",
+    "original": " soldier",
+    "translation": "士兵",
+    "stage": 3
+  },
+  {
+    "key": "BB.water_wreck_things.0.then.1.then.0",
+    "original": ", including your ",
+    "translation": "，其中就有",
+    "stage": 3
+  },
+  {
+    "key": "BB.water_wreck_things.0.then.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "BB.wont_gate.0.then.0",
+    "original": "'You won't find him at the Gate",
+    "translation": "“你在城门这儿",
+    "stage": 3
+  },
+  {
+    "key": "BB.wont_gate.0.then.2",
+    "original": ".'",
+    "translation": "找不到他的。”",
+    "stage": 3
+  },
+  {
+    "key": "about_portal_traps.circle.0",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "about_portal_traps.circle.2",
+    "original": ",' you tell him. 'I'll see where this leads.'",
+    "translation": "，”你对他说，“我倒要看看这通向哪里。”",
+    "stage": 3
+  },
+  {
+    "key": "about_portal_traps.circle.4",
+    "original": "Flanker reaches out to stop you, but he is not quick enough. ",
+    "translation": "弗伦柯伸手想拦住你，但已经来不及了。",
+    "stage": 3
+  },
+  {
+    "key": "about_portal_traps.looklike.0",
+    "original": "'How can you avoid them if they look like anything?' you ask, ",
+    "translation": "“如果它们能伪装成任何东西，那要怎么避开呢？”你",
+    "stage": 3
+  },
+  {
+    "key": "about_portal_traps.looklike.2",
+    "original": ".",
+    "translation": "问道。",
+    "stage": 3
+  },
+  {
+    "key": "about_portal_traps.looklike.4",
+    "original": "Flanker nods. 'Intelligence must be used. The traps have one flaw in their design: they require perfect symmetry to maintain their illusion. This means that, whatever form they have taken, they will always appear to be a perfect circle. Just like this.'",
+    "translation": "弗伦柯点点头。“得动动脑子。这些陷阱在设计上有个缺陷：它们需要完美的对称性来维持其幻象。这意味着无论它们呈现出何种形态，最终看起来都会是一个完美的圆形——就像这个一样。”",
+    "stage": 3
+  },
+  {
+    "key": "about_portal_traps.looklike.6",
+    "original": "With a cautious toe, he indicates the chalk ring.",
+    "translation": "他用脚尖小心翼翼地指了指那个粉笔圈。",
+    "stage": 3
+  },
+  {
+    "key": "about_to_be_sacrificed.prayaid.1",
+    "original": "You mutter a quick but fervent prayer to ",
+    "translation": "你低声急促地向",
+    "stage": 3
+  },
+  {
+    "key": "about_to_be_sacrificed.prayaid.3",
+    "original": ", and hope you can be heard, even down here in the darkness. ",
+    "translation": "祈祷，只盼在这幽暗之中仍能被祂听见。",
+    "stage": 3
+  },
+  {
+    "key": "about_to_be_sacrificed.prayaid.5",
+    "original": " But the Goblins do not stop. One approaches with a curved, cruel sword...",
+    "translation": "然而，地精们并未停歇。其中一只手握弯曲而残忍的利刃，正步步朝你逼近……",
+    "stage": 3
+  },
+  {
+    "key": "beer_tent.buymug.4",
+    "original": "Paying a Gold Piece, you buy a frothing mug of beer. ",
+    "translation": "付了一枚金币后，你买到一杯泡沫翻腾的啤酒。",
+    "stage": 3
+  },
+  {
+    "key": "beer_tent.fourmug.3",
+    "original": "'I'll buy four,' you say. The half-Goblin woman ",
+    "translation": "“我要买四杯，”你说道。半地精女子",
+    "stage": 3
+  },
+  {
+    "key": "beer_tent.fourmug.5",
+    "original": " and raises a cry as you pay ",
+    "translation": "，在你付了",
+    "stage": 3
+  },
+  {
+    "key": "beer_tent.fourmug.7",
+    "original": ", and she pulls the drinks.",
+    "translation": "时高声吆喝起来，同时手下利落地倒起酒。",
+    "stage": 3
+  },
+  {
+    "key": "beer_tent.whyso.3.then.0",
+    "original": " Well, ",
+    "translation": "喏，给您算",
+    "stage": 3
+  },
+  {
+    "key": "beer_tent.whyso.3.then.2",
+    "original": " to you.",
+    "translation": "枚好了。",
+    "stage": 3
+  },
+  {
+    "key": "beggar_fight.fight.2",
+    "original": " up your sleeves.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "big_dwarf_fight.fight.1",
+    "original": "You roll up your sleeves and raise your fists. 'Back off,' you growl.",
+    "translation": "你挽起袖子，举起拳头。“退后，”你咆哮道。",
+    "stage": 3
+  },
+  {
+    "key": "captured_by_goblins.prayaid.1",
+    "original": "You close your eyes and raise a fervent prayer to ",
+    "translation": "你闭上双眼，向",
+    "stage": 3
+  },
+  {
+    "key": "captured_by_goblins.prayaid.3",
+    "original": ". But will help be forthcoming? It is impossible to tell. Nothing seems to change. ",
+    "translation": "虔诚地祈祷。可祂会回应你吗？你不知道。四周静默如初，仿佛一切都未曾改变。",
+    "stage": 3
+  },
+  {
+    "key": "carpetshop.lookc.0.seq.3.4",
+    "original": " is ",
+    "translation": "比",
+    "stage": 3
+  },
+  {
+    "key": "carpetshop.lookc.0.seq.3.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "carpetshop.pray.1",
+    "original": "You raise a prayer to ",
+    "translation": "你向",
+    "stage": 3
+  },
+  {
+    "key": "carpetshop.pray.3",
+    "original": ". For a moment nothing happens, then suddenly the rug falls. One of the Gnomes who captured you must have tripped! You begin to roll, the carpet unravelling: but by the time you are back on your feet, the two creatures have scattered",
+    "translation": "祈祷。起初毫无动静，随后地毯突然坠落。准是哪个抓住你的侏儒自己绊了一跤！你顺势滚落，裹身的地毯也随之松脱开来。等你重新站稳脚跟，那两个小东西早已",
+    "stage": 3
+  },
+  {
+    "key": "carpetshop.pray.5",
+    "original": ".",
+    "translation": "四散而逃。",
+    "stage": 3
+  },
+  {
+    "key": "carpetshop.pray.7",
+    "original": "Passers-by are looking at you with some surprise. ",
+    "translation": "路人们正用略带惊讶的目光注视着你。",
+    "stage": 3
+  },
+  {
+    "key": "clown_tent.__default_paragraph_7.1",
+    "original": "You hand over ",
+    "translation": "你递过",
+    "stage": 3
+  },
+  {
+    "key": "clown_tent.__default_paragraph_7.3",
+    "original": ", and the Elvin woman steps aside, and gestures inside the low tent.",
+    "translation": "枚金币，埃文灵女子便让到一旁，朝低矮的帐篷内部做了个手势。",
+    "stage": 3
+  },
+  {
+    "key": "covered_market.tomid1.2.seq.1.2",
+    "original": " from the Firemaster's ",
+    "translation": "从控火师的",
+    "stage": 3
+  },
+  {
+    "key": "covered_market.tomid1.2.seq.1.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "covered_market.tomid2.2.cyc.0.0",
+    "original": "move ",
+    "translation": "一路前进",
+    "stage": 3
+  },
+  {
+    "key": "covered_market.tomid2.4.seq.1.0",
+    "original": "to the ",
+    "translation": "，来到市场的",
+    "stage": 3
+  },
+  {
+    "key": "creature_fight.giveback.0",
+    "original": "You hand back his four Gold Pieces. ",
+    "translation": "你把他给你的四枚金币还了回去。",
+    "stage": 3
+  },
+  {
+    "key": "deep_in_sewer.below.0",
+    "original": "On a hunch you look down in the filth at the bottom of the grille. Perhaps the creature was handing something through... ",
+    "translation": "你凭直觉低头看向格栅底部的污垢。或许那家伙当时正试图递出什么东西……",
+    "stage": 3
+  },
+  {
+    "key": "dwarf_shop_directions.sch.0",
+    "original": "'I'm looking for a scholar,' you tell him. ",
+    "translation": "“我在找一位学者。”你告诉他。",
+    "stage": 3
+  },
+  {
+    "key": "dwarf_shop_hub.buyr.2",
+    "original": "You hand over ",
+    "translation": "你递过",
+    "stage": 3
+  },
+  {
+    "key": "dwarf_shop_hub.buyr.4",
+    "original": " Gold Pieces, and place the rations into your bag.",
+    "translation": "枚金币，将口粮放入背包。",
+    "stage": 3
+  },
+  {
+    "key": "end_day_1_not_in_jail.sleep.1.else.0.else.0",
+    "original": "settle quickly",
+    "translation": "迅速",
+    "stage": 3
+  },
+  {
+    "key": "fair_hub.mid.3.cyc.0.1",
+    "original": " heart",
+    "translation": "中心",
+    "stage": 3
+  },
+  {
+    "key": "fair_hub.top.0",
+    "original": "You walk ",
+    "translation": "你走",
+    "stage": 3
+  },
+  {
+    "key": "fair_hub.top.2",
+    "original": " to the north end of the fairground midway. ",
+    "translation": "到集市主道的北端。",
+    "stage": 3
+  },
+  {
+    "key": "farmer_qs.fl.0",
+    "original": "'I'm looking for a man called Lorag",
+    "translation": "“我",
+    "stage": 3
+  },
+  {
+    "key": "farmer_qs.fl.2",
+    "original": ".'",
+    "translation": "在找一个叫洛拉格的人。”",
+    "stage": 3
+  },
+  {
+    "key": "farmer_qs.fl.4",
+    "original": "'Lorag?' He scratches his head, extremely carefully. ",
+    "translation": "“洛拉格？”他小心翼翼地挠了挠头。",
+    "stage": 3
+  },
+  {
+    "key": "fenced_field.prayaid.1",
+    "original": "You begin a quick and fervent prayer to ",
+    "translation": "你急促而虔诚地向",
+    "stage": 3
+  },
+  {
+    "key": "fenced_field.prayaid.3",
+    "original": " and after a moment, you feel the grip on your arms and legs loosening. You waste no time, and hurry away up the fence like a spider, dropping back down gratefully onto the path.",
+    "translation": "祷告。片刻之后，你感觉手脚上的束缚松开了。你毫不迟疑，像蜘蛛般迅速攀上围栏，然后一阵劫后余生般地跳回到了小路上。",
+    "stage": 3
+  },
+  {
+    "key": "fight_dwarf_in_pub.intro.2",
+    "original": "Such an insult cannot go unnoticed. You swing a heavy punch, and knock the Dwarf clean from his bench.",
+    "translation": "此等侮辱岂能置之不理。你重拳挥出，将矮人直接从长凳上击飞。",
+    "stage": 3
+  },
+  {
+    "key": "fight_dwarf_in_pub.intro.4",
+    "original": "He is up again in moments, sleeves rolled back. Around you, the crowd has scattered, making a circle for you.",
+    "translation": "他转眼便爬起身，撸起袖子。周围人群早已散开，给你们腾出了空地。",
+    "stage": 3
+  },
+  {
+    "key": "fight_dwarf_in_pub.intro.6",
+    "original": "'Come on then,' the Dwarf murmurs. 'Let's see you do that again.",
+    "translation": "“来啊，”矮人低吼道，“让我看看你还有多大能耐。”",
+    "stage": 3
+  },
+  {
+    "key": "fight_night_out.intro.0",
+    "original": "You strike off into the fields, and find a muddy dell in which to stretch out.",
+    "translation": "你迈步走进田野，找到一处泥泞的洼地，舒展身体躺下。",
+    "stage": 3
+  },
+  {
+    "key": "fight_night_out.intro.2",
+    "original": "The stars are out, forming the constellations of ",
+    "translation": "繁星闪烁，缀成",
+    "stage": 3
+  },
+  {
+    "key": "fight_night_out.intro.4",
+    "original": ", and you feel a certain peace despite the hulking shadow of the Wall.",
+    "translation": "的星座。尽管高墙阴影笼罩，你却感到一种奇特的平静。",
+    "stage": 3
+  },
+  {
+    "key": "fight_poachers.intro.2",
+    "original": "You rush forward to attack. The leader of the gang tosses his poker aside and raises his fists. The others hang back, forming a circle, and cheering on their man.",
+    "translation": "你猛冲上前发动攻击。那帮家伙的头目将拨火棍扔到一旁，举起拳头。其他人则退后围成一圈，为他们的头领呐喊助威。",
+    "stage": 3
+  },
+  {
+    "key": "fight_werewolf.bury.3",
+    "original": "By the thin moonlight you begin to dig in the mud with your sword, scraping out a hole large enough to bury the ",
+    "translation": "借着清冷的月光，你用长剑在泥地中挖掘，刨出一个足以埋葬这",
+    "stage": 3
+  },
+  {
+    "key": "fight_werewolf.bury.5",
+    "original": " woman. The work is hard but you have no choice: you cannot leave her for the crows. It is little consolation to know she was doomed long before your sword ran her through.",
+    "translation": "女子的坑穴。这活儿很费力，但你别无选择——你不能任她曝尸荒野被乌鸦啄食。你无法释怀，只能用点理由勉强安慰一下自己——也许在你的剑刺穿她之前，她的命运早已注定……",
+    "stage": 3
+  },
+  {
+    "key": "fight_werewolf.bury.7",
+    "original": "As you cover her up, you commend her soul to ",
+    "translation": "当你将泥土覆上她的身体时，你低声将她的灵魂托付给",
+    "stage": 3
+  },
+  {
+    "key": "fight_werewolf.bury.9",
+    "original": ". Then you ",
+    "translation": "。随后你",
+    "stage": 3
+  },
+  {
+    "key": "fightfather.fight.2",
+    "original": "The girl hurries up the ladder and sits on the window-ledge to watch as you slug it out with her father - ",
+    "translation": "女孩急忙爬上梯子，坐在窗台上，看着你和她父亲扭打——",
+    "stage": 3
+  },
+  {
+    "key": "fightfather.fight.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "flanker_a_default.__default_paragraph_23.0",
+    "original": "'I ",
+    "translation": "“我",
+    "stage": 3
+  },
+  {
+    "key": "flanker_a_default.__default_paragraph_23.4",
+    "original": "...'",
+    "translation": "……”",
+    "stage": 3
+  },
+  {
+    "key": "flanker_a_default.__default_paragraph_24.0.cyc.0.0",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "flanker_a_default.__default_paragraph_24.0.cyc.0.4",
+    "original": " that.'",
+    "translation": "。”",
+    "stage": 3
+  },
+  {
+    "key": "flanker_a_default.__default_paragraph_24.0.cyc.1.0",
+    "original": "He shakes his head. 'I ",
+    "translation": "他摇了摇头。“我",
+    "stage": 3
+  },
+  {
+    "key": "flanker_a_default.__default_paragraph_24.0.cyc.1.2",
+    "original": "...'",
+    "translation": "……”",
+    "stage": 3
+  },
+  {
+    "key": "flanker_a_default.__default_paragraph_25.0",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "flanker_a_default.__default_paragraph_25.1.cyc.3.0",
+    "original": "I cannot allow that",
+    "translation": "这不可能",
+    "stage": 3
+  },
+  {
+    "key": "flanker_a_default.__default_paragraph_25.1.cyc.5.1",
+    "original": " cannot protect you now",
+    "translation": "看来保护不了你了",
+    "stage": 3
+  },
+  {
+    "key": "flanker_a_default.__default_paragraph_25.1.cyc.7.0",
+    "original": "I will seal this round",
+    "translation": "我会结束这一局",
+    "stage": 3
+  },
+  {
+    "key": "flanker_a_default.__default_paragraph_25.2",
+    "original": ".'",
+    "translation": "。”",
+    "stage": 3
+  },
+  {
+    "key": "flanker_dice.__default_paragraph_5.0",
+    "original": "'I'll beat you, then, if I must,' you answer with a ",
+    "translation": "“怎么办呢，那我只好赢你了。”你",
+    "stage": 3
+  },
+  {
+    "key": "flanker_dice.__default_paragraph_5.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "flanker_explains_portal_traps.__default_paragraph_5.0.then.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "flanker_explains_portal_traps.__default_paragraph_5.0.then.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "flanker_explains_portal_traps.__default_paragraph_5.1",
+    "original": "'What is a Portal Trap?' you ",
+    "translation": "“传送陷阱是什么？”你",
+    "stage": 3
+  },
+  {
+    "key": "flanker_explains_portal_traps.__default_paragraph_5.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "flanker_explains_portal_traps.__default_paragraph_5.5",
+    "original": "'The Portal Traps of Kharé were built to protect citizens in one area of Kharé from the citizens in other areas. Each region - Dwarf-town, Svinn-ville, the rest, were given one Trap to place as they saw fit, and to move whenever they chose. Then if anyone from a neighbouring town attacked, they could not tell what was a trap and what wasn't.'",
+    "translation": "“卡雷的传送陷阱是为了保护城中某个区域的居民免受其他区域居民侵害而建造的。每个区域——矮人镇、斯温区，还有其他地方——都分得了一个陷阱，可以自行决定放置地点，并随时移动。这样一来，如果有邻近社区的人来犯，他们就无法分辨哪里是陷阱，哪里不是了。”",
+    "stage": 3
+  },
+  {
+    "key": "flanker_resolve.__default_paragraph_3.0",
+    "original": "'Let's go.'",
+    "translation": "“我们走吧。”",
+    "stage": 3
+  },
+  {
+    "key": "flanker_resolve.__default_paragraph_3.2",
+    "original": "'Excellent.' Flanker beams, ",
+    "translation": "“太棒了。”弗伦柯露出了灿烂的笑容，",
+    "stage": 3
+  },
+  {
+    "key": "flanker_resolve.__default_paragraph_3.4",
+    "original": ", then gestures to ",
+    "translation": "，随后朝",
+    "stage": 3
+  },
+  {
+    "key": "flanker_resolve.__default_paragraph_3.6",
+    "original": ". 'Follow me.'",
+    "translation": "指了指。“跟我来。”",
+    "stage": 3
+  },
+  {
+    "key": "flanker_resolve.going.0",
+    "original": "Flanker nods. 'Very well. You are most likely wise.",
+    "translation": "弗伦柯点了点头。“也好。你多半是明智的。",
+    "stage": 3
+  },
+  {
+    "key": "flanker_resolve.going.2",
+    "original": "' He ",
+    "translation": "”他",
+    "stage": 3
+  },
+  {
+    "key": "flanker_resolve.going.4",
+    "original": ". 'If I cannot help you further then I must be away. It does not do for me to stay in one place too long.'",
+    "translation": "。“若我帮不了你更多，那我就该走了。对我来说，在一个地方停留太久，可不是什么好事。”",
+    "stage": 3
+  },
+  {
+    "key": "further_on_fair.pickagain.0",
+    "original": "You have more luck with the next person you try:",
+    "translation": "你在下一个人身上运气更佳：",
+    "stage": 3
+  },
+  {
+    "key": "giant_spider.cantpray.0",
+    "original": "You raise a quick prayer to ",
+    "translation": "你急忙向",
+    "stage": 3
+  },
+  {
+    "key": "giant_spider.cantpray.2",
+    "original": ", but it does not hear you",
+    "translation": "祈祷，但守护灵并未回应你",
+    "stage": 3
+  },
+  {
+    "key": "giant_spider.cantpray.4",
+    "original": " You are on your own, with your skin beginning to turn red and blotchy.",
+    "translation": "你只能独自承受，皮肤已经开始发红起斑。",
+    "stage": 3
+  },
+  {
+    "key": "giant_spider.pray.1",
+    "original": "Quickly you raise a prayer to ",
+    "translation": "你迅速向",
+    "stage": 3
+  },
+  {
+    "key": "giant_spider.pray.3",
+    "original": ", your Spirit.  ",
+    "translation": "——你的守护灵——祈祷。",
+    "stage": 3
+  },
+  {
+    "key": "girlsaved.intro.3",
+    "original": "'Thank you!' she calls down from above. 'I thought you were one of Vik the Slaver's men! Here,' and she disappears into the house for a moment, finally reappearing to toss something down to you. It is not much - just an apple.",
+    "translation": "“谢谢你！”她在上面喊道，“我还以为你是奴隶贩子维克的手下呢！喏，”她消失在屋里片刻，最后重新出现，扔了个东西下来给你。东西不多——就一个苹果。",
+    "stage": 3
+  },
+  {
+    "key": "go_with_angry_dwarf.skip.1",
+    "original": ", and whether he can lead you to the Council is in doubt. You already have no idea where you are.",
+    "translation": "，他能否真的带你找到议会也令人怀疑。此刻你已完全不知自己身在何处。",
+    "stage": 3
+  },
+  {
+    "key": "go_with_angry_dwarf.top.0.seq.0.0",
+    "original": "Saxsmuth ",
+    "translation": "萨卡斯缪萨",
+    "stage": 3
+  },
+  {
+    "key": "go_with_angry_dwarf.top.0.seq.0.2",
+    "original": ". He will lead you to the Council - and perhaps ",
+    "translation": "。他将带领你前往议会——或许",
+    "stage": 3
+  },
+  {
+    "key": "go_with_angry_dwarf.top.0.seq.0.4",
+    "original": ". They may even be persuaded to open the way for you, if they learn the importance of your mission.",
+    "translation": "。若他们知晓你此行的重要性，甚至可能被说服为你开路。",
+    "stage": 3
+  },
+  {
+    "key": "go_with_angry_dwarf.tower.0",
+    "original": "'The Council Tower is ",
+    "translation": "“议会塔",
+    "stage": 3
+  },
+  {
+    "key": "go_with_angry_dwarf.tower.2",
+    "original": "I know where it is because I'm a Dwarf.'",
+    "translation": "我知道它在哪儿，因为我是矮人。”",
+    "stage": 3
+  },
+  {
+    "key": "go_with_angry_dwarf.youmean.0",
+    "original": "'Surely you mean...'",
+    "translation": "“你该不会是说……”",
+    "stage": 3
+  },
+  {
+    "key": "go_with_angry_dwarf.youmean.2",
+    "original": "The Dwarf laughs. ",
+    "translation": "矮人大笑起来。",
+    "stage": 3
+  },
+  {
+    "key": "god_easy.__default_paragraph_4.2",
+    "original": "You raise a desperate prayer to your Spirit. Will ",
+    "translation": "你绝望地向自己的守护灵祈祷。",
+    "stage": 3
+  },
+  {
+    "key": "god_easy.__default_paragraph_4.4",
+    "original": " be able to save you from Slangg?",
+    "translation": "真的能把你从斯朗格的手中救出来吗？",
+    "stage": 3
+  },
+  {
+    "key": "hearth_dead_end_hub.putin.0.seq.1.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "hearth_dead_end_hub.putin.0.seq.1.2",
+    "original": " something else ",
+    "translation": "其他",
+    "stage": 3
+  },
+  {
+    "key": "in_clown_tent.greet.0.else.0",
+    "original": "'And how are you worth ",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "in_clown_tent.greet.0.else.2",
+    "original": "?' you demand.",
+    "translation": "枚金币就看你这么个玩意儿？”你质问道。",
+    "stage": 3
+  },
+  {
+    "key": "innkeeper_game.lose.11",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "innkeeper_game.lose.13",
+    "original": ",' he says.",
+    "translation": "，”他说。",
+    "stage": 3
+  },
+  {
+    "key": "innkeeper_game.lose.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "innkeeper_game.losespec.5",
+    "original": "You hand over ",
+    "translation": "你交出了",
+    "stage": 3
+  },
+  {
+    "key": "innkeeper_game.losespec.7",
+    "original": " four Gold Pieces. The innkeeper ",
+    "translation": "四枚金币。店主",
+    "stage": 3
+  },
+  {
+    "key": "innkeeper_game.losespec.9",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "innkeeper_game.wonroomforthing.0",
+    "original": "You pick ",
+    "translation": "你从吧台的台面上再次收起",
+    "stage": 3
+  },
+  {
+    "key": "leave_art_hut.no.1.cyc.0.0",
+    "original": "That's too ",
+    "translation": "你这",
+    "stage": 3
+  },
+  {
+    "key": "leave_art_hut.seventh.2",
+    "original": "'How much for the picture of the Seventh Noble?' you ask.",
+    "translation": "“第七贵族的画像要多少钱？”",
+    "stage": 3
+  },
+  {
+    "key": "leave_art_hut.seventh.4",
+    "original": "The artist shakes his head. 'You can have that one for free. Since what happened to Theetah, no-one... I mean, please, take it, with my blessing.'",
+    "translation": "画师摇了摇头。“那幅你可以免费拿走。自从西塔出了事以后，就再也没人——我是说，拜托了，拿走吧，就当是我祝你的。”",
+    "stage": 3
+  },
+  {
+    "key": "mafia_man.final.0",
+    "original": "'Things are going to be different round here very soon, friend. Vik for First Noble.'",
+    "translation": "“很快这周围的一切都会不一样了，朋友。维克统领卡雷。”",
+    "stage": 3
+  },
+  {
+    "key": "mafia_man.final.2",
+    "original": "With that, he stalks away down the street, humming to himself.",
+    "translation": "说完，他便自顾自地哼着歌，大步沿着街道离开了。",
+    "stage": 3
+  },
+  {
+    "key": "name_beggar.__default_paragraph_16.0.cyc.0.0",
+    "original": "The beggar ",
+    "translation": "乞丐",
+    "stage": 3
+  },
+  {
+    "key": "name_beggar.__default_paragraph_16.0.cyc.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "name_beggar.__default_paragraph_16.0.cyc.1.0",
+    "original": "'No,' the beggar replies ",
+    "translation": "“不，”乞丐",
+    "stage": 3
+  },
+  {
+    "key": "name_beggar.__default_paragraph_16.0.cyc.1.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "name_beggar.__default_paragraph_16.0.cyc.2.0",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "name_beggar.__default_paragraph_16.0.cyc.2.2",
+    "original": ",' the beggar replies.",
+    "translation": "，”回答道",
+    "stage": 3
+  },
+  {
+    "key": "name_beggar.l.0",
+    "original": "'You are Lorag!'",
+    "translation": "“你是洛拉格！”",
+    "stage": 3
+  },
+  {
+    "key": "name_beggar.l.2",
+    "original": "'Lorag! Ha!' The beggar laughs. 'Lorag is a scholar, one of the Nobles of Kharé. Me, I'm just a nobody. A rag in the wind.'",
+    "translation": "“洛拉格！哈！”乞丐大笑起来，“洛拉格是个学者，卡雷的贵族之一。而我只是个无名小卒。风中飘零的破布罢了。”",
+    "stage": 3
+  },
+  {
+    "key": "old_man_play_dice.lose.6.then.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "old_man_play_dice.lose.6.then.4",
+    "original": " Gold Pieces.",
+    "translation": "两枚金币",
+    "stage": 3
+  },
+  {
+    "key": "old_man_play_dice.wager.0.seq.1.1",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "old_man_play_dice.wager.0.seq.1.3",
+    "original": "?' he asks.",
+    "translation": "？”他问。",
+    "stage": 3
+  },
+  {
+    "key": "outside_council.house.2",
+    "original": " has gone is just that, surely. The windows are thick bottle-glass, and the door is tarred wood, studded with rivets and painted black. The roof, only a single storey up, is overgrown with weeds. Other identical dwellings stand either side.",
+    "translation": "进入的屋子确实就是栋普通住宅。窗户是厚实的瓶底玻璃，门则是焦油浸渍的木板，钉满铆钉并漆成黑色。仅有一层高的屋顶上杂草丛生。两侧分列着形制相同的屋舍。",
+    "stage": 3
+  },
+  {
+    "key": "outside_council.inside.0",
+    "original": "Ignoring ",
+    "translation": "你无视",
+    "stage": 3
+  },
+  {
+    "key": "outside_council.inside.2",
+    "original": " instructions you try the door. It is unlocked.",
+    "translation": "的指示，试着推门。门没锁。",
+    "stage": 3
+  },
+  {
+    "key": "outside_council.top.0.seq.1.0",
+    "original": "Still nothing. The building in front of you does not seem like any council chamber",
+    "translation": "依旧毫无动静。眼前的建筑怎么看都不像议会厅",
+    "stage": 3
+  },
+  {
+    "key": "outside_council.top.0.seq.1.2",
+    "original": ". Perhaps this a trap?",
+    "translation": "。这会不会是个陷阱？",
+    "stage": 3
+  },
+  {
+    "key": "outside_council.wait.1.seq.0.0",
+    "original": "You wait. ",
+    "translation": "你等待着。",
+    "stage": 3
+  },
+  {
+    "key": "outside_council.wait.1.seq.0.2",
+    "original": " does not reappear.",
+    "translation": "没有再现身。",
+    "stage": 3
+  },
+  {
+    "key": "outside_council.wait.1.seq.1.0.cyc.0.1",
+    "original": " pass.",
+    "translation": "过去了。",
+    "stage": 3
+  },
+  {
+    "key": "outside_council.wait.1.seq.1.0.cyc.1.0",
+    "original": "Time passes.",
+    "translation": "时间一分一秒地流逝。",
+    "stage": 3
+  },
+  {
+    "key": "par1.introspirit.1",
+    "original": "You sense your Spirit Guide ",
+    "translation": "你感觉到你的守护灵就在你身旁",
+    "stage": 3
+  },
+  {
+    "key": "par1.introspirit.3",
+    "original": " beside you. Right now, it takes the form of ",
+    "translation": "。此刻，祂化身为",
+    "stage": 3
+  },
+  {
+    "key": "par1.introspirit.5",
+    "original": ". But this will change, as <i>you</i> change.",
+    "translation": "。但祂也会改变，正如<i>你 </i>在改变。",
+    "stage": 3
+  },
+  {
+    "key": "par1.introspirit.7",
+    "original": "In the Temple they taught you that a prayer to your Spirit could heal you, and even save you from death. But the Spirits are not generous, and decline to help <i>often</i>.",
+    "translation": "神庙中他们曾教导过你，向守护灵祈祷可以治愈伤痛，甚至能从死神手中救回你。但守护灵并不慷慨，且<i>常常 </i>拒绝施以援手。",
+    "stage": 3
+  },
+  {
+    "key": "par1.introspirit.9",
+    "original": "<t>You can ask for the Spirit's aid using the Pray button.</t>",
+    "translation": "<t>你可以使用祈祷按钮寻求守护灵的帮助。</t>",
+    "stage": 3
+  },
+  {
+    "key": "par105.getpoison.2",
+    "original": "You carefully pocket the jar of poison. Who knows when that might come in useful? ",
+    "translation": "你小心地将那罐毒药收入囊中。谁知道什么时候就能派上用场呢？",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_19.0",
+    "original": "'I have been told to find a priest.'",
+    "translation": "“有人告诉我我需要找一位祭司。”",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_19.2",
+    "original": "'The only priest I know of is in the Shrine of Slangg, ",
+    "translation": "“我所知道的唯一一位祭司在斯朗格神殿，",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_19.4",
+    "original": ",' Flanker replies. '",
+    "translation": "。”弗伦柯回答道。“",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_19.6",
+    "original": "'",
+    "translation": "”",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_33.0",
+    "original": "'I will find a way.'",
+    "translation": "“我会找到办法的。”",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_33.2",
+    "original": "Flanker nods. 'I admire your resolve. You may be correct. I have heard rumours that others are looking to open the Gate. I have heard stranger rumours of an army outside the walls... but that seems most unlikely. The Baklands are a barren place.' ",
+    "translation": "弗伦柯点了点头。“我钦佩你的决心。或许你是对的。我听到传闻说其他人也在试图开启那扇门。更离奇的传言是城墙外有支军队……但这似乎极不可能。巴克兰荒野被称为荒野是有原因的。”",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_34.0",
+    "original": "'I need to know the order of the spell-lines.'",
+    "translation": "“我需要知道咒文的顺序。”",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_34.2",
+    "original": "Flanker nods. 'I am told that Sansas ",
+    "translation": "弗伦柯点点头。“我听说",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_34.4",
+    "original": " did not entrust any of his Nobles with the knowledge of their correct order. It was his final fail-safe. But that does not mean it is not known. You might appeal to one of the Gods to learn.'",
+    "translation": "桑萨斯未曾将正确的顺序告知任何一位贵族。这是他最后的保险措施。但这并不意味着无人知晓。你可以向某位神明祈求以获知答案。”",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_36.0",
+    "original": "'Which God?'",
+    "translation": "“哪位神？”",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_36.2",
+    "original": "'Slangg is not strong enough for such knowledge, I think",
+    "translation": "“斯朗格还没强大到能掌握这种知识，我想",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_36.4",
+    "original": ",' Flanker replies, somewhat carelessly. 'Otherwise, Courga would know. But his temple is by the North Gate.'",
+    "translation": "。”弗伦柯有些漫不经心地答道，“不过，库尔嘉或许知道。但他的神殿在北门附近。”",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_39.4",
+    "original": "Flanker laughs. 'Mostly, they are. But some know a little. Courga, for instance. His temple is in the North. But he is quite happy to kill false worshippers. ",
+    "translation": "弗伦柯笑了。“多数确实如此，但有些多少还是知道点什么。比如库尔嘉——他的神殿在北边。不过他可是很乐意亲手解决那些伪信者的。",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_39.6",
+    "original": "' He stands. ",
+    "translation": "”他站了起来。",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_40.0",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_40.2",
+    "original": ",' you reply.",
+    "translation": "，”你开口。",
+    "stage": 3
+  },
+  {
+    "key": "par111.__default_paragraph_40.4",
+    "original": "'Very well,' he replies. ",
+    "translation": "“行。”他回道，",
+    "stage": 3
+  },
+  {
+    "key": "par111.fbb.0",
+    "original": "'I need to find a beggar who was a Noble",
+    "translation": "“我",
+    "stage": 3
+  },
+  {
+    "key": "par111.told_that.2",
+    "original": " that they're the only ones who know the spell for the North Gate.'",
+    "translation": "说过他们是唯一知道北门咒语的人。",
+    "stage": 3
+  },
+  {
+    "key": "par111.told_that.4",
+    "original": "Flanker nods. 'Indeed, this is true. ",
+    "translation": "弗伦柯点了点头。“是这样的。",
+    "stage": 3
+  },
+  {
+    "key": "par111.told_that.6",
+    "original": ". Perhaps you might appeal to one of the Kharé's Gods.'",
+    "translation": "。或许你可以向卡雷的神祇寻求帮助。”",
+    "stage": 3
+  },
+  {
+    "key": "par129.intro.1",
+    "original": "You raise a quick, fervent prayer to ",
+    "translation": "你向",
+    "stage": 3
+  },
+  {
+    "key": "par129.intro.3",
+    "original": ". For a moment nothing happens, then gradually, a warmness floods your being. A moment later, you are violently sick! ",
+    "translation": "急促而热切地祈祷。片刻间毫无动静，随后，一股暖意逐渐充盈你的身体。紧接着，你剧烈地呕吐起来！",
+    "stage": 3
+  },
+  {
+    "key": "par129.intro.6",
+    "original": "Vangorn turns his nose up in disgust, but he doesn't sound defeated. 'I'll get you one way or the other,' he says. 'I don't mind as how.' ",
+    "translation": "万戈恩厌恶地皱起鼻子，但语气听来并未认输。“我总有法子收拾你，”他说，“我不在乎用什么手段。”",
+    "stage": 3
+  },
+  {
+    "key": "par13.pray.1",
+    "original": "You mouth a fast prayer to ",
+    "translation": "你快速向",
+    "stage": 3
+  },
+  {
+    "key": "par13.pray.3",
+    "original": ", who is presumably paying close attention, because the arrow shoots past your ear and buries itself in the far wall. ",
+    "translation": "默念祷词——这位神明显然正密切关注着——箭矢擦过你的耳畔，深深钉入了远处的墙壁。",
+    "stage": 3
+  },
+  {
+    "key": "par13.pray.6",
+    "original": "Vangorn growls and readies his sword. You charge forward. ",
+    "translation": "万戈恩低吼着拔剑迎战。你向前冲去。",
+    "stage": 3
+  },
+  {
+    "key": "par133.amarket.0",
+    "original": "It is some kind of sprawling covered market.",
+    "translation": "那似乎是一个庞大的室内市场。",
+    "stage": 3
+  },
+  {
+    "key": "par133.amarket.2",
+    "original": "Looking left and right, you see several other roads entering the building through different archways.",
+    "translation": "左右环顾，你看到还有其他几条路通过不同的拱门进入这座建筑。",
+    "stage": 3
+  },
+  {
+    "key": "par15.getout.2.then.0",
+    "original": "You murmur a thanks to ",
+    "translation": "你向",
+    "stage": 3
+  },
+  {
+    "key": "par15.getout.2.then.2",
+    "original": ". ",
+    "translation": "低声致谢。",
+    "stage": 3
+  },
+  {
+    "key": "par15.go.2",
+    "original": "You leave him unscathed. ",
+    "translation": "你并未伤他毫发。",
+    "stage": 3
+  },
+  {
+    "key": "par15.prayaid.1",
+    "original": "You close your eyes and a mutter a prayer to ",
+    "translation": "你闭上眼，向",
+    "stage": 3
+  },
+  {
+    "key": "par15.prayaid.3",
+    "original": ". Nothing happens. Sweat is beading on your brow, and you move your arm to wipe it free - and then you realise, the straps holding your right arm have come loose! ",
+    "translation": "低声祈祷。没有任何回应。你的额头已渗出细密的汗珠，你抬手想抹去汗珠——这时你意识到，束缚右臂的绑带已经松开了！",
+    "stage": 3
+  },
+  {
+    "key": "par150.result2.0",
+    "original": "The effect of the smoke is filling, as though you had eaten a good meal. ",
+    "translation": "烟雾带来了饱腹感，就像刚吃了一顿大餐。",
+    "stage": 3
+  },
+  {
+    "key": "par159.watchlight.0",
+    "original": "It is a lantern. For a while it moves forwards and backwards, then is joined by several more. Voices call to one another: they are looking for 'escapers', but escaping from what you cannot tell.",
+    "translation": "那是一盏提灯。它来回移动了一阵，随后又出现了好几盏同样的灯光。人声相互呼喊着：他们在寻找“逃脱者”，但从何处逃脱你无从知晓。",
+    "stage": 3
+  },
+  {
+    "key": "par159.watchlight.2",
+    "original": "As dawn breaks one calls, 'Vik will be pleased. A clear night tonight.'",
+    "translation": "破晓时分，一人喊道：“维克会满意的。今晚很太平。”",
+    "stage": 3
+  },
+  {
+    "key": "par178.__default_paragraph_6.0",
+    "original": "'Fish.'",
+    "translation": "“鱼。”",
+    "stage": 3
+  },
+  {
+    "key": "par18.look.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "par187.intro.3.else.0",
+    "original": "These heathens. You murmur a word of apology to ",
+    "translation": "这些异教徒。你向",
+    "stage": 3
+  },
+  {
+    "key": "par187.intro.3.else.2",
+    "original": ".",
+    "translation": "低声致歉。",
+    "stage": 3
+  },
+  {
+    "key": "par190.onward.1",
+    "original": "You hand over ",
+    "translation": "你递上",
+    "stage": 3
+  },
+  {
+    "key": "par190.onward.3",
+    "original": " and the book-keeper makes a mark on his hat for the bet.",
+    "translation": "枚金币，庄家便在帽子上为这笔赌注做了个记号。",
+    "stage": 3
+  },
+  {
+    "key": "par191.pray.1",
+    "original": "You stop, close your eyes, and lift a prayer to ",
+    "translation": "你停下脚步，闭上双眼，向",
+    "stage": 3
+  },
+  {
+    "key": "par191.pray.3",
+    "original": ", and feel much refreshed for it.",
+    "translation": "默默祈祷，总算感觉精神好了一些。",
+    "stage": 3
+  },
+  {
+    "key": "par21.checkpack.2.else.2",
+    "original": " It's hard to be sure exactly, but searching through, ",
+    "translation": "虽然很难断言，但在翻找一番后，",
+    "stage": 3
+  },
+  {
+    "key": "par21.checkpack.2.else.4",
+    "original": " seems to have gone missing!",
+    "translation": "似乎不见了！",
+    "stage": 3
+  },
+  {
+    "key": "par21.trust.2.then.2",
+    "original": " (Although, should you find that later, checking your pack, something is mysteriously missing... then you will know where it went.)",
+    "translation": "（虽说如此，不过要是你日后查包发现真有什么东西莫名其妙消失了……那你就知道是谁干的了。）",
+    "stage": 3
+  },
+  {
+    "key": "par215.leftwall.5",
+    "original": " near the left wall and come across a small box, containing three Gold Pieces, which you take.",
+    "translation": "靠左的墙壁，不一会儿就发现了一个小盒子，里面有三枚金币，你将其收入囊中。",
+    "stage": 3
+  },
+  {
+    "key": "par215.rightwall.7.then.0",
+    "original": ", so you now have ",
+    "translation": "，现在你有",
+    "stage": 3
+  },
+  {
+    "key": "par215.rightwall.7.then.2",
+    "original": " lots of the potion",
+    "translation": "瓶药剂了",
+    "stage": 3
+  },
+  {
+    "key": "par215.undertable.4",
+    "original": " under the worktable, but there is nothing but dust and wood-ticks there.",
+    "translation": "工作台下方，但那里除了灰尘和木虱之外空无一物。",
+    "stage": 3
+  },
+  {
+    "key": "par227.pray.1",
+    "original": "You close your eyes and raise a prayer to ",
+    "translation": "你闭上双眼，向",
+    "stage": 3
+  },
+  {
+    "key": "par227.pray.3",
+    "original": ". You feel a great peace descend over you. Your arm moves of its own accord and when you open your eyes, you find the blade has lifted up. You are saved! ",
+    "translation": "献上祈祷。一股巨大的平静感笼罩了你。你的手臂不由自主地移动——当你睁开眼时，发现铡刀已高高升起。你得救了！",
+    "stage": 3
+  },
+  {
+    "key": "par229.0",
+    "original": "The man accepts your sword and places it on a table by the door. ",
+    "translation": "那人接过你的剑，放在门边的桌子上。",
+    "stage": 3
+  },
+  {
+    "key": "par229.2",
+    "original": " 'Come in, then,' he says, putting out his hand. 'My name is Lorag the Elder and I am a scholar and a sage.'",
+    "translation": "“那就请进吧，”他说着伸出手来。“我是长者洛拉格，是位学者，也是贤者。”",
+    "stage": 3
+  },
+  {
+    "key": "par23.ignore.0",
+    "original": "You ignore them; they must have better things to do than harass strangers. ",
+    "translation": "你没理会他们；他们肯定有正事要办，犯不着来找陌生人的麻烦。",
+    "stage": 3
+  },
+  {
+    "key": "par234.shout.3.cyc.0.1",
+    "original": " to",
+    "translation": "，冲着",
+    "stage": 3
+  },
+  {
+    "key": "par234.wait.0.cyc.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "par234.wait.0.cyc.0.2",
+    "original": " and watch.",
+    "translation": "观看。",
+    "stage": 3
+  },
+  {
+    "key": "par234_KID.intro.8",
+    "original": "You ready the spell. But what illusion will you cast?",
+    "translation": "你准备好了法术。但你要制造哪种幻象呢？",
+    "stage": 3
+  },
+  {
+    "key": "par234_SAP.intro.3",
+    "original": "You ready the spell.",
+    "translation": "你准备好了这个法术。",
+    "stage": 3
+  },
+  {
+    "key": "par262.result.0.then.3",
+    "original": " Clawed hands reach deep into your pack. You've definitely been robbed. But what have they taken?",
+    "translation": "利爪般的小手已经完全没进了你的背包——你肯定被偷了。可他们到底拿走了什么？",
+    "stage": 3
+  },
+  {
+    "key": "par274.__default_paragraph_6.3.else.0",
+    "original": " Here it is. ",
+    "translation": "就是这个。",
+    "stage": 3
+  },
+  {
+    "key": "par274.__default_paragraph_6.3.else.2",
+    "original": ".'",
+    "translation": "。”",
+    "stage": 3
+  },
+  {
+    "key": "par293.__default_paragraph_20.0",
+    "original": "'I need no help,' you reply. ",
+    "translation": "“我用不着帮忙，”你回答道。",
+    "stage": 3
+  },
+  {
+    "key": "par294.map.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "par294.map.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "par449.go.2",
+    "original": "You wait a moment longer, and soon the Chainmaker is gone. The enchantment fades and the ground turns back to solid stone. The chains shimmer with the echo of his screams for a few moments longer, but soon even they fall still.",
+    "translation": "你又等待了片刻，链匠很快便彻底消失。法术效果逐渐消退，地面恢复为坚硬的石板。链条还随着他最后的嘶声呼救震颤了片刻，但很快也归于沉寂。",
+    "stage": 3
+  },
+  {
+    "key": "par55.attacked.0",
+    "original": "Hands as sharp as razors lash out for your neck; cutting a savage gash. ",
+    "translation": "锋利如剃刀的手臂猛然向你的喉咙劈来，在你颈侧划开一道凶狠的伤口。",
+    "stage": 3
+  },
+  {
+    "key": "par55.attacked.6",
+    "original": " It will be on you again in seconds...",
+    "translation": "再过几秒，将会有新一轮的袭击……",
+    "stage": 3
+  },
+  {
+    "key": "par69.pray.2",
+    "original": "You raise a prayer for aid, and feel the presence of ",
+    "translation": "你低声祈求援助，随即感到",
+    "stage": 3
+  },
+  {
+    "key": "par69.pray.4",
+    "original": ", helping you to climb, and filling your limbs with strength. You continue to the surface, and reach the top, feeling stronger rather than weaker! ",
+    "translation": "的存在在你身旁回应，为你的四肢注入了力量。你继续向上，在一番努力后终于攀出了地面。抵达井口时，你非但没有虚脱，反而比先前更加精神振奋。",
+    "stage": 3
+  },
+  {
+    "key": "par82.fight.2",
+    "original": "You ready your fists.",
+    "translation": "你握紧双拳。",
+    "stage": 3
+  },
+  {
+    "key": "par90.shove.0",
+    "original": "You give the door a quick shove and something - a jar of some liquid - drops from the doorframe and smashes on the floor. 'There it is!' exclaims the voice. 'Oh, well.'",
+    "translation": "你猛地推开门，只听见啪嗒一声，有什么东西从门框上掉了下来，一只装着液体的罐子碎在了地上。“我就知道！”那声音叹道，“唉，算了。”",
+    "stage": 3
+  },
+  {
+    "key": "play_beggar_dice.lose.2.seq.1.0",
+    "original": "The girl ",
+    "translation": "女孩",
+    "stage": 3
+  },
+  {
+    "key": "play_beggar_dice.lose.2.seq.1.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "play_beggar_dice.stake.0.seq.1.0.cyc.1.0",
+    "original": "'Ante up!' she exclaims",
+    "translation": "“下注吧！”她喊道",
+    "stage": 3
+  },
+  {
+    "key": "play_beggar_dice.stake.0.seq.1.0.cyc.1.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "play_dice_with_monk.dec.0",
+    "original": "You shake your head, ",
+    "translation": "你摇了摇头，",
+    "stage": 3
+  },
+  {
+    "key": "play_dice_with_monk.dec.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "play_dice_with_monk.dec.4",
+    "original": "'Then I thank you for the game,' the monk replies. He presses a small pile of ",
+    "translation": "“那我就感谢你与我一起的游戏。”僧侣回答道。他轻轻推过一小堆",
+    "stage": 3
+  },
+  {
+    "key": "play_dice_with_monk.dec.6",
+    "original": " gambling chips into your hand. 'A gift from Effe, because, quite honestly, I think you need practice. Good luck in your journey.' ",
+    "translation": "赌筹的筹码塞进你的手里。“收下吧，艾菲赠予的礼物，实话说，人永远需要向上学习。祝你旅途顺利。”",
+    "stage": 3
+  },
+  {
+    "key": "play_innkeeper_dice.__default_paragraph_19.0",
+    "original": "'I bet this,' you reply, lifting ",
+    "translation": "“我押这个，”你答道，掏出",
+    "stage": 3
+  },
+  {
+    "key": "play_innkeeper_dice.__default_paragraph_19.2",
+    "original": " and placing it on the bar top.",
+    "translation": "放在了吧台上。",
+    "stage": 3
+  },
+  {
+    "key": "play_innkeeper_dice.__default_paragraph_19.4",
+    "original": "The innkeeper lifts ",
+    "translation": "旅店老板将",
+    "stage": 3
+  },
+  {
+    "key": "play_innkeeper_dice.__default_paragraph_19.6",
+    "original": " and turns it over in his hands. 'Very well,' he says. 'If you win, you can stay here for free. Sound fair?'",
+    "translation": "拿在手里转着看了看。“行吧，”他说，“要是你赢了，就能免费住这儿。公平吧？”",
+    "stage": 3
+  },
+  {
+    "key": "play_innkeeper_dice.__default_paragraph_19.8",
+    "original": "You nod.",
+    "translation": "你点了点头。",
+    "stage": 3
+  },
+  {
+    "key": "play_innkeeper_dice.bet4.7.seq.1.0",
+    "original": "The innkeeper ",
+    "translation": "旅店老板",
+    "stage": 3
+  },
+  {
+    "key": "play_innkeeper_dice.bet7.3.cyc.0.0",
+    "original": "The innkeeper grins and rubs his hands together.",
+    "translation": "旅店老板咧嘴一笑，搓了搓手。",
+    "stage": 3
+  },
+  {
+    "key": "play_innkeeper_dice.bet7.3.cyc.1.0",
+    "original": "The innkeeper ",
+    "translation": "旅店老板",
+    "stage": 3
+  },
+  {
+    "key": "play_innkeeper_dice.bet7.3.cyc.1.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "play_innkeeper_dice.betagain.3.cyc.1.0",
+    "original": "What shall we ",
+    "translation": "我们",
+    "stage": 3
+  },
+  {
+    "key": "play_with_idol.next.0.else.0.then.1.cyc.0.0",
+    "original": "The glow behind the statue's eyes ",
+    "translation": "神像眼中的光芒",
+    "stage": 3
+  },
+  {
+    "key": "play_with_idol.next.0.else.0.then.1.cyc.2.0",
+    "original": "The statue's eyes ",
+    "translation": "神像的眼睛",
+    "stage": 3
+  },
+  {
+    "key": "prologue.type.0",
+    "original": "To survive, you used your blade ",
+    "translation": "为了生存，你",
+    "stage": 3
+  },
+  {
+    "key": "prologue.type.5",
+    "original": "Your Spirit Guide changed as you changed, becoming ",
+    "translation": "你的守护灵随着你的改变而改变，变成了",
+    "stage": 3
+  },
+  {
+    "key": "prologue.type.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "scholar_sap.__default_paragraph_2.0",
+    "original": "'Tell me the gate spell,' you ",
+    "translation": "“告诉我城门的咒语，”你",
+    "stage": 3
+  },
+  {
+    "key": "scholar_sap.__default_paragraph_2.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "scholar_sap.__default_paragraph_2.5",
+    "original": "'Oh, why not? What does it matter? The spell line is ",
+    "translation": "“哦，有何不可？这有什么关系？咒文是",
+    "stage": 3
+  },
+  {
+    "key": "scholar_sap.__default_paragraph_2.7",
+    "original": ". For the good it will do you.'",
+    "translation": "。反正对你也没什么好处。”",
+    "stage": 3
+  },
+  {
+    "key": "scholar_sap.__default_paragraph_5.0",
+    "original": "'Tell me the Gate spell or you'll lose it.'",
+    "translation": "“告诉我城门的咒语，否则它就保不住了。”",
+    "stage": 3
+  },
+  {
+    "key": "scholar_sap.__default_paragraph_5.2",
+    "original": "'Oh, why not? What does it matter? The spell line is ",
+    "translation": "“哦，有何不可？这有什么关系？咒文是",
+    "stage": 3
+  },
+  {
+    "key": "scholar_sap.__default_paragraph_5.4",
+    "original": ". For the good it will do you.'",
+    "translation": "。反正对你也没什么好处。”",
+    "stage": 3
+  },
+  {
+    "key": "scholar_tel.6.then.0",
+    "original": "But then you catch something else - ",
+    "translation": "但随后你捕捉到了别的东西——",
+    "stage": 3
+  },
+  {
+    "key": "scholar_tel.6.then.2",
+    "original": ". It must be the spell-line!",
+    "translation": "。这一定是那道咒文！",
+    "stage": 3
+  },
+  {
+    "key": "ship_hub.meetbeggar.0",
+    "original": "Someone taps you on the shoulder and you look round, to see an old man. It takes a moment to place him - it is ",
+    "translation": "有人拍了拍你的肩膀，你回头一看，是一位老人。你愣了一下才认出他——是",
+    "stage": 3
+  },
+  {
+    "key": "ship_hub.meetbeggar.2",
+    "original": "the old soldier you met outside the city walls.",
+    "translation": "你在城墙外遇到的那位老兵。",
+    "stage": 3
+  },
+  {
+    "key": "ship_hub.meetbeggar.4",
+    "original": "'From bad to worse, eh?' he remarks. 'I think being trapped outside the city was better than being trapped in here.'",
+    "translation": "“真是越来越糟了，是吧？”他说道，“我看被困在城外头，也比被困在这鬼地方强。”",
+    "stage": 3
+  },
+  {
+    "key": "ship_hub.tomaswhat.1",
+    "original": "'What?' you ask, ",
+    "translation": "“什么？”你问道，",
+    "stage": 3
+  },
+  {
+    "key": "ship_hub.tomaswhat.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "ship_hub.tomaswhat.5",
+    "original": "'Time was, worst thing Vik'd do is sell you down the river. These days, I hear he has a <i>wolf</i>.' ",
+    "translation": "要在以前，维克顶多把你卖去下游。如今嘛，我听说他养了一头<i>狼</i>。",
+    "stage": 3
+  },
+  {
+    "key": "ship_hub.top.0.seq.0.0",
+    "original": "You are at the bottom of a wooden pit, with a hatch far up in the ceiling. Other bodies are sprawled around on the floor.",
+    "translation": "你身处一个木制深坑的底部，上方极远处有一道舱口。其他人横七竖八地瘫倒在地。",
+    "stage": 3
+  },
+  {
+    "key": "ship_hub.top.0.seq.0.2",
+    "original": "You are a prisoner",
+    "translation": "你已沦为囚犯",
+    "stage": 3
+  },
+  {
+    "key": "ship_hub.top.0.seq.0.4",
+    "original": "!",
+    "translation": "！",
+    "stage": 3
+  },
+  {
+    "key": "ship_hub.top.0.seq.3.1",
+    "original": "The other prisoners around you groan and sigh. ",
+    "translation": "你身边的其他囚犯们呻吟叹息着。",
+    "stage": 3
+  },
+  {
+    "key": "ship_hub.tplan.1",
+    "original": " looks desperate. ",
+    "translation": "神情中透出绝望。",
+    "stage": 3
+  },
+  {
+    "key": "ship_hub.whereami.0",
+    "original": "The wooden walls either side creak and groan. ",
+    "translation": "两侧的木壁吱嘎作响。",
+    "stage": 3
+  },
+  {
+    "key": "ship_is_paused.raiseprayer.1",
+    "original": "You clear your mind and raise a prayer to ",
+    "translation": "你清空杂念，向",
+    "stage": 3
+  },
+  {
+    "key": "ship_is_paused.raiseprayer.3",
+    "original": ". You feel a calm sense of grace entering your body. Whatever happens, you know you will not drown. ",
+    "translation": "低声祈祷。一股平静而温和的恩泽感流入你的身体。不论接下来会发生什么，你都确信自己绝不会溺水。",
+    "stage": 3
+  },
+  {
+    "key": "sleep_in_market.nextconv.0",
+    "original": "'How many do we have?'",
+    "translation": "“我们手上有多少个？”",
+    "stage": 3
+  },
+  {
+    "key": "sleep_in_market.nextconv.2",
+    "original": "'Enough to get more,' the second answers. 'Not enough to do anything with them.'",
+    "translation": "“够再抓几个的量，”第二人答道，“但还不够拿他们派用场。”",
+    "stage": 3
+  },
+  {
+    "key": "sleep_in_market.nextconv.4",
+    "original": "'No-one's even seen Sansas for three weeks.' The first makes a coughing noise.",
+    "translation": "“桑萨斯都三周没露过面了。”第一个声音发出咳嗽般的声响。",
+    "stage": 3
+  },
+  {
+    "key": "spotted_swimming.farbank.1",
+    "original": "They have lost track of you in the murk of the river. You thank ",
+    "translation": "他们已在浑浊的河水中失去了你的踪迹。你感谢",
+    "stage": 3
+  },
+  {
+    "key": "spotted_swimming.farbank.3",
+    "original": " for your escape. ",
+    "translation": "助你脱险。",
+    "stage": 3
+  },
+  {
+    "key": "spotted_swimming.prayaid.0",
+    "original": "There is nothing else for it. Closing your eyes, you raise a desperate prayer to ",
+    "translation": "别无他法了。你闭上眼睛，绝望地向",
+    "stage": 3
+  },
+  {
+    "key": "spotted_swimming.prayaid.2",
+    "original": ". Suddenly, without warning, the tug on your leg disappears. The arrow has come loose! You have just a moment to escape. ",
+    "translation": "祈祷。突然，腿部的拉扯感毫无预兆地消失——箭矢竟自行松脱了！你仅有片刻逃生时机。",
+    "stage": 3
+  },
+  {
+    "key": "spotted_swimming.prayaid.4",
+    "original": " begin to swim quickly downstream, hoping the men will lose track of where in the river you are.",
+    "translation": "开始快速向下游游去，盼着追兵失去你在河中的踪迹。",
+    "stage": 3
+  },
+  {
+    "key": "spotted_swimming.retdocks.1",
+    "original": "You raise your head above the water to orient yourself, then head back for the southern bank of the river. Swimming carefully and slowly, you finally make your way back and pull yourself out of the water onto the cool flagstones of the empty dock-side market.",
+    "translation": "你探出水面确认方位，随后朝河流南岸折返。你谨慎而缓慢地游动着，终于抵达岸边，挣扎着爬出河水，踏上码头边空荡市场的冷硬石板路面。",
+    "stage": 3
+  },
+  {
+    "key": "spotted_swimming.retdocks.3",
+    "original": "You have ",
+    "translation": "你能逃脱多亏了",
+    "stage": 3
+  },
+  {
+    "key": "spotted_swimming.retdocks.5",
+    "original": " to thank for your escape. ",
+    "translation": "的庇护。",
+    "stage": 3
+  },
+  {
+    "key": "succeed_challenge.__default_paragraph_10.3",
+    "original": "The Priest closes his eyes and summons his God. 'I cannot tell you the spell in its entirety,' he intones. 'But Moulas, the Second Noble was a follower of Slangg, and the line he knew was ",
+    "translation": "祭司闭上双眼，开始召唤他的神祇。“我无法将咒语完整告知，”他吟诵道，“但第二贵族穆拉斯曾是斯朗格的追随者，他所知晓的那句是”",
+    "stage": 3
+  },
+  {
+    "key": "succeed_challenge.__default_paragraph_10.5",
+    "original": ".'",
+    "translation": "。”",
+    "stage": 3
+  },
+  {
+    "key": "succeed_challenge.__default_paragraph_9.7",
+    "original": "The Priest closes his eyes and summons his God. 'There is a spell, made of four lines, and you must know them all,' he declares. 'Only the First Noble of Kharé knows them all; and each of his Nobles knows one line each. But Moulas the Second Noble was a follower of Slangg, and the line he knew was ",
+    "translation": "祭司闭上双眼，开始召唤他的神祇。“你必须知晓一段由四句组成的咒语，”他郑重说道，“唯有卡雷的首席贵族掌握完整的咒文；其余每位贵族各自只知道其中一句。不过，第二贵族穆拉斯曾是斯朗格的信徒，他所掌握的那一句是",
+    "stage": 3
+  },
+  {
+    "key": "succeed_challenge.__default_paragraph_9.9",
+    "original": ".'",
+    "translation": "。”",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_beggar.__default_paragraph_15.0",
+    "original": "'Who are you?' you ask. ",
+    "translation": "“你又是谁？”你问道。",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_clawed_creature.__default_paragraph_0.0",
+    "original": "You approach the creature ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_clawed_creature.__default_paragraph_0.2",
+    "original": ". It grins, and pokes the ash inside its pipe with a long talon.",
+    "translation": "靠近那个生物。它咧嘴一笑，用长长的爪子拨了拨烟斗里的烟灰。",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_clawed_creature.__default_paragraph_0.4",
+    "original": "'I saw your eyes light up at the word,' he goads you. '",
+    "translation": "“我一提那个词儿，你眼睛都亮了，”他揶揄道。“",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_clawed_creature.__default_paragraph_0.6",
+    "original": ", but everyone's got to eat, don't they?'",
+    "translation": "，但人总得吃饭，不是吗？”",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_clawed_creature.__default_paragraph_18.0",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_clawed_creature.__default_paragraph_18.2",
+    "original": ",' you reply, shaking your head. 'Go yourself.'",
+    "translation": "，”你摇摇头回道。“你自己去吧。”",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_clawed_creature.__default_paragraph_18.4",
+    "original": "The creature rolls his tongue around his teeth. 'Not an option, sadly. Well, stranger. Be seeing you.' ",
+    "translation": "那个家伙用舌尖舔了舔牙齿。“真遗憾，我没得选。那好吧，陌生人。后会有期了。”",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_clawed_creature.__default_paragraph_2.0",
+    "original": "'Who are you?' you ask, ",
+    "translation": "“你是谁？”你",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_clawed_creature.__default_paragraph_2.2",
+    "original": ".",
+    "translation": "问道。",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_clawed_creature.__default_paragraph_2.4",
+    "original": "'They call me Cancax,' the creature replies, smoking thoughtfully. 'That's not my name, but it's what they call me.'",
+    "translation": "“他们叫我坎卡克斯，”那生物若有所思地抽着烟答道。“这不是我的名字，但他们都这么叫我。”",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_clawed_creature.__default_paragraph_6.0",
+    "original": "'You're a loon.'",
+    "translation": "“你疯了吧。”",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_clawed_creature.__default_paragraph_6.2",
+    "original": "The creature nods slowly. 'I'm offering you some work, ",
+    "translation": "那生物缓缓点头。“我是在给你活干呢，",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_clawed_creature.__default_paragraph_6.4",
+    "original": ". Take it or leave it.' ",
+    "translation": "。接就接，不接拉倒。”",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_vangorn.wanttoleave.0",
+    "original": "'I can't stop,' you reply. ",
+    "translation": "“我不能耽搁，”你回答。",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_vangorn.wanttoleave.4",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "talk_to_vangorn.wanttoleave.6",
+    "original": ",' he replies, with a grin. 'Perhaps I can help you find your way. This City is like a maze.' He grins. 'Filled with rats.'",
+    "translation": "，”他咧嘴一笑回道，“也许我能帮你找到路。这座城市就像个迷宫，”他笑着说，“到处是老鼠。”",
+    "stage": 3
+  },
+  {
+    "key": "turning_to_stone.prayaid.1",
+    "original": "You quickly mouth a prayer to ",
+    "translation": "你迅速默念着向",
+    "stage": 3
+  },
+  {
+    "key": "turning_to_stone.prayaid.3",
+    "original": ". ",
+    "translation": "祈祷。",
+    "stage": 3
+  },
+  {
+    "key": "turning_to_stone.prayaid.6",
+    "original": "Someone in the crowd points and shouts. 'Look!'",
+    "translation": "突然间，人群中有人指着你大喊：“快看！”",
+    "stage": 3
+  },
+  {
+    "key": "turning_to_stone.prayaid.8",
+    "original": "He's right - you feel the coldness in your legs receeding. And that's not all! ",
+    "translation": "他说得没错——你感觉到双腿里的寒意正在迅速退去——而且还远不止如此！",
+    "stage": 3
+  },
+  {
+    "key": "voice_better_way.okay.4",
+    "original": "'I have aligned three stars,' the ghostly man declares. 'Vik rises, tonight. The Goblins show their hand, tonight. But also, you. You are here, tonight.'",
+    "translation": "“我已将三颗星辰排入同列。”那幽影般的男子宣告道，“今夜，维克将崛起。今夜，地精将亮出他们的底牌——而今夜，你也同样如此。你在此地，你在今夜。”",
+    "stage": 3
+  },
+  {
+    "key": "werewolf_lowered_down.prayaid.1",
+    "original": "You raise a prayer to ",
+    "translation": "你向",
+    "stage": 3
+  },
+  {
+    "key": "werewolf_lowered_down.prayaid.3",
+    "original": ", but nothing seems to change. The creature inside the cage prowls forward.",
+    "translation": "祈祷，但一切似乎毫无变化。笼中的生物仍在向前踱步。",
+    "stage": 3
+  },
+  {
+    "key": "by_arch_to_barracks.draw.1.else.1",
+    "original": "But it seems they find nothing suspicious. A moment later, they release you.",
+    "translation": "但他们似乎没发现什么可疑物品。片刻之后，他们释放了你。",
+    "stage": 3
+  },
+  {
+    "key": "by_arch_to_barracks.draw.1.else.3",
+    "original": "'Stay out of the barracks,' the captain warns you. 'It isn't safe.'",
+    "translation": "“别靠近兵营，”队长警告你，“这儿不安全。”",
+    "stage": 3
+  },
+  {
+    "key": "by_arch_to_barracks.draw.1.else.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "par206.run.3.else.0",
+    "original": " But ",
+    "translation": "",
+    "stage": 0
+  },
+  {
+    "key": "par206.run.3.else.2",
+    "original": " you hear him opening the cell door, and he is out, hot on your tail...",
+    "translation": "",
+    "stage": 0
   }
 ]

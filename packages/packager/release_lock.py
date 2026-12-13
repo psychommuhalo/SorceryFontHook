@@ -22,7 +22,8 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from packages.packager.build_contracts import _sha256_file, canonical_json_bytes, safe_relative
-from packages.packager.incremental_tasks import localization_identity
+from packages.packager.incremental_tasks import LocalizationIdentity, localization_identity
+from packages.packager.release_inputs import TEMPLATE_DIRECTORY
 
 
 LOCK_SCHEMA = "sorceryfont-hook-release-lock/v1"
@@ -209,12 +210,13 @@ def verify_release_lock(lock_path: str | Path, root: str | Path) -> dict[str, An
     return lock
 
 
-def release_localization_identity(root: Path, registry_path: Path):
-    if (root / '模版句').is_dir():
+def release_localization_identity(root: Path, registry_path: Path) -> LocalizationIdentity:
+    if (root / TEMPLATE_DIRECTORY).is_dir():
         from packages.packager.validate_release_localization import validate_release_localization
-        validate_release_localization(root, registry_path)
-        # Lock both editable trees, including fallback rows currently overridden.
-        return localization_identity(root)
+
+        snapshot = validate_release_localization(root, registry_path)
+        if snapshot is not None:
+            return LocalizationIdentity(root.resolve(), snapshot.relative_paths, snapshot.canonical_sha256)
     registry = _read_json(registry_path)
     return localization_identity(root, expected_paths=tuple(registry['translation_paths']))
 

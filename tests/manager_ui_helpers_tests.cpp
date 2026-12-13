@@ -5,6 +5,8 @@
 #include "sfh/native_archive_io.h"
 #include "../tools/manager_obb_assets.h"
 #include "../tools/manager_font_builder_ui.h"
+#include "../tools/manager_ui_layout.h"
+#include "../tools/manager_glyphs.h"
 #include "../tools/manager_pack_import.h"
 #include "../tools/manager_page_curl.h"
 #include "test_framework.h"
@@ -151,6 +153,51 @@ std::string make_locale_update_zip(const std::vector<std::pair<std::string, std:
 
 namespace sfh::launcher {
 
+SFH_TEST(manager_glyphs_checks_bundled_vector_and_custom_faces) {
+    TempDir dir(L"sfh-vector-glyphs");
+    const auto config = fs::path(__FILEW__).parent_path().parent_path() / L"config";
+    const auto hook = dir.path / L"SorceryFontHook";
+    const auto vector = hook / L"mods/fonts/vector";
+    fs::create_directories(vector);
+    SFH_REQUIRE(fs::copy_file(config / L"font-profiles/Journal/LikeJianJianTi-Regular-ntgt.ttf",
+                              vector / L"bundled.ttf"));
+    SFH_REQUIRE(fs::copy_file(config / L"font-shared/FrexSansGB-Bold.ttf", vector / L"fallback.ttf"));
+    SFH_REQUIRE(fs::copy_file(config / L"font-shared/SorceryFallbackSymbols.ttf", dir.path / L"custom.ttf"));
+
+    std::string manifest = R"({"fallbacks":["file:fallback.ttf"],"profiles":{)";
+    for (const auto profile : vector_font_profiles) {
+        if (profile != vector_font_profiles.front()) manifest += ',';
+        manifest += '"';
+        manifest += profile;
+        manifest += R"(":{"source":"file:bundled.ttf"})";
+    }
+    manifest += "}}";
+    WriteBytes(vector / L"font-profiles.json", manifest);
+
+    const auto default_ini = ReadBytes(config / L"SorceryFontHook.release.ini");
+    WriteBytes(hook / L"defaults/mods/SorceryFontHook.ini", default_ini);
+    const auto bundled = DiagnoseGlyphs(dir.path, std::wstring(L"中★\n\U0001F600"));
+    SFH_REQUIRE(bundled.find(L"已读取 9 款字体，检查 3 个字符。") != bundled.npos);
+    SFH_REQUIRE(bundled.find(L"缺字 1 处，部分字体缺字 0 处，待确认 0 处。") != bundled.npos);
+    SFH_REQUIRE(bundled.find(L"U+1F600　缺字　第 2 行，第 1 列") != bundled.npos);
+
+    WriteBytes(dir.path / L"Localization/模版句/story.json",
+               R"([{"key":"intro","original":"China","translation":"中","stage":1}])");
+    WriteBytes(dir.path / L"Localization/完整句/story.json",
+               R"([{"key":"retired","original":"Old","translation":"旧","stage":1}])");
+    const auto scan = DiagnoseGlyphs(dir.path, std::nullopt);
+    SFH_REQUIRE(scan.find(L"检查 1 个字符。共 1 条有效译文。") != scan.npos);
+
+    auto player_ini = default_ini;
+    const auto binding = player_ini.find("Baskerville=", player_ini.find("[vector_fonts]"));
+    SFH_REQUIRE(binding != player_ini.npos);
+    player_ini.insert(binding + std::string_view("Baskerville=").size(), "file:custom.ttf#0");
+    WriteBytes(hook / L"mods/SorceryFontHook.ini", player_ini);
+    const auto custom = DiagnoseGlyphs(dir.path, std::wstring(L"中"));
+    SFH_REQUIRE(custom.find(L"缺字 0 处，部分字体缺字 1 处，待确认 0 处。") != custom.npos);
+    SFH_REQUIRE(custom.find(L"U+4E2D　部分字体缺字") != custom.npos);
+}
+
 SFH_TEST(manager_settings_extended_toggles_and_snippet_sync) {
     TempDir dir(L"sfh-ext-settings");
     const fs::path release_ini = fs::path(__FILEW__).parent_path().parent_path() / L"config\\SorceryFontHook.release.ini";
@@ -164,6 +211,7 @@ SFH_TEST(manager_settings_extended_toggles_and_snippet_sync) {
     SFH_REQUIRE(s.show_selector.has_value() && !*s.show_selector);
     SFH_REQUIRE(s.punctuation_cleanup.has_value() && *s.punctuation_cleanup);
     SFH_REQUIRE(s.dynamic_sentence_layout.has_value() && *s.dynamic_sentence_layout);
+    SFH_REQUIRE(s.kinsoku_mode == L"strict" && s.typography_mode == L"standard" && s.cjk_latin_spacing);
 
     // Toggle switches & verify both [general] and [punctuation] update cleanly while preserving other sections
     s.show_selector = true;
@@ -171,6 +219,11 @@ SFH_TEST(manager_settings_extended_toggles_and_snippet_sync) {
     s.dynamic_sentence_layout = false;
     s.font_scale = 1.25f;
     s.map_label_scale = 1.75f;
+    s.kinsoku_mode = L"loose";
+    s.typography_mode = L"strict";
+    s.cjk_latin_spacing = false;
+    s.body_italic_style = L"bold_italic";
+    s.language = L"original";
     SFH_REQUIRE(save_manager_settings(dir.path.wstring(), s, err));
 
     const std::string saved_ini = ReadBytes(dir.path / L"SorceryFontHook\\mods\\SorceryFontHook.ini");
@@ -179,6 +232,11 @@ SFH_TEST(manager_settings_extended_toggles_and_snippet_sync) {
     SFH_REQUIRE(saved_ini.find("dynamic_sentence_layout=off") != std::string::npos);
     SFH_REQUIRE(saved_ini.find("[punctuation]\r\nenabled=off") != std::string::npos);
     SFH_REQUIRE(saved_ini.find("[spirit_names]") != std::string::npos);
+    ManagerSettings reloaded;
+    SFH_REQUIRE(load_manager_settings(dir.path.wstring(), reloaded, err));
+    SFH_REQUIRE(reloaded.kinsoku_mode == L"loose" && reloaded.typography_mode == L"strict");
+    SFH_REQUIRE(!reloaded.cjk_latin_spacing);
+    SFH_REQUIRE(reloaded.body_italic_style == L"bold_italic" && reloaded.language == L"original");
 
     // 2-way INI snippet round-trip
     const std::string snippet = format_manager_settings_snippet(s);
@@ -189,6 +247,13 @@ SFH_TEST(manager_settings_extended_toggles_and_snippet_sync) {
     SFH_REQUIRE(parsed.show_selector == true);
     SFH_REQUIRE(parsed.punctuation_cleanup == false);
     SFH_REQUIRE(parsed.dynamic_sentence_layout == false);
+    SFH_REQUIRE(parsed.kinsoku_mode == L"loose" && parsed.typography_mode == L"strict");
+    SFH_REQUIRE(!parsed.cjk_latin_spacing);
+    SFH_REQUIRE(parsed.body_italic_style == L"bold_italic" && parsed.language == L"original");
+    SFH_REQUIRE(parse_manager_settings_snippet("[general]\ntypography_mode=off\n", parsed, err));
+    SFH_REQUIRE(parsed.typography_mode == L"off" && !parsed.cjk_latin_spacing);
+    SFH_REQUIRE(parse_manager_settings_snippet("[general]\ntypography_mode=off\ncjk_latin_spacing=on\n", parsed, err));
+    SFH_REQUIRE(parsed.typography_mode == L"off" && parsed.cjk_latin_spacing);
 
     // Invalid snippet rejected cleanly
     SFH_REQUIRE(!parse_manager_settings_snippet("[general]\nfont_scale=9.99\n", parsed, err));
@@ -200,64 +265,26 @@ SFH_TEST(manager_settings_extended_toggles_and_snippet_sync) {
     SFH_REQUIRE(std::fabs(def_s.font_scale - 1.15f) < 0.001f);
     SFH_REQUIRE(std::fabs(def_s.map_label_scale - 1.50f) < 0.001f);
     SFH_REQUIRE(def_s.show_selector == false);
+    SFH_REQUIRE(def_s.kinsoku_mode == L"strict" && def_s.typography_mode == L"standard" && def_s.cjk_latin_spacing);
 }
 
-SFH_TEST(manager_pack_import_authoritative_zip_and_directory) {
+SFH_TEST(manager_pack_import_rejects_loose_files_and_unsafe_paths) {
     TempDir dir(L"sfh-pack-import");
-    const std::string payload("new\0data", 8);
-    installer::Sha256 digest{};
-    SFH_REQUIRE(installer::sha256_bytes(std::as_bytes(std::span(payload)), digest));
-    const auto hash = installer::hex_digest(digest, true);
-    const std::string manifest = "schema\tsorcery-font-hook-obb-install/v1\r\nrelease\t1\r\n"
-        "game\tSorcery!.exe\t8\t" + hash + "\r\nzlib\tzlib1.dll\t8\t" + hash +
-        "\r\nobb\tcommon.obb\t8\t" + hash +
-        "\r\nreplace\tcommon.obb\tStory.json\tlocalization/payload/common/Story.json.raw\t8\t" + hash +
-        "\t8\t" + hash + "\traw\r\n";
     const auto resource = dir.path / L"SorceryFontHook";
-    const auto payload_path = resource / L"localization/payload/common/Story.json.raw";
-    const auto layout_path = resource / L"localization/runtime-layouts.json";
-    const auto coverage_path = resource / L"localization/font-coverage.txt";
     const auto old_json = dir.path / L"Localization/story.json";
-    const auto unrelated = resource / L"localization/payload/keep.raw";
-    const auto original = dir.path / L"backup/common.obb";
-    WriteBytes(payload_path, "old data");
+    const auto pak = resource / installer::locale_overlay_path;
+    WriteBytes(pak, "installed");
     WriteBytes(old_json, "old source");
-    WriteBytes(unrelated, "keep");
-    WriteBytes(original, "original OBB");
-
     const auto zip_path = dir.path / L"SorceryFontHook-LocaleUpdate.zip";
-    std::vector<std::pair<std::string, std::string>> files{
-        {"update.manifest.json", "{}"},
-        {"localization/install.manifest", manifest},
-        {"localization/payload/common/Story.json.raw", payload},
-        {"localization/runtime-layouts.json", "{}"},
-        {"localization/font-coverage.txt", "A"},
-    };
-    WriteBytes(zip_path, test::make_locale_update_zip(files, true));
-    const auto imported = ImportLocalizationPack(dir.path, zip_path, test::game_directory() / L"zlib1.dll");
-    SFH_REQUIRE(imported.ok && imported.files_imported == 4 && imported.routes_updated == 1);
-    SFH_REQUIRE(ReadBytes(resource / L"localization/install.manifest") == manifest);
-    SFH_REQUIRE(ReadBytes(payload_path) == payload && ReadBytes(layout_path) == "{}");
-    SFH_REQUIRE(ReadBytes(coverage_path) == "A");
-    SFH_REQUIRE(ReadBytes(old_json) == "old source" && ReadBytes(unrelated) == "keep");
-    SFH_REQUIRE(ReadBytes(original) == "original OBB");
-
+    WriteBytes(zip_path, test::make_locale_update_zip({
+        {"update.manifest.json", R"({"version":"invalid"})"},
+        {"localization/payload/common/Story.json.raw", "data"},
+    }, true));
+    SFH_REQUIRE(!ImportLocalizationPack(dir.path, zip_path, test::game_directory() / L"zlib1.dll").ok);
     const auto source = dir.path / L"update-folder";
-    WriteBytes(source / L"localization/install.manifest", manifest);
-    WriteBytes(source / L"localization/payload/common/Story.json.raw", payload);
-    WriteBytes(source / L"localization/runtime-layouts.json", R"({"layouts":[]})");
-    const auto payload_stamp = fs::last_write_time(payload_path);
-    const auto imported_dir = ImportLocalizationPack(dir.path, source);
-    SFH_REQUIRE(imported_dir.ok && imported_dir.files_imported == 3);
-    SFH_REQUIRE(fs::last_write_time(payload_path) == payload_stamp);
-    SFH_REQUIRE(ReadBytes(coverage_path) == "A");
-
-    files[2].second = "bad data";
-    WriteBytes(zip_path, test::make_locale_update_zip(files, false));
-    const auto corrupt = ImportLocalizationPack(dir.path, zip_path);
-    SFH_REQUIRE(!corrupt.ok && !corrupt.error.empty());
-    SFH_REQUIRE(ReadBytes(payload_path) == payload && ReadBytes(layout_path) == R"({"layouts":[]})");
-
+    WriteBytes(source / L"localization/payload/common/Story.json.raw", "data");
+    SFH_REQUIRE(!ImportLocalizationPack(dir.path, source).ok);
+    SFH_REQUIRE(ReadBytes(pak) == "installed" && ReadBytes(old_json) == "old source");
     const auto legacy = ImportLocalizationPack(dir.path, old_json);
     SFH_REQUIRE(!legacy.ok && legacy.error == L"请导入作者发布的权威译文更新包（LocaleUpdate.zip）");
     const fs::path bad_zip = dir.path / L"evil.zip";
@@ -317,7 +344,7 @@ SFH_TEST(manager_pack_import_real_zip_timing) {
         SFH_REQUIRE(updated.ok);
         const installer::InstallPaths paths{root.wstring(), (root / L"Sorcery!.exe").wstring(),
                                             resource.wstring(), (root / L"backup").wstring()};
-        const auto before = installer::load_install_state(paths.backup_root);
+        const auto before = installer::load_install_state(paths.resource_root);
         SFH_REQUIRE(before.ok);
         const auto start = std::chrono::steady_clock::now();
         const auto repaired = installer::repair_installation(paths, updated.manifest);
@@ -325,7 +352,7 @@ SFH_TEST(manager_pack_import_real_zip_timing) {
             std::chrono::steady_clock::now() - start).count();
         if (!repaired.ok) std::fwprintf(stderr, L"%ls\n", repaired.error.c_str());
         SFH_REQUIRE(repaired.ok && repaired.final_status == installer::InstallStatus::installed);
-        const auto after = installer::load_install_state(paths.backup_root);
+        const auto after = installer::load_install_state(paths.resource_root);
         SFH_REQUIRE(after.ok);
         SFH_REQUIRE(installer::inspect_installation(paths, updated.manifest).status ==
                     installer::InstallStatus::installed);
@@ -333,6 +360,70 @@ SFH_TEST(manager_pack_import_real_zip_timing) {
                     repair_ms, elapsed + repair_ms, static_cast<unsigned long long>(before.state.generation),
                     static_cast<unsigned long long>(after.state.generation));
     }
+}
+
+SFH_TEST(manager_ui_split_layout_preserves_page_hits) {
+    SFH_REQUIRE(kBookW == 1365.0f && kBookH == 1024.0f);
+    const EntryPaths paths{};
+    SpellbookApp app(paths, EntryRole::install, nullptr);
+    app.mode = AppMode::installed;
+    app.spread = 1;
+    for (const auto& row : kPage1SettingRows) {
+        for (size_t i = 0; i < row.segments.size(); ++i) {
+            const auto box = row.SegmentBounds(i);
+            SFH_REQUIRE(app.HitTest((box.l + box.r) * 0.5f, row.y) == row.segments[i].id);
+        }
+    }
+    for (const auto& link : kPage1Links) {
+        SFH_REQUIRE(app.HitTest((link.bounds.l + link.bounds.r) * 0.5f,
+                               (link.bounds.t + link.bounds.b) * 0.5f) == link.id);
+    }
+    SFH_REQUIRE(app.HitTest(kSpineX + kGlyphBox.l + 10.0f, kGlyphBox.t + 10.0f) == HitId::p1_glyph_box);
+    app.mode = AppMode::busy;
+    SFH_REQUIRE(app.HitTest(kSpineX + kGlyphBox.l + 10.0f, kGlyphBox.t + 10.0f) == HitId::none);
+    SFH_REQUIRE(app.HitTest(kBookW - 40.0f, 36.0f) == HitId::win_close);
+}
+
+SFH_TEST(manager_ui_split_raster_preserves_spine_and_page_bounds) {
+    for (const UINT width : {1365u, 1060u, 2049u}) {
+        const BookRaster raster{D2D1::SizeU(width, 1024)};
+        SFH_REQUIRE(raster.PagePixels(false).width + raster.PagePixels(true).width == width);
+        SFH_REQUIRE(raster.PageBounds(false).right == raster.PageBounds(true).left);
+        const auto left_edge = raster.PageTransform(false).TransformPoint(D2D1::Point2F(kPageW, 0));
+        const auto right_edge = raster.PageTransform(true).TransformPoint(D2D1::Point2F(0, 0));
+        SFH_REQUIRE(std::fabs(left_edge.x - right_edge.x) < 0.001f);
+        const auto curl_edge = raster.CurlTransform().TransformPoint(D2D1::Point2F(kSpineX, 0));
+        SFH_REQUIRE(std::fabs(curl_edge.x - right_edge.x) < 0.001f);
+    }
+}
+
+SFH_TEST(manager_ui_split_font_picker_preserves_scroll_and_binding) {
+    const EntryPaths paths{};
+    SpellbookApp app(paths, EntryRole::install, nullptr);
+    app.mode = AppMode::installed;
+    app.spread = 3;
+    SFH_REQUIRE(!app.FontPickerOpen());
+    app.font_picker_target = HitId::font_pick;
+    for (size_t i = 0; i < 15; ++i) {
+        app.font_matches.push_back(i);
+        app.font_faces.push_back({L"字面", fs::path(L"collection.ttc"), static_cast<UINT32>(i)});
+    }
+    SFH_REQUIRE(app.FontPickerOpen() && app.MaxFontScroll() == 5);
+    SFH_REQUIRE(app.FontPickerBinding().empty());
+    app.font_selected = 12;
+    SFH_REQUIRE(app.FontPickerBinding() == L"file:collection.ttc#12");
+    app.HandleFontPickerWheel(-WHEEL_DELTA / 2);
+    SFH_REQUIRE(app.font_scroll == 0);
+    app.HandleFontPickerWheel(-WHEEL_DELTA / 2);
+    SFH_REQUIRE(app.font_scroll == 3 && app.font_wheel_delta == 0);
+    app.ScrollFontPicker(100);
+    SFH_REQUIRE(app.font_scroll == 5);
+    SFH_REQUIRE(std::fabs(app.FontScrollThumb().b - kFontScroll.b) < 0.001f);
+    SFH_REQUIRE(app.FontCandidateAt(kFontList.t) == 5);
+    SFH_REQUIRE(app.HitTest(kSpineX + kFontList.l + 10.0f, kFontList.t + 10.0f) == HitId::font_candidate);
+    app.reduced_motion = true;
+    app.StartFontPickerTransition();
+    SFH_REQUIRE(app.font_picker_transition_until_ms == 0);
 }
 
 SFH_TEST(manager_custom_font_presets_keep_individual_assignments) {

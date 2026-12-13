@@ -3148,5 +3148,1001 @@
     "translation": "⟦SheFloatsQuicklyUp:01⟧",
     "stage": -1,
     "context": "上文：\n下文：\n包含槽位：\n⟦SheFloatsQuicklyUp:01⟧ = {She floats quickly up and out of reach.|<br>But {you catch her in the side as she turns.|your blade lands deep.}}"
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.3",
+    "original": " her ",
+    "translation": "她的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.dodge.1.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.3",
+    "original": " as blood ",
+    "translation": "，鲜血",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.4.cycle.0.0",
+    "original": "leaks onto ",
+    "translation": "浸透了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.strong.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.0.0.1",
+    "original": " is badly ",
+    "translation": "已经",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.0",
+    "original": "She ",
+    "translation": "她",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.2",
+    "original": " and ",
+    "translation": "，随后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.4",
+    "original": " before ",
+    "translation": "，接着才",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.3",
+    "original": " as your ",
+    "translation": "——你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.7",
+    "original": " her ",
+    "translation": "她的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.monsterLines.weak.2.0.9",
+    "original": ".",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.defend.2.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.defend.2.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.0.0.0",
+    "original": "The wound ",
+    "translation": "伤口",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.0.0.2",
+    "original": " but ",
+    "translation": "，但是",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.1.0.0",
+    "original": "A ",
+    "translation": "仅仅是些",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.dodge.1.0.2",
+    "original": ", only.",
+    "translation": "而已。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.0.0.3",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.1.0.0",
+    "original": "You are ",
+    "translation": "一道",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.1.0.2",
+    "original": " the ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.damageCaused.plays.playerLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.0.0.0.0",
+    "original": "Then ",
+    "translation": "紧接着",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.0.0.0.2",
+    "original": " gets the better of you. ",
+    "translation": "占据了上风。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.0.1.0.0",
+    "original": "A moment later, ",
+    "translation": "片刻之后，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.0.1.0.2",
+    "original": " has you ",
+    "translation": "逼得你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.0.1.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.1.0.0.0",
+    "original": "She ",
+    "translation": "她",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.formatStrings.1.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.0",
+    "original": "She ",
+    "translation": "她",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.2",
+    "original": "lands a slight, stinging jab.",
+    "translation": "刺出了一记轻巧狠毒的刺击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.0",
+    "original": "She ",
+    "translation": "她",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.4",
+    "original": " dagger-point ",
+    "translation": "匕首的尖端",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.dodge.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0",
+    "original": ", and she ",
+    "translation": "，而她则向前",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2",
+    "original": " forwards, ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4.sequence.0.0",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.0",
+    "original": ", and she ",
+    "translation": "，而她则向前",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.2",
+    "original": " forwards, ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.monsterLines.weak.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.0",
+    "original": "try to ",
+    "translation": "试图",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.1.cycle.2.2",
+    "original": " her from ",
+    "translation": "她",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.2",
+    "original": ", but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.0.0",
+    "original": "she is ",
+    "translation": "她",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.3.cycle.1.0",
+    "original": "it is ",
+    "translation": "你的攻势实在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.dodge.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.1",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.5",
+    "original": ", you leave yourself ",
+    "translation": "让你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.1.0.0",
+    "original": "With your sword up and back you ",
+    "translation": "你将长剑高高举向后方，这让你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.strong.1.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.3",
+    "original": " leaves you ",
+    "translation": "，这让你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monsterLeads.plays.playerLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.0.1",
+    "original": " a little way back",
+    "translation": "了一小段距离",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.2.cycle.1.1",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.strong.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.opening.formatStrings.0.0.0.1",
+    "original": " draws a short sword, and stumbles across the pile of mattresses towards you. ",
+    "translation": "拔出一把短剑，跌跌撞撞地穿过那堆床垫向你逼近。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.defend.0.0.0",
+    "original": "You drop into a defensive crouch",
+    "translation": "你伏低身躯摆出防御姿态",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.dodge.0.0.0",
+    "original": "You side-step, knocking over the brazier in the centre of the hut, and ",
+    "translation": "你横跨一步，撞翻了小屋中央的火盆，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.dodge.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.strong.0.0.0",
+    "original": "You waste no time, and swing for ",
+    "translation": "你毫不迟疑，挥剑直取",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.strong.0.0.2",
+    "original": " throat, your blade putting a slice in the fabric wall of the hut as it moves through the air. ",
+    "translation": "的咽喉，剑刃破空而出，甚至在小屋的布壁上划出一道口子。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.strong.0.0.3.else.0.else.0",
+    "original": "<br>But ",
+    "translation": "<br>然而",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.strong.0.0.3.then.0",
+    "original": "But she is too fast! You feel the metal of ",
+    "translation": "但她的速度太快了！你感到",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.strong.0.0.3.then.2",
+    "original": " blade sink into your flesh!",
+    "translation": "的冰冷刀锋已深深刺入你的血肉！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.weak.0.0.0",
+    "original": "You lunge for ",
+    "translation": "你猛然扑向",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.weak.0.0.2",
+    "original": " shoulder ",
+    "translation": "的肩膀",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.weak.0.0.3.else.0",
+    "original": "and ",
+    "translation": "，随后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.weak.0.0.3.else.1.else.0",
+    "original": "your blade ",
+    "translation": "你的利刃",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.opening.plays.playerLines.weak.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You drop back ",
+    "translation": "你向后退去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": ", raising your sword to protect your ",
+    "translation": "，高举长剑护住你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.0.0.4",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.1.0.2",
+    "original": ", away from ",
+    "translation": "，试图远离",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.0.1.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.1.0.0.4",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.formatStrings.2.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.0.0.1",
+    "original": " steps back ",
+    "translation": "向后退去",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.0.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.3",
+    "original": " her ",
+    "translation": "她的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.5",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.1.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.defend.2.0.1",
+    "original": " hangs back. ",
+    "translation": "徘徊不前。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.0.0",
+    "original": "with a ",
+    "translation": "，用的正是那把",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.10.cycle.0.2",
+    "original": " blade",
+    "translation": "利刃",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.11",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.dodge.0.0.9",
+    "original": " you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.5",
+    "original": ". You ",
+    "translation": "。你一把",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.0.3",
+    "original": " slashing blade aside, leaving her ",
+    "translation": "劈砍而下的剑刃，逼得她只能",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.1",
+    "original": " out of the ",
+    "translation": "，逃离那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.6.cycle.1.3",
+    "original": " of her ",
+    "translation": "的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.strong.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0.0",
+    "original": "With drunken carelessness, ",
+    "translation": "带着醉汉般的鲁莽，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.0.2",
+    "original": " tries to slice your head from your shoulder with her tiny blade",
+    "translation": "试图用她那小巧的利刃将你的头颅斩下",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.0",
+    "original": "Moving swiftly, ",
+    "translation": "身形快若闪电，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.0.sequence.1.2",
+    "original": " goes for your throat",
+    "translation": "直取你的咽喉",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.0.2",
+    "original": " her ",
+    "translation": "她的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.2.cycle.1.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerDefends.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.formatStrings.0.0.0.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.formatStrings.1.0.0.2",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.formatStrings.1.1.0.1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": ", but she ",
+    "translation": "，但她",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.4",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.0.0.5.sequence.1.1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.1",
+    "original": ", she ",
+    "translation": "将长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.3",
+    "original": " her sword ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.5",
+    "original": ",  and ",
+    "translation": "，随后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.defend.1.0.7",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.0",
+    "original": ", but she ",
+    "translation": "，但她",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.10",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.2",
+    "original": " to ",
+    "translation": "，顺势",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.4",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.dodge.0.0.6",
+    "original": " most of the ",
+    "translation": "绝大部分的力道，从而化解了这波",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.0",
+    "original": "You catch ",
+    "translation": "你抓住了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.2",
+    "original": " wide-open ",
+    "translation": "空门大开",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.4",
+    "original": ", and your blade ",
+    "translation": "，剑刃",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.0.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.1.0.0",
+    "original": "Her sword lifts for a blow",
+    "translation": "她举起长剑准备发起攻击",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.strong.1.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.10",
+    "original": " backwards",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.12",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.2",
+    "original": " she ",
+    "translation": "她",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.6",
+    "original": ". ",
+    "translation": "时发起反击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.monsterLines.weak.0.0.8",
+    "original": " is ",
+    "translation": "被向后",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.3",
+    "original": ", you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.1.0.2",
+    "original": " for her ",
+    "translation": "她的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.dodge.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.1",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.3",
+    "original": " swing",
+    "translation": "挥砍",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.4.sequence.1.0",
+    "original": " aiming for her ",
+    "translation": "，直指她的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.0.0.4.sequence.1.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.2",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.4",
+    "original": " your sword ",
+    "translation": "长剑",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.2.0.1",
+    "original": ", you strike with a ",
+    "translation": "，施展出一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.strong.2.0.5",
+    "original": " blow.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.2",
+    "original": " a ",
+    "translation": "一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.4",
+    "original": " blow at her ",
+    "translation": "猛击于她的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.1.0.0",
+    "original": "You ",
+    "translation": "你向前",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.1.0.2",
+    "original": " forward, ",
+    "translation": "，将剑锋",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.1.0.4",
+    "original": " down ",
+    "translation": "重重",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery2.first_black_elf.situationContent.playerLeads.plays.playerLines.weak.1.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
   }
 ]

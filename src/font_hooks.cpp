@@ -2,9 +2,12 @@
 #include "sfh/dynamic_font_atlas.h"
 #include "sfh/objc_objects.h"
 #include "sfh/font_shader.h"
+#include "sfh/typography_engine.h"
 
+#include <algorithm>
 #include <atomic>
 #include <bit>
+#include <cfloat>
 #include <cmath>
 #include <cstring>
 #include <limits>
@@ -24,6 +27,45 @@ struct FontNameHash {
         return std::hash<std::string_view>{}(name);
     }
 };
+
+struct RunMeta {
+    RunPlan plan;
+    std::vector<GlyphMetricsCache> metrics;
+    std::vector<int16_t> kern_after;
+    std::vector<float> prefix;
+    ObjcId proxy{};
+    // The page proxy is retained by the atlas owner during layout and by each live run.
+    const ProxyState* proxy_state{};
+    float point_size{}, kerning{}, units_to_points{};
+    float pixel_scale{};
+    bool map_font{};
+};
+
+struct Transform { float a, b, c, d, tx, ty; };
+struct Color { float rgba[4]; };
+constexpr char render_encoding[] =
+    "v48@0:4{CGAffineTransform=ffffff}8(_GLKVector4={?=ffff}{?=ffff}{?=ffff}[4f])32";
+
+struct RunSlice {
+    std::shared_ptr<const RunMeta> meta;
+    size_t begin{}, end{};
+    bool wrapped{};
+    bool inclusive{};
+};
+
+struct LineHooks {
+    std::mutex mutex;
+    struct Slot { ObjcId run{}; RunSlice slice; };
+    std::array<Slot, 64> slots{};
+    Slot& slot(void* run_data) noexcept {
+        return slots[(reinterpret_cast<uintptr_t>(run_data) >> 4) % slots.size()];
+    }
+    std::unordered_multimap<void*, std::pair<ObjcId, RunSlice>> runs;
+    ObjcMethod split{}, dealloc{}, finish{}, render{};
+    OriginalImpSlot split_original, dealloc_original, finish_original, render_original;
+    std::ptrdiff_t data{}, start{}, end{}, origin{}, width{}, cursor{}, line_runs{}, style{}, line_count{};
+    Selector count{}, at{}, replace{}, alignment{};
+};
 }
 
 struct FontIdentityRegistry::State {
@@ -42,24 +84,8 @@ struct FontIdentityRegistry::State {
 };
 
 struct FontHookState::State {
-    struct ProxyCache {
-        std::mutex mutex;
-        std::atomic<ObjcId> proxy{};
-    };
-
-    struct Resource {
-        explicit Resource(std::shared_ptr<const MasterFont> value, const Glyph& fallback) noexcept
-            : master(std::move(value)), missing(fallback) {}
-
-        std::shared_ptr<const MasterFont> master;
-        Glyph missing{};
-        ProxyCache proxy_cache;
-        std::atomic<bool> enabled{true};
-    };
-
-    struct DynamicResource {
-        DynamicResource(std::shared_ptr<const MasterFont> master,
-                        std::unique_ptr<DynamicFontAtlas> value)
+    struct Pages {
+        Pages(std::shared_ptr<const MasterFont> master, std::unique_ptr<DynamicFontAtlas> value)
             : western(std::move(master)), atlas(std::move(value)),
               pages(std::make_unique<std::atomic<ObjcId>[]>(atlas->page_limit())) {}
 
@@ -67,6 +93,55 @@ struct FontHookState::State {
         std::shared_ptr<DynamicFontAtlas> atlas;
         std::mutex mutex;
         std::unique_ptr<std::atomic<ObjcId>[]> pages;
+
+        bool release_pages(const ObjcObjects& objects) noexcept {
+            if (!atlas) return true;
+            bool released = true;
+            for (uint16_t i = 0; i < atlas->page_limit(); ++i) {
+                const auto proxy = pages[i].load(std::memory_order_relaxed);
+                if (!proxy) continue;
+                if (objects.release(proxy)) pages[i].store(nullptr, std::memory_order_relaxed);
+                else released = false;
+            }
+            if (released) atlas.reset();
+            return released;
+        }
+    };
+
+    struct PixelPages : Pages {
+        PixelPages(std::shared_ptr<const MasterFont> master, std::unique_ptr<DynamicFontAtlas> value,
+                   const ObjcObjects& owner, int bucket)
+            : Pages(std::move(master), std::move(value)), objects(owner), key(bucket) {}
+        ~PixelPages() { release_pages(objects); }
+        const ObjcObjects& objects;
+        int key;
+    };
+
+    struct DynamicResource : Pages {
+        using Pages::Pages;
+        std::atomic<bool> diagnostic_enabled{true};
+        std::mutex pixels_mutex;
+        std::array<std::shared_ptr<PixelPages>, 4> pixels;
+
+        std::shared_ptr<PixelPages> pixel_pages(float em, const ObjcObjects& objects) {
+            if (!(em >= .5f && em <= 40.f)) return {};
+            const auto key = std::lround(em);
+            std::shared_ptr<PixelPages> evicted;
+            std::lock_guard lock{pixels_mutex};
+            auto found = std::find_if(pixels.begin(), pixels.end(), [key](const auto& item) {
+                return item && item->key == key;
+            });
+            const float scale = em / western->header().units_per_em;
+            if (found == pixels.end() || std::abs((*found)->atlas->header().uv_scale - scale) > scale * 1e-5f) {
+                auto next = atlas->create_pixel_atlas(*western, scale);
+                if (!next) return {};
+                if (found == pixels.end()) --found;
+                auto replacement = std::make_shared<PixelPages>(western, std::move(next), objects, key);
+                evicted = std::exchange(*found, std::move(replacement));
+            }
+            std::rotate(pixels.begin(), found, found + 1);
+            return pixels.front();
+        }
     };
 
     State(const RuntimeApi& api_value, const Config& config_value, ProxyRegistry& proxies_value,
@@ -84,9 +159,9 @@ struct FontHookState::State {
         }
     }
 
-    void disable(std::string_view replacement_name) noexcept {
-        const auto found = resources.find(replacement_name);
-        if (found != resources.end()) found->second.enabled.store(false, std::memory_order_relaxed);
+    void disable_diagnostic(std::string_view original_name) noexcept {
+        const auto found = dynamic_resources.find(original_name);
+        if (found != dynamic_resources.end()) found->second.diagnostic_enabled.store(false, std::memory_order_relaxed);
     }
 
     RuntimeApi api;
@@ -99,6 +174,8 @@ struct FontHookState::State {
     const LocaleState* locale_state{};
     ObjcClass font_data_class{};
     ObjcClass run_class{};
+    Selector run_alloc_selector{};
+    Imp run_alloc{};
     ObjcIvar font_data_ivar{};
     ObjcIvar font_name_ivar{};
     Selector texture_selector{};
@@ -128,13 +205,31 @@ struct FontHookState::State {
     bool dealloc_callback_published{};
     bool retired{};
     FontIdentityRegistry identities;
+    std::atomic<unsigned> identity_revision{};
+    std::atomic<float> ui_px_per_pt{};
+    std::mutex fonts_mutex;
+    std::unordered_set<ObjcId> map_fonts, emphasis_italic_fonts;
+
+    // Pin the exact UIFont instances until the owning pool is drained. Other
+    // users of the same AP_Font_Data (e.g. option buttons) keep their own role.
+    void remember_font(std::unordered_set<ObjcId>& fonts, ObjcId font) noexcept {
+        if (!font) return;
+        try {
+            std::lock_guard lock{fonts_mutex};
+            if (!fonts.insert(font).second) return;
+            if (!objects.retain(font)) fonts.erase(font);
+            else identity_revision.fetch_add(1, std::memory_order_release);
+        } catch (...) {}
+    }
+    inline static std::atomic<unsigned> next_instance{};
+    const unsigned instance = ++next_instance;
     std::atomic<std::uint32_t> pending_diagnostic{};
     mutable std::mutex diagnostic_mutex;
     std::optional<DiagnosticObservation> diagnostic_observation;
-    std::unordered_map<std::string, Resource, FontNameHash, std::equal_to<>> resources;
     std::unordered_map<std::string, DynamicResource, FontNameHash, std::equal_to<>> dynamic_resources;
     mutable std::mutex missing_glyph_mutex;
     std::unordered_map<std::string, std::unordered_set<uint32_t>> missing_glyph_warnings;
+    LineHooks lines;
 };
 
 namespace {
@@ -148,7 +243,7 @@ using PointSizeFn = float (*)(ObjcId, Selector);
 HookStateSlot<FontHookState::State> hook_state;
 std::atomic<Imp> font_data_dealloc_delegate;
 std::mutex hook_install_mutex;
-thread_local bool run_hook_active{};
+constinit thread_local bool run_hook_active{};
 thread_local bool marker_font_active{};
 
 template <typename Function>
@@ -203,7 +298,9 @@ ObjcId marker_font_factory_hook(ObjcId self, Selector command, ObjcId name,
     }
     using FactoryFn = ObjcId (*)(ObjcId, Selector, ObjcId, float);
     try {
-        return typed_imp<FactoryFn>(original)(self, command, name, size);
+        const auto font = typed_imp<FactoryFn>(original)(self, command, name, size);
+        if (call.extension_enabled() && marker_font_active) state->remember_font(state->map_fonts, font);
+        return font;
     } catch (...) {
         return nullptr;
     }
@@ -231,11 +328,19 @@ ObjcId markup_italic_hook(ObjcId self, Selector command) noexcept {
             state->identities.read(state->api.object_getIvar(italic_font, state->font_data_ivar)).name ==
                 body_italic_name;
         if (!is_body_italic) return italic_font;
+        if (state->config.body_italic_style() == BodyItalicStyle::italic) {
+            state->remember_font(state->emphasis_italic_fonts, italic_font);
+            return italic_font;
+        }
 
         for (const auto selector : {state->markup_bold_italic_selector, state->markup_bold_selector}) {
             if (!selector) continue;
             if (const auto getter = state->api.objc_msg_lookup(self, selector)) {
-                if (const auto font = typed_imp<FontGetterFn>(getter)(self, selector)) return font;
+                if (const auto font = typed_imp<FontGetterFn>(getter)(self, selector)) {
+                    if (selector == state->markup_bold_italic_selector)
+                        state->remember_font(state->emphasis_italic_fonts, font);
+                    return font;
+                }
             }
         }
     } catch (...) {
@@ -249,17 +354,6 @@ bool contains_non_ascii(const uint16_t* characters, uint32_t length) noexcept {
         if (characters[index] > 0x7Fu) return true;
     }
     return false;
-}
-
-const char* route_failure_reason(PlanError error) noexcept {
-    switch (error) {
-    case PlanError::missing_glyph: return "route_missing_glyph";
-    case PlanError::surrogate: return "route_surrogate";
-    case PlanError::too_long: return "route_too_long";
-    case PlanError::allocation_failure: return "route_allocation_failure";
-    case PlanError::none: break;
-    }
-    return "route_unknown";
 }
 
 bool first_missing_glyph_warning(FontHookState::State& state,
@@ -310,33 +404,19 @@ ObjcId font_shader_init_hook(ObjcId self, Selector command, const char* vertex,
     catch (...) { return nullptr; }
 }
 
-ObjcId make_proxy_carrier(const FontHookState::State& state, const std::string& name,
-                          const MasterFont& master, const Glyph& missing,
-                          const char*& failure) noexcept {
-    const auto carrier = make_carrier_font(master, missing);
-    const auto proxy_name = state.objects.string_with_utf8(name.c_str());
-    const auto proxy_data = state.objects.data_with_bytes(carrier);
-    if (!proxy_name || !proxy_data) {
-        failure = "proxy_inputs_failed";
-        return nullptr;
-    }
-    const auto allocated = state.objects.alloc(state.proxy_class);
-    if (!allocated) {
-        failure = "proxy_inputs_failed";
-        return nullptr;
-    }
-    const auto proxy = state.objects.init_font_data(allocated, proxy_name, proxy_data);
-    if (!proxy) failure = "proxy_init_failed";
-    return proxy;
-}
-
 ObjcId dynamic_page_proxy(FontHookState::State& state,
-                          FontHookState::State::DynamicResource& resource, uint16_t index) {
+                          FontHookState::State::Pages& resource, uint16_t index,
+                          const DiagnosticReplacement* diagnostic = nullptr,
+                          uint32_t diagnostic_codepoint = 0) {
     auto& page = resource.pages[index];
-    if (const auto proxy = page.load(std::memory_order_acquire)) return proxy;
+    if (!diagnostic) {
+        if (const auto proxy = page.load(std::memory_order_acquire)) return proxy;
+    }
 
     const std::lock_guard lock{resource.mutex};
-    if (const auto proxy = page.load(std::memory_order_relaxed)) return proxy;
+    if (!diagnostic) {
+        if (const auto proxy = page.load(std::memory_order_relaxed)) return proxy;
+    }
     const auto& objects = state.objects;
     const auto missing = resource.atlas->resolve(resource.western->missing_glyph()->codepoint);
     if (!missing) return nullptr;
@@ -352,111 +432,44 @@ ObjcId dynamic_page_proxy(FontHookState::State& state,
         objects.release(proxy);
         return nullptr;
     }
-    page.store(proxy, std::memory_order_release);
+    if (diagnostic) {
+        if (!state.proxies->attach_diagnostic(proxy, resource.western, nullptr,
+                ProxyDiagnostic{state.logger, diagnostic->original_name, diagnostic_codepoint})) {
+            objects.release(proxy);
+            return nullptr;
+        }
+    } else {
+        page.store(proxy, std::memory_order_release);
+    }
     return proxy;
 }
 
 constexpr auto synthetic_glyph_index = (std::numeric_limits<uint32_t>::max)();
 
-bool is_han(char16_t ch) noexcept {
-    return (ch >= u'\u3400' && ch <= u'\u4DBF') ||
-        (ch >= u'\u4E00' && ch <= u'\u9FFF') || (ch >= u'\uF900' && ch <= u'\uFAFF');
-}
-
-bool is_opening_punctuation(char16_t ch) noexcept {
-    return std::u16string_view{u"([{（［｛〈《「『【〔〖〘〚‘“"}.find(ch) != std::u16string_view::npos;
-}
-
-bool is_closing_punctuation(char16_t ch) noexcept {
-    return std::u16string_view{u")]},.!?;:%）］｝〉》」』】〕〗〙〛’”，．。！？；：、％…—"}.find(ch) !=
-        std::u16string_view::npos;
-}
-
-bool is_alphanumeric(char16_t ch) noexcept {
-    return (ch >= u'A' && ch <= u'Z') || (ch >= u'a' && ch <= u'z') ||
-        (ch >= u'0' && ch <= u'9') || (ch >= u'Ａ' && ch <= u'Ｚ') ||
-        (ch >= u'ａ' && ch <= u'ｚ') || (ch >= u'０' && ch <= u'９');
-}
-
-bool needs_invisible_break(char16_t left, char16_t right) noexcept {
-    if (is_han(left)) return is_han(right) || is_alphanumeric(right) || is_opening_punctuation(right);
-    if (is_han(right)) return is_alphanumeric(left) || is_closing_punctuation(left);
-    return (left > 0x7F || right > 0x7F) && is_closing_punctuation(left) && is_opening_punctuation(right);
-}
-
-bool build_dynamic_run_plan_into(const MasterFont& western, std::span<const uint16_t> input,
-                                 RunPlan& plan) {
-    plan.positions.clear();
-    plan.tokens.clear();
-    if (input.empty() || input.size() > 16383) return false;
-    plan.positions.reserve(input.size() * 2 - 1);
-    plan.tokens.reserve(input.size() * 2 - 1);
-    const auto* space = western.glyph_for(u' ');
-    size_t space_run_end = 0;
-    bool protect_space_run = false;
-
-    // Keep the static planner's break rules while allowing atlas-only codepoints.
-    for (size_t i = 0; i < input.size(); ++i) {
-        const auto ch = static_cast<char16_t>(input[i]);
-        if (ch >= 0xD800 && ch <= 0xDFFF) return false;
-        auto token = classify_break(ch);
-        if (token == BreakToken::both) {
-            if (!space) return false;
-            if (ch == u'\r' && i + 1 < input.size() && input[i + 1] == u'\n') {
-                token = BreakToken::ordinary;
-            }
-            Glyph glyph{ch};
-            glyph.x_advance = space->x_advance;
-            glyph.tail = space->tail;
-            plan.positions.push_back({ch, synthetic_glyph_index, glyph});
-            plan.tokens.push_back(static_cast<uint8_t>(token));
-            continue;
-        }
-
-        if (i > 0 && needs_invisible_break(input[i - 1], ch)) {
-            constexpr uint32_t invisible_break = 0x200B;
-            plan.positions.push_back({invisible_break, synthetic_glyph_index, Glyph{invisible_break}});
-            plan.tokens.push_back(static_cast<uint8_t>(BreakToken::word));
-        }
-        if (!plan.positions.empty()) {
-            auto& previous = plan.positions.back();
-            if (previous.glyph_index != synthetic_glyph_index) {
-                if (const auto* ligature = western.ligature_for(previous.codepoint, ch)) {
-                    const auto target = western.index_for(ligature->result);
-                    if (!target) return false;
-                    previous = {ligature->result, *target, western.glyphs()[*target]};
-                    continue;
-                }
-            }
-        }
-        const auto glyph_index = western.index_for(ch);
-        plan.positions.push_back({ch, glyph_index.value_or(synthetic_glyph_index - 1), Glyph{ch}});
-        if (token == BreakToken::word) {
-            if (i >= space_run_end) {
-                space_run_end = i + 1;
-                while (space_run_end < input.size() && classify_break(input[space_run_end]) == BreakToken::word) {
-                    ++space_run_end;
-                }
-                protect_space_run = (i > 0 && is_opening_punctuation(input[i - 1])) ||
-                    (space_run_end < input.size() && is_closing_punctuation(input[space_run_end]));
-            }
-            if (protect_space_run) token = BreakToken::ordinary;
-        }
-        plan.tokens.push_back(static_cast<uint8_t>(token));
-    }
-    return true;
+TypographyOptions typography_options(const Config& config) noexcept {
+    return {config.kinsoku_mode(), config.typography_mode(), config.cjk_latin_spacing()};
 }
 
 struct RecentDynamicRun {
-    std::weak_ptr<DynamicFontAtlas> atlas;
+    unsigned instance{};
+    ObjcId font_data{};
+    unsigned identity_revision{};
+    ObjcId font{};
+    float observed_scale{};
+    FontHookState::State::Pages* resource{};
+    std::weak_ptr<FontHookState::State::PixelPages> pixel_pages;
     std::vector<uint16_t> characters;
-    RunPlan plan;
+    std::shared_ptr<RunMeta> meta;
     uint16_t page{};
 };
 
-std::optional<uint16_t> resolve_dynamic_run(FontHookState::State::DynamicResource& resource,
-                                            std::span<const uint16_t> input, RunPlan& plan) {
-    if (!build_dynamic_run_plan_into(*resource.western, input, plan)) return std::nullopt;
+std::optional<uint16_t> resolve_dynamic_run(FontHookState::State::Pages& resource,
+                                            std::span<const uint16_t> input, RunMeta& meta,
+                                            TypographyOptions options, float point_size, float kerning,
+                                            bool italic_emphasis = false) {
+    auto& plan = meta.plan;
+    if (plan_text(*resource.western, input, plan, options.kinsoku, true) != PlanError::none)
+        return std::nullopt;
 
     thread_local std::vector<uint32_t> codepoints;
     thread_local std::vector<DynamicAtlasGlyph> selected;
@@ -470,16 +483,70 @@ std::optional<uint16_t> resolve_dynamic_run(FontHookState::State::DynamicResourc
     const auto page = resource.atlas->resolve_run(codepoints, selected);
     if (!page) return std::nullopt;
 
-    size_t i = 0;
-    for (auto& position : plan.positions) {
-        if (position.glyph_index != synthetic_glyph_index) position.glyph = selected[i++].glyph;
+    meta.point_size = point_size;
+    meta.kerning = kerning;
+    meta.units_to_points = point_size / resource.atlas->header().units_per_em;
+    if (resource.atlas->uses_pixel_coverage())
+        meta.pixel_scale = resource.atlas->header().uv_scale / meta.units_to_points;
+    const size_t count = plan.positions.size();
+    meta.metrics.resize(count);
+    meta.kern_after.assign(count, 0);
+    size_t index = 0;
+    for (size_t i = 0; i < count; ++i) {
+        auto& position = plan.positions[i];
+        if (position.glyph_index == synthetic_glyph_index) {
+            position.glyph.texture_x = DynamicFontAtlas::blank_texture_x;
+            position.glyph.texture_y = 0;
+            continue;
+        }
+        position.glyph = selected[index].glyph;
+        meta.metrics[i] = selected[index++].metrics;
+        if (i >= 2 && plan.positions[i - 1].codepoint == 0x200B) {
+            const auto& left = meta.metrics[i - 2];
+            meta.metrics[i - 1].em_units = left.jis_class == JisClass::latin
+                ? meta.metrics[i].em_units : left.em_units;
+        }
+    }
+    apply_spacing(plan, meta.metrics, options, meta.kern_after);
+    if (italic_emphasis) {
+        for (size_t i = count; i-- > 0;) {
+            auto& glyph = plan.positions[i].glyph;
+            const auto& metrics = meta.metrics[i];
+            if (glyph.texture_x == DynamicFontAtlas::blank_texture_x || metrics.jis_class == JisClass::space)
+                continue;
+            if (metrics.rsb_em < .15f) {
+                const long advance = glyph.x_advance + std::lround(metrics.em_units / 6.f);
+                glyph.x_advance = static_cast<int16_t>((std::min)(advance, long{INT16_MAX}));
+            }
+            break;
+        }
+    }
+    meta.prefix.resize(count + 1);
+    for (size_t i = 0; i < count; ++i) {
+        const auto& left = plan.positions[i];
+        int pair_adjustment = 0;
+        if (i + 1 < count) {
+            const auto& right = plan.positions[i + 1];
+            if (right.codepoint == 0x200B && right.glyph_index == synthetic_glyph_index) {
+                const auto tracking = std::round(kerning / meta.units_to_points);
+                meta.kern_after[i] = static_cast<int16_t>(std::clamp(meta.kern_after[i] - tracking, -32768.f, 32767.f));
+            } else if (left.codepoint != 0x200B) {
+                if (const auto* pair = resource.western->kerning_for(left.codepoint, right.codepoint))
+                    pair_adjustment = pair->amount;
+            }
+        }
+        meta.kern_after[i] = static_cast<int16_t>(std::clamp(meta.kern_after[i] + pair_adjustment, -32768, 32767));
+        meta.prefix[i + 1] = meta.prefix[i] + kerning +
+            (left.glyph.x_advance + meta.kern_after[i]) * meta.units_to_points;
     }
     return page;
 }
 
-ObjcId construct_run(const FontHookState::State& state, ObjcId proxy, const RunPlan& plan,
-                     float point_size, float kerning, bool temporary_proxy,
+ObjcId construct_run(const FontHookState::State& state, ObjcId proxy, const RunMeta& meta,
+                     bool temporary_proxy,
                      const char*& failure) noexcept {
+    const auto& plan = meta.plan;
+    KerningScope adjustments(plan, meta.kern_after, meta.proxy_state);
     const auto& objects = state.objects;
     auto scope = ConstructionScope::try_enter(proxy, plan);
     if (!scope) {
@@ -487,8 +554,9 @@ ObjcId construct_run(const FontHookState::State& state, ObjcId proxy, const RunP
         failure = "construction_scope_failed";
         return nullptr;
     }
-    const auto allocated = objects.alloc(state.run_class);
-    const auto run = allocated ? objects.init_font_run(allocated, proxy, point_size, kerning,
+    const auto allocated = typed_imp<TextureFn>(state.run_alloc)(
+        reinterpret_cast<ObjcId>(state.run_class), state.run_alloc_selector);
+    const auto run = allocated ? objects.init_font_run(allocated, proxy, meta.point_size, meta.kerning,
                                                        plan.tokens) : nullptr;
     const auto report = scope->finish();
     const auto proxy_released = !temporary_proxy || objects.release(proxy);
@@ -503,6 +571,404 @@ ObjcId construct_run(const FontHookState::State& state, ObjcId proxy, const RunP
     objects.release(run);
     failure = "autorelease_failed";
     return nullptr;
+}
+
+struct Point { float x, y; };
+
+template<class T>
+T field(ObjcId object, std::ptrdiff_t offset) noexcept {
+    T result;
+    std::memcpy(&result, reinterpret_cast<const std::byte*>(object) + offset, sizeof(result));
+    return result;
+}
+
+void set_point(ObjcId object, std::ptrdiff_t offset, Point value) noexcept {
+    std::memcpy(reinterpret_cast<std::byte*>(object) + offset, &value, sizeof(value));
+}
+
+void track_run(LineHooks& lines, ObjcId run, RunSlice slice) noexcept {
+    if (!run) return;
+    const auto data = field<void*>(run, lines.data);
+    if (!data) return;
+    const auto start = field<uint32_t>(run, lines.start);
+    const auto end = field<uint32_t>(run, lines.end);
+    if (end < start) return;
+    const size_t length = slice.end - slice.begin;
+    if (end - start > length || length - (end - start) > 1) return;
+    slice.inclusive = end - start < length;
+    try {
+        std::lock_guard lock(lines.mutex);
+        auto& slot = lines.slot(data);
+        if (slot.run == run || (!slot.run && lines.runs.empty())) {
+            slot = {run, std::move(slice)};
+            return;
+        }
+        const auto [first, last] = lines.runs.equal_range(data);
+        for (auto it = first; it != last; ++it) {
+            if (it->second.first == run) {
+                it->second.second = std::move(slice);
+                return;
+            }
+        }
+        if (!slot.run) slot = {run, std::move(slice)};
+        else lines.runs.emplace(data, std::make_pair(run, std::move(slice)));
+    } catch (...) {}
+}
+
+RunSlice tracked_run(LineHooks& lines, ObjcId run) {
+    const auto data = field<void*>(run, lines.data);
+    std::lock_guard lock(lines.mutex);
+    const auto& slot = lines.slot(data);
+    if (slot.run == run) return slot.slice;
+    const auto [first, last] = lines.runs.equal_range(data);
+    for (auto it = first; it != last; ++it)
+        if (it->second.first == run) return it->second.second;
+    return {};
+}
+
+void render_hook(ObjcId self, Selector command, Transform bounds, Color color) noexcept {
+    const auto state = hook_state.acquire();
+    if (!state) return;
+    auto call = state->gate->enter();
+    using RenderFn = void (*)(ObjcId, Selector, Transform, Color);
+    const auto render = typed_imp<RenderFn>(state->lines.render_original.wait());
+    if (!render) return;
+    if (call.extension_enabled() && std::abs(bounds.b) < 1e-4f && std::abs(bounds.c) < 1e-4f) {
+        try {
+            const auto slice = tracked_run(state->lines, self);
+            if (slice.meta && !slice.meta->map_font) {
+                const float half_height = DynamicFontAtlas::viewport_height() * .5f;
+                const float scale = std::abs(bounds.d) * half_height;
+                if (scale > 0 && std::isfinite(scale)) {
+                    const float expected = slice.meta->pixel_scale;
+                    if (expected > 0 && std::abs(scale - expected) <= .03f * expected) {
+                        const float origin_y = field<Point>(self, state->lines.origin).y;
+                        const float y = (bounds.ty + bounds.d * origin_y + 1.f) * half_height;
+                        bounds.ty += (std::round(y) - y) / half_height;
+                    }
+                    state->ui_px_per_pt.store(scale, std::memory_order_relaxed);
+                }
+            }
+        } catch (...) {}
+    }
+    render(self, command, bounds, color);
+}
+
+void run_dealloc_hook(ObjcId self, Selector command) noexcept {
+    const auto state = hook_state.acquire();
+    if (!state) return;
+    auto call = state->gate->enter();
+    auto& lines = state->lines;
+    const auto original = lines.dealloc_original.wait();
+    if (!original) return;
+    {
+        std::lock_guard lock(lines.mutex);
+        const auto data = field<void*>(self, lines.data);
+        auto& slot = lines.slot(data);
+        if (slot.run == self) slot = {};
+        else if (!lines.runs.empty()) {
+            const auto [first, last] = lines.runs.equal_range(data);
+            for (auto it = first; it != last; ++it) {
+                if (it->second.first == self) {
+                    lines.runs.erase(it);
+                    break;
+                }
+            }
+        }
+    }
+    typed_imp<DeallocFn>(original)(self, command);
+}
+
+float line_units(const RunSlice& slice) noexcept {
+    for (size_t i = slice.begin; i < slice.end; ++i) {
+        const auto& m = slice.meta->metrics[i];
+        if (m.em_units > 0 && m.jis_class != JisClass::latin) return m.em_units;
+    }
+    return slice.meta->metrics[slice.begin].em_units;
+}
+
+float slice_width(const RunSlice& slice) noexcept {
+    const auto& m = *slice.meta;
+    const auto& last = m.plan.positions[slice.end - 1];
+    return m.prefix[slice.end - 1] - m.prefix[slice.begin] + last.glyph.x_advance * m.units_to_points;
+}
+
+// Keep the original texture rectangle when moving the opening ink to the margin.
+ObjcId rebake(FontHookState::State& state, ObjcId source, const RunSlice& slice,
+              std::span<const float> delta, float shift, bool wrapped) {
+    const auto& parent = *slice.meta;
+    const float units = line_units(slice);
+    if (!(units > 0) || (shift == 0 && std::ranges::all_of(delta, [](float d) { return d == 0; })))
+        return source;
+    auto line = std::make_shared<RunMeta>();
+    line->point_size = parent.point_size;
+    line->kerning = parent.kerning;
+    line->units_to_points = parent.units_to_points;
+    line->pixel_scale = parent.pixel_scale;
+    line->map_font = parent.map_font;
+    line->proxy = parent.proxy;
+    line->proxy_state = parent.proxy_state;
+    const auto copy_range = [&](const auto& values, auto& target) {
+        target.assign(values.begin() + slice.begin, values.begin() + slice.end);
+    };
+    copy_range(parent.plan.positions, line->plan.positions);
+    copy_range(parent.plan.tokens, line->plan.tokens);
+    copy_range(parent.metrics, line->metrics);
+    copy_range(parent.kern_after, line->kern_after);
+    line->prefix.resize(delta.size() + 1);
+    float cumulative = 0;
+    long previous = 0;
+    for (size_t i = 0; i < delta.size(); ++i) {
+        auto& position = line->plan.positions[i];
+        auto& g = position.glyph;
+        if (shift && position.glyph_index != synthetic_glyph_index &&
+            line->metrics[i].jis_class == JisClass::opening) {
+            cumulative += shift * units;
+            shift = 0;
+            const long offset = std::lround(cumulative);
+            if (g.offset_x + offset < INT16_MIN || g.box_right + offset > INT16_MAX) return source;
+            g.offset_x = static_cast<int16_t>(g.offset_x + offset);
+            g.box_right = static_cast<int16_t>(g.box_right + offset);
+        }
+        cumulative += delta[i] * units;
+        const long adjusted = std::lround(cumulative);
+        const auto advance = g.x_advance + adjusted - previous;
+        if (advance < INT16_MIN || advance > INT16_MAX) return source;
+        g.x_advance = static_cast<int16_t>(advance);
+        line->prefix[i + 1] = parent.prefix[slice.begin + i + 1] - parent.prefix[slice.begin] +
+            adjusted * parent.units_to_points;
+        previous = adjusted;
+    }
+    const char* failure{};
+    const auto result = construct_run(state, line->proxy, *line, false, failure);
+    if (!result) return source;
+    set_point(result, state.lines.origin, field<Point>(source, state.lines.origin));
+    track_run(state.lines, result, {line, 0, delta.size(), wrapped});
+    return result;
+}
+
+using SplitFn = ObjcId (*)(ObjcId, Selector, float, ObjcId*);
+
+ObjcId split_hook(ObjcId self, Selector command, float width, ObjcId* leaving) noexcept {
+    const auto state = hook_state.acquire();
+    if (!state) return nullptr;
+    auto call = state->gate->enter();
+    auto& lines = state->lines;
+    const auto split = typed_imp<SplitFn>(lines.split_original.wait());
+    if (!split) return nullptr;
+    if (!call.extension_enabled() || !leaving || !(width > 0) || width >= FLT_MAX || !std::isfinite(width))
+        return split(self, command, width, leaving);
+    auto head = split(self, command, width, leaving);
+    if (!head || !*leaving) return head;
+    try {
+        const auto parent = tracked_run(lines, self);
+        if (!parent.meta) return head;
+        const auto& meta = *parent.meta;
+        const auto start = field<uint32_t>(self, lines.start);
+        const auto data = field<void*>(self, lines.data);
+        const auto bounds = [&](ObjcId first, ObjcId rest, RunSlice& line, RunSlice& tail) {
+            if (field<void*>(first, lines.data) != data || field<void*>(rest, lines.data) != data ||
+                field<uint32_t>(first, lines.start) != start ||
+                field<uint32_t>(rest, lines.end) != field<uint32_t>(self, lines.end)) return false;
+            const auto end = field<uint32_t>(first, lines.end);
+            const auto next = field<uint32_t>(rest, lines.start);
+            if (end < start || next < end || next - start >= parent.end - parent.begin) return false;
+            line = {parent.meta, parent.begin, parent.begin + (end - start) + parent.inclusive, true};
+            tail = {parent.meta, parent.begin + (next - start), parent.end};
+            return line.end > line.begin && line.end <= tail.begin;
+        };
+        RunSlice line, tail;
+        if (!bounds(head, *leaving, line, tail)) return head;
+        if (state->config.typography_mode() == TypographyMode::off) {
+            track_run(lines, head, line);
+            track_run(lines, *leaving, tail);
+            return head;
+        }
+        const auto forced_break = [&](size_t index) {
+            return meta.plan.tokens[index] == static_cast<uint8_t>(BreakToken::both);
+        };
+        if (forced_break(line.end - 1) || forced_break(line.end) || forced_break(tail.begin)) {
+            line.wrapped = false;
+            track_run(lines, head, line);
+            track_run(lines, *leaving, tail);
+            return head;
+        }
+        const auto options = typography_options(state->config);
+        const float em = line_units(line) * meta.units_to_points;
+        if (!(em > 0)) return head;
+        std::vector<float> delta;
+        const auto adjust = [&](const RunSlice& span) {
+            delta.resize(span.end - span.begin);
+            return layout_typography_line(std::span(meta.plan.positions).subspan(span.begin, delta.size()),
+                std::span(meta.metrics).subspan(span.begin, delta.size()), options,
+                {slice_width(span) / em, width / em, true, true, false, false, true, false}, delta);
+        };
+        // Ask the native splitter for the next legal break only when its ink fits.
+        // Its returned tail keeps using the parent's VBO and index range.
+        size_t candidate_end = tail.begin;
+        if (meta.plan.positions[candidate_end].codepoint == 0x200B) ++candidate_end;
+        while (candidate_end < parent.end && meta.plan.tokens[candidate_end] == 0) ++candidate_end;
+        if (candidate_end == parent.end && slice_width(parent) > width) {
+            const auto whole = adjust(parent);
+            if (whole.overflow_em <= 0.0001f) {
+                delta.back() -= whole.hanging_em;
+                const auto fitted = rebake(*state, self, parent, delta, whole.shift_em, false);
+                if (fitted != self) {
+                    *leaving = nullptr;
+                    return fitted;
+                }
+            }
+        }
+        if (candidate_end > tail.begin && candidate_end < parent.end &&
+            meta.plan.tokens[candidate_end] == static_cast<uint8_t>(BreakToken::word)) {
+            const RunSlice candidate{parent.meta, parent.begin, candidate_end};
+            if (adjust(candidate).overflow_em <= 0.0001f) {
+                ObjcId rest{};
+                const auto trial = split(self, command, (std::max)(width, slice_width(candidate) + .001f), &rest);
+                RunSlice longer, later;
+                if (trial && rest && bounds(trial, rest, longer, later) && longer.end == candidate_end) {
+                    head = trial;
+                    *leaving = rest;
+                    line = longer;
+                    tail = later;
+                }
+            }
+        }
+        track_run(lines, *leaving, tail);
+        track_run(lines, head, line);
+        const auto result = adjust(line);
+        delta.back() -= result.hanging_em;
+        return rebake(*state, head, line, delta, result.shift_em, true);
+    } catch (...) {
+        return head;
+    }
+}
+
+void justify_label(FontHookState::State& state, ObjcId label) {
+    auto& lines = state.lines;
+    const auto width = field<float>(label, lines.width);
+    auto cursor = field<Point>(label, lines.cursor);
+    const auto list = field<ObjcId>(label, lines.line_runs);
+    const auto style = field<ObjcId>(label, lines.style);
+    if (!(width > 0 && width < FLT_MAX && cursor.x > 0 && cursor.x < width) || !list || !style ||
+        field<uint32_t>(label, lines.line_count) == 1) return;
+    const auto& api = state.api;
+    using CountFn = uint32_t (*)(ObjcId, Selector);
+    using AtFn = ObjcId (*)(ObjcId, Selector, uint32_t);
+    using ReplaceFn = void (*)(ObjcId, Selector, uint32_t, ObjcId);
+    const auto lookup = [&](ObjcId object, Selector selector) {
+        const auto cls = api.object_getClass(object);
+        return cls && api.class_getInstanceMethod(cls, selector) ? api.objc_msg_lookup(object, selector) : nullptr;
+    };
+    const auto alignment = typed_imp<CountFn>(lookup(style, lines.alignment));
+    if (!alignment || alignment(style, lines.alignment) != 0) return;
+    const auto count = typed_imp<CountFn>(lookup(list, lines.count));
+    const auto at = typed_imp<AtFn>(lookup(list, lines.at));
+    const auto replace = typed_imp<ReplaceFn>(lookup(list, lines.replace));
+    if (!count || !at || !replace) return;
+    const auto n = count(list, lines.count);
+    if (!n) return;
+    struct Part { ObjcId run; RunSlice slice; size_t offset; float em; };
+    std::vector<Part> parts;
+    std::vector<RunPosition> positions;
+    std::vector<GlyphMetricsCache> metrics;
+    for (uint32_t i = 0; i < n; ++i) {
+        const auto run = at(list, lines.at, i);
+        if (!run || api.object_getClass(run) != state.run_class) return;
+        auto slice = tracked_run(lines, run);
+        const float em = slice.meta ? line_units(slice) * slice.meta->units_to_points : 0;
+        parts.push_back({run, slice, positions.size(), em});
+        if (!(em > 0)) continue;
+        const auto& meta = *slice.meta;
+        positions.insert(positions.end(), meta.plan.positions.begin() + slice.begin,
+                         meta.plan.positions.begin() + slice.end);
+        metrics.insert(metrics.end(), meta.metrics.begin() + slice.begin, meta.metrics.begin() + slice.end);
+        // Keep style boundaries separate while sharing the whole line's tier budgets.
+        positions.push_back({u'\n', synthetic_glyph_index, {}});
+        metrics.emplace_back();
+    }
+    // A soft split is the positive evidence for another line. Final and hard breaks lack it.
+    const float em = parts.back().em;
+    if (!parts.back().slice.wrapped || !(em > 0)) return;
+    std::vector<float> delta(positions.size());
+    justify_typography_line(positions, metrics, typography_options(state.config),
+        {cursor.x / em, width / em, true, true, false, false, true, false}, delta);
+    float added = 0;
+    for (uint32_t i = 0; i < n; ++i) {
+        auto& part = parts[i];
+        const auto& slice = part.slice;
+        auto run = part.run;
+        if (part.em > 0) {
+            auto changes = std::span(delta).subspan(part.offset, slice.end - slice.begin);
+            for (auto& value : changes) value *= em / part.em;
+            run = rebake(state, run, slice, changes, 0, false);
+        }
+        auto origin = field<Point>(run, lines.origin);
+        origin.x += added;
+        set_point(run, lines.origin, origin);
+        if (run == part.run) continue;
+        const auto baked = tracked_run(lines, run);
+        if (!baked.meta) continue;
+        added += slice_width(baked) - slice_width(slice);
+        replace(list, lines.replace, i, run);
+    }
+    cursor.x += added;
+    set_point(label, lines.cursor, cursor);
+}
+
+void finish_hook(ObjcId self, Selector command) noexcept {
+    const auto state = hook_state.acquire();
+    if (!state) return;
+    auto call = state->gate->enter();
+    const auto original = state->lines.finish_original.wait();
+    if (!original) return;
+    try {
+        if (call.extension_enabled()) justify_label(*state, self);
+    } catch (...) {}
+    typed_imp<DeallocFn>(original)(self, command);
+}
+
+void prepare_lines(FontHookState::State& state, RuntimeBridge& bridge) {
+    const auto& api = state.api;
+    if (!api.ivar_getTypeEncoding || !api.ivar_getOffset || !api.class_getInstanceSize) return;
+    auto& lines = state.lines;
+    const auto bind = [&](ObjcClass cls, const char* name, std::string_view types, std::ptrdiff_t& offset) {
+        const auto ivar = bridge.validated_ivar(cls, name);
+        const char* encoding = ivar ? api.ivar_getTypeEncoding(ivar) : nullptr;
+        if (!encoding || !*encoding || types.find(*encoding) == types.npos) return false;
+        offset = api.ivar_getOffset(ivar);
+        if (*encoding != '{') return true;
+        const std::string_view type(encoding);
+        return type.ends_with("=ff}") && static_cast<size_t>(offset) + sizeof(Point) <= api.class_getInstanceSize(cls);
+    };
+    const auto method = [&](ObjcClass cls, Selector selector, const char* expected) -> ObjcMethod {
+        const auto found = cls && selector ? api.class_getInstanceMethod(cls, selector) : nullptr;
+        return found && encoding_equals(api.method_getTypeEncoding(found), expected) ? found : nullptr;
+    };
+    const auto cls = state.run_class;
+    const auto render = method(cls, bridge.selector("renderWithBoundsToGL:color:"), render_encoding);
+    if (!render && state.config.typography_mode() == TypographyMode::off) return;
+    const auto split = method(cls, bridge.selector("splitAtWidth:leaving:"), "@16@0:4f8^@12");
+    if (!split) return;
+    const auto cleanup = method(cls, state.dealloc_selector, "v8@0:4");
+    const auto base = bridge.superclass(cls);
+    if (!cleanup || (base && api.class_getInstanceMethod(base, state.dealloc_selector) == cleanup)) return;
+    if (!bind(cls, "_runData", "^@", lines.data) || !bind(cls, "_start", "Ii", lines.start) ||
+        !bind(cls, "_end", "Ii", lines.end) || !bind(cls, "_origin", "{", lines.origin)) return;
+    lines.split = split;
+    lines.dealloc = cleanup;
+    lines.render = render;
+    if (state.config.typography_mode() != TypographyMode::strict_mode) return;
+    const auto label = api.objc_getClass("AP_Label");
+    const auto finish = method(label, bridge.selector("finishCurrentLine"), "v8@0:4");
+    if (!finish || !bind(label, "_layoutWidth", "f", lines.width) || !bind(label, "_cursor", "{", lines.cursor) ||
+        !bind(label, "_currentLineRuns", "@", lines.line_runs) || !bind(label, "_currentStyle", "@", lines.style) ||
+        !bind(label, "_numberOfLines", "Ii", lines.line_count)) return;
+    lines.count = bridge.selector("count");
+    lines.at = bridge.selector("objectAtIndex:");
+    lines.replace = bridge.selector("replaceObjectAtIndex:withObject:");
+    lines.alignment = bridge.selector("alignment");
+    if (lines.count && lines.at && lines.replace && lines.alignment) lines.finish = finish;
 }
 
 }
@@ -605,21 +1071,6 @@ FontHookState::FontHookState(const RuntimeApi& api, const Config& config, ProxyR
     try {
         state_ = std::make_shared<State>(api, config, proxies, proxy_class, logger, locale_state);
     } catch (...) {
-    }
-}
-
-bool FontHookState::bind_resource(std::string_view replacement_name,
-                                  std::shared_ptr<const MasterFont> master) noexcept {
-    if (!state_ || replacement_name.empty() || !master) return false;
-    try {
-        const auto* missing = master->missing_glyph();
-        if (!missing) return false;
-        std::lock_guard lock{hook_install_mutex};
-        if (state_->prepared || state_->retired) return false;
-        return state_->resources.try_emplace(std::string{replacement_name},
-                                            std::move(master), *missing).second;
-    } catch (...) {
-        return false;
     }
 }
 
@@ -727,6 +1178,9 @@ bool FontHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
 
         state_->font_data_class = font_data_class;
         state_->run_class = run_class;
+        state_->run_alloc_selector = alloc_selector;
+        state_->run_alloc = api.objc_msg_lookup(reinterpret_cast<ObjcId>(run_class), alloc_selector);
+        if (!state_->run_alloc) return false;
         state_->font_data_ivar = ivar;
         state_->font_name_ivar = name_ivar;
         state_->texture_selector = texture_selector;
@@ -736,8 +1190,7 @@ bool FontHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
         state_->run_method = run_method;
         state_->inherited_dealloc = inherited_dealloc;
         const auto body_italic_style = state_->config.body_italic_style();
-        if (const auto markup_class = body_italic_style == BodyItalicStyle::italic
-                ? nullptr : api.objc_getClass("INKMarkupFontSet")) {
+        if (const auto markup_class = api.objc_getClass("INKMarkupFontSet")) {
             const auto italic_selector = bridge.selector("italic");
             const auto italic = italic_selector
                 ? api.class_getInstanceMethod(markup_class, italic_selector) : nullptr;
@@ -753,24 +1206,11 @@ bool FontHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
                 if (body_italic_style == BodyItalicStyle::bold_italic) {
                     state_->markup_bold_italic_selector = font_getter("boldItalic");
                 }
-                if (state_->markup_bold_selector || state_->markup_bold_italic_selector) {
+                if (body_italic_style == BodyItalicStyle::italic || state_->markup_bold_selector ||
+                    state_->markup_bold_italic_selector) {
                     state_->markup_italic_method = italic;
                 }
             }
-        }
-        if (state_->config.map_label_scale() != 1.0f) {
-            const auto style = bridge.instance_method("MapMarkerView", bridge.selector("restyleIfNeeded"));
-            const auto factory = bridge.class_method("UIFont", bridge.selector("fontWithName:size:"));
-            if (!style || !factory ||
-                !encoding_equals(api.method_getTypeEncoding(style), "v8@0:4") ||
-                !encoding_equals(api.method_getTypeEncoding(factory), "@16@0:4@8f12")) return false;
-            state_->marker_style_method = style;
-            state_->font_factory_method = factory;
-        }
-        bool static_shader = false;
-        for (const auto& [name, resource] : state_->resources) {
-            (void)name;
-            static_shader |= resource.master->distance_field();
         }
         if (!state_->dynamic_resources.empty()) {
             auto& state = *state_;
@@ -792,15 +1232,26 @@ bool FontHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
                 state.texture_methods = {texture_class, init, name, size};
             }
         }
-        if (static_shader || state_->page_proxy_init) {
+        if (state_->page_proxy_init) {
             const auto selector = bridge.selector("initWithVertex:fragment:mask:");
             const auto method = bridge.instance_method("AP_GLProgram", selector);
             if (method && encoding_equals(api.method_getTypeEncoding(method), "@20@0:4r*8r*12i16")) {
                 state_->shader_method = method;
             } else {
-                if (static_shader) return false;
                 state_->page_proxy_init = nullptr;
             }
+        }
+        if (state_->page_proxy_init) prepare_lines(*state_, bridge);
+        if (state_->config.map_label_scale() != 1.0f || state_->lines.render) {
+            const auto style = bridge.instance_method("MapMarkerView", bridge.selector("restyleIfNeeded"));
+            const auto factory = bridge.class_method("UIFont", bridge.selector("fontWithName:size:"));
+            if (style && factory && encoding_equals(api.method_getTypeEncoding(style), "v8@0:4") &&
+                encoding_equals(api.method_getTypeEncoding(factory), "@16@0:4@8f12") &&
+                api.method_getImplementation(style) && api.method_getImplementation(factory)) {
+                state_->marker_style_method = style;
+                state_->font_factory_method = factory;
+            } else if (state_->config.map_label_scale() != 1.0f) return false;
+            else state_->lines.render = nullptr;
         }
         state_->gate = &gate;
         gate.disable();
@@ -839,6 +1290,15 @@ bool FontHookState::stage(HookTransaction& transaction) noexcept {
             return false;
         }
         state_->dealloc_callback_published = true;
+        auto& lines = state_->lines;
+        if (lines.split &&
+            (!transaction.stage(lines.dealloc, "v8@0:4", callback_imp(&run_dealloc_hook), lines.dealloc_original) ||
+             !transaction.stage(lines.split, "@16@0:4f8^@12", callback_imp(&split_hook), lines.split_original)))
+            return false;
+        if (lines.finish && !transaction.stage(lines.finish, "v8@0:4", callback_imp(&finish_hook),
+                                                lines.finish_original)) return false;
+        if (lines.render && !transaction.stage(lines.render, render_encoding, callback_imp(&render_hook),
+                                               lines.render_original)) return false;
         if (state_->shader_method && !transaction.stage(state_->shader_method,
                 "@20@0:4r*8r*12i16", callback_imp(&font_shader_init_hook),
                 state_->shader_original)) return false;
@@ -870,36 +1330,19 @@ bool FontHookState::release_cached_proxies_after_idle() noexcept {
     try {
         const ObjcObjects objects(state_->api);
         bool released = true;
-        for (auto& [name, resource] : state_->resources) {
-            (void)name;
-            auto& cache = resource.proxy_cache;
-            std::lock_guard lock{cache.mutex};
-            const auto proxy = cache.proxy.load(std::memory_order_relaxed);
-            if (!proxy) continue;
-            if (objects.release(proxy)) {
-                cache.proxy.store(nullptr, std::memory_order_release);
-            } else {
-                released = false;
-            }
+        for (auto* fonts : {&state_->map_fonts, &state_->emphasis_italic_fonts}) {
+            std::erase_if(*fonts, [&](ObjcId font) { return objects.release(font); });
+            released &= fonts->empty();
         }
         for (auto& [name, resource] : state_->dynamic_resources) {
             (void)name;
             std::lock_guard lock{resource.mutex};
-            if (!resource.atlas) continue;
-            bool pages_released = true;
-            for (uint16_t i = 0; i < resource.atlas->page_limit(); ++i) {
-                auto& page = resource.pages[i];
-                const auto proxy = page.load(std::memory_order_relaxed);
-                if (!proxy) continue;
-                if (objects.release(proxy)) {
-                    page.store(nullptr, std::memory_order_relaxed);
-                } else {
-                    pages_released = false;
-                }
-            }
             // Surviving runs keep their atlas through their page proxy.
-            if (pages_released) resource.atlas.reset();
-            released &= pages_released;
+            for (auto& bucket : resource.pixels) {
+                if (!bucket || bucket->release_pages(objects)) bucket.reset();
+                else released = false;
+            }
+            released &= resource.release_pages(objects);
         }
         return released;
     } catch (...) {
@@ -931,9 +1374,8 @@ bool FontHookState::mapping_enabled(std::string_view original_name) const noexce
         std::lock_guard lock{hook_install_mutex};
         const auto mapping = state_->mappings.find(original_name);
         if (mapping == state_->mappings.end()) return false;
-        const auto found = state_->resources.find(mapping->second->replacement_name);
-        return (found != state_->resources.end() && found->second.enabled.load(std::memory_order_relaxed)) ||
-            state_->dynamic_resources.contains(original_name);
+        const auto found = state_->dynamic_resources.find(original_name);
+        return found != state_->dynamic_resources.end() && found->second.atlas;
     } catch (...) {
         return false;
     }
@@ -976,8 +1418,8 @@ ObjcId font_data_init_hook(ObjcId self, Selector command, ObjcId name, ObjcId da
     if (!result) return result;
     try {
         const auto* utf8 = name ? state->objects.utf8_string(name) : nullptr;
-        if (utf8 && *utf8 && state->identities.record(result, utf8)) return result;
-        state->identities.erase(result);
+        if (!utf8 || !*utf8 || !state->identities.record(result, utf8)) state->identities.erase(result);
+        state->identity_revision.fetch_add(1, std::memory_order_release);
     } catch (...) {
     }
     return result;
@@ -998,7 +1440,10 @@ void font_data_dealloc_hook(ObjcId self, Selector command) noexcept {
         return;
     }
     auto call = state->gate->enter();
-    if (call.extension_enabled()) state->identities.erase(self);
+    if (call.extension_enabled()) {
+        state->identities.erase(self);
+        state->identity_revision.fetch_add(1, std::memory_order_release);
+    }
     call_delegate();
 }
 
@@ -1024,7 +1469,6 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
     const std::span<const uint16_t> input{characters, length};
     const bool use_external = needs_replacement(input);
     if (!use_external && !state->config.diagnostic_replacement()) return delegate();
-    const bool non_ascii_input = contains_non_ascii(characters, length);
     ObjcId observed_font_data{};
     ObjcClass observed_font_data_class{};
     std::string unmapped_original;
@@ -1033,7 +1477,7 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
     float observed_point_size{};
     uint32_t observed_failure_codepoint{};
     const auto log_ordinary_failure = [&](const char* reason) noexcept {
-        if (!non_ascii_input) return;
+        if (!state->logger || !contains_non_ascii(characters, length)) return;
         log_run_delegate(state->logger, ordinary_original, ordinary_replacement, reason,
                          characters, length, observed_font_data,
                          observed_font_data_class, observed_point_size,
@@ -1045,7 +1489,6 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
     }
     ReentrancyGuard guard{run_hook_active};
     bool diagnostic_active = false;
-    std::string_view diagnostic_replacement;
     const DiagnosticReplacement* diagnostic_config = nullptr;
     std::uint32_t diagnostic_codepoint{};
     std::uint32_t diagnostic_distinct_count{};
@@ -1075,6 +1518,31 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
         if (observed_font_data_class != state->font_data_class) {
             log_ordinary_failure("font_data_class_mismatch");
             return delegate();
+        }
+        thread_local RecentDynamicRun recent;
+        const auto revision = state->identity_revision.load(std::memory_order_acquire);
+        const float observed_scale = state->ui_px_per_pt.load(std::memory_order_relaxed);
+        std::shared_ptr<FontHookState::State::PixelPages> pixels;
+        if (!state->config.diagnostic_replacement() && recent.font_data == font_data &&
+            recent.font == self && recent.observed_scale == observed_scale &&
+            recent.identity_revision == revision && recent.instance == state->instance && recent.meta &&
+            (!recent.meta->pixel_scale || (pixels = recent.pixel_pages.lock())) &&
+            recent.meta->kerning == kerning && recent.characters.size() == input.size() &&
+            std::memcmp(recent.characters.data(), input.data(), input.size_bytes()) == 0) {
+            const auto getter = state->api.objc_msg_lookup(self, state->point_size_selector);
+            const auto proxy = recent.resource->pages[recent.page].load(std::memory_order_acquire);
+            if (proxy && getter && typed_imp<PointSizeFn>(getter)(self, state->point_size_selector) *
+                    state->config.font_scale() == recent.meta->point_size) {
+                const char* reason{};
+                const auto run = construct_run(*state, proxy, *recent.meta, false, reason);
+                if (!run) {
+                    log_ordinary_failure(reason);
+                    return delegate();
+                }
+                if (state->lines.split)
+                    track_run(state->lines, run, {recent.meta, 0, recent.meta->plan.positions.size()});
+                return run;
+            }
         }
         const FontMapping* mapping{};
         bool named{};
@@ -1127,18 +1595,25 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
         }
         point_size *= state->config.font_scale();
         observed_point_size = point_size;
-        if (!std::isfinite(point_size) || point_size <= 0.0f) {
+        if (!std::isfinite(point_size) || point_size <= 0.0f || !std::isfinite(kerning)) {
             log_diagnostic_failure("point_size_lookup_failed");
             log_ordinary_failure("point_size_lookup_failed");
             return delegate();
         }
 
+        const auto found = state->dynamic_resources.find(ordinary_original);
+        if (found == state->dynamic_resources.end() || !found->second.atlas) {
+            log_ordinary_failure("resource_missing");
+            return delegate();
+        }
+        auto& base = found->second;
+        if (!state->page_proxy_init) {
+            log_ordinary_failure("dynamic_proxy_unavailable");
+            return delegate();
+        }
         if (length != 0) {
             const auto* diagnostic = state->config.diagnostic_replacement_for(ordinary_original);
-            const auto diagnostic_resource = diagnostic ? state->resources.find(ordinary_replacement)
-                                                        : state->resources.end();
-            if (diagnostic_resource != state->resources.end() &&
-                diagnostic_resource->second.enabled.load(std::memory_order_relaxed)) {
+            if (diagnostic && base.diagnostic_enabled.load(std::memory_order_relaxed)) {
                 if (!diagnostic->phrase.empty()) {
                     diagnostic_codepoint = diagnostic->phrase.front();
                     diagnostic_distinct_count = static_cast<std::uint32_t>(diagnostic->phrase.size());
@@ -1150,183 +1625,149 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
                         diagnostic_codepoint, 0, std::memory_order_acq_rel);
                 }
                 if (diagnostic_active) {
-                    diagnostic_replacement = mapping->replacement_name;
                     diagnostic_config = diagnostic;
                 }
             }
         }
 
-        thread_local RunPlan plan;
-        if (!diagnostic_active && use_external) {
-            const auto found = state->dynamic_resources.find(ordinary_original);
-            if (state->page_proxy_init && found != state->dynamic_resources.end() && found->second.atlas) {
-                auto& resource = found->second;
-                thread_local RecentDynamicRun recent;
-                try {
-                    // Atlas pages retain their positions until the atlas is destroyed.
-                    // The weak owner distinguishes replacements even if addresses are reused.
-                    if (recent.atlas.owner_before(resource.atlas) || resource.atlas.owner_before(recent.atlas) ||
-                        recent.characters.size() != input.size() ||
-                        std::memcmp(recent.characters.data(), input.data(), input.size_bytes()) != 0) {
-                        recent.atlas.reset();
-                        if (const auto page = resolve_dynamic_run(resource, input, recent.plan)) {
-                            recent.characters.assign(input.begin(), input.end());
-                            recent.page = *page;
-                            recent.atlas = resource.atlas;
-                        }
-                    }
-                    if (!recent.atlas.expired()) {
-                        if (const auto proxy = dynamic_page_proxy(*state, resource, recent.page)) {
-                            const char* failure{};
-                            if (const auto run = construct_run(*state, proxy, recent.plan, point_size, kerning,
-                                                               false, failure)) return run;
-                        }
-                    }
-                } catch (...) {
-                    // Retry the complete run with the static resource below.
-                }
-            }
+        bool map_font{}, italic_emphasis{};
+        {
+            std::lock_guard lock{state->fonts_mutex};
+            map_font = state->map_fonts.contains(self);
+            italic_emphasis = !map_font && state->emphasis_italic_fonts.contains(self);
         }
-
-        const auto found = state->resources.find(ordinary_replacement);
-        if (found == state->resources.end()) {
-            log_ordinary_failure("resource_missing");
-            return delegate();
-        }
-        auto& resource = found->second;
-        if (!resource.enabled.load(std::memory_order_relaxed)) {
-            log_ordinary_failure("mapping_disabled");
-            return delegate();
-        }
-
-        PlanError plan_error = PlanError::none;
+        if (!diagnostic_active && !map_font && observed_scale > 0)
+            pixels = base.pixel_pages(point_size * observed_scale, state->objects);
+        FontHookState::State::Pages* pages = &base;
+        if (pixels) pages = pixels.get();
+        std::optional<uint16_t> page;
+        std::shared_ptr<RunMeta> selected;
+        const auto options = typography_options(state->config);
         if (diagnostic_active) {
             const auto& diagnostic = *diagnostic_config;
-            std::u16string probe;
+            std::vector<uint16_t> probe;
             if (!diagnostic.phrase.empty()) {
                 probe.reserve(diagnostic.phrase.size());
                 for (const auto codepoint : diagnostic.phrase) {
-                    probe.push_back(static_cast<char16_t>(codepoint));
+                    probe.push_back(static_cast<uint16_t>(codepoint));
                 }
             } else {
                 probe.reserve(static_cast<size_t>(diagnostic.distinct_count) * diagnostic.repetitions);
                 for (std::uint32_t repetition = 0; repetition < diagnostic.repetitions; ++repetition) {
                     for (std::uint32_t offset = 0; offset < diagnostic.distinct_count; ++offset) {
-                        probe.push_back(static_cast<char16_t>(diagnostic.codepoint + offset));
+                        probe.push_back(static_cast<uint16_t>(diagnostic.codepoint + offset));
                     }
                 }
             }
-            plan_error = build_run_plan_into(*resource.master, std::span<const char16_t>{probe}, plan);
-            if (plan_error != PlanError::none) {
+            selected = std::make_shared<RunMeta>();
+            page = resolve_dynamic_run(base, probe, *selected, options, point_size, kerning);
+            if (!page) {
                 log_diagnostic_failure("plan_failed");
-                state->disable(mapping->replacement_name);
+                state->disable_diagnostic(ordinary_original);
                 return delegate();
             }
             std::lock_guard lock{state->diagnostic_mutex};
             state->diagnostic_observation = DiagnosticObservation{
                 static_cast<std::uint16_t>(diagnostic_codepoint),
-                plan.positions.front().glyph_index,
-                static_cast<std::uint32_t>(plan.positions.size()),
+                selected->plan.positions.front().glyph_index,
+                static_cast<std::uint32_t>(selected->plan.positions.size()),
                 diagnostic_distinct_count};
         } else {
-            if (!use_external || !resource.master ||
-                (state->locale_state && state->locale_state->mode() == LocaleMode::en)) return delegate();
-            plan_error = build_run_plan_into(*resource.master, input, plan);
+            if (!use_external) return delegate();
+            // Glyph positions remain valid for the lifetime of their atlas.
+            if (recent.instance != state->instance || recent.resource != pages || recent.font != self ||
+                recent.identity_revision != revision || (pixels && recent.pixel_pages.lock() != pixels) ||
+                !recent.meta || recent.meta->point_size != point_size || recent.meta->kerning != kerning ||
+                recent.characters.size() != input.size() ||
+                std::memcmp(recent.characters.data(), input.data(), input.size_bytes()) != 0) {
+                recent.meta.reset();
+                auto prepared = std::make_shared<RunMeta>();
+                prepared->map_font = map_font;
+                auto resolved = resolve_dynamic_run(*pages, input, *prepared, options, point_size, kerning,
+                                                    italic_emphasis);
+                if (!resolved && pixels) {
+                    // Some DirectWrite implementations expose Factory2 but reject the requested rendering mode.
+                    pixels.reset();
+                    pages = &base;
+                    resolved = resolve_dynamic_run(base, input, *prepared, options, point_size, kerning,
+                                                   italic_emphasis);
+                }
+                if (resolved) {
+                    recent.characters.assign(input.begin(), input.end());
+                    recent.page = *resolved;
+                    recent.resource = pages;
+                    recent.pixel_pages = pixels;
+                    recent.instance = state->instance;
+                    recent.meta = std::move(prepared);
+                }
+            }
+            if (recent.meta) {
+                recent.font_data = font_data;
+                recent.font = self;
+                recent.observed_scale = observed_scale;
+                recent.identity_revision = revision;
+                page = recent.page;
+                selected = recent.meta;
+            }
         }
-        if (plan_error != PlanError::none) {
-            if (plan_error == PlanError::missing_glyph && resource.master && state->logger) {
+        auto& resource = *pages;
+        if (!page) {
+            const char* reason = "dynamic_run_unavailable";
+            if (state->logger) {
                 for (uint32_t index = 0; index < length; ++index) {
                     const uint32_t codepoint = characters[index];
-                    if (classify_break(static_cast<char16_t>(codepoint)) == BreakToken::both) {
-                        if (resource.master->glyph_for(u' ')) continue;
-                        observed_failure_codepoint = u' ';
+                    if (codepoint >= 0xD800 && codepoint <= 0xDFFF) {
+                        observed_failure_codepoint = codepoint;
+                        reason = "route_surrogate";
                         break;
                     }
-                    if (!resource.master->index_for(codepoint)) {
+                    if (classify_break(static_cast<char16_t>(codepoint)) == BreakToken::both) {
+                        if (resource.western->glyph_for(u' ')) continue;
+                        observed_failure_codepoint = u' ';
+                        reason = "route_missing_glyph";
+                        break;
+                    }
+                    if (!resource.atlas->resolve(codepoint)) {
                         observed_failure_codepoint = codepoint;
+                        reason = "route_missing_glyph";
                         break;
                     }
                 }
-                if (!first_missing_glyph_warning(*state, mapping->replacement_name, observed_failure_codepoint)) {
+                if (observed_failure_codepoint &&
+                    !first_missing_glyph_warning(*state, mapping->replacement_name, observed_failure_codepoint)) {
                     return delegate();
                 }
             }
-            log_ordinary_failure(route_failure_reason(plan_error));
+            log_ordinary_failure(reason);
             return delegate();
         }
 
-        const auto& objects = state->objects;
         const char* proxy_failure{};
-        const auto create_proxy = [&]() noexcept -> ObjcId {
-            const auto created = make_proxy_carrier(*state, mapping->replacement_name,
-                                                    *resource.master, resource.missing, proxy_failure);
-            if (!created) return nullptr;
-            ObjcId texture{};
-            try {
-                ObjcSuper super{created, state->font_data_class};
-                const auto getter = state->api.objc_msg_lookup_super(
-                    &super, state->texture_selector);
-                if (getter) texture = typed_imp<TextureFn>(getter)(created,
-                                                                   state->texture_selector);
-            } catch (...) {
-            }
-            if (!texture) {
-                objects.release(created);
-                proxy_failure = "texture_lookup_failed";
-                return nullptr;
-            }
-            const auto attached = diagnostic_active && diagnostic_config
-                ? state->proxies->attach_diagnostic(
-                    created, resource.master, texture,
-                    ProxyDiagnostic{state->logger, diagnostic_config->original_name,
-                                    diagnostic_codepoint})
-                : state->proxies->attach(created, resource.master, texture);
-            if (!attached) {
-                objects.release(created);
-                proxy_failure = "proxy_attach_failed";
-                return nullptr;
-            }
-            return created;
-        };
-
-        ObjcId proxy{};
-        const bool temporary_proxy = diagnostic_active;
-        if (temporary_proxy) {
-            proxy = create_proxy();
-        } else {
-            auto& cache = resource.proxy_cache;
-            proxy = cache.proxy.load(std::memory_order_acquire);
-            if (!proxy) {
-                std::lock_guard lock{cache.mutex};
-                proxy = cache.proxy.load(std::memory_order_relaxed);
-                if (!proxy) {
-                    proxy = create_proxy();
-                    cache.proxy.store(proxy, std::memory_order_release);
-                    if (proxy && state->logger) {
-                        state->logger->write(LogSeverity::info,
-                                             "font proxy cache replacement=%s outcome=created",
-                                             mapping->replacement_name.c_str());
-                    }
-                }
-            }
-        }
+        const auto proxy = dynamic_page_proxy(*state, resource, *page, diagnostic_config, diagnostic_codepoint);
         if (!proxy) {
-            const auto* reason = proxy_failure ? proxy_failure : "proxy_cache_failed";
+            const auto* reason = "dynamic_proxy_failed";
             log_diagnostic_failure(reason);
             log_ordinary_failure(reason);
-            state->disable(mapping->replacement_name);
+            if (diagnostic_active) state->disable_diagnostic(ordinary_original);
             return delegate();
         }
 
-        const auto autoreleased = construct_run(*state, proxy, plan, point_size, kerning,
-                                                 temporary_proxy, proxy_failure);
+        if (!diagnostic_active && selected->proxy != proxy) {
+            selected->proxy = proxy;
+            selected->proxy_state = state->proxies->find(proxy).get();
+        }
+        const auto autoreleased = construct_run(*state, proxy, *selected, diagnostic_active, proxy_failure);
         if (!autoreleased) {
             log_diagnostic_failure(proxy_failure);
             log_ordinary_failure(proxy_failure);
-            state->disable(mapping->replacement_name);
+            if (diagnostic_active) state->disable_diagnostic(ordinary_original);
             return delegate();
         }
+        if (!diagnostic_active && state->lines.split) {
+            track_run(state->lines, autoreleased, {selected, 0, selected->plan.positions.size()});
+        }
         if (diagnostic_active && diagnostic_config) {
+            const auto& plan = selected->plan;
             if (state->logger) {
                 state->logger->write(
                     LogSeverity::info,
@@ -1352,7 +1793,7 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
     } catch (...) {
         if (diagnostic_active) {
             log_diagnostic_failure("exception");
-            state->disable(diagnostic_replacement);
+            state->disable_diagnostic(ordinary_original);
         }
         log_ordinary_failure("exception");
         return delegate();

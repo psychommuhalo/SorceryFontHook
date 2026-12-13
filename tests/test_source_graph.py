@@ -23,11 +23,17 @@ class SourceGraphTests(unittest.TestCase):
             self.assertTrue(specs)
             context = {(route, "root", "A"): ("Source owner: s1",)}
             source_index = {
-                "fallback": {},
+                "body_slots": {},
                 "concat": {route: tuple((route, spec.key, spec.canonical_original) for spec in specs)},
             }
-            graph = SourceGraph("snapshot", {"entries": []}, {"entries": [{}]}, "digest",
-                                {route: (doc, specs)}, source_index, context, {"s1-reference": b"source"})
+            registry = {"entries": [], "fixed_templates": [{
+                "document": "s1-reference",
+                "segments": [[{"json_pointer": "/content/0", "original": "A "}]],
+            }]}
+            migrated_rows = {(route, "leaf", "First"): ("首句", 3)}
+            graph = SourceGraph("snapshot", {"entries": []}, registry, "digest",
+                                {route: (doc, specs)}, source_index, context, migrated_rows,
+                                {"s1-reference": b"source"})
             key = input_key({"localization_source": sha256_tree(source)}, b"{}", preview_templates=False)
             cache = root / "graph.bin"
             graph.write(cache, key)
@@ -39,6 +45,10 @@ class SourceGraphTests(unittest.TestCase):
             self.assertIsNone(SourceGraph.load(cache, changed))
             self.assertIsNone(SourceGraph.load(cache, input_key(
                 {"localization_source": sha256_tree(source)}, b'{"changed":true}', preview_templates=False,
+            )))
+            self.assertIsNone(SourceGraph.load(cache, input_key(
+                {"localization_source": sha256_tree(source), "template_context": "changed"},
+                b"{}", preview_templates=False,
             )))
             cache.write_bytes(cache.read_bytes()[:-1])
             self.assertIsNone(SourceGraph.load(cache, key))

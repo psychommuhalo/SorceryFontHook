@@ -4,6 +4,9 @@
 #include "sfh/config.h"
 
 #include <windows.h>
+#ifdef DrawText
+#undef DrawText
+#endif
 #include <d2d1.h>
 #include <dwrite_3.h>
 #include <wrl/client.h>

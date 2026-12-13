@@ -2,27 +2,21 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
-from .core import TranslationRow, _document_for, _indexed_stitch_names, _l_number, _read_source_document, _resolve_row
-
 from typing import Any, Mapping
 
-from .core import ImportValidationError, _pointer_tokens, canonical_pointer, resolve_pointer
-
-
-def _pointer_sort_key(pointer: str) -> tuple[tuple[int, int | str], ...]:
-    """Sort JSON-pointer descendants in their readable AST order."""
-
-    branch_order = {"then": 0, "otherwise": 1}
-    result: list[tuple[int, int | str]] = []
-    for token in _pointer_tokens(pointer):
-        if token.isdecimal():
-            result.append((0, int(token)))
-        elif token in branch_order:
-            result.append((1, branch_order[token]))
-        else:
-            result.append((2, token))
-    return tuple(result)
+from .ast_schema import is_condition_node as _condition_node
+from .core import TranslationRow, _document_for, _indexed_stitch_names, _l_number, _read_source_document, _resolve_row
+from .primitives import ImportValidationError, _pointer_tokens, canonical_pointer, resolve_pointer
+from .source_window_ir import (
+    execution_path as _execution_path,
+    pointer_sort_key as _pointer_sort_key,
+    render_children,
+    visible_expression as _visible_expression,
+    walk_source,
+    window_bounds,
+)
 
 
 # ``source_pointer_ordinal`` is deliberately a structural JSON-pointer order.
@@ -53,35 +47,7 @@ _SOURCE_OCCURRENCE_ORDER_CACHE: dict[
 
 def _build_source_pointer_index(document: object) -> dict[str, tuple[int, ...]]:
     """Index every reachable JSON pointer ordinal in one source document."""
-
-    index: dict[str, tuple[int, ...]] = {"": ()}
-    # JSON source documents are acyclic.  An explicit stack keeps this helper
-    # independent of the maximum nesting depth of a story fixture.
-    pending: list[tuple[object, tuple[str | int, ...], tuple[int, ...]]] = [
-        (document, (), ())
-    ]
-    while pending:
-        current, tokens, ordinal = pending.pop()
-        if isinstance(current, list):
-            for child_index in range(len(current) - 1, -1, -1):
-                child_tokens = (*tokens, child_index)
-                child_ordinal = (*ordinal, child_index)
-                index[canonical_pointer(child_tokens)] = child_ordinal
-                pending.append((current[child_index], child_tokens, child_ordinal))
-        elif isinstance(current, Mapping):
-            items = tuple(current.items())
-            for key_index in range(len(items) - 1, -1, -1):
-                key, child = items[key_index]
-                # JSON object keys are strings.  Keep the same effective
-                # contract as source_pointer_ordinal for non-JSON mappings:
-                # non-string keys cannot be addressed by an RFC-6901 token.
-                if not isinstance(key, str):
-                    continue
-                child_tokens = (*tokens, key)
-                child_ordinal = (*ordinal, key_index)
-                index[canonical_pointer(child_tokens)] = child_ordinal
-                pending.append((child, child_tokens, child_ordinal))
-    return index
+    return {node.json_pointer: node.ordinal for node in walk_source(document)}
 
 
 def _source_pointer_index(document: object) -> dict[str, tuple[int, ...]]:
@@ -165,15 +131,8 @@ def source_window_ordinal(document: object, pointer: str, window: tuple[int, int
     instead of the ``buildingBlocks`` mapping's declaration order.
     """
 
-    if (
-        not isinstance(window, (tuple, list))
-        or len(window) != 2
-        or any(isinstance(value, bool) or not isinstance(value, int) for value in window)
-        or window[0] < 0
-        or window[1] <= window[0]
-    ):
-        raise ImportValidationError(f"invalid source window: {window}")
-    return (*source_occurrence_ordinal(document, pointer), window[0])
+    start, _ = window_bounds(window)
+    return (*source_occurrence_ordinal(document, pointer), start)
 
 
 def _source_path(tokens: tuple[str | int, ...]) -> str:
@@ -207,66 +166,28 @@ def _building_block_anchors(document: object) -> dict[str, tuple[int, ...]]:
     direct: dict[str, list[tuple[int, ...]]] = {}
     edges: dict[str, list[tuple[str, tuple[int, ...]]]] = {}
 
-    # These nodes are executable/control payloads, not visible story calls.
-    # In particular, a BuildingBlock nested in ``params`` must not become an
-    # apparent direct call merely because the generic JSON walker descends
-    # into its argument object.
-    control_nodes = frozenset(
-        ("action", "doFuncs", "divert", "func", "get", "option", "return", "set")
-    )
+    visible_children = partial(render_children, condition_before_controls=True)
 
-    def visit(value: Any, tokens: tuple[str | int, ...], owner: str | None) -> None:
-        if isinstance(value, Mapping):
-            called = value.get("buildingBlock")
-            if isinstance(called, str):
-                if owner is None:
-                    try:
-                        ordinal = source_pointer_ordinal(document, _source_path(tokens))
-                    except ImportValidationError:
-                        ordinal = ()
-                    direct.setdefault(called, []).append(ordinal)
-                else:
-                    # Store only the path inside the caller definition.  It
-                    # is appended to the caller's story anchor below.
-                    prefix = ("buildingBlocks", owner)
-                    if tokens[:2] == prefix:
-                        try:
-                            # Derive the definition-local ordinal from the
-                            # already indexed full-document path.  Calling
-                            # source_pointer_ordinal on every definition
-                            # object would build one additional tree index per
-                            # BuildingBlock and was the main full-export cost.
-                            full_pointer = _source_path(tokens)
-                            owner_pointer = _source_path(prefix)
-                            full_ordinal = source_pointer_ordinal(document, full_pointer)
-                            owner_ordinal = source_pointer_ordinal(document, owner_pointer)
-                            local = full_ordinal[len(owner_ordinal):]
-                        except (ImportValidationError, KeyError, TypeError):
-                            local = ()
-                        edges.setdefault(called, []).append((owner, local))
-                # BuildingBlock arguments are evaluation data and the call is
-                # opaque for source-order anchoring.  Do not descend into
-                # params or any other invocation payload.
-                return
-            # Hard controls have no visible callsite.  A condition is the one
-            # exception: its then/otherwise branches can contain visible
-            # calls, while its predicate is control data and must be skipped.
-            if "condition" in value:
-                if "then" in value:
-                    visit(value["then"], (*tokens, "then"), owner)
-                if "otherwise" in value:
-                    visit(value["otherwise"], (*tokens, "otherwise"), owner)
-                return
-            if set(value) & control_nodes:
-                return
-            for key, child in value.items():
-                if key == "params":
-                    continue
-                visit(child, (*tokens, str(key)), owner)
-            return
-        if isinstance(value, list):
-            for index, child in enumerate(value):
-                visit(child, (*tokens, index), owner)
+    def visit(value: Any, path: tuple[str | int, ...], owner: str | None) -> None:
+        for node in walk_source(value, path, children=visible_children):
+            if not isinstance(node.value, Mapping) or not isinstance(called := node.value.get("buildingBlock"), str):
+                continue
+            pointer = node.json_pointer
+            if owner is None:
+                try:
+                    ordinal = source_pointer_ordinal(document, pointer)
+                except ImportValidationError:
+                    ordinal = ()
+                direct.setdefault(called, []).append(ordinal)
+                continue
+            # Reuse the full structural index to retain mapping ordinals.
+            try:
+                full_ordinal = source_pointer_ordinal(document, pointer)
+                owner_ordinal = source_pointer_ordinal(document, canonical_pointer(path))
+                local = full_ordinal[len(owner_ordinal):]
+            except (ImportValidationError, KeyError, TypeError):
+                local = ()
+            edges.setdefault(called, []).append((owner, local))
 
     # Only stitches are direct gameplay occurrences.  Walking the whole
     # document here would incorrectly treat calls inside definitions as direct
@@ -400,44 +321,8 @@ def direct_render_leaf_pointers(document: object, pointer: str) -> tuple[str, ..
     except (ImportValidationError, TypeError):
         return ()
 
-    render_nodes = frozenset(("tag", "cycle", "random", "sequence"))
-    control_nodes = frozenset(
-        ("action", "doFuncs", "divert", "func", "get", "option", "return", "set")
-    )
-
-    def walk(node: object, path: tuple[str | int, ...]):
-        if isinstance(node, str):
-            yield canonical_pointer(path)
-            return
-        if isinstance(node, list):
-            for index, child in enumerate(node):
-                yield from walk(child, (*path, index))
-            return
-        if not isinstance(node, Mapping) or not node:
-            return
-        # Invocation parameters are evaluation data, not rendered children.
-        if "buildingBlock" in node or set(node) & control_nodes:
-            return
-        if "condition" in node:
-            if "then" in node:
-                yield from walk(node["then"], (*path, "then"))
-            if "otherwise" in node:
-                yield from walk(node["otherwise"], (*path, "otherwise"))
-            return
-        if len(node) == 1 and next(iter(node)) in render_nodes:
-            key = next(iter(node))
-            yield from walk(node[key], (*path, key))
-            return
-        # Unknown containers are traversed in their source mapping order.  A
-        # caller that wants a render window has already proved the shape; this
-        # fallback keeps the helper useful for older body snapshots without
-        # treating params/control branches as text.
-        for key, child in node.items():
-            if key == "params":
-                continue
-            yield from walk(child, (*path, str(key)))
-
-    return tuple(walk(value, tokens))
+    return tuple(node.json_pointer for node in walk_source(value, tokens, children=render_children)
+                 if isinstance(node.value, str))
 
 
 __all__ = (
@@ -571,68 +456,3 @@ def _classify_targets(
     return len(targets), tuple(
         sorted(shadowed, key=lambda row: row.exact_identity)
     )
-
-
-_RENDER = frozenset(("tag", "cycle", "random", "sequence"))
-
-
-def _render_node(value: object) -> str | None:
-    if isinstance(value, Mapping) and len(value) == 1:
-        key = next(iter(value))
-        if key in _RENDER and isinstance(value[key], list):
-            return key
-    return None
-
-
-def _condition_node(value: object) -> bool:
-    return isinstance(value, Mapping) and "condition" in value and set(value).issubset({"condition", "then", "otherwise"}) and "then" in value
-
-
-def _execution_path(document: object, pointer: str) -> str:
-    """Derive execution branches from the authoritative pointer ancestry."""
-    current = document
-    path = ["root"]
-    pending_render: str | None = None
-    for token in _pointer_tokens(pointer):
-        if isinstance(current, Mapping):
-            if _condition_node(current) and token in ("then", "otherwise"):
-                path.append(token)
-            render = _render_node(current)
-            if render is not None and token == render:
-                pending_render = render
-            if token not in current:
-                raise ImportValidationError(f"source pointer is stale: {pointer}")
-            current = current[token]
-            continue
-        if isinstance(current, list):
-            if not token.isascii() or not token.isdecimal() or (len(token) > 1 and token.startswith("0")):
-                raise ImportValidationError(f"source pointer is stale: {pointer}")
-            index = int(token)
-            if index >= len(current):
-                raise ImportValidationError(f"source pointer is stale: {pointer}")
-            if pending_render is not None:
-                path.extend((pending_render, token))
-                pending_render = None
-            current = current[index]
-            continue
-        raise ImportValidationError(f"source pointer is stale: {pointer}")
-    return "/".join(path)
-
-
-def _visible_expression(value: object) -> str:
-    """Return visible source text while omitting executable controls."""
-    if isinstance(value, str):
-        return value
-    if isinstance(value, list):
-        return "".join(_visible_expression(item) for item in value)
-    if not isinstance(value, Mapping):
-        return ""
-    if _condition_node(value):
-        then = _visible_expression(value.get("then", ""))
-        otherwise = _visible_expression(value.get("otherwise", ""))
-        return "{" + then + "|" + otherwise + "}"
-    dynamic = _render_node(value)
-    if dynamic is not None:
-        inside = "|".join(_visible_expression(item) or "∅" for item in value[dynamic])
-        return f"[{inside}]" if dynamic == "tag" else f"{{{inside}}}"
-    return ""

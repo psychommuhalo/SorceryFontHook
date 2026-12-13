@@ -1601,5 +1601,491 @@
     "translation": "地面上方",
     "stage": 1,
     "context": "例句：[The monster] stays close to the 【ground】.\n完整句子：[The monster] stays {close to|near|just above} the {forest floor|ground}.\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/giant-bat_extract.csv.json::Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦ForestFloor:03⟧"
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.defend.0.0.0",
+    "original": "You do not harm ",
+    "translation": "你没能伤到",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.defend.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.defend.1.0.1",
+    "original": " escapes your blow.",
+    "translation": "逃过了你的攻击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.5",
+    "original": " into a tree",
+    "translation": "撞在树上",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.monsterLines.weak.1.0.1",
+    "original": " flutters in a wild panic at your blow.",
+    "translation": "被你这一击打得惊慌失措，乱拍翅膀。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.dodge.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.0",
+    "original": "Blood is trickling ",
+    "translation": "鲜血正",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.0",
+    "original": "The ",
+    "translation": "这次",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.2",
+    "original": " is ",
+    "translation": "确实",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.strong.1.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.2",
+    "original": " as ",
+    "translation": "——",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.damageCaused.plays.playerLines.weak.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.0.0.0.0",
+    "original": "Then the creature is after your blood! ",
+    "translation": "紧接着，这怪物就要嗜血了！",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.1.0.0.1",
+    "original": " stays close. ",
+    "translation": "紧追不舍。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.1.1.0.1",
+    "original": " hounds and baffles you with its darkness. ",
+    "translation": "裹挟着黑暗如影随形，让你晕头转向。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.2",
+    "original": " at ",
+    "translation": "，朝着那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.4",
+    "original": ", but it ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.formatStrings.2.0.0.6",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.1",
+    "original": " catches you a grazing blow with its ",
+    "translation": "用它的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.12",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.3",
+    "original": " you with its ",
+    "translation": "你，就用它那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.5",
+    "original": ", and its ",
+    "translation": "，它的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.strong.0.0.9",
+    "original": " at your ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3",
+    "original": " you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5",
+    "original": " against ",
+    "translation": "在了",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.monsterLines.weak.0.0.7",
+    "original": ". You stumble, head spinning.",
+    "translation": "。你跌跌撞撞，头晕目眩。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.1",
+    "original": " your ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.3",
+    "original": " you ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.12",
+    "original": ".",
+    "translation": "的屏障。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.4",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monsterLeads.plays.playerLines.defend.1.0.6",
+    "original": " to put ",
+    "translation": "让",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.3",
+    "original": " to the ",
+    "translation": "到",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.0.0.6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1",
+    "original": " stays ",
+    "translation": "就",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.3",
+    "original": " the ",
+    "translation": "在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.defend.1.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.3",
+    "original": " its ",
+    "translation": "它那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0",
+    "original": "The ",
+    "translation": "那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2",
+    "original": " eyes ",
+    "translation": "的双眼",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.monstersPlan.plays.monsterLines.weak.0.0.3",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "The Bat's great wings buffet at your face, making it hard to see. ",
+    "translation": "蝙蝠巨大的翅膀扑打在你脸上，遮蔽了视线。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.0.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You stay ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.1.0.0.2",
+    "original": ".  ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.formatStrings.2.0.0.0",
+    "original": "You keep up your guard.  ",
+    "translation": "你维持着你的防御。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.3",
+    "original": " you, threatening but not ",
+    "translation": "，虽具威胁却",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.defend.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1",
+    "original": " tries to ",
+    "translation": "试图用",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.3",
+    "original": " you with its ",
+    "translation": "来",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.5",
+    "original": ", but you ",
+    "translation": "，但你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.strong.0.0.1",
+    "original": " comes at you furiously, but you push the blow away.",
+    "translation": "狂暴地向你扑来，但你格挡开了攻击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.5",
+    "original": ", but you ",
+    "translation": "，但你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.0.1",
+    "original": " with your ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.6.cycle.1.0",
+    "original": "dodge quickly ",
+    "translation": "快速闪避到",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerDefends.plays.monsterLines.weak.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.formatStrings.0.0.0.0",
+    "original": "You wait for the creature's wide wings to open and then you strike. ",
+    "translation": "你等待那宽大的翅膀张开，随后发动攻击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.formatStrings.0.1.0.0",
+    "original": "An opening appears. ",
+    "translation": "破绽出现了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.formatStrings.0.2.0.0",
+    "original": "Suddenly, you dive forwards. ",
+    "translation": "突然，你向前猛扑。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "Another chance follows. ",
+    "translation": "又一个机会紧随而至。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.formatStrings.1.1.0.0",
+    "original": "The creature is now afraid. ",
+    "translation": "这生物此刻感到了恐惧。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.defend.0.0.0",
+    "original": ", but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.defend.0.0.2",
+    "original": " closes its tough wings.",
+    "translation": "合拢了坚韧的双翼。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.defend.1.0.0",
+    "original": ", but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.defend.1.0.2",
+    "original": " reacts, shielding itself.",
+    "translation": "反应迅速，护住了自己。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.defend.2.0.0",
+    "original": ", but ",
+    "translation": "，但",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.defend.2.0.2",
+    "original": " dodges away into the air.",
+    "translation": "闪身飞入了空中。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.dodge.0.0.1",
+    "original": " tries to cover itself but is too slow.",
+    "translation": "试图护住自己，但动作太慢了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.monsterLines.dodge.1.0.1",
+    "original": " attempts to dodge behind a tree but can't move fast enough.",
+    "translation": "试图躲到树后，但速度不够快。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.playerLines.dodge.1.0.0",
+    "original": "With the flat of your blade, you aim to knock ",
+    "translation": "你用剑面猛拍，试图将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.giant-bat.situationContent.playerLeads.plays.playerLines.dodge.1.0.2",
+    "original": " out of the sky!",
+    "translation": "从空中拍落！",
+    "stage": 3
   }
 ]

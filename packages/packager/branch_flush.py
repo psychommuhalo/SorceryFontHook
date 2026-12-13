@@ -15,6 +15,7 @@ from typing import Mapping, Sequence
 
 from .ast_schema import (
     BARRIER_KEYS,
+    CONDITION_BRANCHES,
     is_condition_node,
     is_read_only_condition as _read_only_condition_expression,
     is_read_only_expr as _read_only_expression,
@@ -23,6 +24,7 @@ from .ast_schema import (
 from .primitives import child_pointer as _child
 from .story_io import join_story
 from .core import ImportValidationError, resolve_pointer
+from .source_window_ir import SourceWindowIR, walk_source, window_bounds
 from .structured_templates import canonical_structure_fingerprint
 
 
@@ -209,7 +211,7 @@ def _collect_render(
             return (), (), (), "unsupported-control-node"
         if not _read_only_condition_expression(item["condition"], blocks):
             return (), (), (), "non-read-only-condition"
-        for label in ("then", "otherwise"):
+        for label in CONDITION_BRANCHES:
             if label not in item:
                 continue
             child_leaves, child_exits, child_branches, error = _collect_render(
@@ -241,16 +243,17 @@ def _record(raw: object, label: str) -> tuple[str, str, tuple[int, int], str | N
     window = raw.get("window")
     if not isinstance(document, str) or not isinstance(pointer, str) or not isinstance(window, list) or len(window) != 2:
         raise ImportValidationError(f"branch-flush {label} entry is invalid")
-    start, end = window
-    if isinstance(start, bool) or isinstance(end, bool) or not isinstance(start, int) or not isinstance(end, int) or start < 0 or end <= start:
-        raise ImportValidationError(f"branch-flush {label} window is invalid")
+    try:
+        bounds = window_bounds(window)
+    except ImportValidationError as exc:
+        raise ImportValidationError(f"branch-flush {label} window is invalid") from exc
     fingerprint = raw.get("source_fingerprint")
     reason = raw.get("reason")
     if fingerprint is not None and not isinstance(fingerprint, str):
         raise ImportValidationError(f"branch-flush {label} fingerprint is invalid")
     if reason is not None and not isinstance(reason, str):
         raise ImportValidationError(f"branch-flush {label} reason is invalid")
-    return document, pointer, (start, end), fingerprint, reason
+    return document, pointer, bounds, fingerprint, reason
 
 
 def load_story_documents(source_root: Path) -> dict[str, object]:
@@ -285,13 +288,8 @@ def load_story_documents(source_root: Path) -> dict[str, object]:
 
 
 def _contains_candidate_control(value: object) -> bool:
-    if isinstance(value, Mapping):
-        return bool(set(value) & _CANDIDATE_CONTROLS) or any(
-            _contains_candidate_control(child) for child in value.values()
-        )
-    if isinstance(value, list):
-        return any(_contains_candidate_control(child) for child in value)
-    return False
+    return any(isinstance(node.value, Mapping) and not _CANDIDATE_CONTROLS.isdisjoint(node.value)
+               for node in walk_source(value))
 
 
 def _is_candidate_prefix(value: object) -> bool:
@@ -315,8 +313,16 @@ def _scan_branch_candidates(
 ) -> tuple[BranchFlushCandidate, ...]:
     candidates: list[BranchFlushCandidate] = []
 
-    def visit(document_id: str, value: object, pointer: str) -> None:
-        if isinstance(value, list):
+    for document_id, document in documents.items():
+        if not isinstance(document_id, str) or not isinstance(document, Mapping):
+            raise ImportValidationError("branch-flush story document is invalid")
+        stitches = document.get("stitches")
+        if not isinstance(stitches, Mapping):
+            raise ImportValidationError(f"branch-flush document has no joined stitches: {document_id}")
+        for node in walk_source(stitches, ("stitches",)):
+            value = node.value
+            if not isinstance(value, list):
+                continue
             for index, item in enumerate(value):
                 if (
                     index > 0
@@ -328,26 +334,12 @@ def _scan_branch_candidates(
                     start = index - 1
                     while start > 0 and isinstance(value[start - 1], str):
                         start -= 1
-                    window = (start, index + 1)
                     candidates.append(BranchFlushCandidate(
                         document_id,
-                        pointer,
-                        window,
+                        node.json_pointer,
+                        (start, index + 1),
                         canonical_structure_fingerprint(value[start : index + 1]),
                     ))
-                visit(document_id, item, _child(pointer, index))
-            return
-        if isinstance(value, Mapping):
-            for key, child in value.items():
-                visit(document_id, child, _child(pointer, key))
-
-    for document_id, document in documents.items():
-        if not isinstance(document_id, str) or not isinstance(document, Mapping):
-            raise ImportValidationError("branch-flush story document is invalid")
-        stitches = document.get("stitches")
-        if not isinstance(stitches, Mapping):
-            raise ImportValidationError(f"branch-flush document has no joined stitches: {document_id}")
-        visit(document_id, stitches, "/stitches")
     ordered = sorted(candidates, key=lambda item: (item.document, item.source_pointer, item.window))
     identities = [(item.document, item.source_pointer, item.window) for item in ordered]
     if len(identities) != len(set(identities)):
@@ -367,9 +359,11 @@ def _inspect_window(
         raise ImportValidationError(
             f"branch-flush source pointer is missing: {document_id}{source_pointer}"
         ) from exc
-    if not isinstance(content, list) or window[1] > len(content):
-        raise ImportValidationError(f"branch-flush window is stale: {document_id}{source_pointer}")
-    node = content[window[0] : window[1]]
+    try:
+        source = SourceWindowIR.from_list(content, source_pointer, window)
+    except ImportValidationError as exc:
+        raise ImportValidationError(f"branch-flush window is stale: {document_id}{source_pointer}") from exc
+    node = source.values
     fingerprint = canonical_structure_fingerprint(node)
     blocks = document.get("buildingBlocks", {})
     leaves, exits, branches, error = _collect_render(
@@ -377,14 +371,14 @@ def _inspect_window(
         source_pointer,
         "root",
         blocks if isinstance(blocks, Mapping) else {},
-        window[0],
+        source.window[0],
     )
     if error is not None or not leaves:
         return None, error or "no-continuous-text-window"
     return BranchFlushWindow(
         document_id,
         source_pointer,
-        window,
+        source.window,
         fingerprint,
         leaves,
         tuple(exit.destination for exit in exits),
@@ -545,18 +539,12 @@ def classify_branch_flush_window(
     document: Mapping[str, object], source_pointer: str, window: Sequence[int]
 ) -> BranchFlushWindow:
     """Classify one candidate for tests and inventory-generation tooling."""
-    if (
-        len(window) != 2
-        or isinstance(window[0], bool)
-        or isinstance(window[1], bool)
-        or not isinstance(window[0], int)
-        or not isinstance(window[1], int)
-        or window[0] < 0
-        or window[1] <= window[0]
-    ):
-        raise ImportValidationError("branch-flush window is invalid")
+    try:
+        bounds = window_bounds(tuple(window))
+    except (ImportValidationError, TypeError) as exc:
+        raise ImportValidationError("branch-flush window is invalid") from exc
     proved, reason = _inspect_window(
-        "document", document, source_pointer, (window[0], window[1])
+        "document", document, source_pointer, bounds
     )
     if reason is not None or proved is None:
         raise ImportValidationError(

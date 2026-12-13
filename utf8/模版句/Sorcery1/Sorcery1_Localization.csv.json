@@ -55718,5 +55718,677 @@
     "translation": "<b><c>你的冒险结束了</c></b>",
     "stage": 1,
     "context": "例句：【<b>&lt;c&gt;Your adventure is at an end&lt;/c&gt;</b>】<br><br>\n完整句子：<b>&lt;c&gt;Your adventure is at an end&lt;/c&gt;</b><br><br>\n上文：1. &lt;t&gt;Your head will be put on a spike.&lt;/t&gt;<br><br><br><br>\n2. &lt;t&gt;You have been killed in combat.&lt;/t&gt;<br><br><br><br>\n3. &lt;t&gt;You have been stung to death by angry bees.&lt;/t&gt;<br><br><br><br>\n4. &lt;t&gt;Your bones will be made into stock.&lt;/t&gt;<br><br><br><br>\n5. &lt;t&gt;You have had your head bashed in.&lt;/t&gt;<br><br><br><br>\n6. &lt;t&gt;You will never seen the sunlight again.&lt;/t&gt;<br><br><br><br>\n7. &lt;t&gt;Your neck is broken.&lt;/t&gt;<br><br><br><br>\n8. &lt;t&gt;You have been crushed to death, and eaten.&lt;/t&gt;<br><br><br><br>\n9. &lt;t&gt;You have been eaten, piece by piece.&lt;/t&gt;<br><br><br><br>\n10. &lt;t&gt;Your remains will nurture these deadly flowers.&lt;/t&gt;<br><br><br><br>\n11. &lt;t&gt;The journey has been too much for you.&lt;/t&gt;<br><br><br><br>\n12. &lt;t&gt;You have been crushed to death.&lt;/t&gt;<br><br><br><br>\n13. &lt;t&gt;You have been vaporised.&lt;/t&gt;<br><br><br><br>\n14. &lt;t&gt;You have drowned in a forgotten hole.&lt;/t&gt;<br><br><br><br>\n15. &lt;t&gt;You have been crushed and ground into powder.&lt;/t&gt;<br><br><br><br>\n16. &lt;t&gt;You are strangled to death by a hundred snakes.&lt;/t&gt;<br><br><br><br>\n17. &lt;t&gt;You have died of the plague.&lt;/t&gt;<br><br><br><br>\n18. &lt;t&gt;You have been defeated by the deadly Manticore.&lt;/t&gt;<br><br><br><br>\n19. &lt;t&gt;You have been consumed by magic.&lt;/t&gt;<br><br><br><br>\n20. &lt;t&gt;You have plunged to your death.&lt;/t&gt;<br><br><br><br>\n21. &lt;t&gt;You have been killed in the darkness.&lt;/t&gt;<br><br><br><br>\n22. &lt;t&gt;You have been engulfed by fire.&lt;/t&gt;<br><br><br><br>\n23. &lt;t&gt;You walked off a cliff.&lt;/t&gt;<br><br><br><br>\n24. &lt;t&gt;You drowned in the rising tide.&lt;/t&gt;<br><br><br><br>\n25. &lt;t&gt;You are food for the vultures.&lt;/t&gt;<br><br><br><br>\n下文："
+  },
+  {
+    "key": "L159_intro_5_then_0",
+    "original": "Before settling to sleep, you check through your pack. You have ",
+    "translation": "在安睡之前，你仔细检查了行囊。你现有",
+    "stage": 3
+  },
+  {
+    "key": "L159_intro_5_then_2",
+    "original": " left.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "L160_1",
+    "original": " The bat barely noticed, and continues to feast. You have no choice but to draw your sword.",
+    "translation": "蝙蝠几乎没有察觉，继续大快朵颐。你别无选择，只得拔剑出鞘。",
+    "stage": 3
+  },
+  {
+    "key": "L161_1",
+    "original": " The bat barely noticed, and continues to feast. You have no choice but to draw your sword.",
+    "translation": "蝙蝠几乎没有察觉，继续大快朵颐。你别无选择，只得拔剑出鞘。",
+    "stage": 3
+  },
+  {
+    "key": "L164_0_then_1",
+    "original": " You have no choice but to draw your sword.",
+    "translation": "你别无选择，只能拔剑应战。",
+    "stage": 3
+  },
+  {
+    "key": "L173_intro_12_then_0",
+    "original": "Before you decide to sleep, you check through your pack. You have ",
+    "translation": "在睡觉之前，你检查了一下背包。你现有",
+    "stage": 3
+  },
+  {
+    "key": "L173_intro_12_then_2",
+    "original": " left.",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "L173_sleeping_3",
+    "original": "Eventually you drift off to sleep, soothed by the babbling of the stream. But a short while later you are awakened by a splashing noise.",
+    "translation": "最终，你在溪水的潺潺声中安然入睡。但没过多久，一阵溅水声又将你惊醒。",
+    "stage": 3
+  },
+  {
+    "key": "L197_search_0",
+    "original": "You quickly rifle the bodies. There are two Gold Pieces, ",
+    "translation": "你迅速搜刮了尸体，找到了两枚金币，",
+    "stage": 3
+  },
+  {
+    "key": "L197_search_2",
+    "original": ". There are also eight Goblin teeth lying around on the grass. ",
+    "translation": "。你看了看周围，发现草地上还散落着八颗地精的牙齿。",
+    "stage": 3
+  },
+  {
+    "key": "L20_intro_0",
+    "original": "Of course, ",
+    "translation": "当然了，",
+    "stage": 3
+  },
+  {
+    "key": "L20_intro_2",
+    "original": " a town like ",
+    "translation": "哪怕只是面对",
+    "stage": 3
+  },
+  {
+    "key": "L20_intro_4",
+    "original": ", then you could not hope to survive in Kakhabad proper. You follow the path down into town.",
+    "translation": "这样的地方，那你在卡哈巴德本地就别指望能活下去了。这样想着，你沿着小路下山进镇。",
+    "stage": 3
+  },
+  {
+    "key": "L20_intro_8",
+    "original": "But then, a villager appears from one of the dwellings and blocks your path. ",
+    "translation": "但随即，一个村民从一间屋子里走出，挡住了你的去路。",
+    "stage": 3
+  },
+  {
+    "key": "L234_pray_0_then_0",
+    "original": "You try to quieten your breathing and focus your mind, and lift a prayer to your Spirit, ",
+    "translation": "你努力平复急促的呼吸，凝神静气，向你的守护灵——",
+    "stage": 3
+  },
+  {
+    "key": "L234_pray_0_then_2",
+    "original": ". But you have already been helped once, and you know the Spirit will not look kindly on someone once saved who gets themselves into danger once again. And indeed, nothing results from your prayer except more rocks tumbling about your ears, and the certain knowledge that you will most likely die in this place.",
+    "translation": "——低声祈祷……然而你心里也清楚，自己已经被帮助过一次了——守护灵并不会宽恕一个刚被拯救、却又再次将自己置于险境之中的人。果然，你的祈祷没有任何回应，只有更多岩石在你耳边轰然坠落，你确信无疑：你多半将会死在这里。",
+    "stage": 3
+  },
+  {
+    "key": "L234_successfulpray_1",
+    "original": "The door is never going to open. You need a different way. Trying to calm your breathless fear, you close your eyes and pray to your Spirit. Surely ",
+    "translation": "这扇门绝无可能自行开启，你必须另寻他法。你强迫自己平复因恐惧而紊乱的呼吸，闭上双眼，向自己的守护灵低声祈祷。当然，",
+    "stage": 3
+  },
+  {
+    "key": "L234_successfulpray_3",
+    "original": " will not abandon you here...",
+    "translation": "必定不会将你遗弃于此……",
+    "stage": 3
+  },
+  {
+    "key": "L234_successfulpray_5",
+    "original": "But nothing changes. The door does not open of its own accord. The rocks continue to tumble.",
+    "translation": "然而一切毫无变化。门依旧紧闭不动，碎石仍在不断坠落。",
+    "stage": 3
+  },
+  {
+    "key": "L25_2",
+    "original": "You weave the spell, and the villager's eyes almost pop from his head as a copy of you steps out from behind you - and then another, and then another, until there are six of you, standing and staring at him.",
+    "translation": "你编织着法咒，村民瞪大了眼睛，几乎要将眼珠瞪出眼眶——一个与你一模一样的身影从你身后走出，接着是第二个、第三个……直到六个“你”并排而立，直直地盯着他。",
+    "stage": 3
+  },
+  {
+    "key": "L25_4",
+    "original": "He stammers something unintelligible, then scarpers and is gone.",
+    "translation": "他结结巴巴地说了些含糊不清的话，然后一溜烟跑掉了。",
+    "stage": 3
+  },
+  {
+    "key": "L333_1",
+    "original": " The Spirit laughs at you. ",
+    "translation": "那灵体在嘲笑你。",
+    "stage": 3
+  },
+  {
+    "key": "L336_1",
+    "original": " The Spirit laughs at you. ",
+    "translation": "那灵体在嘲笑你。",
+    "stage": 3
+  },
+  {
+    "key": "L339_coin_4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "L339_key_2",
+    "original": " the key. ",
+    "translation": "那把钥匙。",
+    "stage": 3
+  },
+  {
+    "key": "L345_1",
+    "original": " The Wolfhound snarls and rushes forward at you. You quickly draw your sword.",
+    "translation": "猎狼犬咆哮着向你猛冲过来。你迅速拔出了剑。",
+    "stage": 3
+  },
+  {
+    "key": "L353_sit_0",
+    "original": "You sit up, trying to rub your head, but of course you can't - your hands are tightly bound. Seeing you stir, a creature by the door jumps to its feet - then jumps <i>above</i> its feet and hovers in the air, watching you. ",
+    "translation": "你勉强坐起身来，想揉一揉自己的头，但显然做不到——你的双手被牢牢捆住。见你有了动静，门边的一个生物猛地站起身来——接着又<i>跃离 </i>地面，悬浮在空中，静静地注视着你。",
+    "stage": 3
+  },
+  {
+    "key": "L367_intro_1_then_3",
+    "original": " grant you strength. More Elvin. In the trees, hurling acorns.",
+    "translation": "赐予你力量。又是埃文灵，就在树上，向你投掷着橡子。",
+    "stage": 3
+  },
+  {
+    "key": "L383_intro_1",
+    "original": "You produce ",
+    "translation": "你掏出",
+    "stage": 3
+  },
+  {
+    "key": "L383_intro_11",
+    "original": "You pace through into the main room, where Skunkbear stew is being served. ",
+    "translation": "你走进主厅，那里正炖着一锅臭鼬熊炖肉。",
+    "stage": 3
+  },
+  {
+    "key": "L383_intro_13",
+    "original": " Then you head upstairs to bed. ",
+    "translation": "吃完饭后你上了楼，推开房门准备就寝。",
+    "stage": 3
+  },
+  {
+    "key": "L383_intro_3",
+    "original": " and wave it in front of the woman. Her eyes light up.",
+    "translation": "在女人眼前晃了晃。她的眼睛顿时亮了起来。",
+    "stage": 3
+  },
+  {
+    "key": "L383_intro_5",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "L383_intro_7",
+    "original": ",' you declare.",
+    "translation": "”，你宣布道。",
+    "stage": 3
+  },
+  {
+    "key": "L383_intro_9",
+    "original": "The woman nods quickly, and snatches for the gem. 'Food is being served, and your room is upstairs. You can have mine!' she cries, rushing away to batter at her husband to get cleaning.",
+    "translation": "女人连连点头，一把抓过宝石。“饭菜正在供应，您的房间在楼上。可以用我的房间！”她喊道，匆匆跑开，去催促她的丈夫打扫屋子。",
+    "stage": 3
+  },
+  {
+    "key": "L489_intro_1_then_1_else_0",
+    "original": "Your ",
+    "translation": "但你只有",
+    "stage": 3
+  },
+  {
+    "key": "L489_intro_1_then_1_else_2",
+    "original": " is too little to afford anything",
+    "translation": "，基本买不起任何东西",
+    "stage": 3
+  },
+  {
+    "key": "L489_intro_1_then_2",
+    "original": ", so you browse briefly. One of the merchants ",
+    "translation": "，所以你只是随意看了一看上面的商品。其中一名商人",
+    "stage": 3
+  },
+  {
+    "key": "L489_intro_1_then_4",
+    "original": ". 'Well, traveller? What is it you need?'",
+    "translation": "“怎么样，旅人？你需要些什么？”",
+    "stage": 3
+  },
+  {
+    "key": "L502_eat_1",
+    "original": "You ask for a meal, and the man serves you a huge plate of rice, with some lumps of undercooked meat. ",
+    "translation": "你要了一顿饭，男人端来了一大盘米，上面配着几块没怎么煮熟的肉。",
+    "stage": 3
+  },
+  {
+    "key": "L526_gone_9",
+    "original": "Then he is gone.",
+    "translation": "随后，他的身影便消失了。",
+    "stage": 3
+  },
+  {
+    "key": "L533_pray_2",
+    "original": "You drop to your knees, shivering and shaking, and mouth a fervent prayer to your Spirit, ",
+    "translation": "你双膝跪地，颤抖着向你的守护灵——",
+    "stage": 3
+  },
+  {
+    "key": "L533_pray_4",
+    "original": ". Does it hear you? It is hard to tell. But then, you begin to feel warmth creeping through your bones - and purple marks on your skin are fading away. You are cured!",
+    "translation": "——低声地虔诚祈祷。祂听见你了吗？你不知道。但很快，你便感觉到一股暖意悄然渗入骨髓，皮肤上那一抹抹紫色的斑痕居然开始渐渐褪去。你痊愈了！",
+    "stage": 3
+  },
+  {
+    "key": "L533_pray_6",
+    "original": "You raise a cheer to the Spirit for such aid. ",
+    "translation": "你高声赞颂着你的守护灵，感谢祂的庇佑！",
+    "stage": 3
+  },
+  {
+    "key": "L533_prayno_0",
+    "original": "You drop to your knees, shivering and coughing, trying to form a prayer to ",
+    "translation": "你跌跪在地上，颤抖着咳嗽，试图向你的守护灵——",
+    "stage": 3
+  },
+  {
+    "key": "L533_prayno_2",
+    "original": ". But the Spirit is far from you and you hear nothing in return, just an empty silence. After ten minutes, you stagger to your feet. The blotches on your palms are growing like flowers and until your Spirit returns, you will have no aid.",
+    "translation": "——竭力祷告。但祂离你太过遥远，回应你的只有一片空寂的沉默。十分钟后，你踉跄着站起身来，掌心的斑痕如花朵般蔓延开去……在你的守护灵归来之前，你将一直孤立无援。",
+    "stage": 3
+  },
+  {
+    "key": "L586_at_9",
+    "original": "You feel a huge swell of confidence. Coming here was the best decision you have made!",
+    "translation": "一股强烈的自得涌上心头。来到这里毫无疑问是你做过的最正确的决定！",
+    "stage": 3
+  },
+  {
+    "key": "L598_fight_0",
+    "original": "You raise your sword and smack the children away as best you can without injuring them. But there are too many. After a few minutes, they have you - five holding your arms, and ten your legs. ",
+    "translation": "你挥起佩剑，尽量在不伤人的情况下把孩子们逼退，可他们实在太多了。几分钟后，你便被制服——五个孩子按住你的手臂，十个压住你的双腿。",
+    "stage": 3
+  },
+  {
+    "key": "L598_fight_3",
+    "original": "The group, hollering and cheering, carry you out of town and dump you in the grass. Pausing only to relieve you of your gold purse, they race back into the village. One cries, 'The drinks are on me!'",
+    "translation": "他们一边欢呼一边把你抬出镇子，随手扔进草地，临走前还不忘顺手摸走你的钱袋，随即大笑着跑回村里。其中一人喊道：“酒水我请客！”",
+    "stage": 3
+  },
+  {
+    "key": "L5_repeat_0_cycle_1_0",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "L5_repeat_0_cycle_1_2",
+    "original": " round.'",
+    "translation": "一个回合。”",
+    "stage": 3
+  },
+  {
+    "key": "L5_repeat_0_cycle_2_0",
+    "original": "You ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "L5_repeat_0_cycle_2_2",
+    "original": " for him to ",
+    "translation": "他",
+    "stage": 3
+  },
+  {
+    "key": "L5_repeat_0_cycle_2_6",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "L604_1",
+    "original": " The Wolfhound wheels round. You must defend yourself against him.",
+    "translation": "猎狼犬猛然转身，你不得不转而迎战。",
+    "stage": 3
+  },
+  {
+    "key": "L605_1",
+    "original": " The Wolfhound wheels round. You must defend yourself against him.",
+    "translation": "猎狼犬猛然转身，你不得不转而迎战。",
+    "stage": 3
+  },
+  {
+    "key": "L657_wait_3",
+    "original": "'Turn to stone doing it, if you like,' the woman replies, and hobbles through into the kitchen. She returns a few minutes later with a bowl of stew which you set about wolfing there and then. ",
+    "translation": "“那你尽管在这儿等成石头吧。”老妇人回嘴道，随即蹒跚着走进厨房。几分钟后，她端出一碗炖汤，你当即就站在那里狼吞虎咽起来。",
+    "stage": 3
+  },
+  {
+    "key": "L660_spirithelp_3",
+    "original": "In a whisper, you begin a prayer to your Spirit, ",
+    "translation": "你低声向你的守护灵——",
+    "stage": 3
+  },
+  {
+    "key": "L660_spirithelp_5",
+    "original": ", for aid. Nothing happens immediately - then you reach a low hut, and are thrown to the earth. Your arms and legs are released. Perhaps your Spirit has heard you; you cannot be sure. But now that you have summoned the powers above, they will not help you again.",
+    "translation": "——祈祷求助。起初毫无动静——随后你被带至一间低矮小屋前，摔在地上。你手脚的束缚松开了。或许是你的守护灵听到了祈愿；你无法确定。但既然你已召请上界之力，祂便不会再次相助。",
+    "stage": 3
+  },
+  {
+    "key": "L666_8_else_0",
+    "original": " , lifting a prayer of thanks to your Spirit, ",
+    "translation": "，向你的守护灵，",
+    "stage": 3
+  },
+  {
+    "key": "L666_8_else_2",
+    "original": ". To your surprise, the prayer is heard.",
+    "translation": "献上感谢的祈祷。出乎意料的是，祈祷得到了回应。",
+    "stage": 3
+  },
+  {
+    "key": "L666_8_then_0",
+    "original": " , lifting a prayer of thanks to your Spirit, ",
+    "translation": "，向你的守护灵，",
+    "stage": 3
+  },
+  {
+    "key": "L666_8_then_2",
+    "original": ".",
+    "translation": "献上感谢的祈祷。",
+    "stage": 3
+  },
+  {
+    "key": "L667_0_then_0",
+    "original": "From your shoulder Jann murmurs, 'We're in trouble now...' He shivers. ",
+    "translation": "吉安在你肩头低语道：“这下我们可有麻烦了……”他打了个哆嗦。",
+    "stage": 3
+  },
+  {
+    "key": "L670_straight_1",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "L670_straight_4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "L674_intro_2_then_1",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "L688_intro_1",
+    "original": "You utter a rapid prayer to ",
+    "translation": "当水位上涨时，你迅速向",
+    "stage": 3
+  },
+  {
+    "key": "L688_intro_3",
+    "original": ", your Spirit, as the water level rises. For a desperate moment you think your guide has deserted you - but then a bubble of air forms around your head like a protective helmet. You thrash in the water, but are still able to breathe.",
+    "translation": "——你的守护灵——发出一段急促的祈祷。在某个绝望的瞬间，你以为你的向导已抛弃了你——但就在这时，一个气泡在你头部周围形成，如同保护性的头盔。你在水中挣扎，却仍能呼吸。",
+    "stage": 3
+  },
+  {
+    "key": "L688_swim_0",
+    "original": "You begin to swim, though in the turbulent water it's impossible to tell which way is forward and which way is back. But in the end it does not matter: the trap is designed to reset, and the water quickly begins to drain away to some underground reservoir.",
+    "translation": "你开始游动，然而在湍急的水流中，根本分不清哪边是前哪边是后。但最终这已无关紧要：陷阱的设计本就是循环启动的，水流迅速消退，汇入某个地下蓄水池中。",
+    "stage": 3
+  },
+  {
+    "key": "L688_swim_2",
+    "original": "You are gently lowered back to the floor and the sealing wall disappears. Shaking yourself dry and thanking your Spirit once again, you turn and head back to the last junction.",
+    "translation": "你被缓缓放回地面，密封墙也随之消失。你抖掉身上的水，再次向你的守护灵致谢后，转身返回上一个岔路口。",
+    "stage": 3
+  },
+  {
+    "key": "L698_intro_1",
+    "original": "You whisper a fervent prayer to ",
+    "translation": "你向",
+    "stage": 3
+  },
+  {
+    "key": "L698_intro_3",
+    "original": ", your Spirit. Does it hear you? The snakes are",
+    "translation": "——你的守护灵——低声念出热切的祈祷。祂是否听见了？蛇群正",
+    "stage": 3
+  },
+  {
+    "key": "L698_intro_5",
+    "original": " gathering around you, coming closer...",
+    "translation": "聚集在你周围，越靠越近……",
+    "stage": 3
+  },
+  {
+    "key": "L69_1",
+    "original": " And in that moment, the first of the bandits launches his attack.",
+    "translation": "就在那一刻，第一个强盗发起了攻击。",
+    "stage": 3
+  },
+  {
+    "key": "L700_dodge_0",
+    "original": "With a final burst of speed you race down the hallway, and jump left, narrowly avoiding the boulder as it crashes loudly and violently into the wall, mere inches from where you were standing!",
+    "translation": "你拼尽最后力气冲过走廊，向左飞扑，勉强避开圆石，巨石轰然撞上岩壁，离你刚才站立之处仅数寸之遥！",
+    "stage": 3
+  },
+  {
+    "key": "L700_dodge_2",
+    "original": "You pick yourself up and dust yourself down.",
+    "translation": "你爬起身，拍掉身上的尘土。",
+    "stage": 3
+  },
+  {
+    "key": "L700_tryspirit_1",
+    "original": " You are on your own, with barely seconds to spare...",
+    "translation": "你只能靠自己了，时间所剩无几……",
+    "stage": 3
+  },
+  {
+    "key": "L707_intro_1",
+    "original": "You raise a fast and fervent prayer to ",
+    "translation": "你向",
+    "stage": 3
+  },
+  {
+    "key": "L707_intro_3",
+    "original": ", your Spirit, and feel the peace of the wilderness enter you as the boulder slows and catches and invisible brakes make it slow. Not enough to stop it coming - but enough to give you a chance.",
+    "translation": "——你的守护灵——迅速而热切地祈祷，随即感到荒野的宁静涌入体内。滚石骤然减速，仿佛被无形的闸钳拖住。虽不足以阻止它逼近——却足以为你争取一线生机。",
+    "stage": 3
+  },
+  {
+    "key": "L70_3",
+    "original": "You cast the spell and wait for something to happen, and so do the bandits... but nothing changes. Then you remember: this spell only works on non-intelligent creatures. ",
+    "translation": "你施展了法术，静待变化降临，强盗们也屏息凝神……但什么都没有改变。这时你才猛然想起：这个法术只对非智慧生物有效。",
+    "stage": 3
+  },
+  {
+    "key": "L74_no_reflection_0",
+    "original": "But there is no time for reflection. You know the importance of your mission. Now it has begun, you must simply <i>survive</i> first, and <i>succeed</i> second.  You are as well prepared as ",
+    "translation": "但你已经无暇深思。你深知自己使命的重要性。既然已经启程，你就得先想办法<i>活下去 </i>，然后才能追求<i>成功 </i>。你已做好了万全的准备。",
+    "stage": 3
+  },
+  {
+    "key": "L751_0",
+    "original": "'No.' You shake your head",
+    "translation": "“不。”你摇了摇头",
+    "stage": 3
+  },
+  {
+    "key": "L751_10",
+    "original": "He grips his daughter with an arm and nods a single, cold-mouthed goodbye.",
+    "translation": "他单臂搂紧女儿，冷峻地点头道别。",
+    "stage": 3
+  },
+  {
+    "key": "L751_6",
+    "original": "Proseus nods, understanding. 'Let me repay you here, then.' He hands you a small pouch containing ten Gold Pieces, then reaches into his robe and produces a key. 'To the city gates of Kharé,' he says. 'That is where you bound, I know.'",
+    "translation": "普罗修斯理解地点了点头。“那就让我在此答谢你吧。”他递给你一只装有十枚金币的小袋，又从袍中取出一把钥匙。“卡雷城门的钥匙，”他说，“我知道你正往那里去。”",
+    "stage": 3
+  },
+  {
+    "key": "L751_8",
+    "original": "You nod.",
+    "translation": "你点点头。",
+    "stage": 3
+  },
+  {
+    "key": "L759_pray_3",
+    "original": " close your eyes and raise a prayer to your Spirit Guide. This morning, it has the form of a ",
+    "translation": "闭上眼睛，向你的守护灵祈祷。今早，祂以",
+    "stage": 3
+  },
+  {
+    "key": "L759_pray_5",
+    "original": " - but what will it become once your journey truly begins?",
+    "translation": "的形态显现——但当你的旅程真正开始时，祂又会变成什么模样呢？",
+    "stage": 3
+  },
+  {
+    "key": "L759_pray_7",
+    "original": "A great calm descends on you.",
+    "translation": "深沉的宁静笼罩了你。",
+    "stage": 3
+  },
+  {
+    "key": "L760___default_paragraph_10_0",
+    "original": "a gift from the King: ",
+    "translation": "一份来自国王的礼物：一共有",
+    "stage": 3
+  },
+  {
+    "key": "L760___default_paragraph_10_2",
+    "original": " Gold Pieces. It is all we can spare, this time.'",
+    "translation": "枚金币。这次，我们只能拿出这么多了。”",
+    "stage": 3
+  },
+  {
+    "key": "L760___default_paragraph_10_4",
+    "original": "He holds out a pouch.",
+    "translation": "他递出一只钱袋。",
+    "stage": 3
+  },
+  {
+    "key": "L761___default_paragraph_13_0",
+    "original": "You hand over your coins, and the man places ",
+    "translation": "你递上金币，那人将",
+    "stage": 3
+  },
+  {
+    "key": "L761___default_paragraph_13_1_else_1",
+    "original": " rations",
+    "translation": "份口粮",
+    "stage": 3
+  },
+  {
+    "key": "L761___default_paragraph_13_2",
+    "original": " carefully into your pack.",
+    "translation": "小心地塞入你的背包。",
+    "stage": 3
+  },
+  {
+    "key": "L761___default_paragraph_13_4",
+    "original": "'You must be sure you eat every day or you will suffer,' the Sergeant tells you, standing at your side. 'Eating more will give you extra strength but is not necessary.'",
+    "translation": "“你必须确保每天进食，否则你会体力不支，”站在你身旁的士长告诫道，“多吃能额外补充体力，但并非必需。”",
+    "stage": 3
+  },
+  {
+    "key": "L761___default_paragraph_13_6",
+    "original": "<t>Check the contents of your pack using the Items button on the Map.</t>",
+    "translation": "<t>使用地图上的物品按钮查看背包内容。</t>",
+    "stage": 3
+  },
+  {
+    "key": "L766_top_0_sequence_0_8",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "L766_top_0_sequence_1_1",
+    "original": "'Please,' the merchant says. 'Something else today?' ",
+    "translation": "“请便，”商人说，“今天还要看看别的吗？”",
+    "stage": 3
+  },
+  {
+    "key": "L772_cliff_1",
+    "original": "Murmuring a quick prayer to ",
+    "translation": "你快速地低声向",
+    "stage": 3
+  },
+  {
+    "key": "L772_cliff_3",
+    "original": ", your Spirit, you close your eyes and step forward. Once, twice, and then your heel slips: and then you are falling!",
+    "translation": "——你的守护灵——祈祷，随即闭上双眼，向前迈步。一步，两步，接着脚跟一滑：然后——你坠落了！",
+    "stage": 3
+  },
+  {
+    "key": "L783___default_paragraph_0_1",
+    "original": "The second day of your journey begins in the morning cool. ",
+    "translation": "你旅程的第二天始于清晨的凉意。",
+    "stage": 3
+  },
+  {
+    "key": "L788___default_paragraph_12_5_then_4",
+    "original": " needs it.",
+    "translation": "看着正需要来上一杯。",
+    "stage": 3
+  },
+  {
+    "key": "L790___default_paragraph_11_0",
+    "original": "The woman narrows her eyes at you. 'This is a guest-house, the best in Kristatanti. Only guests stay. And any guest of mine knows it costs me three Gold Pieces to host a ",
+    "translation": "女人眯起眼睛打量你。“我这儿是客店，克里斯塔坦提最好的。只接待客人。而我的客人都知道，招待",
+    "stage": 3
+  },
+  {
+    "key": "L790___default_paragraph_11_2",
+    "original": " overnight, and two to feed ",
+    "translation": "过夜要花我三枚金币，管饭还得再加两枚",
+    "stage": 3
+  },
+  {
+    "key": "L790___default_paragraph_11_4",
+    "original": ". But it's all between friends.'",
+    "translation": "。不过嘛，朋友之间都好商量。”",
+    "stage": 3
+  },
+  {
+    "key": "L791___default_paragraph_8_0",
+    "original": "'You're the man from the bridge,' you declare. ",
+    "translation": "“你就是桥上的那个人，”你断言道。",
+    "stage": 3
+  },
+  {
+    "key": "L793___default_paragraph_2_0",
+    "original": "'Look after yourself,' you say, preparing to walk away. ",
+    "translation": "“自己当心。”你说道，准备走开。",
+    "stage": 3
+  },
+  {
+    "key": "L803_wellconn_0",
+    "original": "'",
+    "translation": "“",
+    "stage": 3
+  },
+  {
+    "key": "L803_wellconn_2",
+    "original": "There's a man I know, and he's quite an important man too. Name is Vik. ",
+    "translation": "我认识一个人，而且是个相当重要的人。名字叫维克。",
+    "stage": 3
+  },
+  {
+    "key": "L803_wellconn_4",
+    "original": " into trouble, just remember that. Even a name can be a thing of power sometimes. ",
+    "translation": "，记住这个名字。有时候，光是一个名字就能成为某种力量。",
+    "stage": 3
+  },
+  {
+    "key": "L803_wellconn_6",
+    "original": "'",
+    "translation": "”",
+    "stage": 3
   }
 ]

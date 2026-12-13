@@ -12,6 +12,7 @@
 
 #include "sfh/install_transaction.h"
 #include "sfh/launcher_policy.h"
+#include "sfh/win32_handle.h"
 #include "launcher_manager_ui.h"
 
 using namespace sfh::launcher;
@@ -20,46 +21,9 @@ namespace {
 constexpr DWORD kRemoteThreadTimeoutMilliseconds = 15'000;
 constexpr DWORD kRemoteModulePollIntervalMilliseconds = 25;
 constexpr unsigned int kRemoteModulePollAttempts = 200;
-constexpr DWORD kMaxStartupLanguageConfigBytes = 8 * 1024;
 constexpr DWORD kMaxMainConfigBytes = 64 * 1024;
 
-class UniqueHandle {
-public:
-    UniqueHandle() noexcept = default;
-    explicit UniqueHandle(HANDLE handle) noexcept : handle_(handle) {}
-    ~UniqueHandle() noexcept {
-        Reset();
-    }
-
-    UniqueHandle(const UniqueHandle&) = delete;
-    UniqueHandle& operator=(const UniqueHandle&) = delete;
-
-    UniqueHandle(UniqueHandle&& other) noexcept : handle_(std::exchange(other.handle_, nullptr)) {}
-    UniqueHandle& operator=(UniqueHandle&& other) noexcept {
-        if (this != &other) {
-            Reset(std::exchange(other.handle_, nullptr));
-        }
-        return *this;
-    }
-
-    [[nodiscard]] HANDLE Get() const noexcept {
-        return handle_;
-    }
-
-    [[nodiscard]] bool IsValid() const noexcept {
-        return handle_ != nullptr && handle_ != INVALID_HANDLE_VALUE;
-    }
-
-    void Reset(HANDLE handle = nullptr) noexcept {
-        if (IsValid()) {
-            CloseHandle(handle_);
-        }
-        handle_ = handle;
-    }
-
-private:
-    HANDLE handle_ = nullptr;
-};
+using sfh::UniqueHandle;
 
 struct VerifiedFile {
     std::wstring canonical_path;
@@ -69,8 +33,7 @@ struct VerifiedFile {
 };
 
 [[nodiscard]] sfh::installer::InstallPaths TransactionPaths(const EntryPaths& paths) {
-    return {paths.directory, paths.launcher_path, paths.directory + L"\\SorceryFontHook",
-            paths.directory + L"\\backup"};
+    return {paths.directory, paths.launcher_path, paths.directory + L"\\SorceryFontHook", {}};
 }
 
 [[nodiscard]] bool LoadTransactionManifest(
@@ -102,17 +65,13 @@ struct VerifiedFile {
 
 [[nodiscard]] StartupLanguageConfigParseResult LoadStartupLanguageConfig(const EntryPaths& paths) {
     const std::wstring root = paths.directory + L"\\SorceryFontHook\\";
-    struct Candidate { const wchar_t* relative; bool shared; };
-    // Only a missing section permits fallback. Invalid user choices must not be
-    // hidden by packaged defaults, including before a legacy install is migrated.
-    constexpr Candidate candidates[] = {
-        {L"mods\\SorceryFontHook.ini", true},
-        {L"startup-language.ini", false},
-        {L"defaults\\mods\\SorceryFontHook.ini", true},
-        {L"defaults\\startup-language.ini", false},
+    constexpr std::wstring_view candidates[] = {
+        L"mods\\SorceryFontHook.ini",
+        L"defaults\\mods\\SorceryFontHook.ini",
     };
-    for (const auto& candidate : candidates) {
-        const auto path = root + candidate.relative;
+    for (const auto candidate : candidates) {
+        auto path = root;
+        path += candidate;
         const auto attributes = GetFileAttributesW(path.c_str());
         if (attributes == INVALID_FILE_ATTRIBUTES) {
             const auto error = GetLastError();
@@ -123,20 +82,19 @@ struct VerifiedFile {
         if (!OpenVerifiedFileWithAccess(path, GENERIC_READ | FILE_READ_ATTRIBUTES, file))
             return StartupLanguageConfigForOpenError(GetLastError());
         LARGE_INTEGER size{};
-        if (!GetFileSizeEx(file.file.Get(), &size) || size.QuadPart < 0 ||
-            size.QuadPart > (candidate.shared ? kMaxMainConfigBytes : kMaxStartupLanguageConfigBytes)) {
+        if (!GetFileSizeEx(file.file.get(), &size) || size.QuadPart < 0 || size.QuadPart > kMaxMainConfigBytes) {
             return StartupLanguageConfigError(1, L"配置文件过大或无法读取：" + path);
         }
         std::string contents(static_cast<size_t>(size.QuadPart), '\0');
         DWORD read{};
-        if (!contents.empty() && (!ReadFile(file.file.Get(), contents.data(),
+        if (!contents.empty() && (!ReadFile(file.file.get(), contents.data(),
                 static_cast<DWORD>(contents.size()), &read, nullptr) || read != contents.size()))
             return StartupLanguageConfigError(1, L"无法完整读取配置文件：" + path);
         if (!IsValidUtf8(contents))
             return StartupLanguageConfigError(1, L"配置必须是严格 UTF-8 编码：" + path);
-        if (candidate.shared && !HasLanguageSection(contents)) continue;
-        auto parsed = ParseStartupLanguageConfig(contents, candidate.shared);
-        if (!parsed.ok) parsed.error += L" 游戏未启动，也未修改 OBB。配置文件：" + path;
+        if (!HasLanguageSection(contents)) return {true, DefaultStartupLanguageConfig(), {}};
+        auto parsed = ParseStartupLanguageConfig(contents, true);
+        if (!parsed.ok) parsed.error += L" 配置文件：" + path;
         return parsed;
     }
     return {true, DefaultStartupLanguageConfig(), {}};
@@ -213,13 +171,13 @@ struct VerifiedFile {
         OPEN_EXISTING,
         FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT,
         nullptr));
-    if (!directory.IsValid()) {
+    if (!directory) {
         return false;
     }
 
     BY_HANDLE_FILE_INFORMATION information{};
     FileIdentity unused_identity{};
-    if (!QueryFileInformation(directory.Get(), information, unused_identity) ||
+    if (!QueryFileInformation(directory.get(), information, unused_identity) ||
         !IsSafePathComponent(information.dwFileAttributes, true)) {
         return false;
     }
@@ -260,7 +218,7 @@ struct VerifiedFile {
         return false;
     }
 
-    candidate.file.Reset(CreateFileW(
+    candidate.file.reset(CreateFileW(
         full_path.c_str(),
         desired_access,
         FILE_SHARE_READ,
@@ -268,14 +226,14 @@ struct VerifiedFile {
         OPEN_EXISTING,
         FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_SEQUENTIAL_SCAN,
         nullptr));
-    if (!candidate.file.IsValid()) {
+    if (!candidate.file) {
         return false;
     }
 
     BY_HANDLE_FILE_INFORMATION information{};
-    if (!QueryFileInformation(candidate.file.Get(), information, candidate.identity) ||
+    if (!QueryFileInformation(candidate.file.get(), information, candidate.identity) ||
         !IsSafePathComponent(information.dwFileAttributes, false) ||
-        !CanonicalPathFromHandle(candidate.file.Get(), candidate.canonical_path) ||
+        !CanonicalPathFromHandle(candidate.file.get(), candidate.canonical_path) ||
         !EqualsIgnoreCase(full_path, candidate.canonical_path)) {
         return false;
     }
@@ -293,13 +251,13 @@ struct VerifiedFile {
         OPEN_EXISTING,
         FILE_FLAG_OPEN_REPARSE_POINT,
         nullptr));
-    if (!current.IsValid()) {
+    if (!current) {
         return false;
     }
 
     BY_HANDLE_FILE_INFORMATION information{};
     FileIdentity current_identity{};
-    return QueryFileInformation(current.Get(), information, current_identity) &&
+    return QueryFileInformation(current.get(), information, current_identity) &&
            IsSafePathComponent(information.dwFileAttributes, false) &&
            SameFileIdentity(verified_file.identity, current_identity);
 }
@@ -307,10 +265,6 @@ struct VerifiedFile {
 [[nodiscard]] std::wstring_view Filename(const std::wstring_view path) {
     const size_t separator = path.find_last_of(L"\\/");
     return separator == std::wstring_view::npos ? path : path.substr(separator + 1);
-}
-
-[[nodiscard]] bool PathExists(const std::wstring& path) noexcept {
-    return GetFileAttributesW(path.c_str()) != INVALID_FILE_ATTRIBUTES;
 }
 
 struct RemoteModuleLookupResult {
@@ -321,14 +275,14 @@ struct RemoteModuleLookupResult {
 
 [[nodiscard]] RemoteModuleLookupResult FindRemoteKernel32Base(const DWORD process_id) {
     UniqueHandle snapshot(CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32, process_id));
-    if (!snapshot.IsValid()) {
+    if (!snapshot) {
         const DWORD error = GetLastError();
         return {0, L"snapshot_remote_modules", error};
     }
 
     MODULEENTRY32W module{};
     module.dwSize = sizeof(module);
-    if (!Module32FirstW(snapshot.Get(), &module)) {
+    if (!Module32FirstW(snapshot.get(), &module)) {
         const DWORD error = GetLastError();
         if (error == ERROR_NO_MORE_FILES) {
             return {};
@@ -340,7 +294,7 @@ struct RemoteModuleLookupResult {
         if (EqualsIgnoreCase(module.szModule, L"kernel32.dll")) {
             return {reinterpret_cast<std::uintptr_t>(module.modBaseAddr), {}, ERROR_SUCCESS};
         }
-        if (Module32NextW(snapshot.Get(), &module)) {
+        if (Module32NextW(snapshot.get(), &module)) {
             continue;
         }
         const DWORD error = GetLastError();
@@ -398,17 +352,17 @@ public:
     ChildProcessGuard& operator=(const ChildProcessGuard&) = delete;
 
     [[nodiscard]] HANDLE Process() const noexcept {
-        return process_.Get();
+        return process_.get();
     }
 
     [[nodiscard]] HANDLE Thread() const noexcept {
-        return thread_.Get();
+        return thread_.get();
     }
 
     [[nodiscard]] bool DisarmJob(DWORD& error) noexcept {
         JOBOBJECT_EXTENDED_LIMIT_INFORMATION information{};
         if (!SetInformationJobObject(
-                job_.Get(), JobObjectExtendedLimitInformation, &information, sizeof(information))) {
+                job_.get(), JobObjectExtendedLimitInformation, &information, sizeof(information))) {
             error = GetLastError();
             return false;
         }
@@ -421,7 +375,7 @@ public:
     }
 
     [[nodiscard]] TerminationOutcome Terminate() noexcept {
-        if (resumed_ || !process_.IsValid()) {
+        if (resumed_ || !process_) {
             return {};
         }
         if (termination_confirmed_) {
@@ -433,8 +387,8 @@ public:
 
         termination_attempted_ = true;
         termination_requested_ =
-            TerminateProcess(process_.Get(), ERROR_PROCESS_ABORTED) != FALSE || termination_requested_;
-        process_wait_result_ = WaitForSingleObject(process_.Get(), kRemoteThreadTimeoutMilliseconds);
+            TerminateProcess(process_.get(), ERROR_PROCESS_ABORTED) != FALSE || termination_requested_;
+        process_wait_result_ = WaitForSingleObject(process_.get(), kRemoteThreadTimeoutMilliseconds);
         termination_confirmed_ = process_wait_result_ == WAIT_OBJECT_0;
         return {termination_requested_, process_wait_result_};
     }
@@ -498,14 +452,14 @@ private:
 
 [[nodiscard]] bool CreateKillOnCloseJob(UniqueHandle& job, DWORD& error) {
     UniqueHandle candidate(CreateJobObjectW(nullptr, nullptr));
-    if (!candidate.IsValid()) {
+    if (!candidate) {
         error = GetLastError();
         return false;
     }
     JOBOBJECT_EXTENDED_LIMIT_INFORMATION information{};
     information.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
     if (!SetInformationJobObject(
-            candidate.Get(), JobObjectExtendedLimitInformation, &information, sizeof(information))) {
+            candidate.get(), JobObjectExtendedLimitInformation, &information, sizeof(information))) {
         error = GetLastError();
         return false;
     }
@@ -525,7 +479,7 @@ private:
         return {L"create_kill_on_close_job", helper_error};
     }
     ProcThreadAttributeList attributes;
-    if (!attributes.InitializeForJob(job.Get(), helper_error)) {
+    if (!attributes.InitializeForJob(job.get(), helper_error)) {
         return {L"initialize_job_attributes", helper_error};
     }
 
@@ -626,12 +580,12 @@ private:
             remote_path,
             0,
             nullptr));
-        if (!remote_thread.IsValid()) {
+        if (!remote_thread) {
             result = {L"create_remote_thread", GetLastError()};
             break;
         }
 
-        const DWORD wait_result = WaitForSingleObject(remote_thread.Get(), kRemoteThreadTimeoutMilliseconds);
+        const DWORD wait_result = WaitForSingleObject(remote_thread.get(), kRemoteThreadTimeoutMilliseconds);
         if (wait_result != WAIT_OBJECT_0) {
             result = wait_result == WAIT_FAILED
                          ? InjectionResult{L"wait_remote_thread", GetLastError()}
@@ -643,7 +597,7 @@ private:
         }
 
         DWORD remote_exit_code = 0;
-        if (!GetExitCodeThread(remote_thread.Get(), &remote_exit_code)) {
+        if (!GetExitCodeThread(remote_thread.get(), &remote_exit_code)) {
             result = {L"query_remote_thread_exit", GetLastError()};
             break;
         }
@@ -687,11 +641,8 @@ bool RunManagerOperation(const EntryPaths& paths, EntryRole role, ManagerStage s
     if (role == EntryRole::uninstall) {
         stage(window, L"正在检查并还原原版游戏文件…");
         result = uninstall_localization(transaction_paths, manifest);
-    } else if (!PathExists(transaction_paths.backup_root)) {
-        stage(window, L"正在校验并保存原版游戏文件…");
-        result = run_install_transaction(transaction_paths, manifest);
     } else {
-        stage(window, L"正在检查并修复汉化文件…");
+        stage(window, L"正在检查游戏文件和译文包…");
         result = repair_installation(transaction_paths, manifest);
     }
     if (result.ok && role != EntryRole::uninstall) {

@@ -15,33 +15,23 @@ from pathlib import PurePosixPath
 from typing import Any, Iterable, Mapping, Sequence
 
 from .ast_schema import (
-    BARRIER_KEYS as _SIDE_EFFECT_NODES,
-    RENDER_KEYS,
+    CONDITION_BRANCHES,
     VISIBLE_WORD as _VISIBLE_WORD,
     WORD as _WORD,
     is_condition_node as _condition_boundary,
+    is_control_node as _is_control_node,
+    is_nullable_node,
     is_read_only_condition as _read_only_condition_predicate,
+    is_render_node,
+    is_structured_render_node as _recognized_node,
     slot_token_name,
     slot_token_name as body_visible_slot_name,
 )
 from .core import TranslationRow
 from .primitives import ImportValidationError, _pointer_tokens, canonical_pointer, resolve_pointer
+from .source_window_ir import SourceWindowIR, pointer_sort_key, source_children, visible_expression
 
 
-_RENDER_NODES = RENDER_KEYS | {"condition"}
-_OPTION_NODE_FIELDS = frozenset(
-    (
-        "option",
-        "linkPath",
-        "condition",
-        "mapRef",
-        "entranceMapRef",
-        "teleport",
-        "userInfo",
-        "debugOnlyOption",
-    )
-)
-_ACTION_NODE_FIELDS = frozenset(("action", "userInfo"))
 _TOKEN = re.compile(r"⟦[^⟧]+⟧")
 
 
@@ -202,65 +192,10 @@ def canonical_structure_fingerprint(node: object) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def _recognized_node(value: object) -> bool:
-    if not isinstance(value, Mapping) or len(value) == 0:
-        return False
-    if set(value) & _SIDE_EFFECT_NODES:
-        return False
-    if "condition" in value:
-        return _condition_boundary(value) and isinstance(value["condition"], str)
-    return len(value) == 1 and next(iter(value)) in _RENDER_NODES
-
-
 def _expression_condition_boundary(value: object) -> bool:
     """Return whether a condition carries an executable expression predicate."""
 
     return _condition_boundary(value) and isinstance(value.get("condition"), Mapping)
-
-
-def _is_control_node(value: object, path: tuple[str | int, ...]) -> bool:
-    """Return whether ``value`` is an AST control node, not a container.
-
-    Ink documents use mappings for both AST nodes and named containers.  A
-    stitch can legitimately be named ``return`` (or ``option``/``func``), so
-    checking ``set(value) & _SIDE_EFFECT_NODES`` is too broad: it treats a
-    complete ``stitches`` mapping as a control barrier.  Control nodes have a
-    small, shape-defined field set; named stitch containers are traversed by
-    key, including when one of those names collides with a control keyword.
-
-    ``path`` is used for the one ambiguous schema position: a mapping whose
-    path ends in ``stitches`` is the named-stitch container itself, never one
-    control node.  This also keeps a one-stitch container named ``return``
-    from being mistaken for ``{"return": ...}``.
-    """
-    if not isinstance(value, Mapping) or not value or (
-        path and path[-1] in {"stitches", "buildingBlocks"}
-    ):
-        return False
-    keys = set(value)
-    if "buildingBlock" in keys:
-        # BuildingBlock has its own hard barrier in ``walk``.  Keep it out of
-        # this predicate so the two policies cannot accidentally diverge.
-        return False
-    if len(keys) == 1 and next(iter(keys)) in {
-        "set",
-        "get",
-        "divert",
-        "doFuncs",
-        "return",
-        "func",
-    }:
-        return True
-    if keys == {"func", "params"}:
-        return True
-    if "action" in keys and keys.issubset(_ACTION_NODE_FIELDS):
-        return True
-    if "option" in keys and keys.issubset(_OPTION_NODE_FIELDS):
-        return True
-    # A mapping carrying a control keyword but not matching its exact shape is
-    # still executable data.  Treat malformed variants as barriers instead of
-    # recursively discovering render-looking payloads below them.
-    return bool(keys & _SIDE_EFFECT_NODES)
 
 
 def _is_pure(value: object) -> bool:
@@ -280,23 +215,11 @@ def _is_pure(value: object) -> bool:
 
 
 def _representative(value: object) -> str:
-    if isinstance(value, str):
-        return value
-    if isinstance(value, list):
-        return "".join(_representative(item) for item in value)
-    if not isinstance(value, Mapping) or not _recognized_node(value):
-        return ""
-    if "condition" in value:
-        primary = _representative(value["then"])
-        return primary or _representative(value.get("otherwise", ""))
-    key = next(iter(value))
-    values = value[key]
-    assert isinstance(values, list)
-    for candidate in values:
-        rendered = _representative(candidate)
-        if rendered:
-            return f"[{rendered}]" if key == "tag" else rendered
-    return ""
+    return visible_expression(value, expression_conditions=False, representative=True)
+
+
+def _unabstracted(value: object) -> str:
+    return visible_expression(value, empty_condition_arm="∅", expression_conditions=False)
 
 
 def _behavior(value: Mapping[str, Any]) -> str:
@@ -357,26 +280,6 @@ def _contextual_slot_name(node: list[Any], index: int, value: Mapping[str, Any])
     return name
 
 
-def _unabstracted(value: object) -> str:
-    if isinstance(value, str):
-        return value
-    if isinstance(value, list):
-        return "".join(_unabstracted(item) for item in value)
-    if not isinstance(value, Mapping) or not _recognized_node(value):
-        return ""
-    if "condition" in value:
-        then = _unabstracted(value["then"]) or "∅"
-        otherwise = _unabstracted(value.get("otherwise", "")) or "∅"
-        return f"{{{then}|{otherwise}}}"
-    key = next(iter(value))
-    alternatives = value[key]
-    assert isinstance(alternatives, list)
-    rendered = "|".join(_unabstracted(item) or "∅" for item in alternatives)
-    if key == "tag":
-        return f"[{rendered}]"
-    return f"{{{rendered}}}"
-
-
 def _fixed_shape_eligible(node: list[Any], slot_indices: tuple[int, ...]) -> bool:
     """Whether every literal boundary has an existing string child to rewrite."""
     if not slot_indices:
@@ -427,17 +330,7 @@ def _proper_pointer_ancestor(ancestor: str, descendant: str) -> bool:
 
 
 def _pointer_ast_order_key(pointer: str) -> tuple[tuple[int, int | str], ...]:
-    """Sort source pointers in AST order, including condition branches."""
-    branch_order = {"then": 0, "otherwise": 1}
-    result: list[tuple[int, int | str]] = []
-    for token in _pointer_tokens(pointer):
-        if token.isascii() and token.isdecimal():
-            result.append((0, int(token)))
-        elif token in branch_order:
-            result.append((1, branch_order[token]))
-        else:
-            result.append((2, token))
-    return tuple(result)
+    return pointer_sort_key(pointer, ascii_indices=True)
 
 
 def _nearest_parent_links(
@@ -587,7 +480,7 @@ def _layout_for(prefix: str, path: tuple[str | int, ...]) -> str:
 
 def _nested_list_paths(node: Mapping[str, Any], path: tuple[str | int, ...]) -> Iterable[tuple[str | int, ...]]:
     if "condition" in node:
-        for key in ("then", "otherwise"):
+        for key in CONDITION_BRANCHES:
             if isinstance(node.get(key), list):
                 yield (*path, key)
         return
@@ -896,69 +789,28 @@ def discover_templates(
             return []
 
         descendants: list[TemplateSpec] = []
-        for branch in ("then", "otherwise"):
+        for branch in CONDITION_BRANCHES:
             branch_value = value.get(branch)
             branch_path = (*path, branch)
             descendants.extend(walk_branch(branch_value, branch_path))
         return descendants
 
-    def representative(value: object, path: tuple[str | int, ...]) -> str:
-        if isinstance(value, str):
-            return value
-        if isinstance(value, list):
-            return "".join(representative(item, (*path, index)) for index, item in enumerate(value))
-        if opaque(value, path):
-            assert isinstance(value, Mapping)
-            return opaque_evidence.representative(value, path) if opaque_evidence else "BuildingBlock"
-        if not isinstance(value, Mapping) or not _recognized_node(value):
-            return ""
-        if "condition" in value:
-            primary = representative(value["then"], (*path, "then"))
-            return primary or representative(value.get("otherwise", ""), (*path, "otherwise"))
-        key = next(iter(value))
-        values = value[key]
-        assert isinstance(values, list)
-        for index, candidate in enumerate(values):
-            rendered = representative(candidate, (*path, key, index))
-            if rendered:
-                return f"[{rendered}]" if key == "tag" else rendered
-        return ""
+    def opaque_representative(value: object, path: tuple[str | int, ...]) -> str | None:
+        if opaque_evidence is not None and isinstance(value, Mapping) and opaque(value, path):
+            return opaque_evidence.representative(value, path)
+        return None
 
-    def nullable(value: object, path: tuple[str | int, ...]) -> bool:
-        if isinstance(value, str):
-            return value == ""
-        if isinstance(value, list):
-            return all(nullable(item, (*path, index)) for index, item in enumerate(value))
-        if opaque(value, path):
-            return False
-        if not isinstance(value, Mapping) or not _recognized_node(value):
-            return False
-        if "condition" in value:
-            return nullable(value["then"], (*path, "then")) or nullable(value.get("otherwise", ""), (*path, "otherwise"))
-        key = next(iter(value))
-        values = value[key]
-        assert isinstance(values, list)
-        return any(nullable(item, (*path, key, index)) for index, item in enumerate(values))
+    def opaque_expression(value: object, path: tuple[str | int, ...]) -> str | None:
+        if isinstance(value, Mapping) and opaque(value, path):
+            return f"{{BuildingBlock:{value.get('buildingBlock')}}}"
+        return None
 
     def unabstracted(value: object, path: tuple[str | int, ...]) -> str:
-        if isinstance(value, str):
-            return value
-        if isinstance(value, list):
-            return "".join(unabstracted(item, (*path, index)) for index, item in enumerate(value))
-        if opaque(value, path):
-            target = value.get("buildingBlock") if isinstance(value, Mapping) else None
-            return f"{{BuildingBlock:{target}}}"
-        if not isinstance(value, Mapping) or not _recognized_node(value):
-            return ""
-        if "condition" in value:
-            then = unabstracted(value["then"], (*path, "then")) or "∅"
-            otherwise = unabstracted(value.get("otherwise", ""), (*path, "otherwise")) or "∅"
-            return f"{{{then}|{otherwise}}}"
-        key = next(iter(value))
-        alternatives = value[key]
-        assert isinstance(alternatives, list)
-        rendered = "|".join(unabstracted(item, (*path, key, index)) or "∅" for index, item in enumerate(alternatives))
-        return f"[{rendered}]" if key == "tag" else f"{{{rendered}}}"
+        return visible_expression(value, path, empty_condition_arm="∅", expression_conditions=False,
+                                  opaque_text=opaque_expression if opaque_evidence is not None else None)
+
+    def string_condition(value: object) -> bool:
+        return _condition_boundary(value) and isinstance(value["condition"], str)
 
     def make_spec(
         node: list[Any],
@@ -972,7 +824,9 @@ def discover_templates(
         has_opaque_slot = False
         child_by_path = {spec.source_pointer: spec for spec in descendants}
         child_layout_ids: list[str] = []
-        for index, value in enumerate(node):
+        source = SourceWindowIR.from_list(node, _pointer_text(path), (0, len(node)))
+        for item in source.items:
+            index, value = item.index, item.value
             if isinstance(value, str):
                 original.append(value)
                 continue
@@ -980,7 +834,10 @@ def discover_templates(
             if not isinstance(value, Mapping) or not recognized(value, value_path):
                 continue
             number = len(slots) + 1
-            value_representative = representative(value, value_path)
+            value_representative = visible_expression(
+                value, value_path, representative=True, expression_conditions=False,
+                opaque_text=opaque_representative if opaque_evidence is not None else None,
+            )
             if opaque(value, value_path):
                 has_opaque_slot = True
                 name = _slot_name(value_representative)
@@ -999,7 +856,7 @@ def discover_templates(
                     source_pointer=source_pointer,
                     runtime_path=source_pointer,
                     behavior=f"buildingBlock: {value.get('buildingBlock')}" if opaque(value, value_path) else _behavior(value),
-                    nullable=nullable(value, value_path),
+                    nullable=is_nullable_node(value, condition=string_condition),
                     representative=value_representative,
                     source_expression=unabstracted(value, value_path),
                 )
@@ -1010,7 +867,7 @@ def discover_templates(
                 if child is not None:
                     child_layout_ids.append(child.layout_id)
 
-        pointer = _pointer_text(path)
+        pointer = source.json_pointer
         structure = canonical_structure_fingerprint(node)
         fingerprint_input = f"adapter-v{adapter_version}:{structure}".encode("utf-8")
         source_slot_indices = tuple(
@@ -1099,7 +956,7 @@ def discover_templates(
                         descendants.extend(expression_condition_branches(item, item_path))
                 return descendants
             descendants: list[TemplateSpec] = []
-            for index, item in enumerate(value):
+            for index, item in source_children(value):
                 if isinstance(item, (list, Mapping)):
                     descendants.extend(walk(item, (*path, index)))
             if template_concat(value, path):
@@ -1140,22 +997,13 @@ def discover_templates(
                         result.extend(walk(child, nested_path))
                 return result
             result = []
-            for key, child in value.items():
+            for key, child in source_children(value):
                 if isinstance(child, (list, Mapping)):
                     result.extend(walk(child, (*path, key)))
             return result
         return []
 
     ordinary_discovered = tuple(walk(source_document, ()))
-
-    def nested_render(value: object) -> bool:
-        """Return whether ``value`` is one supported render node."""
-        return (
-            isinstance(value, Mapping)
-            and len(value) == 1
-            and next(iter(value)) in _RENDER_NODES
-            and isinstance(next(iter(value.values())), list)
-        )
 
     def nested_pure(value: object) -> bool:
         """Prove a candidate contains only literal text and render nodes.
@@ -1167,10 +1015,11 @@ def discover_templates(
             return True
         if isinstance(value, list):
             return all(nested_pure(item) for item in value)
-        if not nested_render(value):
+        selector = is_render_node(value)
+        if selector is None:
             return False
         assert isinstance(value, Mapping)
-        alternatives = next(iter(value.values()))
+        alternatives = value[selector]
         assert isinstance(alternatives, list)
         return all(nested_pure(item) for item in alternatives)
 
@@ -1188,12 +1037,12 @@ def discover_templates(
             return False
         if not isinstance(value, list) or not nested_pure(value):
             return False
-        return sum(nested_render(item) for item in value) >= 2
+        return sum(is_render_node(item) is not None for item in value) >= 2
 
     def nested_walk(value: object, path: tuple[str | int, ...]) -> list[TemplateSpec]:
         if isinstance(value, list):
             descendants: list[TemplateSpec] = []
-            for index, item in enumerate(value):
+            for index, item in source_children(value):
                 if isinstance(item, (list, Mapping)):
                     descendants.extend(nested_walk(item, (*path, index)))
             if nested_concat(value, path):
@@ -1207,17 +1056,13 @@ def discover_templates(
             return []
         if _condition_boundary(value):
             result: list[TemplateSpec] = []
-            for branch in ("then", "otherwise"):
+            for branch in CONDITION_BRANCHES:
                 if isinstance(value.get(branch), (list, Mapping)):
                     result.extend(nested_walk(value[branch], (*path, branch)))
             return result
-        if _is_control_node(value, path) or (
-            set(value) & _SIDE_EFFECT_NODES
-            and (not path or path[-1] not in {"stitches", "buildingBlocks"})
-        ):
+        if _is_control_node(value, path):
             return []
-        if nested_render(value):
-            key = next(iter(value))
+        if (key := is_render_node(value)) is not None:
             alternatives = value[key]
             assert isinstance(alternatives, list)
             # An impure sequence is a render-boundary barrier.  Other render
@@ -1231,7 +1076,7 @@ def discover_templates(
                     result.extend(nested_walk(item, (*path, key, index)))
             return result
         result = []
-        for key, child in value.items():
+        for key, child in source_children(value):
             if isinstance(child, (list, Mapping)):
                 result.extend(nested_walk(child, (*path, key)))
         return result

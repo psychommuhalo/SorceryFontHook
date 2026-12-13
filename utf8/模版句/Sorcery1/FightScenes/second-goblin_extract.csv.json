@@ -908,5 +908,419 @@
     "translation": "突然，他看起来像是吓坏了。",
     "stage": 1,
     "context": "例句：[The monster's] eyes have grown wide and round. 【He looks quite terrified, suddenly.】\n完整句子：[The monster's] eyes have grown wide and round. {He looks quite terrified, suddenly.|∅}\n上文：\n下文：\n所属模板：Sorcery1/FightScenes/second-goblin_extract.csv.json::Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.__template__\n所属槽位：⟦HeLooksQuiteTerrified:02⟧"
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.monsterLines.defend.1.0.1",
+    "original": " escapes your blow.",
+    "translation": "逃过了你的攻击。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.monsterLines.defend.2.0.1",
+    "original": " hurries out of the way before your blow can land.",
+    "translation": "在你击中前匆忙避开。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.monsterLines.dodge.0.0.1",
+    "original": " falls over at the force of your blow.",
+    "translation": "被你这一击的力道打翻在地。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.monsterLines.strong.0.0.0",
+    "original": "Blood gushes from ",
+    "translation": "鲜血从",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.monsterLines.strong.0.0.2",
+    "original": "'s arm. It tries to staunch the flow with his other arm, and almost drops his shovel.",
+    "translation": "的手臂喷涌而出。它试图用另一只手止血，差点扔掉了铲子。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.monsterLines.strong.1.0.1",
+    "original": " is reeling and staggering as though drunk.",
+    "translation": "摇摇晃晃，步履蹒跚，像是个醉鬼。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.monsterLines.weak.0.0.0",
+    "original": "The blow cuts ",
+    "translation": "这一击几乎将",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.monsterLines.weak.0.0.2",
+    "original": " almost in half.",
+    "translation": "腰斩。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.0",
+    "original": "You keep your eyes fixed on ",
+    "translation": "你死死盯着那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.damageCaused.plays.playerLines.defend.0.0.2",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.0.0.0.0",
+    "original": "Growling like a very small bear, ",
+    "translation": "像头极小的熊一样咆哮着，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.0.0.0.2",
+    "original": ". The blow connects. ",
+    "translation": "。这一击打中了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.0.0.1",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.0.0.3",
+    "original": " You stagger back: ",
+    "translation": "你踉跄后退：",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.3",
+    "original": " the other side of a ",
+    "translation": "另一侧的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.5",
+    "original": ", ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.formatStrings.1.1.0.7",
+    "original": " is on you again. ",
+    "translation": "又缠上你了。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.3",
+    "original": " a ",
+    "translation": "用一记",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.5",
+    "original": " with his ",
+    "translation": "把你打倒，手中拿着那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.dodge.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.0",
+    "original": "the foul creature ",
+    "translation": "这肮脏的生物",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.2",
+    "original": " at you with his shovel ",
+    "translation": "向你——",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.strong.0.0.4",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.3",
+    "original": " with ",
+    "translation": "，向着你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.monsterLines.weak.0.0.5",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.defend.0.0.0",
+    "original": "you ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.defend.0.0.2",
+    "original": " the ",
+    "translation": "了这",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.defend.0.0.4",
+    "original": " blow.",
+    "translation": "力道。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.0",
+    "original": "your own ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.strong.0.0.2",
+    "original": " left you open.",
+    "translation": "让你露出了破绽。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.0",
+    "original": "your own ",
+    "translation": "你的",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monsterLeads.plays.playerLines.weak.0.0.2",
+    "original": " left you partly open.",
+    "translation": "让你露出了破绽。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.defend.0.0.1",
+    "original": " ducks and puts his shovel over his head.",
+    "translation": "蹲下身，把铲子顶在头上当盾牌。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.defend.1.0.1",
+    "original": " eyes have grown wide and round. ",
+    "translation": "瞪圆了眼睛。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.dodge.0.0.1",
+    "original": " starts to move his shovel towards you, tentatively.",
+    "translation": "开始试探地把铲子移向你。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.dodge.1.0.1",
+    "original": " can barely lift his shovel right now, but it's on the attack.",
+    "translation": "此刻几乎举不起铲子，但依然在进攻。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.0",
+    "original": "With both claws gripped, ",
+    "translation": "双爪紧握，那",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.strong.0.0.2",
+    "original": " pulls back the shovel, ready to slam it forward.",
+    "translation": "收回铲子，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.strong.1.0.1",
+    "original": " hefts up his shovel for another mighty blow.",
+    "translation": "准备猛力前推。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.weak.0.0.1",
+    "original": " rattles his shovel menacingly.",
+    "translation": "威胁着摇晃铲子，发出咔哒声。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.monstersPlan.plays.monsterLines.weak.1.0.1",
+    "original": " feints forward, and almost falls over.",
+    "translation": "向前虚晃一招，结果差点摔倒。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.opening.formatStrings.0.0.0.0",
+    "original": "The second Goblin growls and gnashes its teeth, then throws away its pick and snatches up a shovel. This one, you realise, is vicious, and an idiot to boot. ",
+    "translation": "第二只地精咆哮着磨牙，扔掉手中的镐，抢过一把铲子。你意识到，这只地精不仅恶毒，而且是个十足的蠢货。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.opening.plays.monsterLines.defend.0.0.1",
+    "original": " raises his shovel, and hides under the blade.",
+    "translation": "举起铲子，整个人缩在铲面下藏着。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.opening.plays.monsterLines.dodge.0.0.1",
+    "original": " plunges the shovel forward, but stays back himself.",
+    "translation": "将铲子猛插向前，自己却缩在后面。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.opening.plays.monsterLines.strong.0.0.1",
+    "original": " comes at you howling.",
+    "translation": "嚎叫着向你扑来。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.opening.plays.monsterLines.weak.0.0.1",
+    "original": " tries to wind you with a swipe.",
+    "translation": "挥舞武器横扫，试图打得你岔气。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.0.0.0.0",
+    "original": "Panting, you drop in a crouch. ",
+    "translation": "你喘着粗气，蹲下身子。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.0.1.0.0",
+    "original": "Needing to regain your strength, you duck around the side of piece of rusting machinery. ",
+    "translation": "为了恢复体力，你闪身躲到一台生锈的机器旁。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.0.0.0",
+    "original": "You stay low. ",
+    "translation": "你伏下身体。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.0",
+    "original": "You keep your ",
+    "translation": "你",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.2",
+    "original": ", and your ",
+    "translation": "，并",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.formatStrings.1.1.0.4",
+    "original": ". ",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.plays.monsterLines.defend.0.0.1",
+    "original": " circles and paces, just out of reach.",
+    "translation": "绕圈踱步，刚好在你攻击范围之外。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.plays.monsterLines.defend.1.0.1",
+    "original": " does not dare to close. It is a stand-off, for now.",
+    "translation": "不敢近身。局面暂时陷入僵持。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.plays.monsterLines.dodge.0.0.1",
+    "original": " tries a gentle swipe of his shovel, but catches the side of a barrel and almost falls.",
+    "translation": "试图轻轻挥铲，却磕到了木桶边缘，差点摔倒。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.plays.monsterLines.strong.0.0.1",
+    "original": " comes at you with full pelt, but misses you.",
+    "translation": "全速向你冲来，但却扑了个空。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerDefends.plays.monsterLines.weak.0.0.1",
+    "original": " lunges at you like a crazy thing. You defend yourself quickly.",
+    "translation": "发疯般地向你扑来。你迅速进行防御。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.formatStrings.0.0.0.0",
+    "original": "This creature should be dispatched quickly. ",
+    "translation": "这怪物得尽快解决。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.formatStrings.1.0.0.0",
+    "original": "You push forwards, showing no mercy. ",
+    "translation": "你向前压进，毫不留情。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.3",
+    "original": " behind ",
+    "translation": "在",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.5",
+    "original": " and ",
+    "translation": "，",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.defend.0.0.7",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.strong.0.0.1",
+    "original": " comes back at you howling. In a clash of blades you leave him bleeding.",
+    "translation": "嚎叫着向你扑来，刀刃相撞，他流出鲜血。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.1",
+    "original": " attempts to ",
+    "translation": "想要",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.3",
+    "original": ", but can't ",
+    "translation": "，但却",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.5",
+    "original": " the ",
+    "translation": "这",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.monsterLines.weak.0.0.8",
+    "original": ".",
+    "translation": "。",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.0",
+    "original": "Dodging sideways, you aim to catch ",
+    "translation": "你侧身闪避，瞄准",
+    "stage": 3
+  },
+  {
+    "key": "Sorcery1.second-goblin.situationContent.playerLeads.plays.playerLines.weak.0.0.2",
+    "original": " in the ribs.",
+    "translation": "的肋骨发起攻击。",
+    "stage": 3
   }
 ]

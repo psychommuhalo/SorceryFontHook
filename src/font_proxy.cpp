@@ -8,6 +8,7 @@
 #include <array>
 #include <atomic>
 #include <bit>
+#include <limits>
 #include <mutex>
 #include <string_view>
 #include <utility>
@@ -111,7 +112,7 @@ using RetainFn = ObjcId (*)(ObjcId, Selector);
 using ReleaseFn = void (*)(ObjcId, Selector);
 using DeallocFn = void (*)(ObjcId, Selector);
 
-thread_local ConstructionContext* active_context{};
+constinit thread_local ConstructionContext* active_context{};
 std::mutex registration_mutex;
 
 ConstructionContext** find_context_link(ConstructionContext* context) noexcept {
@@ -332,6 +333,19 @@ bool ProxyRegistry::attach_page(ObjcId proxy, std::shared_ptr<const MasterFont> 
 bool ProxyRegistry::attach_diagnostic(ObjcId proxy,
                                       std::shared_ptr<const MasterFont> master,
                                       ObjcId texture, ProxyDiagnostic diagnostic) noexcept {
+    if (state_ && !texture) {
+        try {
+            const auto page = state_->find(proxy);
+            if (page && page->dynamic_texture && page->master == master) {
+                // The caller has just attached this private page proxy and has
+                // not handed it to a run or the page cache yet.
+                std::const_pointer_cast<ProxyState>(page)->diagnostic = std::move(diagnostic);
+                return true;
+            }
+        } catch (...) {
+            return false;
+        }
+    }
     return master && master->missing_glyph() && attach(proxy, master, texture, master->header(),
                                                         *master->missing_glyph(), std::move(diagnostic));
 }
@@ -378,10 +392,13 @@ void ProxyRegistry::erase(ObjcId proxy) noexcept {
 }
 
 ConstructionScope::ConstructionScope(ObjcId proxy, const RunPlan& plan) noexcept
-    : state_(state_for(proxy)),
-      context_{proxy, active_context ? nullptr : &plan, 0, 1, active_context != nullptr,
-               active_context, state_.get()},
+    : context_{proxy, active_context ? nullptr : &plan, 0, 1, active_context != nullptr,
+               active_context, KerningScope::pinned_state(plan)},
       owns_context_(true) {
+    if (!context_.state) {
+        state_ = state_for(proxy);
+        context_.state = state_.get();
+    }
     active_context = &context_;
 }
 
@@ -528,6 +545,33 @@ const Glyph* proxy_data_for_glyph(ObjcId self, Selector, uint8_t) noexcept {
     return &context->plan->positions[position].glyph;
 }
 
+constinit thread_local KerningScope* KerningScope::active_{};
+
+KerningScope::KerningScope(const RunPlan& plan, std::span<const int16_t> kern_after,
+                           const ProxyState* state) noexcept
+    : plan_(&plan), kern_after_(kern_after), state_(state), previous_(active_) {
+    active_ = this;
+}
+
+const ProxyState* KerningScope::pinned_state(const RunPlan& plan) noexcept {
+    return active_ && active_->plan_ == &plan ? active_->state_ : nullptr;
+}
+
+KerningScope::~KerningScope() noexcept {
+    for (auto link = &active_; *link; link = &(*link)->previous_) {
+        if (*link == this) {
+            *link = previous_;
+            break;
+        }
+    }
+}
+
+const int16_t* KerningScope::lookup(const RunPlan& plan, size_t left) noexcept {
+    const auto* scope = active_;
+    if (!scope || scope->plan_ != &plan || left >= scope->kern_after_.size()) return nullptr;
+    return &scope->kern_after_[left];
+}
+
 int16_t proxy_kerning(ObjcId self, Selector, uint8_t, uint8_t) noexcept {
     auto* context = active_context;
     if (!context) return 0;
@@ -536,14 +580,16 @@ int16_t proxy_kerning(ObjcId self, Selector, uint8_t, uint8_t) noexcept {
         return 0;
     }
     const auto right = context->kerning_cursor++;
-    if (right >= context->plan->positions.size()) {
+    if (right == 0 || right >= context->plan->positions.size()) {
         context->failed = true;
         return 0;
     }
-    const auto left_codepoint = context->plan->positions[right - 1].codepoint;
+    const auto left = right - 1;
+    if (const auto* cached = KerningScope::lookup(*context->plan, left)) return *cached;
+    const auto left_codepoint = context->plan->positions[left].codepoint;
     const auto right_codepoint = context->plan->positions[right].codepoint;
-    if (left_codepoint == 0x200B || right_codepoint == 0x200B) return 0;
-    const auto* kerning = context->state->master->kerning_for(left_codepoint, right_codepoint);
+    const auto* kerning = left_codepoint == 0x200B || right_codepoint == 0x200B ? nullptr :
+        context->state->master->kerning_for(left_codepoint, right_codepoint);
     return kerning ? kerning->amount : 0;
 }
 

@@ -4,6 +4,7 @@
 #include "sfh/install_state_reader.h"
 #include "sfh/runtime_layouts.h"
 #include "../src/pak_route_hook.h"
+#include "../src/resource_hook.h"
 #include "test_framework.h"
 #include <Windows.h>
 #include <array>
@@ -22,6 +23,19 @@ std::optional<DynamicFontAtlasOptions> vector_profile_options(
 std::unique_ptr<PakRouteObserver> make_pak_routes(
     const RuntimeApi& api, const ExternalResourceStore& store,
     const LocaleState* locale_state, Logger* logger);
+AtlasLoader make_original_font_atlas_loader() noexcept;
+}
+
+SFH_TEST(bootstrap_font_resources_delegate_to_original_bundle) {
+    const auto loader = sfh::detail::make_original_font_atlas_loader();
+    SFH_REQUIRE(loader.load_atlas);
+    for (const auto name : {"Baskerville", "zh_Baskerville", "fonts/Baskerville.font",
+                            "fonts/zh_Baskerville.ktx"}) {
+        for (const auto type : {"font", "ktx", "png", ""}) {
+            const auto loaded = loader.load_atlas(loader.context, name, type);
+            SFH_REQUIRE(!loaded.bytes && !loaded.prepared_data);
+        }
+    }
 }
 
 SFH_TEST(bootstrap_vector_default_calibration_and_custom_face_fallback) {
