@@ -89,8 +89,10 @@ const hasShards = shardNames.every(name => existsSync(path.join(corpusPath, name
 test('Sorcery2 shard preparation and large-sentence highlighting stay within the interactive budgets',
   { skip: !corpusOverride && !hasShards ? 'checkout has no Sorcery2 shards' : false }, async t => {
     const inventory = shardNames.map((name, index) => ({ id: index + 1, name }));
+    let inputRowCount = 0;
     const payloads = shardNames.map((name, part) => {
       const input = JSON.parse(readFileSync(path.join(corpusPath, name), 'utf8').replace(/^\uFEFF/, ''));
+      inputRowCount += input.length;
       return JSON.stringify(input.map((row, index) => ({ ...row, id: (part + 1) * 100_000 + index })));
     });
     const decode = id => JSON.parse(payloads[id - 1]);
@@ -112,7 +114,8 @@ test('Sorcery2 shard preparation and large-sentence highlighting stay within the
       assert.ok(highlight(first, rows[0], model)?.paths.length);
       loadSamples.push(performance.now() - started);
     }
-    assert.equal(rows.length, 24_847);
+    assert.ok(inputRowCount >= 24_847);
+    assert.equal(rows.length, inputRowCount);
     reportBudget(t, 'Sorcery2 local JSON decode, index and first flow model', loadSamples, 300);
 
     // Count real child builds without adding instrumentation to the release bundle.

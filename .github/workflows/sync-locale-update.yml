@@ -108,6 +108,9 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
+          from shutil import copyfile
+
+          from packages.packager.release_inputs import _selected_files
           from packages.packager.story_io import _shard_info
 
           pull_root = Path(".generated/paratranz-pull")
@@ -136,36 +139,47 @@ jobs:
                   skipped.append(route)
 
           expected_routes = set(allowed.values())
-          if set(incoming) != expected_routes or skipped:
-              raise SystemExit(
-                  f"ParaTranz 路由同步异常：缺少 {sorted(expected_routes - incoming.keys())}，"
-                  f"未匹配 {sorted(set(skipped))}"
-              )
-
-          normalized = pull_root / ".normalized"
-          normalized.mkdir()
-          synced_files = 0
-          for canon_route, items in sorted(incoming.items()):
-              for rel, src_file in items:
-                  out_rel = rel if _shard_info(rel) else canon_route
-                  target = normalized / out_rel
-                  target.parent.mkdir(parents=True, exist_ok=True)
-                  if target.exists():
-                      raise ValueError(f"重复译文目标：{out_rel}")
-                  src_file.rename(target)
-                  synced_files += 1
+          missing_routes = expected_routes - incoming.keys()
           previous = pull_root / ".previous"
           dst.rename(previous)
           try:
+              if missing_routes:
+                  for route, path in _selected_files(previous):
+                      canonical = allowed.get(route.casefold())
+                      if canonical in missing_routes:
+                          rel = path.relative_to(previous).as_posix()
+                          incoming.setdefault(canonical, []).append((rel, path))
+              if set(incoming) != expected_routes or skipped:
+                  raise SystemExit(
+                      f"ParaTranz 路由同步异常：缺少 {sorted(expected_routes - incoming.keys())}，"
+                      f"未匹配 {sorted(set(skipped))}"
+                  )
+
+              normalized = pull_root / ".normalized"
+              normalized.mkdir()
+              synced_files = 0
+              for canon_route, items in sorted(incoming.items()):
+                  if canon_route in missing_routes:
+                      print(f"ParaTranz 暂缺 {canon_route}，保留本地译文文件")
+                  for rel, src_file in items:
+                      out_rel = rel if _shard_info(rel) else canon_route
+                      target = normalized / out_rel
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      if target.exists():
+                          raise ValueError(f"重复译文目标：{out_rel}")
+                      copyfile(src_file, target)
+                      if canon_route not in missing_routes:
+                          synced_files += 1
               normalized.rename(dst)
-          except OSError:
+          except BaseException:
               previous.rename(dst)
               raise
 
           print(json.dumps({
               "source_root": src.as_posix(),
-              "synced_routes": len(incoming),
+              "synced_routes": len(incoming) - len(missing_routes),
               "synced_files": synced_files,
+              "retained_local_routes": sorted(missing_routes),
               "has_native_ui": "common/native_ui.json" in incoming,
               "skipped_unregistered": sorted(set(skipped)),
           }, ensure_ascii=False, indent=2))

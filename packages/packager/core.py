@@ -345,6 +345,8 @@ def load_translation_snapshot(
 
 _DICE_OPPONENTS = ("beggarGirl", "creature", "flanker", "innkeeper", "oldMan", "redEye", "sailor")
 _EXTRA_JSON_DOCUMENTS = {
+    "Sorcery1/map.csv.json": _DocumentSpec("s1-map", "s1-story", "s1_stub", "map.json", "json-pointer"),
+    "Sorcery2/map.csv.json": _DocumentSpec("s2-map", "s2-story", "s2_stub", "map.json", "json-pointer"),
     "common/dice_help.csv.json": _DocumentSpec(
         "common-dice-help", "common", "common", "diceHelpText.json", "json-pointer"
     ),
@@ -617,9 +619,23 @@ def _nested_stitch_matches(document: dict[str, Any], name: str) -> list[tuple[tu
     return index.get(name, [])
 
 
+def _resolve_literal(document: Any, pointer: str, original: str) -> tuple[str, ...]:
+    path = _pointer_tokens(pointer)
+    if not path:
+        raise ImportValidationError("the document root cannot be replaced")
+    source = resolve_pointer(document, pointer)
+    if not isinstance(source, str) or source != original:
+        raise ImportValidationError(f"original mismatch at {pointer}: source={source!r}, row={original!r}")
+    return path
+
+
 def _resolve_story(
-    document: dict[str, Any], key: str, l_stitch_name: str | None = None
+    document: dict[str, Any], key: str, l_stitch_name: str | None = None, *, original: str | None = None,
 ) -> tuple[str | int, ...]:
+    if key.startswith("/"):
+        if original is None:
+            raise ImportValidationError(f"missing original at {key}")
+        return _resolve_literal(document, key, original)
     if key.startswith("L") and re.match(r"L[0-9]", key):
         return _resolve_l_key(document, key, l_stitch_name)
     tokens = _legacy_tokens(key)
@@ -688,6 +704,8 @@ def _resolve_catalog(
     *, catalog_rows: Sequence[TranslationRow] = (),
 ) -> tuple[str | int, ...]:
     key = row.key
+    if key.startswith("/"):
+        return _resolve_literal(document, key, row.original)
     if spec.relative_path == "spirits.json":
         spirits = document.get("spirits")
         if not isinstance(spirits, dict) or key not in spirits:
@@ -779,7 +797,7 @@ def _resolve_row(
     *, catalog_rows: Sequence[TranslationRow] = (),
 ) -> tuple[str | int, ...]:
     if spec.adapter == "story-reference":
-        return _resolve_story(document, row.key, l_stitch_name)
+        return _resolve_story(document, row.key, l_stitch_name, original=row.original)
     if spec.adapter == "fight-scenes":
         return _resolve_fight(document, row.key, spec)
     if spec.adapter == "spellbook":
@@ -788,13 +806,7 @@ def _resolve_row(
         return _resolve_catalog(document, row, spec, catalog_rows=catalog_rows)
     if spec.adapter in ("json-pointer", "html-blocks"):
         pointer = canonical_pointer((row.key,)) if spec.adapter == "html-blocks" else row.key
-        path = _pointer_tokens(pointer)
-        if not path:
-            raise ImportValidationError("the document root cannot be replaced")
-        original = resolve_pointer(document, pointer)
-        if not isinstance(original, str) or original != row.original:
-            raise ImportValidationError(f"original mismatch at {pointer}: source={original!r}, row={row.original!r}")
-        return path
+        return _resolve_literal(document, pointer, row.original)
     raise ImportValidationError(f"unsupported adapter: {spec.adapter}")
 
 

@@ -20,6 +20,12 @@ using FontRunFn = ObjcId (*)(ObjcId, Selector, ObjcId, float, float, const char*
 using ReleaseFn = void (*)(ObjcId, Selector);
 using Utf8Fn = const char* (*)(ObjcId, Selector);
 using SetStringFn = void (*)(ObjcId, Selector, ObjcId);
+using StringLengthFn = uint32_t (*)(ObjcId, Selector);
+struct ObjcRange {
+    uint32_t location;
+    uint32_t length;
+};
+using ReplaceCharactersFn = void (*)(ObjcId, Selector, ObjcRange, ObjcId);
 
 }
 
@@ -38,7 +44,10 @@ Imp ObjcObjects::validated_imp(ObjcId receiver, Method slot, Selector& selector)
             {"initWithData:pointSize:kerning:glyphs:length:", "@28@0:4@8f12f16*20I24"},
             {"autorelease", "@8@0:4"}, {"release", "Vv8@0:4"}, {"retain", "@8@0:4"},
             {"UTF8String", "r*8@0:4"}, {"setString:", "v12@0:4@8"},
+            {"string", "@8@0:4"}, {"length", "I8@0:4"}, {"mutableCopy", "@8@0:4"},
+            {"replaceCharactersInRange:withString:", "v20@0:4{_NSRange=II}8@16"},
         };
+        static_assert(std::size(specs) == static_cast<std::size_t>(Method::count));
         const auto index = static_cast<std::size_t>(slot);
         if (lookup_ == Lookup::dynamic) {
             selector = api_.sel_registerName(specs[index].first);
@@ -222,6 +231,51 @@ bool ObjcObjects::set_string(ObjcId string, ObjcId value) const noexcept {
         const auto implementation = validated_imp(string, Method::set_string, selector);
         if (!implementation) return false;
         typed_imp<SetStringFn>(implementation)(string, selector, value);
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
+ObjcId ObjcObjects::attributed_string_text(ObjcId attr) const noexcept {
+    try {
+        Selector selector{};
+        const auto implementation = validated_imp(attr, Method::attributed_text, selector);
+        return implementation ? typed_imp<ObjectFn>(implementation)(attr, selector) : nullptr;
+    } catch (...) {
+        return nullptr;
+    }
+}
+
+uint32_t ObjcObjects::string_length(ObjcId string) const noexcept {
+    try {
+        Selector selector{};
+        const auto implementation = validated_imp(string, Method::string_length, selector);
+        return implementation ? typed_imp<StringLengthFn>(implementation)(string, selector) : 0;
+    } catch (...) {
+        return 0;
+    }
+}
+
+ObjcId ObjcObjects::mutable_copy(ObjcId object) const noexcept {
+    try {
+        Selector selector{};
+        const auto implementation = validated_imp(object, Method::mutable_copy, selector);
+        return implementation ? typed_imp<ObjectFn>(implementation)(object, selector) : nullptr;
+    } catch (...) {
+        return nullptr;
+    }
+}
+
+bool ObjcObjects::replace_characters_in_range(ObjcId mutable_attr, uint32_t location,
+                                            uint32_t length, ObjcId replacement) const noexcept {
+    if (!replacement) return false;
+    try {
+        Selector selector{};
+        const auto implementation = validated_imp(mutable_attr, Method::replace_characters, selector);
+        if (!implementation) return false;
+        typed_imp<ReplaceCharactersFn>(implementation)(mutable_attr, selector, {location, length},
+                                                       replacement);
         return true;
     } catch (...) {
         return false;

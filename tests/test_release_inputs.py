@@ -218,15 +218,17 @@ class ReleaseInputsTests(unittest.TestCase):
             self.write(root, '模版句', route, rows)
             normalized = release_inputs.load_release_inputs(root, registry={})
             for entry in normalized.templates.rows:
-                if entry.original == row['original']:
+                if entry.original in (row['original'], 'Look, ⟦Wrong:01⟧!'):
+                    token = '⟦Name:01⟧' if entry.original == row['original'] else '⟦Wrong:01⟧'
                     self.assertEqual((entry.translation, entry.stage), (row['translation'], 0))
                     prefix, sources = entry.context.split('\nTemplate slot sources: ')
                     self.assertEqual(prefix, row['context'])
-                    self.assertEqual(json.loads(sources), [dict(token='⟦Name:01⟧',
+                    self.assertEqual(json.loads(sources), [dict(token=token,
                                      source_pointer='/stitches/intro/content/1')])
                     self.assertEqual(next(item.context for item in normalized.effective.rows
                                           if item.exact_identity == entry.exact_identity), entry.context)
                 else:
+                    self.assertEqual(entry.original, 'Look, ⟦Name:01⟧.')
                     self.assertEqual(entry.context, row['context'])
             self.assertEqual(json.loads((root / '模版句' / route).read_text(encoding='utf-8')), rows)
 

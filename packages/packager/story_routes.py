@@ -6,6 +6,7 @@ from typing import Mapping, Sequence
 
 EXTRA_TRANSLATION_PATHS = (
     "Sorcery1/credits.csv.json",
+    "Sorcery1/map.csv.json",
     "Sorcery2/DiceOpponents/beggarGirl.csv.json",
     "Sorcery2/DiceOpponents/creature.csv.json",
     "Sorcery2/DiceOpponents/flanker.csv.json",
@@ -14,6 +15,7 @@ EXTRA_TRANSLATION_PATHS = (
     "Sorcery2/DiceOpponents/redEye.csv.json",
     "Sorcery2/DiceOpponents/sailor.csv.json",
     "Sorcery2/credits.csv.json",
+    "Sorcery2/map.csv.json",
     "Sorcery2/savesummary.csv.json",
     "Sorcery2/time_rewind.csv.json",
     "common/dice_help.csv.json",

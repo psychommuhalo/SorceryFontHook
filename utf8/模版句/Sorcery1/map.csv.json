@@ -1,0 +1,896 @@
+[
+  {
+    "key": "/locations/Caves/descriptiveName",
+    "original": "Lefthand Cave",
+    "translation": "左侧洞穴",
+    "stage": 1
+  },
+  {
+    "key": "/locations/CaveTop/descriptiveName",
+    "original": "Clifftop",
+    "translation": "悬崖顶部",
+    "stage": 1
+  },
+  {
+    "key": "/locations/Cave2/descriptiveName",
+    "original": "Ledge Above the Sea",
+    "translation": "临海岩架",
+    "stage": 1
+  },
+  {
+    "key": "/locations/Cave3/descriptiveName",
+    "original": "Dark Tunnel",
+    "translation": "幽暗隧道",
+    "stage": 1
+  },
+  {
+    "key": "/locations/OnTheShore/descriptiveName",
+    "original": "On the Shore",
+    "translation": "岸边",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ByCliffs/descriptiveName",
+    "original": "By the Sea",
+    "translation": "海边",
+    "stage": 1
+  },
+  {
+    "key": "/locations/OtherCave/descriptiveName",
+    "original": "Righthand Cave",
+    "translation": "右侧洞穴",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ClearingOfHeadHunters1/descriptiveName",
+    "original": "Clearing",
+    "translation": "空地",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ClearingOfHeadHunters2/descriptiveName",
+    "original": "Low Shrubs",
+    "translation": "低矮灌木丛",
+    "stage": 1
+  },
+  {
+    "key": "/locations/HeadHunterVillage/descriptiveName",
+    "original": "The Village of the Head-Hunters",
+    "translation": "猎头族村落",
+    "stage": 1
+  },
+  {
+    "key": "/locations/PitBottom/descriptiveName",
+    "original": "The Pit Bottom",
+    "translation": "坑底",
+    "stage": 1
+  },
+  {
+    "key": "/locations/outpostSettlement2/descriptiveName",
+    "original": "The Chief Mage's Hut",
+    "translation": "首席法师的小屋",
+    "stage": 1
+  },
+  {
+    "key": "/locations/DhumpusWorkPlace/descriptiveName",
+    "original": "The Merchant's House",
+    "translation": "商人的屋子",
+    "stage": 1
+  },
+  {
+    "key": "/locations/LiaKiLeftCave/descriptiveName",
+    "original": "Lefthand Cave",
+    "translation": "左侧洞穴",
+    "stage": 1
+  },
+  {
+    "key": "/locations/BirritantiTavern/descriptiveName",
+    "original": "The Tavern",
+    "translation": "酒馆",
+    "stage": 1
+  },
+  {
+    "key": "/locations/PilferGrass/descriptiveName",
+    "original": "Field of Long Grass",
+    "translation": "长草地",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ElvinValley2/descriptiveName",
+    "original": "By the River",
+    "translation": "河边",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ElvinValley4/descriptiveName",
+    "original": "By the River",
+    "translation": "河边",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ElvinValley3/descriptiveName",
+    "original": "By the River",
+    "translation": "河边",
+    "stage": 1
+  },
+  {
+    "key": "/locations/InDhumpus2/descriptiveName",
+    "original": "Dhumpus",
+    "translation": "敦普斯",
+    "stage": 1
+  },
+  {
+    "key": "/locations/Torrepani/descriptiveName",
+    "original": "Torrepani",
+    "translation": "托雷帕尼",
+    "stage": 1
+  },
+  {
+    "key": "/locations/InSvinnJailHut/descriptiveName",
+    "original": "Svinn Jail Hut",
+    "translation": "斯温监牢小屋",
+    "stage": 1
+  },
+  {
+    "key": "/locations/CantopaniInn/descriptiveName",
+    "original": "Cantopani Inn",
+    "translation": "坎托帕尼旅店",
+    "stage": 1
+  },
+  {
+    "key": "/locations/OutsideTorrepani/descriptiveName",
+    "original": "In Sight of Torrepani",
+    "translation": "望见托雷帕尼",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ClearingOfHeadHuntersRight1/descriptiveName",
+    "original": "Low Shrubs",
+    "translation": "低矮灌木丛",
+    "stage": 1
+  },
+  {
+    "key": "/locations/InsideMineLeft/descriptiveName",
+    "original": "The Left Passage",
+    "translation": "左侧通道",
+    "stage": 1
+  },
+  {
+    "key": "/locations/InsideMineRight/descriptiveName",
+    "original": "The Right Passage",
+    "translation": "右侧通道",
+    "stage": 1
+  },
+  {
+    "key": "/locations/CantopaniWarehouse/descriptiveName",
+    "original": "The Warehouse",
+    "translation": "仓库",
+    "stage": 1
+  },
+  {
+    "key": "/locations/BrownHut/descriptiveName",
+    "original": "The Brown Hut",
+    "translation": "棕色小屋",
+    "stage": 1
+  },
+  {
+    "key": "/locations/GreenHut/descriptiveName",
+    "original": "The Green Hut",
+    "translation": "绿色小屋",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ToPilferGrass/descriptiveName",
+    "original": "The Burnt Grass",
+    "translation": "焦草地",
+    "stage": 1
+  },
+  {
+    "key": "/locations/PilferPath/descriptiveName",
+    "original": "The Path",
+    "translation": "小径",
+    "stage": 1
+  },
+  {
+    "key": "/locations/PilferInGrass/descriptiveName",
+    "original": "Through the Grass",
+    "translation": "穿过草丛",
+    "stage": 1
+  },
+  {
+    "key": "/locations/KristatantiWoodsFork/descriptiveName",
+    "original": "The Fork",
+    "translation": "岔路口",
+    "stage": 1
+  },
+  {
+    "key": "/locations/LiaKiRuins/descriptiveName",
+    "original": "The Ruins of Lia-Ki",
+    "translation": "利亚-基遗迹",
+    "stage": 1
+  },
+  {
+    "key": "/locations/PlagueHut1/descriptiveName",
+    "original": "Village Hut",
+    "translation": "村中小屋",
+    "stage": 1
+  },
+  {
+    "key": "/locations/PlagueHut2/descriptiveName",
+    "original": "Village Hut",
+    "translation": "村中小屋",
+    "stage": 1
+  },
+  {
+    "key": "/locations/DhumpusChat/descriptiveName",
+    "original": "Dhumpus",
+    "translation": "敦普斯",
+    "stage": 1
+  },
+  {
+    "key": "/locations/InsideAliannasHouse/descriptiveName",
+    "original": "The Hut in the Forest",
+    "translation": "林中小屋",
+    "stage": 1
+  },
+  {
+    "key": "/locations/AvoidCantopani2/descriptiveName",
+    "original": "The Foothills",
+    "translation": "山麓地带",
+    "stage": 1
+  },
+  {
+    "key": "/locations/TrainingGround/descriptiveName",
+    "original": "Training Grounds",
+    "translation": "训练场",
+    "stage": 1
+  },
+  {
+    "key": "/locations/OutsideHut/descriptiveName",
+    "original": "The Outpost Settlement",
+    "translation": "前哨聚落",
+    "stage": 1
+  },
+  {
+    "key": "/locations/EmergeFromMine/descriptiveName",
+    "original": "Out of the Mine",
+    "translation": "走出矿井",
+    "stage": 1
+  },
+  {
+    "key": "/locations/FieldToGrass/descriptiveName",
+    "original": "The Long Grass",
+    "translation": "长草丛",
+    "stage": 1
+  },
+  {
+    "key": "/locations/InTheLongGrass/descriptiveName",
+    "original": "The Long Grass",
+    "translation": "长草丛",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ThroughFields/descriptiveName",
+    "original": "Through the Fields",
+    "translation": "穿过田野",
+    "stage": 1
+  },
+  {
+    "key": "/locations/PastGaza/descriptiveName",
+    "original": "The Cliff Edge Path",
+    "translation": "崖边小径",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ElvinVillageCentre/descriptiveName",
+    "original": "Village Centre",
+    "translation": "村庄中心",
+    "stage": 1
+  },
+  {
+    "key": "/locations/secondTrainingGround/descriptiveName",
+    "original": "Training Grounds",
+    "translation": "训练场",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ReturnToTorrepani/descriptiveName",
+    "original": "Torrepani",
+    "translation": "托雷帕尼",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ElvinVillage/descriptiveName",
+    "original": "In the Village",
+    "translation": "村子里",
+    "stage": 1
+  },
+  {
+    "key": "/locations/OutsideCantopani3/descriptiveName",
+    "original": "The Base of the Tree",
+    "translation": "大树下",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ElvinValley1/descriptiveName",
+    "original": "Towards the River",
+    "translation": "朝河边走",
+    "stage": 1
+  },
+  {
+    "key": "/locations/OutsideCantopani1/descriptiveName",
+    "original": "Beyond Cantopani",
+    "translation": "坎托帕尼之外",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ElvinChiefHut/descriptiveName",
+    "original": "The Chief's Hut",
+    "translation": "首领的小屋",
+    "stage": 1
+  },
+  {
+    "key": "/locations/FieldOfRedFlowers/descriptiveName",
+    "original": "Field of Red Flowers",
+    "translation": "红色花田",
+    "stage": 1
+  },
+  {
+    "key": "/locations/RidgePath2/descriptiveName",
+    "original": "By the Ridge",
+    "translation": "山脊旁",
+    "stage": 1
+  },
+  {
+    "key": "/locations/RidgePathCamp/descriptiveName",
+    "original": "In the Trees",
+    "translation": "林间",
+    "stage": 1
+  },
+  {
+    "key": "/locations/NearMine/descriptiveName",
+    "original": "Outside the Mine",
+    "translation": "矿井外",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ApproachKristatantiLeft/descriptiveName",
+    "original": "Approaching Kristatanti",
+    "translation": "走近克里斯塔坦提",
+    "stage": 1
+  },
+  {
+    "key": "/locations/EdgeOfKristatanti/descriptiveName",
+    "original": "The Outskirts of Kristatanti",
+    "translation": "克里斯塔坦提郊外",
+    "stage": 1
+  },
+  {
+    "key": "/locations/OutsideKristatantiWoods/descriptiveName",
+    "original": "The Woods Around Kristatanti",
+    "translation": "克里斯塔坦提周边树林",
+    "stage": 1
+  },
+  {
+    "key": "/locations/LiaKiRightCave/descriptiveName",
+    "original": "Righthand Cave",
+    "translation": "右侧洞穴",
+    "stage": 1
+  },
+  {
+    "key": "/locations/LiaKi2/descriptiveName",
+    "original": "Beyond Lia-Ki",
+    "translation": "利亚-基之外",
+    "stage": 1
+  },
+  {
+    "key": "/locations/AliannaClearing/descriptiveName",
+    "original": "The Clearing in the Woods",
+    "translation": "林间空地",
+    "stage": 1
+  },
+  {
+    "key": "/locations/KristatantiWoods1/descriptiveName",
+    "original": "The Meddiki Forest",
+    "translation": "梅迪基森林",
+    "stage": 1
+  },
+  {
+    "key": "/locations/InDhumpus/descriptiveName",
+    "original": "Dhumpus",
+    "translation": "敦普斯",
+    "stage": 1
+  },
+  {
+    "key": "/locations/DhumpusInn/descriptiveName",
+    "original": "The Inn",
+    "translation": "旅店",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ContinuePastDhumpus/descriptiveName",
+    "original": "Beyond Dhumpus",
+    "translation": "敦普斯之外",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ApproachPlagueVillage1/descriptiveName",
+    "original": "Approaching Urrustanti",
+    "translation": "走近乌鲁斯坦提",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ApproachVancassValley1/descriptiveName",
+    "original": "Through the Trees",
+    "translation": "穿过树林",
+    "stage": 1
+  },
+  {
+    "key": "/locations/VancassBridge/descriptiveName",
+    "original": "The Foot of the Bridge",
+    "translation": "桥头",
+    "stage": 1
+  },
+  {
+    "key": "/locations/InVancassValley/descriptiveName",
+    "original": "In the Valley",
+    "translation": "山谷里",
+    "stage": 1
+  },
+  {
+    "key": "/locations/VancassValleyTrollHut/descriptiveName",
+    "original": "Climbing the Valley",
+    "translation": "攀爬山谷",
+    "stage": 1
+  },
+  {
+    "key": "/locations/PastTrollHut/descriptiveName",
+    "original": "The Far Side of the Bridge",
+    "translation": "桥的对岸",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ApproachBirritanti1/descriptiveName",
+    "original": "Approaching Birritanti",
+    "translation": "走近博立坦提",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ApproachBirritanti2/descriptiveName",
+    "original": "The Edge of Birritanti",
+    "translation": "博立坦提边缘",
+    "stage": 1
+  },
+  {
+    "key": "/locations/BirritantiGlandragors/descriptiveName",
+    "original": "Back to Birritanti",
+    "translation": "重返博立坦提",
+    "stage": 1
+  },
+  {
+    "key": "/locations/WaterfallSleep/descriptiveName",
+    "original": "By the Waterfall",
+    "translation": "瀑布旁",
+    "stage": 1
+  },
+  {
+    "key": "/locations/BlackLotus1/descriptiveName",
+    "original": "Field of Black Flowers",
+    "translation": "黑色花田",
+    "stage": 1
+  },
+  {
+    "key": "/locations/OutsideBirritantiWood1/descriptiveName",
+    "original": "Outside the Trees",
+    "translation": "树林外",
+    "stage": 1
+  },
+  {
+    "key": "/locations/MazeLocation1/descriptiveName",
+    "original": "The Caves",
+    "translation": "洞穴群",
+    "stage": 1
+  },
+  {
+    "key": "/locations/MazeLocationManticore/descriptiveName",
+    "original": "The Lair of the Manticore",
+    "translation": "狮蝎巢穴",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ToKhare/descriptiveName",
+    "original": "The Road to Kharé",
+    "translation": "通往卡雷之路",
+    "stage": 1
+  },
+  {
+    "key": "/locations/start/descriptiveName",
+    "original": "Tent",
+    "translation": "帐篷",
+    "stage": 1
+  },
+  {
+    "key": "/locations/RidgePathPastMine1/descriptiveName",
+    "original": "Near a Bridge",
+    "translation": "桥旁",
+    "stage": 1
+  },
+  {
+    "key": "/locations/KristatantiWoodsSideEntrance/descriptiveName",
+    "original": "The Meddiki Forest",
+    "translation": "梅迪基森林",
+    "stage": 1
+  },
+  {
+    "key": "/locations/CampOutsideDhumpus/descriptiveName",
+    "original": "The Woods Outside Dhumpus",
+    "translation": "敦普斯外的树林",
+    "stage": 1
+  },
+  {
+    "key": "/locations/RidgePath1/descriptiveName",
+    "original": "Into the Trees",
+    "translation": "进入树林",
+    "stage": 1
+  },
+  {
+    "key": "/locations/InsideMine/descriptiveName",
+    "original": "The Goblin Mine",
+    "translation": "地精矿井",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ElvinValleyWalk/descriptiveName",
+    "original": "By the River",
+    "translation": "河边",
+    "stage": 1
+  },
+  {
+    "key": "/locations/RidgePathPastMine2/descriptiveName",
+    "original": "By the Ridge",
+    "translation": "山脊旁",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ToLiaKiGate/descriptiveName",
+    "original": "The Mountain Road",
+    "translation": "山路",
+    "stage": 1
+  },
+  {
+    "key": "/locations/LiaKi1/descriptiveName",
+    "original": "The Ruins of Lia-Ki",
+    "translation": "利亚-基遗迹",
+    "stage": 1
+  },
+  {
+    "key": "/locations/CampOutsideKristatanti/descriptiveName",
+    "original": "Outside Kristatanti",
+    "translation": "克里斯塔坦提外围",
+    "stage": 1
+  },
+  {
+    "key": "/locations/PastElvinVillage1/descriptiveName",
+    "original": "Near the Trees",
+    "translation": "树林旁",
+    "stage": 1
+  },
+  {
+    "key": "/locations/BeyondBirritanti/descriptiveName",
+    "original": "Beyond Birritanti",
+    "translation": "博立坦提之外",
+    "stage": 1
+  },
+  {
+    "key": "/locations/CrystalWaterfall/descriptiveName",
+    "original": "The Crystal Waterfall",
+    "translation": "水晶瀑布",
+    "stage": 1
+  },
+  {
+    "key": "/locations/Beehive/descriptiveName",
+    "original": "Up the Tree",
+    "translation": "树上",
+    "stage": 1
+  },
+  {
+    "key": "/locations/CampOutsideBirritanti/descriptiveName",
+    "original": "Outside Birritanti",
+    "translation": "博立坦提外围",
+    "stage": 1
+  },
+  {
+    "key": "/locations/AtTheCantopaniGate/descriptiveName",
+    "original": "By the Gate",
+    "translation": "城门旁",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ToCantopani2/descriptiveName",
+    "original": "Cantopani",
+    "translation": "坎托帕尼",
+    "stage": 1
+  },
+  {
+    "key": "/locations/RidgePathWalk/descriptiveName",
+    "original": "Through the Trees",
+    "translation": "穿过树林",
+    "stage": 1
+  },
+  {
+    "key": "/locations/CampOutsideDhumpus1/descriptiveName",
+    "original": "Outside Dhumpus",
+    "translation": "敦普斯外围",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ByManticoreEntrance/descriptiveName",
+    "original": "The Hole in the Ground",
+    "translation": "地面坑洞",
+    "stage": 1
+  },
+  {
+    "key": "/locations/PreBridgeToHeadHunters/descriptiveName",
+    "original": "By a Stream",
+    "translation": "溪流旁",
+    "stage": 1
+  },
+  {
+    "key": "/locations/OutsideMineEntrance/descriptiveName",
+    "original": "Away from the Mine",
+    "translation": "离开矿井",
+    "stage": 1
+  },
+  {
+    "key": "/locations/RedHut/descriptiveName",
+    "original": "The Red Hut",
+    "translation": "红色小屋",
+    "stage": 1
+  },
+  {
+    "key": "/locations/LeaveElvinVillage/descriptiveName",
+    "original": "Away from the Village",
+    "translation": "离开村庄",
+    "stage": 1
+  },
+  {
+    "key": "/locations/BridgeAfterElvin/descriptiveName",
+    "original": "The Low Bridge",
+    "translation": "矮桥",
+    "stage": 1
+  },
+  {
+    "key": "/locations/KristatantiWoodsLowerSideEntrance/descriptiveName",
+    "original": "The Meddiki Forest",
+    "translation": "梅迪基森林",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ApproachDhumpusFromLiaKi/descriptiveName",
+    "original": "Approaching Dhumpus",
+    "translation": "走近敦普斯",
+    "stage": 1
+  },
+  {
+    "key": "/locations/InJaikerMine/descriptiveName",
+    "original": "In the Old Mine",
+    "translation": "旧矿井内",
+    "stage": 1
+  },
+  {
+    "key": "/locations/BeyondMineDoor/descriptiveName",
+    "original": "Deep in the Mine",
+    "translation": "深入矿井",
+    "stage": 1
+  },
+  {
+    "key": "/locations/IntoTreesByClearing/descriptiveName",
+    "original": "Through the Trees",
+    "translation": "穿过树林",
+    "stage": 1
+  },
+  {
+    "key": "/locations/KristatantiWoods2/descriptiveName",
+    "original": "The Meddiki Forest",
+    "translation": "梅迪基森林",
+    "stage": 1
+  },
+  {
+    "key": "/locations/BirStage2/descriptiveName",
+    "original": "Birritanti",
+    "translation": "博立坦提",
+    "stage": 1
+  },
+  {
+    "key": "/locations/EnterKristatantiLeft/descriptiveName",
+    "original": "Kristatanti",
+    "translation": "克里斯塔坦提",
+    "stage": 1
+  },
+  {
+    "key": "/locations/KristatantiInn/descriptiveName",
+    "original": "Inn",
+    "translation": "旅店",
+    "stage": 1
+  },
+  {
+    "key": "/locations/KAle/descriptiveName",
+    "original": "Ale House",
+    "translation": "麦酒馆",
+    "stage": 1
+  },
+  {
+    "key": "/locations/AvoidCantopani1/descriptiveName",
+    "original": "The Foothills",
+    "translation": "山麓地带",
+    "stage": 1
+  },
+  {
+    "key": "/locations/DownPastCantopani/descriptiveName",
+    "original": "Beyond Cantopani",
+    "translation": "坎托帕尼之外",
+    "stage": 1
+  },
+  {
+    "key": "/locations/CampOutsideDhumpusLower/descriptiveName",
+    "original": "Outside Dhumpus",
+    "translation": "敦普斯外围",
+    "stage": 1
+  },
+  {
+    "key": "/locations/FieldToRiver/descriptiveName",
+    "original": "The Riverbank",
+    "translation": "河岸",
+    "stage": 1
+  },
+  {
+    "key": "/locations/CampOutsideDhumpusLower1/descriptiveName",
+    "original": "Outside Dhumpus",
+    "translation": "敦普斯外围",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ElvinVillageCamp2/descriptiveName",
+    "original": "Outside the Village",
+    "translation": "村庄之外",
+    "stage": 1
+  },
+  {
+    "key": "/locations/SvinnChiefHut/descriptiveName",
+    "original": "The Chief's Hut",
+    "translation": "首领的小屋",
+    "stage": 1
+  },
+  {
+    "key": "/locations/toCantopani1/descriptiveName",
+    "original": "The Road Begins",
+    "translation": "启程之路",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ClearingOfHeadHuntersRight2/descriptiveName",
+    "original": "Low Shrubs",
+    "translation": "低矮灌木丛",
+    "stage": 1
+  },
+  {
+    "key": "/locations/GazaHouse/descriptiveName",
+    "original": "The Old Woman's House",
+    "translation": "老妇人的屋子",
+    "stage": 1
+  },
+  {
+    "key": "/locations/WalkPast/descriptiveName",
+    "original": "Past the House",
+    "translation": "经过屋子",
+    "stage": 1
+  },
+  {
+    "key": "/locations/OutpostFoodShop/descriptiveName",
+    "original": "Food Tent",
+    "translation": "口粮帐篷",
+    "stage": 1
+  },
+  {
+    "key": "/locations/TheGatesOfKhare/descriptiveName",
+    "original": "The Gates of Kharé",
+    "translation": "卡雷城门",
+    "stage": 1
+  },
+  {
+    "key": "/locations/InsideCantopaniGate/descriptiveName",
+    "original": "Through the Gate",
+    "translation": "穿过城门",
+    "stage": 1
+  },
+  {
+    "key": "/locations/OutsideCantopani2/descriptiveName",
+    "original": "Beyond Cantopani",
+    "translation": "坎托帕尼之外",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ApproachKristatantiRight/descriptiveName",
+    "original": "Approaching Kristatanti",
+    "translation": "走近克里斯塔坦提",
+    "stage": 1
+  },
+  {
+    "key": "/locations/OutsideKristatantiBuildings/descriptiveName",
+    "original": "Between the Outbuildings",
+    "translation": "外屋之间",
+    "stage": 1
+  },
+  {
+    "key": "/locations/EnterKristatanti/descriptiveName",
+    "original": "Kristatanti",
+    "translation": "克里斯塔坦提",
+    "stage": 1
+  },
+  {
+    "key": "/locations/GazaMoon/descriptiveName",
+    "original": "Beyond the Trees",
+    "translation": "树林之外",
+    "stage": 1
+  },
+  {
+    "key": "/locations/ElvinValleyCamp/descriptiveName",
+    "original": "By the River",
+    "translation": "河边",
+    "stage": 1
+  },
+  {
+    "key": "/locations/BeyondPlagueVillage/descriptiveName",
+    "original": "Beyond Urrustanti",
+    "translation": "乌鲁斯坦提之外",
+    "stage": 1
+  },
+  {
+    "key": "/locations/OutsideDhumpus/descriptiveName",
+    "original": "Beyond Dhumpus",
+    "translation": "敦普斯之外",
+    "stage": 1
+  },
+  {
+    "key": "/locations/WaterfallRuffian/descriptiveName",
+    "original": "The Path to the Waterfall",
+    "translation": "通往瀑布的小径",
+    "stage": 1
+  },
+  {
+    "key": "/locations/SkipCaves/descriptiveName",
+    "original": "Past the Caves",
+    "translation": "经过洞穴",
+    "stage": 1
+  },
+  {
+    "key": "/locations/MidBridge/descriptiveName",
+    "original": "On the Bridge",
+    "translation": "桥上",
+    "stage": 1
+  },
+  {
+    "key": "/locations/LeavePlagueVillage/descriptiveName",
+    "original": "Leaving Urrustanti",
+    "translation": "离开乌鲁斯坦提",
+    "stage": 1
+  },
+  {
+    "key": "/locations/LiaKi1point5/descriptiveName",
+    "original": "Climbing the Slopes",
+    "translation": "攀爬山坡",
+    "stage": 1
+  },
+  {
+    "key": "/locations/HeadsOnPoles/descriptiveName",
+    "original": "The Low Hills",
+    "translation": "低矮丘陵",
+    "stage": 1
+  },
+  {
+    "key": "/locations/IntoCantopani/descriptiveName",
+    "original": "Cantopani",
+    "translation": "坎托帕尼",
+    "stage": 1
+  }
+]

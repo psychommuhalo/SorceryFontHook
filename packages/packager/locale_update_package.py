@@ -15,7 +15,9 @@ from packages.packager.build_graph import (
     _load_modules, _localization_source_snapshot, _native_ui_dictionary, _prepare_localization_inputs,
     _resolve, _source_root, _translation_character_bytes,
 )
-from packages.packager.document_render import _freeze_locale_sources, _render_registry_document
+from packages.packager.document_render import (
+    _freeze_locale_sources, _omit_untranslated_maps_without_source, _render_registry_document,
+)
 from packages.packager.incremental_selection import _replace_package_directory
 
 
@@ -44,7 +46,7 @@ def _read_paratranz_status(path: Path) -> dict:
     progress = status.get("progress")
     if not isinstance(progress, dict):
         raise ValueError(f"invalid ParaTranz progress: {path}")
-    counts = ("total", "translated", "reviewed") + (("disputed",) if "disputed" in progress else ())
+    counts = ("total", "translated", "reviewed", *(key for key in ("disputed", "hidden") if key in progress))
     for name in counts:
         count = progress.get(name)
         if type(count) is not int or count < 0 or count > progress["total"]:
@@ -102,6 +104,7 @@ def _locale_source_graph(root, localization, modules, *, preview_templates, no_c
             source_digest=key.hex(), source_index=source_index, contexts=contexts, migrated_rows=migrated_rows,
             digest=False,
         )
+        rows = _omit_untranslated_maps_without_source(rows, _source_root(root))
         topology = snapshot_key(rows)
         if graph is not None and topology == graph.snapshot:
             return rows, graph.registry, graph.registry_sha256, graph.discovery, graph.render_sources

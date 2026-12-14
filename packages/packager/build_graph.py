@@ -38,6 +38,7 @@ _FONT_CONFIG = Path("config/font-build.toml")
 _LOCALIZATION_CONFIG = Path("config/localization-build.toml")
 _LOCALIZATION_SOURCE = Path("localization/source")
 _NATIVE_UI = "common/native_ui.json"
+_SPIRITS = "common/spirits.csv.json"
 _COVERAGE_REPORT = "coverage"
 _CACHE_ROOT = Path(".generated/cache/localization-toolchain")
 _RELEASE_LOCALIZATION = Path(".generated/release-localization")
@@ -139,11 +140,16 @@ def _native_ui_dictionary(root, localization, preview_templates):
     if Path(localization.paratranz_root) == Path("utf8"):
         from packages.packager.release_inputs import TEMPLATE_DIRECTORY
 
-        path = root / "utf8" / TEMPLATE_DIRECTORY / _NATIVE_UI
+        translation_root = root / "utf8" / TEMPLATE_DIRECTORY
     else:
-        path = developer_workspace_root(root) / "Localization" / _NATIVE_UI
+        translation_root = developer_workspace_root(root) / "Localization"
+    path = translation_root / _NATIVE_UI
+    spirits_path = translation_root / _SPIRITS
     rows = json.loads(path.read_bytes()) if path.is_file() else []
-    dictionary, rejected = compile_ui_strings(rows, preview_templates=preview_templates)
+    spirit_rows = json.loads(spirits_path.read_bytes()) if spirits_path.is_file() else []
+    dictionary, rejected = compile_ui_strings(
+        rows, preview_templates=preview_templates, spirit_rows=spirit_rows
+    )
     for item in rejected:
         print(f"{_NATIVE_UI}: {item}", file=sys.stderr)
     return dictionary

@@ -918,7 +918,7 @@ SFH_TEST(pak_route_overlay_caches_credits_and_uses_loose_files_for_unlisted_keys
     observer.retire_after_rollback();
 }
 
-SFH_TEST(pak_route_overlay_matches_all_81_legacy_entries_if_zips_supplied) {
+SFH_TEST(pak_route_overlay_matches_all_rendered_entries_if_supplied) {
     const auto zip_path = [](const wchar_t* name) -> std::filesystem::path {
         const auto capacity = GetEnvironmentVariableW(name, nullptr, 0);
         if (!capacity) return {};
@@ -930,10 +930,11 @@ SFH_TEST(pak_route_overlay_matches_all_81_legacy_entries_if_zips_supplied) {
     };
     const auto legacy_zip = zip_path(L"SFH_G2_LEGACY_ZIP");
     const auto overlay_zip = zip_path(L"SFH_G2_OVERLAY_ZIP");
-    if (legacy_zip.empty() && overlay_zip.empty()) return;
-    SFH_REQUIRE(!legacy_zip.empty() && !overlay_zip.empty());
+    const auto rendered = zip_path(L"SFH_RENDERED_LOCALE_DIR");
+    if (legacy_zip.empty() && overlay_zip.empty() && rendered.empty()) return;
+    SFH_REQUIRE(!overlay_zip.empty() && (!rendered.empty() || !legacy_zip.empty()));
 
-    // Import both inputs into the same private root, leaving the game's files untouched.
+    // Import the update into a private game root.
     TempLog unique_name;
     const auto root = std::filesystem::path(unique_name.path()).concat(L".game");
     SFH_REQUIRE(std::filesystem::create_directory(root));
@@ -947,9 +948,28 @@ SFH_TEST(pak_route_overlay_matches_all_81_legacy_entries_if_zips_supplied) {
     sfh::installer::ZlibApi zlib;
     std::wstring error;
     SFH_REQUIRE(zlib.load(zlib_path, false, error));
-    SFH_REQUIRE(sfh::launcher::ImportLocalizationPack(root, legacy_zip, zlib_path).ok);
-    auto legacy = sfh::installer::load_install_manifest(resources.wstring());
-    SFH_REQUIRE(legacy.ok && legacy.manifest.obbs.size() == 5);
+    sfh::installer::InstallManifest manifest;
+    if (rendered.empty()) {
+        SFH_REQUIRE(sfh::launcher::ImportLocalizationPack(root, legacy_zip, zlib_path).ok);
+        auto legacy = sfh::installer::load_install_manifest(resources.wstring());
+        SFH_REQUIRE(legacy.ok);
+        manifest = std::move(legacy.manifest);
+    } else {
+        for (const auto& tree : std::filesystem::directory_iterator(rendered)) {
+            if (!tree.is_directory()) continue;
+            auto& obb = manifest.obbs.emplace_back();
+            obb.original.relative_path = tree.path().filename().string() + ".obb";
+            for (const auto& file : std::filesystem::recursive_directory_iterator(tree)) {
+                if (!file.is_regular_file()) continue;
+                auto& entry = obb.replacements.emplace_back();
+                entry.entry_name = file.path().lexically_relative(tree.path()).generic_string();
+                entry.payload.relative_path = file.path().lexically_relative(rendered).generic_string();
+                entry.decoded_size = static_cast<std::uint32_t>(file.file_size());
+            }
+        }
+    }
+    SFH_REQUIRE(manifest.obbs.size() == 5);
+    const auto& expected_root = rendered.empty() ? resources : rendered;
     SFH_REQUIRE(sfh::launcher::ImportLocalizationPack(root, overlay_zip, zlib_path).ok);
     auto pak = sfh::open_locale_pak(resources / L"localization" / L"locale.sfhpak");
     SFH_REQUIRE(pak);
@@ -966,14 +986,16 @@ SFH_TEST(pak_route_overlay_matches_all_81_legacy_entries_if_zips_supplied) {
     gate.enable();
     std::size_t checked = 0;
     std::vector<std::string> mismatches;
-    for (auto& obb : legacy.manifest.obbs) {
+    std::size_t expected_entries = 0;
+    for (auto& obb : manifest.obbs) {
+        expected_entries += obb.replacements.size();
         file_utf8 = obb.original.relative_path.c_str();
         SFH_REQUIRE(invoke_factory() == pak_object());
         // Keep each story's two reads adjacent. The fake NSData uses one slot
         // apiece for copied and mapped bytes, and the hook primes both at once.
         std::ranges::sort(obb.replacements, {}, &sfh::installer::InstallReplacement::entry_name);
         for (const auto& entry : obb.replacements) {
-            const auto stored = read_file(resources / entry.payload.relative_path);
+            const auto stored = read_file(expected_root / entry.payload.relative_path);
             std::string_view expected = stored;
             std::vector<std::byte> decoded;
             if (entry.compressed) {
@@ -1000,7 +1022,8 @@ SFH_TEST(pak_route_overlay_matches_all_81_legacy_entries_if_zips_supplied) {
 
     for (const auto& key : mismatches) std::printf("PAK_Item data mismatch: %s\n", key.c_str());
     std::printf("PAK_Item data byte-for-byte: %zu/%zu entries\n", checked, checked + mismatches.size());
-    SFH_REQUIRE(checked == 81 && mismatches.empty());
+    SFH_REQUIRE(expected_entries >= 81 && checked == expected_entries && mismatches.empty());
     SFH_REQUIRE(data_calls == 0 && locale_load_calls == 0);
-    SFH_REQUIRE(copied_data_calls == 79 && no_copy_calls == 2);
+    SFH_REQUIRE(static_cast<std::size_t>(copied_data_calls + no_copy_calls) == expected_entries);
+    SFH_REQUIRE(no_copy_calls == 2);
 }

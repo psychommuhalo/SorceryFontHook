@@ -1276,6 +1276,144 @@ class SorceryBuildTests(unittest.TestCase):
             self.assertIn("metadata", completed.stderr)
             self.assertEqual(archive.read_bytes(), old_archive)
 
+    def test_package_locale_update_tolerates_gradual_map_and_row_sync(self) -> None:
+        from textwrap import dedent
+
+        from packages.packager.locale_pak import read_locale_pak
+        from packages.packager.registry_v3 import build_registry_v3
+        from packages.packager.story_routes import AUTHORITATIVE_TRANSLATION_PATHS
+
+        repo = Path(__file__).resolve().parents[1]
+        workflow = (repo / ".github/workflows/sync-locale-update.yml").read_text(encoding="utf-8")
+        pull_step = workflow.split("            --output-dir .generated/paratranz-pull\n", 1)[1]
+        script = dedent(pull_step.split("<<'PY'\n", 1)[1].split("\n          PY\n", 1)[0])
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            config = root / "config"
+            templates = root / "utf8/模版句"
+            pull = root / ".generated/paratranz-pull"
+            incoming = pull / "模版句"
+            source = root / "localization/source"
+            obbs = root / "original"
+            output = root / "release"
+
+            def write(path, value):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+
+            spell_route = "common/spellbook.csv.json"
+            map_routes = ("Sorcery1/map.csv.json", "Sorcery2/map.csv.json")
+            existing = dict(key="preface", original="Hello", translation="本地旧译", stage=5)
+            new = dict(key="ending", original="Goodbye", translation="", stage=0, context="本地新行")
+            online = dict(existing, translation="线上译文")
+            map_row = dict(key="/locations/Briar/descriptiveName", original="Gardens", translation="", stage=0)
+            map_content = {"locations": {"Briar": {"descriptiveName": "Gardens"}}}
+            maps = [source / f"s{part}_stub/map.json" for part in (1, 2)]
+            write(source / "common/spellBook.json", {"pages": [
+                {"name": "preface", "bodyText": "Hello"}, {"name": "ending", "description": "Goodbye"},
+            ]})
+            for path in maps:
+                write(path, map_content)
+            for route in AUTHORITATIVE_TRANSLATION_PATHS:
+                rows = [existing, new] if route == spell_route else [map_row] if route in map_routes else []
+                write(templates / route, rows)
+                if route not in map_routes:
+                    write(incoming / route, [online] if route == spell_route else [])
+            obbs.mkdir()
+            for name in ("common.obb", "s1_stub.obb", "s2_stub.obb"):
+                (obbs / name).write_bytes(b"fixture")
+            write(config / "paratranz-registry.json", build_registry_v3(templates, source, obbs))
+            write(templates / "common/native_ui.json", [])
+            write(incoming / "common/native_ui.json", [])
+            (config / "localization-build.toml").write_text(
+                'schema_version = 1\n[localization_build]\nparatranz_root = "utf8"\n'
+                'registry_path = "config/paratranz-registry.json"\noutput_dir = ".generated/localization"\n',
+                encoding="utf-8",
+            )
+            for path in maps:
+                path.unlink()
+
+            def run(*args):
+                return subprocess.run(
+                    [sys.executable, "-B", "-S", *args], cwd=root,
+                    env={**os.environ, "PYTHONPATH": str(repo), "PYTHONUTF8": "1"},
+                    capture_output=True, encoding="utf-8", errors="replace",
+                )
+
+            unexpected = incoming / "unexpected.json"
+            write(unexpected, [])
+            failed = run("-c", script)
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertIn("unexpected.json", failed.stderr)
+            self.assertEqual(json.loads((templates / spell_route).read_bytes()), [existing, new])
+            unexpected.unlink()
+            (templates / map_routes[1]).unlink()
+            failed = run("-c", script)
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertIn(map_routes[1], failed.stderr)
+            write(templates / map_routes[1], [map_row])
+
+            synchronized = run("-c", script)
+            self.assertEqual(synchronized.returncode, 0, synchronized.stderr)
+            previous = pull / ".previous"
+            for route in map_routes:
+                self.assertIn(route, synchronized.stdout)
+                self.assertEqual((templates / route).read_bytes(), (previous / route).read_bytes())
+            self.assertEqual(json.loads((previous / spell_route).read_bytes()), [existing, new])
+            self.assertEqual(json.loads((templates / spell_route).read_bytes()), [online])
+
+            command = (
+                "-m", "packages.packager.sorcery_build", "package-locale-update", "--locale-pak",
+                "--project-root", str(root), "--output-dir", str(output),
+                "--template-context-root", str(previous),
+            )
+
+            def members():
+                with zipfile.ZipFile(output / release_verify.UPDATE_ARCHIVE) as update:
+                    return read_locale_pak(update.read("localization/locale.sfhpak"))
+
+            completed = run(*command)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            self.assertIn("Skipping untranslated map with missing source", completed.stderr)
+            first = members()
+            self.assertNotIn("s1_stub/map.json", first)
+            self.assertNotIn("s2_stub/map.json", first)
+            pages = json.loads(first["common/spellBook.json"])["pages"]
+            self.assertEqual((pages[0]["bodyText"], pages[1]["description"]), ("线上译文", "Goodbye"))
+            cache = root / ".generated/cache/localization-toolchain/source-graph"
+            graph, = cache.rglob("source-graph.bin")
+            stamp = graph.stat().st_mtime_ns
+            warm = run(*command)
+            self.assertEqual(warm.returncode, 0, warm.stderr)
+            self.assertEqual(graph.stat().st_mtime_ns, stamp)
+            self.assertEqual(members(), first)
+
+            write(templates / spell_route, [online, dict(new, translation="再见", stage=3)])
+            published = run(*command)
+            self.assertEqual(published.returncode, 0, published.stderr)
+            self.assertEqual(graph.stat().st_mtime_ns, stamp)
+            updated = members()
+            pages = json.loads(updated["common/spellBook.json"])["pages"]
+            self.assertEqual((pages[0]["bodyText"], pages[1]["description"]), ("线上译文", "再见"))
+
+            translated_map = dict(map_row, translation="荆棘花园", stage=3)
+            write(templates / map_routes[0], [translated_map])
+            failed = run(*command)
+            self.assertEqual(failed.returncode, 2)
+            self.assertIn("localized map source is missing", failed.stderr)
+            self.assertIn(str(maps[0]), failed.stderr)
+            self.assertEqual(members(), updated)
+            self.assertEqual(graph.stat().st_mtime_ns, stamp)
+
+            write(maps[0], map_content)
+            arrived = run(*command)
+            self.assertEqual(arrived.returncode, 0, arrived.stderr)
+            final = members()
+            self.assertEqual(json.loads(final["s1_stub/map.json"]),
+                             {"locations": {"Briar": {"descriptiveName": "荆棘花园"}}})
+            self.assertNotIn("s2_stub/map.json", final)
+            self.assertEqual(len(list(cache.rglob("source-graph.bin"))), 2)
+
     def test_package_locale_update_validates_paratranz_status_shape(self) -> None:
         from packages.packager.locale_update_package import _read_paratranz_status
 
@@ -1290,6 +1428,9 @@ class SorceryBuildTests(unittest.TestCase):
             path = Path(temporary) / "status.json"
             path.write_text(json.dumps(status), encoding="utf-8")
             self.assertEqual(_read_paratranz_status(path), status)
+            with_hidden = {**status, "progress": dict(status["progress"], total=3, hidden=3, percent=100.0)}
+            path.write_text(json.dumps(with_hidden), encoding="utf-8")
+            self.assertEqual(_read_paratranz_status(path), with_hidden)
             for field, value in (
                 ("paratranz_project_id", True),
                 ("paratranz_fingerprint", "z" * 64),
@@ -1297,6 +1438,9 @@ class SorceryBuildTests(unittest.TestCase):
                 ("paratranz_updated_at", "invalid"),
                 ("progress", None),
                 ("progress", {**status["progress"], "reviewed": 2}),
+                ("progress", {**status["progress"], "hidden": 1}),
+                ("progress", {**status["progress"], "hidden": True}),
+                ("progress", {**status["progress"], "hidden": -1}),
                 ("progress", {**status["progress"], "percent": 120}),
             ):
                 with self.subTest(field=field, value=value):
