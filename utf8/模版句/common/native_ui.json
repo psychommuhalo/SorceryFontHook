@@ -315,6 +315,13 @@
     "context": "type=exact"
   },
   {
+    "key": "ui.exact.475cee12",
+    "original": "Center",
+    "translation": "居中",
+    "stage": 1,
+    "context": "type=exact"
+  },
+  {
     "key": "ui.exact.7037595e",
     "original": "Charge!",
     "translation": "冲锋！",
