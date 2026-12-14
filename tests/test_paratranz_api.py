@@ -17,6 +17,8 @@ from packages.template_lab.__main__ import main
 from packages.template_lab.paratranz_api import (
     ParaTranzClient,
     ParaTranzError,
+    _file_cache_signature,
+    paratranz_status,
     pull_paratranz,
 )
 from packages.template_lab.paratranz_exchange import SCHEMA
@@ -140,6 +142,31 @@ class ParaTranzApiTests(unittest.TestCase):
         code, stdout, stderr = self.run_cli("paratranz-status", "--compare-feed", report)
         self.assertEqual(code, 0, stderr)
         self.assertFalse(json.loads(stdout)["changed"])
+
+    def test_status_excludes_hidden_skeletons_and_invalidates_file_cache(self):
+        def status(*files):
+            self.reply("GET", PROJECT, {"id": 14173})
+            self.reply("GET", PROJECT + "/files", files)
+            return paratranz_status(self.client, 14173)
+
+        visible = file_info("body.json", translated=57993)
+        visible["total"] = 59262
+        hidden = dict(visible, hidden=1269)
+        before, after = status(visible), status(hidden)
+        self.assertEqual(before["progress"]["percent"], 97.9)
+        self.assertEqual(after["progress"]["percent"], 100.0)
+        self.assertEqual(after["progress"]["hidden"], 1269)
+        self.assertNotEqual(before["paratranz_fingerprint"], after["paratranz_fingerprint"])
+        self.assertNotIn("hidden", _file_cache_signature(visible, "body.json"))
+        self.assertEqual(_file_cache_signature(hidden, "body.json")["hidden"], 1269)
+        self.assertEqual(status()["progress"]["percent"], 0.0)
+        self.assertEqual(status(dict(hidden, hidden=59262, translated=0))["progress"]["percent"], 100.0)
+        mixed = status(dict(file_info("a"), hidden=1), file_info("b", 2))
+        self.assertEqual(mixed["progress"]["percent"], 80.0)
+        self.assertEqual(status(dict(hidden, hidden=2000))["progress"]["percent"], 100.0)
+        for invalid in (-1, True, 0.5, None, 59263):
+            with self.subTest(hidden=invalid), self.assertRaises(ParaTranzError):
+                status(dict(visible, hidden=invalid))
 
     def test_artifact_trigger_poll_and_redirect_without_token(self):
         download_host = self.start_server().replace("127.0.0.1", "localhost")

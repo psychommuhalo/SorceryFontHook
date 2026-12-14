@@ -4,6 +4,8 @@ import re
 from collections.abc import Iterable, Mapping
 from typing import Any
 
+from packages.packager.core import effective_text_stage
+
 
 _FORMAT_SPEC = re.compile(
     r"%(?:([1-9][0-9]*)\$)?([-+ #0']*)([0-9]*)(\.[0-9]*)?"
@@ -49,7 +51,10 @@ def _format_arguments(text: str) -> list[tuple[str | None, str]]:
 
 
 def compile_ui_strings(
-    rows: Iterable[Mapping[str, Any]], *, preview_templates: bool = False
+    rows: Iterable[Mapping[str, Any]],
+    *,
+    preview_templates: bool = False,
+    spirit_rows: Iterable[Mapping[str, Any]] = (),
 ) -> tuple[dict, list[dict[str, str]]]:
     dictionary = {"schema": "sorcery-ui-strings/v1", "exact": {}, "format": {}}
     rejected = []
@@ -76,4 +81,19 @@ def compile_ui_strings(
             dictionary["format"][original] = translation
         else:
             dictionary["exact"][original] = translation
+
+    exact = dictionary["exact"]
+    for row in spirit_rows:
+        if not row["key"].endswith("_name"):
+            continue
+        original, translation, stage = row["original"], row["translation"], row["stage"]
+        if type(stage) is not int or effective_text_stage(translation, stage) <= 0:
+            continue
+        text = translation.strip()
+        if not original or not text or text == original.strip():
+            continue
+        if "\0" in original or "\0" in translation:
+            continue
+        exact.setdefault(original, translation)
+        exact.setdefault(original.upper(), translation)
     return dictionary, rejected

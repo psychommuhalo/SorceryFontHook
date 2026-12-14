@@ -245,12 +245,22 @@ def paratranz_status(client: ParaTranzClient, project_id: int, *, compare_feed=N
     records = []
     for file in _files(client, project):
         counts = {name: file.get(name) for name in _COUNTS}
+        if "hidden" in file:
+            counts["hidden"] = file["hidden"]
         if any(type(value) is not int or value < 0 for value in counts.values()):
             raise ParaTranzError("invalid ParaTranz file counters")
+        if counts.get("hidden", 0) > counts["total"]:
+            raise ParaTranzError("invalid ParaTranz hidden count")
         records.append({"name": file["name"], "id": file["id"], "updated_at": _modified(file), **counts})
     records.sort(key=lambda file: (file["name"], file["id"]))
     progress = {key: sum(file[key] for file in records) for key in _COUNTS}
-    progress["percent"] = round(100 * progress["translated"] / progress["total"], 1) if progress["total"] else 0.0
+    if any("hidden" in file for file in records):
+        progress["hidden"] = sum(file.get("hidden", 0) for file in records)
+    active = max(0, progress["total"] - progress.get("hidden", 0))
+    if active:
+        progress["percent"] = round(100 * min(progress["translated"], active) / active, 1)
+    else:
+        progress["percent"] = 100.0 if progress["total"] else 0.0
     result = {
         "paratranz_project_id": project_id,
         "paratranz_fingerprint": hashlib.sha256(_json_bytes(records)).hexdigest(),
@@ -367,6 +377,7 @@ def _file_cache_signature(file: dict, name: str) -> dict:
         "name": name,
         "updated_at": _modified(file),
         **{key: file.get(key) for key in _COUNTS},
+        **({"hidden": file["hidden"]} if "hidden" in file else {}),
     }
 
 

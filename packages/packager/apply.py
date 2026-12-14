@@ -150,12 +150,23 @@ class ObbIndexEntry:
 
 
 def _published_layout_pointers(
-    entries: Iterable[Mapping[str, Any]], rows: Mapping[tuple[str, str, str] | tuple[str, str], Any]
+    entries: Iterable[Mapping[str, Any]], rows: Mapping[tuple[str, str, str] | tuple[str, str], Any],
+    *, preview_templates: bool = False,
 ) -> frozenset[str]:
+    def runtime_layout(entry):
+        evidence = entry.get("backend_evidence")
+        if evidence is None:
+            # Legacy imports supply already published pointers without registry metadata.
+            return "document" not in entry
+        return evidence.get("status") == "supported" and (
+            preview_templates or evidence.get("reason") != "preview-structurally-validated-fight-scene"
+        )
+
     return frozenset(
         entry["json_pointer"]
         for entry in entries
         if entry.get("target_kind") == "concat-layout"
+        and runtime_layout(entry)
         and _row_for_entry(rows, entry).stage > 0
     )
 
@@ -284,6 +295,8 @@ def apply_changes(
     *,
     layout_managed_pointers: AbstractSet[str] = frozenset(),
     layout_managed_windows: AbstractSet[tuple[str, int, int]] = frozenset(),
+    concat_plans=(),
+    body_plans=(),
 ) -> None:
     ordered = tuple(changes)
     has_published_string = False
@@ -311,7 +324,11 @@ def apply_changes(
             if change.translation == " ":
                 space_pointers.add(change.pointer)
             has_published_string = True
-    if has_published_string:
+    if concat_plans or body_plans:
+        from .fixed_template_projection import apply_ast_template_rewrites
+
+        apply_ast_template_rewrites(document, concat_plans, body_plans)
+    if has_published_string or concat_plans or body_plans:
         remove_structured_cjk_glue_spaces(
             document,
             layout_managed_pointers=layout_managed_pointers,
@@ -341,6 +358,8 @@ def _apply_fight_scene(
     *,
     layout_managed_pointers: AbstractSet[str] = frozenset(),
     layout_managed_windows: AbstractSet[tuple[str, int, int]] = frozenset(),
+    concat_plans=(),
+    body_plans=(),
 ) -> bytes:
     source = source_path.read_bytes()
     value = _parse_json_bytes(source, str(source_path))
@@ -350,6 +369,8 @@ def _apply_fight_scene(
         value, ordered,
         layout_managed_pointers=layout_managed_pointers,
         layout_managed_windows=layout_managed_windows,
+        concat_plans=concat_plans,
+        body_plans=body_plans,
     )
     if any(
         change.pointer in {"/name", "/possessive"}

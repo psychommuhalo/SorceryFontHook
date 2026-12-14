@@ -37020,5 +37020,320 @@
     "original": " you hear him opening the cell door, and he is out, hot on your tail...",
     "translation": "",
     "stage": 0
+  },
+  {
+    "key": "/buildingBlocks/describe_book_one/0",
+    "original": "From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you ",
+    "translation": "你从安纳兰的前哨聚落出发，穿越了沙穆坦提丘。一路上，你",
+    "stage": 1,
+    "context": "例句：【From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you】 <buildingBlock list_events, params={\"__bblist_events0\":3,\"__bblist_events1\":1}>.<br><br>\n完整句子：From the Outpost Settlement in Analand, you crossed the Shamutanti Hills. Along the way, you <buildingBlock list_events, params={\"__bblist_events0\":3,\"__bblist_events1\":1}>.<br><br>"
+  },
+  {
+    "key": "/buildingBlocks/epilogue_text/0",
+    "original": "<b>Your journey across Kharé is complete!</b>",
+    "translation": "<b>你穿越卡雷的旅程已经完成！</b>",
+    "stage": 1,
+    "context": "例句：【<b>Your journey across Kharé is complete!</b>】<br><br><buildingBlock save_summary, params={}>\n完整句子：<b>Your journey across Kharé is complete!</b><br><br><buildingBlock save_summary, params={}>"
+  },
+  {
+    "key": "/buildingBlocks/loragshelp/4/otherwise/7/otherwise/0/then/0",
+    "original": " As for my line, I give it to you freely: ",
+    "translation": "至于我那一句，我可以无偿告诉你：",
+    "stage": 1,
+    "context": "例句：【As for my line, I give it to you freely:】 <buildingBlock tumblers_line, params={}>.'<br><br><buildingBlock line_advice, params={}>\n完整句子：As for my line, I give it to you freely: <buildingBlock tumblers_line, params={}>.'<br><br><buildingBlock line_advice, params={}>"
+  },
+  {
+    "key": "/buildingBlocks/save_summary/4/then/1",
+    "original": "You ",
+    "translation": "你",
+    "stage": 1,
+    "context": "例句：<br><br>【You】 <buildingBlock list_events, params={\"__bblist_events0\":4,\"__bblist_events1\":4}>.\n完整句子：<br><br>You <buildingBlock list_events, params={\"__bblist_events0\":4,\"__bblist_events1\":4}>."
+  },
+  {
+    "key": "/buildingBlocks/save_summary/5/then/0",
+    "original": " You learnt ",
+    "translation": "你得知了",
+    "stage": 1,
+    "context": "例句：【You learnt】 <buildingBlock list_events, params={\"__bblist_events0\":3,\"__bblist_events1\":3}>.\n完整句子：You learnt <buildingBlock list_events, params={\"__bblist_events0\":3,\"__bblist_events1\":3}>."
+  },
+  {
+    "key": "/buildingBlocks/save_summary/8/then/0",
+    "original": " Also, you found ",
+    "translation": "此外，你还找到了",
+    "stage": 1,
+    "context": "例句：【Also, you found】 <buildingBlock list_events, params={\"__bblist_events0\":10,\"__bblist_events1\":5}>.\n完整句子：Also, you found <buildingBlock list_events, params={\"__bblist_events0\":10,\"__bblist_events1\":5}>."
+  },
+  {
+    "key": "/stitches/courga_hub/stitches/prayg/content/0",
+    "original": "You try a prayer to ",
+    "translation": "你试着向",
+    "stage": 1,
+    "context": "例句：【You try a prayer to 】<buildingBlock spirit, params={}> for guidance. But it seems, in the temple of another God, <buildingBlock spirit, params={}> cannot hear you. You are on your own...\n完整句子：You try a prayer to <buildingBlock spirit, params={}> for guidance. But it seems, in the temple of another God, <buildingBlock spirit, params={}> cannot hear you. You are on your own..."
+  },
+  {
+    "key": "/stitches/courga_hub/stitches/prayg/content/2",
+    "original": " for guidance. But it seems, in the temple of another God, ",
+    "translation": "祈祷，恳求指引。但看来在另一位神祇的神殿里，",
+    "stage": 1,
+    "context": "例句：You try a prayer to <buildingBlock spirit, params={}>【 for guidance. But it seems, in the temple of another God, 】<buildingBlock spirit, params={}> cannot hear you. You are on your own...\n完整句子：You try a prayer to <buildingBlock spirit, params={}> for guidance. But it seems, in the temple of another God, <buildingBlock spirit, params={}> cannot hear you. You are on your own..."
+  },
+  {
+    "key": "/stitches/courga_hub/stitches/prayg/content/4",
+    "original": " cannot hear you. You are on your own...",
+    "translation": "听不到你的声音。你只能靠自己了……",
+    "stage": 1,
+    "context": "例句：You try a prayer to <buildingBlock spirit, params={}> for guidance. But it seems, in the temple of another God, <buildingBlock spirit, params={}>【 cannot hear you. You are on your own...】\n完整句子：You try a prayer to <buildingBlock spirit, params={}> for guidance. But it seems, in the temple of another God, <buildingBlock spirit, params={}> cannot hear you. You are on your own..."
+  },
+  {
+    "key": "/stitches/crypt_in_darkness/stitches/prayaid/content/0",
+    "original": "You try to whisper a final prayer to ",
+    "translation": "你试图向",
+    "stage": 1,
+    "context": "例句：【You try to whisper a final prayer to 】<buildingBlock spirit, params={}>, but the Wraith only laughs, as it chokes the last words from your throat.\n完整句子：You try to whisper a final prayer to <buildingBlock spirit, params={}>, but the Wraith only laughs, as it chokes the last words from your throat."
+  },
+  {
+    "key": "/stitches/crypt_in_darkness/stitches/prayaid/content/2",
+    "original": ", but the Wraith only laughs, as it chokes the last words from your throat.",
+    "translation": "低声献上最后的祈祷，但缚灵只是大笑着，将你最后的话语扼杀在喉咙里。",
+    "stage": 1,
+    "context": "例句：You try to whisper a final prayer to <buildingBlock spirit, params={}>【, but the Wraith only laughs, as it chokes the last words from your throat.】\n完整句子：You try to whisper a final prayer to <buildingBlock spirit, params={}>, but the Wraith only laughs, as it chokes the last words from your throat."
+  },
+  {
+    "key": "/stitches/halfway_down_well/stitches/floor/content/0",
+    "original": "You crouch down and feel across the floor. The ledge is made of wooden planks, lashed together. It reaches as far as the stone wall on the left... and on the right. It covers the shaft entirely. Thank ",
+    "translation": "你蹲下身，用手摸索着地面。这处平台是用木板捆扎而成的，左边一直延伸到石壁……右边也是如此，把整个井筒封得严严实实。感谢",
+    "stage": 1,
+    "context": "例句：【You crouch down and feel across the floor. The ledge is made of wooden planks, lashed together. It reaches as far as the stone wall on the left... and on the right. It covers the shaft entirely. Thank 】<buildingBlock spirit, params={}> for that: you will not step off the edge into the dark!\n完整句子：You crouch down and feel across the floor. The ledge is made of wooden planks, lashed together. It reaches as far as the stone wall on the left... and on the right. It covers the shaft entirely. Thank <buildingBlock spirit, params={}> for that: you will not step off the edge into the dark!"
+  },
+  {
+    "key": "/stitches/halfway_down_well/stitches/floor/content/2",
+    "original": " for that: you will not step off the edge into the dark!",
+    "translation": "保佑：你不会一脚踏空，坠入黑暗了！",
+    "stage": 1,
+    "context": "例句：You crouch down and feel across the floor. The ledge is made of wooden planks, lashed together. It reaches as far as the stone wall on the left... and on the right. It covers the shaft entirely. Thank <buildingBlock spirit, params={}>【 for that: you will not step off the edge into the dark!】\n完整句子：You crouch down and feel across the floor. The ledge is made of wooden planks, lashed together. It reaches as far as the stone wall on the left... and on the right. It covers the shaft entirely. Thank <buildingBlock spirit, params={}> for that: you will not step off the edge into the dark!"
+  },
+  {
+    "key": "/stitches/innsail_a_courga/stitches/__default_paragraph_3/content/0",
+    "original": "'I often pray to ",
+    "translation": "“我常向",
+    "stage": 1,
+    "context": "例句：【'I often pray to 】<buildingBlock spirit, params={}>,' you reply.\n完整句子：'I often pray to <buildingBlock spirit, params={}>,' you reply."
+  },
+  {
+    "key": "/stitches/innsail_a_courga/stitches/__default_paragraph_3/content/2",
+    "original": ",' you reply.",
+    "translation": "祈祷，”你答道。",
+    "stage": 1,
+    "context": "例句：'I often pray to <buildingBlock spirit, params={}>【,' you reply.】\n完整句子：'I often pray to <buildingBlock spirit, params={}>,' you reply."
+  },
+  {
+    "key": "/stitches/ledged_well/stitches/intro/content/1",
+    "original": "Wishing to ",
+    "translation": "你向",
+    "stage": 1,
+    "context": "例句：【Wishing to 】<buildingBlock spirit, params={}> for good fortune, you toss a coin down the well. \n完整句子：Wishing to <buildingBlock spirit, params={}> for good fortune, you toss a coin down the well. "
+  },
+  {
+    "key": "/stitches/ledged_well/stitches/intro/content/3",
+    "original": " for good fortune, you toss a coin down the well. ",
+    "translation": "许愿祈求好运，往井里扔进了一枚金币。",
+    "stage": 1,
+    "context": "例句：Wishing to <buildingBlock spirit, params={}>【 for good fortune, you toss a coin down the well. 】\n完整句子：Wishing to <buildingBlock spirit, params={}> for good fortune, you toss a coin down the well. "
+  },
+  {
+    "key": "/stitches/par141/stitches/__default_paragraph_6/content/3/then/0",
+    "original": " The last of these is a follower of Courga, and his line is ",
+    "translation": "。最后这位是库尔嘉的信徒，他掌握的那句咒文是：",
+    "stage": 1,
+    "context": "例句：【 The last of these is a follower of Courga, and his line is 】<buildingBlock tumblers_line, params={}>. Find the others, and the spell will be yours.'\n完整句子： The last of these is a follower of Courga, and his line is <buildingBlock tumblers_line, params={}>. Find the others, and the spell will be yours.'"
+  },
+  {
+    "key": "/stitches/par226/stitches/buygem/content/3",
+    "original": "You hand over ",
+    "translation": "你递出",
+    "stage": 1,
+    "context": "例句：{|}【You hand over 】<buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}> Gold Pieces, and the jeweller hands you the Sun Jewel. You place the precious object into your pack, and walk away into the market.\n完整句子：{|}You hand over <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}> Gold Pieces, and the jeweller hands you the Sun Jewel. You place the precious object into your pack, and walk away into the market."
+  },
+  {
+    "key": "/stitches/par226/stitches/buygem/content/5",
+    "original": " Gold Pieces, and the jeweller hands you the Sun Jewel. You place the precious object into your pack, and walk away into the market.",
+    "translation": "枚金币，珠宝商便将日曜石交给了你。你把这件珍宝收进背包，转身走入市场之中。",
+    "stage": 1,
+    "context": "例句：{|}You hand over <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}>【 Gold Pieces, and the jeweller hands you the Sun Jewel. You place the precious object into your pack, and walk away into the market.】\n完整句子：{|}You hand over <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}> Gold Pieces, and the jeweller hands you the Sun Jewel. You place the precious object into your pack, and walk away into the market."
+  },
+  {
+    "key": "/stitches/par226/stitches/buymult/content/2",
+    "original": "You hand over ",
+    "translation": "你递出",
+    "stage": 1,
+    "context": "例句：【You hand over 】<buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}> Gold Pieces and place the provisions into your pack, then move away into another area of the market.\n完整句子：You hand over <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}> Gold Pieces and place the provisions into your pack, then move away into another area of the market."
+  },
+  {
+    "key": "/stitches/par226/stitches/buymult/content/4",
+    "original": " Gold Pieces and place the provisions into your pack, then move away into another area of the market.",
+    "translation": "枚金币，把口粮收进背包，随后步入市场的另一片区域。",
+    "stage": 1,
+    "context": "例句：You hand over <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}>【 Gold Pieces and place the provisions into your pack, then move away into another area of the market.】\n完整句子：You hand over <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}> Gold Pieces and place the provisions into your pack, then move away into another area of the market."
+  },
+  {
+    "key": "/stitches/par249/stitches/prayaid/content/1",
+    "original": "You close your eyes, and raise a fervent prayer to ",
+    "translation": "你闭上双眼，向",
+    "stage": 1,
+    "context": "例句：【You close your eyes, and raise a fervent prayer to 】<buildingBlock spirit, params={}>. For a moment, you do not think it is heard: and then somewhere underground you hear a mighty crash, as though a heavy weight had fallen from a fraying rope.\n完整句子：You close your eyes, and raise a fervent prayer to <buildingBlock spirit, params={}>. For a moment, you do not think it is heard: and then somewhere underground you hear a mighty crash, as though a heavy weight had fallen from a fraying rope."
+  },
+  {
+    "key": "/stitches/par249/stitches/prayaid/content/3",
+    "original": ". For a moment, you do not think it is heard: and then somewhere underground you hear a mighty crash, as though a heavy weight had fallen from a fraying rope.",
+    "translation": "虔诚祈祷。片刻之间，你以为祷告并未得到回应——紧接着，地下某处传来一声沉闷巨响，仿佛有什么重物挣断了磨损的绳索轰然坠落。",
+    "stage": 1,
+    "context": "例句：You close your eyes, and raise a fervent prayer to <buildingBlock spirit, params={}>【. For a moment, you do not think it is heard: and then somewhere underground you hear a mighty crash, as though a heavy weight had fallen from a fraying rope.】\n完整句子：You close your eyes, and raise a fervent prayer to <buildingBlock spirit, params={}>. For a moment, you do not think it is heard: and then somewhere underground you hear a mighty crash, as though a heavy weight had fallen from a fraying rope."
+  },
+  {
+    "key": "/stitches/par249/stitches/prayaid/content/5",
+    "original": "The door judders in response. It seems the counterweight which had caused it to close has come away, so you should now be able to open the door!",
+    "translation": "大门随之剧烈震颤起来。看来原本令门紧闭的配重已经脱落，你现在应该能把门打开了！",
+    "stage": 1,
+    "context": "例句：You close your eyes, and raise a fervent prayer to <buildingBlock spirit, params={}>. For a moment, you do not think it is heard: and then somewhere underground you hear a mighty crash, as though a heavy weight had fallen from a fraying rope.<br><br>【The door judders in response. It seems the counterweight which had caused it to close has come away, so you should now be able to open the door!】<br><br><buildingBlock but_pray_cost, params={}>\n完整句子：You close your eyes, and raise a fervent prayer to <buildingBlock spirit, params={}>. For a moment, you do not think it is heard: and then somewhere underground you hear a mighty crash, as though a heavy weight had fallen from a fraying rope.<br><br>The door judders in response. It seems the counterweight which had caused it to close has come away, so you should now be able to open the door!<br><br><buildingBlock but_pray_cost, params={}>"
+  },
+  {
+    "key": "/stitches/par264/stitches/pay/content/4/otherwise/0",
+    "original": "I counted that you've taken ",
+    "translation": "我数过了，你拿了我",
+    "stage": 1,
+    "context": "例句：【I counted that you've taken 】<buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}> things, so that means I've taken the same number of things of yours\n完整句子：I counted that you've taken <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}> things, so that means I've taken the same number of things of yours"
+  },
+  {
+    "key": "/stitches/par264/stitches/pay/content/4/otherwise/2",
+    "original": " things, so that means I've taken the same number of things of yours",
+    "translation": "样东西，所以我也就拿了你同样数量的东西",
+    "stage": 1,
+    "context": "例句：I counted that you've taken <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}>【 things, so that means I've taken the same number of things of yours】\n完整句子：I counted that you've taken <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}> things, so that means I've taken the same number of things of yours"
+  },
+  {
+    "key": "/stitches/par271/stitches/yup/content/1/otherwise/1/then/0",
+    "original": ", although you only know ",
+    "translation": "，尽管你只知道其中",
+    "stage": 1,
+    "context": "例句：【, although you only know 】<buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"number_of_known_lines\"}}> of the lines\n完整句子：, although you only know <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"number_of_known_lines\"}}> of the lines"
+  },
+  {
+    "key": "/stitches/par271/stitches/yup/content/1/otherwise/1/then/2",
+    "original": " of the lines",
+    "translation": "句咒文",
+    "stage": 1,
+    "context": "例句：, although you only know <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"number_of_known_lines\"}}>【 of the lines】\n完整句子：, although you only know <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"number_of_known_lines\"}}> of the lines"
+  },
+  {
+    "key": "/stitches/par30/1",
+    "original": "You raise a prayer to ",
+    "translation": "你向",
+    "stage": 1,
+    "context": "例句：【You raise a prayer to 】<buildingBlock spirit, params={}>, and as you finish, there is a tiny click: the sound of a lock tumbler falling over. The Elvin's narrow eyes open wide as portholes.\n完整句子：You raise a prayer to <buildingBlock spirit, params={}>, and as you finish, there is a tiny click: the sound of a lock tumbler falling over. The Elvin's narrow eyes open wide as portholes."
+  },
+  {
+    "key": "/stitches/par30/3",
+    "original": ", and as you finish, there is a tiny click: the sound of a lock tumbler falling over. The Elvin's narrow eyes open wide as portholes.",
+    "translation": "祈祷，话音刚落，便传来一声极轻的咔嗒声：那是锁芯弹片翻落的声响。埃文灵那双细长的眼睛顿时瞪得像舷窗一样圆。",
+    "stage": 1,
+    "context": "例句：You raise a prayer to <buildingBlock spirit, params={}>【, and as you finish, there is a tiny click: the sound of a lock tumbler falling over. The Elvin's narrow eyes open wide as portholes.】\n完整句子：You raise a prayer to <buildingBlock spirit, params={}>, and as you finish, there is a tiny click: the sound of a lock tumbler falling over. The Elvin's narrow eyes open wide as portholes."
+  },
+  {
+    "key": "/stitches/par30/5",
+    "original": "You wait until the guard outside has turned his back, then slide the door open. He will not be looking the other way for long.",
+    "translation": "你等到外面的守卫转过身去，随即滑开门扉。他不会背过身太久的。",
+    "stage": 1,
+    "context": "例句：You raise a prayer to <buildingBlock spirit, params={}>, and as you finish, there is a tiny click: the sound of a lock tumbler falling over. The Elvin's narrow eyes open wide as portholes.<br><br>【You wait until the guard outside has turned his back, then slide the door open. He will not be looking the other way for long.】<br><br>\n完整句子：You raise a prayer to <buildingBlock spirit, params={}>, and as you finish, there is a tiny click: the sound of a lock tumbler falling over. The Elvin's narrow eyes open wide as portholes.<br><br>You wait until the guard outside has turned his back, then slide the door open. He will not be looking the other way for long.<br><br>"
+  },
+  {
+    "key": "/stitches/par56/stitches/cashout/content/2",
+    "original": "The Svinn lady smiles, and exchanges your chips for ",
+    "translation": "那位斯温女子微笑着，把你的筹码换成了",
+    "stage": 1,
+    "context": "例句：【The Svinn lady smiles, and exchanges your chips for 】<buildingBlock money_value, params={\"__bbmoney_value0\":{\"get\":\"gold\"}}>.{{ 'Better luck next time!' she smiles.|{ 'Hope you had a great time!' she exclaims.|{ 'I see you've come out a winner!' she exclaims.|{ 'I see you've won big!' she exclaims.| 'You have done well!' she exclaims.}}}}|}\n完整句子：The Svinn lady smiles, and exchanges your chips for <buildingBlock money_value, params={\"__bbmoney_value0\":{\"get\":\"gold\"}}>.{{ 'Better luck next time!' she smiles.|{ 'Hope you had a great time!' she exclaims.|{ 'I see you've come out a winner!' she exclaims.|{ 'I see you've won big!' she exclaims.| 'You have done well!' she exclaims.}}}}|}"
+  },
+  {
+    "key": "/stitches/play_a_turn/stitches/lose/content/12/otherwise/1",
+    "original": " chips",
+    "translation": "枚筹码",
+    "stage": 1,
+    "context": "例句：<buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"gambling_chips\"}}>【 chips】\n完整句子：<buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"gambling_chips\"}}> chips"
+  },
+  {
+    "key": "/stitches/play_a_turn/stitches/win/content/5",
+    "original": "You now have ",
+    "translation": "你现在的筹码总数是",
+    "stage": 1,
+    "context": "例句：【You now have 】<buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"gambling_chips\"}}>. \n完整句子：You now have <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"gambling_chips\"}}>. "
+  },
+  {
+    "key": "/stitches/second_part/stitches/escape/content/0/otherwise/0/then/1",
+    "original": "You feel the calm of ",
+    "translation": "你感到",
+    "stage": 1,
+    "context": "例句：【You feel the calm of 】<buildingBlock spirit, params={}> in your mind. Whether you will be protected or not you cannot tell, but at least you feel in control.\n完整句子：You feel the calm of <buildingBlock spirit, params={}> in your mind. Whether you will be protected or not you cannot tell, but at least you feel in control."
+  },
+  {
+    "key": "/stitches/second_part/stitches/escape/content/0/otherwise/0/then/3",
+    "original": " in your mind. Whether you will be protected or not you cannot tell, but at least you feel in control.",
+    "translation": "带来的宁静涌上心头。你无从知晓自己能否得到庇佑，但至少此刻，你觉得一切尽在掌控。",
+    "stage": 1,
+    "context": "例句：You feel the calm of <buildingBlock spirit, params={}>【 in your mind. Whether you will be protected or not you cannot tell, but at least you feel in control.】\n完整句子：You feel the calm of <buildingBlock spirit, params={}> in your mind. Whether you will be protected or not you cannot tell, but at least you feel in control."
+  },
+  {
+    "key": "/stitches/second_part/stitches/makeprayer/content/1",
+    "original": "You stop still, and try to clear your mind, to raise a prayer to ",
+    "translation": "你停下脚步，试着放空思绪，向",
+    "stage": 1,
+    "context": "例句：【You stop still, and try to clear your mind, to raise a prayer to 】<buildingBlock spirit, params={}>. You feel a great calm wash down over you: then, a moment later, it is the wave that is breaking across your body, knocking you flying like a rag-doll. {Your force-field keeps you from physical harm, but it cannot hold you still.|}\n完整句子：You stop still, and try to clear your mind, to raise a prayer to <buildingBlock spirit, params={}>. You feel a great calm wash down over you: then, a moment later, it is the wave that is breaking across your body, knocking you flying like a rag-doll. {Your force-field keeps you from physical harm, but it cannot hold you still.|}"
+  },
+  {
+    "key": "/stitches/second_part/stitches/makeprayer/content/3",
+    "original": ". You feel a great calm wash down over you: then, a moment later, it is the wave that is breaking across your body, knocking you flying like a rag-doll. ",
+    "translation": "献上祈祷。一阵莫大的平静涌遍全身——然而片刻之后，真正席卷你身躯的是呼啸而来的巨浪，将你像布娃娃一样掀飞出去。",
+    "stage": 1,
+    "context": "例句：You stop still, and try to clear your mind, to raise a prayer to <buildingBlock spirit, params={}>【. You feel a great calm wash down over you: then, a moment later, it is the wave that is breaking across your body, knocking you flying like a rag-doll. 】{Your force-field keeps you from physical harm, but it cannot hold you still.|}\n完整句子：You stop still, and try to clear your mind, to raise a prayer to <buildingBlock spirit, params={}>. You feel a great calm wash down over you: then, a moment later, it is the wave that is breaking across your body, knocking you flying like a rag-doll. {Your force-field keeps you from physical harm, but it cannot hold you still.|}"
+  },
+  {
+    "key": "/stitches/talk_to_shinva/stitches/__default_paragraph_12/content/0",
+    "original": "'I know one line,' Shinva replies. '",
+    "translation": "“我知道一句，”施瓦答道，“",
+    "stage": 1,
+    "context": "例句：【'I know one line,' Shinva replies. '】<buildingBlock golem_line, params={}>. I wish you luck finding the others. \n完整句子：'I know one line,' Shinva replies. '<buildingBlock golem_line, params={}>. I wish you luck finding the others. "
+  },
+  {
+    "key": "/stitches/talk_to_shinva/stitches/__default_paragraph_12/content/2",
+    "original": ". I wish you luck finding the others. ",
+    "translation": "。祝你顺利找到其余几句。",
+    "stage": 1,
+    "context": "例句：'I know one line,' Shinva replies. '<buildingBlock golem_line, params={}>【. I wish you luck finding the others. 】\n完整句子：'I know one line,' Shinva replies. '<buildingBlock golem_line, params={}>. I wish you luck finding the others. "
+  },
+  {
+    "key": "/stitches/talk_to_shinva/stitches/__default_paragraph_26/content/1/then/1",
+    "original": "'So you are headed through the North Gate,' Shinva replies. 'Then you will need to know the spell. I know one line, and I give it to you freely: ",
+    "translation": "“这么说，你打算穿过北门，”施瓦答道，“那你得知道那道咒语。我知道一句，可以免费告诉你：",
+    "stage": 1,
+    "context": "例句：【'So you are headed through the North Gate,' Shinva replies. 'Then you will need to know the spell. I know one line, and I give it to you freely: 】<buildingBlock golem_line, params={}>. But I do not know how you will find the others.'\n完整句子：'So you are headed through the North Gate,' Shinva replies. 'Then you will need to know the spell. I know one line, and I give it to you freely: <buildingBlock golem_line, params={}>. But I do not know how you will find the others.'"
+  },
+  {
+    "key": "/stitches/talk_to_shinva/stitches/__default_paragraph_26/content/1/then/3",
+    "original": ". But I do not know how you will find the others.'",
+    "translation": "。但其余几句要怎么找，我就不知道了。”",
+    "stage": 1,
+    "context": "例句：'So you are headed through the North Gate,' Shinva replies. 'Then you will need to know the spell. I know one line, and I give it to you freely: <buildingBlock golem_line, params={}>【. But I do not know how you will find the others.'】\n完整句子：'So you are headed through the North Gate,' Shinva replies. 'Then you will need to know the spell. I know one line, and I give it to you freely: <buildingBlock golem_line, params={}>. But I do not know how you will find the others.'"
+  },
+  {
+    "key": "/stitches/talk_to_wolf_man/stitches/later/content/2",
+    "original": " 'For you, ",
+    "translation": "“算你",
+    "stage": 1,
+    "context": "例句：'You're a late recruit to our cause. Well, it isn't <i>too</i> late. The fee to join is...' He pauses a moment as he sizes up what you're worth.【 'For you, 】<buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}> Gold Pieces.'\n完整句子：'You're a late recruit to our cause. Well, it isn't <i>too</i> late. The fee to join is...' He pauses a moment as he sizes up what you're worth. 'For you, <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}> Gold Pieces.'"
+  },
+  {
+    "key": "/stitches/talk_to_wolf_man/stitches/later/content/4",
+    "original": " Gold Pieces.'",
+    "translation": "枚金币。”",
+    "stage": 1,
+    "context": "例句：'You're a late recruit to our cause. Well, it isn't <i>too</i> late. The fee to join is...' He pauses a moment as he sizes up what you're worth. 'For you, <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}>【 Gold Pieces.'】\n完整句子：'You're a late recruit to our cause. Well, it isn't <i>too</i> late. The fee to join is...' He pauses a moment as he sizes up what you're worth. 'For you, <buildingBlock print_num, params={\"__bbprint_num0\":{\"get\":\"price\"}}> Gold Pieces.'"
   }
 ]

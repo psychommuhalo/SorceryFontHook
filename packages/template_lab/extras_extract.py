@@ -20,7 +20,10 @@ from packages.packager.core import (
 def _pointer_fields(
     document_id: str, source: dict[str, Any]
 ) -> Iterator[tuple[tuple[str | int, ...], Any]]:
-    if document_id == "common-dice-help":
+    if document_id in ("s1-map", "s2-map"):
+        for location_id, location in source["locations"].items():
+            yield ("locations", location_id, "descriptiveName"), location.get("descriptiveName")
+    elif document_id == "common-dice-help":
         for field in ("title", "body"):
             yield (field,), source.get(field)
     elif document_id == "s2-savesummary":
@@ -125,6 +128,8 @@ def extract_extras(source_root: Path, output_dir: Path) -> dict[str, int]:
         counts[relative] = _write_rows(output_dir / relative, list(rows.values()))
 
     for route, spec in _EXTRA_JSON_DOCUMENTS.items():
+        if spec.id in ("s1-map", "s2-map") and not (source_root / spec.source_tree / spec.relative_path).exists():
+            continue
         _, source = _read_source_document(source_root, spec)
         fields = ((pointer, value, pointer)
                   for path, value in _pointer_fields(spec.id, source)

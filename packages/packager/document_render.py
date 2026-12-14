@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path, PurePosixPath
 
@@ -12,6 +13,35 @@ from packages.packager.build_contracts import canonical_json_bytes
 
 _TEMPLATE_ARTIFACT_RECEIPT = ".template-artifacts-result.json"
 _FINAL_RENDER_INVENTORY = Path("reports/render-inventory")
+
+
+def _omit_untranslated_maps_without_source(snapshot, source_root: Path):
+    """Keep optional map routes in the snapshot until their source arrives."""
+    from packages.packager.core import _document_for, effective_text_stage
+    from packages.packager.release_inputs import _snapshot
+
+    missing = {}
+    for route in ("Sorcery1/map.csv.json", "Sorcery2/map.csv.json"):
+        if route not in snapshot.relative_paths:
+            continue
+        document = _document_for(route)
+        source = source_root / document.source_tree / document.relative_path
+        if not source.exists():
+            missing[route] = source
+    if not missing:
+        return snapshot
+
+    retained = []
+    for row in snapshot.rows:
+        if row.relative_path not in missing:
+            retained.append(row)
+        elif effective_text_stage(row.translation, row.stage) > 0:
+            raise FileNotFoundError(
+                f"localized map source is missing: {missing[row.relative_path]} ({row.key})"
+            )
+    for source in missing.values():
+        print(f"Skipping untranslated map with missing source: {source}", file=sys.stderr)
+    return _snapshot(retained, snapshot.relative_paths, digest=False)
 
 
 def _registry_document_outputs(registry: dict, document_id: str) -> tuple[str, ...]:
@@ -72,6 +102,7 @@ def _render_registry_document(
     )
     from packages.packager.story_io import Change, join_story, split_story
     from packages.packager.core import _parse_json_bytes
+    from packages.packager.fixed_template_projection import plan_template_rewrites, project_fixed_templates
     if document_inputs is None:
         rows = {row.exact_identity: row for row in snapshot.rows}
         entries = [
@@ -81,8 +112,6 @@ def _render_registry_document(
     else:
         rows, entries = document_inputs
     if fixed_changes is None:
-        from packages.packager.fixed_template_projection import project_fixed_templates
-
         fixed_changes = project_fixed_templates(snapshot, registry).get(document_id, ())
     fixed_pointers = {change.pointer for change in fixed_changes}
 
@@ -111,26 +140,35 @@ def _render_registry_document(
             changes.append(Change(entry["json_pointer"], row.original, row.translation, row.stage,
                                   entry.get("target_kind", "string")))
         changes.extend(fixed_changes)
-    layout_pointers = _published_layout_pointers(entries, rows)
+    preview = registry.get("preview_templates") is True
+    diagnostics = []
+    bindings = (item for item in registry.get("fixed_templates", ()) if item["document"] == document_id)
+    concat_plans, body_plans = plan_template_rewrites(
+        rows, entries, bindings, preview_templates=preview, diagnostics=diagnostics,
+    )
+    for issue in diagnostics:
+        route, key, _ = issue["identity"]
+        print(f"{route}::{key}: {issue['reason']}", file=sys.stderr)
+    layout_pointers = _published_layout_pointers(entries, rows, preview_templates=preview)
     layout_windows = _published_layout_windows(entries, rows)
+    render_options = dict(
+        layout_managed_pointers=layout_pointers, layout_managed_windows=layout_windows,
+        concat_plans=concat_plans, body_plans=body_plans,
+    )
     source_tree = container["source_tree"]
     source_base = Path(source_root) / source_tree
     outputs = _registry_document_outputs(registry, document_id)
     if render_source is not None:
         encoded = _render_frozen_locale_document(
             adapter, render_source, changes, rows, layout_pointers, layout_windows, fixed_changes,
+            concat_plans, body_plans,
         )
     elif adapter == "story-reference":
         main_path = source_base / document["derived_main"]
         ink_path = source_base / document["derived_inkcontent"]
         main = _parse_json_bytes(main_path.read_bytes(), str(main_path))
         reference = join_story(main, ink_path.read_bytes())
-        apply_changes(
-            reference,
-            changes,
-            layout_managed_pointers=layout_pointers,
-            layout_managed_windows=layout_windows,
-        )
+        apply_changes(reference, changes, **render_options)
         rebuilt_main, rebuilt_ink = split_story(reference, main["indexed-content"])
         encoded = (
             json.dumps(rebuilt_main, ensure_ascii=False, separators=(",", ":")).encode("utf-8"),
@@ -141,20 +179,11 @@ def _render_registry_document(
         encoded = (_apply_html_blocks(text, changes).encode("utf-8"),)
     elif adapter == "fight-scenes":
         source_path = source_base.joinpath(*PurePosixPath(document["relative_path"]).parts)
-        encoded = (_apply_fight_scene(
-            source_path, changes,
-            layout_managed_pointers=layout_pointers,
-            layout_managed_windows=layout_windows,
-        ),)
+        encoded = (_apply_fight_scene(source_path, changes, **render_options),)
     else:
         source_path = source_base.joinpath(*PurePosixPath(document["relative_path"]).parts)
         value = _parse_json_bytes(source_path.read_bytes(), str(source_path))
-        apply_changes(
-            value,
-            changes,
-            layout_managed_pointers=layout_pointers,
-            layout_managed_windows=layout_windows,
-        )
+        apply_changes(value, changes, **render_options)
         encoded = (json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8"),)
     return dict(zip(outputs, encoded, strict=True))
 
@@ -221,11 +250,14 @@ def _freeze_locale_sources(registry, source_root, discovery):
     return result
 
 
-def _render_frozen_locale_document(adapter, source, changes, rows, layout_pointers, layout_windows, fixed_changes):
+def _render_frozen_locale_document(
+    adapter, source, changes, rows, layout_pointers, layout_windows, fixed_changes, concat_plans=(), body_plans=(),
+):
     import marshal
 
     from packages.packager.apply import _apply_html_blocks, _parent, remove_structured_cjk_glue_spaces
     from packages.packager.core import effective_text_stage
+    from packages.packager.fixed_template_projection import apply_ast_template_rewrites
     from packages.packager.primitives import resolve_pointer
     from packages.packager.story_io import split_story
 
@@ -268,7 +300,9 @@ def _render_frozen_locale_document(adapter, source, changes, rows, layout_pointe
         published = True
         if change.translation == " ":
             space_pointers.add(change.pointer)
-    if published:
+    if concat_plans or body_plans:
+        apply_ast_template_rewrites(value, concat_plans, body_plans)
+    if published or concat_plans or body_plans:
         remove_structured_cjk_glue_spaces(
             value, layout_managed_pointers=layout_pointers, layout_managed_windows=layout_windows,
             space_pointers=space_pointers,

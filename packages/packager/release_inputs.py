@@ -4,6 +4,7 @@ Physical ParaTranz shard names are transport names, not translation identity.
 """
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
+from functools import cache
 import hashlib
 import json
 import os
@@ -14,6 +15,7 @@ import stat
 import sys
 import uuid
 
+from .ast_schema import is_condition_node, is_structured_render_node, slot_token_name
 from .core import (TranslationRow, TranslationSnapshot, _document_for, effective_text_stage,
                    _read_source_document, _snapshot_digest, normalize_translation)
 from .primitives import ImportValidationError, resolve_pointer
@@ -148,87 +150,77 @@ def release_review_only_rows(snapshot, registry):
                  or _clipped_body_key(row))
 
 
-def _legacy_slot_names(value: object, document: Mapping) -> tuple[str, ...]:
-    """Derive older spellings from the same source node as the current slot."""
-    from .branch_flush import _building_block_slot_name, _readonly
-    from .source_order import _visible_expression
-    from .structured_templates import body_visible_slot_name, condition_token_name
-    from .structured_templates import _is_pure, _recognized_node, _representative
-
-    blocks = document.get("buildingBlocks", {})
-    if not isinstance(blocks, Mapping):
-        blocks = {}
-    if isinstance(value, Mapping) and "buildingBlock" in value:
-        target = value.get("buildingBlock")
-        params = value.get("params", {})
-        if (not set(value).issubset({"buildingBlock", "params"}) or not isinstance(target, str)
-                or not re.search(r"[A-Za-z0-9]", target) or not isinstance(params, Mapping)
-                or not all(_readonly(argument, blocks, set()) for argument in params.values())):
-            return ()
-        return (_building_block_slot_name(target),)
-
-    def adapt_predicates(node):
-        if isinstance(node, list):
-            return [adapt_predicates(item) for item in node]
-        if not isinstance(node, Mapping):
-            return node
-        adapted = {key: adapt_predicates(item) for key, item in node.items()}
-        predicate = node.get("condition")
-        if isinstance(predicate, Mapping) and _readonly(predicate, blocks, set()):
-            adapted["condition"] = "<source predicate>"
-        return adapted
-
-    adapted = adapt_predicates(value)
-    if not _recognized_node(adapted) or not _is_pure(adapted):
-        return ()
-    representative = _representative(adapted)
-    if not representative:
-        return ()
-    if "condition" in adapted:
-        names = [condition_token_name(adapted.get("then", ""), adapted.get("otherwise", "")),
-                 condition_token_name(_visible_expression(value.get("then", "")),
-                                      _visible_expression(value.get("otherwise", "")))]
-    else:
-        names = [body_visible_slot_name(representative)]
-        old_representative = _representative(value)
-        if old_representative:
-            old_name = body_visible_slot_name(old_representative)
-            if old_name != "Value":
-                names.append(old_name)
-    words = re.findall(r"[A-Za-z0-9]+", representative)
-    if words:
-        names.append(words[0][:1].upper() + words[0][1:])
-    return tuple(names)
+def _is_body_render_slot(value):
+    return (is_structured_render_node(value) or is_condition_node(value)
+            or isinstance(value, dict) and 'buildingBlock' in value
+            and set(value) <= {'buildingBlock', 'params'})
 
 
-def _matches_window_slots(row, document, window, tokens):
-    from .source_order import _condition_node, _visible_expression
-    from .structured_templates import disambiguate_condition_token_names
+def _do_funcs_slot_names(node):
+    calls = node['doFuncs']
+    if not isinstance(calls, list):
+        return frozenset()
+    return frozenset(
+        slot_token_name(call[key], style='building-block').casefold()
+        for call in calls if isinstance(call, dict)
+        for key in ('func', 'buildingBlock')
+        if isinstance(call.get(key), str) and call[key]
+    )
 
-    declared = iter(tokens)
-    if row.original != ''.join(value if isinstance(value, str) else next(declared) for value in window):
+
+def _matches_window_slots(original, window, tokens, slots):
+    if len(tokens) != len(slots):
         return False
-    condition_names = iter(disambiguate_condition_token_names([
-        (_visible_expression(value['then']), _visible_expression(value.get('otherwise', '')))
-        for value in window if _condition_node(value)
-    ]))
-    for value, token in zip((item for item in window if not isinstance(item, str)), tokens):
-        name = _BODY_TOKEN.fullmatch(token)['name']
-        if _condition_node(value) and name == next(condition_names):
-            continue
-        if name not in _legacy_slot_names(value, document):
-            return False
-    return True
+    by_index = dict(zip(slots, tokens))
+    return original == ''.join(
+        value if isinstance(value, str) else by_index.get(index, '')
+        for index, value in enumerate(window)
+    )
+
+
+def _explicit_control_slots(original, window, tokens, visible, controls):
+    """Recover older windows that reserve a slot for one or more doFuncs calls."""
+    full = sorted(visible | controls.keys())
+    if _matches_window_slots(original, window, tokens, full):
+        return full
+    if not len(visible) < len(tokens) < len(full):
+        return None
+
+    token_at = {
+        match.start(): (match.group(), match['name'].casefold())
+        for match in _BODY_TOKEN.finditer(original)
+    }
+
+    @cache
+    def matches(index, offset):
+        if index == len(window):
+            return ((),) if offset == len(original) else ()
+        value = window[index]
+        if isinstance(value, str):
+            return matches(index + 1, offset + len(value)) if original.startswith(value, offset) else ()
+        candidates = () if index in visible else matches(index + 1, offset)
+        token = token_at.get(offset)
+        if token is not None and (index in visible or token[1] in controls.get(index, ())):
+            consumed = matches(index + 1, offset + len(token[0]))
+            candidates = (*candidates, *((index, *suffix) for suffix in consumed))
+        return candidates[:2]
+
+    candidates = matches(0, 0)
+    return candidates[0] if len(candidates) == 1 else None
 
 
 def load_template_context(root: Path, registry: Mapping) -> tuple[dict, dict]:
-    """Read binding hints and explicitly migrated translations from the local templates."""
+    """Read binding hints, migrated translations and registered leaf placeholders."""
     from .source_graph import binding_context
 
     migrated_identities = {
         validate_exact_identity(entry)
         for field in ('entries', 'template_owned') for entry in registry.get(field, ())
         if entry.get('migrated_from_legacy') is True
+    }
+    leaf_identities = {
+        validate_exact_identity(entry) for entry in registry.get('entries', ())
+        if entry.get('target_kind', 'string') == 'string'
     }
     contexts = {}
     migrated_rows = {}
@@ -241,6 +233,11 @@ def load_template_context(root: Path, registry: Mapping) -> tuple[dict, dict]:
                     raise ValueError(f"duplicate migrated translation identity: {route}::{row['key']}")
                 translation = row['translation']
                 migrated_rows[identity] = (translation, row.get('stage', 3 if translation else 0))
+            elif identity in leaf_identities:
+                # The local row proves the identity. Text and stage come from ParaTranz.
+                if identity in migrated_rows:
+                    raise ValueError(f"duplicate local translation identity: {route}::{row['key']}")
+                migrated_rows[identity] = ('', 0)
             if row["key"].endswith(_BODY_ROOT_SUFFIXES):
                 context = binding_context(row.get("context"))
                 if context:
@@ -274,6 +271,8 @@ def _restore_body_context(rows, source_root, documents, contexts=None, body_slot
 
 
 def _infer_body_slots(row, source_root, documents):
+    from .fixed_template_projection import _is_silent_control_node
+
     location = _body_root_source_window(row)
     if location is None:
         return None
@@ -292,15 +291,34 @@ def _infer_body_slots(row, source_root, documents):
         return None
     window = source[start:end]
     tokens = _body_parse_tokens(row.original)
-    paths = [f'{pointer}/{index}' for index in range(start, end) if not isinstance(source[index], str)]
-    if not tokens or len(tokens) != len(paths) or not _matches_window_slots(row, document, window, tokens):
+    if not tokens:
         return None
-    sources = [dict(token=token, source_pointer=path) for token, path in zip(tokens, paths)]
+    visible = []
+    controls = {}
+    for index, value in enumerate(window):
+        if isinstance(value, str):
+            continue
+        if _is_silent_control_node(value):
+            if set(value) == {'doFuncs'}:
+                controls[index] = _do_funcs_slot_names(value)
+        elif _is_body_render_slot(value):
+            visible.append(index)
+        else:
+            return None
+    slots = visible
+    if not _matches_window_slots(row.original, window, tokens, visible):
+        slots = _explicit_control_slots(row.original, window, tokens, set(visible), controls)
+        if slots is None:
+            return None
+    sources = [dict(token=token, source_pointer=f'{pointer}/{start + index}')
+               for token, index in zip(tokens, slots)]
     return 'Template slot sources: ' + json.dumps(sources, ensure_ascii=False)
 
 
 _RELEASE_LAYERS_CACHE_MODULES = (
     "release_inputs.py",
+    "fixed_template_projection.py",
+    "ast_schema.py",
     "structured_templates.py",
     "template_contracts.py",
     "source_order.py",

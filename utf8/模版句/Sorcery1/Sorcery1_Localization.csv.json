@@ -56390,5 +56390,12 @@
     "original": "'",
     "translation": "”",
     "stage": 3
+  },
+  {
+    "key": "/stitches/par231_onwards/stitches/intro/content/1/then/1",
+    "original": "The ",
+    "translation": "愿",
+    "stage": 1,
+    "context": "例句：【The 】<buildingBlock no_the_spirit, params={}> grant you strength. More Elvin. In the trees, hurling acorns.\n完整句子：The <buildingBlock no_the_spirit, params={}> grant you strength. More Elvin. In the trees, hurling acorns."
   }
 ]

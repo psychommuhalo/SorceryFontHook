@@ -1566,5 +1566,23 @@
     "translation": "手杖",
     "stage": 3,
     "context": "例句：Walking Cane\n完整句子：Walking Cane\n上文：\n下文："
+  },
+  {
+    "key": "/categories/clues/items/30/name",
+    "original": "The Order of the Lines",
+    "translation": "咒文的顺序",
+    "stage": 1
+  },
+  {
+    "key": "/categories/clues/items/30/usebutton/label",
+    "original": "Clue",
+    "translation": "线索",
+    "stage": 1
+  },
+  {
+    "key": "/categories/clues/items/30/usebutton/resultText",
+    "original": "The lines must be recited in the correct order to open the Gate. The first line was given to Lord Theetah, the second to Lord Shinva, the third to Lorag the Scholar and fourth to Lord Moulas.",
+    "translation": "这些咒文必须按照正确的顺序背诵才能打开大门。第一句咒文归西塔领主所有，第二句归施瓦领主，第三句归学者洛拉格，第四句归穆拉斯领主。",
+    "stage": 1
   }
 ]

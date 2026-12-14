@@ -25,7 +25,9 @@ constexpr std::string_view button_encoding = "v16@0:4@8i12";
 constexpr std::size_t capture_max_length = 240;
 constexpr std::size_t capture_limit = 2000;
 
-enum Target : std::size_t { format, label, button, alert_title, alert_message, target_count };
+enum Target : std::size_t {
+    format, label, button, alert_title, alert_message, attributed_label, target_count
+};
 
 struct TextHash {
     using is_transparent = void;
@@ -100,6 +102,18 @@ std::mutex install_mutex;
 std::atomic<std::shared_ptr<UiTextHookState::State>> retired_installed;
 thread_local bool translating{};
 
+struct TranslationScope {
+    TranslationScope() noexcept { translating = true; }
+    ~TranslationScope() { translating = false; }
+};
+
+bool can_translate(const UiTextHookState::State& state, ObjcId input,
+                   const HookGate::CallToken& call) noexcept {
+    return input && !translating && call.extension_enabled() &&
+        state.active.load(std::memory_order_acquire) &&
+        (!state.locale_state || state.locale_state->mode() != LocaleMode::en);
+}
+
 void capture_miss(UiTextHookState::State& state, std::string_view text) {
     if (text.size() < 2 || text.size() > capture_max_length || text.starts_with("***") ||
         !std::all_of(text.begin(), text.end(), [](char ch) { return ch >= ' ' && ch <= '~'; }) ||
@@ -117,12 +131,7 @@ void capture_miss(UiTextHookState::State& state, std::string_view text) {
     }
 }
 
-ObjcId translated(UiTextHookState::State& state, ObjcId input, bool is_format,
-                  const HookGate::CallToken& call) noexcept {
-    if (!call.extension_enabled() || !state.active.load(std::memory_order_acquire) ||
-        translating || !input || (state.locale_state && state.locale_state->mode() == LocaleMode::en)) {
-        return input;
-    }
+ObjcId translate_string(UiTextHookState::State& state, ObjcId input, bool is_format) noexcept {
     const auto& dictionary = is_format ? state.formats : state.exact;
     const bool capture = !is_format && !state.capture_path.empty();
     const auto limit = capture ? (std::max)(capture_max_length, dictionary.max_length)
@@ -147,10 +156,6 @@ ObjcId translated(UiTextHookState::State& state, ObjcId input, bool is_format,
             cached->key.store(input, std::memory_order_release);
         }
     };
-    struct TranslationScope {
-        TranslationScope() noexcept { translating = true; }
-        ~TranslationScope() { translating = false; }
-    } scope;
     try {
         const auto& objects = state.objects;
         const auto* chars = objects.utf8_string(input);
@@ -197,6 +202,13 @@ ObjcId translated(UiTextHookState::State& state, ObjcId input, bool is_format,
     return input;
 }
 
+ObjcId translated(UiTextHookState::State& state, ObjcId input, bool is_format,
+                  const HookGate::CallToken& call) noexcept {
+    if (!can_translate(state, input, call)) return input;
+    const TranslationScope scope;
+    return translate_string(state, input, is_format);
+}
+
 using FormatFn = ObjcId (*)(ObjcId, Selector, ObjcId, ObjcId, std::va_list);
 using SetterFn = void (*)(ObjcId, Selector, ObjcId);
 using ButtonFn = void (*)(ObjcId, Selector, ObjcId, std::int32_t);
@@ -232,6 +244,43 @@ void setter_hook(ObjcId self, Selector command, ObjcId text) noexcept {
     if (const auto original = std::bit_cast<SetterFn>(state->originals[target].wait())) {
         original(self, command, translated(*state, text, false, call));
     }
+}
+
+void attributed_setter_hook(ObjcId self, Selector command, ObjcId attr) noexcept {
+    const auto active_state = installed.acquire();
+    const auto retired = active_state ? nullptr : retired_installed.load(std::memory_order_acquire);
+    auto* const state = active_state ? active_state.get() : retired.get();
+    if (!state) return;
+    const auto original = std::bit_cast<SetterFn>(state->originals[attributed_label].wait());
+    if (!original) return;
+    if (!active_state) {
+        original(self, command, attr);
+        return;
+    }
+    const auto call = state->gate->enter();
+    if (!can_translate(*state, attr, call)) {
+        original(self, command, attr);
+        return;
+    }
+
+    const TranslationScope scope;
+    const auto& objects = state->objects;
+    if (const auto plain = objects.attributed_string_text(attr)) {
+        const auto replacement = translate_string(*state, plain, false);
+        if (replacement && replacement != plain) {
+            if (const auto length = objects.string_length(plain); length > 0) {
+                if (const auto copy = objects.mutable_copy(attr)) {
+                    if (objects.replace_characters_in_range(copy, 0, length, replacement)) {
+                        original(self, command, copy);
+                        objects.release(copy);
+                        return;
+                    }
+                    objects.release(copy);
+                }
+            }
+        }
+    }
+    original(self, command, attr);
 }
 
 void button_hook(ObjcId self, Selector command, ObjcId text, std::int32_t control_state) noexcept {
@@ -316,6 +365,7 @@ bool UiTextHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
     }
     if (!state_->exact.entries.empty() || !state_->capture_path.empty()) {
         state_->methods[label] = find("AP_Label", "setText:", setter_encoding);
+        state_->methods[attributed_label] = find("AP_Label", "setAttributedText:", setter_encoding);
         state_->methods[button] = find("AP_Button", "setTitle:forState:", button_encoding);
         state_->methods[alert_title] = find("AP_AlertView", "setTitle:", setter_encoding);
         state_->methods[alert_message] = find("AP_AlertView", "setMessage:", setter_encoding);
@@ -338,11 +388,12 @@ bool UiTextHookState::stage(HookTransaction& transaction) noexcept {
     state_->stage_started = true;
     const auto checkpoint = transaction.checkpoint();
     const std::array encodings{
-        format_encoding, setter_encoding, button_encoding, setter_encoding, setter_encoding};
+        format_encoding, setter_encoding, button_encoding, setter_encoding, setter_encoding,
+        setter_encoding};
     const std::array replacements{
         std::bit_cast<Imp>(&format_hook), std::bit_cast<Imp>(&setter_hook<label>),
         std::bit_cast<Imp>(&button_hook), std::bit_cast<Imp>(&setter_hook<alert_title>),
-        std::bit_cast<Imp>(&setter_hook<alert_message>)};
+        std::bit_cast<Imp>(&setter_hook<alert_message>), std::bit_cast<Imp>(&attributed_setter_hook)};
     for (std::size_t index = 0; index != target_count; ++index) {
         if (state_->methods[index] &&
             !transaction.stage(state_->methods[index], encodings[index], replacements[index],
