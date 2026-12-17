@@ -131,3 +131,18 @@ class LocaleCompilerTests(unittest.TestCase):
         self.assertGreaterEqual(len(multiline), 9)
         for row in multiline:
             self.assertIn(row["original"].replace("\n", "\\n"), [line.split("\t")[1] for line in lines])
+
+    def test_clipped_255_char_body_template_compiles(self):
+        nested = [" ", {"buildingBlock": "Aorthe"}, " pouch of sand"]
+        node = {"condition": "c", "then": nested}
+        for _ in range(9):
+            node = {"condition": "c", "then": [], "otherwise": [node]}
+        doc = {"buildingBlocks": {"loseanitem": [node]}, "stitches": {}}
+        prefix = "s2.buildingBlocks.loseanitem" + ".0.otherwise" * 9 + ".0.then.0-3"
+        full = prefix + ".root" + "-otherwise" * 9 + "-then.__body_template__"
+        self.assertGreater(len(full), 255)
+        clipped = full[:255]
+        compiler._render(doc, "story", [dict(
+            key=clipped, original=" ⟦Aorthe:01⟧ pouch of sand", translation="⟦Aorthe:01⟧一袋沙子", stage=1,
+        )])
+        self.assertEqual(nested, [" ", {"buildingBlock": "Aorthe"}, "一袋沙子"])
