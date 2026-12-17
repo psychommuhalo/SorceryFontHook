@@ -312,6 +312,16 @@ def _glue(node, spaces):
                 else:
                     del node[i]
 
+def _clipped_body(key):
+    if len(key) != 255:
+        return None
+    match = re.fullmatch(r"(s[12]\.(?:stitches|buildingBlocks)\..+?\.\d+-\d+)(?:\..*)?", key)
+    if not match:
+        return None
+    branches = [part for part in match[1].split(".") if part in ("then", "otherwise")]
+    full = f"{match[1]}.{'-'.join(['root', *branches])}.__body_template__"
+    return full if len(full) > 255 and full.startswith(key) else None
+
 def _render(doc, adapter, rows):
     lookup = list(doc["stitches"]) if adapter == "story" else _catalog(doc)
     plans = []
@@ -319,9 +329,10 @@ def _render(doc, adapter, rows):
     spaces = {}
     for row in rows:
         key, text, stage = row["key"], row["translation"], row["stage"]
-        if key.endswith((".__template__", ".__body_template__")):
+        full = _clipped_body(key)
+        if full or key.endswith((".__template__", ".__body_template__")):
             if stage > 0 and text:
-                plan = _template(doc, row, adapter)
+                plan = _template(doc, {**row, "key": full} if full else row, adapter)
                 if plan is not None:
                     plans.append((*plan, text))
             continue
