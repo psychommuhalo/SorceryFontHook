@@ -1,4 +1,4 @@
-#include "../src/spirit_hook.h"
+#include "../runtime/src/spirit_hook.h"
 #include "test_framework.h"
 
 #include <Windows.h>

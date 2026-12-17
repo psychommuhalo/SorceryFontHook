@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{D56537B5-D6F2-4FDE-9A98-FBE1146E0672}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>SorceryFontHookTests</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.18362.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)out\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(OutDir)obj\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(SolutionDir)runtime\include;$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>SFH_STATIC;SFH_DEVELOPER_RULES=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <AdditionalOptions>/Brepro /utf-8 /FS /FC %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>Bcrypt.lib;dwrite.lib;windowscodecs.lib;ole32.lib;winhttp.lib;Comctl32.lib;d2d1.lib;dwmapi.lib;shell32.lib;gdi32.lib;User32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <!-- Some installs omit OLDNAMES from the pinned SDK; ignore it only when absent. -->
+      <IgnoreSpecificDefaultLibraries Condition="!Exists('$(UniversalCRTSdkDir)Lib\$(WindowsTargetPlatformVersion)\ucrt\x86\OLDNAMES.lib')">OLDNAMES.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <AdditionalOptions>/Brepro %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <StringPooling>true</StringPooling>
+      <AdditionalOptions>/Gw %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\runtime\include\sfh\utf8.h" />
+    <ClInclude Include="..\runtime\include\sfh\font_shader.h" />
+    <ClInclude Include="..\settings-app\manager_overlay_ops.h" />
+    <ClInclude Include="..\runtime\include\sfh\manager_settings.h" />
+    <ClInclude Include="..\settings-app\manager_locale_updater.h" />
+    <ClInclude Include="..\settings-app\manager_font_builder.h" />
+    <ClInclude Include="..\settings-app\manager_font_builder_ui.h" />
+    <ClInclude Include="..\settings-app\manager_ui_layout.h" />
+    <ClInclude Include="..\settings-app\manager_glyphs.h" />
+    <ClInclude Include="..\settings-app\manager_obb_assets.h" />
+    <ClInclude Include="..\settings-app\manager_pack_import.h" />
+    <ClInclude Include="..\settings-app\manager_page_curl.h" />
+    <ClInclude Include="..\runtime\include\sfh\native_archive_io.h" />
+    <ClInclude Include="..\runtime\include\sfh\native_json.h" />
+    <ClInclude Include="..\runtime\include\sfh\obb_archive.h" />
+    <ClInclude Include="..\runtime\include\sfh\locale.h" />
+    <ClInclude Include="..\runtime\include\sfh\atlas_image.h" />
+    <ClInclude Include="..\runtime\include\sfh\bootstrap.h" />
+    <ClInclude Include="..\runtime\include\sfh\config.h" />
+    <ClInclude Include="..\runtime\include\sfh\vector_font_binding.h" />
+    <ClInclude Include="..\runtime\include\sfh\win32_handle.h" />
+    <ClInclude Include="..\runtime\include\sfh\external_resource_store.h" />
+    <ClInclude Include="..\runtime\include\sfh\font_format.h" />
+    <ClInclude Include="..\runtime\include\sfh\font_hooks.h" />
+    <ClInclude Include="..\runtime\include\sfh\objc_objects.h" />
+    <ClInclude Include="..\runtime\include\sfh\font_proxy.h" />
+    <ClInclude Include="..\runtime\include\sfh\hook_control.h" />
+    <ClInclude Include="..\runtime\include\sfh\log.h" />
+    <ClInclude Include="..\runtime\include\sfh\typography_engine.h" />
+    <ClInclude Include="..\runtime\include\sfh\runtime_bridge.h" />
+    <ClInclude Include="test_framework.h" />
+    <ClInclude Include="native_test_paths.h" />
+    <ClInclude Include="..\runtime\src\resource_hook.h" />
+    <ClInclude Include="..\runtime\src\pak_route_hook.h" />
+    <ClInclude Include="..\runtime\include\sfh\punctuation_hook.h" />
+    <ClInclude Include="..\runtime\src\spirit_hook.h" />
+    <ClInclude Include="..\runtime\include\sfh\ui_text_hook.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\runtime\src\atlas_image.cpp" />
+    <ClCompile Include="..\runtime\src\dynamic_font_atlas.cpp" />
+    <ClCompile Include="..\runtime\src\msdf_generator.cpp" />
+    <ClCompile Include="native\dynamic_font_atlas_tests.cpp" />
+    <ClInclude Include="..\runtime\include\sfh\dynamic_font_atlas.h" />
+    <ClInclude Include="..\runtime\include\sfh\msdf_generator.h" />
+    <ClCompile Include="..\runtime\src\bootstrap.cpp" />
+    <ClCompile Include="..\runtime\src\config.cpp" />
+    <ClCompile Include="..\runtime\src\dllmain.cpp" />
+    <ClCompile Include="..\runtime\src\external_resource_store.cpp" />
+    <ClCompile Include="..\runtime\src\font_format.cpp" />
+    <ClCompile Include="..\runtime\src\font_shader.cpp" />
+    <ClCompile Include="..\runtime\src\font_hooks.cpp" />
+    <ClCompile Include="..\runtime\src\objc_objects.cpp" />
+    <ClCompile Include="..\runtime\src\punctuation_hook.cpp" />
+    <ClCompile Include="..\runtime\src\font_proxy.cpp" />
+    <ClCompile Include="..\runtime\src\hook_control.cpp" />
+    <ClCompile Include="..\runtime\src\log.cpp" />
+    <ClCompile Include="..\runtime\src\locale.cpp" />
+    <ClCompile Include="..\runtime\src\native_archive_io.cpp" />
+    <ClCompile Include="..\runtime\src\native_json.cpp" />
+    <ClCompile Include="..\settings-app\manager_overlay_ops.cpp" />
+    <ClCompile Include="..\settings-app\manager_settings.cpp" />
+    <ClCompile Include="..\settings-app\manager_locale_updater.cpp" />
+    <ClCompile Include="..\settings-app\manager_font_builder.cpp" />
+    <ClCompile Include="..\settings-app\manager_font_builder_ui.cpp" />
+    <ClCompile Include="..\settings-app\manager_ui_resources.cpp" />
+    <ClCompile Include="..\settings-app\manager_ui_pages.cpp" />
+    <ClCompile Include="..\settings-app\manager_ui_curl.cpp" />
+    <ClCompile Include="..\settings-app\manager_ui_input.cpp" />
+    <ClCompile Include="..\settings-app\manager_ui_window.cpp" />
+    <ClCompile Include="..\settings-app\manager_glyphs.cpp" />
+    <ClCompile Include="..\settings-app\manager_obb_assets.cpp" />
+    <ClCompile Include="..\settings-app\manager_pack_import.cpp" />
+    <ClCompile Include="manager_settings_tests.cpp" />
+    <ClCompile Include="manager_locale_updater_tests.cpp" />
+    <ClCompile Include="manager_ui_helpers_tests.cpp" />
+    <ClCompile Include="..\runtime\src\obb_archive.cpp" />
+    <ClCompile Include="..\runtime\src\typography_engine.cpp" />
+    <ClCompile Include="native\typography_engine_tests.cpp" />
+    <ClCompile Include="native\version_proxy_tests.cpp" />
+    <ClCompile Include="..\runtime\src\runtime_bridge.cpp" />
+    <ClCompile Include="..\runtime\src\resource_hook.cpp" />
+    <ClCompile Include="..\runtime\src\pak_route_hook.cpp" />
+    <ClCompile Include="..\runtime\src\spirit_hook.cpp" />
+    <ClCompile Include="..\runtime\src\ui_text_hook.cpp" />
+    <ClCompile Include="bootstrap_tests.cpp" />
+    <ClCompile Include="config_tests.cpp" />
+    <ClCompile Include="font_shader_tests.cpp" />
+    <ClCompile Include="font_hooks_tests.cpp" />
+    <ClCompile Include="font_proxy_tests.cpp" />
+    <ClCompile Include="resource_hook_tests.cpp" />
+    <ClCompile Include="pak_route_hook_tests.cpp" />
+    <ClCompile Include="punctuation_hook_tests.cpp" />
+    <ClCompile Include="native\text_hot_path_tests.cpp" />
+    <ClCompile Include="native\manager_lazy_assets_tests.cpp" />
+    <ClCompile Include="spirit_hook_tests.cpp" />
+    <ClCompile Include="ui_text_hook_tests.cpp" />
+    <ClCompile Include="runtime_bridge_tests.cpp" />
+    <ClCompile Include="test_main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\runtime\SorceryFontHookVersionProxy.vcxproj">
+      <Project>{974BE5D7-9191-4B72-9E15-7183889F4B73}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

@@ -2,7 +2,7 @@
 #define NOMINMAX
 #include <winsock2.h>
 
-#include "../tools/manager_locale_updater.h"
+#include "../settings-app/manager_locale_updater.h"
 #include "sfh/native_archive_io.h"
 #include "test_framework.h"
 
@@ -169,11 +169,15 @@ SFH_TEST(locale_updater_loopback_checks_fingerprint_and_version_and_downloads_ve
     const auto archive = "\"archive\":{\"size\":" + std::to_string(body.size()) +
         ",\"url\":\"https://example.test/remote/update.zip\",\"sha256\":\"" + hash + "\"}}";
     const std::string prefix = R"({"schema":"sorcery-locale-update-feed/v1","version":"locale-preview",)";
-    const auto feed = prefix + "\"paratranz_fingerprint\":\"" + fingerprint +
+    const auto supported_prefix = prefix + R"("pak_format":"ast-tsv-v2",)";
+    const auto feed = supported_prefix + "\"paratranz_fingerprint\":\"" + fingerprint +
         "\",\"progress\":{\"percent\":88.5}," + archive;
-    const auto preview = prefix + R"("paratranz_fingerprint":null,"progress":null,)" + archive;
+    const auto preview = supported_prefix + R"("paratranz_fingerprint":null,"progress":null,)" + archive;
     server.Start({{"/sfh/locale-update.json", {{}, "feed.json"}}, {"/sfh/feed.json", {feed, {}}},
-                  {"/sfh/preview.json", {preview, {}}}, {"/sfh/update.zip", {body, {}}}});
+                  {"/sfh/preview.json", {preview, {}}}, {"/sfh/update.zip", {body, {}}},
+                  {"/sfh/legacy.json", {prefix + archive, {}}},
+                  {"/sfh/invalid-format-type.json", {prefix + R"("pak_format":2,)" + archive, {}}},
+                  {"/sfh/unsupported-format.json", {prefix + R"("pak_format":"ast-tsv-v1",)" + archive, {}}}});
 
     TempDirectory temp;
     const auto mirror = server.Url(L"/sfh/locale-update.json");
@@ -183,6 +187,13 @@ SFH_TEST(locale_updater_loopback_checks_fingerprint_and_version_and_downloads_ve
     SFH_REQUIRE(info.paratranz_fingerprint == fingerprint);
     SFH_REQUIRE(info.translated_percent == 88.5);
     SFH_REQUIRE(info.archive_url == server.Url(L"/sfh/update.zip"));
+
+    for (const auto path : {L"/sfh/legacy.json", L"/sfh/invalid-format-type.json", L"/sfh/unsupported-format.json"}) {
+        const auto rejected = CheckLocaleUpdate(temp.path, server.Url(path));
+        SFH_REQUIRE(rejected.status == LocaleUpdateStatus::error);
+        SFH_REQUIRE(rejected.error == L"在线译文源尚未切换至新版格式，请稍后再试");
+        SFH_REQUIRE(rejected.archive_url.empty());
+    }
 
     const auto zip = temp.path / L"download.zip";
     std::vector<double> progress;

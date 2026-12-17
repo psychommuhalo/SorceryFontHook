@@ -1,6 +1,6 @@
 #define WIN32_LEAN_AND_MEAN
 #include "../native_test_paths.h"
-#include "../../tools/manager_obb_assets.h"
+#include "../../settings-app/manager_obb_assets.h"
 
 namespace sfh::launcher {
 void LoadObbHomeAssets(const std::wstring&, ObbAssetBundle&);

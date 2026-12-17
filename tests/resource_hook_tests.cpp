@@ -1,4 +1,4 @@
-#include "../src/resource_hook.h"
+#include "../runtime/src/resource_hook.h"
 #include "test_framework.h"
 
 #include <Windows.h>
@@ -122,13 +122,6 @@ struct LoaderContext {
     std::shared_ptr<std::vector<std::byte>> bytes{
         std::make_shared<std::vector<std::byte>>(
             std::initializer_list<std::byte>{std::byte{0x10}, std::byte{0x20}, std::byte{0x30}})};
-};
-
-struct SpellbookLoaderContext {
-    int calls{};
-    std::shared_ptr<std::vector<std::byte>> bytes{
-        std::make_shared<std::vector<std::byte>>(
-            std::initializer_list<std::byte>{std::byte{0x89}, std::byte{0x50}, std::byte{0x4e}})};
 };
 
 sfh::ObjcClass bundle_class() {
@@ -308,7 +301,7 @@ sfh::Imp fake_lookup(sfh::ObjcId receiver, sfh::Selector selector) {
 }
 
 sfh::ResourceBytes fake_loader(const void* context, std::string_view resource,
-                               std::string_view type) noexcept {
+                               std::string_view type, sfh::LocaleMode) noexcept {
     auto& loader = *static_cast<LoaderContext*>(const_cast<void*>(context));
     ++loader.calls;
     if (loader.reenter) {
@@ -324,12 +317,6 @@ sfh::ResourceBytes fake_loader(const void* context, std::string_view resource,
     }
     if (loader.outcome != LoaderOutcome::success) return {};
     return {loader.bytes};
-}
-
-sfh::ResourceBytes fake_spellbook_loader(const void* context, std::string_view resource) noexcept {
-    auto& loader = *static_cast<SpellbookLoaderContext*>(const_cast<void*>(context));
-    ++loader.calls;
-    return resource == "spellbook-01-left" ? sfh::ResourceBytes{loader.bytes} : sfh::ResourceBytes{};
 }
 
 sfh::RuntimeApi fake_api() {
@@ -446,36 +433,7 @@ bool enter_isolated_resource_case(const wchar_t* case_name, const wchar_t* filte
 
 }
 
-SFH_TEST(resource_hook_atlas_loader_preserves_store_exact_and_bounded_reads) {
-    TempDirectory temp;
-    std::error_code error;
-    SFH_REQUIRE(std::filesystem::create_directories(temp.path() / L"mods" / L"fonts", error));
-    SFH_REQUIRE(!error);
-    write_file(temp.path() / L"mods" / L"SorceryFontHook.ini",
-               "[general]\nfont_root=mods/fonts\nmax_resource_bytes=1024\n"
-               "[fonts]\nBaskerville=zh_Baskerville\n");
-    const auto atlas_path = temp.path() / L"mods" / L"fonts" / L"zh_Baskerville.ktx";
-    write_file(atlas_path, "atlas");
-    const auto loaded = sfh::load_config(temp.path());
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    const sfh::ExternalResourceStore store(*loaded.config);
-    const auto loader = sfh::make_atlas_loader(store);
-    SFH_REQUIRE(loader.context == &store);
-    SFH_REQUIRE(loader.load_atlas != nullptr);
-    const auto exact = loader.load_atlas(loader.context, "zh_Baskerville", "ktx");
-    SFH_REQUIRE(exact.bytes != nullptr);
-    SFH_REQUIRE(exact.bytes->size() == 5);
-    SFH_REQUIRE(!loader.load_atlas(loader.context, "Baskerville", "ktx").bytes);
-    SFH_REQUIRE(!loader.load_atlas(loader.context, "zh_Baskerville", "png").bytes);
-
-    write_file(atlas_path, "");
-    SFH_REQUIRE(!loader.load_atlas(loader.context, "zh_Baskerville", "ktx").bytes);
-    write_file(atlas_path, std::string(1025, 'x'));
-    SFH_REQUIRE(!loader.load_atlas(loader.context, "zh_Baskerville", "ktx").bytes);
-}
-
-SFH_TEST(resource_hook_ui_textures_follow_locale_without_shadowing_fonts_or_spellbook) {
+SFH_TEST(resource_hook_ui_textures_follow_locale_without_shadowing_original_resources) {
     reset_fake();
     TempDirectory temp;
     const auto mods = temp.path() / L"mods";
@@ -514,12 +472,8 @@ SFH_TEST(resource_hook_ui_textures_follow_locale_without_shadowing_fonts_or_spel
     auto api = fake_api();
     sfh::RuntimeBridge bridge(api);
     sfh::HookGate gate;
-    LoaderContext atlas_loader;
-    SpellbookLoaderContext spellbook_loader;
     sfh::LocaleState locale_state({});
-    sfh::ResourceHookState hooks(api, {&atlas_loader, &fake_loader},
-        {&spellbook_loader, &fake_spellbook_loader}, &locale_state, nullptr,
-        sfh::make_ui_texture_loader(store));
+    sfh::ResourceHookState hooks(api, sfh::make_ui_texture_loader(store), &locale_state);
     SFH_REQUIRE(hooks.prepare(bridge, gate));
     sfh::HookTransaction transaction(api);
     SFH_REQUIRE(hooks.stage(transaction));
@@ -552,11 +506,9 @@ SFH_TEST(resource_hook_ui_textures_follow_locale_without_shadowing_fonts_or_spel
 
     locale_state.set_mode(sfh::LocaleMode::zh);
     resource_name_utf8 = "zh_Baskerville";
-    SFH_REQUIRE(invoke_class_resource() == data_result);
-    SFH_REQUIRE(copied_data == *atlas_loader.bytes);
+    SFH_REQUIRE(invoke_class_resource() == original_result);
     resource_name_utf8 = "spellbook-01-left.ktx";
-    SFH_REQUIRE(invoke_class_resource(resource_name_object(), nullptr) == data_result);
-    SFH_REQUIRE(copied_data == *spellbook_loader.bytes);
+    SFH_REQUIRE(invoke_class_resource(resource_name_object(), nullptr) == original_result);
 
     retire(hooks, transaction, gate);
 }
@@ -650,8 +602,7 @@ SFH_TEST(resource_hook_success_and_all_failures_delegate_with_exact_counts) {
         SFH_REQUIRE(data_calls == data_before + 1);
     }
 
-    for (const auto* name : {"zh_Baskerville", "zh_Baskerville.png",
-                             "zh_Baskerville.KTX", "zh_Baskerville.ktx.bak", ".ktx", ""}) {
+    for (const auto* name : {"zh_Baskerville", "zh_Baskerville.KTX", "zh_Baskerville.ktx.bak", ".ktx", ""}) {
         resource_name_utf8 = name;
         const auto original_before = original_calls;
         const auto loader_before = loader.calls;
@@ -815,55 +766,6 @@ SFH_TEST(resource_hook_classifies_pak_item_names_including_credits) {
     SFH_REQUIRE(!sfh::normalize_locale_resource_request(".json"));
 }
 
-SFH_TEST(resource_hook_nil_type_spellbook_pages_use_independent_loader_and_preserve_font_fallback) {
-    if (!enter_isolated_resource_case(
-            L"spellbook", L"resource_hook_nil_type_spellbook_pages")) return;
-    reset_fake();
-    auto api = fake_api();
-    sfh::RuntimeBridge bridge(api);
-    sfh::HookGate gate;
-    LoaderContext atlas_loader;
-    SpellbookLoaderContext spellbook_loader;
-    sfh::ResourceHookState hooks(
-        api, {&atlas_loader, &fake_loader}, {&spellbook_loader, &fake_spellbook_loader});
-    SFH_REQUIRE(hooks.prepare(bridge, gate));
-    sfh::HookTransaction transaction(api);
-    SFH_REQUIRE(hooks.stage(transaction));
-    transaction.commit();
-    gate.enable();
-
-    resource_name_utf8 = "spellbook-01-left.ktx";
-    SFH_REQUIRE(invoke_class_resource(resource_name_object(), nullptr) ==
-                pointer_at<sfh::ObjcId>(data_result_value));
-    SFH_REQUIRE(spellbook_loader.calls == 1);
-    SFH_REQUIRE(atlas_loader.calls == 0);
-    SFH_REQUIRE(original_calls == 0);
-    SFH_REQUIRE(copied_data == *spellbook_loader.bytes);
-
-    SFH_REQUIRE(invoke_class_resource(resource_name_object(), resource_type_object()) ==
-                pointer_at<sfh::ObjcId>(original_result_value));
-    SFH_REQUIRE(spellbook_loader.calls == 1);
-    SFH_REQUIRE(atlas_loader.calls == 1);
-    SFH_REQUIRE(original_calls == 1);
-
-    resource_name_utf8 = "spellbook-01-right.ktx";
-    SFH_REQUIRE(invoke_class_resource(resource_name_object(), nullptr) ==
-                pointer_at<sfh::ObjcId>(original_result_value));
-    SFH_REQUIRE(spellbook_loader.calls == 2);
-    SFH_REQUIRE(atlas_loader.calls == 2);
-    SFH_REQUIRE(original_calls == 2);
-
-    resource_name_utf8 = "zh_Baskerville.ktx";
-    SFH_REQUIRE(invoke_class_resource(resource_name_object(), nullptr) ==
-                pointer_at<sfh::ObjcId>(data_result_value));
-    SFH_REQUIRE(spellbook_loader.calls == 3);
-    SFH_REQUIRE(atlas_loader.calls == 3);
-    SFH_REQUIRE(original_calls == 2);
-    SFH_REQUIRE(copied_data == *atlas_loader.bytes);
-
-    retire(hooks, transaction, gate);
-}
-
 SFH_TEST(resource_hook_delegates_localization_to_the_game_pak_loader) {
     if (!enter_isolated_resource_case(
             L"locale_delegates", L"resource_hook_delegates_localization_to_the_game_pak_loader")) return;
@@ -871,10 +773,8 @@ SFH_TEST(resource_hook_delegates_localization_to_the_game_pak_loader) {
     auto api = fake_api();
     sfh::RuntimeBridge bridge(api);
     sfh::HookGate gate;
-    LoaderContext atlas_loader;
-    SpellbookLoaderContext spellbook_loader;
-    sfh::ResourceHookState hooks(api, {&atlas_loader, &fake_loader},
-        {&spellbook_loader, &fake_spellbook_loader});
+    LoaderContext loader;
+    sfh::ResourceHookState hooks(api, {&loader, &fake_loader});
     SFH_REQUIRE(hooks.prepare(bridge, gate));
     sfh::HookTransaction transaction(api);
     SFH_REQUIRE(hooks.stage(transaction));
@@ -891,8 +791,7 @@ SFH_TEST(resource_hook_delegates_localization_to_the_game_pak_loader) {
                         type ? resource_type_object() : nullptr) ==
                     pointer_at<sfh::ObjcId>(original_result_value));
     }
-    SFH_REQUIRE(atlas_loader.calls == 0);
-    SFH_REQUIRE(spellbook_loader.calls == 0);
+    SFH_REQUIRE(loader.calls == 0);
     SFH_REQUIRE(original_calls == 4);
     SFH_REQUIRE(data_calls == 0);
     retire(hooks, transaction, gate);

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{F5D7CDA2-0172-4D29-BE37-73C45F28EED1}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>SorceryFontHookSettings</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.18362.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <TargetName>SorceryFontHook Settings</TargetName>
+    <OutDir>$(SolutionDir)out\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(OutDir)obj\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(SolutionDir)runtime\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <AdditionalOptions>/Brepro /utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>wmainCRTStartup</EntryPointSymbol>
+      <AdditionalDependencies>Bcrypt.lib;User32.lib;Comctl32.lib;d2d1.lib;dwrite.lib;windowscodecs.lib;dwmapi.lib;ole32.lib;shell32.lib;gdi32.lib;winhttp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalManifestDependencies>type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='x86' publicKeyToken='6595b64144ccf1df' language='*';%(AdditionalManifestDependencies)</AdditionalManifestDependencies>
+      <IgnoreSpecificDefaultLibraries Condition="!Exists('$(UniversalCRTSdkDir)Lib\$(WindowsTargetPlatformVersion)\ucrt\x86\OLDNAMES.lib')">OLDNAMES.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <AdditionalOptions>/Brepro %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <StringPooling>true</StringPooling>
+      <AdditionalOptions>/Gw %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\runtime\include\sfh\utf8.h" />
+    <ClInclude Include="..\runtime\include\sfh\manager_settings.h" />
+    <ClInclude Include="launcher_manager_ui.h" />
+    <ClInclude Include="launcher_manager_resource_ids.h" />
+    <ClInclude Include="manager_glyphs.h" />
+    <ClInclude Include="manager_locale_updater.h" />
+    <ClInclude Include="manager_font_builder.h" />
+    <ClInclude Include="manager_font_builder_ui.h" />
+    <ClInclude Include="manager_ui_layout.h" />
+    <ClInclude Include="manager_obb_assets.h" />
+    <ClInclude Include="manager_overlay_ops.h" />
+    <ClInclude Include="manager_pack_import.h" />
+    <ClInclude Include="manager_page_curl.h" />
+    <ClInclude Include="..\runtime\include\sfh\native_archive_io.h" />
+    <ClInclude Include="..\runtime\include\sfh\native_json.h" />
+    <ClInclude Include="..\runtime\include\sfh\vector_font_binding.h" />
+    <ClInclude Include="..\runtime\include\sfh\win32_handle.h" />
+    <ClInclude Include="..\runtime\include\sfh\obb_archive.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\runtime\src\native_archive_io.cpp" />
+    <ClCompile Include="..\runtime\src\native_json.cpp" />
+    <ClCompile Include="..\runtime\src\obb_archive.cpp" />
+    <ClCompile Include="settings_main.cpp" />
+    <ClCompile Include="manager_ui_resources.cpp" />
+    <ClCompile Include="manager_ui_pages.cpp" />
+    <ClCompile Include="manager_ui_curl.cpp" />
+    <ClCompile Include="manager_ui_input.cpp" />
+    <ClCompile Include="manager_ui_window.cpp" />
+    <ClCompile Include="manager_glyphs.cpp" />
+    <ClCompile Include="manager_locale_updater.cpp" />
+    <ClCompile Include="manager_font_builder.cpp" />
+    <ClCompile Include="manager_font_builder_ui.cpp" />
+    <ClCompile Include="manager_obb_assets.cpp" />
+    <ClCompile Include="manager_overlay_ops.cpp" />
+    <ClCompile Include="manager_pack_import.cpp" />
+    <ClCompile Include="manager_settings.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="launcher_manager_resources.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

@@ -3,15 +3,10 @@ import struct
 import tempfile
 import unittest
 from pathlib import Path
-from types import SimpleNamespace
 
-from packages.packager.build_graph import _configure_localization_tasks, _native_ui_dictionary
-from packages.packager.core import TranslationRow
-from packages.packager.incremental_tasks import ContentAddressedCache
-from packages.packager.release_inputs import TEMPLATE_DIRECTORY, _snapshot
-from packages.packager.validate_release_localization import validate_release_localization
-from packages.packager.ui_strings import compile_ui_strings
-from packages.template_lab.ui_strings_extract import extract_ui_strings
+from compiler.packager.locale_compiler import _tsv
+from compiler.packager.ui_strings import compile_ui_strings
+from compiler.template_lab.ui_strings_extract import extract_ui_strings
 
 
 def _pe_with_constant_strings(extra_strings=()):
@@ -82,7 +77,7 @@ class UiStringsExtractTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "section exceeds file bounds"):
                 extract_ui_strings(executable)
 
-    def test_u_polish_filters_native_noise_and_release_ignores_native_ui(self):
+    def test_extract_filters_native_noise(self):
         unwanted = (
             b"AIDefault", b"EnemyWonCombat", b"EnemyWonCombat2", b"GreaterThanOrEqualTo",
             b"LogicContextDiff", b"LogicContextDiff_1",
@@ -102,14 +97,6 @@ class UiStringsExtractTests(unittest.TestCase):
             self.assertIn("Cancel", originals)
             self.assertTrue(set(map(bytes.decode, unwanted)).isdisjoint(originals))
 
-            localization = temporary_path / "Localization"
-            (localization / "common").mkdir(parents=True)
-            (localization / "common/native_ui.json").write_text("[]", encoding="utf-8")
-            registry = temporary_path / "registry.json"
-            registry.write_text(json.dumps({"translation_paths": [], "entries": [],
-                                            "shadowed_entries": []}), encoding="utf-8")
-            validate_release_localization(localization, registry)
-
 
 class UiStringsCompileTests(unittest.TestCase):
     def test_compiles_exact_and_compatible_printf_formats(self):
@@ -124,7 +111,6 @@ class UiStringsCompileTests(unittest.TestCase):
         dictionary, rejected = compile_ui_strings(rows)
         self.assertEqual(rejected, [])
         self.assertEqual(dictionary, {
-            "schema": "sorcery-ui-strings/v1",
             "exact": {"Cancel": "\u53d6\u6d88", "Literal 100% complete": "100% \u5b8c\u6210"},
             "format": {row["original"]: row["translation"] for row in rows[1:-1]},
         })
@@ -150,7 +136,7 @@ class UiStringsCompileTests(unittest.TestCase):
                 self.assertEqual(dictionary["exact"], {})
                 self.assertEqual([item["key"] for item in rejected], ["ui.fmt.input"])
 
-    def test_preview_admits_drafts_but_never_overrides_with_empty_or_whitespace(self):
+    def test_release_stage_filters_empty_and_unchanged_rows(self):
         rows = [
             _row("Draft", "Translated draft", 0),
             _row("Empty", "", 3),
@@ -159,9 +145,6 @@ class UiStringsCompileTests(unittest.TestCase):
             _row("Rejected", "Translation", -1),
         ]
         self.assertEqual(compile_ui_strings(rows)[0]["exact"], {})
-        self.assertEqual(compile_ui_strings(rows, preview_templates=True)[0]["exact"], {
-            "Draft": "Translated draft",
-        })
 
     def test_spirit_names_respect_explicit_ui_entries_and_release_stage(self):
         rows = [_row("Fox", "赤狐"), _row("BAT", "夜蝠")]
@@ -177,55 +160,26 @@ class UiStringsCompileTests(unittest.TestCase):
             _row("Bad\0Source", "原文", 3, "Source_name"),
             _row("Bad target", "译\0文", 3, "Target_name"),
         ]
-        dictionary, rejected = compile_ui_strings(rows, spirit_rows=spirits, preview_templates=True)
+        dictionary, rejected = compile_ui_strings(rows, spirit_rows=spirits)
         self.assertEqual(rejected, [])
         self.assertEqual(dictionary["exact"], {
             "Fox": "赤狐", "FOX": "狐", "Bat": "蝙蝠", "BAT": "夜蝠",
         })
 
-    def test_release_ui_dictionary_includes_all_spirit_names_and_updates_cached_charset(self):
-        relative = Path("utf8") / TEMPLATE_DIRECTORY / "common"
-        source = Path(__file__).resolve().parents[1] / relative / "spirits.csv.json"
+    def test_ui_dictionary_includes_all_spirit_names(self):
+        relative = Path("utf8") / "模版句" / "common"
+        common = Path(__file__).resolve().parents[1] / relative
+        source = common / "spirits.csv.json"
         spirits = json.loads(source.read_bytes())
         names = [row for row in spirits if row["key"].endswith("_name")]
         self.assertEqual(len(names), 64)
 
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            common = root / relative
-            common.mkdir(parents=True)
-            (common / "native_ui.json").write_text(json.dumps(
-                [_row(f"Label {index}", "界面") for index in range(273)]
-                + [_row("DAY %d", "第 %d 天")]
-            ), encoding="utf-8")
-            cache = ContentAddressedCache(root / "cache", "v1")
-            snapshot = _snapshot([TranslationRow("story.json", "welcome", "Welcome", "欢迎", 1)])
-            localization = SimpleNamespace(paratranz_root="utf8")
-
-            def run_tasks():
-                dictionary = _native_ui_dictionary(root, localization, False)
-                graph, _, _ = _configure_localization_tasks(
-                    root, SimpleNamespace(), {}, snapshot, SimpleNamespace(digest="source"),
-                    {"documents": []}, b"{}", snapshot, None, cache,
-                    no_cache=False, ui_dictionary=dictionary,
-                )
-                return graph.run("translation-export"), graph.run("localization-charset")
-
-            original_export, original_charset = run_tasks()
-            (common / "spirits.csv.json").write_bytes(source.read_bytes())
-            export, charset = run_tasks()
-            self.assertNotEqual(export.key, original_export.key)
-            self.assertNotEqual(charset.key, original_charset.key)
-            self.assertFalse(export.hit)
-            self.assertFalse(charset.hit)
-            cached_export, cached_charset = run_tasks()
-            self.assertTrue(cached_export.hit)
-            self.assertTrue(cached_charset.hit)
-
-            dictionary = json.loads((export.path / "ui-strings.json").read_bytes())
-            self.assertEqual(len(dictionary["exact"]) + len(dictionary["format"]), 402)
-            character_set = set((charset.path / "characters.txt").read_text(encoding="utf-8"))
-            for row in names:
-                self.assertEqual(dictionary["exact"][row["original"]], row["translation"])
-                self.assertEqual(dictionary["exact"][row["original"].upper()], row["translation"])
-                self.assertLessEqual(set(row["translation"]), character_set)
+        rows = json.loads((common / "native_ui.json").read_bytes())
+        dictionary, rejected = compile_ui_strings(rows, spirit_rows=spirits)
+        self.assertEqual(rejected, [])
+        tsv = _tsv(rows, spirits).decode().splitlines()
+        self.assertEqual(len(tsv), 403)
+        self.assertEqual(len(dictionary["exact"]) + len(dictionary["format"]), len(tsv))
+        for row in names:
+            self.assertEqual(dictionary["exact"][row["original"]], row["translation"])
+            self.assertEqual(dictionary["exact"][row["original"].upper()], row["translation"])

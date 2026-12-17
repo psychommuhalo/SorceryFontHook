@@ -1,9 +1,6 @@
-#include "sfh/bootstrap.h"
 #include "sfh/config.h"
 #include "sfh/external_resource_store.h"
-#include "sfh/install_state_reader.h"
-#include "sfh/runtime_layouts.h"
-#include "../../src/pak_route_hook.h"
+#include "../../runtime/src/pak_route_hook.h"
 #include "test_framework.h"
 
 #include <Windows.h>
@@ -19,10 +16,7 @@
 namespace sfh::detail {
 bool running_under_wine() noexcept;
 std::unique_ptr<LocaleState> make_overlay_locale_state(
-    const Config& config, bool packed_locale, bool original_profile, Logger* logger);
-bool dynamic_sentence_bootstrap_enabled(bool configured, bool packed_locale,
-                                         const std::filesystem::path& backup_root,
-                                         const installer::StateResult& state) noexcept;
+    const Config& config, bool packed_locale, Logger* logger);
 }
 
 namespace {
@@ -177,37 +171,21 @@ void run_proxy_child(bool with_hook, bool missing_private_api = false) {
 }
 
 namespace {
-constexpr std::string_view packed_ui =
-    R"({"schema":"sorcery-ui-strings/v1","exact":{"Cancel":"取消"},"format":{}})";
+constexpr std::string_view packed_ui_name = "ui-strings.tsv";
+constexpr std::string_view packed_ui = "exact\tCancel\t取消\n";
 
-std::string empty_layout_pack() {
-    std::string rlb(38, 0);
-    rlb.replace(0, 5, "RLB01");
-    rlb[16] = 1;
-    rlb[24] = 64;
-    rlb[35] = 64;
-    rlb += std::string(64, '3');
-    constexpr auto align16 = [](size_t value) { return (value + 15) & ~size_t{15}; };
-    constexpr auto start = align16(64 + 19 + 15);
-    const auto ui_start = align16(start + rlb.size());
+std::string ui_pack() {
+    constexpr auto start = (40 + packed_ui_name.size() + 15) & ~std::size_t{15};
     std::string pack(start, 0);
     pack.replace(0, 8, "SFHPAK01");
-    pack[8] = 2;
+    pack[8] = 1;
     pack[12] = static_cast<char>(start);
-    pack[16] = 64;
-    pack[20] = 19;
+    pack[16] = 40;
+    pack[20] = static_cast<char>(packed_ui_name.size());
     pack[24] = static_cast<char>(start);
-    pack[28] = static_cast<char>(rlb.size());
-    pack[32] = static_cast<char>(rlb.size());
-    pack[40] = 83;
-    pack[44] = 15;
-    pack[48] = static_cast<char>(ui_start);
-    pack[52] = static_cast<char>(packed_ui.size());
-    pack[56] = static_cast<char>(packed_ui.size());
-    pack.replace(64, 19, "runtime-layouts.rlb");
-    pack.replace(83, 15, "ui-strings.json");
-    pack += rlb;
-    pack.resize(ui_start, 0);
+    pack[28] = static_cast<char>(packed_ui.size());
+    pack[32] = static_cast<char>(packed_ui.size());
+    pack.replace(40, packed_ui_name.size(), packed_ui_name);
     pack += packed_ui;
     return pack;
 }
@@ -215,7 +193,6 @@ std::string empty_layout_pack() {
 constexpr std::string_view standalone_ini = R"([general]
 font_root=mods/fonts
 max_resource_bytes=67108864
-dynamic_sentence_layout=on
 [fonts]
 Baskerville=zh_Baskerville
 [language]
@@ -247,54 +224,26 @@ SFH_TEST(version_proxy_child_probe) {
         L"SorceryFontHook/SorceryFontHook.dll").c_str()));
 }
 
-SFH_TEST(version_proxy_standalone_pack_loads_layouts_without_install_state) {
+SFH_TEST(version_proxy_standalone_pack_loads_ui_and_selects_language) {
     ProxyTempDirectory temp;
     const auto root = temp.path() / L"SorceryFontHook";
-    const auto backup = temp.path() / L"backup";
-    const auto hook = root / L"SorceryFontHook.dll";
     const auto pak = root / L"localization/locale.sfhpak";
-    write_file(hook, "readable-hook");
-    write_file(pak, empty_layout_pack());
+    write_file(pak, ui_pack());
     const auto defaults = root / L"defaults/mods/SorceryFontHook.ini";
     write_file(defaults, std::string(standalone_ini) + "zh-CN");
     auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config && loaded.config->dynamic_sentence_layout_enabled());
-    auto locale = sfh::detail::make_overlay_locale_state(*loaded.config, true, false, nullptr);
+    SFH_REQUIRE(loaded.config);
+    auto locale = sfh::detail::make_overlay_locale_state(*loaded.config, true, nullptr);
     SFH_REQUIRE(locale && locale->mode() == sfh::LocaleMode::zh);
-    const auto original_locale = sfh::detail::make_overlay_locale_state(*loaded.config, true, true, nullptr);
-    SFH_REQUIRE(original_locale && original_locale->mode() == sfh::LocaleMode::en);
-    const auto state = sfh::state_reader::read_install_state(backup);
-    SFH_REQUIRE(!state.ok);
-    const auto enabled = [&](bool packed) {
-        return sfh::detail::dynamic_sentence_bootstrap_enabled(
-            loaded.config->dynamic_sentence_layout_enabled(), packed, backup, state);
-    };
-    SFH_REQUIRE(enabled(true) && !enabled(false));
-    const auto layouts = sfh::detail::load_dynamic_sentence_generation(temp.path(), hook);
-    SFH_REQUIRE(layouts && layouts->registry_sha256() == std::string(64, '3'));
     const auto overlay = sfh::open_locale_pak(pak);
-    const auto ui = sfh::read_locale_pak_metadata(overlay, "ui-strings.json");
+    const auto ui = sfh::read_locale_pak_metadata(overlay, packed_ui_name);
     SFH_REQUIRE(ui.owner && ui.bytes.size() == packed_ui.size());
     SFH_REQUIRE(std::memcmp(ui.bytes.data(), packed_ui.data(), packed_ui.size()) == 0);
     write_file(root / L"mods/SorceryFontHook.ini", std::string(standalone_ini) + "original");
     loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config && !enabled(true));
-    locale = sfh::detail::make_overlay_locale_state(*loaded.config, true, false, nullptr);
+    SFH_REQUIRE(loaded.config);
+    locale = sfh::detail::make_overlay_locale_state(*loaded.config, true, nullptr);
     SFH_REQUIRE(locale && locale->mode() == sfh::LocaleMode::en);
-    write_file(root / L"mods/SorceryFontHook.ini", std::string(standalone_ini) + "zh-CN");
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config && enabled(true));
-    write_file(backup / L"install.state", "incomplete-state");
-    SFH_REQUIRE(!enabled(true));
-    sfh::installer::StateResult original;
-    original.ok = true;
-    original.state.schema_version = 3;
-    original.state.phase = "committed";
-    original.state.active_profile = "original";
-    SFH_REQUIRE(!sfh::detail::dynamic_sentence_bootstrap_enabled(true, true, backup, original));
-    original.state.active_profile = "zh-CN";
-    SFH_REQUIRE(sfh::detail::dynamic_sentence_bootstrap_enabled(true, true, backup, original));
-    SFH_REQUIRE(std::filesystem::remove(backup / L"install.state"));
 
     constexpr std::string_view chinese_json = R"({"text":"独立中文资源"})";
     write_file(root / L"localization/zh/s1/FightScenes/probe.json", chinese_json);
@@ -305,10 +254,9 @@ locale_initial=zh
 )");
         write_file(root / L"mods/SorceryFontHook.ini", ini + profile);
         loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.config && !std::filesystem::exists(backup / L"install.state"));
-        locale = sfh::detail::make_overlay_locale_state(*loaded.config, true, false, nullptr);
+        SFH_REQUIRE(loaded.config);
+        locale = sfh::detail::make_overlay_locale_state(*loaded.config, true, nullptr);
         SFH_REQUIRE(locale && (locale->mode() == sfh::LocaleMode::zh) == (profile == "zh-CN"));
-        SFH_REQUIRE(enabled(true) == (profile == "zh-CN"));
         const sfh::ExternalResourceStore store(*loaded.config);
         const auto loader = sfh::make_pak_locale_loader(store);
         const auto resource = loader.load(loader.context, "FightScenes/probe", "json", locale->mode(), "s1");
@@ -335,10 +283,8 @@ SFH_TEST(version_proxy_wine_follows_symlinked_localization_without_cycles) {
     const auto assets = temp.path() / L"mounted-assets";
     std::filesystem::create_directories(root);
     std::filesystem::create_directories(assets / L"mods/fonts");
-    std::filesystem::create_directories(assets / L"pages");
     std::filesystem::create_directories(assets / L"textures");
     std::filesystem::create_directory_symlink(assets / L"mods", root / L"mods");
-    std::filesystem::create_directory_symlink(assets / L"pages", root / L"pages");
     std::filesystem::create_directory_symlink(assets / L"textures", root / L"textures");
     std::filesystem::create_directories(root / L"localization/zh/s1");
     std::filesystem::create_directories(assets / L"nested");
@@ -347,7 +293,6 @@ SFH_TEST(version_proxy_wine_follows_symlinked_localization_without_cycles) {
     write_file(assets / L"nested/page.json", "{}");
     write_file(root / L"mods/SorceryFontHook.ini", R"([general]
 font_root=mods/fonts
-spellbook_root=pages
 ui_textures_root=textures
 locale_root=localization
 max_resource_bytes=67108864

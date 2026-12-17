@@ -38,35 +38,83 @@ jobs:
       - name: 准备本机只读输入
         working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
         run: |
-          & $env:SFH_RELEASE_PYTHON -m packages.packager.release_ci prepare
+          & $env:SFH_RELEASE_PYTHON -m pip install orjson -r requirements-font-converter.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          @'
+          import json, os, shutil, zlib
+          from pathlib import Path
+          from compiler.packager.apply import read_obb_index
+
+          inputs = Path(os.environ["SFH_RELEASE_INPUTS"]) / os.environ["GITHUB_REF_NAME"]
+          game = Path.cwd().parent
+          config = json.loads(Path("config/sources.json").read_bytes())
+          for name in ("Sorcery!.exe", "zlib1.dll", "objc2.dll", "pthreadVC2.dll"):
+              shutil.copyfile(inputs / "game" / name, game / name)
+          fights = Path("Localization/Sorcery1/FightScenes")
+          (game / fights).mkdir(parents=True)
+          for name in ("elvin_extract.csv.json", "assassin_extract.csv.json"):
+              shutil.copyfile(inputs / "game" / fights / name, game / fights / name)
+          for folder in ("font-shared", "font-profiles"):
+              for file in (inputs / folder).rglob("*"):
+                  target = Path("config") / file.relative_to(inputs)
+                  if file.is_file() and not target.exists():
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copyfile(file, target)
+          for index, folder in enumerate(config["containers"]):
+              archive = game / (folder + ".obb")
+              shutil.copyfile(inputs / "game" / archive.name, archive)
+              entries = {item.name: item for item in read_obb_index(archive)}
+              with archive.open("rb") as stream:
+                  for _, adapter, container, path in config["documents"]:
+                      if container != index:
+                          continue
+                      paths = [path]
+                      if adapter == "story":
+                          paths = [path.replace("Reference.json", ext) for ext in (".json", ".inkcontent")]
+                      for name in paths:
+                          item = entries[name]
+                          stream.seek(item.data_offset)
+                          data = stream.read(item.packed_size)
+                          target = Path("localization/source") / folder / name
+                          target.parent.mkdir(parents=True, exist_ok=True)
+                          target.write_bytes(zlib.decompress(data) if item.compressed else data)
+          '@ | & $env:SFH_RELEASE_PYTHON -
           exit $LASTEXITCODE
 
       - name: 用已安装译文核对精灵与刺客两场战斗
         working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
         env:
-          SORCERY_REVIEW_TEST_BUNDLE: packages/paratranz-review/userscript/sorcery-paratranz-review.user.js
+          SORCERY_REVIEW_TEST_BUNDLE: review-script/userscript/sorcery-paratranz-review.user.js
         run: |
-          node --test packages/paratranz-review/tests/paratranz-review-bundle-installed.test.mjs
+          node --test review-script/tests/paratranz-review-bundle.test.mjs
           exit $LASTEXITCODE
 
-      - name: 构建玩家包和译文更新包并运行完整 C++ 检查
+      - uses: microsoft/setup-msbuild@v2
+      - name: 构建并验证 Win32 发布程序
         working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
         run: |
-          & $env:SFH_RELEASE_PYTHON -m packages.packager.sorcery_build package --project-root . --ci-evidence --output-dir '.generated/release-package'
+          msbuild SorceryFontHook.sln /m /p:Configuration=Release /p:Platform=Win32
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & ./out/Win32/Release/SorceryFontHookTests.exe
           exit $LASTEXITCODE
 
-      - name: 核对版本 ZIP 并生成下载清单
-        id: delivery
+      - name: 打包通用版本和译文更新
         working-directory: ${{ env.SFH_JOB_DIR }}/SorceryFontHook
         run: |
-          & $env:SFH_RELEASE_PYTHON -m packages.packager.release_ci stage
+          & $env:SFH_RELEASE_PYTHON -m compiler.packager.sorcery_build package --output-dir .generated/release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $env:SFH_RELEASE_PYTHON -m tests.test_vector_fonts .generated/release/SorceryFontHook.zip
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $env:SFH_RELEASE_PYTHON -m compiler.packager.sorcery_build package-locale-update --output-dir .generated/update
           exit $LASTEXITCODE
 
       - name: 上传本次发布包
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: SorceryFontHook-${{ github.ref_name }}
-          path: ${{ steps.delivery.outputs.directory }}/
+          path: |
+            ${{ env.SFH_JOB_DIR }}/SorceryFontHook/.generated/release/SorceryFontHook.zip
+            ${{ env.SFH_JOB_DIR }}/SorceryFontHook/.generated/update/SorceryFontHook-LocaleUpdate.zip
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
