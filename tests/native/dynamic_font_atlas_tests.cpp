@@ -384,9 +384,11 @@ SFH_TEST(dynamic_font_atlas_parallel_scanlines_match_serial_rgba) {
 
 SFH_TEST(dynamic_font_atlas_msdf_nine_release_profiles_keep_western_layout_and_footprints) {
     constexpr std::array<std::uint32_t, 3> samples{0x6587, 0x6c38, 0x56fd};
+    const auto originals = sfh::load_original_western_fonts(sfh::test::game_directory());
+    SFH_REQUIRE(originals);
     for (const auto& profile : release_profiles) {
-        const auto original = sfh::load_original_western_font(sfh::test::game_directory(), profile.name);
-        SFH_REQUIRE(original && original->master);
+        const auto& original = (*originals)[sfh::vector_font_profile_index(profile.name)];
+        SFH_REQUIRE(original.master);
         auto options = profile_options(profile);
         const auto face = open_face(options.primary.file);
         ComPtr<IDWriteFontFace3> styled;
@@ -396,15 +398,15 @@ SFH_TEST(dynamic_font_atlas_msdf_nine_release_profiles_keep_western_layout_and_f
         face->GetMetrics(&metrics);
         for (const float scale : {0.75f, 1.0f, 1.25f}) {
             options.scale = scale;
-            const auto atlas = sfh::DynamicFontAtlas::create(options, {*original->master, original->coverage});
+            const auto atlas = sfh::DynamicFontAtlas::create(options, {*original.master, original.coverage});
             SFH_REQUIRE(atlas);
-            const auto& before = original->master->header();
+            const auto& before = original.master->header();
             const auto& after = atlas->header();
             const float expected_uv = 48.0f / (options.calibration->pixel_size * scale) * before.uv_scale;
             SFH_REQUIRE(std::abs(after.uv_scale - expected_uv) <= expected_uv * 1e-6f);
             SFH_REQUIRE(after.line_height == before.line_height && after.baseline == before.baseline);
             SFH_REQUIRE(after.units_per_em == before.units_per_em && after.padding == before.padding);
-            for (const auto& western : original->master->glyphs()) {
+            for (const auto& western : original.master->glyphs()) {
                 if (std::find(cjk_punctuation.begin(), cjk_punctuation.end(), western.codepoint) !=
                     cjk_punctuation.end()) continue;
                 const auto glyph = atlas->resolve(western.codepoint);
@@ -419,7 +421,7 @@ SFH_TEST(dynamic_font_atlas_msdf_nine_release_profiles_keep_western_layout_and_f
             const auto page = atlas->copy_page_coverage(*page_index);
             SFH_REQUIRE(page && page->size() == page_bytes);
             for (size_t i = 0; i < samples.size(); ++i) {
-                SFH_REQUIRE(!original->master->index_for(samples[i]));
+                SFH_REQUIRE(!original.master->index_for(samples[i]));
                 SFH_REQUIRE(glyphs[i].page == *page_index && glyphs[i].glyph.codepoint == samples[i]);
                 const auto index = glyph_index(*face.Get(), samples[i]);
                 const auto reference = sfh::generate_msdf(*face.Get(), index, 48.0f,
@@ -705,12 +707,15 @@ SFH_TEST(dynamic_font_atlas_directwrite_pixel_batch_matches_native_coverage) {
 }
 
 SFH_TEST(dynamic_font_atlas_shared_punctuation_uses_chinese_faces_in_mixed_runs) {
-    const auto original = sfh::load_original_western_font(sfh::test::game_directory(), "Baskerville");
-    SFH_REQUIRE(original && original->master);
-    const auto options = profile_options(release_profiles.front());
-    const auto base = sfh::DynamicFontAtlas::create(options, {*original->master, original->coverage});
+    const auto originals = sfh::load_original_western_fonts(sfh::test::game_directory());
+    SFH_REQUIRE(originals);
+    const auto& profile = release_profiles.front();
+    const auto& original = (*originals)[sfh::vector_font_profile_index(profile.name)];
+    SFH_REQUIRE(original.master);
+    const auto options = profile_options(profile);
+    const auto base = sfh::DynamicFontAtlas::create(options, {*original.master, original.coverage});
     SFH_REQUIRE(base);
-    const auto pixel = base->create_pixel_atlas(*original->master, 24.0f / original->master->header().units_per_em);
+    const auto pixel = base->create_pixel_atlas(*original.master, 24.0f / original.master->header().units_per_em);
     SFH_REQUIRE(pixel);
     const auto face = open_face(options.primary.file);
     for (const auto cp : cjk_punctuation) {
@@ -1146,16 +1151,18 @@ SFH_TEST(dynamic_font_atlas_reports_cold_complex_glyph_latency) {
     line[complex.size()] = extreme;
     for (size_t i = complex.size() + 1; i < line.size(); ++i) line[i] = 0x5b00 + static_cast<std::uint32_t>(i);
     std::vector<double> all_complex;
+    const auto originals = sfh::load_original_western_fonts(sfh::test::game_directory());
+    SFH_REQUIRE(originals);
     for (const auto& profile : release_profiles) {
-        const auto original = sfh::load_original_western_font(sfh::test::game_directory(), profile.name);
-        SFH_REQUIRE(original && original->master);
+        const auto& original = (*originals)[sfh::vector_font_profile_index(profile.name)];
+        SFH_REQUIRE(original.master);
         auto options = profile_options(profile);
         std::vector<double> elapsed;
         std::vector<double> extremes;
         std::vector<double> batches;
         std::vector<double> prewarm;
         for (int sample = 0; sample < 3; ++sample) {
-            const auto atlas = sfh::DynamicFontAtlas::create(options, {*original->master, original->coverage});
+            const auto atlas = sfh::DynamicFontAtlas::create(options, {*original.master, original.coverage});
             SFH_REQUIRE(atlas);
             for (const auto cp : complex) {
                 const auto start = std::chrono::steady_clock::now();
@@ -1171,7 +1178,7 @@ SFH_TEST(dynamic_font_atlas_reports_cold_complex_glyph_latency) {
             extremes.push_back(std::chrono::duration<double, std::milli>(end - start).count());
 
             const auto cold_start = std::chrono::steady_clock::now();
-            const auto cold = sfh::DynamicFontAtlas::create(options, {*original->master, original->coverage});
+            const auto cold = sfh::DynamicFontAtlas::create(options, {*original.master, original.coverage});
             SFH_REQUIRE(cold);
             std::array<sfh::DynamicAtlasGlyph, line.size()> glyphs{};
             const auto warm_start = std::chrono::steady_clock::now();

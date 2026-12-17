@@ -1,3 +1,4 @@
+#include "sfh/dynamic_font_atlas.h"
 #include "sfh/font_proxy.h"
 #include <chrono>
 #include <cstdio>
@@ -45,7 +46,7 @@ ObjcMethod method_at(uintptr_t value) {
     return reinterpret_cast<ObjcMethod>(value);
 }
 
-constexpr std::array<const char*, 11> method_names{
+constexpr std::array<const char*, 9> method_names{
     "header",
     "texture",
     "dataForGlyph:",
@@ -55,8 +56,6 @@ constexpr std::array<const char*, 11> method_names{
     "isWordBreak:",
     "isLineBreak:",
     "dealloc",
-    "retain",
-    "release",
 };
 
 constexpr std::array<const char*, 9> method_encodings{
@@ -109,35 +108,11 @@ const char* fake_method_get_type_encoding(ObjcMethod method) {
         : nullptr;
 }
 
-int retain_calls{};
-int release_calls{};
-bool release_observed_absent{};
-ObjcId release_probe_proxy{};
-sfh::ProxyRegistry* release_probe_registry{};
-
-ObjcId fake_retain(ObjcId self, Selector) {
-    ++retain_calls;
-    return self;
-}
-
-void fake_release(ObjcId, Selector) {
-    ++release_calls;
-    if (release_probe_registry && release_probe_proxy) {
-        release_observed_absent = !release_probe_registry->find(release_probe_proxy);
-    }
-}
-
 int super_dealloc_calls{};
 ObjcClass observed_super_class{};
 
 void fake_super_dealloc(ObjcId, Selector) {
     ++super_dealloc_calls;
-}
-
-Imp fake_objc_msg_lookup(ObjcId, Selector selector) {
-    if (selector == selector_at(10)) return as_imp(&fake_retain);
-    if (selector == selector_at(11)) return as_imp(&fake_release);
-    return nullptr;
 }
 
 Imp fake_objc_msg_lookup_super(ObjcSuper* value, Selector selector) {
@@ -183,7 +158,6 @@ sfh::RuntimeApi make_runtime_api() {
     api.sel_registerName = &fake_sel_register_name;
     api.class_getInstanceMethod = &fake_class_get_instance_method;
     api.method_getTypeEncoding = &fake_method_get_type_encoding;
-    api.objc_msg_lookup = &fake_objc_msg_lookup;
     api.objc_msg_lookup_super = &fake_objc_msg_lookup_super;
     api.objc_allocateClassPair = &fake_allocate_class_pair;
     api.class_addMethod = &fake_class_add_method;
@@ -222,6 +196,7 @@ std::shared_ptr<const sfh::MasterFont> make_master(
     header.kerning_count = static_cast<uint16_t>(kernings.size());
     header.units_per_em = 1000;
     header.atlas_size = 1;
+    header.uv_scale = 1.0f;
 
     std::vector<std::byte> bytes(sizeof(header) + size_t(header.glyph_count) * sizeof(sfh::DiskGlyph)
                                  + kernings.size() * sizeof(sfh::DiskKerning));
@@ -250,6 +225,17 @@ std::shared_ptr<const sfh::MasterFont> make_master(
     auto parsed = sfh::parse_font(bytes, {1, 1});
     SFH_REQUIRE(parsed.ok());
     return std::shared_ptr<const sfh::MasterFont>{std::move(parsed.font)};
+}
+
+std::shared_ptr<sfh::DynamicFontAtlas> make_atlas(const sfh::MasterFont& master) {
+    sfh::DynamicFontAtlasOptions options;
+    options.primary.file = std::filesystem::path(__FILEW__).parent_path().parent_path()
+        / L"config/font-shared/ChillDuanHeiSongPro_Regular.otf";
+    options.calibration = sfh::DynamicFontCalibration{48.0f, 0.0f};
+    constexpr std::array<uint8_t, 1> coverage{};
+    auto atlas = sfh::DynamicFontAtlas::create(options, {master, coverage});
+    SFH_REQUIRE(atlas);
+    return atlas;
 }
 
 sfh::RunPlan make_plan(const sfh::MasterFont& master,
@@ -376,39 +362,25 @@ SFH_TEST(proxy_registration_validates_encodings_and_rolls_back_before_success) {
     }
 }
 
-SFH_TEST(proxy_sidecar_retains_texture_once_and_releases_after_erase_unlocks) {
+SFH_TEST(proxy_page_sidecar_exposes_header_and_missing_glyph) {
     ensure_registered();
     auto& registry = *fixture().registry;
     const auto proxy = proxy_at(100);
-    const auto texture = proxy_at(101);
     const auto master = make_master({0x4E39u});
-    retain_calls = 0;
-    release_calls = 0;
-    release_observed_absent = false;
-    release_probe_proxy = proxy;
-    release_probe_registry = &registry;
+    const auto atlas = make_atlas(*master);
 
-    SFH_REQUIRE(registry.attach(proxy, master, texture));
-    SFH_REQUIRE(retain_calls == 1);
-    auto state = registry.find(proxy);
+    SFH_REQUIRE(registry.attach_page(proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
+    const auto state = registry.find(proxy);
     SFH_REQUIRE(state != nullptr);
     SFH_REQUIRE(state->master == master);
     SFH_REQUIRE(state->header.glyph_count == master->header().glyph_count);
     SFH_REQUIRE(state->missing_glyph.codepoint == uint32_t('?'));
-    SFH_REQUIRE(state->texture == texture);
     SFH_REQUIRE(sfh::proxy_header(proxy, nullptr) == &state->header);
-    SFH_REQUIRE(sfh::proxy_texture(proxy, nullptr) == texture);
     SFH_REQUIRE(sfh::proxy_char_for_glyph(proxy, nullptr, 9) == uint32_t('?'));
     SFH_REQUIRE(sfh::proxy_glyph_for_char(proxy, nullptr, 0x4E39u) == 0);
 
     registry.erase(proxy);
     SFH_REQUIRE(!registry.find(proxy));
-    SFH_REQUIRE(release_calls == 0);
-    state.reset();
-    SFH_REQUIRE(release_calls == 1);
-    SFH_REQUIRE(release_observed_absent);
-    release_probe_registry = nullptr;
-    release_probe_proxy = nullptr;
 }
 
 SFH_TEST(proxy_streams_by_position_not_token_value) {
@@ -420,7 +392,8 @@ SFH_TEST(proxy_streams_by_position_not_token_value) {
     pair.right = 0x4E3Au;
     pair.amount = -77;
     const auto master = make_master({0x4E39u, 0x4E3Au, 0x4E3Bu}, {pair});
-    SFH_REQUIRE(registry.attach(proxy, master, nullptr));
+    const auto atlas = make_atlas(*master);
+    SFH_REQUIRE(registry.attach_page(proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
     const auto plan = make_plan(*master, {0x4E39u, 0x4E3Au, 0x4E3Bu}, {1, 1, 1});
 
     sfh::ConstructionScope scope(proxy, plan);
@@ -443,14 +416,15 @@ SFH_TEST(proxy_run_plan_and_glyph_timing) {
     auto& registry = *fixture().registry;
     const auto proxy = proxy_at(201);
     const auto master = make_master({0x4E39u, 0x4E3Au, 0x4E3Bu});
-    SFH_REQUIRE(registry.attach(proxy, master, nullptr));
+    const auto atlas = make_atlas(*master);
+    SFH_REQUIRE(registry.attach_page(proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
     const std::u16string_view text = u"\u4e39\u4e3a\u4e3b\u4e39\u4e3a\u4e3b";
     constexpr unsigned iterations = 100'000;
     unsigned completed = 0;
     sfh::RunPlan plan;
     const auto start = std::chrono::steady_clock::now();
     for (unsigned i = 0; i < iterations; ++i) {
-        if (sfh::build_run_plan_into(*master, std::span<const char16_t>{text}, plan) !=
+        if (sfh::plan_text(*master, std::span<const char16_t>{text}, plan, sfh::KinsokuMode::strict, true) !=
             sfh::PlanError::none) break;
         sfh::ConstructionScope scope(proxy, plan);
         for (std::size_t index = 0; index < plan.positions.size(); ++index) {
@@ -472,8 +446,9 @@ SFH_TEST(proxy_rejects_nested_context_and_detects_mismatch) {
     const auto proxy = proxy_at(300);
     const auto other = proxy_at(301);
     const auto master = make_master({0x4E39u, 0x4E3Au});
-    SFH_REQUIRE(registry.attach(proxy, master, nullptr));
-    SFH_REQUIRE(registry.attach(other, master, nullptr));
+    const auto atlas = make_atlas(*master);
+    SFH_REQUIRE(registry.attach_page(proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
+    SFH_REQUIRE(registry.attach_page(other, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
     const auto plan = make_plan(*master, {0x4E39u, 0x4E3Au}, {1, 1});
 
     sfh::ConstructionScope outer(proxy, plan);
@@ -493,7 +468,8 @@ SFH_TEST(proxy_direct_nested_same_proxy_shadows_and_restores_outer_context) {
     auto& registry = *fixture().registry;
     const auto proxy = proxy_at(320);
     const auto master = make_master({0x4E39u, 0x4E3Au});
-    SFH_REQUIRE(registry.attach(proxy, master, nullptr));
+    const auto atlas = make_atlas(*master);
+    SFH_REQUIRE(registry.attach_page(proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
     const auto plan = make_plan(*master, {0x4E39u, 0x4E3Au}, {1, 1});
 
     sfh::ConstructionScope outer(proxy, plan);
@@ -519,8 +495,9 @@ SFH_TEST(proxy_direct_nested_other_proxy_does_not_fail_outer_context) {
     const auto outer_proxy = proxy_at(330);
     const auto nested_proxy = proxy_at(331);
     const auto master = make_master({0x4E39u});
-    SFH_REQUIRE(registry.attach(outer_proxy, master, nullptr));
-    SFH_REQUIRE(registry.attach(nested_proxy, master, nullptr));
+    const auto atlas = make_atlas(*master);
+    SFH_REQUIRE(registry.attach_page(outer_proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
+    SFH_REQUIRE(registry.attach_page(nested_proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
     const auto plan = make_plan(*master, {0x4E39u}, {1});
 
     sfh::ConstructionScope outer(outer_proxy, plan);
@@ -541,7 +518,8 @@ SFH_TEST(proxy_outer_first_finish_unlinks_finished_context_from_nested_scope) {
     auto& registry = *fixture().registry;
     const auto proxy = proxy_at(340);
     const auto master = make_master({0x4E39u});
-    SFH_REQUIRE(registry.attach(proxy, master, nullptr));
+    const auto atlas = make_atlas(*master);
+    SFH_REQUIRE(registry.attach_page(proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
     const auto plan = make_plan(*master, {0x4E39u}, {1});
 
     sfh::ConstructionScope outer(proxy, plan);
@@ -560,7 +538,8 @@ SFH_TEST(proxy_middle_first_finish_skips_finished_frame_and_restores_outer_scope
     auto& registry = *fixture().registry;
     const auto proxy = proxy_at(350);
     const auto master = make_master({0x4E39u});
-    SFH_REQUIRE(registry.attach(proxy, master, nullptr));
+    const auto atlas = make_atlas(*master);
+    SFH_REQUIRE(registry.attach_page(proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
     const auto plan = make_plan(*master, {0x4E39u}, {1});
 
     sfh::ConstructionScope outer(proxy, plan);
@@ -579,7 +558,8 @@ SFH_TEST(proxy_move_updates_nested_link_before_non_lifo_finish) {
     auto& registry = *fixture().registry;
     const auto proxy = proxy_at(360);
     const auto master = make_master({0x4E39u});
-    SFH_REQUIRE(registry.attach(proxy, master, nullptr));
+    const auto atlas = make_atlas(*master);
+    SFH_REQUIRE(registry.attach_page(proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
     const auto plan = make_plan(*master, {0x4E39u}, {1});
 
     sfh::ConstructionScope outer(proxy, plan);
@@ -600,7 +580,8 @@ SFH_TEST(proxy_all_non_lifo_finishes_leave_try_enter_available) {
     auto& registry = *fixture().registry;
     const auto proxy = proxy_at(370);
     const auto master = make_master({0x4E39u});
-    SFH_REQUIRE(registry.attach(proxy, master, nullptr));
+    const auto atlas = make_atlas(*master);
+    SFH_REQUIRE(registry.attach_page(proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
     const auto plan = make_plan(*master, {0x4E39u}, {1});
 
     sfh::ConstructionScope outer(proxy, plan);
@@ -632,7 +613,8 @@ SFH_TEST(proxy_outside_context_returns_sidecar_missing_glyph) {
     auto& registry = *fixture().registry;
     const auto proxy = proxy_at(400);
     const auto master = make_master({0x4E39u});
-    SFH_REQUIRE(registry.attach(proxy, master, nullptr));
+    const auto atlas = make_atlas(*master);
+    SFH_REQUIRE(registry.attach_page(proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
 
     const auto* glyph = sfh::proxy_data_for_glyph(proxy, nullptr, 1);
     SFH_REQUIRE(glyph && glyph->codepoint == uint32_t('?'));
@@ -645,7 +627,8 @@ SFH_TEST(proxy_dealloc_erases_sidecar_then_calls_current_superclass) {
     auto& registry = *fixture().registry;
     const auto proxy = proxy_at(500);
     const auto master = make_master({0x4E39u});
-    SFH_REQUIRE(registry.attach(proxy, master, nullptr));
+    const auto atlas = make_atlas(*master);
+    SFH_REQUIRE(registry.attach_page(proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
     super_dealloc_calls = 0;
     observed_super_class = nullptr;
 
@@ -667,6 +650,7 @@ SFH_TEST(proxy_streams_four_threads_without_cross_thread_codepoints) {
         all_codepoints.push_back(0x4E00u + static_cast<uint32_t>(index));
     }
     const auto master = make_master(all_codepoints);
+    const auto atlas = make_atlas(*master);
     std::array<sfh::RunPlan, thread_count> plans;
     std::array<ObjcId, thread_count> proxies{};
     std::array<sfh::ConstructionReport, thread_count> reports{};
@@ -675,7 +659,8 @@ SFH_TEST(proxy_streams_four_threads_without_cross_thread_codepoints) {
         std::vector<uint32_t> codepoints(begin, begin + positions_per_thread);
         plans[thread] = make_plan(*master, codepoints, std::vector<uint8_t>(positions_per_thread, 1));
         proxies[thread] = proxy_at(600 + thread);
-        SFH_REQUIRE(registry.attach(proxies[thread], master, nullptr));
+        SFH_REQUIRE(registry.attach_page(proxies[thread], master, atlas->header(),
+                                        *master->missing_glyph(), atlas, 0, {}));
     }
 
     std::atomic<bool> crossed{false};
@@ -701,27 +686,18 @@ SFH_TEST(proxy_streams_four_threads_without_cross_thread_codepoints) {
     }
 }
 
-SFH_TEST(proxy_duplicate_attach_balances_each_texture_retain) {
+SFH_TEST(proxy_duplicate_attach_page_preserves_sidecar) {
     ensure_registered();
     auto& registry = *fixture().registry;
     const auto proxy = proxy_at(900);
-    const auto first_texture = proxy_at(901);
-    const auto second_texture = proxy_at(902);
     const auto master = make_master({0x4E39u});
-    retain_calls = 0;
-    release_calls = 0;
-    release_probe_registry = nullptr;
-    release_probe_proxy = nullptr;
+    const auto atlas = make_atlas(*master);
 
-    SFH_REQUIRE(registry.attach(proxy, master, first_texture));
-    SFH_REQUIRE(!registry.attach(proxy, master, second_texture));
-    SFH_REQUIRE(retain_calls == 2);
-    SFH_REQUIRE(release_calls == 1);
-    auto state = registry.find(proxy);
-    SFH_REQUIRE(state && state->texture == first_texture);
+    SFH_REQUIRE(registry.attach_page(proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
+    const auto state = registry.find(proxy);
+    SFH_REQUIRE(!registry.attach_page(proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
+    SFH_REQUIRE(state && registry.find(proxy) == state);
     registry.erase(proxy);
-    state.reset();
-    SFH_REQUIRE(release_calls == 2);
 }
 
 SFH_TEST(proxy_callbacks_and_super_dealloc_survive_registry_facade_destruction) {
@@ -729,7 +705,8 @@ SFH_TEST(proxy_callbacks_and_super_dealloc_survive_registry_facade_destruction) 
     auto& value = fixture();
     const auto proxy = proxy_at(950);
     const auto master = make_master({0x4E39u});
-    SFH_REQUIRE(value.registry->attach(proxy, master, nullptr));
+    const auto atlas = make_atlas(*master);
+    SFH_REQUIRE(value.registry->attach_page(proxy, master, atlas->header(), *master->missing_glyph(), atlas, 0, {}));
     super_dealloc_calls = 0;
     observed_super_class = nullptr;
 

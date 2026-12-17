@@ -1,8 +1,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include "sfh/manager_settings.h"
-#include "sfh/launcher_policy.h"
-#include "sfh/install_transaction.h"
 #include "test_framework.h"
+
+#include <windows.h>
 
 #include <filesystem>
 #include <fstream>
@@ -43,7 +43,7 @@ std::string contents(const fs::path& path) {
 const std::string original = "[language]\r\nshow_selector=on\r\n; 默认按钮\r\nselector_default=original\r\nprofile=original";
 }
 
-SFH_TEST(manager_settings_package_then_installer_then_player) {
+SFH_TEST(manager_settings_package_then_player) {
     SettingsGame game;
     const auto release = fs::path(__FILEW__).parent_path().parent_path() / L"config/SorceryFontHook.release.ini";
     const auto defaults = contents(release);
@@ -53,17 +53,11 @@ SFH_TEST(manager_settings_package_then_installer_then_player) {
                 game.settings.language == L"zh-CN");
     SFH_REQUIRE(game.settings.kinsoku_mode == L"strict" && game.settings.typography_mode == L"standard" &&
                 game.settings.cjk_latin_spacing);
-    SFH_REQUIRE(!game.save() && !game.error.empty() && !fs::exists(game.player.parent_path()));
-    SFH_REQUIRE(contents(game.packaged) == defaults);
-
     put(game.legacy, original);
     SFH_REQUIRE(game.load() && game.settings.language == L"zh-CN");
-    const auto prepared = installer::prepare_user_config_artifact({game.root.wstring(), {}, game.hook.wstring(), {}});
-    SFH_REQUIRE(prepared.ok && prepared.artifact);
-    SFH_REQUIRE(installer::commit_installation_generation(game.root.wstring(), {*prepared.artifact}).ok);
-    const auto installed = contents(game.player);
-    SFH_REQUIRE(installed == defaults && game.load() && game.settings.language == L"zh-CN");
-    SFH_REQUIRE(game.save() && contents(game.player) == installed);
+    SFH_REQUIRE(!fs::exists(game.player) && game.save() && game.error.empty());
+    SFH_REQUIRE(contents(game.player) == defaults && game.load() && game.settings.language == L"zh-CN");
+    SFH_REQUIRE(game.save() && contents(game.player) == defaults);
     game.settings = {.font_scale = 0.5f, .map_label_scale = 3.0f, .kinsoku_mode = L"loose",
         .typography_mode = L"off", .cjk_latin_spacing = false, .language = L"original"};
     SFH_REQUIRE(game.save() && game.load());
@@ -71,7 +65,7 @@ SFH_TEST(manager_settings_package_then_installer_then_player) {
                 game.settings.language == L"original");
     SFH_REQUIRE(game.settings.kinsoku_mode == L"loose" && game.settings.typography_mode == L"off" &&
                 !game.settings.cjk_latin_spacing);
-    auto expected = installed;
+    auto expected = defaults;
     for (const auto& [before, after] : std::initializer_list<std::pair<std::string, std::string>>{
         {"font_scale=1.15", "font_scale=0.5"}, {"map_label_scale=1.5", "map_label_scale=3"},
         {"kinsoku_mode=strict", "kinsoku_mode=loose"}, {"typography_mode=standard", "typography_mode=off"},
@@ -80,10 +74,10 @@ SFH_TEST(manager_settings_package_then_installer_then_player) {
     SFH_REQUIRE(contents(game.player) == expected && contents(game.packaged) == defaults && contents(game.legacy) == original);
 }
 
-SFH_TEST(manager_settings_materialize_and_save_recovers_missing_player_ini) {
+SFH_TEST(manager_settings_save_creates_missing_player_ini) {
     SettingsGame game;
     const std::string defaults = "[general]\r\nfont_scale=1.15\r\nmap_label_scale=1.5\r\n"
-        "dynamic_sentence_layout=on\r\n[language]\r\nprofile=zh-CN\r\nselector_default=zh-CN\r\n"
+        "[language]\r\nprofile=zh-CN\r\nselector_default=zh-CN\r\n"
         "[punctuation]\r\nenabled=on\r\n";
     put(game.packaged, defaults);
     put(game.legacy, original);
@@ -96,14 +90,12 @@ SFH_TEST(manager_settings_materialize_and_save_recovers_missing_player_ini) {
         .language = L"zh-CN",
         .show_selector = false,
         .punctuation_cleanup = false,
-        .dynamic_sentence_layout = false,
         .update_mirror_url = L"https://mirror.example/译文/locale-update.json",
         .body_italic_style = L"bold_italic",
     };
 
-    SFH_REQUIRE(!save_manager_settings(game.root.wstring(), requested, game.error));
     SFH_REQUIRE(!fs::exists(game.player));
-    SFH_REQUIRE(materialize_and_save_manager_settings(game.root.wstring(), requested, game.error));
+    SFH_REQUIRE(save_manager_settings(game.root.wstring(), requested, game.error));
     SFH_REQUIRE(game.error.empty() && game.load());
     SFH_REQUIRE(game.settings.font_scale == requested.font_scale);
     SFH_REQUIRE(game.settings.map_label_scale == requested.map_label_scale);
@@ -113,7 +105,6 @@ SFH_TEST(manager_settings_materialize_and_save_recovers_missing_player_ini) {
     SFH_REQUIRE(game.settings.language == requested.language);
     SFH_REQUIRE(game.settings.show_selector == requested.show_selector);
     SFH_REQUIRE(game.settings.punctuation_cleanup == requested.punctuation_cleanup);
-    SFH_REQUIRE(game.settings.dynamic_sentence_layout == requested.dynamic_sentence_layout);
     SFH_REQUIRE(game.settings.update_mirror_url == requested.update_mirror_url);
     SFH_REQUIRE(game.settings.body_italic_style == requested.body_italic_style);
     const auto saved = contents(game.player);
@@ -121,13 +112,13 @@ SFH_TEST(manager_settings_materialize_and_save_recovers_missing_player_ini) {
     SFH_REQUIRE(saved.find("selector_default=zh-CN") != saved.npos);
     SFH_REQUIRE(saved.find("[punctuation]\r\nenabled=off") != saved.npos);
     SFH_REQUIRE(contents(game.packaged) == defaults && contents(game.legacy) == original);
-    SFH_REQUIRE(materialize_and_save_manager_settings(game.root.wstring(), requested, game.error));
+    SFH_REQUIRE(save_manager_settings(game.root.wstring(), requested, game.error));
     SFH_REQUIRE(contents(game.player) == saved);
 }
 
-SFH_TEST(manager_settings_materialize_and_save_normalizes_game_root) {
+SFH_TEST(manager_settings_save_requires_normalized_game_root) {
     SettingsGame game;
-    SFH_REQUIRE(!materialize_and_save_manager_settings(game.root.wstring(), game.settings, game.error));
+    SFH_REQUIRE(!game.save());
     SFH_REQUIRE(!game.error.empty() && !fs::exists(game.player));
     put(game.packaged, "[general]\nfont_scale=1.15\n");
 
@@ -141,19 +132,20 @@ SFH_TEST(manager_settings_materialize_and_save_normalizes_game_root) {
     fs::current_path(game.root.parent_path());
     game.settings.font_scale = 1.25f;
     const auto relative = fs::path(L".") / game.root.filename();
-    SFH_REQUIRE(materialize_and_save_manager_settings(relative.wstring(), game.settings, game.error));
-    SFH_REQUIRE(game.load() && game.settings.font_scale == 1.25f);
-
-    game.settings.font_scale = 1.5f;
+    SFH_REQUIRE(!save_manager_settings(relative.wstring(), game.settings, game.error));
     const auto dotted = game.root / L".";
-    SFH_REQUIRE(materialize_and_save_manager_settings(dotted.wstring(), game.settings, game.error));
-    SFH_REQUIRE(game.load() && game.settings.font_scale == 1.5f);
+    SFH_REQUIRE(!save_manager_settings(dotted.wstring(), game.settings, game.error));
+    SFH_REQUIRE(!fs::exists(game.player));
+    SFH_REQUIRE(game.save() && game.load() && game.settings.font_scale == 1.25f);
 }
 
 SFH_TEST(manager_settings_repair_gbk_and_invalid_owned_values) {
     SettingsGame game;
     const std::string tail = "[general]\r\n  font_scale \t=NaN  \r\nmap_label_scale=3.01\r\nfont_rendering=blur\r\n"
         "font_rendering=\r\nkinsoku_mode=unknown\r\ntypography_mode=\r\ncjk_latin_spacing=invalid\r\n"
+        "dynamic_sentence_layout=on\r\nbranch_flush_record=off\r\nspellbook_root=mods/spellbook\r\n"
+        "[diagnostics]\r\nreplace_next_range=Baskerville:4E00:2:3\r\nfont_rendering=keep\r\n"
+        "[general]\r\n  dynamic_sentence_layout \t=on\r\n"
         "[language]\r\nprofile=zh\r\nprofile=original\r\nshow_selector=on\r\nselector_default=original";
     const std::string gbk = "; \xD6\xD0\xCE\xC4\r\n" + tail;
     put(game.player, gbk);
@@ -167,8 +159,10 @@ SFH_TEST(manager_settings_repair_gbk_and_invalid_owned_values) {
     const auto saved = contents(game.player);
     SFH_REQUIRE(saved == "; 中文\r\n[general]\r\n  font_scale \t=1  \r\nmap_label_scale=1\r\n"
                          "kinsoku_mode=strict\r\ntypography_mode=standard\r\ncjk_latin_spacing=on\r\n"
+                         "[diagnostics]\r\nreplace_next_range=Baskerville:4E00:2:3\r\nfont_rendering=keep\r\n"
+                         "[general]\r\n"
                          "[language]\r\nprofile=zh-CN\r\nshow_selector=on\r\nselector_default=original");
-    SFH_REQUIRE(ParseStartupLanguageConfig(saved, true).ok && contents(game.legacy) == original);
+    SFH_REQUIRE(contents(game.legacy) == original);
 }
 
 SFH_TEST(manager_settings_preserves_and_updates_mirror_url) {
@@ -228,8 +222,6 @@ SFH_TEST(manager_settings_existing_player_file_takes_precedence_as_a_whole) {
     SettingsGame game;
     put(game.packaged, "[general]\r\nfont_scale=1.15\r\nmap_label_scale=1.5\r\n");
     put(game.player, "[general]\r\nfont_scale=0.9\r\n");
-    const auto prepared = installer::prepare_user_config_artifact({game.root.wstring(), {}, game.hook.wstring(), {}});
-    SFH_REQUIRE(prepared.ok && !prepared.artifact);
     SFH_REQUIRE(game.load() && game.settings.map_label_scale == 1.0f && game.settings.font_scale == 0.9f);
     SFH_REQUIRE(contents(game.player) == "[general]\r\nfont_scale=0.9\r\n");
 }
@@ -299,10 +291,7 @@ SFH_TEST(manager_settings_ignores_standalone_language_and_keeps_bom) {
     SFH_REQUIRE(game.save());
     const auto saved = contents(game.player);
     SFH_REQUIRE(saved.starts_with("\xEF\xBB\xBF[general]\r\nfont_scale=1.50\r\n"));
-    SFH_REQUIRE(saved.find("[fonts]\r\nfont_scale=alias\r\n# 注释\r\n[language]") != saved.npos);
-    SFH_REQUIRE(saved.find("selector_default=zh-CN") != saved.npos);
-    const auto parsed = ParseStartupLanguageConfig(saved, true);
-    SFH_REQUIRE(parsed.ok && parsed.config.profile == StartupProfileChoice::zh_cn && !parsed.config.show_selector);
+    SFH_REQUIRE(saved.find("[fonts]\r\nfont_scale=alias\r\n# 注释\r\n[language]\r\nprofile=zh-CN") != saved.npos);
     SFH_REQUIRE(contents(game.legacy) == original && contents(game.packaged) == packaged);
     SFH_REQUIRE(game.load() && game.settings.language == L"zh-CN");
 }

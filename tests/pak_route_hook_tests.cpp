@@ -1,9 +1,6 @@
-#include "../src/pak_route_hook.h"
+#include "../runtime/src/pak_route_hook.h"
 #include "sfh/ui_text_hook.h"
-#include "../tools/manager_pack_import.h"
 #include "native_test_paths.h"
-#include "sfh/install_manifest.h"
-#include "sfh/native_archive_io.h"
 #include "test_framework.h"
 
 #include <Windows.h>
@@ -492,7 +489,7 @@ bool enter_isolated_case(const wchar_t* case_name, const wchar_t* filter) {
 }
 
 SFH_TEST(pak_route_observer_rejects_invalid_contract_before_mutation) {
-    for (const auto invalid_index : {1u, 2u, 3u}) {
+    for (const auto invalid_index : {1u, 3u}) {
         reset_fake();
         if (invalid_index == 3) parent_layout_valid = false;
         else method_encodings[invalid_index] = "invalid";
@@ -642,7 +639,7 @@ SFH_TEST(pak_route_observer_omits_dealloc_hook_when_abi_is_not_exact) {
     sfh::PakRouteObserver observer(api);
     SFH_REQUIRE(observer.prepare(bridge, gate));
     SFH_REQUIRE(observer.stage());
-    SFH_REQUIRE(setter_calls == 2);
+    SFH_REQUIRE(setter_calls == 1);
     gate.disable();
     SFH_REQUIRE(observer.rollback());
     SFH_REQUIRE(gate.wait_idle(1000));
@@ -741,7 +738,7 @@ SFH_TEST(pak_route_observer_direct_data_hook_delegates_during_staging_and_rolls_
     SFH_REQUIRE(data_calls == 2);
 }
 
-SFH_TEST(pak_route_overlay_supplies_ui_dictionary_without_loose_json) {
+SFH_TEST(pak_route_overlay_supplies_ui_dictionary) {
     TempLog unique;
     const auto directory = unique.path();
     std::filesystem::remove(directory);
@@ -751,10 +748,9 @@ SFH_TEST(pak_route_overlay_supplies_ui_dictionary_without_loose_json) {
         const std::filesystem::path& path;
         ~Cleanup() { std::error_code error; std::filesystem::remove_all(path, error); }
     } cleanup{directory};
-    constexpr std::string_view json =
-        R"({"schema":"sorcery-ui-strings/v1","exact":{"Cancel":"translated"},"format":{}})";
+    constexpr std::string_view tsv = "exact\tCancel\ttranslated\n";
     write_pak(localization / "locale.sfhpak", {
-        {"ui-strings.json", json, static_cast<std::uint32_t>(json.size())}});
+        {"ui-strings.tsv", tsv, static_cast<std::uint32_t>(tsv.size())}});
     auto api = fake_api();
     api.objc_getClass = [](const char* name) {
         return std::string_view{name} == "AP_Label" ? item_class() : nullptr;
@@ -774,17 +770,12 @@ SFH_TEST(pak_route_overlay_caches_paired_story_and_keeps_mapped_bytes_alive) {
     reset_fake();
     TempLog fixture;
     write_pak(fixture.path(), {
-        {"runtime-layouts.rlb", "RLB test", 8},
         {"s1_stub/Sorcery1.inkcontent", "story bytes", 11},
         {"s1_stub/Sorcery1.json", "range table", 11},
         {"ui-strings.json", "dictionary", 10},
     });
     auto pak = sfh::open_locale_pak(fixture.path());
     SFH_REQUIRE(pak);
-    const auto metadata = sfh::read_locale_pak_metadata(pak, "runtime-layouts.rlb");
-    SFH_REQUIRE((std::string_view{reinterpret_cast<const char*>(metadata.bytes.data()),
-                                 metadata.bytes.size()} == "RLB test"));
-    SFH_REQUIRE(reinterpret_cast<std::uintptr_t>(metadata.bytes.data()) % 16 == 0);
     SFH_REQUIRE(sfh::read_locale_pak_metadata(pak, "s1_stub/Sorcery1.json").bytes.empty());
     SFH_REQUIRE(sfh::read_locale_pak_metadata(pak, "missing").bytes.empty());
     {
@@ -859,15 +850,15 @@ SFH_TEST(pak_route_overlay_uses_original_pair_if_missing_or_abi_is_unavailable) 
 SFH_TEST(pak_route_overlay_can_replace_an_open_pak) {
     TempLog installed;
     TempLog staged;
-    write_pak(installed.path(), {{"runtime-layouts.rlb", "old", 3}});
-    write_pak(staged.path(), {{"runtime-layouts.rlb", "new", 3}});
+    write_pak(installed.path(), {{"ui-strings.json", "old", 3}});
+    write_pak(staged.path(), {{"ui-strings.json", "new", 3}});
     const auto old_bytes = sfh::read_locale_pak_metadata(
-        sfh::open_locale_pak(installed.path()), "runtime-layouts.rlb");
+        sfh::open_locale_pak(installed.path()), "ui-strings.json");
     SFH_REQUIRE(old_bytes.bytes.size() == 3);
     SFH_REQUIRE(MoveFileExW(staged.path().c_str(), installed.path().c_str(),
                             MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH));
     const auto new_bytes = sfh::read_locale_pak_metadata(
-        sfh::open_locale_pak(installed.path()), "runtime-layouts.rlb");
+        sfh::open_locale_pak(installed.path()), "ui-strings.json");
     SFH_REQUIRE(new_bytes.bytes.size() == 3);
     SFH_REQUIRE(std::memcmp(old_bytes.bytes.data(), "old", 3) == 0);
     SFH_REQUIRE(std::memcmp(new_bytes.bytes.data(), "new", 3) == 0);
@@ -916,114 +907,4 @@ SFH_TEST(pak_route_overlay_caches_credits_and_uses_loose_files_for_unlisted_keys
     SFH_REQUIRE(observer.rollback());
     SFH_REQUIRE(gate.wait_idle(1000));
     observer.retire_after_rollback();
-}
-
-SFH_TEST(pak_route_overlay_matches_all_rendered_entries_if_supplied) {
-    const auto zip_path = [](const wchar_t* name) -> std::filesystem::path {
-        const auto capacity = GetEnvironmentVariableW(name, nullptr, 0);
-        if (!capacity) return {};
-        std::wstring value(capacity, L'\0');
-        const auto length = GetEnvironmentVariableW(name, value.data(), capacity);
-        SFH_REQUIRE(length && length < capacity);
-        value.resize(length);
-        return value;
-    };
-    const auto legacy_zip = zip_path(L"SFH_G2_LEGACY_ZIP");
-    const auto overlay_zip = zip_path(L"SFH_G2_OVERLAY_ZIP");
-    const auto rendered = zip_path(L"SFH_RENDERED_LOCALE_DIR");
-    if (legacy_zip.empty() && overlay_zip.empty() && rendered.empty()) return;
-    SFH_REQUIRE(!overlay_zip.empty() && (!rendered.empty() || !legacy_zip.empty()));
-
-    // Import the update into a private game root.
-    TempLog unique_name;
-    const auto root = std::filesystem::path(unique_name.path()).concat(L".game");
-    SFH_REQUIRE(std::filesystem::create_directory(root));
-    const auto remove_root = [](const std::filesystem::path* path) {
-        std::error_code error;
-        std::filesystem::remove_all(*path, error);
-    };
-    const std::unique_ptr<const std::filesystem::path, decltype(remove_root)> cleanup{&root, remove_root};
-    const auto resources = root / L"SorceryFontHook";
-    const auto zlib_path = sfh::test::game_directory() / L"zlib1.dll";
-    sfh::installer::ZlibApi zlib;
-    std::wstring error;
-    SFH_REQUIRE(zlib.load(zlib_path, false, error));
-    sfh::installer::InstallManifest manifest;
-    if (rendered.empty()) {
-        SFH_REQUIRE(sfh::launcher::ImportLocalizationPack(root, legacy_zip, zlib_path).ok);
-        auto legacy = sfh::installer::load_install_manifest(resources.wstring());
-        SFH_REQUIRE(legacy.ok);
-        manifest = std::move(legacy.manifest);
-    } else {
-        for (const auto& tree : std::filesystem::directory_iterator(rendered)) {
-            if (!tree.is_directory()) continue;
-            auto& obb = manifest.obbs.emplace_back();
-            obb.original.relative_path = tree.path().filename().string() + ".obb";
-            for (const auto& file : std::filesystem::recursive_directory_iterator(tree)) {
-                if (!file.is_regular_file()) continue;
-                auto& entry = obb.replacements.emplace_back();
-                entry.entry_name = file.path().lexically_relative(tree.path()).generic_string();
-                entry.payload.relative_path = file.path().lexically_relative(rendered).generic_string();
-                entry.decoded_size = static_cast<std::uint32_t>(file.file_size());
-            }
-        }
-    }
-    SFH_REQUIRE(manifest.obbs.size() == 5);
-    const auto& expected_root = rendered.empty() ? resources : rendered;
-    SFH_REQUIRE(sfh::launcher::ImportLocalizationPack(root, overlay_zip, zlib_path).ok);
-    auto pak = sfh::open_locale_pak(resources / L"localization" / L"locale.sfhpak");
-    SFH_REQUIRE(pak);
-
-    reset_fake();
-    const auto api = fake_api();
-    sfh::RuntimeBridge bridge(api);
-    sfh::HookGate gate;
-    sfh::LocaleState locale({});
-    sfh::PakRouteObserver observer(api, {nullptr, &load_locale}, &locale, nullptr, std::move(pak));
-    SFH_REQUIRE(observer.prepare(bridge, gate));
-    SFH_REQUIRE(observer.stage());
-    SFH_REQUIRE(method_imps[5] != as_imp(&original_data));
-    gate.enable();
-    std::size_t checked = 0;
-    std::vector<std::string> mismatches;
-    std::size_t expected_entries = 0;
-    for (auto& obb : manifest.obbs) {
-        expected_entries += obb.replacements.size();
-        file_utf8 = obb.original.relative_path.c_str();
-        SFH_REQUIRE(invoke_factory() == pak_object());
-        // Keep each story's two reads adjacent. The fake NSData uses one slot
-        // apiece for copied and mapped bytes, and the hook primes both at once.
-        std::ranges::sort(obb.replacements, {}, &sfh::installer::InstallReplacement::entry_name);
-        for (const auto& entry : obb.replacements) {
-            const auto stored = read_file(expected_root / entry.payload.relative_path);
-            std::string_view expected = stored;
-            std::vector<std::byte> decoded;
-            if (entry.compressed) {
-                SFH_REQUIRE(zlib.decompress(std::as_bytes(std::span{stored}), entry.decoded_size, decoded));
-                expected = {reinterpret_cast<const char*>(decoded.data()), decoded.size()};
-            }
-            SFH_REQUIRE(!expected.empty() && expected.size() == entry.decoded_size);
-            name_utf8 = entry.entry_name.c_str();
-            const auto result = invoke_data();
-            const bool ink = entry.entry_name.ends_with(".inkcontent");
-            if (result == (ink ? mapped_data_object() : external_data_object()) &&
-                (ink ? mapped_data : std::string_view{copied_data}) == expected) {
-                ++checked;
-            } else {
-                mismatches.push_back(obb.original.relative_path + "/" + entry.entry_name);
-            }
-        }
-        invoke_dealloc();
-    }
-    gate.disable();
-    SFH_REQUIRE(observer.rollback());
-    SFH_REQUIRE(gate.wait_idle(1000));
-    observer.retire_after_rollback();
-
-    for (const auto& key : mismatches) std::printf("PAK_Item data mismatch: %s\n", key.c_str());
-    std::printf("PAK_Item data byte-for-byte: %zu/%zu entries\n", checked, checked + mismatches.size());
-    SFH_REQUIRE(expected_entries >= 81 && checked == expected_entries && mismatches.empty());
-    SFH_REQUIRE(data_calls == 0 && locale_load_calls == 0);
-    SFH_REQUIRE(static_cast<std::size_t>(copied_data_calls + no_copy_calls) == expected_entries);
-    SFH_REQUIRE(no_copy_calls == 2);
 }

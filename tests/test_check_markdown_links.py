@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.check_markdown_links import check
+from compiler.check_markdown_links import check
 
 
 class TrackedMarkdownTests(unittest.TestCase):

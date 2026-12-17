@@ -5,16 +5,11 @@
 #include "test_framework.h"
 #include <Windows.h>
 #include <array>
-#include <chrono>
-#include <cstddef>
-#include <condition_variable>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
-#include <mutex>
 #include <string>
 #include <string_view>
-#include <vector>
 
 namespace {
 class TempDirectory {
@@ -70,10 +65,6 @@ void write_config(const std::filesystem::path& root, std::string_view contents) 
     write_file(root / L"mods" / L"SorceryFontHook.ini", contents);
 }
 
-std::string with_diagnostics(std::string_view diagnostics) {
-    return std::string(valid_ini) + "\n[diagnostics]\n" + std::string(diagnostics);
-}
-
 std::string with_spirit_names(std::string_view spirit_names) {
     return std::string(valid_ini) + "\n[spirit_names]\n" + std::string(spirit_names);
 }
@@ -84,17 +75,10 @@ std::string with_combat_punctuation_cleanup(std::string_view value) {
         "Baskerville=zh_Baskerville\nJournal=zh_Journal\n";
 }
 
-std::string with_dynamic_sentence_layout(std::string_view value) {
-    return "[general]\nfont_root=mods/fonts\ndynamic_sentence_layout=" +
-        std::string(value) + "\nmax_resource_bytes=67108864\n\n[fonts]\n"
-        "Baskerville=zh_Baskerville\nJournal=zh_Journal\n";
-}
-
 std::string with_release_chinese_features() {
     return "[general]\nfont_root=mods/fonts\n"
            "locale_root=Localization\n"
            "combat_zh_punctuation_cleanup=on\n"
-           "dynamic_sentence_layout=on\n"
            "max_resource_bytes=67108864\n\n[fonts]\n"
            "Baskerville=zh_Baskerville\n"
            "Journal=zh_Journal\n";
@@ -267,7 +251,7 @@ SFH_TEST(config_packaged_defaults_are_fallbacks_and_user_files_win) {
     SFH_REQUIRE(std::filesystem::create_directories(root / L"defaults" / L"mods", error));
     SFH_REQUIRE(!error);
     write_file(root / L"defaults" / L"mods" / L"SorceryFontHook.ini",
-               with_dynamic_sentence_layout("on") +
+               std::string(valid_ini) +
                "\n[punctuation]\nenabled=on\nmax_passes=9\ncjk_only=on\n"
                "ignore_spaces_between=on\nrepeat_until_stable=on\n\n"
                "[punctuation_replace]\n.,=\xEF\xBC\x8C\n");
@@ -275,7 +259,6 @@ SFH_TEST(config_packaged_defaults_are_fallbacks_and_user_files_win) {
     auto loaded = sfh::load_config(root);
     SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
     SFH_REQUIRE(loaded.config.has_value());
-    SFH_REQUIRE(loaded.config->dynamic_sentence_layout_enabled());
     SFH_REQUIRE(loaded.config->developer_punctuation_rules().max_passes == 9);
 
     SFH_REQUIRE(std::filesystem::create_directory(root / L"mods"));
@@ -283,7 +266,6 @@ SFH_TEST(config_packaged_defaults_are_fallbacks_and_user_files_win) {
     loaded = sfh::load_config(root);
     SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
     SFH_REQUIRE(loaded.config.has_value());
-    SFH_REQUIRE(!loaded.config->dynamic_sentence_layout_enabled());
     SFH_REQUIRE(loaded.config->developer_punctuation_rules().max_passes == 64);
 
     write_config(root, "[invalid]");
@@ -329,11 +311,6 @@ SFH_TEST(config_loads_strict_dll_relative_font_mappings) {
     SFH_REQUIRE(mapping != nullptr);
     SFH_REQUIRE(mapping->replacement_name == "zh_Baskerville");
 
-    std::error_code error;
-    const auto canonical_root = std::filesystem::weakly_canonical(root / L"mods" / L"fonts", error);
-    SFH_REQUIRE(!error);
-    SFH_REQUIRE(mapping->font_path == canonical_root / L"zh_Baskerville.font");
-    SFH_REQUIRE(mapping->atlas_path == canonical_root / L"zh_Baskerville.ktx");
     SFH_REQUIRE(loaded.config->mapping_for("baskerville") == nullptr);
     SFH_REQUIRE(loaded.config->mappings().size() == 2);
     SFH_REQUIRE(loaded.config->mappings()[0].original_name == "Baskerville");
@@ -403,43 +380,6 @@ SFH_TEST(config_combat_zh_punctuation_cleanup_is_strict_and_default_off) {
     SFH_REQUIRE(!loaded.config.has_value());
 }
 
-SFH_TEST(config_dynamic_sentence_layout_is_strict_and_default_off) {
-    TempDirectory temp;
-    const auto root = prepare_root(temp);
-
-    write_config(root, valid_ini);
-    auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    SFH_REQUIRE(!loaded.config->dynamic_sentence_layout_enabled());
-
-    for (const auto [value, expected] : std::array{
-             std::pair{"on", true},
-             std::pair{"off", false},
-         }) {
-        write_config(root, with_dynamic_sentence_layout(value));
-        loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-        SFH_REQUIRE(loaded.config.has_value());
-        SFH_REQUIRE(loaded.config->dynamic_sentence_layout_enabled() == expected);
-    }
-
-    for (const auto value : {"ON", "true", "1", "enabled"}) {
-        write_config(root, with_dynamic_sentence_layout(value));
-        loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid);
-        SFH_REQUIRE(!loaded.config.has_value());
-    }
-
-    write_config(root,
-        "[general]\nfont_root=mods/fonts\ndynamic_sentence_layout=on\n"
-        "dynamic_sentence_layout=off\nmax_resource_bytes=67108864\n"
-        "[fonts]\nBaskerville=zh_Baskerville\n");
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid);
-    SFH_REQUIRE(!loaded.config.has_value());
-}
-
 SFH_TEST(config_release_chinese_features_coexist_with_explicit_font_mappings) {
     TempDirectory temp;
     const auto root = prepare_root(temp);
@@ -452,7 +392,6 @@ SFH_TEST(config_release_chinese_features_coexist_with_explicit_font_mappings) {
     SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
     SFH_REQUIRE(loaded.config.has_value());
     SFH_REQUIRE(loaded.config->combat_zh_punctuation_cleanup_enabled());
-    SFH_REQUIRE(loaded.config->dynamic_sentence_layout_enabled());
     SFH_REQUIRE(loaded.config->mapping_for("Baskerville") != nullptr);
     SFH_REQUIRE(loaded.config->mapping_for("Baskerville")->replacement_name == "zh_Baskerville");
     SFH_REQUIRE(loaded.config->mapping_for("Journal") != nullptr);
@@ -639,83 +578,6 @@ SFH_TEST(config_map_label_scale_is_bounded_and_independent_of_body_scale) {
     }
 }
 
-SFH_TEST(config_parses_strict_optional_diagnostics) {
-    TempDirectory temp;
-    const auto root = prepare_root(temp);
-    struct Case {
-        std::string input;
-        sfh::ConfigLoadStatus status;
-        std::uint16_t codepoint;
-        std::uint32_t distinct_count;
-        std::uint32_t repetitions;
-    };
-    const std::array cases{
-        Case{std::string(valid_ini), sfh::ConfigLoadStatus::loaded, 0, 0, 0},
-        Case{with_diagnostics("replace_next_run=Baskerville:4E39\n"),
-             sfh::ConfigLoadStatus::loaded, 0x4E39, 1, 1},
-        Case{with_diagnostics("replace_next_range=Baskerville:4E00:300:2\n"),
-             sfh::ConfigLoadStatus::loaded, 0x4E00, 300, 2},
-        Case{with_diagnostics(""), sfh::ConfigLoadStatus::invalid, 0, 0, 0},
-        Case{with_diagnostics("unknown=Baskerville:4E39\n"),
-             sfh::ConfigLoadStatus::invalid, 0, 0, 0},
-        Case{with_diagnostics("replace_next_run=Baskerville:4E39\n"
-                              "replace_next_run=Baskerville:4E39\n"),
-             sfh::ConfigLoadStatus::invalid, 0, 0, 0},
-        Case{with_diagnostics("replace_next_run=Baskerville:4E39\n"
-                              "replace_next_range=Baskerville:4E00:300:2\n"),
-             sfh::ConfigLoadStatus::invalid, 0, 0, 0},
-        Case{with_diagnostics("replace_next_range=Baskerville:4E00:300\n"),
-             sfh::ConfigLoadStatus::invalid, 0, 0, 0},
-        Case{with_diagnostics("replace_next_range=Baskerville:0:1:1\n"),
-             sfh::ConfigLoadStatus::invalid, 0, 0, 0},
-        Case{with_diagnostics("replace_next_range=Baskerville:FFFF:2:1\n"),
-             sfh::ConfigLoadStatus::invalid, 0, 0, 0},
-        Case{with_diagnostics("replace_next_range=Baskerville:D7FF:2:1\n"),
-             sfh::ConfigLoadStatus::invalid, 0, 0, 0},
-        Case{with_diagnostics("replace_next_range=Baskerville:4E00:8192:2\n"),
-             sfh::ConfigLoadStatus::invalid, 0, 0, 0},
-        Case{with_diagnostics("replace_next_range=Baskerville:4E00:0:1\n"),
-             sfh::ConfigLoadStatus::invalid, 0, 0, 0},
-        Case{with_diagnostics("replace_next_range=Baskerville:4E00:42949672960:1\n"),
-             sfh::ConfigLoadStatus::invalid, 0, 0, 0},
-        Case{with_diagnostics("replace_next_range=Helvetica:4E00:300:2\n"),
-             sfh::ConfigLoadStatus::invalid, 0, 0, 0},
-    };
-
-    for (const auto& test : cases) {
-        write_config(root, test.input);
-        const auto loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.status == test.status);
-        SFH_REQUIRE(loaded.config.has_value() == (test.status == sfh::ConfigLoadStatus::loaded));
-        if (test.status != sfh::ConfigLoadStatus::loaded) continue;
-        const auto& diagnostic = loaded.config->diagnostic_replacement();
-        SFH_REQUIRE(diagnostic.has_value() == (test.codepoint != 0));
-        if (!diagnostic) continue;
-        SFH_REQUIRE(diagnostic->original_name == "Baskerville");
-        SFH_REQUIRE(diagnostic->codepoint == test.codepoint);
-        SFH_REQUIRE(diagnostic->distinct_count == test.distinct_count);
-        SFH_REQUIRE(diagnostic->repetitions == test.repetitions);
-    }
-}
-
-SFH_TEST(config_parses_persistent_phrase_diagnostic_exactly) {
-    TempDirectory temp;
-    const auto root = prepare_root(temp);
-    write_config(root, with_diagnostics(
-        "replace_matching_runs=Baskerville:6211,80FD,541E,4E0B,73BB,7483,800C,4E0D,4F24,8EAB,4F53\n"));
-
-    const auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    const auto& diagnostic = loaded.config->diagnostic_replacement();
-    SFH_REQUIRE(diagnostic.has_value());
-    SFH_REQUIRE(diagnostic->original_name == "Baskerville");
-    SFH_REQUIRE(diagnostic->phrase == std::vector<std::uint16_t>({
-        0x6211u, 0x80FDu, 0x541Eu, 0x4E0Bu, 0x73BBu, 0x7483u,
-        0x800Cu, 0x4E0Du, 0x4F24u, 0x8EABu, 0x4F53u,
-    }));
-}
-
 SFH_TEST(config_parses_optional_utf8_chinese_spirit_names_with_exact_lookup) {
     TempDirectory temp;
     const auto root = prepare_root(temp);
@@ -774,102 +636,6 @@ SFH_TEST(config_rejects_invalid_spirit_name_sections_keys_and_values) {
     SFH_REQUIRE(duplicate_section.status == sfh::ConfigLoadStatus::invalid);
 }
 
-std::string png_file(std::uint32_t width, std::uint32_t height,
-                     std::uint8_t bit_depth, std::uint8_t color_type) {
-    std::string bytes;
-    const std::array<std::uint8_t, 8> signature{0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a};
-    for (const auto value : signature) {
-        bytes.push_back(static_cast<char>(value));
-    }
-    const auto append_u32 = [](std::string& target, std::uint32_t value) {
-        target.push_back(static_cast<char>((value >> 24) & 0xff));
-        target.push_back(static_cast<char>((value >> 16) & 0xff));
-        target.push_back(static_cast<char>((value >> 8) & 0xff));
-        target.push_back(static_cast<char>(value & 0xff));
-    };
-    const auto crc32 = [](std::string_view value) {
-        std::uint32_t crc = 0xffffffffu;
-        for (const unsigned char byte : value) {
-            crc ^= byte;
-            for (int bit = 0; bit < 8; ++bit) {
-                crc = (crc >> 1) ^ (0xedb88320u & (0u - (crc & 1u)));
-            }
-        }
-        return crc ^ 0xffffffffu;
-    };
-    const auto append_chunk = [&bytes, &append_u32, &crc32](
-                                  std::string_view type, std::string_view data) {
-        append_u32(bytes, static_cast<std::uint32_t>(data.size()));
-        const auto crc_start = bytes.size();
-        bytes.append(type);
-        bytes.append(data);
-        append_u32(bytes, crc32(std::string_view(bytes).substr(crc_start)));
-    };
-
-    std::string ihdr;
-    append_u32(ihdr, width);
-    append_u32(ihdr, height);
-    ihdr.push_back(static_cast<char>(bit_depth));
-    ihdr.push_back(static_cast<char>(color_type));
-    ihdr.append(3, '\0');
-    append_chunk("IHDR", ihdr);
-    append_chunk("IDAT", std::string_view{"\0\x12\x34\x56\x78\x9a\xbc\xde\xff", 9});
-    append_chunk("IEND", {});
-    return bytes;
-}
-
-SFH_TEST(config_parses_multiple_persistent_phrase_diagnostics_by_font) {
-    TempDirectory temp;
-    const auto root = prepare_root(temp);
-    write_config(root, std::string(valid_ini) +
-        "Baskerville-BoldItalic=zh_BaskervilleBoldItalic\n"
-        "Helvetica-Bold=zh_HelveticaBold\n"
-        "\n[diagnostics]\n"
-        "replace_matching_runs=Baskerville:6211,80FD\n"
-        "replace_matching_runs=Baskerville-BoldItalic:541E,4E0B\n"
-        "replace_matching_runs=Helvetica-Bold:73BB,7483\n");
-
-    const auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    const auto& legacy = loaded.config->diagnostic_replacement();
-    SFH_REQUIRE(legacy.has_value());
-    SFH_REQUIRE(legacy->original_name == "Baskerville");
-
-    const auto* baskerville = loaded.config->diagnostic_replacement_for("Baskerville");
-    const auto* italic = loaded.config->diagnostic_replacement_for("Baskerville-BoldItalic");
-    const auto* helvetica = loaded.config->diagnostic_replacement_for("Helvetica-Bold");
-    SFH_REQUIRE(baskerville != nullptr);
-    SFH_REQUIRE(italic != nullptr);
-    SFH_REQUIRE(helvetica != nullptr);
-    SFH_REQUIRE(baskerville->phrase == std::vector<std::uint16_t>({0x6211u, 0x80FDu}));
-    SFH_REQUIRE(italic->phrase == std::vector<std::uint16_t>({0x541Eu, 0x4E0Bu}));
-    SFH_REQUIRE(helvetica->phrase == std::vector<std::uint16_t>({0x73BBu, 0x7483u}));
-    SFH_REQUIRE(loaded.config->diagnostic_replacement_for("Journal") == nullptr);
-}
-
-SFH_TEST(config_rejects_invalid_persistent_phrase_diagnostics) {
-    TempDirectory temp;
-    const auto root = prepare_root(temp);
-    const std::array invalid_entries{
-        "replace_matching_runs=Baskerville:\n",
-        "replace_matching_runs=Baskerville:6211,nope\n",
-        "replace_matching_runs=Baskerville:6211,0\n",
-        "replace_matching_runs=Baskerville:6211,D800\n",
-        "replace_matching_runs=Baskerville:6211,80FD,\n",
-        "replace_matching_runs=Helvetica:6211\n",
-        "replace_matching_runs=Baskerville:6211\nreplace_matching_runs=Baskerville:6211\n",
-        "replace_next_run=Baskerville:4E39\nreplace_matching_runs=Baskerville:6211\n",
-    };
-
-    for (const auto entry : invalid_entries) {
-        write_config(root, with_diagnostics(entry));
-        const auto loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid);
-        SFH_REQUIRE(!loaded.config.has_value());
-    }
-}
-
 SFH_TEST(config_rejects_invalid_ini_values) {
     TempDirectory temp;
     const auto root = prepare_root(temp);
@@ -890,228 +656,6 @@ SFH_TEST(config_rejects_invalid_ini_values) {
         const auto loaded = sfh::load_config(root);
         SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid);
         SFH_REQUIRE(!loaded.config.has_value());
-    }
-}
-
-SFH_TEST(resource_store_reads_only_exact_bounded_atlas) {
-    TempDirectory temp;
-    const auto root = prepare_root(temp);
-    write_config(root, valid_ini);
-    const auto atlas_path = root / L"mods" / L"fonts" / L"zh_Baskerville.ktx";
-    std::vector<std::byte> expected(64);
-    for (std::size_t index = 0; index < expected.size(); ++index) {
-        expected[index] = static_cast<std::byte>(index);
-    }
-    {
-        std::ofstream output(atlas_path, std::ios::binary);
-        SFH_REQUIRE(output.good());
-        output.write(reinterpret_cast<const char*>(expected.data()), static_cast<std::streamsize>(expected.size()));
-        SFH_REQUIRE(output.good());
-    }
-
-    const auto config_load = sfh::load_config(root);
-    SFH_REQUIRE(config_load.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(config_load.config.has_value());
-    const sfh::ExternalResourceStore store(*config_load.config);
-    const auto loaded = store.load_atlas("zh_Baskerville", "ktx");
-    SFH_REQUIRE(loaded.bytes != nullptr);
-    SFH_REQUIRE(*loaded.bytes == expected);
-    SFH_REQUIRE(store.load_atlas("Baskerville", "ktx").bytes == nullptr);
-    SFH_REQUIRE(store.load_atlas("zh_Baskerville.ktx", "ktx").bytes == nullptr);
-    SFH_REQUIRE(store.load_atlas("zh_Baskerville", "").bytes == nullptr);
-    SFH_REQUIRE(store.load_atlas("zh_Baskerville", "KTX").bytes == nullptr);
-    SFH_REQUIRE(store.load_atlas("../zh_Baskerville", "ktx").bytes == nullptr);
-    SFH_REQUIRE(store.load_atlas("missing", "ktx").bytes == nullptr);
-
-    write_file(atlas_path, "");
-    SFH_REQUIRE(store.load_atlas("zh_Baskerville", "ktx").bytes == nullptr);
-
-    std::string oversized(67108865, 'x');
-    write_file(atlas_path, oversized);
-    SFH_REQUIRE(store.load_atlas("zh_Baskerville", "ktx").bytes == nullptr);
-}
-
-SFH_TEST(resource_store_reads_exact_bounded_font_through_shared_path) {
-    TempDirectory temp;
-    const auto root = prepare_root(temp);
-    write_config(root, valid_ini);
-    const auto font_path = root / L"mods" / L"fonts" / L"zh_Baskerville.font";
-    write_file(font_path, "fontex02-font-bytes");
-
-    const auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    const sfh::ExternalResourceStore store(*loaded.config);
-    const auto font = store.load_font("zh_Baskerville");
-    SFH_REQUIRE(font.bytes != nullptr);
-    SFH_REQUIRE(font.bytes->size() == 19);
-    SFH_REQUIRE(store.load_font("Baskerville").bytes == nullptr);
-}
-
-SFH_TEST(resource_store_atlas_header_checks_actual_file_length) {
-    TempDirectory temp;
-    const auto root = prepare_root(temp);
-    write_config(root, valid_ini);
-    const auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config.has_value());
-    const sfh::ExternalResourceStore store(*loaded.config);
-    const auto path = root / L"mods/fonts/zh_Baskerville.ktx";
-
-    std::string ktx{"\xABKTX 11\xBB\r\n\x1A\n"};
-    for (const std::uint32_t field : {
-             0x04030201u, 0x1401u, 1u, 0x1907u, 0x8051u, 0x1907u,
-             2u, 3u, 0u, 0u, 1u, 1u, 0u, 24u}) {
-        for (unsigned shift = 0; shift < 32; shift += 8) {
-            ktx.push_back(static_cast<char>((field >> shift) & 0xffu));
-        }
-    }
-    write_file(path, ktx);
-    SFH_REQUIRE(!store.read_atlas_header("zh_Baskerville"));
-    ktx.append(24, '\0');
-    write_file(path, ktx);
-    const auto distance = store.read_atlas_header("zh_Baskerville");
-    SFH_REQUIRE(distance && distance->distance_field);
-    SFH_REQUIRE(distance->size.width == 2 && distance->size.height == 3);
-
-    write_file(path, png_file(4, 5, 8, 0));
-    const auto bitmap = store.read_atlas_header("zh_Baskerville");
-    SFH_REQUIRE(bitmap && !bitmap->distance_field);
-    SFH_REQUIRE(bitmap->size.width == 4 && bitmap->size.height == 5);
-    SFH_REQUIRE(!store.read_atlas_header("Baskerville"));
-}
-
-SFH_TEST(resource_store_atlas_prewarm_limits_slots_and_hands_off_prepared_data) {
-    TempDirectory temp;
-    const auto root = prepare_root(temp);
-    write_config(root, std::string(valid_ini) +
-        "Helvetica=zh_Helvetica\nBaskerville-Italic=zh_BaskervilleItalic\n"
-        "ShangriLaNF=zh_ShangriLaNF\nBaskerville-Bold=zh_BaskervilleBold\n");
-    const auto fonts = root / L"mods/fonts";
-    write_file(fonts / L"zh_Baskerville.ktx", "a");
-    write_file(fonts / L"zh_BaskervilleItalic.ktx", "b");
-    write_file(fonts / L"zh_Helvetica.ktx", "c");
-    write_file(fonts / L"zh_ShangriLaNF.ktx", "d");
-    write_file(fonts / L"zh_BaskervilleBold.ktx", "e");
-    write_file(fonts / L"zh_Journal.ktx", "f");
-    const auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config.has_value());
-
-    struct Preparation {
-        std::mutex mutex;
-        std::condition_variable changed;
-        std::shared_ptr<int> object{std::make_shared<int>(1)};
-        std::array<std::byte, 6> seen{};
-        std::size_t count{};
-        DWORD worker_id{};
-    } preparation;
-    sfh::ExternalResourceStore store(*loaded.config);
-    store.start_atlas_prewarm(&preparation, [](void* context,
-            const std::vector<std::byte>& bytes) noexcept -> std::shared_ptr<void> {
-        auto& state = *static_cast<Preparation*>(context);
-        std::lock_guard lock(state.mutex);
-        state.seen[state.count++] = bytes.front();
-        state.worker_id = GetCurrentThreadId();
-        state.changed.notify_all();
-        return bytes.front() == std::byte{'b'} ? std::shared_ptr<void>{} : state.object;
-    });
-
-    {
-        std::unique_lock lock(preparation.mutex);
-        SFH_REQUIRE(preparation.changed.wait_for(lock, std::chrono::seconds(5),
-            [&] { return preparation.count >= 4; }));
-        SFH_REQUIRE(preparation.count == 4);
-        SFH_REQUIRE(preparation.worker_id != GetCurrentThreadId());
-        for (const auto expected : {std::byte{'a'}, std::byte{'b'}, std::byte{'c'}, std::byte{'d'}}) {
-            SFH_REQUIRE(std::find(preparation.seen.begin(), preparation.seen.begin() + 4, expected) !=
-                        preparation.seen.begin() + 4);
-        }
-    }
-    const auto prepared = store.load_atlas("zh_Baskerville", "ktx");
-    SFH_REQUIRE(prepared.prepared_data == preparation.object && !prepared.bytes);
-    {
-        std::unique_lock lock(preparation.mutex);
-        SFH_REQUIRE(preparation.changed.wait_for(lock, std::chrono::seconds(5),
-            [&] { return preparation.count >= 5; }));
-        SFH_REQUIRE(preparation.seen[4] == std::byte{'e'});
-    }
-    store.stop_atlas_prewarm();
-    SFH_REQUIRE(preparation.count == 5);
-    SFH_REQUIRE(preparation.object.use_count() == 2);
-    const auto fallback = store.load_atlas("zh_BaskervilleItalic", "ktx");
-    SFH_REQUIRE(fallback.bytes && fallback.bytes->front() == std::byte{'b'});
-    SFH_REQUIRE(!fallback.prepared_data);
-}
-
-SFH_TEST(resource_store_rejects_canonical_sibling_of_font_root) {
-    TempDirectory temp;
-    const auto root = prepare_root(temp);
-    write_config(root, valid_ini);
-    const auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-
-    std::error_code error;
-    const auto sibling_root = root / L"mods" / L"fonts2";
-    SFH_REQUIRE(std::filesystem::create_directory(sibling_root, error));
-    SFH_REQUIRE(!error);
-    const auto sibling_atlas = sibling_root / L"zh_Baskerville.ktx";
-    write_file(sibling_atlas, "outside-root-atlas");
-    std::filesystem::create_symlink(
-        sibling_atlas, root / L"mods" / L"fonts" / L"zh_Baskerville.ktx", error);
-    SFH_REQUIRE(!error);
-
-    const sfh::ExternalResourceStore store(*loaded.config);
-    SFH_REQUIRE(store.load_atlas("zh_Baskerville", "ktx").bytes == nullptr);
-}
-
-SFH_TEST(config_spellbook_root_is_optional_and_dll_relative) {
-    TempDirectory temp;
-    const auto root = prepare_root(temp);
-    write_config(root, valid_ini);
-    auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    sfh::ExternalResourceStore disabled_store(*loaded.config);
-    SFH_REQUIRE(disabled_store.load_spellbook_page("spellbook-01-left").bytes == nullptr);
-
-    std::error_code error;
-    SFH_REQUIRE(std::filesystem::create_directories(root / L"mods" / L"spellbook-pages", error));
-    SFH_REQUIRE(!error);
-    write_config(root,
-        "[general]\nfont_root=mods/fonts\nspellbook_root=mods/spellbook-pages\n"
-        "max_resource_bytes=67108864\n[fonts]\nBaskerville=zh_Baskerville\n");
-    const auto page_path = root / L"mods" / L"spellbook-pages" / L"spellbook-01-left.ktx";
-    const auto expected = png_file(1024, 2048, 8, 2);
-    write_file(page_path, expected);
-
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    const sfh::ExternalResourceStore enabled_store(*loaded.config);
-    const auto page = enabled_store.load_spellbook_page("spellbook-01-left");
-    SFH_REQUIRE(page.bytes != nullptr);
-    SFH_REQUIRE(std::string(reinterpret_cast<const char*>(page.bytes->data()), page.bytes->size()) == expected);
-}
-
-SFH_TEST(config_branch_flush_record_defaults_off_and_accepts_explicit_on) {
-    TempDirectory temp;
-    const auto root = prepare_root(temp);
-    write_config(root, valid_ini);
-    auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.config.has_value());
-    SFH_REQUIRE(!loaded.config->branch_flush_record_enabled());
-
-    for (const std::string_view value : {"on", "off", "invalid"}) {
-        auto ini = std::string(valid_ini);
-        ini.insert(ini.find("[general]") + sizeof("[general]") - 1,
-                   "\nbranch_flush_record=" + std::string(value));
-        write_config(root, ini);
-        loaded = sfh::load_config(root);
-        if (value == "invalid") {
-            SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid);
-        } else {
-            SFH_REQUIRE(loaded.config.has_value());
-            SFH_REQUIRE(loaded.config->branch_flush_record_enabled() == (value == "on"));
-        }
     }
 }
 
@@ -1140,160 +684,6 @@ SFH_TEST(config_ui_textures_root_is_optional_and_rejects_unsafe_paths) {
                                "C:textures", "mods/textures:stream"}) {
         write_config(root, config_with_root(unsafe));
         SFH_REQUIRE(sfh::load_config(root).status == sfh::ConfigLoadStatus::invalid);
-    }
-}
-
-SFH_TEST(config_rejects_unsafe_or_reparse_spellbook_roots) {
-    TempDirectory temp;
-    const auto root = prepare_root(temp);
-    const std::array unsafe_roots{
-        "../spellbook-pages",
-        "mods/../spellbook-pages",
-        "C:\\spellbook-pages",
-    };
-    for (const auto* spellbook_root : unsafe_roots) {
-        write_config(root,
-            std::string("[general]\nfont_root=mods/fonts\nspellbook_root=") + spellbook_root +
-            "\nmax_resource_bytes=67108864\n[fonts]\nBaskerville=zh_Baskerville\n");
-        const auto loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid);
-        SFH_REQUIRE(!loaded.config.has_value());
-    }
-
-    write_config(root,
-        "[general]\nfont_root=mods/fonts\nspellbook_root=mods/pages\n"
-        "spellbook_root=mods/pages\nmax_resource_bytes=67108864\n"
-        "[fonts]\nBaskerville=zh_Baskerville\n");
-    auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid);
-
-    std::error_code error;
-    const auto actual_pages = root / L"mods" / L"actual-pages";
-    SFH_REQUIRE(std::filesystem::create_directory(actual_pages, error));
-    SFH_REQUIRE(!error);
-    std::filesystem::create_directory_symlink(actual_pages, root / L"mods" / L"pages", error);
-    SFH_REQUIRE(!error);
-    write_config(root,
-        "[general]\nfont_root=mods/fonts\nspellbook_root=mods/pages\n"
-        "max_resource_bytes=67108864\n[fonts]\nBaskerville=zh_Baskerville\n");
-    loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::invalid);
-    SFH_REQUIRE(!loaded.config.has_value());
-}
-
-SFH_TEST(resource_store_spellbook_pages_are_exact_bounded_rgb_or_rgba_png) {
-    TempDirectory temp;
-    const auto root = prepare_root(temp);
-    std::error_code error;
-    const auto pages_root = root / L"mods" / L"spellbook-pages";
-    SFH_REQUIRE(std::filesystem::create_directory(pages_root, error));
-    SFH_REQUIRE(!error);
-    write_config(root,
-        "[general]\nfont_root=mods/fonts\nspellbook_root=mods/spellbook-pages\n"
-        "max_resource_bytes=1024\n[fonts]\nBaskerville=zh_Baskerville\n");
-    const auto loaded = sfh::load_config(root);
-    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(loaded.config.has_value());
-    const auto page_path = pages_root / L"spellbook-01-left.ktx";
-
-    constexpr std::array names{"spellbook-01-left", "spellbook-01-right-unavailable",
-        "spellbook-99-left-counter", "spellbook-42-right-unavailable-counter", "spellbook-02-left"};
-    for (const auto name : names) {
-        const auto path = pages_root / (std::string(name) + ".ktx");
-        write_file(path, png_file(1024, 2048, 8, name == std::string_view{"spellbook-01-left"} ? 2 : 6));
-    }
-    const sfh::ExternalResourceStore store(*loaded.config);
-    SFH_REQUIRE(!store.load_spellbook_page("spellbook-03-left").bytes);
-    const auto first = store.load_spellbook_page(names.front());
-    SFH_REQUIRE(first.bytes);
-    for (const auto name : std::span(names).subspan(1, 3)) {
-        SFH_REQUIRE(store.load_spellbook_page(name).bytes != nullptr);
-    }
-    SFH_REQUIRE(store.load_spellbook_page(names.front()).bytes == first.bytes);
-    const auto second_path = pages_root / (std::string(names[1]) + ".ktx");
-    write_file(second_path, "broken");
-    SFH_REQUIRE(store.load_spellbook_page(names[1]).bytes);
-    SFH_REQUIRE(store.load_spellbook_page(names[2]).bytes);
-    SFH_REQUIRE(store.load_spellbook_page(names[3]).bytes);
-    SFH_REQUIRE(store.load_spellbook_page(names[0]).bytes);
-    SFH_REQUIRE(store.load_spellbook_page(names[4]).bytes);
-    SFH_REQUIRE(!store.load_spellbook_page(names[1]).bytes);
-    const sfh::ExternalResourceStore before_delete(*loaded.config);
-    SFH_REQUIRE(std::filesystem::remove(second_path, error));
-    SFH_REQUIRE(!error);
-    SFH_REQUIRE(!before_delete.load_spellbook_page(names[1]).bytes);
-
-    for (const auto invalid : {"spellbook-1-left", "spellbook-001-left", "Spellbook-01-left",
-                               "spellbook-01-Left", "spellbook-01-middle", "spellbook-01-left-extra",
-                               "spellbook-01-left.ktx", "../spellbook-01-left", "spellbook-01-left/other"}) {
-        SFH_REQUIRE(store.load_spellbook_page(invalid).bytes == nullptr);
-    }
-
-    const auto rejects_page = [&](std::string_view data) {
-        write_file(page_path, data);
-        const sfh::ExternalResourceStore fresh(*loaded.config);
-        return !fresh.load_spellbook_page("spellbook-01-left").bytes;
-    };
-    for (const auto& invalid_png : {
-             png_file(1023, 2048, 8, 2), png_file(1024, 2047, 8, 2),
-             png_file(1024, 2048, 16, 2), png_file(1024, 2048, 8, 0),
-             png_file(1024, 2048, 8, 4)}) {
-        SFH_REQUIRE(rejects_page(invalid_png));
-    }
-    auto invalid_signature = png_file(1024, 2048, 8, 2);
-    invalid_signature[0] = '\0';
-    SFH_REQUIRE(rejects_page(invalid_signature));
-
-    auto truncated = png_file(1024, 2048, 8, 2);
-    truncated.pop_back();
-    SFH_REQUIRE(rejects_page(truncated));
-
-    auto invalid_crc = png_file(1024, 2048, 8, 2);
-    invalid_crc.back() ^= 1;
-    SFH_REQUIRE(rejects_page(invalid_crc));
-
-    auto corrupted_idat = png_file(1024, 2048, 8, 2);
-    const auto idat = corrupted_idat.find("IDAT");
-    SFH_REQUIRE(idat != std::string::npos);
-    corrupted_idat[idat + 4] ^= 1;
-    SFH_REQUIRE(rejects_page(corrupted_idat));
-
-    auto trailing_data = png_file(1024, 2048, 8, 2);
-    trailing_data.push_back('\0');
-    SFH_REQUIRE(rejects_page(trailing_data));
-    SFH_REQUIRE(rejects_page(std::string(1025, 'x')));
-
-    const auto target = pages_root / L"valid-target.ktx";
-    write_file(target, png_file(1024, 2048, 8, 2));
-    write_file(page_path, png_file(1024, 2048, 8, 2));
-    const sfh::ExternalResourceStore indexed(*loaded.config);
-    SFH_REQUIRE(std::filesystem::remove(page_path, error));
-    SFH_REQUIRE(!error);
-    std::filesystem::create_symlink(target, page_path, error);
-    SFH_REQUIRE(!error);
-    SFH_REQUIRE(!indexed.load_spellbook_page("spellbook-01-left").bytes);
-    const sfh::ExternalResourceStore fresh(*loaded.config);
-    SFH_REQUIRE(!fresh.load_spellbook_page("spellbook-01-left").bytes);
-}
-
-SFH_TEST(config_ignores_obsolete_font_rendering_and_distance_files) {
-    TempDirectory temp;
-    const auto root = prepare_root(temp);
-    const auto font_root = root / "mods" / "fonts";
-    const auto distance = font_root / "distance";
-    std::filesystem::create_directory(distance);
-    write_file(distance / "zh_Baskerville.font", "distance-font");
-    write_file(distance / "zh_Baskerville.ktx", "distance-atlas");
-    for (const auto settings : {"", "font_rendering=auto\n", "font_rendering=bitmap\n",
-            "font_rendering=sdf\nfont_rendering=\nfont_rendering=unknown=[mode]\n"}) {
-        auto ini = std::string(valid_ini);
-        ini.insert(ini.find("font_root="), settings);
-        write_config(root, ini);
-        const auto loaded = sfh::load_config(root);
-        SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded && loaded.config);
-        const auto* mapping = loaded.config->mapping_for("Baskerville");
-        SFH_REQUIRE(mapping->font_path.parent_path() == font_root);
-        SFH_REQUIRE(mapping->atlas_path.parent_path() == font_root);
     }
 }
 
@@ -1330,18 +720,31 @@ SFH_TEST(config_typography_defaults_and_independent_spacing_override) {
     }
 }
 
+SFH_TEST(config_loads_legacy_ini_with_retired_settings) {
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    auto ini = std::string(valid_ini);
+    ini.insert(ini.find("font_root="),
+        "font_rendering=sdf\nfont_rendering=\nfont_scale=1.25\n"
+        "dynamic_sentence_layout=on\nbranch_flush_record=off\nspellbook_root=mods/spellbook\n"
+        "[diagnostics]\nreplace_next_range=Baskerville:4E00:2:3\n[general]\n");
+    write_config(root, ini);
+
+    const auto loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded && loaded.config);
+    SFH_REQUIRE(loaded.config->font_scale() == 1.25f);
+    SFH_REQUIRE(loaded.config->mapping_for("Baskerville") != nullptr);
+}
+
 SFH_TEST(config_accepts_update_section_and_shipped_ini_templates) {
     TempDirectory temp;
     const auto root = prepare_root(temp);
-    const auto font_root = root / L"mods" / L"fonts";
-
     const std::string with_update = std::string(valid_ini) +
         "\n[update]\n; mirror\nmirror_url=\n";
     write_config(root, with_update);
     auto loaded = sfh::load_config(root);
     SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
     SFH_REQUIRE(loaded.config.has_value());
-    SFH_REQUIRE(loaded.config->mapping_for("Baskerville")->font_path.parent_path() == font_root);
 
     const std::string with_mirror = std::string(valid_ini) +
         "\n[update]\nmirror_url=https://mirror.example/locale-update.json\n";
@@ -1361,8 +764,6 @@ SFH_TEST(config_accepts_update_section_and_shipped_ini_templates) {
     SFH_REQUIRE(loaded.config.has_value());
     const auto* baskerville = loaded.config->mapping_for("Baskerville");
     SFH_REQUIRE(baskerville != nullptr);
-    SFH_REQUIRE(baskerville->font_path.parent_path() == font_root);
-    SFH_REQUIRE(baskerville->atlas_path.parent_path() == font_root);
     SFH_REQUIRE(loaded.config->kinsoku_mode() == sfh::KinsokuMode::strict);
     SFH_REQUIRE(loaded.config->typography_mode() == sfh::TypographyMode::standard);
     SFH_REQUIRE(loaded.config->cjk_latin_spacing());

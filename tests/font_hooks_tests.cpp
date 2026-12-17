@@ -284,9 +284,7 @@ sfh::ObjcMethod object_method(sfh::ObjcClass cls, sfh::Selector selector) {
     return pointer_at<sfh::ObjcMethod>(reinterpret_cast<uintptr_t>(selector));
 }
 
-std::filesystem::path make_hook_config_root(std::string_view diagnostic = {},
-                                            bool multiple_fonts = false,
-                                            std::string_view font_scale = "1.0",
+std::filesystem::path make_hook_config_root(std::string_view font_scale = "1.0",
                                             std::string_view body_italic_style = "bold",
                                             const wchar_t* directory = nullptr) {
     const auto root = std::filesystem::temp_directory_path() / (directory ? directory : L"sfh_task7_hook_config");
@@ -299,13 +297,6 @@ std::filesystem::path make_hook_config_root(std::string_view diagnostic = {},
     if (directory) output << "typography_mode=strict\n";
     output << "font_root=fonts\nmax_resource_bytes=1048576\n"
               "[fonts]\nBaskerville=zh_Baskerville\nHelvetica=zh_Helvetica\n";
-    if (multiple_fonts) {
-        output << "Baskerville-BoldItalic=zh_BaskervilleBoldItalic\n"
-                  "Helvetica-Bold=zh_HelveticaBold\n";
-    }
-    if (!diagnostic.empty()) {
-        output << "[diagnostics]\n" << diagnostic;
-    }
     return root;
 }
 
@@ -598,19 +589,6 @@ DWORD WINAPI call_blocked_dealloc(void*) {
     return 0;
 }
 
-struct DiagnosticThreadCall {
-    HANDLE start{};
-    sfh::ObjcId result{};
-};
-
-DWORD WINAPI call_diagnostic_run(void* context) {
-    auto& call = *static_cast<DiagnosticThreadCall*>(context);
-    WaitForSingleObject(call.start, INFINITE);
-    const uint16_t text[] = {uint16_t(u'A'), 0};
-    call.result = sfh::font_run_hook(pointer_at<sfh::ObjcId>(402),
-        object_selector("runForChars:size:kerning:"), text, 1, 1.5f);
-    return 0;
-}
 
 sfh::Imp object_method_implementation(sfh::ObjcMethod method) {
     const auto index = reinterpret_cast<uintptr_t>(method);
@@ -1049,34 +1027,6 @@ bool is_success_child() {
     return GetEnvironmentVariableW(L"SFH_TASK7_SUCCESS_CHILD", nullptr, 0) != 0;
 }
 
-const wchar_t* diagnostic_child_mode() {
-    static std::array<wchar_t, 32> value{};
-    return GetEnvironmentVariableW(L"SFH_TASK11B_DIAGNOSTIC_CHILD", value.data(),
-                                   static_cast<DWORD>(value.size())) != 0
-        ? value.data() : nullptr;
-}
-
-DWORD run_diagnostic_child_process(const wchar_t* mode) {
-    std::array<wchar_t, MAX_PATH> executable{};
-    const auto length = GetModuleFileNameW(nullptr, executable.data(),
-                                           static_cast<DWORD>(executable.size()));
-    SFH_REQUIRE(length != 0 && length < executable.size());
-    std::wstring command = L"\"" + std::wstring(executable.data(), length) +
-        L"\" --filter font_hook_diagnostic_child";
-    SFH_REQUIRE(SetEnvironmentVariableW(L"SFH_TASK11B_DIAGNOSTIC_CHILD", mode) != 0);
-    STARTUPINFOW startup{sizeof(startup)};
-    PROCESS_INFORMATION process{};
-    const auto created = CreateProcessW(nullptr, command.data(), nullptr, nullptr, FALSE,
-                                        CREATE_NO_WINDOW, nullptr, nullptr, &startup, &process);
-    SetEnvironmentVariableW(L"SFH_TASK11B_DIAGNOSTIC_CHILD", nullptr);
-    SFH_REQUIRE(created != 0);
-    SFH_REQUIRE(WaitForSingleObject(process.hProcess, INFINITE) == WAIT_OBJECT_0);
-    DWORD exit_code = 1;
-    SFH_REQUIRE(GetExitCodeProcess(process.hProcess, &exit_code) != 0);
-    CloseHandle(process.hThread);
-    CloseHandle(process.hProcess);
-    return exit_code;
-}
 
 bool is_stage_failure_child() {
     return GetEnvironmentVariableW(L"SFH_TASK7_STAGE_FAILURE_CHILD", nullptr, 0) != 0;
@@ -1215,121 +1165,6 @@ SFH_TEST(font_hook_object_helpers_validate_and_send_exact_typed_messages) {
     SFH_REQUIRE(object_lookup_calls == lookups_before_mismatch);
 }
 
-struct RouteCall {
-    sfh::RouteDecision decision;
-    int original_calls{};
-};
-
-RouteCall call_for(const std::string& name, std::u16string text) {
-    static const auto master = make_master({uint32_t(u'A'), uint32_t(u'B'), 0x4E39u});
-    const auto configured = name == "Baskerville";
-    auto decision = sfh::decide_route(configured ? master.get() : nullptr, true, text);
-    const auto original_calls = decision.route == sfh::Route::original ? 1 : 0;
-    return {std::move(decision), original_calls};
-}
-
-void require_delegates_once(const RouteCall& result) {
-    SFH_REQUIRE(result.decision.route == sfh::Route::original);
-    SFH_REQUIRE(result.original_calls == 1);
-}
-
-}
-
-SFH_TEST(font_hook_unconfigured_ascii_invalid_and_surrogate_runs_delegate_once) {
-    require_delegates_once(call_for("Helvetica", u"hello"));
-    require_delegates_once(call_for("Baskerville", u"hello"));
-    require_delegates_once(call_for("Baskerville", std::u16string(1, char16_t(0xD800))));
-
-    const auto invalid = sfh::decide_route(nullptr, true, u"\u4E39");
-    SFH_REQUIRE(invalid.route == sfh::Route::original);
-}
-
-SFH_TEST(font_hook_configured_mixed_run_routes_as_one_positional_plan) {
-    auto result = call_for("Baskerville", u"A\u4E39B");
-    SFH_REQUIRE(result.decision.route == sfh::Route::external);
-    const auto& plan = result.decision.plan;
-    const std::u16string expected = u"A\u200B丹\u200BB";
-    SFH_REQUIRE(plan.positions.size() == expected.size());
-    for (size_t index = 0; index < expected.size(); ++index) {
-        SFH_REQUIRE(plan.positions[index].codepoint == expected[index]);
-        if (expected[index] == u'\u200B') SFH_REQUIRE(plan.positions[index].glyph.x_advance == 0);
-    }
-    SFH_REQUIRE(plan.tokens == std::vector<uint8_t>({0, 1, 0, 1, 0}));
-    SFH_REQUIRE(result.original_calls == 0);
-}
-
-SFH_TEST(font_hook_western_typography_keeps_original_font) {
-    // Include these glyphs in the replacement: otherwise missing-glyph fallback
-    // would hide the unwanted font substitution.
-    const auto master = make_master({uint32_t(u'A'), 0x00E9u, 0x0153u, 0x1E9Eu,
-        0x00A0u, 0x2014u, 0x2018u, 0x2019u, 0x201Cu, 0x201Du, 0x2026u,
-        0x20ACu, 0xFB01u, 0x4E39u, 0x3002u, 0xFF01u});
-    for (const auto* sample : {u"A\u00E9", u"\u0153\u1E9E", u"A\u00A0A",
-             u"\u201CA\u201D\u2014\u2026", u"\u2018A\u2019", u"\u20ACA", u"\uFB01"}) {
-        const std::u16string text{sample};
-        const auto decision = sfh::decide_route(master.get(), true, text);
-        SFH_REQUIRE(decision.route == sfh::Route::original);
-        SFH_REQUIRE(decision.error == sfh::PlanError::none);
-    }
-    for (const auto* sample : {u"\u201CA\u4E39\u201D", u"\u3002", u"\uFF01"}) {
-        const std::u16string text{sample};
-        SFH_REQUIRE(sfh::decide_route(master.get(), true, text).route == sfh::Route::external);
-    }
-}
-
-SFH_TEST(font_hook_configured_multiline_chinese_run_stays_external) {
-    const auto master = make_master({uint32_t(u' '), 0x4F60u, 0x597Du});
-    const std::u16string text{u"\u4F60\n\u597D"};
-
-    const auto decision = sfh::decide_route(master.get(), true, text);
-
-    SFH_REQUIRE(decision.route == sfh::Route::external);
-    SFH_REQUIRE(decision.error == sfh::PlanError::none);
-    SFH_REQUIRE(decision.plan.positions.size() == text.size());
-    SFH_REQUIRE(decision.plan.tokens[1] == uint8_t(sfh::BreakToken::both));
-    SFH_REQUIRE(decision.plan.positions[1].glyph.x_advance ==
-                master->glyph_for(uint32_t(u' '))->x_advance);
-}
-
-SFH_TEST(locale_route_switch_delegates_english_without_touching_master) {
-    const auto master = make_master({uint32_t(u' '), uint32_t(u'A'), 0x4E39u});
-    sfh::LocaleState locale({static_cast<std::uint8_t>('Q'), sfh::LocaleMode::zh});
-    SFH_REQUIRE(locale.mode() == sfh::LocaleMode::zh);
-    SFH_REQUIRE(master->index_for(0x4E39u).has_value());
-    const std::u16string text{u"A\u4E39"};
-    const auto baseline = sfh::decide_route(master.get(), true, text);
-    SFH_REQUIRE(baseline.route == sfh::Route::external);
-    const auto chinese = sfh::decide_route(master.get(), true, text, &locale);
-    SFH_REQUIRE(chinese.route == sfh::Route::external);
-    locale.set_mode(sfh::LocaleMode::en);
-    const auto english = sfh::decide_route(master.get(), true, text, &locale);
-    SFH_REQUIRE(english.route == sfh::Route::original);
-    SFH_REQUIRE(master->index_for(0x4E39u).has_value());
-}
-
-SFH_TEST(font_hook_mixed_run_requires_every_code_unit_in_external_master) {
-    const auto master = make_master({0x4E39u});
-    auto result = sfh::decide_route(master.get(), true, u"A\u4E39");
-    SFH_REQUIRE(result.route == sfh::Route::original);
-    SFH_REQUIRE(result.error == sfh::PlanError::missing_glyph);
-}
-
-SFH_TEST(font_hook_carrier_copies_header_and_appends_one_missing_glyph) {
-    const auto master = make_master({uint32_t(u'?'), 0x4E39u});
-    sfh::Glyph missing = *master->glyph_for(uint32_t(u'?'));
-    missing.codepoint = 0xFFFDu;
-
-    const auto carrier = sfh::make_carrier_font(*master, missing);
-
-    SFH_REQUIRE(carrier.size() == sizeof(sfh::DiskHeader) + sizeof(sfh::DiskGlyph));
-    sfh::DiskHeader header{};
-    sfh::DiskGlyph glyph{};
-    std::memcpy(&header, carrier.data(), sizeof(header));
-    std::memcpy(&glyph, carrier.data() + sizeof(header), sizeof(glyph));
-    SFH_REQUIRE(header.glyph_count == 1);
-    SFH_REQUIRE(header.ligature_count == 0);
-    SFH_REQUIRE(header.kerning_count == 0);
-    SFH_REQUIRE(glyph.codepoint == 0xFFFDu);
 }
 
 SFH_TEST(font_hook_identity_registry_records_and_erases_object_names) {
@@ -1346,7 +1181,7 @@ SFH_TEST(font_hook_scales_only_marker_font_creation_without_compounding) {
     reset_hook_fake();
     hook_methods[22] = as_imp(&original_marker_style);
     hook_methods[23] = as_imp(&original_marker_factory);
-    const auto root = make_hook_config_root({}, false, "1.0\nmap_label_scale=1.5");
+    const auto root = make_hook_config_root("1.0\nmap_label_scale=1.5");
     const auto config = sfh::load_config(root);
     SFH_REQUIRE(config.config.has_value());
     auto api = object_api();
@@ -1419,7 +1254,7 @@ SFH_TEST(font_hooks_markup_italic_applies_configured_body_style_only_in_chinese)
     MarkupFontSet body{italic_font, bold_font, bold_italic_font, nullptr};
     MarkupFontSet journal{journal_font, bold_font, bold_italic_font, nullptr};
     MarkupFontSet title{italic_font, bold_font, bold_italic_font, italic_font};
-    const auto config = sfh::load_config(make_hook_config_root({}, false, "1.0", style));
+    const auto config = sfh::load_config(make_hook_config_root("1.0", style));
     SFH_REQUIRE(config.config.has_value());
     auto api = object_api();
     sfh::RuntimeBridge bridge(api);
@@ -1850,7 +1685,7 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
     const bool enlarged = GetEnvironmentVariableW(L"SFH_PLAYER_SCALE_CHILD", nullptr, 0) != 0;
     const bool distance = GetEnvironmentVariableW(L"SFH_DISTANCE_CHILD", nullptr, 0) != 0;
     dynamic_texture_class = true;
-    const auto root = make_hook_config_root({}, false, enlarged ? "1.25" : "1.0");
+    const auto root = make_hook_config_root(enlarged ? "1.25" : "1.0");
     const auto config = sfh::load_config(root);
     SFH_REQUIRE(config.status == sfh::ConfigLoadStatus::loaded);
     SFH_REQUIRE(config.config.has_value());
@@ -1866,7 +1701,6 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
     sfh::Logger route_logger;
     SFH_REQUIRE(route_logger.open(route_log_path.c_str()));
     sfh::FontHookState hooks(api, *config.config, proxies, proxy_class, &route_logger);
-    SFH_REQUIRE(!hooks.diagnostic_observation().has_value());
     SFH_REQUIRE(hooks.bind_dynamic_atlas("Baskerville", master, make_dynamic_atlas(*master)));
     SFH_REQUIRE(hooks.bind_dynamic_atlas("Helvetica", master, make_dynamic_atlas(*master)));
     SFH_REQUIRE(hooks.prepare(bridge, gate));
@@ -2020,7 +1854,6 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
     SFH_REQUIRE(!hooks.identities().find(proxy).has_value());
     SFH_REQUIRE(super_lookup_calls == 0);
     SFH_REQUIRE(original_dealloc_calls == 0);
-    SFH_REQUIRE(!hooks.diagnostic_observation().has_value());
 
     observed_glyph_calls = 0;
     observed_codepoints.clear();
@@ -2082,270 +1915,6 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
     SFH_REQUIRE(original_dealloc_calls == dealloc_calls_after_rollback + 1);
 }
 
-SFH_TEST(font_hook_diagnostic_child) {
-    const auto* mode = diagnostic_child_mode();
-    if (!mode) return;
-    reset_hook_fake();
-    dynamic_texture_class = true;
-    const bool range = std::wcscmp(mode, L"range") == 0;
-    const bool phrase = std::wcscmp(mode, L"phrase") == 0;
-    const bool phrases = std::wcscmp(mode, L"phrases") == 0;
-    const auto root = make_hook_config_root(phrases
-        ? "replace_matching_runs=Baskerville:6211,80FD\n"
-          "replace_matching_runs=Baskerville-BoldItalic:541E,4E0B\n"
-          "replace_matching_runs=Helvetica-Bold:73BB,7483\n"
-        : phrase
-        ? "replace_matching_runs=Baskerville:6211,80FD,541E,4E0B,73BB,7483,800C,4E0D,4F24,8EAB,4F53\n"
-        : range ? "replace_next_range=Baskerville:4E00:300:2\n"
-                : "replace_next_run=Baskerville:4E39\n",
-        phrases);
-    const auto config = sfh::load_config(root);
-    SFH_REQUIRE(config.status == sfh::ConfigLoadStatus::loaded);
-    SFH_REQUIRE(config.config.has_value());
-    std::vector<std::uint32_t> codepoints{uint32_t(u'?'), uint32_t(u'A')};
-    if (phrase || phrases) {
-        const std::array phrase_codepoints{
-            0x6211u, 0x80FDu, 0x541Eu, 0x4E0Bu, 0x73BBu, 0x7483u,
-            0x800Cu, 0x4E0Du, 0x4F24u, 0x8EABu, 0x4F53u,
-        };
-        codepoints.insert(codepoints.end(), phrase_codepoints.begin(), phrase_codepoints.end());
-    } else if (range) {
-        for (std::uint32_t offset = 0; offset < 300; ++offset) {
-            codepoints.push_back(0x4E00u + offset);
-        }
-    } else {
-        codepoints.push_back(0x4E39u);
-    }
-    const auto master = make_master(codepoints);
-    auto api = object_api();
-    sfh::RuntimeBridge bridge(api);
-    sfh::ProxyRegistry proxies(api);
-    const auto proxy_class = sfh::register_proxy_class(bridge, proxies);
-    SFH_REQUIRE(proxy_class == pointer_at<sfh::ObjcClass>(103));
-    sfh::HookGate gate;
-    const auto log_path = root / L"diagnostic.log";
-    sfh::Logger logger;
-    logger.set_min_level(sfh::LogSeverity::info);
-    if (range || phrase || phrases) SFH_REQUIRE(logger.open(log_path.c_str()));
-    sfh::FontHookState hooks(api, *config.config, proxies, proxy_class,
-                             range || phrase || phrases ? &logger : nullptr);
-    SFH_REQUIRE(hooks.bind_dynamic_atlas("Baskerville", master, make_dynamic_atlas(*master)));
-    SFH_REQUIRE(hooks.bind_dynamic_atlas("Helvetica", master, make_dynamic_atlas(*master)));
-    if (phrases) {
-        SFH_REQUIRE(hooks.bind_dynamic_atlas("Baskerville-BoldItalic", master, make_dynamic_atlas(*master)));
-        SFH_REQUIRE(hooks.bind_dynamic_atlas("Helvetica-Bold", master, make_dynamic_atlas(*master)));
-    }
-    SFH_REQUIRE(hooks.prepare(bridge, gate));
-    sfh::HookTransaction transaction(api);
-    SFH_REQUIRE(hooks.stage(transaction));
-    transaction.commit();
-    gate.enable();
-
-    const auto font_data = pointer_at<sfh::ObjcId>(401);
-    const auto font = pointer_at<sfh::ObjcId>(402);
-    const auto name = pointer_at<sfh::ObjcId>(301);
-    const auto data = pointer_at<sfh::ObjcId>(302);
-    const auto run = pointer_at<sfh::ObjcId>(304);
-    SFH_REQUIRE(sfh::font_data_init_hook(font_data, object_selector("initWithName:data:"),
-                                         name, data) == font_data);
-
-    const uint16_t ascii[] = {uint16_t(u'A'), 0};
-    if (phrases) {
-        emit_glyph_calls = true;
-        struct Case {
-            const char* font;
-            std::vector<std::uint32_t> expected;
-        };
-        const std::array cases{
-            Case{"Baskerville", {0x6211u, 0x80FDu}},
-            Case{"Baskerville-BoldItalic", {0x541Eu, 0x4E0Bu}},
-            Case{"Helvetica-Bold", {0x73BBu, 0x7483u}},
-        };
-        const uint16_t run_text[]{uint16_t(u'A'), uint16_t(u'B'), uint16_t(u'C'), 0};
-        const sfh::ObjcObjects objects(api);
-        for (const auto& test : cases) {
-            utf8_value = test.font;
-            SFH_REQUIRE(sfh::font_data_init_hook(
-                font_data, object_selector("initWithName:data:"), name, data) == font_data);
-            observed_codepoints.clear();
-            SFH_REQUIRE(sfh::font_run_hook(
-                font, object_selector("runForChars:size:kerning:"), run_text, 3, 1.5f) == run);
-            SFH_REQUIRE(observed_visible_codepoints() == test.expected);
-            SFH_REQUIRE(objects.release(run));
-        }
-        SFH_REQUIRE(original_run_calls == 0);
-    } else if (phrase) {
-        const uint16_t empty[] = {0};
-        SFH_REQUIRE(sfh::font_run_hook(font, object_selector("runForChars:size:kerning:"),
-                                       empty, 0, 1.5f) == pointer_at<sfh::ObjcId>(500));
-        utf8_value = "Helvetica";
-        SFH_REQUIRE(sfh::font_data_init_hook(font_data, object_selector("initWithName:data:"),
-                                             name, data) == font_data);
-        SFH_REQUIRE(sfh::font_run_hook(font, object_selector("runForChars:size:kerning:"),
-                                       ascii, 1, 1.5f) == pointer_at<sfh::ObjcId>(500));
-        utf8_value = "Baskerville";
-        SFH_REQUIRE(sfh::font_data_init_hook(font_data, object_selector("initWithName:data:"),
-                                             name, data) == font_data);
-        emit_glyph_calls = true;
-        const uint16_t short_run[] = {uint16_t(u'A'), uint16_t(u'B'), uint16_t(u'C'), 0};
-        SFH_REQUIRE(sfh::font_run_hook(font, object_selector("runForChars:size:kerning:"),
-                                       short_run, 3, 1.5f) == run);
-        SFH_REQUIRE(length_argument == 21);
-        SFH_REQUIRE(observed_visible_codepoints() == std::vector<uint32_t>({
-            0x6211u, 0x80FDu, 0x541Eu, 0x4E0Bu, 0x73BBu, 0x7483u,
-            0x800Cu, 0x4E0Du, 0x4F24u, 0x8EABu, 0x4F53u,
-        }));
-        const sfh::ObjcObjects objects(api);
-        SFH_REQUIRE(objects.release(run));
-
-        const uint16_t long_run[] = {
-            uint16_t(u'A'), uint16_t(u'B'), uint16_t(u'C'), uint16_t(u'D'),
-            uint16_t(u'E'), uint16_t(u'F'), uint16_t(u'G'), uint16_t(u'H'),
-            uint16_t(u'I'), uint16_t(u'J'), uint16_t(u'K'), uint16_t(u'L'),
-            uint16_t(u'M'), 0,
-        };
-        proxy_texture_calls_to_emit = 2;
-        observed_codepoints.clear();
-        SFH_REQUIRE(sfh::font_run_hook(font, object_selector("runForChars:size:kerning:"),
-                                       long_run, 13, 1.5f) == run);
-        SFH_REQUIRE(length_argument == 21);
-        SFH_REQUIRE(observed_visible_codepoints() == std::vector<uint32_t>({
-            0x6211u, 0x80FDu, 0x541Eu, 0x4E0Bu, 0x73BBu, 0x7483u,
-            0x800Cu, 0x4E0Du, 0x4F24u, 0x8EABu, 0x4F53u,
-        }));
-        SFH_REQUIRE(original_run_calls == 2);
-        SFH_REQUIRE(objects.release(run));
-        logger.close();
-        std::ifstream input(log_path, std::ios::binary);
-        const std::string log{std::istreambuf_iterator<char>{input},
-                              std::istreambuf_iterator<char>{}};
-        const std::string zero_calls =
-            "severity=INFO] diagnostic texture font=Baskerville start=U+6211 texture_calls=0";
-        const std::string multiple_calls =
-            "severity=INFO] diagnostic texture font=Baskerville start=U+6211 texture_calls=2";
-        const auto zero_position = log.find(zero_calls);
-        const auto multiple_position = log.find(multiple_calls);
-        SFH_REQUIRE(zero_position != std::string::npos);
-        SFH_REQUIRE(log.find(zero_calls, zero_position + 1) == std::string::npos);
-        SFH_REQUIRE(multiple_position != std::string::npos);
-        SFH_REQUIRE(log.find(multiple_calls, multiple_position + 1) == std::string::npos);
-    } else if (std::wcscmp(mode, L"sequential") == 0) {
-        const uint16_t empty[] = {0};
-        SFH_REQUIRE(sfh::font_run_hook(font, object_selector("runForChars:size:kerning:"),
-                                       empty, 0, 1.5f) == pointer_at<sfh::ObjcId>(500));
-        SFH_REQUIRE(!hooks.diagnostic_observation().has_value());
-        utf8_value = "Helvetica";
-        SFH_REQUIRE(sfh::font_data_init_hook(font_data, object_selector("initWithName:data:"),
-                                             name, data) == font_data);
-        SFH_REQUIRE(sfh::font_run_hook(font, object_selector("runForChars:size:kerning:"),
-                                       ascii, 1, 1.5f) == pointer_at<sfh::ObjcId>(500));
-        SFH_REQUIRE(!hooks.diagnostic_observation().has_value());
-        utf8_value = "Baskerville";
-        SFH_REQUIRE(sfh::font_data_init_hook(font_data, object_selector("initWithName:data:"),
-                                             name, data) == font_data);
-        emit_glyph_calls = true;
-        SFH_REQUIRE(sfh::font_run_hook(font, object_selector("runForChars:size:kerning:"),
-                                       ascii, 1, 1.5f) == run);
-        SFH_REQUIRE(observed_codepoints == std::vector<uint32_t>({0x4E39u}));
-        SFH_REQUIRE(length_argument == 1);
-        const auto observation = hooks.diagnostic_observation();
-        SFH_REQUIRE(observation.has_value());
-        SFH_REQUIRE(observation->codepoint == 0x4E39u);
-        SFH_REQUIRE(observation->master_index == 2u);
-        const sfh::ObjcObjects objects(api);
-        SFH_REQUIRE(objects.release(run));
-        SFH_REQUIRE(sfh::font_run_hook(font, object_selector("runForChars:size:kerning:"),
-                                       ascii, 1, 1.5f) == pointer_at<sfh::ObjcId>(500));
-        SFH_REQUIRE(original_run_calls == 3);
-    } else if (std::wcscmp(mode, L"concurrent") == 0) {
-        emit_glyph_calls = true;
-        const auto start = CreateEventW(nullptr, TRUE, FALSE, nullptr);
-        SFH_REQUIRE(start != nullptr);
-        std::array<DiagnosticThreadCall, 2> calls{{{start, nullptr}, {start, nullptr}}};
-        std::array<HANDLE, 2> threads{
-            CreateThread(nullptr, 0, &call_diagnostic_run, &calls[0], 0, nullptr),
-            CreateThread(nullptr, 0, &call_diagnostic_run, &calls[1], 0, nullptr),
-        };
-        SFH_REQUIRE(threads[0] != nullptr && threads[1] != nullptr);
-        SFH_REQUIRE(SetEvent(start) != FALSE);
-        SFH_REQUIRE(WaitForMultipleObjects(static_cast<DWORD>(threads.size()), threads.data(),
-                                           TRUE, 1000) == WAIT_OBJECT_0);
-        const auto external_count = static_cast<int>(calls[0].result == run) +
-            static_cast<int>(calls[1].result == run);
-        SFH_REQUIRE(external_count == 1);
-        SFH_REQUIRE(original_run_calls == 1);
-        SFH_REQUIRE(observed_codepoints == std::vector<uint32_t>({0x4E39u}));
-        const auto observation = hooks.diagnostic_observation();
-        SFH_REQUIRE(observation.has_value());
-        SFH_REQUIRE(observation->codepoint == 0x4E39u);
-        SFH_REQUIRE(observation->master_index == 2u);
-        const sfh::ObjcObjects objects(api);
-        SFH_REQUIRE(objects.release(run));
-        CloseHandle(threads[0]);
-        CloseHandle(threads[1]);
-        CloseHandle(start);
-    } else if (range) {
-        emit_glyph_calls = true;
-        SFH_REQUIRE(sfh::font_run_hook(font, object_selector("runForChars:size:kerning:"),
-                                       ascii, 1, 1.5f) == run);
-        SFH_REQUIRE(length_argument == 1199);
-        SFH_REQUIRE(observed_codepoints.size() == 1199);
-        SFH_REQUIRE(observed_codepoints[0] == 0x4E00u);
-        SFH_REQUIRE(observed_codepoints[598] == 0x4F2Bu);
-        SFH_REQUIRE(observed_codepoints[600] == 0x4E00u);
-        SFH_REQUIRE(observed_codepoints[1198] == 0x4F2Bu);
-        const auto observation = hooks.diagnostic_observation();
-        SFH_REQUIRE(observation.has_value());
-        SFH_REQUIRE(observation->codepoint == 0x4E00u);
-        SFH_REQUIRE(observation->master_index == 2u);
-        SFH_REQUIRE(observation->run_length == 1199u);
-        SFH_REQUIRE(observation->distinct_codepoint_count == 300u);
-        logger.close();
-        std::ifstream input(log_path, std::ios::binary);
-        const std::string log{std::istreambuf_iterator<char>{input},
-                              std::istreambuf_iterator<char>{}};
-        SFH_REQUIRE(log.find("diagnostic font=Baskerville replacement=zh_Baskerville "
-                             "start=U+4E00 codepoint=U+4E00 point_size=18.000 kerning=1.500 "
-                             "source_run_length=1 source_first=U+0041 master_index=2 "
-                             "run_length=1199 distinct_codepoints=300 "
-                             "glyph_calls=1199 construction_complete=true outcome=success") !=
-                    std::string::npos);
-        const sfh::ObjcObjects objects(api);
-        SFH_REQUIRE(objects.release(run));
-    } else {
-        SFH_REQUIRE(false);
-    }
-
-    gate.disable();
-    transaction.rollback();
-    SFH_REQUIRE(gate.wait_idle(1000));
-    hooks.retire_after_rollback();
-}
-
-SFH_TEST(font_hook_diagnostic_consumes_first_matching_nonempty_run_once) {
-    if (diagnostic_child_mode()) return;
-    SFH_REQUIRE(run_diagnostic_child_process(L"sequential") == 0);
-}
-
-SFH_TEST(font_hook_diagnostic_concurrent_matching_calls_consume_once) {
-    if (diagnostic_child_mode()) return;
-    SFH_REQUIRE(run_diagnostic_child_process(L"concurrent") == 0);
-}
-
-SFH_TEST(font_hook_diagnostic_routes_600_position_range) {
-    if (diagnostic_child_mode()) return;
-    SFH_REQUIRE(run_diagnostic_child_process(L"range") == 0);
-}
-
-SFH_TEST(font_hook_diagnostic_persistently_replaces_matching_runs_with_phrase) {
-    if (diagnostic_child_mode()) return;
-    SFH_REQUIRE(run_diagnostic_child_process(L"phrase") == 0);
-}
-
-SFH_TEST(font_hook_diagnostic_persistently_replaces_multiple_fonts) {
-    if (diagnostic_child_mode()) return;
-    SFH_REQUIRE(run_diagnostic_child_process(L"phrases") == 0);
-}
 
 namespace {
 
@@ -2698,7 +2267,7 @@ SFH_TEST(font_hook_h5_runtime_child) {
     hook_methods[h5_finish] = as_imp(&h5_original_finish);
     dynamic_texture_class = true;
     const auto directory = L"sfh_h5_hook_config_" + std::to_wstring(GetCurrentProcessId());
-    const auto root = make_hook_config_root({}, false, "1.0", "bold", directory.c_str());
+    const auto root = make_hook_config_root("1.0", "bold", directory.c_str());
     const auto config = sfh::load_config(root);
     std::filesystem::remove(root / L"mods" / L"SorceryFontHook.ini");
     std::filesystem::remove(root / L"mods");
@@ -2842,7 +2411,7 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
         return self;
     });
     dynamic_texture_class = true;
-    const auto config = sfh::load_config(make_hook_config_root({}, false, "1.0", mode));
+    const auto config = sfh::load_config(make_hook_config_root("1.0", mode));
     SFH_REQUIRE(config.config);
     auto api = h5_object_api();
     sfh::RuntimeBridge bridge(api);

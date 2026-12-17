@@ -269,11 +269,14 @@ sfh::RuntimeApi fake_api() {
     return api;
 }
 
-constexpr auto dictionary_json = R"({
-    "schema":"sorcery-ui-strings/v1",
-    "exact":{"Cancel":"\u53d6\u6d88","A\ud83d\ude00":"\u6b22\u7b11"},
-    "format":{"DAY %d":"\u7b2c %d \u5929"}
-})";
+constexpr auto dictionary_tsv =
+    "exact\tCancel\t\xe5\x8f\x96\xe6\xb6\x88\n"
+    "exact\tA\xf0\x9f\x98\x80\t\xe6\xac\xa2\xe7\xac\x91\n"
+    "exact\tView items\\n\t查看物品\\n\n"
+    "exact\tA\\tB\\r\\\\n\tC\\tD\\r\\\\n\r\n"
+    "format\tDAY %d\t\xe7\xac\xac %d \xe5\xa4\xa9\n"
+    "format\tEnter this spell name at the start of\\nPart %d to continue any of your saved adventures."
+    "\t在第%d部开篇输入此法术名，\\n即可继续你已保存的任意冒险进度。\n";
 
 class TempDirectory {
 public:
@@ -291,9 +294,9 @@ public:
         std::error_code error;
         std::filesystem::remove_all(root, error);
     }
-    void write_dictionary(std::string_view json) const {
-        std::ofstream output(root / L"localization" / L"ui-strings.json", std::ios::binary);
-        SFH_REQUIRE(static_cast<bool>(output << json));
+    void write_dictionary(std::string_view tsv) const {
+        std::ofstream output(root / L"localization" / L"ui-strings.tsv", std::ios::binary);
+        SFH_REQUIRE(static_cast<bool>(output << tsv));
     }
     std::filesystem::path root;
 };
@@ -352,7 +355,7 @@ public:
 
 private:
     bool write_dictionary(bool capture) const {
-        directory.write_dictionary(dictionary_json);
+        directory.write_dictionary(dictionary_tsv);
         return capture;
     }
 
@@ -370,19 +373,21 @@ SFH_TEST(ui_text_skips_missing_empty_and_damaged_dictionaries) {
     sfh::RuntimeBridge bridge(api);
     sfh::HookGate gate;
     SFH_REQUIRE(!sfh::UiTextHookState(api, directory.root, false, nullptr).prepare(bridge, gate));
-    for (const auto json : {
-            "{",
-            R"({"schema":"unknown","exact":{"Cancel":"OK"},"format":{}})",
-            R"({"schema":"sorcery-ui-strings/v1","exact":{"Cancel":"OK"},"format":[]})",
-            R"({"schema":"sorcery-ui-strings/v1","exact":{},"format":{}})"}) {
-        directory.write_dictionary(json);
+    for (const auto tsv : {
+            "exact\tCancel",
+            "unknown\tCancel\tOK",
+            "exact\tCancel\tOK\\x",
+            "exact\tCancel\tOK\\",
+            "exact\tCancel\tOK\nformat\tDAY %d",
+            ""}) {
+        directory.write_dictionary(tsv);
         SFH_REQUIRE(!sfh::UiTextHookState(api, directory.root, false, nullptr).prepare(bridge, gate));
     }
 }
 
 SFH_TEST(ui_text_replaces_exact_setters_and_format_before_forwarding_arguments) {
     TempDirectory directory;
-    directory.write_dictionary(dictionary_json);
+    directory.write_dictionary(dictionary_tsv);
     const auto api = fake_api();
     sfh::RuntimeBridge bridge(api);
     sfh::HookGate gate;
@@ -400,6 +405,10 @@ SFH_TEST(ui_text_replaces_exact_setters_and_format_before_forwarding_arguments) 
         invoke_setter(index, "Cancel");
         SFH_REQUIRE(seen_string() == "\xe5\x8f\x96\xe6\xb6\x88");
     }
+    invoke_setter(3, "View items\n");
+    SFH_REQUIRE(seen_string() == "查看物品\n");
+    invoke_setter(3, "A\tB\r\\n");
+    SFH_REQUIRE(seen_string() == "C\tD\r\\n");
     using ButtonFn = void (*)(sfh::ObjcId, sfh::Selector, sfh::ObjcId, std::int32_t);
     std::bit_cast<ButtonFn>(methods[4].implementation)(
         nullptr, fake_selector("setTitle:forState:"), as_object("Cancel"), 4);
@@ -409,6 +418,9 @@ SFH_TEST(ui_text_replaces_exact_setters_and_format_before_forwarding_arguments) 
     SFH_REQUIRE(invoke_format(2, locale_object, "DAY %d", 7) != nullptr);
     SFH_REQUIRE(seen_string() == "\xe7\xac\xac %d \xe5\xa4\xa9");
     SFH_REQUIRE(seen_locale == locale_object && seen_number == 7);
+    SFH_REQUIRE(invoke_format(2, locale_object,
+        "Enter this spell name at the start of\nPart %d to continue any of your saved adventures.", 4) != nullptr);
+    SFH_REQUIRE(seen_string() == "在第%d部开篇输入此法术名，\n即可继续你已保存的任意冒险进度。" && seen_number == 4);
     SFH_REQUIRE(methods[7].implementation == imp(&original_format));
 
     locale.set_mode(sfh::LocaleMode::en);
@@ -428,7 +440,7 @@ SFH_TEST(ui_text_replaces_exact_setters_and_format_before_forwarding_arguments) 
 
 SFH_TEST(ui_text_perf_1m_formats) {
     TempDirectory directory;
-    directory.write_dictionary(dictionary_json);
+    directory.write_dictionary(dictionary_tsv);
     const auto api = fake_api();
     constant_fixture = true;
     sfh::RuntimeBridge bridge(api);
@@ -460,7 +472,7 @@ SFH_TEST(ui_text_perf_1m_formats) {
 
 SFH_TEST(ui_text_skips_only_methods_with_mismatched_abi) {
     TempDirectory directory;
-    directory.write_dictionary(dictionary_json);
+    directory.write_dictionary(dictionary_tsv);
     const auto api = fake_api();
     methods[2].encoding = "@16@0:4@8*12";
     methods[3].encoding = "v16@0:4@8i12";
@@ -486,7 +498,7 @@ SFH_TEST(ui_text_skips_only_methods_with_mismatched_abi) {
 
 SFH_TEST(ui_text_falls_back_to_nsstring_when_placeholder_lacks_initializer) {
     TempDirectory directory;
-    directory.write_dictionary(dictionary_json);
+    directory.write_dictionary(dictionary_tsv);
     const auto api = fake_api();
     methods[2].owner = {};
     sfh::RuntimeBridge bridge(api);
@@ -506,7 +518,7 @@ SFH_TEST(ui_text_falls_back_to_nsstring_when_placeholder_lacks_initializer) {
 
 SFH_TEST(ui_text_failed_stage_restores_its_methods_only) {
     TempDirectory directory;
-    directory.write_dictionary(dictionary_json);
+    directory.write_dictionary(dictionary_tsv);
     const auto api = fake_api();
     fail_attributed_stage = true;
     sfh::RuntimeBridge bridge(api);

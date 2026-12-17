@@ -1,7 +1,7 @@
 import struct
 import unittest
 
-from packages.packager.locale_pak import build_locale_pak, read_locale_pak
+from compiler.packager.locale_pak import build_locale_pak, read_locale_pak
 
 
 class LocalePakTests(unittest.TestCase):

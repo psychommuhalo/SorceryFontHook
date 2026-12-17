@@ -13,15 +13,15 @@ from unittest.mock import patch
 from urllib.request import ProxyHandler, build_opener
 from zipfile import ZipFile, ZipInfo
 
-from packages.template_lab.__main__ import main
-from packages.template_lab.paratranz_api import (
+from compiler.template_lab.__main__ import main
+from compiler.template_lab.paratranz_api import (
     ParaTranzClient,
     ParaTranzError,
     _file_cache_signature,
     paratranz_status,
     pull_paratranz,
+    restore_paratranz_shards,
 )
-from packages.template_lab.paratranz_exchange import SCHEMA
 
 
 PROJECT = "/api/projects/14173"
@@ -107,7 +107,7 @@ class ParaTranzApiTests(unittest.TestCase):
 
     def run_cli(self, command, *args):
         stdout, stderr = StringIO(), StringIO()
-        with patch("packages.template_lab.paratranz_api.ParaTranzClient", side_effect=self.make_client), \
+        with patch("compiler.template_lab.paratranz_api.ParaTranzClient", side_effect=self.make_client), \
                 redirect_stdout(stdout), redirect_stderr(stderr):
             code = main([command, "--project-id", "14173", "--token-env", TOKEN_ENV, *map(str, args)])
         self.assertNotIn(self.token, stdout.getvalue() + stderr.getvalue())
@@ -285,16 +285,15 @@ class ParaTranzApiTests(unittest.TestCase):
         pull_paratranz(self.client, 14173, target, mode="files")
         self.assertEqual(json.loads((target / "S2/story.json.json").read_bytes()), [row("line")])
 
-    def test_files_mode_restores_shards_with_or_without_baseline(self):
+    def test_files_mode_restores_shards(self):
         part1 = "S2/story.__ptpart-001-of-002.json"
         part2 = "S2/story.__ptpart-002-of-002.json"
         route = "S2/story.json"
-        for _ in range(2):
-            self.reply("GET", PROJECT + "/files", [file_info(part2, 2), file_info(part1)])
-            self.reply("GET", PROJECT + "/files/1/translation",
-                       {"translation": [dict(row("first"), id=41, context=None)]})
-            self.reply("GET", PROJECT + "/files/2/translation",
-                       b"\xef\xbb\xbf" + json.dumps([row("second")]).encode())
+        self.reply("GET", PROJECT + "/files", [file_info(part2, 2), file_info(part1)])
+        self.reply("GET", PROJECT + "/files/1/translation",
+                   {"translation": [dict(row("first"), id=41, context=None)]})
+        self.reply("GET", PROJECT + "/files/2/translation",
+                   b"\xef\xbb\xbf" + json.dumps([row("second")]).encode())
         target = self.root / "download"
         report = self.root / "pull-report.json"
         code, _, stderr = self.run_cli("pull-paratranz", "--mode", "files", "--restore-shards",
@@ -303,13 +302,10 @@ class ParaTranzApiTests(unittest.TestCase):
         self.assertEqual(json.loads(report.read_bytes())["routes"], 1)
         self.assertTrue((target / route).read_bytes().startswith(b"["))
         self.assertEqual(json.loads((target / route).read_bytes()), [row("first"), row("second")])
-        self.local_json("baseline/" + route, [row("second"), row("first")])
-        manifest = self.local_json("manifest.json", {"schema": SCHEMA, "files": [{
-            "relative_path": route, "parts": [{"path": part1, "rows": 1}, {"path": part2, "rows": 1}],
-        }]})
-        pull_paratranz(self.client, 14173, target, mode="files", restore_shards=True,
-                       manifest=manifest, baseline_root=self.root / "baseline")
-        self.assertEqual(json.loads((target / route).read_bytes()), [row("second"), row("first")])
+        self.local_json("parts/" + part1, [row("first")])
+        self.local_json("parts/" + part2, [row("second")])
+        restore_paratranz_shards(self.root / "parts", target)
+        self.assertEqual(json.loads((target / route).read_bytes()), [row("first"), row("second")])
 
     def test_strip_context_preserves_translation_and_separates_cached_outputs(self):
         target = self.root / "output"

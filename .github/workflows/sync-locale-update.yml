@@ -37,23 +37,16 @@ jobs:
           FORCE: ${{ inputs.force_publish || false }}
         run: |
           mkdir -p .generated/sync
-          python -m packages.template_lab paratranz-status \
+          python -m compiler.template_lab paratranz-status \
             --project-id 14173 \
             --compare-feed https://github.com/psychommuhalo/SorceryFontHook/releases/download/locale-latest/locale-update.json \
             --json-out .generated/sync/status.json
           echo "should_publish=$(jq -r '.changed or (env.FORCE == "true")' .generated/sync/status.json)" >> "$GITHUB_OUTPUT"
-          echo "fingerprint=$(jq -r '.paratranz_fingerprint' .generated/sync/status.json)" >> "$GITHUB_OUTPUT"
-      - name: 缓存增量译文和源码图
+      - name: 安装打包依赖
         if: steps.compare.outputs.should_publish == 'true'
-        uses: actions/cache@v4
-        with:
-          path: |
-            .generated/cache/paratranz-files
-            .generated/cache/localization-toolchain/source-graph
-          key: locale-sync-v3-${{ hashFiles('config/paratranz-registry.json', 'packages/packager/*.py') }}-${{ steps.compare.outputs.fingerprint }}
-          restore-keys: |
-            locale-sync-v3-${{ hashFiles('config/paratranz-registry.json', 'packages/packager/*.py') }}-
-            locale-sync-v3-
+        run: |
+          python -m pip install orjson
+          sudo apt-get install -y 7zip
       - name: 拉取私有原版输入
         if: steps.compare.outputs.should_publish == 'true'
         uses: actions/checkout@v4
@@ -62,7 +55,7 @@ jobs:
           path: .generated/locale-inputs
           ssh-key: ${{ secrets.LOCALE_INPUTS_DEPLOY_KEY }}
           persist-credentials: false
-      - name: 准备原版原文与元数据
+      - name: 准备原版原文
         if: steps.compare.outputs.should_publish == 'true'
         run: |
           python - <<'PY'
@@ -85,117 +78,58 @@ jobs:
                   target.write_bytes(zf.read(info))
                   extracted += 1
 
-          reg = json.loads(Path("config/paratranz-registry.json").read_bytes())
-          meta = json.loads((inputs_dir / "game-metadata.json").read_bytes())
-          for container in reg["containers"]:
-              obb_meta = meta["obbs"][container["source_obb"]]
-              if obb_meta["sha256"].lower() != container["source_obb_sha256"].lower():
-                  raise ValueError(f"metadata OBB mismatch: {container['source_obb']}")
-          print(f"已准备 {len(reg['containers'])} 个 OBB 元数据和 {extracted} 份原文。")
+          config = json.loads(Path("config/sources.json").read_bytes())
+          for folder in config["containers"]:
+              if not (source_root / folder).is_dir():
+                  raise ValueError(f"缺少原文目录 {folder}")
+          print(f"已准备 {extracted} 份原文。")
           PY
-      - name: 增量拉取译文
+      - name: 拉取译文
         if: steps.compare.outputs.should_publish == 'true'
         env:
           PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
         run: |
-          python -m packages.template_lab pull-paratranz \
+          python -m compiler.template_lab pull-paratranz \
             --project-id 14173 \
             --mode files \
             --strip-context \
-            --cache-dir .generated/cache/paratranz-files \
             --workers 6 \
             --output-dir .generated/paratranz-pull
           python - <<'PY'
           import json
           from pathlib import Path
           from shutil import copyfile
+          from compiler.packager.story_io import _shard_info
 
-          from packages.packager.release_inputs import _selected_files
-          from packages.packager.story_io import _shard_info
-
-          pull_root = Path(".generated/paratranz-pull")
-          src = pull_root / "模版句" if (pull_root / "模版句").is_dir() else pull_root
-          dst = Path("utf8/模版句")
-          registry = json.loads(Path("config/paratranz-registry.json").read_bytes())
-          allowed = {p.casefold(): p for p in registry["translation_paths"]}
-          allowed["common/native_ui.json"] = "common/native_ui.json"
+          src = Path(".generated/paratranz-pull")
+          if (src / "模版句").is_dir():
+              src /= "模版句"
+          dst = Path(".generated/sync/模版句")
+          routes = json.loads(Path("config/sources.json").read_bytes())["translation_paths"]
+          allowed = {name.casefold(): name for name in [*routes, "common/native_ui.json"]}
           allowed["common/native_ui.json.json"] = "common/native_ui.json"
-
-          def logical(rel: str) -> str:
+          for path in src.rglob("*.json"):
+              rel = path.relative_to(src).as_posix()
               shard = _shard_info(rel)
-              return (shard[0] + ".json") if shard else rel
-
-          incoming = {}
-          skipped = []
-          for p in sorted(src.rglob("*.json")):
-              if not p.is_file():
-                  continue
-              rel = p.relative_to(src).as_posix()
-              route = logical(rel)
-              key = route.casefold()
-              if key in allowed:
-                  incoming.setdefault(allowed[key], []).append((rel, p))
-              else:
-                  skipped.append(route)
-
-          expected_routes = set(allowed.values())
-          missing_routes = expected_routes - incoming.keys()
-          previous = pull_root / ".previous"
-          dst.rename(previous)
-          try:
-              if missing_routes:
-                  for route, path in _selected_files(previous):
-                      canonical = allowed.get(route.casefold())
-                      if canonical in missing_routes:
-                          rel = path.relative_to(previous).as_posix()
-                          incoming.setdefault(canonical, []).append((rel, path))
-              if set(incoming) != expected_routes or skipped:
-                  raise SystemExit(
-                      f"ParaTranz 路由同步异常：缺少 {sorted(expected_routes - incoming.keys())}，"
-                      f"未匹配 {sorted(set(skipped))}"
-                  )
-
-              normalized = pull_root / ".normalized"
-              normalized.mkdir()
-              synced_files = 0
-              for canon_route, items in sorted(incoming.items()):
-                  if canon_route in missing_routes:
-                      print(f"ParaTranz 暂缺 {canon_route}，保留本地译文文件")
-                  for rel, src_file in items:
-                      out_rel = rel if _shard_info(rel) else canon_route
-                      target = normalized / out_rel
-                      target.parent.mkdir(parents=True, exist_ok=True)
-                      if target.exists():
-                          raise ValueError(f"重复译文目标：{out_rel}")
-                      copyfile(src_file, target)
-                      if canon_route not in missing_routes:
-                          synced_files += 1
-              normalized.rename(dst)
-          except BaseException:
-              previous.rename(dst)
-              raise
-
-          print(json.dumps({
-              "source_root": src.as_posix(),
-              "synced_routes": len(incoming) - len(missing_routes),
-              "synced_files": synced_files,
-              "retained_local_routes": sorted(missing_routes),
-              "has_native_ui": "common/native_ui.json" in incoming,
-              "skipped_unregistered": sorted(set(skipped)),
-          }, ensure_ascii=False, indent=2))
+              key = shard[0] + ".json" if shard else rel
+              route = allowed[key.casefold()]
+              name = route[:-5] + rel[len(shard[0]):] if shard else route
+              target = dst / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              if target.exists():
+                  raise ValueError(f"重复译文路径 {name}")
+              copyfile(path, target)
           PY
       - name: 编译译文包
         if: steps.compare.outputs.should_publish == 'true'
         run: |
           version="locale-$(date -u +%Y%m%d-%H%M)"
-          python -m packages.packager.sorcery_build package-locale-update \
+          python -m compiler.packager.sorcery_build package-locale-update \
             --project-root . \
             --output-dir .generated/update \
             --version "$version" \
-            --locale-pak \
-            --template-context-root .generated/paratranz-pull/.previous \
-            --paratranz-status-json .generated/sync/status.json \
-            --game-metadata .generated/locale-inputs/game-metadata.json
+            --utf8-root .generated/sync \
+            --paratranz-status-json .generated/sync/status.json
       - name: 发布滚动更新
         if: steps.compare.outputs.should_publish == 'true'
         env:
