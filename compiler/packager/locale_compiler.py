@@ -3,6 +3,7 @@ import base64
 import gzip
 import re
 import subprocess
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from html.parser import HTMLParser
@@ -59,6 +60,40 @@ def _encode_story(main, indexed):
         ink.extend(data)
     main["indexed-content"] = indexed
     return orjson.dumps(main), bytes(ink)
+
+def _nested_dicts(node):
+    if type(node) is dict:
+        yield node
+        for child in node.values():
+            yield from _nested_dicts(child)
+    elif type(node) is list:
+        for child in node:
+            yield from _nested_dicts(child)
+
+def _target_knot(link):
+    if type(link) is str and link.startswith(":"):
+        return link[1:].partition(":")[0]
+
+def _dice_knots(stitches):
+    seeds = {"how_to_play_dice", "default_dice_play"}
+    outcomes = set()
+    for node in _nested_dicts(list(stitches.values())):
+        if node.get("action") != "Dice":
+            continue
+        links = node.get("userInfo", {}).get("links", {})
+        for field in ("firstBid", "defaultLines"):
+            seeds.update(_target_knot(link) for link in links.get(field, {}).values())
+        outcomes.update(_target_knot(links.get(field)) for field in ("win", "lose"))
+    internal = (seeds & stitches.keys()) - outcomes
+    pending = deque(internal)
+    while pending:
+        for node in _nested_dicts(stitches[pending.popleft()]):
+            for field in ("linkPath", "divert"):
+                target = _target_knot(node.get(field))
+                if target in stitches and target not in outcomes and target not in internal:
+                    internal.add(target)
+                    pending.append(target)
+    return internal
 
 def _walk(node, parts, path):
     steps = iter(parts)
@@ -324,6 +359,7 @@ def _clipped_body(key):
 
 def _render(doc, adapter, rows):
     lookup = list(doc["stitches"]) if adapter == "story" else _catalog(doc)
+    dice_knots = _dice_knots(doc["stitches"]) if adapter == "story" else set()
     plans = []
     writes = []
     spaces = {}
@@ -343,6 +379,8 @@ def _render(doc, adapter, rows):
         field = int(path[-1]) if type(target) is list else path[-1]
         if target[field] != row["original"]:
             raise ValueError(f"Source mismatch: {key}")
+        if dice_knots and field == "option" and path[0] == "stitches" and path[1] in dice_knots:
+            continue
         if text == " ":
             parent = doc
             for part in path:

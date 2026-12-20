@@ -146,3 +146,51 @@ class LocaleCompilerTests(unittest.TestCase):
             key=clipped, original=" ⟦Aorthe:01⟧ pouch of sand", translation="⟦Aorthe:01⟧一袋沙子", stage=1,
         )])
         self.assertEqual(nested, [" ", {"buildingBlock": "Aorthe"}, "一袋沙子"])
+
+    def test_dice_route_options_keep_english(self):
+        dice = {"action": "Dice", "userInfo": {"links": {
+            "firstBid": {"player": ":opening:bid"},
+            "defaultLines": {"AI": ":reply"},
+            "win": ":victory:leave", "lose": ":defeat",
+        }}}
+        doc = {"stitches": {
+            "tavern": {"content": [{"condition": "play", "then": [dice]}]},
+            "opening": {"stitches": {"bid": {"content": [
+                "The dice roll.", {"option": "Bid", "linkPath": ":raise_bid:again"},
+            ]}}},
+            "reply": {"content": [{"option": "Call"}]},
+            "raise_bid": {"stitches": {"again": {"content": [
+                {"condition": "rolling", "then": [{"divert": ":next_round"}]},
+            ]}}},
+            "next_round": {"content": [
+                {"option": "Roll", "linkPath": ":victory:leave"}, {"divert": ":defeat"},
+            ]},
+            "how_to_play_dice": {"content": [{"option": "Learn"}]},
+            "default_dice_play": {"content": [{"option": "Try again"}]},
+            "victory": {"stitches": {"leave": {"content": [
+                {"option": "Collect", "linkPath": ":after_game"},
+            ]}}},
+            "defeat": {"content": [{"option": "Pay", "linkPath": ":after_game"}]},
+            "after_game": {"content": [{"option": "Leave"}]},
+        }}
+        cases = [
+            ("opening/stitches/bid/content/0", "The dice roll.", "骰子滚动。", "骰子滚动。"),
+            ("opening/stitches/bid/content/1/option", "Bid", "下注", "Bid"),
+            ("reply/content/0/option", "Call", "跟注", "Call"),
+            ("next_round/content/0/option", "Roll", "掷骰", "Roll"),
+            ("how_to_play_dice/content/0/option", "Learn", "学习", "Learn"),
+            ("default_dice_play/content/0/option", "Try again", "再试一次", "Try again"),
+            ("victory/stitches/leave/content/0/option", "Collect", "收钱", "收钱"),
+            ("defeat/content/0/option", "Pay", "付钱", "付钱"),
+            ("after_game/content/0/option", "Leave", "离开", "离开"),
+        ]
+        compiler._render(doc, "story", [
+            dict(key=f"/stitches/{path}", original=original, translation=translation, stage=1)
+            for path, original, translation, _ in cases
+        ])
+        for path, _, _, expected in cases:
+            with self.subTest(path=path):
+                value = doc["stitches"]
+                for part in path.split("/"):
+                    value = value[int(part) if isinstance(value, list) else part]
+                self.assertEqual(value, expected)
