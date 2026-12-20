@@ -11,7 +11,9 @@
 #include <array>
 #include <bit>
 #include <charconv>
+#include <cmath>
 #include <filesystem>
+#include <format>
 #include <fstream>
 #include <utility>
 
@@ -240,6 +242,14 @@ std::wstring Utf8ToWide(std::string_view text) {
     return wide;
 }
 
+bool ParsePercent(const native_json::JsonValue& value, double& out) {
+    if (value.kind != native_json::JsonValue::Kind::number) return false;
+    const char* begin = value.number_value.data();
+    const char* end = begin + value.number_value.size();
+    const auto parsed = std::from_chars(begin, end, out);
+    return parsed.ec == std::errc{} && parsed.ptr == end && std::isfinite(out) && out >= 0 && out <= 100;
+}
+
 bool ReadInstalledIdentity(const fs::path& path, std::string& fingerprint, std::wstring& version) {
     std::ifstream file(path, std::ios::binary);
     if (!file) return false;
@@ -351,6 +361,15 @@ bool HttpDownloadVerifiedFile(std::wstring_view url, const fs::path& destination
     return true;
 }
 
+std::wstring FormatLocaleProgress(const LocaleUpdateInfo& info, bool show_reviewed) {
+    if (!info.has_progress) return {};
+    auto text = std::format(L"已翻译 {:.1f}%", info.translated_percent);
+    if (info.checked_percent) text += std::format(L" · 已检查 {:.1f}%", *info.checked_percent);
+    if (show_reviewed && info.reviewed_percent)
+        text += std::format(L" · 已审核 {:.1f}%", *info.reviewed_percent);
+    return text;
+}
+
 LocaleUpdateInfo CheckLocaleUpdate(const fs::path& game_root, std::wstring_view mirror_url,
                                    const std::atomic_bool* cancel_flag) {
     LocaleUpdateInfo info;
@@ -372,7 +391,6 @@ LocaleUpdateInfo CheckLocaleUpdate(const fs::path& game_root, std::wstring_view 
     }
     const auto* archive = feed->member("archive");
     const auto* progress = feed->member("progress");
-    const auto* percent = progress ? progress->member("percent") : nullptr;
     const auto* fingerprint_value = feed->member("paratranz_fingerprint");
     using Kind = native_json::JsonValue::Kind;
     const bool has_fingerprint = fingerprint_value && fingerprint_value->kind != Kind::null_value;
@@ -386,20 +404,28 @@ LocaleUpdateInfo CheckLocaleUpdate(const fs::path& game_root, std::wstring_view 
         !native_json::string_member(*archive, "sha256", info.archive_sha256, info.error) ||
         !installer::parse_hex_digest(info.archive_sha256, digest, true) ||
         !native_json::integer_member(*archive, "size", size, info.error) || size <= 0 ||
-        static_cast<std::uint64_t>(size) > kLocaleArchiveLimit ||
-        (progress && progress->kind != Kind::null_value && (!percent || percent->kind != Kind::number))) {
+        static_cast<std::uint64_t>(size) > kLocaleArchiveLimit) {
         info.error = L"译文更新清单格式无效";
         return info;
     }
     if (has_fingerprint) info.paratranz_fingerprint = fingerprint_value->string_value;
-    if (percent) {
-        const char* end = percent->number_value.data() + percent->number_value.size();
-        const auto parsed = std::from_chars(percent->number_value.data(), end, info.translated_percent);
-        if (parsed.ec != std::errc{} || parsed.ptr != end || info.translated_percent < 0 ||
-            info.translated_percent > 100) {
+    if (progress && progress->kind != Kind::null_value) {
+        const auto parse_optional_percent = [&](std::string_view key, std::optional<double>& out) {
+            const auto* value = progress->member(key);
+            if (!value || value->kind == Kind::null_value) return true;
+            double percent{};
+            if (!ParsePercent(*value, percent)) return false;
+            out = percent;
+            return true;
+        };
+        const auto* percent = progress->member("percent");
+        if (!percent || !ParsePercent(*percent, info.translated_percent) ||
+            !parse_optional_percent("checked_percent", info.checked_percent) ||
+            !parse_optional_percent("reviewed_percent", info.reviewed_percent)) {
             info.error = L"译文更新清单格式无效";
             return info;
         }
+        info.has_progress = true;
     }
     info.version = Utf8ToWide(version);
     info.archive_url = ResolveAssetUrl(mirror_url, feed_url, Utf8ToWide(archive_url));

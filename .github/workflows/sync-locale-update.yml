@@ -136,8 +136,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           percent="$(jq -r '.progress.percent' .generated/update/locale-update.json)"
+          checked="$(jq -r '.progress.checked_percent // empty' .generated/update/locale-update.json)"
           updated="$(jq -r '.paratranz_updated_at' .generated/update/locale-update.json)"
-          notes="已译 ${percent}% · ParaTranz 更新时间 ${updated}"
+          notes="已翻译 ${percent}%"
+          if [ -n "$checked" ]; then
+            notes="${notes} · 已检查 ${checked}%"
+          fi
+          notes="${notes} · ParaTranz 更新时间 ${updated}"
           if gh release view locale-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release edit locale-latest --repo "$GITHUB_REPOSITORY" --notes "$notes"
           else

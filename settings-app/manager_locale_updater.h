@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <functional>
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -39,8 +40,12 @@ struct LocaleUpdateInfo {
     std::uint64_t archive_size{};
     std::string archive_sha256;
     std::wstring error;
+    bool has_progress{};
+    std::optional<double> checked_percent;
+    std::optional<double> reviewed_percent;
 };
 
+std::wstring FormatLocaleProgress(const LocaleUpdateInfo& info, bool show_reviewed);
 LocaleUpdateInfo CheckLocaleUpdate(const std::filesystem::path& game_root,
                                    std::wstring_view mirror_url,
                                    const std::atomic_bool* cancel_flag = nullptr);

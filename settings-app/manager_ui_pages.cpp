@@ -60,6 +60,7 @@ void SpellbookApp::DrawBodySample(ID2D1RenderTarget* t, const D2D1_RECT_F& r, fl
 
 void SpellbookApp::DrawTextLine(ID2D1RenderTarget* target, const std::wstring& text, IDWriteTextFormat* fmt,
                   const D2D1_RECT_F& rect, D2D1_COLOR_F color, bool emboss_light) const {
+    if (&text == &toast_text && toast_format) fmt = toast_format.Get();
     if (!target || !fmt || text.empty()) return;
     auto* br = SolidBrush(target, color);
     if (!br) return;
@@ -382,6 +383,7 @@ void SpellbookApp::DrawPage1LeftContent(ID2D1RenderTarget* t) {
 
     draw_switch(L"语言选择器", draft.show_selector.value_or(false), kPage1SelectorY);
     draw_switch(L"标点修正", draft.punctuation_cleanup.value_or(true), kPage1PunctuationY);
+    draw_switch(L"已审核进度", draft.show_reviewed_progress.value_or(false), kPage1ReviewedY);
     DrawSectionDivider(t, W * 0.20f, H * 0.623f, W * 0.65f);
 
     auto fmt_link = MakeFormat(false, 24.5f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
@@ -757,9 +759,13 @@ void SpellbookApp::DrawPage0LeftContent(ID2D1RenderTarget* t) const {
         DrawTextLine(t, std::format(L"发现新译文 {}", locale_offer->version), fmt_notice.Get(),
                      D2D1::RectF(notice_rect.left + 20.0f, notice_rect.top + 10.0f,
                                  notice_rect.right - 20.0f, notice_rect.top + 43.0f), kColInk);
-        DrawTextLine(t, std::format(L"已译 {:.1f}%", locale_offer->translated_percent), fmt_notice.Get(),
-                     D2D1::RectF(notice_rect.left + 20.0f, notice_rect.top + 43.0f,
-                                 notice_rect.right - 20.0f, notice_rect.bottom - 10.0f), kColSubtle);
+        const auto summary = FormatLocaleProgress(*locale_offer, draft.show_reviewed_progress.value_or(false));
+        if (!summary.empty()) {
+            auto fmt_progress = MakeFormat(false, 17.5f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
+            DrawTextLine(t, summary, fmt_progress.Get(),
+                         D2D1::RectF(notice_rect.left + 20.0f, notice_rect.top + 43.0f,
+                                     notice_rect.right - 20.0f, notice_rect.bottom - 10.0f), kColSubtle);
+        }
     } else if (mode == AppMode::error && !error_title.empty()) {
         DrawTornPaperScrap(t, notice_rect);
         auto fmt_et = MakeFormat(false, 19.0f, true, false, DWRITE_TEXT_ALIGNMENT_LEADING);

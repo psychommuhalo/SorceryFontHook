@@ -54,6 +54,7 @@ void SpellbookApp::LoadSettingsFromDisk() {
     if (load_manager_settings(game_root, loaded, err)) {
         if (!loaded.show_selector.has_value()) loaded.show_selector = false;
         if (!loaded.punctuation_cleanup.has_value()) loaded.punctuation_cleanup = true;
+        if (!loaded.show_reviewed_progress.has_value()) loaded.show_reviewed_progress = false;
         saved_settings = loaded;
         draft = loaded;
         settings_loaded = true;
@@ -344,6 +345,7 @@ HitId SpellbookApp::HitTest(float bx, float by) const noexcept {
 
             if (RectF{kPageW * 0.195f, kPageH * kPage1SelectorY - 22.0f, kPageW * 0.860f, kPageH * kPage1SelectorY + 22.0f}.contains(bx, by)) return HitId::p1_sw_selector;
             if (RectF{kPageW * 0.195f, kPageH * kPage1PunctuationY - 22.0f, kPageW * 0.860f, kPageH * kPage1PunctuationY + 22.0f}.contains(bx, by)) return HitId::p1_sw_punct;
+            if (RectF{kPageW * 0.195f, kPageH * kPage1ReviewedY - 22.0f, kPageW * 0.860f, kPageH * kPage1ReviewedY + 22.0f}.contains(bx, by)) return HitId::p1_sw_reviewed;
 
             for (const auto& link : kPage1Links) {
                 if (link.bounds.contains(bx, by)) return link.id;
@@ -648,6 +650,12 @@ void SpellbookApp::HandleLButtonDown(int mx, int my) {
         break;
     case HitId::p1_sw_punct:
         draft.punctuation_cleanup = !draft.punctuation_cleanup.value_or(true);
+        SyncIniTextFromDraft();
+        MarkPagesDirty();
+        RequestRepaint();
+        break;
+    case HitId::p1_sw_reviewed:
+        draft.show_reviewed_progress = !draft.show_reviewed_progress.value_or(false);
         SyncIniTextFromDraft();
         MarkPagesDirty();
         RequestRepaint();

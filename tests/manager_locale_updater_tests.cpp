@@ -171,10 +171,21 @@ SFH_TEST(locale_updater_loopback_checks_fingerprint_and_version_and_downloads_ve
     const std::string prefix = R"({"schema":"sorcery-locale-update-feed/v1","version":"locale-preview",)";
     const auto supported_prefix = prefix + R"("pak_format":"ast-tsv-v2",)";
     const auto feed = supported_prefix + "\"paratranz_fingerprint\":\"" + fingerprint +
-        "\",\"progress\":{\"percent\":88.5}," + archive;
+        R"(","progress":{"percent":88.5,"checked_percent":8.7,"reviewed_percent":1.6},)" + archive;
     const auto preview = supported_prefix + R"("paratranz_fingerprint":null,"progress":null,)" + archive;
     server.Start({{"/sfh/locale-update.json", {{}, "feed.json"}}, {"/sfh/feed.json", {feed, {}}},
                   {"/sfh/preview.json", {preview, {}}}, {"/sfh/update.zip", {body, {}}},
+                  {"/sfh/no-progress.json", {supported_prefix + archive, {}}},
+                  {"/sfh/old-progress.json", {supported_prefix + R"("progress":{"percent":100},)" + archive, {}}},
+                  {"/sfh/null-progress.json", {supported_prefix +
+                      R"("progress":{"percent":0,"checked_percent":null,"reviewed_percent":null},)" + archive, {}}},
+                  {"/sfh/bad-percent.json", {supported_prefix + R"("progress":{"percent":101},)" + archive, {}}},
+                  {"/sfh/bad-checked.json", {supported_prefix +
+                      R"("progress":{"percent":100,"checked_percent":-1},)" + archive, {}}},
+                  {"/sfh/bad-reviewed.json", {supported_prefix +
+                      R"("progress":{"percent":100,"reviewed_percent":101},)" + archive, {}}},
+                  {"/sfh/bad-type.json", {supported_prefix +
+                      R"("progress":{"percent":100,"reviewed_percent":"1.6"},)" + archive, {}}},
                   {"/sfh/legacy.json", {prefix + archive, {}}},
                   {"/sfh/invalid-format-type.json", {prefix + R"("pak_format":2,)" + archive, {}}},
                   {"/sfh/unsupported-format.json", {prefix + R"("pak_format":"ast-tsv-v1",)" + archive, {}}}});
@@ -185,8 +196,30 @@ SFH_TEST(locale_updater_loopback_checks_fingerprint_and_version_and_downloads_ve
     SFH_REQUIRE(info.status == LocaleUpdateStatus::available);
     SFH_REQUIRE(info.version == L"locale-preview");
     SFH_REQUIRE(info.paratranz_fingerprint == fingerprint);
-    SFH_REQUIRE(info.translated_percent == 88.5);
+    SFH_REQUIRE(info.has_progress && info.translated_percent == 88.5);
+    SFH_REQUIRE(info.checked_percent == 8.7 && info.reviewed_percent == 1.6);
+    SFH_REQUIRE(FormatLocaleProgress(info, false) == L"已翻译 88.5% · 已检查 8.7%");
+    SFH_REQUIRE(FormatLocaleProgress(info, true) == L"已翻译 88.5% · 已检查 8.7% · 已审核 1.6%");
     SFH_REQUIRE(info.archive_url == server.Url(L"/sfh/update.zip"));
+
+    for (const auto path : {L"/sfh/no-progress.json", L"/sfh/preview.json"}) {
+        const auto absent = CheckLocaleUpdate(temp.path, server.Url(path));
+        SFH_REQUIRE(absent.status == LocaleUpdateStatus::available && !absent.has_progress);
+        SFH_REQUIRE(FormatLocaleProgress(absent, true).empty());
+    }
+    const auto old = CheckLocaleUpdate(temp.path, server.Url(L"/sfh/old-progress.json"));
+    SFH_REQUIRE(old.status == LocaleUpdateStatus::available && old.has_progress);
+    SFH_REQUIRE(!old.checked_percent && !old.reviewed_percent);
+    SFH_REQUIRE(FormatLocaleProgress(old, true) == L"已翻译 100.0%");
+    const auto nulls = CheckLocaleUpdate(temp.path, server.Url(L"/sfh/null-progress.json"));
+    SFH_REQUIRE(nulls.status == LocaleUpdateStatus::available && nulls.has_progress);
+    SFH_REQUIRE(FormatLocaleProgress(nulls, true) == L"已翻译 0.0%");
+
+    for (const auto path : {L"/sfh/bad-percent.json", L"/sfh/bad-checked.json", L"/sfh/bad-reviewed.json",
+                            L"/sfh/bad-type.json"}) {
+        const auto rejected = CheckLocaleUpdate(temp.path, server.Url(path));
+        SFH_REQUIRE(rejected.status == LocaleUpdateStatus::error && rejected.error == L"译文更新清单格式无效");
+    }
 
     for (const auto path : {L"/sfh/legacy.json", L"/sfh/invalid-format-type.json", L"/sfh/unsupported-format.json"}) {
         const auto rejected = CheckLocaleUpdate(temp.path, server.Url(path));

@@ -43,14 +43,16 @@ def _read_paratranz_status(path: Path) -> dict:
     progress = status.get("progress")
     if not isinstance(progress, dict):
         raise ValueError(f"invalid ParaTranz progress: {path}")
-    counts = ("total", "translated", "reviewed", *(key for key in ("disputed", "hidden") if key in progress))
+    counts = ("total", "translated", "reviewed", *(key for key in ("checked", "disputed", "hidden") if key in progress))
     for name in counts:
         count = progress.get(name)
         if type(count) is not int or count < 0 or count > progress["total"]:
             raise ValueError(f"invalid ParaTranz progress.{name}: {path}")
-    percent = progress.get("percent")
-    if type(percent) not in (int, float) or not 0 <= percent <= 100:
-        raise ValueError(f"invalid ParaTranz progress.percent: {path}")
+    percentages = ("percent", *(key for key in ("checked_percent", "reviewed_percent") if key in progress))
+    for name in percentages:
+        percent = progress.get(name)
+        if type(percent) not in (int, float) or not 0 <= percent <= 100:
+            raise ValueError(f"invalid ParaTranz progress.{name}: {path}")
     return status
 
 

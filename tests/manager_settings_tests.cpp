@@ -50,7 +50,7 @@ SFH_TEST(manager_settings_package_then_player) {
     put(game.packaged, defaults);
     SFH_REQUIRE(game.load() && game.error.empty());
     SFH_REQUIRE(game.settings.font_scale == 1.15f && game.settings.map_label_scale == 1.5f &&
-                game.settings.language == L"zh-CN");
+                game.settings.language == L"zh-CN" && game.settings.show_reviewed_progress == false);
     SFH_REQUIRE(game.settings.kinsoku_mode == L"strict" && game.settings.typography_mode == L"standard" &&
                 game.settings.cjk_latin_spacing);
     put(game.legacy, original);
@@ -189,6 +189,39 @@ SFH_TEST(manager_settings_preserves_and_updates_mirror_url) {
     SFH_REQUIRE(game.save() && game.load() && game.settings.update_mirror_url.empty());
     expected.erase(offset, replacement_url.size());
     SFH_REQUIRE(contents(game.player) == expected);
+}
+
+SFH_TEST(manager_settings_reviewed_progress_defaults_and_legacy_ini) {
+    SettingsGame game;
+    const std::string ini = "[general]\r\nfont_scale=1\r\nmap_label_scale=1\r\n"
+        "kinsoku_mode=strict\r\ntypography_mode=standard\r\n[language]\r\nprofile=zh-CN\r\n";
+    ManagerSettings defaults;
+    SFH_REQUIRE(load_default_manager_settings(game.root.wstring(), defaults, game.error));
+    SFH_REQUIRE(defaults.show_reviewed_progress == false);
+    put(game.packaged, ini);
+    SFH_REQUIRE(load_default_manager_settings(game.root.wstring(), defaults, game.error));
+    SFH_REQUIRE(defaults.show_reviewed_progress == false);
+    SFH_REQUIRE(game.load() && !game.settings.show_reviewed_progress.has_value());
+    SFH_REQUIRE(game.save() && contents(game.player) == ini);
+}
+
+SFH_TEST(manager_settings_reviewed_progress_round_trip_and_snippet) {
+    SettingsGame game;
+    const std::string prefix = "\xEF\xBB\xBF[general]\r\nfont_scale=1\r\nmap_label_scale=1\r\n"
+        "kinsoku_mode=strict\r\ntypography_mode=standard\r\n[language]\r\nprofile=zh-CN\r\n"
+        "[update]\r\n; 保留注释\r\n  show_reviewed_progress \t= ";
+    put(game.player, prefix + "ON  \r\n");
+    SFH_REQUIRE(game.load() && game.settings.show_reviewed_progress == true);
+    SFH_REQUIRE(game.save() && contents(game.player) == prefix + "ON  \r\n");
+    const auto snippet = format_manager_settings_snippet(game.settings);
+    SFH_REQUIRE(snippet.find("[update]\r\nshow_reviewed_progress=on\r\n[vector_fonts]") != snippet.npos);
+    ManagerSettings parsed;
+    SFH_REQUIRE(parse_manager_settings_snippet(snippet, parsed, game.error) && parsed.show_reviewed_progress == true);
+    SFH_REQUIRE(!parse_manager_settings_snippet("[update]\nshow_reviewed_progress=invalid\n", parsed, game.error));
+    SFH_REQUIRE(game.error == L"show_reviewed_progress 仅支持 on 或 off。" && parsed.show_reviewed_progress == true);
+    game.settings.show_reviewed_progress = false;
+    SFH_REQUIRE(game.save() && game.load() && game.settings.show_reviewed_progress == false);
+    SFH_REQUIRE(contents(game.player) == prefix + "off  \r\n");
 }
 
 SFH_TEST(manager_settings_body_italic_style_round_trip_and_snippet) {

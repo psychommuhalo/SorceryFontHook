@@ -29,6 +29,7 @@ API_ROOT = "https://paratranz.cn/api"
 DEFAULT_MAX_BYTES = 19_000_000
 _RETRY_STATUS = {429, 502, 503, 504}
 _COUNTS = ("total", "translated", "reviewed", "disputed")
+_OPTIONAL_COUNTS = ("hidden", "checked")
 _ROW_FIELDS = {"key", "original", "translation", "stage", "context"}
 
 
@@ -263,6 +264,12 @@ def _modified(file: dict) -> str:
     return max(_timestamp(file.get("modifiedAt")), _timestamp(file.get("updatedAt")))
 
 
+def _percent(count: int, active: int, total: int, *, zero_active_full: bool = False) -> float:
+    if active > 0:
+        return round(100 * min(count, active) / active, 1)
+    return 100.0 if zero_active_full and total else 0.0
+
+
 def paratranz_status(client: ParaTranzClient, project_id: int, *, compare_feed=None) -> dict:
     project = _project(project_id)
     info = client.get(project)
@@ -271,22 +278,24 @@ def paratranz_status(client: ParaTranzClient, project_id: int, *, compare_feed=N
     records = []
     for file in _files(client, project):
         counts = {name: file.get(name) for name in _COUNTS}
-        if "hidden" in file:
-            counts["hidden"] = file["hidden"]
+        counts.update((key, file[key]) for key in _OPTIONAL_COUNTS if key in file)
         if any(type(value) is not int or value < 0 for value in counts.values()):
             raise ParaTranzError("invalid ParaTranz file counters")
-        if counts.get("hidden", 0) > counts["total"]:
-            raise ParaTranzError("invalid ParaTranz hidden count")
+        for key in _OPTIONAL_COUNTS:
+            if counts.get(key, 0) > counts["total"]:
+                raise ParaTranzError(f"invalid ParaTranz {key} count")
         records.append({"name": file["name"], "id": file["id"], "updated_at": _modified(file), **counts})
     records.sort(key=lambda file: (file["name"], file["id"]))
     progress = {key: sum(file[key] for file in records) for key in _COUNTS}
-    if any("hidden" in file for file in records):
-        progress["hidden"] = sum(file.get("hidden", 0) for file in records)
-    active = max(0, progress["total"] - progress.get("hidden", 0))
-    if active:
-        progress["percent"] = round(100 * min(progress["translated"], active) / active, 1)
-    else:
-        progress["percent"] = 100.0 if progress["total"] else 0.0
+    for key in _OPTIONAL_COUNTS:
+        if any(key in file for file in records):
+            progress[key] = sum(file.get(key, 0) for file in records)
+    total = progress["total"]
+    active = total - progress.get("hidden", 0)
+    progress["percent"] = _percent(progress["translated"], active, total, zero_active_full=True)
+    if "checked" in progress:
+        progress["checked_percent"] = _percent(progress["checked"], active, total)
+    progress["reviewed_percent"] = _percent(progress["reviewed"], active, total)
     result = {
         "paratranz_project_id": project_id,
         "paratranz_fingerprint": hashlib.sha256(_json_bytes(records)).hexdigest(),
@@ -474,7 +483,7 @@ def _file_cache_signature(file: dict, name: str) -> dict:
         "name": name,
         "updated_at": _modified(file),
         **{key: file.get(key) for key in _COUNTS},
-        **({"hidden": file["hidden"]} if "hidden" in file else {}),
+        **{key: file[key] for key in _OPTIONAL_COUNTS if key in file},
     }
 
 

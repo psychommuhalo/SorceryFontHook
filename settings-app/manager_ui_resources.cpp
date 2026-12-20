@@ -68,6 +68,7 @@ void SpellbookApp::MarkPagesDirty() noexcept {
 
 void SpellbookApp::ShowToast(std::wstring msg, std::uint64_t duration_ms) {
     toast_text = std::move(msg);
+    toast_format.Reset();
     toast_until_ms = GetTickCount64() + duration_ms;
     if (hwnd) InvalidateRect(hwnd, nullptr, FALSE);
 }
@@ -860,6 +861,7 @@ bool SettingsEqual(const ManagerSettings& a, const ManagerSettings& b) noexcept 
            a.language == b.language &&
            a.show_selector.value_or(false) == b.show_selector.value_or(false) &&
            a.punctuation_cleanup.value_or(true) == b.punctuation_cleanup.value_or(true) &&
+           a.show_reviewed_progress.value_or(false) == b.show_reviewed_progress.value_or(false) &&
            a.vector_font_bindings == b.vector_font_bindings;
 }
 

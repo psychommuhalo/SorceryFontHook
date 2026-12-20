@@ -326,7 +326,9 @@ void populate_settings(std::string_view general_text, ManagerSettings& result) {
             result.punctuation_cleanup = *pv;
         }
     }
-    result.update_mirror_url = Utf8ToWide(get(general_text, section(general_text, "[update]"), "mirror_url"));
+    const auto update = section(general_text, "[update]");
+    result.update_mirror_url = Utf8ToWide(get(general_text, update, "mirror_url"));
+    result.show_reviewed_progress = parse_bool_opt(get(general_text, update, "show_reviewed_progress"));
 }
 
 using FontBindings = decltype(ManagerSettings::vector_font_bindings);
@@ -446,6 +448,8 @@ bool save_manager_settings(const std::wstring& game_root, const ManagerSettings&
     if (!mirror.empty() && mirror_utf8.empty()) return fail(error, L"镜像地址编码无效。");
     if (get(text, section(text, "[update]"), "mirror_url") != mirror_utf8)
         set(text, "[update]", "mirror_url", mirror_utf8);
+    if (settings.show_reviewed_progress.has_value())
+        set_bool_preserving(text, "[update]", "show_reviewed_progress", *settings.show_reviewed_progress);
     return replace_ini(fs::path(game_root) / L"SorceryFontHook" / main_ini, source, text, player_ini, error);
 }
 
@@ -470,6 +474,7 @@ bool load_default_manager_settings(const std::wstring& game_root, ManagerSetting
     result.language = L"zh-CN";
     result.show_selector = false;
     result.punctuation_cleanup = true;
+    result.show_reviewed_progress = false;
 
     if (root.is_absolute() && root.lexically_normal() == root) {
         IniFile packaged;
@@ -479,6 +484,7 @@ bool load_default_manager_settings(const std::wstring& game_root, ManagerSetting
             populate_settings(packaged.text, result);
             if (!result.show_selector.has_value()) result.show_selector = false;
             if (!result.punctuation_cleanup.has_value()) result.punctuation_cleanup = true;
+            if (!result.show_reviewed_progress.has_value()) result.show_reviewed_progress = false;
         }
     }
     result.update_mirror_url = std::move(settings.update_mirror_url);
@@ -510,6 +516,8 @@ std::string format_manager_settings_snippet(const ManagerSettings& settings) {
     out += "profile="; out += lang; out += "\r\n";
     out += "show_selector="; out += sel;
     out += "\r\n";
+    out += "[update]\r\nshow_reviewed_progress=";
+    out += settings.show_reviewed_progress.value_or(false) ? "on\r\n" : "off\r\n";
     out += vector_font_section;
     for (size_t index = 0; index < vector_font_profiles.size(); ++index) {
         const auto encoded = encode_vector_font_binding(settings.vector_font_bindings[index]);
@@ -595,6 +603,10 @@ bool parse_manager_settings_snippet(std::string_view snippet_utf8, ManagerSettin
             const auto b = parse_bool_opt(val);
             if (!b) return fail(error, L"show_selector 仅支持 on 或 off。");
             parsed.show_selector = *b;
+        } else if (equals_ascii_ci(key, "show_reviewed_progress")) {
+            const auto b = parse_bool_opt(val);
+            if (!b) return fail(error, L"show_reviewed_progress 仅支持 on 或 off。");
+            parsed.show_reviewed_progress = *b;
         } else if (equals_ascii_ci(key, "combat_zh_punctuation_cleanup") ||
                    (equals_ascii_ci(current_section, "[punctuation]") && equals_ascii_ci(key, "enabled"))) {
             const auto b = parse_bool_opt(val);

@@ -20,6 +20,7 @@ struct ManagerSettings {
     std::wstring update_mirror_url;
     std::wstring body_italic_style = L"bold";
     std::array<std::wstring, vector_font_profiles.size()> vector_font_bindings{};
+    std::optional<bool> show_reviewed_progress;
 };
 
 bool load_manager_settings(const std::wstring& game_root, ManagerSettings& settings, std::wstring& error);

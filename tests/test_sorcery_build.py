@@ -121,13 +121,29 @@ class SorceryPackageTests(unittest.TestCase):
                     "ui-strings.json": compiled.ui_strings_json,
                     "font-coverage.txt": compiled.font_coverage_txt,
                 })
+            status_path = parent / "status.json"
+            status = {
+                "paratranz_project_id": 14173, "paratranz_fingerprint": "a" * 64,
+                "paratranz_updated_at": "2026-11-02T00:00:00Z",
+                "progress": {
+                    "total": 59462, "hidden": 1257, "translated": 58205, "checked": 5067, "reviewed": 909,
+                    "percent": 100.0, "checked_percent": 8.7, "reviewed_percent": 1.6,
+                },
+            }
+            status_path.write_text(json.dumps(status), encoding="utf-8")
             with patch.object(locale_compiler, "compile_locale", return_value=compiled):
-                update = package_locale_update(root, parent / "update")
+                update = package_locale_update(root, parent / "update", paratranz_status_json=status_path)
             feed = json.loads(Path(update["feed"]).read_bytes())
             self.assertEqual(feed["schema"], "sorcery-locale-update-feed/v1")
             self.assertEqual(feed["pak_format"], "ast-tsv-v2")
+            self.assertEqual(feed["progress"], status["progress"])
             with ZipFile(update["locale_update"]) as package:
                 self.assertEqual(package.read("localization/locale.sfhpak"), player_pak)
+            for name, value in (("percent", 101), ("checked_percent", -0.1), ("reviewed_percent", 100.1)):
+                invalid = dict(status, progress={**status["progress"], name: value})
+                status_path.write_text(json.dumps(invalid), encoding="utf-8")
+                with self.subTest(name=name), self.assertRaisesRegex(ValueError, rf"progress\.{name}"):
+                    package_locale_update(root, parent / "update", paratranz_status_json=status_path)
 
 
 if __name__ == "__main__":

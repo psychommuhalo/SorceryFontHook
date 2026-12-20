@@ -129,6 +129,7 @@ class ParaTranzApiTests(unittest.TestCase):
         self.assertRegex(status["paratranz_fingerprint"], r"^[0-9a-f]{64}$")
         self.assertEqual(status["progress"], {
             "total": 6, "translated": 4, "reviewed": 2, "disputed": 0, "percent": 66.7,
+            "reviewed_percent": 33.3,
         })
         self.assertEqual(status["paratranz_updated_at"], "2026-11-02T00:00:00.000000Z")
         self.reply("GET", "/feed", status)
@@ -167,6 +168,25 @@ class ParaTranzApiTests(unittest.TestCase):
         for invalid in (-1, True, 0.5, None, 59263):
             with self.subTest(hidden=invalid), self.assertRaises(ParaTranzError):
                 status(dict(visible, hidden=invalid))
+
+        summary = dict(file_info("review.json"), total=59462, hidden=1257, translated=58205, reviewed=909)
+        checked = dict(summary, checked=5067)
+        report = status(checked)
+        self.assertEqual(report["progress"], {
+            "total": 59462, "hidden": 1257, "translated": 58205, "checked": 5067, "reviewed": 909,
+            "disputed": 0, "percent": 100.0, "checked_percent": 8.7, "reviewed_percent": 1.6,
+        })
+        changed = dict(checked, checked=5068)
+        self.assertNotEqual(report["paratranz_fingerprint"], status(changed)["paratranz_fingerprint"])
+        self.assertNotIn("checked", _file_cache_signature(summary, summary["name"]))
+        self.assertNotEqual(_file_cache_signature(checked, checked["name"]),
+                            _file_cache_signature(changed, changed["name"]))
+        all_hidden = status(dict(checked, hidden=59462))["progress"]
+        self.assertEqual((all_hidden["percent"], all_hidden["checked_percent"], all_hidden["reviewed_percent"]),
+                         (100.0, 0.0, 0.0))
+        for invalid in (-1, True, 0.5, None, 59463):
+            with self.subTest(checked=invalid), self.assertRaises(ParaTranzError):
+                status(dict(checked, checked=invalid))
 
     def test_artifact_trigger_poll_and_redirect_without_token(self):
         download_host = self.start_server().replace("127.0.0.1", "localhost")

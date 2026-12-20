@@ -109,7 +109,7 @@ enum class HitId {
     p1_lang_en,
     p1_sw_selector,
     p1_sw_punct,
-    p1_sw_dynamic,
+    p1_sw_reviewed,
     p1_font_builder,
     p1_open_log,
     p1_open_dir,
@@ -160,6 +160,7 @@ struct RectF {
 
 inline constexpr float kPage1SelectorY = 0.465f;
 inline constexpr float kPage1PunctuationY = 0.519f;
+inline constexpr float kPage1ReviewedY = 0.573f;
 
 struct Page1Segment {
     const wchar_t* text;
@@ -429,6 +430,7 @@ struct SpellbookApp {
     std::wstring error_title;
     std::wstring error_detail;
     std::wstring toast_text;
+    ComPtr<IDWriteTextFormat> toast_format;
     std::uint64_t toast_until_ms{};
 
     // Monster gallery indices

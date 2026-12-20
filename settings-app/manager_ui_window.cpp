@@ -647,7 +647,14 @@ LRESULT CALLBACK SpellbookApp::WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
                 app->StartPackImport(app->locale_update_zip.wstring());
             }
         } else if (result.status == LocaleUpdateStatus::up_to_date) {
-            app->ShowToast(std::format(L"当前译文已是最新（{}）", result.version));
+            const auto summary = FormatLocaleProgress(result, app->draft.show_reviewed_progress.value_or(false));
+            if (summary.empty())
+                app->ShowToast(std::format(L"当前译文已是最新（{}）", result.version));
+            else {
+                app->ShowToast(std::format(L"最新 · {}", summary), 4000);
+                if (result.checked_percent && result.reviewed_percent && app->draft.show_reviewed_progress.value_or(false))
+                    app->toast_format = app->MakeFormat(false, 19.5f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
+            }
         } else {
             app->locale_offer = std::move(result);
         }
