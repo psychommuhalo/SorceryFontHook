@@ -1,0 +1,227 @@
+{
+  "provenance": "Localization/Sorcery1/Sorcery1_Localization.csv.json; exact repeat sentence members from first 80 rows",
+  "selectedId": 5,
+  "rows": [
+    {
+      "key": "s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__",
+      "original": "⟦YouNod:01⟧<br><br>'⟦ReadyYourGuard:02⟧'<br><br>",
+      "translation": "⟦YouNod:01⟧<br><br>“⟦ReadyYourGuard:02⟧”<br><br>",
+      "stage": 0,
+      "context": {
+        "templateMembers": null,
+        "templateOwners": null,
+        "templateSlotSources": [],
+        "sourcePointer": "",
+        "templateMetadataVersion": 1,
+        "reviewIndexGeneration": 1,
+        "reviewIndexIdentity": "[\"1\",\"s1.stitches.tutorial_fight.stitches.repeat.content.0-6.root.__body_template__\",\"⟦YouNod:01⟧<br><br>'⟦ReadyYourGuard:02⟧'<br><br>\"]",
+        "requiresReviewIndex": false,
+        "raw": "Slots:\n⟦YouNod:01⟧ = {你点点头。|'{再来|试着再来} round.'|You {示意|打手势让|比划着让|挥手让} for him to {站到指定|进入指定|回到指定} {位置|阵地}.}\n⟦ReadyYourGuard:02⟧ = {做好防御准备。|向我进攻。|让我看看你的能耐。|我准备好了。}",
+        "example": "",
+        "emptyExample": "",
+        "fullSentence": "⟦YouNod:01⟧<br><br>'⟦ReadyYourGuard:02⟧'<br><br>",
+        "sourceExpression": "",
+        "source": "⟦YouNod:01⟧<br><br>'⟦ReadyYourGuard:02⟧'<br><br>",
+        "sentence": "⟦YouNod:01⟧<br><br>'⟦ReadyYourGuard:02⟧'<br><br>",
+        "slots": [],
+        "ownerTokens": [],
+        "slotMap": {},
+        "tokens": [],
+        "targetSlots": [
+          {
+            "token": "⟦YouNod:01⟧",
+            "expression": "{你点点头。|'{再来|试着再来} round.'|You {示意|打手势让|比划着让|挥手让} for him to {站到指定|进入指定|回到指定} {位置|阵地}.}"
+          },
+          {
+            "token": "⟦ReadyYourGuard:02⟧",
+            "expression": "{做好防御准备。|向我进攻。|让我看看你的能耐。|我准备好了。}"
+          }
+        ],
+        "isBodyTemplate": true
+      },
+      "id": 4,
+      "fileId": 1,
+      "rowIndex": 3
+    },
+    {
+      "key": "L5_repeat_0_cycle_0_0",
+      "original": "You nod.",
+      "translation": "你点点头。",
+      "stage": 3,
+      "context": "例句：【You nod.】<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win",
+      "id": 5,
+      "fileId": 1,
+      "rowIndex": 4
+    },
+    {
+      "key": "Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.1.__template__",
+      "original": "'⟦Another:01⟧ round.'",
+      "translation": "“⟦Another:01⟧一个回合。”",
+      "stage": 3,
+      "context": "例句：'Another round.'\n完整句子：'{Another|Let's try another} round.'\n包含叶子：\n⟦Another:01⟧ = {Another|Let's try another}",
+      "id": 6,
+      "fileId": 1,
+      "rowIndex": 5
+    },
+    {
+      "key": "L5_repeat_0_cycle_1_1_sequence_0_0",
+      "original": "Another",
+      "translation": "再来",
+      "stage": 3,
+      "context": "例句：'【Another】 round.'<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属槽位：⟦Another:01⟧",
+      "id": 7,
+      "fileId": 1,
+      "rowIndex": 6
+    },
+    {
+      "key": "L5_repeat_0_cycle_1_1_sequence_1_0",
+      "original": "Let's try another",
+      "translation": "试着再来",
+      "stage": 3,
+      "context": "例句：'【Let's try another】 round.'<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属槽位：⟦Another:01⟧",
+      "id": 8,
+      "fileId": 1,
+      "rowIndex": 7
+    },
+    {
+      "key": "Sorcery1.Sorcery1_Localization.stitches.tutorial_fight.stitches.repeat.content.0.cycle.2.__template__",
+      "original": "You ⟦Indicate:01⟧ for him to ⟦TakeHis:02⟧ ⟦Place:03⟧.",
+      "translation": "你⟦Indicate:01⟧他⟦TakeHis:02⟧ ⟦Place:03⟧。",
+      "stage": 0,
+      "context": "例句：You indicate for him to take his place.\n完整句子：You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.\n包含叶子：\n⟦Indicate:01⟧ = {indicate|motion|gesture|wave}\n⟦TakeHis:02⟧ = {take his|move into|get back into}\n⟦Place:03⟧ = {place|position}",
+      "id": 9,
+      "fileId": 1,
+      "rowIndex": 8
+    },
+    {
+      "key": "L5_repeat_0_cycle_2_1_sequence_0_0",
+      "original": "indicate",
+      "translation": "示意",
+      "stage": 3,
+      "context": "例句：You 【indicate】 for him to take his place.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属槽位：⟦Indicate:01⟧",
+      "id": 10,
+      "fileId": 1,
+      "rowIndex": 9
+    },
+    {
+      "key": "L5_repeat_0_cycle_2_1_sequence_1_0",
+      "original": "motion",
+      "translation": "打手势让",
+      "stage": 3,
+      "context": "例句：You 【motion】 for him to take his place.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属槽位：⟦Indicate:01⟧",
+      "id": 11,
+      "fileId": 1,
+      "rowIndex": 10
+    },
+    {
+      "key": "L5_repeat_0_cycle_2_1_sequence_2_0",
+      "original": "gesture",
+      "translation": "比划着让",
+      "stage": 3,
+      "context": "例句：You 【gesture】 for him to take his place.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属槽位：⟦Indicate:01⟧",
+      "id": 12,
+      "fileId": 1,
+      "rowIndex": 11
+    },
+    {
+      "key": "L5_repeat_0_cycle_2_1_sequence_3_0",
+      "original": "wave",
+      "translation": "挥手让",
+      "stage": 3,
+      "context": "例句：You 【wave】 for him to take his place.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属槽位：⟦Indicate:01⟧",
+      "id": 13,
+      "fileId": 1,
+      "rowIndex": 12
+    },
+    {
+      "key": "L5_repeat_0_cycle_2_3_sequence_0_0",
+      "original": "take his",
+      "translation": "站到指定",
+      "stage": 3,
+      "context": "例句：You indicate for him to 【take his】 place.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属槽位：⟦TakeHis:02⟧",
+      "id": 14,
+      "fileId": 1,
+      "rowIndex": 13
+    },
+    {
+      "key": "L5_repeat_0_cycle_2_3_sequence_1_0",
+      "original": "move into",
+      "translation": "进入指定",
+      "stage": 3,
+      "context": "例句：You indicate for him to 【move into】 place.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属槽位：⟦TakeHis:02⟧",
+      "id": 15,
+      "fileId": 1,
+      "rowIndex": 14
+    },
+    {
+      "key": "L5_repeat_0_cycle_2_3_sequence_2_0",
+      "original": "get back into",
+      "translation": "回到指定",
+      "stage": 3,
+      "context": "例句：You indicate for him to 【get back into】 place.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属槽位：⟦TakeHis:02⟧",
+      "id": 16,
+      "fileId": 1,
+      "rowIndex": 15
+    },
+    {
+      "key": "L5_repeat_0_cycle_2_5_sequence_0_0",
+      "original": "place",
+      "translation": "位置",
+      "stage": 3,
+      "context": "例句：You indicate for him to take his 【place】.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属槽位：⟦Place:03⟧",
+      "id": 17,
+      "fileId": 1,
+      "rowIndex": 16
+    },
+    {
+      "key": "L5_repeat_0_cycle_2_5_sequence_1_0",
+      "original": "position",
+      "translation": "阵地",
+      "stage": 3,
+      "context": "例句：You indicate for him to take his 【position】.<br><br>'Ready your guard.'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win\n所属槽位：⟦Place:03⟧",
+      "id": 18,
+      "fileId": 1,
+      "rowIndex": 17
+    },
+    {
+      "key": "L5_repeat_3_cycle_0_0",
+      "original": "Ready your guard.",
+      "translation": "做好防御准备。",
+      "stage": 3,
+      "context": "例句：You nod.<br><br>'【Ready your guard.】'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win",
+      "id": 19,
+      "fileId": 1,
+      "rowIndex": 18
+    },
+    {
+      "key": "L5_repeat_3_cycle_1_0",
+      "original": "Engage me.",
+      "translation": "向我进攻。",
+      "stage": 3,
+      "context": "例句：You nod.<br><br>'【Engage me.】'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win",
+      "id": 20,
+      "fileId": 1,
+      "rowIndex": 19
+    },
+    {
+      "key": "L5_repeat_3_cycle_2_0",
+      "original": "Show me what you can do.",
+      "translation": "让我看看你的能耐。",
+      "stage": 3,
+      "context": "例句：You nod.<br><br>'【Show me what you can do.】'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win",
+      "id": 21,
+      "fileId": 1,
+      "rowIndex": 20
+    },
+    {
+      "key": "L5_repeat_3_cycle_3_0",
+      "original": "I am ready.",
+      "translation": "我准备好了。",
+      "stage": 3,
+      "context": "例句：You nod.<br><br>'【I am ready.】'<br><br>\n完整句子：{You nod.|'{Another|Let's try another} round.'|You {indicate|motion|gesture|wave} for him to {take his|move into|get back into} {place|position}.}<br><br>'{Ready your guard.|Engage me.|Show me what you can do.|I am ready.}'<br><br>\n上文：[Option] Train again\n下文：[Option] Win",
+      "id": 22,
+      "fileId": 1,
+      "rowIndex": 21
+    }
+  ]
+}

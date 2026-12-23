@@ -1,8 +1,5 @@
 """Compile Sorcery source documents and their translation routes in one pass."""
-import base64
-import gzip
 import re
-import subprocess
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -12,7 +9,7 @@ from pathlib import Path
 import orjson
 
 from .ast_schema import RENDER_KEYS
-from .primitives import canonical_pointer, _pointer_tokens
+from .primitives import _pointer_tokens
 from .ui_strings import compile_ui_strings
 
 
@@ -29,7 +26,7 @@ _TOKEN = re.compile(r"⟦[^⟦⟧]+⟧")
 _ALIASES = {"cyc": "cycle", "seq": "sequence", "else": "otherwise", "opt": "option"}
 _EFFECTS = {"divert", "action", "option", "linkPath", "doFuncs", "flagName", "set"}
 
-def _rows(root, route, review=False):
+def _rows(root, route):
     file = root / route
     files = [file] if file.is_file() else sorted(file.parent.glob(file.stem + ".__ptpart-*-of-*.json"))
     if not files:
@@ -39,8 +36,7 @@ def _rows(root, route, review=False):
             raise ValueError(f"Incomplete translation route: {route}")
         rows = orjson.loads(part.read_bytes())
         for row in rows:
-            if not review:
-                row.pop("context", None)
+            row.pop("context", None)
             yield row
 
 def _story(main, ink):
@@ -195,7 +191,7 @@ def _pure(node):
                 and _pure(node["then"]) and _pure(node.get("otherwise", "")))
     return len(node) == 1 and next(iter(node)) in RENDER_KEYS and _pure(next(iter(node.values())))
 
-def _window(row, target, start, end, review):
+def _window(row, target, start, end):
     text = row["original"]
     slots, silent = {}, {}
     last = None
@@ -207,8 +203,6 @@ def _window(row, target, start, end, review):
             text = text[len(node):]
             continue
         token = _TOKEN.match(text)
-        if review and not token and "condition" in node:
-            continue
         if type(node) is dict and node.keys() == {"doFuncs"}:
             block = node["doFuncs"][0].get("buildingBlock", "")
             if token and token[0][1:].split(":")[0].lower() == block.replace("_", "").lower():
@@ -286,7 +280,7 @@ def _rewrite(target, start, end, slots, silent, text, body):
             return
     target[start:end] = [target[x] if type(x) is int else x for x in parts if x != ""]
 
-def _template(doc, row, adapter, *, review=False):
+def _template(doc, row, adapter):
     key = row["key"]
     body = key.endswith(".__body_template__")
     if body:
@@ -294,7 +288,7 @@ def _template(doc, row, adapter, *, review=False):
         path = parts[1:-3]
         start, end = map(int, parts[-3].split("-"))
         target = _at(doc, path)
-        layout = _window(row, target, start, end, review)
+        layout = _window(row, target, start, end)
         if layout is None:
             return
         slots, silent = layout
@@ -469,16 +463,13 @@ def _documents(repo_root):
         stop = docs[index + 1][0] if index + 1 < len(docs) else len(paths)
         yield adapter, config["containers"][container], name, paths[first:stop]
 
-def _compile(source, root, spec, review):
+def _compile(source, root, spec):
     adapter, folder, name, routes = spec
-    if review and adapter not in ("fight", "story"):
-        return {}
     if adapter == "story":
         name = name.replace("Reference.json", ".json")
     member = folder + "/" + name
     data = (source / member).read_bytes()
-    groups = {route: list(_rows(root, route, review)) for route in routes}
-    rows = [row for group in groups.values() for row in group]
+    rows = [row for route in routes for row in _rows(root, route)]
     texts = [row["translation"] for row in rows]
     if adapter == "html":
         return {member: _credits(data, rows)}, texts, []
@@ -486,8 +477,6 @@ def _compile(source, root, spec, review):
     if adapter == "story":
         ink = member.replace(".json", ".inkcontent")
         indexed = _story(doc, (source / ink).read_bytes())
-    if review:
-        return {route: _topology(doc, adapter, group) for route, group in groups.items()}
     _render(doc, adapter, rows)
     if adapter == "story":
         main, body = _encode_story(doc, indexed)
@@ -500,7 +489,7 @@ def compile_locale(repo_root: Path, source_root: Path, utf8_root: Path) -> Compi
     root = utf8_root / "模版句"
     docs = list(_documents(repo_root))
     with ThreadPoolExecutor(max_workers=4) as pool:
-        jobs = [pool.submit(_compile, source_root, root, spec, False) for spec in docs]
+        jobs = [pool.submit(_compile, source_root, root, spec) for spec in docs]
         ui = list(_rows(root, "common/native_ui.json"))
         for job in jobs:
             files, texts, names = job.result()
@@ -515,114 +504,3 @@ def compile_locale(repo_root: Path, source_root: Path, utf8_root: Path) -> Compi
     coverage = ("".join(sorted(characters)) + "\n").encode()
     summary = dict(documents=len(docs), members=len(members), ui=tsv.count(b"\n"), characters=len(characters))
     return CompiledLocale(members, tsv, ui_json, coverage, summary)
-
-def _slot_op(node, then_count):
-    if "condition" in node:
-        return f"cond:{then_count}" + ("" if node.get("otherwise") else "?")
-    if "tag" in node:
-        return "tag:" + node["tag"][0]
-    if "buildingBlock" in node:
-        return "bb:" + node["buildingBlock"]
-    return {"cycle": "cyc", "random": "rnd", "sequence": "seq", "doFuncs": "doFuncs"}[next(iter(node))]
-
-def _topology(doc, adapter, rows):
-    lookup = list(doc["stitches"]) if adapter == "story" else None
-    windows, templates, leaves = {}, {}, {}
-    for row in rows:
-        key = row["key"]
-        if not key.endswith((".__template__", ".__body_template__")):
-            if len(key) < 250:
-                leaves[canonical_pointer(_path(doc, adapter, key, lookup))] = key
-            continue
-        plan = _template(doc, row, adapter, review=True)
-        if plan:
-            path, target, start, end, slots, _, _ = plan
-            pointer = canonical_pointer(path)
-            windows.setdefault(pointer, {})[start] = end, key
-            templates[key] = [(token, target[i], f"{pointer}/{i}") for token, i in slots.items()]
-
-    def refs(node, path):
-        if path in leaves:
-            yield leaves[path]
-        elif type(node) is dict:
-            for field, value in node.items():
-                yield from refs(value, f"{path}/{field}")
-        elif type(node) is list:
-            nested = windows.get(path, {})
-            i = 0
-            while i < len(node):
-                if i in nested:
-                    i, child = nested[i]
-                    yield child
-                else:
-                    yield from refs(node[i], f"{path}/{i}")
-                    i += 1
-
-    for slots in templates.values():
-        for index, (token, node, path) in enumerate(slots):
-            count = len(list(refs(node.get("then"), path + "/then"))) if "condition" in node else 0
-            slots[index] = token, _slot_op(node, count), list(refs(node, path))
-    return rows, templates
-
-
-def build_topology_delta(source_root: Path, utf8_root: Path) -> bytes:
-    repo = Path(__file__).resolve().parents[2]
-    routes = {}
-    for spec in _documents(repo):
-        routes.update(_compile(source_root, utf8_root / "模版句", spec, True))
-    # Compare against the exact inference used by the installed script.
-    script = """
-const { indexRows } = require('./25-routes.js');
-const { deriveOp } = require('./30-sentences.js');
-const routes = JSON.parse(require('fs').readFileSync(0, 'utf8'));
-const d = {};
-for (const [route, [rows, templates]] of Object.entries(routes)) {
-  const index = indexRows(rows, route);
-  for (const [key, slots] of Object.entries(templates)) {
-    const base = key.slice(0, key.lastIndexOf('.') + 1);
-    const entries = [];
-    slots.forEach(([token, op, keys], i) => {
-      const children = index.directChildrenByOwnerSlot.get(key)?.get(token) || [];
-      if (children.length !== keys.length || keys.some((k, j) => children[j].key !== k)) {
-        entries.push([i, op, keys.map(k => k.startsWith(base) ? '~' + k.slice(base.length) : k)]);
-      } else if (deriveOp(index.get(key), token, children) !== op) entries.push([i, op]);
-    });
-    if (entries.length) (d[route] ||= {})[key] = entries;
-  }
-}
-process.stdout.write(JSON.stringify({ v: 3, d }));
-"""
-    result = subprocess.run(["node", "-e", script], cwd=repo / "review-script/userscript",
-                            input=orjson.dumps(routes), stdout=subprocess.PIPE, check=True)
-    return gzip.compress(result.stdout, compresslevel=9, mtime=0)
-
-
-def write_topology_delta_module(source_root: Path, utf8_root: Path, output_path: Path):
-    packed = base64.b64encode(build_topology_delta(source_root, utf8_root)).decode()
-    module = """// sorcery-paratranz-review:module=28-topology-delta
-(function (ns) {
-  'use strict';
-  const packed = '%s';
-  let pending;
-  async function unpack() {
-    const raw = atob(packed);
-    const bytes = new Uint8Array(raw.length);
-    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
-    const stream = new DecompressionStream('gzip');
-    const writer = stream.writable.getWriter();
-    const reader = stream.readable.getReader();
-    const writing = writer.write(bytes).then(() => writer.close());
-    const decoder = new TextDecoder();
-    let text = '';
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      text += decoder.decode(value, { stream: true });
-    }
-    await writing;
-    return JSON.parse(text + decoder.decode());
-  }
-  ns.topologyDelta = { load: () => pending ||= unpack() };
-})(globalThis.SorceryParaTranz ||= {});
-"""
-    output_path.write_text(module % packed, encoding="utf-8", newline="\n")

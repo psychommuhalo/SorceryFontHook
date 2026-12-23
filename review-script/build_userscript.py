@@ -18,20 +18,22 @@ MODULES: tuple[str, ...] = (
     "15-core.js",
     "20-api.js",
     "25-routes.js",
-    "28-topology-delta.js",
     "30-sentences.js",
     "40-flow.js",
     "45-site.js",
     "46-layout.js",
     "47-popout.js",
-    "49-structured-edit.js",
+    "48-export.js",
+    "49-owner.js",
+    "49-assignment-ui.js",
+    "49-writeback.js",
     "50-ui-panel.js",
     "51-ui-writeback.js",
     "52-ui-settings.js",
 )
 MODULE_MARKER_PREFIX = "// sorcery-paratranz-review:module="
 OUTPUT_NAME = "sorcery-paratranz-review.user.js"
-MAX_BUNDLE_BYTES = 220_000
+MAX_BUNDLE_BYTES = 2_000_000
 USERSCRIPT_VERSION = "0.4.24"
 DEFAULT_SOURCE_DIR = Path(__file__).with_name("userscript")
 
@@ -50,24 +52,54 @@ _DEFAULT_METADATA = """// ==UserScript==
 // @run-at       document-idle
 // ==/UserScript=="""
 
-_BUNDLE_ENTRY = r'''(function (root) {
+_BUNDLE_ENTRY = r'''/* ---- bundle entry ---- */
+(function installSorceryParaTranzReviewBundle(root) {
   'use strict';
+  const TOKEN_KEY = 'sorcery-paratranz-token';
+  let memoryToken = '';
   const VERSION = '__USERSCRIPT_VERSION__';
-  const ns = root.SorceryParaTranz ||= {};
-  ns.bundle = {
-    VERSION,
-    MODULE_FILES: __MODULE_FILES__,
-    mount: () => ns.ui.autoMount(),
-    readToken: () => ns.core.readToken(),
-    writeToken: value => ns.core.writeToken(value),
-  };
-  root.__SORCERY_PARATRANZ_REVIEW_RUNTIME__ = { version: VERSION };
-  if (typeof unsafeWindow !== 'undefined' && unsafeWindow !== root) {
-    unsafeWindow.__SORCERY_PARATRANZ_REVIEW_RUNTIME__ = { version: VERSION };
-    unsafeWindow.SorceryParaTranz = { ui: { reviewVersion: () => VERSION } };
+  const UPDATE_URL = 'https://paratranz.cn/projects/14173/files';
+  const MODULE_FILES = __MODULE_FILES__;
+  function gm(name) {
+    try {
+      if (typeof root[name] === 'function') return root[name];
+      if (root.GM && typeof root.GM[name] === 'function') return root.GM[name];
+    } catch (_) { /* private mode */ }
+    return null;
   }
-  root.console?.info('[Sorcery ParaTranz] userscript loaded', VERSION);
-})(globalThis);'''
+  function readToken() {
+    const get = gm('GM_getValue');
+    if (!get) return memoryToken;
+    try { return String(get(TOKEN_KEY, '') || memoryToken || '').replace(/^Bearer\s+/i, '').trim(); } catch (_) { return memoryToken; }
+  }
+  function writeToken(value) {
+    const token = String(value || '').replace(/^Bearer\s+/i, '').trim();
+    memoryToken = token;
+    try {
+      const set = gm('GM_setValue'); const del = gm('GM_deleteValue');
+      if (token && set) set(TOKEN_KEY, token); else if (!token && del) del(TOKEN_KEY);
+    } catch (_) { /* private mode */ }
+    return token;
+  }
+  function mount(options) {
+    const ui = root.SorceryParaTranz?.ui;
+    if (ui && typeof ui.autoMount === 'function') return ui.autoMount(options || {});
+    return null;
+  }
+  function loadModules() { return Promise.resolve(MODULE_FILES.slice()); }
+  const namespace = root.SorceryParaTranz ||= {};
+  namespace.bundle = { VERSION, UPDATE_URL, MODULE_FILES, mount, loadModules, readToken, writeToken };
+  // Keep a conspicuous runtime marker so an installed userscript can be
+  // distinguished from a stale Tampermonkey copy without opening the source.
+  try {
+    root.__SORCERY_PARATRANZ_REVIEW_RUNTIME__ = { version: VERSION, loadedAt: new Date().toISOString() };
+    if (root.console && typeof root.console.info === 'function') {
+      root.console.info('[Sorcery ParaTranz] userscript loaded', VERSION);
+    }
+  } catch (_) { /* diagnostics must never block installation */ }
+  if (typeof module === 'object' && module.exports) module.exports = namespace.bundle;
+})(typeof unsafeWindow !== 'undefined' ? unsafeWindow
+  : (typeof window !== 'undefined' ? window : globalThis));'''
 
 # Deliberately broad enough to catch a copied bearer credential, but not the
 # normal source code expression ``"Bearer " + token`` used by the API module.
@@ -168,24 +200,16 @@ def build_userscript(
         destination = Path.cwd() / destination
 
     header = resolve_metadata(root, Path(metadata).resolve() if metadata is not None else None)
-    modules = {}
-    for name in MODULES:
-        path = root / name
-        if not path.is_file():
-            raise UserscriptBuildError(f"userscript module is missing: {path}")
-        modules[name] = path.read_text(encoding="utf-8")
-    return _assemble(header, modules, destination)
-
-
-def _assemble(header: str, modules: dict[str, str], destination: Path) -> Path:
     entry = _BUNDLE_ENTRY.replace("__USERSCRIPT_VERSION__", USERSCRIPT_VERSION).replace(
         "__MODULE_FILES__", json.dumps(MODULES)
     )
     # Make VERSION available before the panel mounts.
     pieces: list[str] = [header.rstrip("\n"), entry]
     for name in MODULES:
-        path = Path(name)
-        text = modules[name]
+        path = root / name
+        if not path.is_file():
+            raise UserscriptBuildError(f"userscript module is missing: {path}")
+        text = path.read_text(encoding="utf-8")
         marker = MODULE_MARKER_PREFIX + Path(name).stem
         if marker not in text:
             raise UserscriptBuildError(f"userscript module marker is missing: {marker} ({path})")
@@ -195,11 +219,10 @@ def _assemble(header: str, modules: dict[str, str], destination: Path) -> Path:
             raise UserscriptBuildError(f"userscript module is empty: {path}")
         pieces.append(f"/* ---- {name} ---- */\n{body}")
 
-    pieces.append("if (typeof document !== 'undefined') globalThis.SorceryParaTranz.ui.autoMount();")
     result = _normalise("\n\n".join(pieces))
     _check_no_token(result, destination)
-    if len(result.encode("utf-8")) > MAX_BUNDLE_BYTES:
-        raise UserscriptBuildError("userscript bundle exceeds 220 KB")
+    if len(result.encode("utf-8")) >= MAX_BUNDLE_BYTES:
+        raise UserscriptBuildError("userscript bundle must remain below 2 MB; keep project data outside the bundle")
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(result, encoding="utf-8", newline="\n")
     return destination

@@ -1,115 +1,123 @@
 // sorcery-paratranz-review:module=25-routes
-(function installRoutes() {
+// Route helpers shared by sentence reconstruction and the ParaTranz UI.  A
+// sharded upload has one logical translation route, but every physical part
+// remains a separate API file.  Keep both names available so route matching
+// can join the parts without making their string ids interchangeable.
+(function installRoutes(root, factory) {
+  'use strict';
+  const api = factory(root);
+  if (root) {
+    const namespace = root.SorceryParaTranz || (root.SorceryParaTranz = {});
+    namespace.routes = api;
+  }
+  if (typeof module === 'object' && module.exports) module.exports = api;
+})(typeof unsafeWindow !== 'undefined' ? unsafeWindow
+  : (typeof window !== 'undefined' ? window : globalThis), function createRoutes(root) {
   'use strict';
 
-  const SHARD_RE = /^(.+)\.__ptpart-(\d+)-of-(\d+)\.json(?:\.json)?$/i;
-  const pathOf = name => name.replace(/\\/g, '/').replace(/^\/+/, '');
-  const isTemplate = key => key.endsWith('.__template__') || key.endsWith('.__body_template__');
-  const OWNER_LABEL = '所属模板：';
-  const SLOT_LABEL = '所属槽位：';
+  const { SHARD_RE, physicalRoute, normalizeRoute: logicalRoute, routeKey } = root.SorceryParaTranz?.core || require('./15-core.js');
 
-  function indexOriginals(templates) {
-    const originals = new Map();
-    for (const { key, original } of templates) {
-      if (isTemplate(key)) originals.set(original, originals.has(original) ? null : key);
-    }
-    return originals;
+  function routeInfo(value) {
+    const physical = physicalRoute(value);
+    const logical = logicalRoute(physical);
+    return { physical, logical, sharded: physical !== logical };
   }
 
-  function indexRows(rows, route) {
-    const byKey = new Map();
-    const templates = [];
-    const declared = [];
-    for (const row of rows) {
-      const key = row.key;
-      if (typeof key !== 'string' || !key) throw new Error('ParaTranz 词条键缺失。');
-      byKey.set(key, row);
-      if (key.endsWith('__')) templates.push(row);
-      const ctx = row.context;
-      if (ctx && ctx.charCodeAt(ctx.length - 1) === 0x27e7) declared.push(row);
-    }
-    if (byKey.size !== rows.length) throw new Error('ParaTranz 词条键重复。');
+  const filePath = file => physicalRoute(file?.relative_path || file?.relativePath || file?.path || file?.filePath || file?.filename || file?.name);
+  const fileId = file => file?.id ?? file?.file_id ?? file?.fileId;
+  const now = () => globalThis.performance?.now() ?? Date.now();
+  const scheduled = [];
+  let channel;
 
-    const directChildrenByOwnerSlot = new Map();
-    const ownerByKey = new Map();
-    const prefix = route && route + '::';
-    let templatesByOriginal;
-    for (const row of declared) {
-      const ctx = row.context;
-      const slotLine = ctx.lastIndexOf('\n');
-      if (slotLine < 0 || !ctx.startsWith(SLOT_LABEL, slotLine + 1)) continue;
-      const ownerEnd = ctx[slotLine - 1] === '\r' ? slotLine - 1 : slotLine;
-      const label = ctx.lastIndexOf(OWNER_LABEL, ownerEnd - OWNER_LABEL.length);
-      if (label < 0 || (label > 0 && ctx.charCodeAt(label - 1) !== 10)) continue;
-      const ownerStart = label + OWNER_LABEL.length;
-      const token = ctx.slice(slotLine + 1 + SLOT_LABEL.length).trimStart();
-      let ownerKey;
-      if (prefix && ctx.startsWith(prefix, ownerStart)) {
-        ownerKey = byKey.get(ctx.slice(ownerStart + prefix.length, ownerEnd))?.key;
-        if (!ownerKey || !isTemplate(ownerKey)) continue;
-      } else {
-        const reference = ctx.slice(ownerStart, ownerEnd);
-        const separator = reference.indexOf('::');
-        if (separator > 0 && isTemplate(reference)) {
-          if (prefix) continue;
-          ownerKey = byKey.get(reference.slice(separator + 2))?.key;
-        } else {
-          templatesByOriginal ||= indexOriginals(templates);
-          ownerKey = templatesByOriginal.get(reference);
-        }
-      }
-      const key = row.key;
-      if (!ownerKey || ownerKey === key) continue;
-      ownerByKey.set(key, ownerKey);
-      let slots = directChildrenByOwnerSlot.get(ownerKey);
-      if (!slots) directChildrenByOwnerSlot.set(ownerKey, slots = new Map());
-      const children = slots.get(token);
-      if (children) children.push(row);
-      else slots.set(token, [row]);
+  function scheduleTask(callback) {
+    if (typeof MessageChannel !== 'function') return setTimeout(callback, 0);
+    if (!channel) {
+      channel = new MessageChannel();
+      channel.port1.onmessage = () => {
+        scheduled.shift()();
+        if (!scheduled.length) channel.port1.unref?.();
+      };
     }
-    byKey.directChildrenByOwnerSlot = directChildrenByOwnerSlot;
-    byKey.ownerByKey = ownerByKey;
-    return byKey;
+    scheduled.push(callback);
+    channel.port1.ref?.();
+    channel.port2.postMessage(null);
   }
 
-  async function loadRoute(client, selectedId) {
-    const files = await client.files();
-    const selected = files.find(file => String(file.id) === String(selectedId));
-    if (!selected) throw new Error(`ParaTranz 文件不存在：${selectedId}`);
-    const path = pathOf(selected.name);
-    const shard = SHARD_RE.exec(path);
-    const read = async id => {
-      const rows = await client.fileStrings(id);
-      // Navigation uses the physical file ID, including for rows from sibling shards.
-      for (const row of rows) row.fileId = id;
-      return rows;
+  function siblingFiles(files, selectedId) {
+    const list = Array.isArray(files) ? files : [];
+    const selected = list.find(file => String(fileId(file)) === String(selectedId));
+    if (!selected) return [];
+    const selectedPart = SHARD_RE.exec(filePath(selected));
+    if (!selectedPart) return [selected];
+    const total = Number(selectedPart[3]);
+    const selectedRoute = routeKey(filePath(selected));
+    const siblings = list.filter(file => {
+      const path = filePath(file);
+      const match = SHARD_RE.exec(path);
+      return match && routeKey(path) === selectedRoute && Number(match[3]) === total;
+    }).sort((a, b) => Number(SHARD_RE.exec(filePath(a))[2]) - Number(SHARD_RE.exec(filePath(b))[2]));
+    const numbers = siblings.map(file => Number(SHARD_RE.exec(filePath(file))[2]));
+    // A ParaTranz merge retains the destination file name. The old part
+    // count describes upload packaging, not how many files still exist.
+    // Read the surviving files; sentence membership is checked on the rows.
+    if (!Number.isSafeInteger(total) || total < 1
+      || new Set(siblings.map(file => String(fileId(file)))).size !== siblings.length
+      || new Set(numbers).size !== numbers.length
+      || numbers.some(number => !Number.isSafeInteger(number) || number < 1 || number > total)) {
+      throw new Error('文件分片编号冲突');
+    }
+    return siblings;
+  }
+
+  // Combine transport parts only. Each row keeps its physical occurrence and
+  // API target; a logical reading group never changes writeback ownership.
+  async function loadFileGroup(api, selectedId, selectedRows, files, options = {}) {
+    const { signal, schedule: overrideSchedule, siblings = siblingFiles(files, selectedId) } = options;
+    const group = siblings.length ? siblings : [{ id: selectedId }];
+    const checkCancelled = () => {
+      if (signal?.aborted) throw Object.assign(new Error('读取已取消'), { name: 'AbortError' });
     };
-    if (!shard) {
-      const route = /\.(?:csv|json)\.json$/i.test(path) ? path : path + '.json';
-      return { route, rowsByKey: indexRows(await read(selected.id), route) };
-    }
-
-    const route = shard[1] + '.json';
-    const stem = shard[1].toLowerCase();
-    const total = Number(shard[3]);
-    const parts = new Map();
-    for (const file of files) {
-      const match = SHARD_RE.exec(pathOf(file.name));
-      if (!match || Number(match[3]) !== total || match[1].toLowerCase() !== stem) continue;
-      const part = Number(match[2]);
-      if (!Number.isSafeInteger(total) || part < 1 || part > total || parts.has(part)) {
-        throw new Error('ParaTranz 文件分片编号冲突。');
+    const customSchedule = typeof overrideSchedule === 'function';
+    const schedule = customSchedule ? overrideSchedule : scheduleTask;
+    const yieldToInput = () => new Promise(resolve => schedule(resolve));
+    checkCancelled();
+    // Start all transports before annotating a response already in memory.
+    const readPart = async id => api.fileStrings(id, options);
+    const reads = group.map(file => {
+      const id = fileId(file);
+      return String(id) === String(selectedId) ? selectedRows : readPart(id);
+    });
+    const parts = await Promise.all(group.map(async (file, part) => {
+      const id = fileId(file);
+      const pending = reads[part];
+      const rows = Array.isArray(pending) ? pending : await pending;
+      if (!Array.isArray(rows)) throw new Error('无法读取文件分片');
+      checkCancelled();
+      const physical = filePath(file);
+      const logical = logicalRoute(physical);
+      const annotated = new Array(rows.length);
+      const batch = customSchedule ? 256 : 1024;
+      let sliceStart = customSchedule ? 0 : now();
+      for (let index = 0; index < rows.length; index += 1) {
+        if (index % batch === 0) {
+          checkCancelled();
+          if (customSchedule ? rows.length > batch : now() - sliceStart >= 12) {
+            await yieldToInput();
+            checkCancelled();
+            if (!customSchedule) sliceStart = now();
+          }
+        }
+        const row = rows[index];
+        const rowPath = physical || physicalRoute(row.__file || filePath(row.file) || row.relative_path
+          || row.relativePath || row.path || (typeof row.file === 'string' ? row.file : ''));
+        annotated[index] = { ...row, __fileId: id, __file: rowPath, logicalRoute: physical ? logical : row.logicalRoute || logicalRoute(rowPath),
+          __rowIndex: row.__rowIndex ?? row.rowIndex ?? row.row_index ?? index };
       }
-      parts.set(part, file.id);
-    }
-    // A merge can retain its destination's numbered name. Read the parts still listed.
-    const group = [...parts].sort(([left], [right]) => left - right);
-    const rows = await Promise.all(group.map(([, id]) => read(id)));
-    return { route, rowsByKey: indexRows([].concat(...rows), route) };
+      return annotated;
+    }));
+    checkCancelled();
+    return parts.length === 1 ? parts[0] : [].concat(...parts);
   }
 
-  const api = { indexRows, loadRoute };
-  globalThis.SorceryParaTranz ||= {};
-  globalThis.SorceryParaTranz.routes = api;
-  if (typeof module === 'object' && module.exports) module.exports = api;
-})();
+  return { SHARD_RE, physicalRoute, logicalRoute, routeInfo, siblingFiles, loadFileGroup };
+});
