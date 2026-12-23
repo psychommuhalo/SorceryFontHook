@@ -18,6 +18,7 @@ MODULES: tuple[str, ...] = (
     "15-core.js",
     "20-api.js",
     "25-routes.js",
+    "28-topology.js",
     "30-sentences.js",
     "40-flow.js",
     "45-site.js",

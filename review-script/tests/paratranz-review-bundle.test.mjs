@@ -30,7 +30,7 @@ test('bundle publishes ordered development modules and update entry', async () =
   assert.ok(bundle);
   assert.equal(bundle.VERSION, '0.4.24');
   assert.equal(bundle.VERSION, metadataVersion);
-  assert.deepEqual(bundle.MODULE_FILES, ['15-core.js', '20-api.js', '25-routes.js', '30-sentences.js', '40-flow.js', '45-site.js', '46-layout.js', '47-popout.js', '48-export.js', '49-owner.js', '49-assignment-ui.js', '49-writeback.js', '50-ui-panel.js', '51-ui-writeback.js', '52-ui-settings.js']);
+  assert.deepEqual(bundle.MODULE_FILES, ['15-core.js', '20-api.js', '25-routes.js', '28-topology.js', '30-sentences.js', '40-flow.js', '45-site.js', '46-layout.js', '47-popout.js', '48-export.js', '49-owner.js', '49-assignment-ui.js', '49-writeback.js', '50-ui-panel.js', '51-ui-writeback.js', '52-ui-settings.js']);
   assert.deepEqual(await bundle.loadModules(), bundle.MODULE_FILES);
   assert.equal(bundle.UPDATE_URL, 'https://paratranz.cn/projects/14173/files');
   assert.equal(typeof bundle.mount, 'function');

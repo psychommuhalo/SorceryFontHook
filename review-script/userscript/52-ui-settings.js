@@ -39,30 +39,70 @@
     return settings;
   }
 
+  const GROUP_KEYS = {
+    sentence: ['showEnglishSentence', 'showChineseSentence', 'flowEnabled', 'theme'],
+    writeback: ['reverseMappingEnabled', 'writebackSubmitMode'],
+    export: ['exportUntranslatedParts'],
+  };
+
   const markup = `<div class="pt-settings" data-field="settings" hidden>
-    <section data-settings-group="sentence"><strong>阅读</strong>
-      <label><input type="checkbox" data-setting="showEnglishSentence"> 原文</label>
-      <label><input type="checkbox" data-setting="showChineseSentence"> 译文</label>
-      <label><input type="checkbox" data-setting="flowEnabled"> 流程图</label>
-      <label>主题 <select data-setting="theme"><option value="auto">跟随网站</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
-    </section>
-    <section data-settings-group="writeback"><strong>写回</strong>
-      <label><input type="checkbox" data-setting="reverseMappingEnabled"> 允许写回</label>
-      <label>方式 <select data-setting="writebackSubmitMode"><option value="draft">译文框草稿</option><option value="api">当前账号直接提交</option></select></label>
-    </section>
-    <section data-settings-group="api"><strong>数据</strong>
-      <label>Token <input type="password" data-token-input autocomplete="off" spellcheck="false"></label>
-      <label><input type="checkbox" data-token-remember> 记住</label>
-      <button type="button" data-action="save-token">保存</button><button type="button" data-action="clear-token">清除</button>
-      <div data-field="api-status" role="status"></div>
-    </section>
-    <section data-settings-group="export"><strong>导出</strong>
-      <label><input type="checkbox" data-setting="exportUntranslatedParts"> 另列未译片段</label>
-      <button type="button" data-action="export-review">导出完整句</button>
-      <button type="button" data-action="cancel-export" hidden>取消导出</button>
-      <span data-field="export-status" role="status"></span>
-    </section>
-    <small data-field="review-version"></small>
+    <div class="pt-settings-groups">
+      <section class="pt-settings-group" data-settings-group="sentence">
+        <header class="pt-settings-group-header">
+          <h3 class="pt-settings-title">阅读</h3>
+          <button class="pt-button-tertiary pt-reset-group" type="button" data-reset-group="sentence" aria-label="恢复阅读默认设置" title="恢复默认">↺</button>
+        </header>
+        <div class="pt-settings-controls">
+          <label class="pt-switch"><input type="checkbox" role="switch" data-setting="showEnglishSentence"><span>原文</span></label>
+          <label class="pt-switch"><input type="checkbox" role="switch" data-setting="showChineseSentence"><span>译文</span></label>
+          <label class="pt-switch"><input type="checkbox" role="switch" data-setting="flowEnabled"><span>流程图</span></label>
+          <label class="pt-select-field"><span>主题</span><select data-setting="theme"><option value="auto">跟随网站</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+        </div>
+      </section>
+      <section class="pt-settings-group" data-settings-group="writeback">
+        <header class="pt-settings-group-header">
+          <h3 class="pt-settings-title">写回</h3>
+          <button class="pt-button-tertiary pt-reset-group" type="button" data-reset-group="writeback" aria-label="恢复写回默认设置" title="恢复默认">↺</button>
+        </header>
+        <div class="pt-settings-controls">
+          <label class="pt-switch"><input type="checkbox" role="switch" data-setting="reverseMappingEnabled"><span>允许写回</span></label>
+          <label class="pt-select-field"><span>方式</span><select data-setting="writebackSubmitMode"><option value="draft">译文框草稿</option><option value="api">当前账号直接提交</option></select></label>
+        </div>
+      </section>
+      <section class="pt-settings-group" data-settings-group="api">
+        <header class="pt-settings-group-header">
+          <h3 class="pt-settings-title">数据</h3>
+        </header>
+        <div class="pt-settings-controls pt-settings-stack">
+          <label class="pt-token-field"><span>Token</span><input type="password" data-token-input autocomplete="off" spellcheck="false" placeholder="ParaTranz API Token"></label>
+          <div class="pt-token-row">
+            <label class="pt-switch"><input type="checkbox" role="switch" data-token-remember><span>记住</span></label>
+            <div class="pt-token-actions">
+              <button class="pt-button-tertiary" type="button" data-action="clear-token">清除</button>
+              <button class="pt-button-secondary" type="button" data-action="save-token">保存</button>
+            </div>
+          </div>
+          <div class="pt-api-status" data-field="api-status" role="status"></div>
+        </div>
+      </section>
+      <section class="pt-settings-group" data-settings-group="export">
+        <header class="pt-settings-group-header">
+          <h3 class="pt-settings-title">导出</h3>
+          <button class="pt-button-tertiary pt-reset-group" type="button" data-reset-group="export" aria-label="恢复导出默认设置" title="恢复默认">↺</button>
+        </header>
+        <div class="pt-settings-controls pt-settings-stack">
+          <label class="pt-switch"><input type="checkbox" role="switch" data-setting="exportUntranslatedParts"><span>另列未译片段</span></label>
+          <div class="pt-export-actions">
+            <button class="pt-button-secondary" type="button" data-action="export-review">导出完整句</button>
+            <button class="pt-button-tertiary" type="button" data-action="cancel-export" hidden>取消导出</button>
+          </div>
+          <span class="pt-export-status" data-field="export-status" role="status"></span>
+        </div>
+      </section>
+    </div>
+    <div class="pt-settings-footer">
+      <small class="pt-review-version" data-field="review-version"></small>
+    </div>
   </div>`;
 
   async function runReviewExport(options) {
@@ -109,10 +149,15 @@
       toggle.setAttribute('aria-expanded', String(!panel.hidden));
     });
     const controls = [...(panel?.querySelectorAll('[data-setting]') || [])];
+    const resetButtons = [...(panel?.querySelectorAll('[data-reset-group]') || [])];
     const syncControls = () => {
       for (const control of controls) {
         if (control.type === 'checkbox') control.checked = settings[control.dataset.setting];
         else control.value = settings[control.dataset.setting];
+      }
+      for (const button of resetButtons) {
+        const keys = GROUP_KEYS[button.dataset.resetGroup] || [];
+        button.disabled = readOnly || keys.every(key => settings[key] === DEFAULT[key]);
       }
     };
     const change = (key, value) => {
@@ -123,6 +168,17 @@
     syncControls();
     for (const control of controls) control.addEventListener('change', () => {
       change(control.dataset.setting, control.type === 'checkbox' ? control.checked : control.value);
+    });
+    for (const button of resetButtons) button.addEventListener('click', () => {
+      if (readOnly) return;
+      const keys = GROUP_KEYS[button.dataset.resetGroup] || [];
+      const changed = keys.filter(key => settings[key] !== DEFAULT[key]);
+      if (!changed.length) return;
+      const patch = {};
+      for (const key of changed) patch[key] = DEFAULT[key];
+      Object.assign(settings, saveSettings({ ...settings, ...patch }));
+      syncControls();
+      for (const key of changed) onChange(key);
     });
     action('save-token')?.addEventListener('click', () => {
       if (readOnly) return;

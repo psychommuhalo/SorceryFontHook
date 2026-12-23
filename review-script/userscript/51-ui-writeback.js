@@ -3,15 +3,22 @@
   'use strict';
   const namespace = root.SorceryParaTranz || (root.SorceryParaTranz = {});
   const DRAFTS_KEY = 'sorcery-paratranz-writeback-drafts';
-  const markup = `<div data-writeback-actions hidden>
-    <button type="button" data-action="writeback-preview" disabled>预览写回</button>
+  const markup = `<div class="pt-writeback-actions" data-writeback-actions hidden>
+    <button class="pt-button-primary" type="button" data-action="writeback-preview" disabled>预览写回</button>
   </div><div class="pt-writeback-dialog" data-field="writeback-dialog" hidden>
-    <section role="dialog" aria-modal="true" aria-label="写回确认">
-      <header>确认写回 <button type="button" data-action="writeback-close" aria-label="关闭">×</button></header>
-      <div data-field="writeback-status" role="status"></div>
-      <div data-field="writeback-assignments" hidden></div>
-      <div data-field="writeback-preview"></div>
-      <button type="button" data-action="writeback-apply" disabled>确认</button>
+    <section class="pt-writeback-dialog-content" role="dialog" aria-modal="true" aria-label="写回确认">
+      <header class="pt-writeback-dialog-header">
+        <h3 class="pt-writeback-dialog-title">确认写回</h3>
+        <button class="pt-icon-button pt-writeback-close" type="button" data-action="writeback-close" aria-label="关闭">×</button>
+      </header>
+      <div class="pt-writeback-dialog-scroll">
+        <div class="pt-writeback-status" data-field="writeback-status" role="status"></div>
+        <div class="pt-writeback-assignments" data-field="writeback-assignments" hidden></div>
+        <div class="pt-writeback-preview" data-field="writeback-preview"></div>
+      </div>
+      <footer class="pt-writeback-dialog-footer">
+        <button class="pt-button-primary" type="button" data-action="writeback-apply" disabled>确认</button>
+      </footer>
     </section>
   </div>`;
 
@@ -195,7 +202,26 @@
       for (const item of display) {
         if (!item.changed) continue;
         const card = doc.createElement('article');
-        card.textContent = `${item.source}\n${item.current} → ${item.next}`;
+        card.className = 'pt-writeback-update-card';
+        const label = doc.createElement('span');
+        label.className = 'pt-writeback-entry-label';
+        label.textContent = String(item.source ?? '');
+        const diff = doc.createElement('div');
+        diff.className = 'pt-writeback-diff';
+        const before = doc.createElement('span');
+        before.className = 'pt-writeback-before';
+        before.textContent = item.current ? String(item.current) : '（空）';
+        if (!item.current) before.dataset.empty = 'true';
+        const arrow = doc.createElement('span');
+        arrow.className = 'pt-writeback-arrow';
+        arrow.setAttribute?.('aria-hidden', 'true');
+        arrow.textContent = '→';
+        const after = doc.createElement('span');
+        after.className = 'pt-writeback-after';
+        after.textContent = item.next ? String(item.next) : '（空）';
+        if (!item.next) after.dataset.empty = 'true';
+        diff.append(before, arrow, after);
+        card.append(label, diff);
         details?.appendChild(card);
       }
       const diagnostic = diagnostics.map((item, index) => item.summary || writeback.templateDiagnostic?.(item, index)).filter(Boolean).join('；');
@@ -237,6 +263,7 @@
       apply?.focus?.();
     });
     action('writeback-close')?.addEventListener('click', hide);
+    dialog?.addEventListener('click', event => { if (event.target === dialog && !submitting) hide(); });
     dialog?.addEventListener('keydown', event => { if (event.key === 'Escape') hide(); });
     apply?.addEventListener('click', async () => {
       if (!editable || !plan || apply.disabled || submitting || destroyed) return;
@@ -275,6 +302,8 @@
         details?.replaceChildren();
         for (const [index, item] of outcomes.entries()) {
           const line = doc.createElement('p');
+          line.className = 'pt-writeback-outcome';
+          line.dataset.state = item.status === 'fulfilled' ? 'done' : item.status === 'skipped' ? 'skipped' : 'error';
           const label = item.status === 'fulfilled' ? `已由 ${item.value.writebackReceipt.accountName} 更新`
             : item.status === 'skipped' ? '未提交' : item.reason?.message || '提交失败';
           line.textContent = `词条 ${index + 1}：${label}`;
