@@ -186,7 +186,7 @@
 
   function visibleNode(node) {
     let current = node;
-    while (current) {
+    while (current && current.nodeType !== 9) {
       if (hiddenByNode(current)) return false;
       current = parentOf(current);
     }
@@ -270,8 +270,7 @@
     // appearing earlier in DOM order.
     const markedTranslationControls = controls.filter(node => hintedTranslationControls.has(node) || isTranslationControl(node));
     const candidates = markedTranslationControls.length ? markedTranslationControls : controls;
-    const usable = candidates.filter(node => !hiddenByNode(node)
-      && nodeAttribute(node, 'aria-disabled').toLowerCase() !== 'true'
+    const usable = candidates.filter(node => nodeAttribute(node, 'aria-disabled').toLowerCase() !== 'true'
       && node.disabled !== true
       && visibleNode(node));
     if (usable.length <= 1) return usable[0] || null;
@@ -319,13 +318,14 @@
     return roots;
   }
 
-  function editorRoot(documentLike) {
+  function editorRootAndControl(documentLike) {
     const candidates = editorRoots(documentLike);
     let best = null;
+    let bestControl = null;
     let bestScore = -Infinity;
     for (const root of candidates) {
       const control = editorControl(documentLike, root);
-      if (!control || !visibleNode(root) || !visibleNode(control)) continue;
+      if (!control || !visibleNode(root)) continue;
       let score = 0;
       if (root === documentLike.activeElement || nodeWithin(documentLike.activeElement, root)) score += 100;
       if (semanticCurrent(root)) score += 20;
@@ -333,10 +333,15 @@
       // live, visible translation control over hidden Vue transition roots.
       if (score > bestScore) {
         best = root;
+        bestControl = control;
         bestScore = score;
       }
     }
-    return best;
+    return { root: best, control: bestControl };
+  }
+
+  function editorRoot(documentLike) {
+    return editorRootAndControl(documentLike).root;
   }
 
   function attributeValue(node, names) {
@@ -362,12 +367,19 @@
     return '';
   }
 
-  function currentEditorState(documentLike = global.document, root = editorRoot(documentLike), control = editorControl(documentLike, root)) {
+  function currentEditorState(documentLike = global.document, root, control, stringEditorNode) {
+    if (root === undefined && control === undefined) {
+      const resolved = editorRootAndControl(documentLike);
+      root = resolved.root;
+      control = resolved.control;
+    } else if (control === undefined) {
+      control = editorControl(documentLike, root);
+    }
     if (!control) return null;
     const owner = root || control.parentElement || control.parentNode;
     // ParaTranz's native stringEditor keeps the selected StringItem in Vue;
     // its rendered textarea/header have no numeric id or key attributes.
-    const component = owner?.querySelector?.('.string-editor')?.__vue__;
+    const component = (stringEditorNode && nodeWithin(stringEditorNode, owner) ? stringEditorNode : owner?.querySelector?.('.string-editor'))?.__vue__;
     const componentRow = component?.item || component?.value;
     const nativeRow = componentRow && numberId(componentRow.id) != null ? componentRow : null;
     const core = control.closest?.('.editor-core')?.__vue__;
@@ -401,8 +413,8 @@
     };
   }
 
-  function currentEditorRow(documentLike = global.document) {
-    const editor = currentEditorState(documentLike);
+  function currentEditorRow(documentLike = global.document, root, control, stringEditorNode) {
+    const editor = currentEditorState(documentLike, root, control, stringEditorNode);
     if (!editor) return null;
     const fileId = currentFileId(documentLike?.location || documentLike?.defaultView?.location || global.location);
     // An editor-provided file id is part of its exact identity.  The route is
@@ -519,8 +531,25 @@
     try { return Array.from(documentLike.querySelectorAll(selector)); } catch (_) { return []; }
   }
 
+  function hasTokenInLower(lower, token) {
+    let pos = lower.indexOf(token);
+    while (pos !== -1) {
+      const beforeOk = pos === 0 || lower.charCodeAt(pos - 1) <= 32;
+      const afterIdx = pos + token.length;
+      const afterOk = afterIdx === lower.length || lower.charCodeAt(afterIdx) <= 32;
+      if (beforeOk && afterOk) return true;
+      pos = lower.indexOf(token, pos + 1);
+    }
+    return false;
+  }
+
   function hasClassToken(node, token) {
-    return className(node).split(/\s+/).includes(token);
+    if (!node) return false;
+    const cl = node.classList;
+    if (cl && typeof cl.contains === 'function' && cl.contains(token)) return true;
+    const raw = typeof node.className === 'string' ? node.className : nodeAttribute(node, 'class');
+    if (!raw || raw.length < token.length) return false;
+    return hasTokenInLower(raw.toLowerCase(), token);
   }
 
   function hasNativeDocumentTree(documentLike) {
@@ -569,11 +598,11 @@
 
   function semanticCurrent(node) {
     if (!node) return false;
+    if (hasClassToken(node, 'active')) return true;
     const current = nodeAttribute(node, 'aria-current').toLowerCase();
-    const selected = nodeAttribute(node, 'aria-selected').toLowerCase();
-    const active = nodeAttribute(node, 'data-active').toLowerCase();
-    return current === 'true' || current === 'page' || selected === 'true' || active === 'true'
-      || className(node).split(/\s+/).includes('active');
+    if (current === 'true' || current === 'page') return true;
+    if (nodeAttribute(node, 'aria-selected').toLowerCase() === 'true') return true;
+    return nodeAttribute(node, 'data-active').toLowerCase() === 'true';
   }
 
   function visibleStringRows(documentLike = global.document) {
@@ -610,11 +639,20 @@
     };
   }
 
-  function nativeCurrentRow(documentLike) {
-    const component = documentLike?.querySelector?.('.string-editor')?.__vue__;
+  function nativeCurrentRow(documentLike, cachedHint) {
+    const componentNode = documentLike?.querySelector?.('.string-editor');
+    const component = componentNode?.__vue__;
     const nativeRow = component?.item || component?.value;
     if (numberId(nativeRow?.id) == null) return null;
-    const editor = currentEditorRow(documentLike);
+    let editor = null;
+    if (cachedHint?.authoritative && cachedHint.root && cachedHint.control
+      && connectedElement(cachedHint.root, documentLike)
+      && connectedElement(cachedHint.control, documentLike)
+      && nodeWithin(componentNode, cachedHint.root)
+      && visibleNode(cachedHint.control)) {
+      editor = currentEditorRow(documentLike, cachedHint.root, cachedHint.control, componentNode);
+    }
+    if (!editor) editor = currentEditorRow(documentLike, undefined, undefined, componentNode);
     if (editor?.id == null) return null;
     // Keep the connected editor root as the native selection anchor.  The
     // editor/control identity comes from Vue, while the anchor lets the
@@ -629,13 +667,22 @@
     return { ...editor, active: true, element: anchor };
   }
 
-  function activeStringRow(documentLike = global.document) {
+  function activeListRow(documentLike = global.document) {
     if (!documentLike || typeof documentLike.querySelector !== 'function') return null;
     try {
-      const native = nativeCurrentRow(documentLike);
-      if (native) return native;
       const active = documentLike.querySelector('.string.active');
       return active ? mergeEditorTranslation(rowFromElement(active, documentLike, true), documentLike) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function activeStringRow(documentLike = global.document, cachedHint) {
+    if (!documentLike || typeof documentLike.querySelector !== 'function') return null;
+    try {
+      const native = nativeCurrentRow(documentLike, cachedHint);
+      if (native) return native;
+      return activeListRow(documentLike);
     } catch (_) {
       return null;
     }
@@ -688,55 +735,86 @@
 
   function isReviewPanelNode(node, cache) {
     // Marker invariant used by the SPA observer: data-${TAB_MARKER} === 'panel'.
-    if (cache && node && cache.has(node)) return cache.get(node);
-    const result = ancestors(node).some((ancestor) => ancestor?.getAttribute?.(`data-${TAB_MARKER}`) === 'panel');
-    if (cache && node) cache.set(node, result);
+    if (!node) return false;
+    if (cache && cache.has(node)) return cache.get(node);
+    let current = node;
+    let result = false;
+    const trail = cache ? [] : null;
+    while (current) {
+      if (cache && cache.has(current)) { result = cache.get(current); break; }
+      if (current.getAttribute?.(`data-${TAB_MARKER}`) === 'panel') { result = true; break; }
+      if (trail) trail.push(current);
+      current = parentOf(current);
+    }
+    if (trail) {
+      for (let i = 0; i < trail.length; i += 1) cache.set(trail[i], result);
+    }
     return result;
   }
 
   function isStringNode(node) {
     if (!node) return false;
-    const classes = className(node).split(/\s+/);
-    return classes.includes('string') || classes.includes('string-list') || classes.includes('strings');
+    const cl = node.classList;
+    if (cl && typeof cl.contains === 'function') {
+      if (cl.contains('string') || cl.contains('string-list') || cl.contains('strings')) return true;
+    }
+    const raw = typeof node.className === 'string' ? node.className : nodeAttribute(node, 'class');
+    if (!raw || raw.length < 6) return false;
+    const lower = raw.toLowerCase();
+    if (lower.indexOf('string') === -1) return false;
+    return hasTokenInLower(lower, 'string') || hasTokenInLower(lower, 'string-list') || hasTokenInLower(lower, 'strings');
   }
 
   function hasStringDescendant(node) {
-    if (!node || !node.children) return false;
+    if (!node || !node.children || !node.children.length) return false;
     const stack = Array.from(node.children);
     for (let index = 0; index < stack.length; index += 1) {
       const child = stack[index];
       if (isStringNode(child)) return true;
-      if (child.children) {
-        for (const descendant of child.children) stack.push(descendant);
+      if (child.children && child.children.length) {
+        for (let i = 0; i < child.children.length; i += 1) stack.push(child.children[i]);
       }
     }
     return false;
   }
 
   function relevantStringAncestor(node, cache) {
-    if (cache && node && cache.has(node)) return cache.get(node);
+    if (!node) return false;
+    if (cache && cache.has(node)) return cache.get(node);
     let current = node;
+    let result = false;
+    const trail = cache ? [] : null;
     while (current) {
-      if (isStringNode(current)) {
-        if (cache && node) cache.set(node, true);
-        return true;
-      }
+      if (cache && cache.has(current)) { result = cache.get(current); break; }
+      if (isStringNode(current)) { result = true; break; }
       const tag = text(current.tagName).toLowerCase();
-      if (tag === 'body' || tag === 'html' || tag === '#document') {
-        if (cache && node) cache.set(node, false);
-        return false;
-      }
+      if (tag === 'body' || tag === 'html' || tag === '#document') break;
+      if (trail) trail.push(current);
       current = parentOf(current);
     }
-    if (cache && node) cache.set(node, false);
+    if (trail) {
+      for (let i = 0; i < trail.length; i += 1) cache.set(trail[i], result);
+    }
+    return result;
+  }
+
+  function recordNodesMatch(record, predicate) {
+    const added = record.addedNodes;
+    if (added && added.length) {
+      for (let i = 0; i < added.length; i += 1) if (predicate(added[i])) return true;
+    }
+    const removed = record.removedNodes;
+    if (removed && removed.length) {
+      for (let i = 0; i < removed.length; i += 1) if (predicate(removed[i])) return true;
+    }
     return false;
   }
 
   function mutationCanChangeCurrent(record, cache) {
     if (!record || isReviewPanelNode(record.target, cache?.review)) return false;
-    if (record.type === 'attributes') return relevantStringAncestor(record.target, cache?.relevant);
-    const changed = [...Array.from(record.addedNodes || []), ...Array.from(record.removedNodes || [])];
-    return relevantStringAncestor(record.target, cache?.relevant) || changed.some((node) => isStringNode(node) || hasStringDescendant(node));
+    if (relevantStringAncestor(record.target, cache?.relevant)) return true;
+    if (record.type === 'attributes') return false;
+    return recordNodesMatch(record, node => isStringNode(node) || hasStringDescendant(node));
   }
 
   function nodeWithin(node, ancestor) {
@@ -751,16 +829,15 @@
   function mutationTouchesElement(record, element) {
     if (!record || !element) return false;
     if (nodeWithin(record.target, element)) return true;
-    const changed = [...Array.from(record.addedNodes || []), ...Array.from(record.removedNodes || [])];
-    return changed.some(node => node === element || nodeWithin(element, node));
+    if (record.type === 'attributes') return false;
+    return recordNodesMatch(record, node => node === element || nodeWithin(element, node));
   }
 
   function mutationHasDirectStringSignal(record) {
     if (!record) return false;
     if (isStringNode(record.target)) return true;
     if (record.type === 'attributes') return false;
-    const changed = [...Array.from(record.addedNodes || []), ...Array.from(record.removedNodes || [])];
-    return changed.some(isStringNode);
+    return recordNodesMatch(record, isStringNode);
   }
 
   function mutationHasEditorSignal(record) {
@@ -768,8 +845,7 @@
     if (record.type === 'attributes') {
       return editorRootCandidate(record.target) || hasClassToken(record.target, 'string-editor');
     }
-    const changed = [...Array.from(record.addedNodes || []), ...Array.from(record.removedNodes || [])];
-    return changed.some(node => editorRootCandidate(node) || hasClassToken(node, 'string-editor'));
+    return recordNodesMatch(record, node => editorRootCandidate(node) || hasClassToken(node, 'string-editor'));
   }
 
   function connectedElement(element, documentLike) {
@@ -784,10 +860,19 @@
   function observeCurrent(options = {}) {
     const documentLike = options.document || global.document;
     const callback = typeof options.onChange === 'function' ? options.onChange : () => {};
-    const route = () => ({
-      fileId: currentFileId(documentLike?.location || documentLike?.defaultView?.location || global.location),
-      page: currentPage(documentLike?.location || documentLike?.defaultView?.location || global.location),
-    });
+    let cachedHref = null;
+    let cachedRoute = null;
+    const route = () => {
+      const loc = documentLike?.location || documentLike?.defaultView?.location || global.location;
+      const href = loc?.href || `${loc?.pathname || ''}${loc?.search || ''}`;
+      if (cachedRoute && href === cachedHref) return cachedRoute;
+      cachedHref = href;
+      cachedRoute = {
+        fileId: currentFileId(loc),
+        page: currentPage(loc),
+      };
+      return cachedRoute;
+    };
     const routeKey = value => `${value.fileId ?? ''}\u0000${value.page ?? ''}`;
     const explicitNoSelection = () => {
       if (typeof options.isExplicitNoSelection === 'function') return Boolean(options.isExplicitNoSelection(documentLike));
@@ -835,13 +920,13 @@
       settleTimer = null;
     };
     const fastCurrentRow = preferKnown => {
-      const native = nativeCurrentRow(documentLike);
+      const native = nativeCurrentRow(documentLike, lastRow);
       if (native) return native;
       const knownElement = lastRow?.element;
       if (preferKnown && connectedElement(knownElement, documentLike) && semanticCurrent(knownElement)) {
         return rowFromElement(knownElement, documentLike, true);
       }
-      return activeStringRow(documentLike);
+      return activeListRow(documentLike);
     };
     const scheduleStableFallback = () => {
       clearSettleTimer();
@@ -955,6 +1040,21 @@
     };
     const schedule = (records = []) => {
       if (stopped) return;
+      const lastElement = lastRow?.element || null;
+      // If a frame/timer scan is already scheduled and we already know whether
+      // the retained row element was touched (or have no retained element),
+      // coalesce the burst in O(1) without inspecting redundant records.
+      if (queued && (queuedKnownRowMutation || !lastElement)) return;
+      if (queued) {
+        for (let i = 0; i < records.length; i += 1) {
+          const record = records[i];
+          if (record && mutationTouchesElement(record, lastElement)) {
+            queuedKnownRowMutation = true;
+            return;
+          }
+        }
+        return;
+      }
       // Vue can deliver thousands of records sharing the same target during a
       // list render. Cache ancestor walks for this delivery so classification
       // remains linear in record count rather than repeating the same DOM walk.
@@ -962,17 +1062,22 @@
       // Rendering the Sorcery panel must not cause the row observer to scan
       // the page again. Native list/tab mutations still schedule one scan.
       const nativeRow = lastRow?.authoritative === true;
-      const connectedAnchor = connectedElement(lastRow?.element, documentLike)
-        ? lastRow.element : null;
+      const connectedAnchor = connectedElement(lastElement, documentLike)
+        ? lastElement : null;
       const stableElement = connectedAnchor && semanticCurrent(connectedAnchor)
         ? connectedAnchor : null;
       const stableNative = nativeRow ? connectedAnchor : null;
       let touchesKnown = false;
       let relevant = !records.length;
-      for (const record of records) {
+      for (let i = 0; i < records.length; i += 1) {
+        const record = records[i];
         if (!record || isReviewPanelNode(record.target, classificationCache.review)) continue;
-        const touches = mutationTouchesElement(record, lastRow?.element);
+        const touches = !touchesKnown && lastElement ? mutationTouchesElement(record, lastElement) : false;
         if (touches) touchesKnown = true;
+        if (relevant) {
+          if (touchesKnown || !lastElement) break;
+          continue;
+        }
         const directString = mutationHasDirectStringSignal(record);
         const editorSignal = nativeRow && mutationHasEditorSignal(record);
         if ((stableElement || stableNative) && !touches && !directString && !editorSignal) continue;
@@ -981,13 +1086,16 @@
         // editor/list replacement can carry a large transient subtree.
         if (touches || editorSignal) {
           relevant = true;
+          if (touchesKnown || !lastElement) break;
           continue;
         }
-        if (mutationCanChangeCurrent(record, classificationCache)) relevant = true;
+        if (mutationCanChangeCurrent(record, classificationCache)) {
+          relevant = true;
+          if (touchesKnown || !lastElement) break;
+        }
       }
       if (!relevant) return;
       queuedKnownRowMutation = queuedKnownRowMutation || touchesKnown;
-      if (queued) return;
       queued = true;
       if (typeof requestFrame === 'function') {
         queuedKind = 'frame';

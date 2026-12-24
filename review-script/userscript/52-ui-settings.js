@@ -5,8 +5,8 @@
   const SETTINGS_KEY = 'sorcery-paratranz-settings';
   const DEFAULT = {
     theme: 'auto', showEnglishSentence: true, showChineseSentence: true,
-    flowEnabled: true, flowLanguage: 'chinese', reverseMappingEnabled: false,
-    writebackSubmitMode: 'draft', exportUntranslatedParts: false,
+    flowEnabled: true, autoFollowCurrent: true, flowLanguage: 'chinese',
+    reverseMappingEnabled: false, writebackSubmitMode: 'draft', exportUntranslatedParts: false,
   };
   const getter = typeof GM_getValue === 'function' ? GM_getValue : root.GM_getValue;
   const setter = typeof GM_setValue === 'function' ? GM_setValue : root.GM_setValue;
@@ -40,7 +40,7 @@
   }
 
   const GROUP_KEYS = {
-    sentence: ['showEnglishSentence', 'showChineseSentence', 'flowEnabled', 'theme'],
+    sentence: ['showEnglishSentence', 'showChineseSentence', 'flowEnabled', 'autoFollowCurrent', 'theme'],
     writeback: ['reverseMappingEnabled', 'writebackSubmitMode'],
     export: ['exportUntranslatedParts'],
   };
@@ -56,6 +56,7 @@
           <label class="pt-switch"><input type="checkbox" role="switch" data-setting="showEnglishSentence"><span>原文</span></label>
           <label class="pt-switch"><input type="checkbox" role="switch" data-setting="showChineseSentence"><span>译文</span></label>
           <label class="pt-switch"><input type="checkbox" role="switch" data-setting="flowEnabled"><span>流程图</span></label>
+          <label class="pt-switch"><input type="checkbox" role="switch" data-setting="autoFollowCurrent"><span>切换词条自动居中</span></label>
           <label class="pt-select-field"><span>主题</span><select data-setting="theme"><option value="auto">跟随网站</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
         </div>
       </section>
@@ -129,6 +130,106 @@
     const downloads = [];
     let request = null;
     let destroyed = false;
+    let drawerOpen = Boolean(panel && !panel.hidden);
+    let drawerAnim = null;
+    let drawerGroupsAnim = null;
+    let drawerToken = 0;
+    const reducedMotion = () => Boolean(win?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+    const canAnimateDrawer = () => Boolean(panel && typeof panel.animate === 'function'
+      && typeof win?.getComputedStyle === 'function' && !reducedMotion());
+    const clearDrawerStyle = () => {
+      if (!panel?.style) return;
+      panel.style.overflow = '';
+      panel.style.height = '';
+      panel.style.paddingTop = '';
+      panel.style.paddingBottom = '';
+      panel.style.borderBottomWidth = '';
+    };
+    const stopDrawerAnim = () => {
+      drawerAnim?.cancel?.();
+      drawerGroupsAnim?.cancel?.();
+      drawerAnim = null;
+      drawerGroupsAnim = null;
+      clearDrawerStyle();
+    };
+    const setDrawerOpen = nextOpen => {
+      if (!panel) return;
+      const token = ++drawerToken;
+      drawerOpen = Boolean(nextOpen);
+      toggle?.setAttribute('aria-expanded', String(drawerOpen));
+      if (!canAnimateDrawer()) {
+        stopDrawerAnim();
+        panel.hidden = !drawerOpen;
+        return;
+      }
+      const groups = panel.querySelector?.('.pt-settings-groups');
+      if (drawerOpen) {
+        const wasVisible = !panel.hidden;
+        const startHeight = wasVisible ? (panel.getBoundingClientRect?.().height || 0) : 0;
+        const startCs = wasVisible ? win.getComputedStyle(panel) : null;
+        const startOpacity = startCs ? (parseFloat(startCs.opacity) || 0) : 0;
+        const startPadTop = startCs ? startCs.paddingTop : '0px';
+        const startPadBottom = startCs ? startCs.paddingBottom : '0px';
+        stopDrawerAnim();
+        panel.hidden = false;
+        const endHeight = panel.getBoundingClientRect?.().height || panel.offsetHeight || 0;
+        if (!(endHeight > 0)) return;
+        const endCs = win.getComputedStyle(panel);
+        const endPadTop = endCs.paddingTop || '10px';
+        const endPadBottom = endCs.paddingBottom || '10px';
+        const endBorder = endCs.borderBottomWidth || '1px';
+        panel.style.overflow = 'hidden';
+        drawerAnim = panel.animate([
+          { height: `${startHeight}px`, opacity: startOpacity, paddingTop: startPadTop, paddingBottom: startPadBottom, borderBottomWidth: wasVisible ? endBorder : '0px' },
+          { height: `${endHeight}px`, opacity: 1, paddingTop: endPadTop, paddingBottom: endPadBottom, borderBottomWidth: endBorder },
+        ], { duration: 220, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+        if (groups && typeof groups.animate === 'function') {
+          drawerGroupsAnim = groups.animate([
+            { opacity: wasVisible ? startOpacity : 0, transform: 'translateY(-4px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+          ], { duration: 220, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+        }
+        const finish = () => {
+          if (token !== drawerToken) return;
+          drawerAnim = null;
+          drawerGroupsAnim = null;
+          clearDrawerStyle();
+        };
+        drawerAnim.onfinish = finish;
+        drawerAnim.oncancel = finish;
+      } else {
+        const startHeight = panel.getBoundingClientRect?.().height || panel.offsetHeight || 0;
+        if (!(startHeight > 0)) {
+          stopDrawerAnim();
+          panel.hidden = true;
+          return;
+        }
+        const cs = win.getComputedStyle(panel);
+        const startOpacity = parseFloat(cs.opacity);
+        const padTop = cs.paddingTop || '10px';
+        const padBottom = cs.paddingBottom || '10px';
+        const borderBottom = cs.borderBottomWidth || '1px';
+        stopDrawerAnim();
+        panel.style.overflow = 'hidden';
+        drawerAnim = panel.animate([
+          { height: `${startHeight}px`, opacity: Number.isFinite(startOpacity) ? startOpacity : 1, paddingTop: padTop, paddingBottom: padBottom, borderBottomWidth: borderBottom },
+          { height: '0px', opacity: 0, paddingTop: '0px', paddingBottom: '0px', borderBottomWidth: '0px' },
+        ], { duration: 160, easing: 'cubic-bezier(.4, 0, .2, 1)' });
+        if (groups && typeof groups.animate === 'function') {
+          drawerGroupsAnim = groups.animate([
+            { opacity: 1, transform: 'translateY(0)' },
+            { opacity: 0, transform: 'translateY(-4px)' },
+          ], { duration: 150, easing: 'cubic-bezier(.4, 0, .2, 1)' });
+        }
+        drawerAnim.onfinish = () => {
+          if (token !== drawerToken) return;
+          drawerAnim = null;
+          drawerGroupsAnim = null;
+          panel.hidden = true;
+          clearDrawerStyle();
+        };
+      }
+    };
     const clearDownloads = () => {
       for (const link of downloads.splice(0)) {
         if (link.href?.startsWith('blob:')) win.URL?.revokeObjectURL?.(link.href);
@@ -144,10 +245,7 @@
     if (token && !readOnly) token.value = api?.token || '';
     if (remember) remember.checked = Boolean(token?.value);
     if (readOnly && toggle) toggle.hidden = true;
-    toggle?.addEventListener('click', () => {
-      panel.hidden = !panel.hidden;
-      toggle.setAttribute('aria-expanded', String(!panel.hidden));
-    });
+    toggle?.addEventListener('click', () => setDrawerOpen(!drawerOpen));
     const controls = [...(panel?.querySelectorAll('[data-setting]') || [])];
     const resetButtons = [...(panel?.querySelectorAll('[data-reset-group]') || [])];
     const syncControls = () => {
@@ -233,7 +331,7 @@
     return { change, setApiStatus(message, error) {
       if (status && status.textContent !== message) status.textContent = message;
       if (status && status.dataset.error !== String(Boolean(error))) status.dataset.error = String(Boolean(error));
-    }, destroy() { destroyed = true; request?.abort(); clearDownloads(); } };
+    }, destroy() { destroyed = true; drawerToken += 1; stopDrawerAnim(); request?.abort(); clearDownloads(); } };
   }
 
   const api = { SETTINGS_KEY, DEFAULT, storage, normalizeSettings, loadSettings, saveSettings, runReviewExport, markup, mount };

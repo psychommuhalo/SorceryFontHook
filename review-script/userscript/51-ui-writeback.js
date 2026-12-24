@@ -84,6 +84,7 @@
     const preview = action('writeback-preview');
     const apply = action('writeback-apply');
     const dialog = field('writeback-dialog');
+    const dialogContent = dialog?.querySelector?.('.pt-writeback-dialog-content');
     const details = field('writeback-preview');
     const assignmentHost = field('writeback-assignments');
     const status = field('writeback-status');
@@ -101,18 +102,52 @@
     let destroyed = false;
     let applied = null;
     let draftTimer = null;
+    let dialogAnim = null;
+    let contentAnim = null;
+    let dialogToken = 0;
 
+    const canAnimateDialog = () => Boolean(dialog && typeof dialog.animate === 'function'
+      && !win?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+    const stopDialogAnim = () => {
+      dialogAnim?.cancel?.();
+      contentAnim?.cancel?.();
+      dialogAnim = null;
+      contentAnim = null;
+    };
     const setStatus = (message, state = '') => {
       if (status) { status.textContent = message; status.dataset.state = state; }
     };
-    const hide = () => {
-      if (dialog) dialog.hidden = true;
+    const hide = (animate = false) => {
+      dialogToken += 1;
+      const token = dialogToken;
+      stopDialogAnim();
       cards?.destroy();
       cards = null;
       confirmed = [];
       plan = null;
+      if (!dialog || dialog.hidden) return;
+      if (!animate || !canAnimateDialog()) {
+        dialog.hidden = true;
+        return;
+      }
+      dialogAnim = dialog.animate(
+        [{ opacity: 1 }, { opacity: 0 }],
+        { duration: 150, easing: 'cubic-bezier(.4, 0, .2, 1)' },
+      );
+      if (dialogContent && typeof dialogContent.animate === 'function') {
+        contentAnim = dialogContent.animate(
+          [{ opacity: 1, transform: 'translateY(0) scale(1)' }, { opacity: 0, transform: 'translateY(6px) scale(.985)' }],
+          { duration: 150, easing: 'cubic-bezier(.4, 0, .2, 1)' },
+        );
+      }
+      dialogAnim.onfinish = () => {
+        if (token !== dialogToken) return;
+        dialogAnim = null;
+        contentAnim = null;
+        dialog.hidden = true;
+      };
     };
-    const destroy = () => { destroyed = true; win.clearTimeout?.(draftTimer); hide(); };
+    const destroy = () => { destroyed = true; win.clearTimeout?.(draftTimer); hide(false); };
     const scopedDrafts = () => storage.get(DRAFTS_KEY, {}) || {};
     const identity = row => {
       const { route, index, key, id, original } = core.rowIdentity(row);
@@ -256,15 +291,33 @@
     editor?.addEventListener('input', event => { if (!event.isComposing) editorChanged(); });
     preview?.addEventListener('click', () => {
       if (!editable || composing || submitting || destroyed) return;
-      hide();
+      hide(false);
       dialog.hidden = false;
       if (assignmentHost) assignmentHost.hidden = true;
       refreshPlan();
+      if (canAnimateDialog()) {
+        const token = ++dialogToken;
+        dialogAnim = dialog.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { duration: 200, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+        );
+        if (dialogContent && typeof dialogContent.animate === 'function') {
+          contentAnim = dialogContent.animate(
+            [{ opacity: 0, transform: 'translateY(8px) scale(.985)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }],
+            { duration: 200, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+          );
+        }
+        dialogAnim.onfinish = () => {
+          if (token !== dialogToken) return;
+          dialogAnim = null;
+          contentAnim = null;
+        };
+      }
       apply?.focus?.();
     });
-    action('writeback-close')?.addEventListener('click', hide);
-    dialog?.addEventListener('click', event => { if (event.target === dialog && !submitting) hide(); });
-    dialog?.addEventListener('keydown', event => { if (event.key === 'Escape') hide(); });
+    action('writeback-close')?.addEventListener('click', () => hide(true));
+    dialog?.addEventListener('click', event => { if (event.target === dialog && !submitting) hide(true); });
+    dialog?.addEventListener('keydown', event => { if (event.key === 'Escape') hide(true); });
     apply?.addEventListener('click', async () => {
       if (!editable || !plan || apply.disabled || submitting || destroyed) return;
       refreshPlan();

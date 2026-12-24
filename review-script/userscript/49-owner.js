@@ -35,50 +35,179 @@
   }
 
   const normalizeRoute = core.routeKey;
+  const routeKeyCache = new Map();
+  function cachedRouteKey(value) {
+    let hit = routeKeyCache.get(value);
+    if (hit !== undefined) return hit;
+    hit = normalizeRoute(value);
+    if (routeKeyCache.size >= 1024) routeKeyCache.clear();
+    routeKeyCache.set(value, hit);
+    return hit;
+  }
   const rowLogicalFile = row => core.rowIdentity(row).route;
   const rowKey = row => core.rowIdentity(row).key;
-  const fastKey = row => (typeof row?.key === 'string' && row.key) ? row.key.trim() : rowKey(row);
+  function fastKey(row) {
+    if (!row || typeof row !== 'object') return '';
+    const k = row.key;
+    if (typeof k === 'string' && k) {
+      const a = k.charCodeAt(0), b = k.charCodeAt(k.length - 1);
+      return (a > 32 && a < 127 && b > 32 && b < 127) ? k : k.trim();
+    }
+    return rowKey(row);
+  }
   const rowId = row => core.rowIdentity(row).id;
   const rowOriginal = row => trim(core.rowIdentity(row).original);
   const rowIdentity = row => core.rowIdentityKey(row, 'writeback');
-  const idOf = row => rowIdentity(row) || fastKey(row);
+  function fastRowPointer(row) {
+    if (!row || typeof row !== 'object') return '';
+    if (row.sourcePointer || row.source_pointer || row.pointer) return rowPointer(row);
+    if (row.__ptContext?.sourcePointer || row.__ptContext?.source_pointer) return rowPointer(row);
+    const ctx = row.context;
+    if (typeof ctx === 'string' && ctx.indexOf('Source pointer') < 0 && ctx.indexOf('source pointer') < 0) return '';
+    return rowPointer(row);
+  }
+
+  function idOf(row) {
+    if (!row || typeof row !== 'object') return '';
+    const ptr = fastRowPointer(row);
+    if (!ptr && typeof row.key === 'string' && row.key && typeof row.__file === 'string' && row.__file
+        && typeof row.__rowIndex === 'number' && row.rowIndex == null && row.row_index == null
+        && row.occurrence == null && row.occurrenceIndex == null && row.occurrence_index == null
+        && row.rootRowIndex == null && row.root_row_index == null && row.index == null
+        && !row.physicalRoute && !row.physical_route) {
+      const k = fastKey(row);
+      const phys = row.__file.indexOf('\\') < 0 ? row.__file.trim() : row.__file.trim().replace(/\\/g, '/');
+      if (phys.indexOf('\u0000') < 0 && phys.indexOf('\u0001') < 0 && k.indexOf('\u0000') < 0 && k.indexOf('\u0001') < 0) {
+        return `${phys}\u0000${k}\u0000${row.__rowIndex}\u0000\u0000`;
+      }
+    }
+    return rowIdentity(row) || fastKey(row);
+  }
   const rowLike = value => value && typeof value === 'object' && value.row && typeof value.row === 'object' ? value.row : value;
   const slotsLike = value => firstArray(value, ['slots', 'slotBindings', 'bindings']) || [];
   const childReferences = slot => firstArray(slot, ['childBodies', 'childBodyRows', 'children', 'childOwners']);
   const explicitReferences = slot => firstArray(slot, ['rows', 'ownedRows', 'leafRows', 'members']);
   const slotToken = slot => trim(rowField(slot, ['token', 'slotToken', 'slot_token', 'name', 'id']));
   const templateBase = rowOrKey => (typeof rowOrKey === 'string' ? trim(rowOrKey) : fastKey(rowOrKey)).replace(TEMPLATE_SUFFIX_RE, '');
-  const isTemplateRow = row => TEMPLATE_SUFFIX_RE.test(fastKey(row));
+  function isTemplateRow(row) {
+    const key = fastKey(row);
+    const len = key.length;
+    return len >= 8 && key.charCodeAt(len - 1) === 95 && key.charCodeAt(len - 2) === 95 && TEMPLATE_SUFFIX_RE.test(key);
+  }
   const prefixOf = rowOrKey => { const base = templateBase(rowOrKey); return base ? `${base}.` : ''; };
   const keyUnder = (owner, row) => { const prefix = prefixOf(owner); return Boolean(prefix && fastKey(row).startsWith(prefix)); };
   const terminalIndex = row => { const m = fastKey(row).match(/\.(\d+)$/); return m ? Number(m[1]) : null; };
-  const sameRoute = (left, right) => !left || !right || normalizeRoute(left) === normalizeRoute(right);
+  const sameRoute = (left, right) => !left || !right || left === right || cachedRouteKey(left) === cachedRouteKey(right);
   const referenceText = ref => typeof ref === 'string' || typeof ref === 'number' ? trim(ref) : fastKey(rowLike(ref));
 
   function normalize(value) {
     let result = trim(value);
-    try { result = result.normalize('NFKC'); } catch (_) { /* old engines */ }
-    return result.replace(/\s+/g, ' ');
+    let nonAscii = false;
+    for (let i = 0; i < result.length; i += 1) {
+      if (result.charCodeAt(i) >= 128) { nonAscii = true; break; }
+    }
+    if (nonAscii) {
+      try { result = result.normalize('NFKC'); } catch (_) { /* old engines */ }
+    }
+    return result.indexOf('  ') >= 0 || result.indexOf('\n') >= 0 || result.indexOf('\t') >= 0 || result.indexOf('\r') >= 0
+      ? result.replace(/\s+/g, ' ') : result;
   }
 
   const directLeaves = expression => splitAlternatives(expression).map(v => normalize(v.replace(/\{[^{}]*\}/g, '')));
 
+  function fastRouteString(row) {
+    if (!row || typeof row !== 'object') return '';
+    if (typeof row.logicalRoute === 'string' && row.logicalRoute) return row.logicalRoute;
+    return core.rowIdentity(row).route;
+  }
+
   function sameLogicalFile(left, right) {
-    const a = core.rowIdentity(left);
-    const b = core.rowIdentity(right);
-    if (a.route && b.route) return sameRoute(a.route, b.route);
-    const fileId = row => rowField(row, ['__fileId', 'fileId', 'file_id']) ?? row?.file?.id;
-    const aId = fileId(left), bId = fileId(right);
+    if (left === right) return true;
+    if (!left || !right) return false;
+    const aL = left.logicalRoute, bL = right.logicalRoute;
+    if (typeof aL === 'string' && aL && typeof bL === 'string' && bL) {
+      return aL === bL || cachedRouteKey(aL) === cachedRouteKey(bL);
+    }
+    const aRoute = fastRouteString(left);
+    const bRoute = fastRouteString(right);
+    if (aRoute && bRoute) return aRoute === bRoute || cachedRouteKey(aRoute) === cachedRouteKey(bRoute);
+    const aId = left.__fileId ?? left.fileId ?? left.file_id ?? left.file?.id;
+    const bId = right.__fileId ?? right.fileId ?? right.file_id ?? right.file?.id;
     return aId == null || bId == null || String(aId) === String(bId);
   }
 
+  const universeIndexCache = new WeakMap();
+  const EMPTY_ARR = [];
+
+  function getUniverseIndex(universe) {
+    if (!Array.isArray(universe) || !universe.length) return null;
+    const len = universe.length;
+    const first = universe[0], last = universe[len - 1];
+    let idx = universeIndexCache.get(universe);
+    if (idx && idx.length === len && idx.first === first && idx.last === last) return idx;
+    const byKey = new Map();
+    for (let i = 0; i < len; i += 1) {
+      const row = universe[i];
+      if (!row || typeof row !== 'object') continue;
+      const key = fastKey(row);
+      let bucket = byKey.get(key);
+      if (!bucket) byKey.set(key, [row]);
+      else bucket.push(row);
+    }
+    idx = { length: len, first, last, byKey, rowSet: null, byId: null, byIdentity: null };
+    universeIndexCache.set(universe, idx);
+    return idx;
+  }
+
+  function hasRowInUniverse(universe, idx, row) {
+    if (!idx) return universe.includes(row);
+    if (idx.rowSet) return idx.rowSet.has(row);
+    const bucket = idx.byKey.get(fastKey(row));
+    return Boolean(bucket && bucket.indexOf(row) >= 0);
+  }
+
+  function ensureUniverseById(universe, idx) {
+    if (idx.byId) return idx.byId;
+    const byId = new Map();
+    for (let i = 0; i < universe.length; i += 1) {
+      const row = universe[i];
+      if (!row || typeof row !== 'object') continue;
+      const id = rowId(row);
+      if (!id) continue;
+      let bucket = byId.get(id);
+      if (!bucket) byId.set(id, [row]);
+      else bucket.push(row);
+    }
+    idx.byId = byId;
+    return byId;
+  }
+
+  function ensureUniverseByIdentity(universe, idx) {
+    if (idx.byIdentity) return idx.byIdentity;
+    const byIdentity = new Map();
+    for (let i = 0; i < universe.length; i += 1) {
+      const row = universe[i];
+      if (!row || typeof row !== 'object') continue;
+      const ident = rowIdentity(row);
+      if (!ident) continue;
+      let bucket = byIdentity.get(ident);
+      if (!bucket) byIdentity.set(ident, [row]);
+      else bucket.push(row);
+    }
+    idx.byIdentity = byIdentity;
+    return byIdentity;
+  }
+
   function keyMultiplicity(rows, row) {
-    if (!Array.isArray(rows)) return 0;
+    if (!Array.isArray(rows) || !rows.length) return 0;
     const key = fastKey(row);
     if (!key) return 0;
+    const idx = getUniverseIndex(rows);
+    const bucket = idx.byKey.get(key);
+    if (!bucket) return 0;
     let count = 0;
-    for (let i = 0; i < rows.length; i += 1) {
-      if (rows[i] && fastKey(rows[i]) === key && sameLogicalFile(row, rows[i])) count += 1;
+    for (let i = 0; i < bucket.length; i += 1) {
+      if (fastKey(bucket[i]) === key && sameLogicalFile(row, bucket[i])) count += 1;
     }
     return count;
   }
@@ -86,8 +215,9 @@
   function sameRow(left, right, universe = null) {
     if (!left || !right) return false;
     if (left === right) return true;
+    if (fastKey(left) !== fastKey(right)) return false;
     const a = core.rowIdentity(left), b = core.rowIdentity(right);
-    const leftPtr = rowPointer(left), rightPtr = rowPointer(right);
+    const leftPtr = fastRowPointer(left), rightPtr = fastRowPointer(right);
     if (a.physical && b.physical && a.physical.toLowerCase() !== b.physical.toLowerCase()
         && !(a.id && a.id === b.id) && !(leftPtr && leftPtr === rightPtr)) return false;
     if (!Array.isArray(universe) && a.original && b.original && !a.id && !b.id && !leftPtr && !rightPtr) return false;
@@ -95,9 +225,17 @@
   }
 
   function rowsByKeyInFile(key, ownerRow, universe) {
+    if (!universe.length) return EMPTY_ARR;
+    const idx = getUniverseIndex(universe);
+    const bucket = idx.byKey.get(key);
+    if (!bucket) return EMPTY_ARR;
+    if (bucket.length === 1) {
+      const only = bucket[0];
+      return fastKey(only) === key && sameLogicalFile(ownerRow, only) ? bucket : EMPTY_ARR;
+    }
     const matches = [];
-    for (let i = 0; i < universe.length; i += 1) {
-      if (fastKey(universe[i]) === key && sameLogicalFile(ownerRow, universe[i])) matches.push(universe[i]);
+    for (let i = 0; i < bucket.length; i += 1) {
+      if (fastKey(bucket[i]) === key && sameLogicalFile(ownerRow, bucket[i])) matches.push(bucket[i]);
     }
     return matches;
   }
@@ -108,7 +246,7 @@
     if (!key || !topo?.has?.(key) || !topo?.get) return null;
     const entry = topo.get(key);
     if (!entry) return null;
-    const orig = rowOriginal(ownerRow);
+    const orig = typeof ownerRow.original === 'string' ? ownerRow.original.trim() : rowOriginal(ownerRow);
     return (!orig || tokenList(orig).length === entry.slots.length) ? entry : null;
   }
 
@@ -122,7 +260,7 @@
     const wantedToken = slot ? slotToken(slot) : '';
     let selectedSlots = entry.slots;
     if (wantedToken) {
-      const orig = rowOriginal(ownerRow);
+      const orig = typeof ownerRow.original === 'string' ? ownerRow.original.trim() : rowOriginal(ownerRow);
       if (!orig) return null;
       const tokens = tokenList(orig);
       selectedSlots = [];
@@ -134,14 +272,17 @@
     const fixed = wantedToken ? [] : entry.fixed.slice();
     const seen = new Set([entry.key]);
     const topo = getTopology();
+    const hasUniverse = universe.length > 0;
     const collectChildren = childKeys => {
-      for (const childKey of childKeys) {
+      for (let ci = 0; ci < childKeys.length; ci += 1) {
+        const childKey = childKeys[ci];
         if (seen.has(childKey)) continue;
         seen.add(childKey);
-        if (universe.length && !rowsByKeyInFile(childKey, ownerRow, universe).length) {
+        if (hasUniverse && !rowsByKeyInFile(childKey, ownerRow, universe).length) {
           const missing = topo?.get?.(childKey);
           if (missing) {
-            leaves.push(...missing.leaves, ...missing.fixed);
+            for (let li = 0; li < missing.leaves.length; li += 1) leaves.push(missing.leaves[li]);
+            for (let fi = 0; fi < missing.fixed.length; fi += 1) leaves.push(missing.fixed[fi]);
             collectChildren(missing.children);
             continue;
           }
@@ -149,31 +290,48 @@
         children.push(childKey);
       }
     };
-    for (const s of selectedSlots) {
-      leaves.push(...s.leaves);
+    const slotAsts = new Array(selectedSlots.length);
+    for (let si = 0; si < selectedSlots.length; si += 1) {
+      const s = selectedSlots[si];
+      slotAsts[si] = s.ast;
+      for (let li = 0; li < s.leaves.length; li += 1) leaves.push(s.leaves[li]);
       collectChildren(s.children);
     }
-    const leafSet = new Set([...leaves, ...fixed]);
-    const memberKeys = new Set([...leafSet, ...children]);
-    return { entry, slotAsts: selectedSlots.map(s => s.ast), leaves, children, fixed, leafSet, memberKeys };
+    const leafSet = new Set();
+    const memberKeys = new Set();
+    for (let i = 0; i < leaves.length; i += 1) { leafSet.add(leaves[i]); memberKeys.add(leaves[i]); }
+    for (let i = 0; i < fixed.length; i += 1) { leafSet.add(fixed[i]); memberKeys.add(fixed[i]); }
+    for (let i = 0; i < children.length; i += 1) memberKeys.add(children[i]);
+    return { entry, slotAsts, leaves, children, fixed, leafSet, memberKeys };
   }
+
+  const topoDescendantCache = new WeakMap();
 
   function topologyContainsMember(ownerRow, targetKey) {
     const topo = getTopology();
     const ownerKey = fastKey(ownerRow);
     if (!targetKey || !ownerKey || !topo?.has?.(ownerKey)) return false;
-    const read = topo.keysOf || topo.get;
-    const stack = [ownerKey], seen = new Set(stack);
-    while (stack.length) {
-      const info = read(stack.pop());
-      if (!info) continue;
-      if (info.leaves.includes(targetKey) || info.fixed.includes(targetKey)
-          || info.children.includes(targetKey)) return true;
-      for (const childKey of info.children) {
-        if (!seen.has(childKey)) { seen.add(childKey); stack.push(childKey); }
+    let byOwner = topoDescendantCache.get(topo);
+    if (!byOwner) topoDescendantCache.set(topo, byOwner = new Map());
+    let members = byOwner.get(ownerKey);
+    if (!members) {
+      members = new Set();
+      const read = topo.keysOf || topo.get;
+      const stack = [ownerKey], seen = new Set(stack);
+      while (stack.length) {
+        const info = read(stack.pop());
+        if (!info) continue;
+        for (let i = 0; i < info.leaves.length; i += 1) members.add(info.leaves[i]);
+        for (let i = 0; i < info.fixed.length; i += 1) members.add(info.fixed[i]);
+        for (let i = 0; i < info.children.length; i += 1) {
+          const childKey = info.children[i];
+          members.add(childKey);
+          if (!seen.has(childKey)) { seen.add(childKey); stack.push(childKey); }
+        }
       }
+      byOwner.set(ownerKey, members);
     }
-    return false;
+    return members.has(targetKey);
   }
 
   function unwrapMissing(node, ownerRow, universe, seen) {
@@ -263,8 +421,12 @@
       const memberKey = fastKey(row);
       if (!memberKey || !topo.memberKeys.has(memberKey)) return false;
       if (!rows.length) return true;
-      const owners = rows.filter(c => fastKey(c) === topo.entry.key && isTemplateRow(c) && sameLogicalFile(row, c));
-      return owners.length === 1 && sameRow(owners[0], ownerRow, rows);
+      const owners = rowsByKeyInFile(topo.entry.key, row, rows);
+      let hit = null, count = 0;
+      for (let i = 0; i < owners.length; i += 1) {
+        if (isTemplateRow(owners[i])) { hit = owners[i]; if (++count > 1) return false; }
+      }
+      return count === 1 && sameRow(hit, ownerRow, rows);
     }
     const raw = typeof row.context === 'string' ? row.context : row.__ptContext?.raw || '';
     const labels = [...raw.matchAll(/(?:^|\n)\s*所属模板\s*[:：]\s*([^\n]*)/g)];
@@ -299,16 +461,43 @@
   function resolveReference(reference, rows, matchIdentity = false) {
     if (!reference) return null;
     const universe = Array.isArray(rows) ? rows : [];
+    const idx = getUniverseIndex(universe);
     if (typeof reference === 'object') {
       const candidate = rowLike(reference);
-      const matches = universe.filter(row => sameRow(row, candidate, universe));
-      return matches.length === 1 ? matches[0] : (matches.length || universe.length ? null : candidate);
+      if (!idx) return candidate;
+      const key = fastKey(candidate);
+      const bucket = idx.byKey.get(key);
+      if (bucket) {
+        if (bucket.length === 1 && bucket[0] === candidate) return candidate;
+        let hit = null, count = 0;
+        for (let i = 0; i < bucket.length; i += 1) {
+          if (sameRow(bucket[i], candidate, universe)) { hit = bucket[i]; if (++count > 1) return null; }
+        }
+        return count === 1 ? hit : null;
+      }
+      return null;
     }
     const needle = trim(reference);
-    if (!needle) return null;
-    const matches = universe.filter(row => fastKey(row) === needle || rowId(row) === needle
-      || (matchIdentity && rowIdentity(row) === needle));
-    return matches.length === 1 ? matches[0] : null;
+    if (!needle || !idx) return null;
+    const keyMatches = idx.byKey.get(needle);
+    const idMatches = ensureUniverseById(universe, idx).get(needle);
+    const identMatches = matchIdentity ? ensureUniverseByIdentity(universe, idx).get(needle) : null;
+    let hit = null, count = 0;
+    const seen = new Set();
+    const visit = list => {
+      if (!list) return;
+      for (let i = 0; i < list.length; i += 1) {
+        const r = list[i];
+        if (seen.has(r)) continue;
+        seen.add(r);
+        hit = r;
+        count += 1;
+      }
+    };
+    visit(keyMatches);
+    visit(idMatches);
+    visit(identMatches);
+    return count === 1 ? hit : null;
   }
 
   function resolveRootReference(reference, rows) {
@@ -425,6 +614,7 @@
    */
   function assignLeafRows(owner, slot, rows, options = {}) {
     const universe = Array.isArray(rows) ? rows : [];
+    const idx = getUniverseIndex(universe);
     const ownerRow = owner?.row && typeof owner.row === 'object' ? owner.row : owner;
     const validOwner = Boolean(!owner?.unresolvedOwner && ownerRow && typeof ownerRow === 'object');
     const rawExpectedExpression = rowField(slot, ['expression', 'sourceExpression', 'source', 'targetExpression', 'target_expression']) || '';
@@ -443,7 +633,7 @@
     const explicitRefs = explicitReferences(slot);
     const resolvedExplicitRefs = Array.isArray(options.resolvedExplicitRows) ? options.resolvedExplicitRows : null;
     const resolvedExplicit = resolvedExplicitRefs
-      ? resolvedExplicitRefs.map(row => row && typeof row === 'object' && universe.includes(row) ? row : null)
+      ? resolvedExplicitRefs.map(row => row && typeof row === 'object' && hasRowInUniverse(universe, idx, row) ? row : null)
       : (explicitRefs ? explicitRefs.map(ref => resolveReference(ref, universe)) : null);
     const explicit = resolvedExplicit ? resolvedExplicit.filter(Boolean) : [];
     const unresolvedRows = resolvedExplicit
@@ -466,13 +656,17 @@
       return fail('ambiguous-owner-reference', 'resolved explicit rows contain a duplicate occurrence', explicit.map(idOf));
     }
 
+    const childRows = children.map(rowLike);
+    const childPrefixes = childRows.map(prefixOf);
     const childOwns = row => {
+      if (!childRows.length) return false;
       const targetKey = fastKey(row);
-      return children.some(child => {
-        const childRow = rowLike(child);
-        return sameRow(row, childRow, universe) || topologyContainsMember(childRow, targetKey)
-          || (prefixOf(childRow) && keyUnder(childRow, row));
-      });
+      for (let i = 0; i < childRows.length; i += 1) {
+        const childRow = childRows[i];
+        if (sameRow(row, childRow, universe) || topologyContainsMember(childRow, targetKey)
+          || (childPrefixes[i] && targetKey.startsWith(childPrefixes[i]))) return true;
+      }
+      return false;
     };
     const ownerPrefix = prefixOf(ownerRow);
     const slotPointer = trim(rowField(slot, ['sourcePointer', 'source_pointer', 'pointer']));
@@ -492,16 +686,35 @@
     }
 
     const childIds = new Set(children.map(idOf));
-    const claimed = claimedSet(options.claimedRows || options.claimed || []);
+    const claimed = options.claimedRows instanceof Set ? options.claimedRows : claimedSet(options.claimedRows || options.claimed || []);
     const explicitMode = explicit.length > 0;
-    let candidates = explicitMode ? explicit.slice() : universe.filter(row => {
-      if (topo && !topo.leafSet.has(fastKey(row))) return false;
-      const identity = idOf(row);
-      if (!identity || claimed.has(identity) || childIds.has(identity) || sameRow(row, ownerRow, universe)) return false;
-      if (isTemplateRow(row) || !routeMatches(row) || !pointerMatches(row) || childOwns(row)) return false;
-      if (!topo && !keyUnder(ownerRow, row) && !compactOwnedBy(row, ownerRow, universe, slot)) return false;
-      return Boolean(rowOriginal(row));
-    });
+    let candidates;
+    if (explicitMode) {
+      candidates = explicit.slice();
+    } else if (topo && idx) {
+      candidates = [];
+      for (const leafKey of topo.leafSet) {
+        const bucket = idx.byKey.get(leafKey);
+        if (!bucket) continue;
+        for (let bi = 0; bi < bucket.length; bi += 1) {
+          const row = bucket[bi];
+          if (isTemplateRow(row) || !routeMatches(row) || !pointerMatches(row)) continue;
+          const identity = idOf(row);
+          if (!identity || claimed.has(identity) || childIds.has(identity) || sameRow(row, ownerRow, universe)) continue;
+          if (childOwns(row)) continue;
+          if (rowOriginal(row)) candidates.push(row);
+        }
+      }
+    } else {
+      candidates = universe.filter(row => {
+        if (topo && !topo.leafSet.has(fastKey(row))) return false;
+        const identity = idOf(row);
+        if (!identity || claimed.has(identity) || childIds.has(identity) || sameRow(row, ownerRow, universe)) return false;
+        if (isTemplateRow(row) || !routeMatches(row) || !pointerMatches(row) || childOwns(row)) return false;
+        if (!topo && !keyUnder(ownerRow, row) && !compactOwnedBy(row, ownerRow, universe, slot)) return false;
+        return Boolean(rowOriginal(row));
+      });
+    }
 
     // Non-topology fixtures may have multiple sibling slots under one prefix;
     // narrow discovery by numeric family and token name when unambiguous.
@@ -523,56 +736,92 @@
       else if (selected.length === 1) candidates = selected[0][1];
     }
 
-    const runtimeOccurrences = new Set(expected.map((value, index) =>
-      /^\[[^\[\]\r\n]+\]$/.test(trim(value)) && !explicit.some(row => normalize(rowOriginal(row)) === normalize(value)) ? index : null,
-    ).filter(index => index !== null));
+    const runtimeOccurrences = new Set();
+    for (let i = 0; i < expected.length; i += 1) {
+      const value = expected[i];
+      if (/^\[[^\[\]\r\n]+\]$/.test(trim(value)) && !explicit.some(row => normalize(rowOriginal(row)) === normalize(value))) {
+        runtimeOccurrences.add(i);
+      }
+    }
 
     const keyGroups = new Map();
     if (!explicitMode) {
-      for (const row of candidates) {
+      for (let i = 0; i < candidates.length; i += 1) {
+        const row = candidates[i];
         const key = fastKey(row);
         if (!key) continue;
-        const composite = `${normalizeRoute(rowLogicalFile(row))}\u0000${key}`;
-        (keyGroups.get(composite) || keyGroups.set(composite, []).get(composite)).push(row);
+        const composite = `${cachedRouteKey(fastRouteString(row))}\u0000${key}`;
+        let group = keyGroups.get(composite);
+        if (!group) keyGroups.set(composite, group = []);
+        group.push(row);
       }
     }
-    const ambiguousKeys = [...keyGroups.values()].filter(group => group.length > 1);
+    const ambiguousKeys = [];
+    for (const group of keyGroups.values()) if (group.length > 1) ambiguousKeys.push(group);
     const alignedBranchKeys = branchKeys && branchKeys.length === expected.length ? branchKeys : null;
 
+    const candIds = candidates.map(idOf);
+    const candKeys = candidates.map(fastKey);
     const used = new Set();
-    let mapping = expected.map(() => null);
+    let mapping = new Array(expected.length).fill(null);
     if (!ambiguousKeys.length && !ambiguousFamilies.length) {
-      mapping = expected.map((value, index) => {
-        if (runtimeOccurrences.has(index) || !value) return null;
-        const available = candidates.filter(row => !used.has(idOf(row)));
+      let candTerms = null, candNorms = null;
+      for (let index = 0; index < expected.length; index += 1) {
+        const value = expected[index];
+        if (runtimeOccurrences.has(index) || !value) continue;
         if (alignedBranchKeys && alignedBranchKeys[index]) {
-          const matched = available.filter(row => fastKey(row) === alignedBranchKeys[index]);
-          if (matched.length === 1) { used.add(idOf(matched[0])); return matched[0]; }
-          return null;
+          const wantedKey = alignedBranchKeys[index];
+          let hit = -1, count = 0;
+          for (let j = 0; j < candidates.length; j += 1) {
+            if (!used.has(candIds[j]) && candKeys[j] === wantedKey) { hit = j; if (++count > 1) break; }
+          }
+          if (count === 1) { used.add(candIds[hit]); mapping[index] = candidates[hit]; }
+          continue;
         }
-        const numeric = available.filter(row => terminalIndex(row) === index);
-        if (numeric.length === 1) { used.add(idOf(numeric[0])); return numeric[0]; }
+        if (!candTerms) candTerms = candidates.map(terminalIndex);
+        let hit = -1, count = 0;
+        for (let j = 0; j < candidates.length; j += 1) {
+          if (!used.has(candIds[j]) && candTerms[j] === index) { hit = j; if (++count > 1) break; }
+        }
+        if (count === 1) { used.add(candIds[hit]); mapping[index] = candidates[hit]; continue; }
+        if (!candNorms) candNorms = candidates.map(r => normalize(rowOriginal(r)));
         const wanted = normalize(value);
-        const matches = available.filter(row => normalize(rowOriginal(row)) === wanted);
-        if (matches.length === 1) { used.add(idOf(matches[0])); return matches[0]; }
-        return null;
-      });
+        hit = -1; count = 0;
+        for (let j = 0; j < candidates.length; j += 1) {
+          if (!used.has(candIds[j]) && candNorms[j] === wanted) { hit = j; if (++count > 1) break; }
+        }
+        if (count === 1) { used.add(candIds[hit]); mapping[index] = candidates[hit]; }
+      }
     }
 
-    const nonEmptyIndexes = expected.map((v, i) => v && !runtimeOccurrences.has(i) ? i : null).filter(i => i !== null);
-    const explicitIds = new Set(explicit.map(idOf));
-    const exactTopoMapping = Boolean(alignedBranchKeys && nonEmptyIndexes.every(i =>
-      mapping[i] && alignedBranchKeys[i] && fastKey(mapping[i]) === alignedBranchKeys[i]));
-    const exactNumericMapping = nonEmptyIndexes.every(i => mapping[i]
-      && terminalIndex(mapping[i]) === i && normalize(rowOriginal(mapping[i])) === normalize(expected[i]));
-    if (explicitMode && !exactTopoMapping && !exactNumericMapping && !ambiguousKeys.length && !explicitIds.has('')
-        && explicit.length === nonEmptyIndexes.length && explicitIds.size === explicit.length) {
-      mapping = expected.map(() => null);
-      nonEmptyIndexes.forEach((index, position) => { mapping[index] = explicit[position]; });
+    const nonEmptyIndexes = [];
+    for (let i = 0; i < expected.length; i += 1) if (expected[i] && !runtimeOccurrences.has(i)) nonEmptyIndexes.push(i);
+    if (explicitMode) {
+      const explicitIds = new Set(explicit.map(idOf));
+      const exactTopoMapping = Boolean(alignedBranchKeys && nonEmptyIndexes.every(i =>
+        mapping[i] && alignedBranchKeys[i] && fastKey(mapping[i]) === alignedBranchKeys[i]));
+      const exactNumericMapping = nonEmptyIndexes.every(i => mapping[i]
+        && terminalIndex(mapping[i]) === i && normalize(rowOriginal(mapping[i])) === normalize(expected[i]));
+      if (!exactTopoMapping && !exactNumericMapping && !ambiguousKeys.length && !explicitIds.has('')
+          && explicit.length === nonEmptyIndexes.length && explicitIds.size === explicit.length) {
+        mapping = new Array(expected.length).fill(null);
+        for (let position = 0; position < nonEmptyIndexes.length; position += 1) {
+          mapping[nonEmptyIndexes[position]] = explicit[position];
+        }
+      }
     }
 
-    const missing = mapping.map((row, i) => row || !expected[i] || runtimeOccurrences.has(i) ? null : i).filter(i => i !== null);
-    const hasDuplicate = candidates.some((row, i) => candidates.slice(0, i).some(other => sameRow(row, other, universe)));
+    const missing = [];
+    for (let i = 0; i < mapping.length; i += 1) {
+      if (!mapping[i] && expected[i] && !runtimeOccurrences.has(i)) missing.push(i);
+    }
+    let hasDuplicate = false;
+    for (let i = 1; i < candidates.length && !hasDuplicate; i += 1) {
+      const ki = candKeys[i];
+      for (let j = 0; j < i; j += 1) {
+        if (ki === candKeys[j] && sameRow(candidates[i], candidates[j], universe)) { hasDuplicate = true; break; }
+      }
+    }
     const ok = !missing.length && !hasDuplicate && !ambiguousKeys.length && !ambiguousFamilies.length
       && (!expected.length || mapping.length === expected.length);
     const diagnostics = [];
@@ -594,15 +843,15 @@
    * ancestors and siblings as claims into descendant discovery. */
   function assignOwnerTreeLeaves(tree, rows, options = {}) {
     const universe = Array.isArray(rows) ? rows : [];
-    const allExplicit = [];
+    const allClaimedIds = new Set();
     const collectExplicit = node => {
       for (const entry of node?.slots || []) {
-        allExplicit.push(...(entry.rows || []));
+        for (const r of entry.rows || []) allClaimedIds.add(idOf(r));
         for (const child of entry.children || []) collectExplicit(child);
       }
     };
     collectExplicit(tree);
-    const assignments = [], assignedRows = [];
+    const assignments = [];
     const visit = node => {
       for (const entry of node?.slots || []) {
         const unresolved = [...(entry.unresolvedRows || []), ...(entry.unresolvedChildren || [])];
@@ -616,19 +865,24 @@
             }] });
           continue;
         }
-        const own = new Set((entry.rows || []).map(idOf));
-        const claimedRows = [...allExplicit, ...assignedRows].filter(row => !own.has(idOf(row)));
         if ((entry.children || []).length && !(entry.rows || []).length) {
           assignments.push({ node, entry, ok: true, owner: node.row, slot: entry.slot,
             rows: [], mapping: [], candidates: [], expected: [], diagnostics: [] });
           for (const child of entry.children || []) visit(child);
           continue;
         }
+        let claimedForSlot = allClaimedIds;
+        if (entry.rows && entry.rows.length) {
+          claimedForSlot = new Set(allClaimedIds);
+          for (let i = 0; i < entry.rows.length; i += 1) claimedForSlot.delete(idOf(entry.rows[i]));
+        }
         const result = assignLeafRows(node.row, entry.slot, universe, {
-          ...options, claimedRows, childBodies: (entry.children || []).map(child => child.row),
+          ...options, claimedRows: claimedForSlot, childBodies: (entry.children || []).map(child => child.row),
         });
         assignments.push({ node, entry, ...result });
-        if (result.ok) assignedRows.push(...(result.rows || []));
+        if (result.ok && result.rows) {
+          for (let i = 0; i < result.rows.length; i += 1) allClaimedIds.add(idOf(result.rows[i]));
+        }
         for (const child of entry.children || []) visit(child);
       }
     };
