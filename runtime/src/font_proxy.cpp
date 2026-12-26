@@ -1,12 +1,12 @@
 #include "sfh/font_proxy.h"
 #include "sfh/dynamic_font_atlas.h"
 #include "sfh/hook_control.h"
+#include "sfh/hook_slot.h"
 #include "sfh/objc_objects.h"
 
 #include <algorithm>
 #include <array>
 #include <atomic>
-#include <bit>
 #include <limits>
 #include <mutex>
 #include <utility>
@@ -123,18 +123,6 @@ struct CallbackState {
 
 std::unique_ptr<const CallbackState> callback_owner;
 std::atomic<const CallbackState*> callback_state{};
-
-template <typename Function>
-Function typed_imp(Imp implementation) noexcept {
-    static_assert(sizeof(Function) == sizeof(Imp));
-    return std::bit_cast<Function>(implementation);
-}
-
-template <typename Function>
-Imp callback_imp(Function callback) noexcept {
-    static_assert(sizeof(Function) == sizeof(Imp));
-    return std::bit_cast<Imp>(callback);
-}
 
 std::shared_ptr<const ProxyState> state_for(ObjcId proxy) noexcept {
     const auto state = callback_state.load(std::memory_order_acquire);
@@ -268,10 +256,8 @@ private:
 };
 
 ProxyState::ProxyState(std::shared_ptr<const MasterFont> master_value, const Header& header_value,
-                       const Glyph& missing_value, ObjcId texture_value, Selector release_selector,
-                       Imp release_imp) noexcept
-    : master(std::move(master_value)), header(header_value), missing_glyph(missing_value),
-      texture(texture_value), texture_release_selector(release_selector), texture_release_imp(release_imp) {}
+                       const Glyph& missing_value) noexcept
+    : master(std::move(master_value)), header(header_value), missing_glyph(missing_value) {}
 
 ProxyState::~ProxyState() noexcept = default;
 
@@ -292,7 +278,7 @@ bool ProxyRegistry::attach_page(ObjcId proxy, std::shared_ptr<const MasterFont> 
                                 DynamicTextureMethods methods) noexcept {
     if (!state_ || !proxy || !western || !atlas) return false;
     try {
-        auto state = std::make_shared<ProxyState>(std::move(western), header, missing, nullptr, nullptr, nullptr);
+        auto state = std::make_shared<ProxyState>(std::move(western), header, missing);
         state->dynamic_texture = std::make_unique<DynamicPageTexture>(api_, std::move(atlas), page, methods);
         return state_->insert(proxy, std::move(state));
     } catch (...) {

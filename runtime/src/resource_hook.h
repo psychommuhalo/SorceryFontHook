@@ -5,18 +5,9 @@
 #include "sfh/runtime_bridge.h"
 
 #include <memory>
-#include <optional>
 #include <string_view>
 
 namespace sfh {
-
-struct LocaleResourceRequest {
-    std::string_view resource;
-    std::string_view type;
-};
-
-std::optional<LocaleResourceRequest> normalize_locale_resource_request(
-    std::string_view resource) noexcept;
 
 struct UiTextureLoader {
     const void* context{};

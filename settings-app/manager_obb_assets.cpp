@@ -1,5 +1,6 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
+#include "launcher_manager_resource_ids.h"
 #include "manager_obb_assets.h"
 
 #include "sfh/native_archive_io.h"
@@ -13,8 +14,9 @@
 #include <cmath>
 #include <cstring>
 #include <filesystem>
-#include <future>
 #include <limits>
+#include <memory>
+#include <mutex>
 #include <unordered_map>
 
 // Third-party public-domain BinomialLLC Crunch single-header transcoder.
@@ -100,12 +102,11 @@ void DecodeBc3AlphaBlock(const std::uint8_t* block, std::uint8_t out_a[16]) noex
 }
 
 void DecodeDxtBlocksToBgra(const std::uint8_t* blocks, std::uint32_t width, std::uint32_t height,
-                           std::uint32_t blocks_x, bool is_dxt5, std::uint32_t x0, std::uint32_t y0,
-                           std::vector<std::uint8_t>& bgra) {
+                           std::uint32_t blocks_x, bool is_dxt5, std::vector<std::uint8_t>& bgra) {
     bgra.assign(static_cast<size_t>(width) * height * 4, 0);
     const std::uint32_t stride = is_dxt5 ? 16u : 8u;
-    for (std::uint32_t by = y0 / 4; by * 4 < y0 + height; ++by) {
-        for (std::uint32_t bx = x0 / 4; bx * 4 < x0 + width; ++bx) {
+    for (std::uint32_t by = 0; by * 4 < height; ++by) {
+        for (std::uint32_t bx = 0; bx * 4 < width; ++bx) {
             const std::uint8_t* ptr = blocks + (static_cast<size_t>(by) * blocks_x + bx) * stride;
             std::uint8_t rgba[16][4]{};
             std::uint8_t alpha[16]{};
@@ -118,11 +119,11 @@ void DecodeDxtBlocksToBgra(const std::uint8_t* blocks, std::uint32_t width, std:
             }
             for (int py = 0; py < 4; ++py) {
                 const std::uint32_t y = by * 4 + py;
-                if (y < y0 || y - y0 >= height) continue;
+                if (y >= height) break;
                 for (int px = 0; px < 4; ++px) {
                     const std::uint32_t x = bx * 4 + px;
-                    if (x < x0 || x - x0 >= width) continue;
-                    std::memcpy(&bgra[(static_cast<size_t>(y - y0) * width + x - x0) * 4], rgba[py * 4 + px], 4);
+                    if (x >= width) break;
+                    std::memcpy(&bgra[(static_cast<size_t>(y) * width + x) * 4], rgba[py * 4 + px], 4);
                 }
             }
         }
@@ -235,61 +236,6 @@ DecodedImage ResizeBgra(const DecodedImage& src, std::uint32_t dst_w, std::uint3
     return dst;
 }
 
-// Fast 3-pass separable box blur approximating a true Gaussian blur (r ~ 7..9px).
-void BoxBlurRgb(std::vector<std::uint8_t>& bgra, int w, int h, int radius) {
-    if (radius <= 0 || w <= 0 || h <= 0) return;
-    std::vector<std::uint8_t> tmp(bgra.size());
-    const int diam = radius * 2 + 1;
-    for (int pass = 0; pass < 3; ++pass) {
-        // Horizontal
-        for (int y = 0; y < h; ++y) {
-            int sum[3]{};
-            for (int kx = -radius; kx <= radius; ++kx) {
-                const int sx = std::clamp(kx, 0, w - 1);
-                const auto* p = &bgra[(static_cast<size_t>(y) * w + sx) * 4];
-                sum[0] += p[0]; sum[1] += p[1]; sum[2] += p[2];
-            }
-            for (int x = 0; x < w; ++x) {
-                auto* dst = &tmp[(static_cast<size_t>(y) * w + x) * 4];
-                dst[0] = static_cast<std::uint8_t>(sum[0] / diam);
-                dst[1] = static_cast<std::uint8_t>(sum[1] / diam);
-                dst[2] = static_cast<std::uint8_t>(sum[2] / diam);
-                dst[3] = 255;
-                const int rem = std::clamp(x - radius, 0, w - 1);
-                const int add = std::clamp(x + radius + 1, 0, w - 1);
-                const auto* pr = &bgra[(static_cast<size_t>(y) * w + rem) * 4];
-                const auto* pa = &bgra[(static_cast<size_t>(y) * w + add) * 4];
-                sum[0] += pa[0] - pr[0];
-                sum[1] += pa[1] - pr[1];
-                sum[2] += pa[2] - pr[2];
-            }
-        }
-        // Vertical
-        for (int x = 0; x < w; ++x) {
-            int sum[3]{};
-            for (int ky = -radius; ky <= radius; ++ky) {
-                const int sy = std::clamp(ky, 0, h - 1);
-                const auto* p = &tmp[(static_cast<size_t>(sy) * w + x) * 4];
-                sum[0] += p[0]; sum[1] += p[1]; sum[2] += p[2];
-            }
-            for (int y = 0; y < h; ++y) {
-                auto* dst = &bgra[(static_cast<size_t>(y) * w + x) * 4];
-                dst[0] = static_cast<std::uint8_t>(sum[0] / diam);
-                dst[1] = static_cast<std::uint8_t>(sum[1] / diam);
-                dst[2] = static_cast<std::uint8_t>(sum[2] / diam);
-                dst[3] = 255;
-                const int rem = std::clamp(y - radius, 0, h - 1);
-                const int add = std::clamp(y + radius + 1, 0, h - 1);
-                const auto* pr = &tmp[(static_cast<size_t>(rem) * w + x) * 4];
-                const auto* pa = &tmp[(static_cast<size_t>(add) * w + x) * 4];
-                sum[0] += pa[0] - pr[0];
-                sum[1] += pa[1] - pr[1];
-                sum[2] += pa[2] - pr[2];
-            }
-        }
-    }
-}
-
 constexpr int kShadowBlurPasses = 3;
 
 void BoxBlurAlpha(std::vector<float>& alpha, int width, int height, int radius) {
@@ -314,69 +260,6 @@ void BoxBlurAlpha(std::vector<float>& alpha, int width, int height, int radius) 
             blur_line(tmp.data() + x, alpha.data() + x, height, static_cast<size_t>(width));
         }
     }
-}
-
-float SmoothStep(float edge0, float edge1, float x) noexcept {
-    const float t = std::clamp((x - edge0) / (edge1 - edge0), 0.0f, 1.0f);
-    return t * t * (3.0f - 2.0f * t);
-}
-
-bool DecodeCrunchRegion(std::span<const std::uint8_t> crn_bytes, std::uint32_t preferred_level,
-                        bool map_region, DecodedImage& out);
-
-// Build the 320x320 dark-inked, Gaussian-blurred, radial-feathered circular map bitmap from S1_map.crn.
-bool BuildFeatheredMapFromCrn(std::span<const std::uint8_t> crn_bytes, DecodedImage& out) {
-    DecodedImage cropped;
-    if (!DecodeCrunchRegion(crn_bytes, 1, true, cropped)) return false;
-
-    // Composite RGBA over woodblock dark ink (R=18, G=14, B=10) matching Sorcery!'s map shader!
-    for (std::size_t offset = 0; offset < cropped.pixels.size(); offset += 4) {
-            auto* d = cropped.pixels.data() + offset;
-            const int a = d[3];
-            const int inv = 255 - a;
-            d[0] = static_cast<std::uint8_t>((d[0] * a + 10 * inv) / 255);  // B
-            d[1] = static_cast<std::uint8_t>((d[1] * a + 14 * inv) / 255);  // G
-            d[2] = static_cast<std::uint8_t>((d[2] * a + 18 * inv) / 255);  // R
-            d[3] = 255;
-    }
-
-    constexpr int S = 320;
-    DecodedImage sharp = ResizeBgra(cropped, S, S);
-    DecodedImage blurred = sharp;
-    BoxBlurRgb(blurred.pixels, S, S, 7);
-
-    out.width = S;
-    out.height = S;
-    out.display_width = S;
-    out.display_height = S;
-    out.premultiplied = true;
-    out.pixels.resize(static_cast<size_t>(S) * S * 4);
-
-    const float half = S * 0.5f;
-    for (int y = 0; y < S; ++y) {
-        for (int x = 0; x < S; ++x) {
-            const float dx = (static_cast<float>(x) + 0.5f - half) / half;
-            const float dy = (static_cast<float>(y) + 0.5f - half) / half;
-            const float r = std::hypot(dx, dy);
-
-            // Outer Gaussian halo alpha & inner crisp core alpha (matches prototype v8 buildFeatheredMapCache!)
-            const float a_out = (1.0f - SmoothStep(0.42f, 0.98f, r)) * 0.92f;
-            const float a_in  = 1.0f - SmoothStep(0.38f, 0.84f, r);
-
-            const auto* pb = &blurred.pixels[(static_cast<size_t>(y) * S + x) * 4];
-            const auto* ps = &sharp.pixels[(static_cast<size_t>(y) * S + x) * 4];
-            auto* dst = &out.pixels[(static_cast<size_t>(y) * S + x) * 4];
-
-            // Porter-Duff source-over: sharp(a_in) OVER blurred(a_out) in premultiplied space
-            const float a_tot = a_in + a_out * (1.0f - a_in);
-            for (int c = 0; c < 3; ++c) {
-                const float premul = ps[c] * a_in + pb[c] * a_out * (1.0f - a_in);
-                dst[c] = ClampByte(static_cast<int>(std::lround(premul)));
-            }
-            dst[3] = ClampByte(static_cast<int>(std::lround(a_tot * 255.0f)));
-        }
-    }
-    return true;
 }
 
 }  // namespace
@@ -442,12 +325,11 @@ bool LoadModuleRcData(unsigned int resource_id, std::span<const std::uint8_t>& o
     return true;
 }
 
-namespace {
-bool DecodeCrunchRegion(std::span<const std::uint8_t> crn_bytes, std::uint32_t preferred_level,
-                        bool map_region, DecodedImage& out) {
+bool DecodeCrunchToBgra(std::span<const std::uint8_t> crn_bytes, std::uint32_t preferred_level,
+                        DecodedImage& out) {
     if (crn_bytes.size() < 20) return false;
     if (crn_bytes[0] != 'H' || crn_bytes[1] != 'x') {
-        return !map_region && DecodeWicImage(crn_bytes, false, out);
+        return DecodeWicImage(crn_bytes, false, out);
     }
 
     crnd::crn_texture_info tex_info{};
@@ -479,30 +361,12 @@ bool DecodeCrunchRegion(std::span<const std::uint8_t> crn_bytes, std::uint32_t p
     crnd::crnd_unpack_end(ctx);
     if (!unpacked) return false;
 
-    std::uint32_t x0{}, y0{};
-    out.width = lvl_info.m_width;
-    out.height = lvl_info.m_height;
-    if (map_region) {
-        if (out.width < 1024 || out.height < 1024) return false;
-        // Crop around the bridge and the river bend in 4096 px source coordinates.
-        const auto scale = [&](std::uint32_t n) { return (n * lvl_info.m_width + 2048) / 4096; };
-        x0 = (std::min)(scale(1520), out.width - 4);
-        y0 = (std::min)(scale(2060), out.height - 4);
-        out.width = std::clamp(scale(460), 4U, out.width - x0);
-        out.height = std::clamp(scale(460), 4U, out.height - y0);
-    }
-    out.display_width = out.width;
-    out.display_height = out.height;
+    out.width = out.display_width = lvl_info.m_width;
+    out.height = out.display_height = lvl_info.m_height;
     out.premultiplied = false;
     DecodeDxtBlocksToBgra(dxt_blocks.data(), out.width, out.height,
-                          lvl_info.m_blocks_x, is_dxt5, x0, y0, out.pixels);
+                          lvl_info.m_blocks_x, is_dxt5, out.pixels);
     return true;
-}
-}
-
-bool DecodeCrunchToBgra(std::span<const std::uint8_t> crn_bytes, std::uint32_t preferred_level,
-                        DecodedImage& out) {
-    return DecodeCrunchRegion(crn_bytes, preferred_level, false, out);
 }
 
 void PremultiplyBgraInPlace(DecodedImage& img) {
@@ -578,23 +442,38 @@ void BakeSoftAlphaShadow(DecodedImage& img, int pad_px, int blur_radius,
 
 namespace {
 
-std::vector<MonsterRef> LoadStoryAssets(const fs::path& root, const wchar_t* archive,
-                                       const installer::ZlibApi* zlib, DecodedImage* map) {
-    std::vector<MonsterRef> monsters;
-    const std::wstring path = (root / archive).wstring();
-    const auto inspected = installer::inspect_obb(path);
-    if (!inspected.ok) return monsters;
-    const ObbFile file(path);
-    if (map) {
-        const auto found = std::ranges::find(inspected.entries, "S1_map.crn", &installer::ObbEntry::name);
-        std::vector<std::uint8_t> bytes;
-        if (found != inspected.entries.end() && ReadObbEntryBytes(file.handle, *found, zlib, bytes))
-            BuildFeatheredMapFromCrn(bytes, *map);
-        return monsters;
+const installer::ZlibApi* MonsterZlib(const fs::path& root) {
+    static std::mutex mutex;
+    static std::unique_ptr<installer::ZlibApi> zlib;
+    const std::lock_guard lock(mutex);
+    if (!zlib) {
+        auto api = std::make_unique<installer::ZlibApi>();
+        std::wstring error;
+        if (api->load(root / L"zlib1.dll", false, error)) zlib = std::move(api);
     }
+    return zlib.get();
+}
+
+void AppendStoryMonsters(const fs::path& root, const wchar_t* archive,
+                         std::vector<MonsterRef>& catalog) {
+    const auto path = (root / archive).lexically_normal().wstring();
+    static std::mutex mutex;
+    static std::unordered_map<std::wstring, std::vector<MonsterRef>> indexes;
+    const std::lock_guard lock(mutex);
+    if (const auto cached = indexes.find(path); cached != indexes.end()) {
+        catalog.insert(catalog.end(), cached->second.begin(), cached->second.end());
+        return;
+    }
+
+    const auto inspected = installer::inspect_obb(path);
+    if (!inspected.ok) return;
+    const ObbFile file(path);
+    if (file.handle == INVALID_HANDLE_VALUE) return;
+    const auto* zlib = MonsterZlib(root);
     std::unordered_map<std::string_view, const installer::ObbEntry*> by_name;
     by_name.reserve(inspected.entries.size());
     for (const auto& entry : inspected.entries) by_name.emplace(entry.name, &entry);
+    std::vector<MonsterRef> monsters;
     for (const auto& entry : inspected.entries) {
         if (!IsNumericStem(entry.name, ".ktx")) continue;
         const auto metadata = by_name.find(entry.name.substr(0, entry.name.size() - 4) + ".img");
@@ -604,126 +483,85 @@ std::vector<MonsterRef> LoadStoryAssets(const fs::path& root, const wchar_t* arc
         monsters.push_back({path, entry.name, entry.data_offset, entry.packed_size,
                             entry.original_size, width, height});
     }
-    return monsters;
+    const auto& indexed = indexes.emplace(path, std::move(monsters)).first->second;
+    catalog.insert(catalog.end(), indexed.begin(), indexed.end());
 }
 
-template <class Load>
-void WithCommonAssets(const fs::path& root, const installer::ZlibApi* zlib, Load load) {
-    const std::wstring common_path = (root / L"common.obb").wstring();
-    if (const auto common = installer::inspect_obb(common_path); common.ok) {
-        const ObbFile file(common_path);
-        std::unordered_map<std::string, const installer::ObbEntry*> by_name;
-        by_name.reserve(common.entries.size());
-        for (const auto& e : common.entries) by_name.emplace(e.name, &e);
+ComPtr<IWICImagingFactory> CreateWicFactory() {
+    ComPtr<IWICImagingFactory> factory;
+    CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&factory));
+    return factory;
+}
 
-        const auto read = [&](const char* name, std::vector<std::uint8_t>& bytes) {
-            const auto it = by_name.find(name);
-            return it != by_name.end() && ReadObbEntryBytes(file.handle, *it->second, zlib, bytes);
-        };
-        const auto load_ui = [&](const char* name, std::uint32_t mip_lvl, DecodedImage& dst) {
-            std::vector<std::uint8_t> bytes;
-            if (!read(name, bytes)) return;
-            if (DecodeCrunchToBgra(bytes, mip_lvl, dst)) PremultiplyBgraInPlace(dst);
-        };
-        auto load_flag = [&](const char* texture, const char* metadata, DecodedImage& flag) {
-            load_ui(texture, 1, flag);
-            const auto it = by_name.find(metadata);
-            if (flag.valid() && it != by_name.end()) {
-                ReadImgDisplaySize(file.handle, *it->second, zlib, 1,
-                                   flag.display_width, flag.display_height);
-            }
-        };
-        load(read, load_ui, load_flag);
-    }
+bool LoadEmbeddedPng(unsigned int id, IWICImagingFactory* factory, DecodedImage& image) {
+    std::span<const std::uint8_t> bytes;
+    return LoadModuleRcData(id, bytes) && DecodeWicImage(bytes, true, image, factory);
 }
 
 }  // namespace
 
-void LoadObbHomeAssets(const std::wstring& game_root, ObbAssetBundle& bundle) {
-    const fs::path root(game_root);
-    installer::ZlibApi zlib;
-    std::wstring error;
-    const auto* api = zlib.load(root / L"zlib1.dll", false, error) ? &zlib : nullptr;
-    auto map = std::async(std::launch::async, LoadStoryAssets, root, L"s1.obb", api, &bundle.feathered_map);
-    WithCommonAssets(root, api, [&](const auto&, const auto& load_ui, const auto& load_flag) {
-        load_flag("choice-flag-left.ktx", "choice-flag-left.img", bundle.flag_left);
-        load_flag("choice-flag-right.ktx", "choice-flag-right.img", bundle.flag_right);
-        load_ui("canvas1.ktx", 1, bundle.linen_scrap);
-        if (bundle.linen_scrap.valid()) {
-            constexpr int pad = 12;
-            bundle.linen_scrap_pad_x_ratio = pad / static_cast<float>(bundle.linen_scrap.width);
-            bundle.linen_scrap_pad_y_ratio = pad / static_cast<float>(bundle.linen_scrap.height);
-            BakeSoftAlphaShadow(bundle.linen_scrap, pad, 4, 0, 2, 0.18f);
-        }
-        load_ui("time-widget-ring.ktx", 0, bundle.brass_ring);
-        load_ui("dot.ktx", 0, bundle.gold_medallion);
-        load_ui("red-button.ktx", 0, bundle.red_seal);
-        load_ui("red-button-highlight.ktx", 0, bundle.red_seal_hi);
-        load_ui("settings-menu-item-separator.png", 0, bundle.separator);
-    });
-    map.get();
+void LoadHomePngs(ObbAssetBundle& bundle) {
+    const auto wic = CreateWicFactory();
+    if (!wic) return;
+    if (LoadEmbeddedPng(IDR_SFH_FLAG_LEFT, wic.Get(), bundle.flag_left)) {
+        bundle.flag_left.display_width = 399;
+        bundle.flag_left.display_height = 276;
+    }
+    if (LoadEmbeddedPng(IDR_SFH_FLAG_RIGHT, wic.Get(), bundle.flag_right)) {
+        bundle.flag_right.display_width = 468;
+        bundle.flag_right.display_height = 274;
+    }
+    if (LoadEmbeddedPng(IDR_SFH_LINEN_SCRAP, wic.Get(), bundle.linen_scrap)) {
+        // The 512x256 linen was exported with a 12-pixel shadow margin on each side.
+        bundle.linen_scrap.display_width = 512;
+        bundle.linen_scrap.display_height = 256;
+        bundle.linen_scrap_pad_x_ratio = 12.0f / 512.0f;
+        bundle.linen_scrap_pad_y_ratio = 12.0f / 256.0f;
+    }
+    LoadEmbeddedPng(IDR_SFH_BRASS_RING, wic.Get(), bundle.brass_ring);
+    LoadEmbeddedPng(IDR_SFH_GOLD_MEDALLION, wic.Get(), bundle.gold_medallion);
+    LoadEmbeddedPng(IDR_SFH_RED_SEAL, wic.Get(), bundle.red_seal);
+    LoadEmbeddedPng(IDR_SFH_RED_SEAL_HI, wic.Get(), bundle.red_seal_hi);
+    LoadEmbeddedPng(IDR_SFH_SEPARATOR, wic.Get(), bundle.separator);
+    LoadEmbeddedPng(IDR_SFH_FEATHERED_MAP, wic.Get(), bundle.feathered_map);
 }
 
-void LoadObbSettingsAssets(const std::wstring& game_root, ObbAssetBundle& bundle) {
-    const fs::path root(game_root);
-    installer::ZlibApi zlib;
-    std::wstring error;
-    const auto* api = zlib.load(root / L"zlib1.dll", false, error) ? &zlib : nullptr;
-    WithCommonAssets(root, api, [&](const auto&, const auto& load_ui, const auto&) {
-        load_ui("canvas-highlight.ktx", 1, bundle.canvas_highlight);
-        load_ui("stitches.ktx", 0, bundle.stitches);
-        load_ui("dice-info-bar-bg.ktx", 0, bundle.toggle_track);
-        load_ui("dice-info-bar-unit.ktx", 0, bundle.gem_blue);
-        load_ui("dice-info-bar-unit-used.ktx", 0, bundle.gem_off);
-    });
+void LoadSettingsPngs(ObbAssetBundle& bundle) {
+    const auto wic = CreateWicFactory();
+    if (!wic) return;
+    LoadEmbeddedPng(IDR_SFH_CANVAS_HIGHLIGHT, wic.Get(), bundle.canvas_highlight);
+    LoadEmbeddedPng(IDR_SFH_STITCHES, wic.Get(), bundle.stitches);
+    LoadEmbeddedPng(IDR_SFH_TOGGLE_TRACK, wic.Get(), bundle.toggle_track);
+    LoadEmbeddedPng(IDR_SFH_GEM_BLUE, wic.Get(), bundle.gem_blue);
+    LoadEmbeddedPng(IDR_SFH_GEM_OFF, wic.Get(), bundle.gem_off);
 }
 
 void LoadObbMonsterCatalog(const std::wstring& game_root, ObbAssetBundle& bundle) {
-    if (!bundle.monsters.empty()) return;
-    const fs::path root(game_root);
-    installer::ZlibApi zlib;
-    std::wstring error;
-    const auto* api = zlib.load(root / L"zlib1.dll", false, error) ? &zlib : nullptr;
-    auto s2 = std::async(std::launch::async, LoadStoryAssets, root, L"s2.obb", api, nullptr);
-    bundle.monsters = LoadStoryAssets(root, L"s1.obb", api, nullptr);
-    for (auto& monster : s2.get()) bundle.monsters.push_back(std::move(monster));
+    if (game_root.empty() || !bundle.monsters.empty()) return;
+    const auto root = fs::absolute(game_root);
+    std::vector<MonsterRef> monsters;
+    AppendStoryMonsters(root, L"s1.obb", monsters);
+    AppendStoryMonsters(root, L"s2.obb", monsters);
+    bundle.monsters = std::move(monsters);
 }
 
-void LoadObbSpellbookAssets(const std::wstring& game_root, ObbAssetBundle& bundle) {
-    const fs::path root(game_root);
-    installer::ZlibApi zlib;
-    std::wstring error;
-    const auto* api = zlib.load(root / L"zlib1.dll", false, error) ? &zlib : nullptr;
-    WithCommonAssets(root, api, [&](const auto& read, const auto&, const auto&) {
-        constexpr std::array spellbook_entries{
-            "spellbook-04-left.ktx", "spellbook-05-right.ktx",
-            "spellbook-06-left.ktx", "spellbook-07-right.ktx",
-            "spellbook-11-left.ktx", "spellbook-13-right.ktx",
-        };
-        std::array<std::future<void>, spellbook_entries.size()> decode;
-        for (size_t i = 0; i < spellbook_entries.size(); ++i) {
-            std::vector<std::uint8_t> bytes;
-            if (!read(spellbook_entries[i], bytes)) continue;
-            decode[i] = std::async(std::launch::async, [bytes = std::move(bytes), &page = bundle.spellbook_pages[i]] {
-                if (DecodeCrunchToBgra(bytes, 1, page)) PremultiplyBgraInPlace(page);
-            });
+void LoadSpellbookPngs(ObbAssetBundle& bundle) {
+    const auto wic = CreateWicFactory();
+    if (!wic) return;
+    constexpr std::array ids{
+        IDR_SFH_SPELLBOOK_04_LEFT, IDR_SFH_SPELLBOOK_05_RIGHT,
+        IDR_SFH_SPELLBOOK_06_LEFT, IDR_SFH_SPELLBOOK_07_RIGHT,
+        IDR_SFH_SPELLBOOK_11_LEFT, IDR_SFH_SPELLBOOK_13_RIGHT,
+    };
+    for (std::size_t i = 0; i < ids.size(); ++i) {
+        std::span<const std::uint8_t> bytes;
+        if (LoadModuleRcData(ids[i], bytes)) {
+            DecodeWicImage(bytes, true, bundle.spellbook_pages[i], wic.Get());
         }
-        for (auto& job : decode) if (job.valid()) job.get();
-    });
-}
-
-void LoadObbAssetBundle(const std::wstring& game_root, ObbAssetBundle& bundle) {
-    bundle = {};
-    LoadObbHomeAssets(game_root, bundle);
-    LoadObbSettingsAssets(game_root, bundle);
-    LoadObbMonsterCatalog(game_root, bundle);
-    LoadObbSpellbookAssets(game_root, bundle);
+    }
 }
 
 bool LoadMonsterImage(const MonsterRef& ref, const std::wstring& game_root, DecodedImage& out) {
-    installer::ZlibApi zlib;
-    std::wstring err;
-    const bool has_zlib = zlib.load(fs::path(game_root) / L"zlib1.dll", false, err);
     installer::ObbEntry entry{};
     entry.name = ref.ktx_entry;
     entry.data_offset = ref.ktx_offset;
@@ -732,7 +570,10 @@ bool LoadMonsterImage(const MonsterRef& ref, const std::wstring& game_root, Deco
 
     std::vector<std::uint8_t> bytes;
     const ObbFile file(ref.obb_path);
-    if (!ReadObbEntryBytes(file.handle, entry, has_zlib ? &zlib : nullptr, bytes)) return false;
+    if (file.handle == INVALID_HANDLE_VALUE) return false;
+    const auto* zlib = !game_root.empty() && entry.original_size && entry.original_size != entry.packed_size
+        ? MonsterZlib(fs::absolute(game_root)) : nullptr;
+    if (!ReadObbEntryBytes(file.handle, entry, zlib, bytes)) return false;
     // Decode mip 1 (512x512 or 512x1024) — super fast (<5ms) & matches our 683x1024 page!
     if (!DecodeCrunchToBgra(bytes, 1, out)) return false;
     out.display_width = ref.display_width ? ref.display_width : out.width;
@@ -811,44 +652,27 @@ bool ComposeLinearBurnMonsterPage(const DecodedImage& leaf_right_straight, const
 
 bool ComposeSpellbookLeafPage(const DecodedImage& leaf_right_straight, const DecodedImage& spell_page,
                               bool is_left_page, DecodedImage& out_premultiplied) {
-    constexpr int width = 683, height = 1024;
-    constexpr int art_width = 644, art_height = 997, art_top = 14;
+    constexpr std::uint32_t width = 683, height = 1024;
     if (!leaf_right_straight.valid() || leaf_right_straight.width != width ||
-        leaf_right_straight.height != height || !spell_page.valid()) return false;
+        leaf_right_straight.height != height || !spell_page.valid() ||
+        spell_page.width != width || spell_page.height != height) return false;
 
-    DecodedImage premultiplied_art;
-    if (!spell_page.premultiplied) {
-        premultiplied_art = spell_page;
-        PremultiplyBgraInPlace(premultiplied_art);
-    }
-    const DecodedImage fitted = ResizeBgra(spell_page.premultiplied ? spell_page : premultiplied_art,
-                                           art_width, art_height);
-    const int art_left = is_left_page ? width - art_width : 0;
     DecodedImage page;
     page.width = page.display_width = width;
     page.height = page.display_height = height;
     page.premultiplied = true;
     page.pixels.resize(static_cast<size_t>(width) * height * 4);
 
-    constexpr std::uint8_t transparent[4]{};
-    for (int y = 0; y < height; ++y) {
+    for (std::uint32_t y = 0; y < height; ++y) {
         const size_t row = static_cast<size_t>(y) * width;
-        const int art_y = y - art_top;
-        for (int x = 0; x < width; ++x) {
-            const int leaf_x = is_left_page ? width - 1 - x : x;
-            const auto* leaf = &leaf_right_straight.pixels[(row + leaf_x) * 4];
-            const int art_x = x - art_left;
-            const auto* art = transparent;
-            if (art_x >= 0 && art_x < art_width && art_y >= 0 && art_y < art_height) {
-                art = &fitted.pixels[(static_cast<size_t>(art_y) * art_width + art_x) * 4];
-            }
-
+        for (std::uint32_t x = 0; x < width; ++x) {
+            const auto leaf_x = is_left_page ? width - 1 - x : x;
+            const auto alpha = leaf_right_straight.pixels[(row + leaf_x) * 4 + 3];
+            const auto* color = &spell_page.pixels[(row + x) * 4];
             auto* dst = &page.pixels[(row + x) * 4];
-            dst[3] = leaf[3];
-            // Composite the artwork over the paper before applying the leaf's coverage.
+            dst[3] = alpha;
             for (int c = 0; c < 3; ++c) {
-                const int color = art[c] + (leaf[c] * (255 - art[3]) + 127) / 255;
-                dst[c] = static_cast<std::uint8_t>((color * leaf[3] + 127) / 255);
+                dst[c] = static_cast<std::uint8_t>((color[c] * alpha + 127) / 255);
             }
         }
     }

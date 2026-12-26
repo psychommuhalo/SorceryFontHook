@@ -46,7 +46,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;$(SolutionDir)shared\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>SFH_DEVELOPER_RULES=$(DeveloperRules);%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ExceptionHandling>Sync</ExceptionHandling>
       <RuntimeTypeInfo>false</RuntimeTypeInfo>
@@ -84,8 +84,8 @@
     <ClInclude Include="include\sfh\atlas_image.h" />
     <ClInclude Include="include\sfh\bootstrap.h" />
     <ClInclude Include="include\sfh\config.h" />
-    <ClInclude Include="include\sfh\vector_font_binding.h" />
-    <ClInclude Include="include\sfh\win32_handle.h" />
+    <ClInclude Include="..\shared\include\sfh\vector_font_binding.h" />
+    <ClInclude Include="..\shared\include\sfh\win32_handle.h" />
     <ClInclude Include="include\sfh\external_resource_store.h" />
     <ClInclude Include="include\sfh\font_format.h" />
     <ClInclude Include="include\sfh\font_shader.h" />
@@ -94,7 +94,7 @@
     <ClInclude Include="include\sfh\punctuation_hook.h" />
     <ClInclude Include="include\sfh\font_proxy.h" />
     <ClInclude Include="include\sfh\hook_control.h" />
-    <ClInclude Include="include\sfh\utf8.h" />
+    <ClInclude Include="..\shared\include\sfh\utf8.h" />
     <ClInclude Include="include\sfh\log.h" />
     <ClInclude Include="include\sfh\typography_engine.h" />
     <ClInclude Include="include\sfh\runtime_bridge.h" />
@@ -102,6 +102,7 @@
     <ClInclude Include="src\pak_route_hook.h" />
     <ClInclude Include="src\spirit_hook.h" />
     <ClInclude Include="include\sfh\ui_text_hook.h" />
+    <ClInclude Include="include\sfh\hook_slot.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\atlas_image.cpp" />
@@ -128,6 +129,13 @@
     <ClCompile Include="src\pak_route_hook.cpp" />
     <ClCompile Include="src\spirit_hook.cpp" />
     <ClCompile Include="src\ui_text_hook.cpp" />
+    <ClCompile Include="src\dice_hook.cpp" />
+    <ClInclude Include="src\dice_hook.h" />
+    <ClCompile Include="..\shared\src\native_archive_io.cpp">
+      <PreprocessorDefinitions>SFH_RUNTIME;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <ClCompile Include="..\shared\src\native_json.cpp" />
+    <ClCompile Include="..\shared\src\obb_archive.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />

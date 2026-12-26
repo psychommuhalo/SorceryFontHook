@@ -4,6 +4,9 @@
   const namespace = root.SorceryParaTranz || (root.SorceryParaTranz = {});
   const DRAFTS_KEY = 'sorcery-paratranz-writeback-drafts';
   const markup = `<div class="pt-writeback-actions" data-writeback-actions hidden>
+    <button class="pt-button-secondary" type="button" data-action="aipe-import" title="也可将 TXT 拖入面板">导入 TXT 草稿</button>
+    <input data-field="aipe-file" type="file" accept=".txt" hidden>
+    <span data-field="aipe-status" role="status"></span>
     <button class="pt-button-primary" type="button" data-action="writeback-preview" disabled>预览写回</button>
   </div><div class="pt-writeback-dialog" data-field="writeback-dialog" hidden>
     <section class="pt-writeback-dialog-content" role="dialog" aria-modal="true" aria-label="写回确认">
@@ -22,7 +25,7 @@
     </section>
   </div>`;
 
-  const modeFor = sentence => sentence?.kind === 'template' ? 'template' : 'complete';
+  const modeFor = (sentence, value) => sentence?.kind === 'template' && /⟦[^⟧]+⟧/.test(value) ? 'template' : 'complete';
   const translationOf = row => String(row?.translation ?? row?.translated ?? '');
   const targetOf = update => String(update?.translation ?? update?.value ?? '');
   const idOf = update => Number(namespace.core.rowIdentity(update?.row).id || update?.id);
@@ -76,7 +79,7 @@
 
   function mount({ host, window: win, document: doc, deps, settings, readOnly,
     currentRow, resolveUpdateRow, baselineForRow, onSaved, afterSave, onEditorMode }) {
-    const { core, sentences, site, api, writeback, owner, assignmentUi } = deps;
+    const { core, site, api, writeback, owner, assignmentUi } = deps;
     const field = name => host.querySelector(`[data-field="${name}"]`);
     const action = name => host.querySelector(`[data-action="${name}"]`);
     const editor = field('translation');
@@ -88,7 +91,9 @@
     const details = field('writeback-preview');
     const assignmentHost = field('writeback-assignments');
     const status = field('writeback-status');
-    const project = '14173';
+    const project = String(api?.projectId ?? namespace.ui?.projectFromLocation(win.location));
+    const batch = deps.batchImport;
+    let importing = 0;
     const storage = namespace.uiSettings.storage;
     let sentence = null;
     let complete = '';
@@ -125,6 +130,9 @@
       cards = null;
       confirmed = [];
       plan = null;
+      importing++;
+      if (apply) apply.textContent = '确认';
+      if (notice?.textContent === '正在核对原句…') notice.textContent = '';
       if (!dialog || dialog.hidden) return;
       if (!animate || !canAnimateDialog()) {
         dialog.hidden = true;
@@ -149,10 +157,26 @@
     };
     const destroy = () => { destroyed = true; win.clearTimeout?.(draftTimer); hide(false); };
     const scopedDrafts = () => storage.get(DRAFTS_KEY, {}) || {};
-    const identity = row => {
-      const { route, index, key, id, original } = core.rowIdentity(row);
-      return core.compositeKey(route, index, key, /^\d+$/.test(id) ? id : '', original.replace(/\r\n?/g, '\n').trim());
-    };
+    const identity = row => core.rowIdentityKey(row, 'draft');
+    function saveDrafts(updates) {
+      const store = scopedDrafts();
+      const entries = { ...store[project] };
+      for (const { row, ...update } of updates) {
+        const key = identity(row);
+        entries[key] = { identity: key, current: translationOf(row), translation: targetOf(update), savedAt: Date.now() };
+      }
+      if (!storage.set(DRAFTS_KEY, { ...store, [project]: entries })) {
+        setStatus('本地草稿保存失败，请检查脚本存储空间后重试', 'error');
+        return;
+      }
+      if (plan.batch) {
+        const hint = settings.writebackSubmitMode === 'draft' ? '' : '，切换到「译文框草稿」后可使用';
+        notice.textContent = '已生成 ' + updates.length + ' 条本地草稿' + hint;
+      }
+      hide();
+      applied = null;
+      applyDraft();
+    }
 
     function applyDraft(retry = true) {
       if (destroyed || readOnly || !settings.reverseMappingEnabled || settings.writebackSubmitMode !== 'draft') return;
@@ -189,6 +213,10 @@
       editable = Boolean(enabled && (sentence.kind !== 'template' || !owner?.rootTemplate
         || owner.rootTemplate(sentence, rows).available || writeback?.exactLeafGroupAvailable?.(sentence, rows)));
       if (actions) actions.hidden = !editable;
+      if (notice && previous !== nextSentence) notice.textContent = '';
+      const importButton = action('aipe-import');
+      if (importButton) importButton.hidden = !editable;
+      if (preview) preview.hidden = !editable;
       if (editor) {
         editor.dataset.writebackEditor = String(editable);
         editor.setAttribute('contenteditable', String(editable));
@@ -205,7 +233,7 @@
 
     function compute(assignments = []) {
       const rows = sentence?.rows || [];
-      const result = writeback.reverseMapInput(sentence, rows, draft ?? complete, modeFor(sentence), {
+      const result = writeback.reverseMapInput(sentence, rows, draft ?? complete, modeFor(sentence, draft ?? complete), {
         assignmentMode: 'compatible', ...(assignments.length ? { assignments } : {}),
       });
       const pending = (result?.updates || []).filter(update => translationOf(update.row) !== targetOf(update));
@@ -232,6 +260,23 @@
       const diagnostics = result?.diagnostics || [];
       const choices = result?.assignmentChoices || [];
       if (apply) apply.disabled = submitting || !result?.ok || !updates.length || blocked || diagnostics.length > 0;
+      renderChanges(updates);
+      const diagnostic = diagnostics.map((item, index) => item.summary || writeback.templateDiagnostic?.(item, index)).filter(Boolean).join('；');
+      setStatus(blocked ? (missing ? '词条身份已变化，请重新预览。' : '词条已审核')
+        : diagnostic || (updates.length ? '' : '没有需要写回的修改。'), blocked || diagnostics.length ? 'error' : '');
+      if (!result?.ok && choices.length && !blocked && assignmentUi?.mountPreselectionCards) {
+        const key = core.compositeKey(...choices.map(item => `${item.parentPath || ''}:${item.groupIndex ?? ''}`));
+        if (assignments.length && cards?.choiceKey !== key) confirmed = accepted;
+        if (!cards || cards.choiceKey !== key) {
+          cards?.destroy();
+          if (assignmentHost) assignmentHost.hidden = false;
+          cards = assignmentUi.mountPreselectionCards(assignmentHost, choices, { document: doc, onChange: refreshPlan });
+          cards.choiceKey = key;
+        }
+      } else if (result?.ok && assignments.length) confirmed = accepted;
+    }
+
+    function renderChanges(updates) {
       details?.replaceChildren();
       const display = writeback.previewPlan?.({ updates }) || [];
       for (const item of display) {
@@ -259,20 +304,65 @@
         card.append(label, diff);
         details?.appendChild(card);
       }
-      const diagnostic = diagnostics.map((item, index) => item.summary || writeback.templateDiagnostic?.(item, index)).filter(Boolean).join('；');
-      setStatus(blocked ? (missing ? '词条身份已变化，请重新预览。' : '词条已审核')
-        : diagnostic || (updates.length ? '' : '没有需要写回的修改。'), blocked || diagnostics.length ? 'error' : '');
-      if (!result?.ok && choices.length && !blocked && assignmentUi?.mountPreselectionCards) {
-        const key = core.compositeKey(...choices.map(item => `${item.parentPath || ''}:${item.groupIndex ?? ''}`));
-        if (assignments.length && cards?.choiceKey !== key) confirmed = accepted;
-        if (!cards || cards.choiceKey !== key) {
-          cards?.destroy();
-          if (assignmentHost) assignmentHost.hidden = false;
-          cards = assignmentUi.mountPreselectionCards(assignmentHost, choices, { document: doc, onChange: refreshPlan });
-          cards.choiceKey = key;
-        }
-      } else if (result?.ok && assignments.length) confirmed = accepted;
     }
+
+    const notice = field('aipe-status');
+    const picker = field('aipe-file');
+    async function importFile(file) {
+      if (!editable || submitting || !file || !batch) return;
+      if (!/\.txt$/i.test(file.name)) { notice.textContent = '请选择 TXT 文件'; return; }
+      hide();
+      const token = importing;
+      notice.textContent = '正在核对原句…';
+      try {
+        const result = await batch.preview(await file.text(), project, deps);
+        if (destroyed || token !== importing) return;
+        plan = { batch: true, updates: result.updates };
+        dialog.hidden = false;
+        assignmentHost.hidden = true;
+        apply.disabled = !result.updates.length;
+        apply.textContent = '生成本地草稿';
+        renderChanges(result.updates);
+        setStatus('通过 ' + result.accepted + ' 句，变更 ' + result.updates.length + ' 条，拦截 ' + result.errors.length + ' 句');
+        for (const message of result.errors) {
+          const line = doc.createElement('p');
+          line.textContent = message;
+          details.appendChild(line);
+        }
+      } catch (error) {
+        if (token === importing) notice.textContent = error.message;
+      } finally {
+        if (notice.textContent === '正在核对原句…' && token === importing) notice.textContent = '';
+      }
+    }
+    action('aipe-import')?.addEventListener('click', () => picker.click());
+    picker?.addEventListener('change', () => { void importFile(picker.files[0]); picker.value = ''; });
+    host.addEventListener('dragover', event => {
+      if (editable && event.dataTransfer?.types.includes('Files')) event.preventDefault();
+    });
+    host.addEventListener('drop', event => {
+      if (!editable || !event.dataTransfer?.files.length) return;
+      event.preventDefault();
+      return importFile(event.dataTransfer.files[0]);
+    });
+    editor?.addEventListener('paste', event => {
+      if (!editable || !event.clipboardData) return;
+      const raw = event.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n');
+      event.preventDefault();
+      let clean;
+      try { clean = batch.single(raw, sentence.row, project); }
+      catch (error) { notice.textContent = error.message; return; }
+      const value = writeback.normalizeSmartPaste(clean);
+      const selection = win.getSelection?.();
+      if (selection?.rangeCount && editor.contains(selection.anchorNode)) {
+        const range = selection.getRangeAt(0);
+        range.deleteContents();
+        const text = doc.createTextNode(value);
+        range.insertNode(text);
+        selection.collapse(text, value.length);
+      } else editor.textContent = value;
+      editorChanged();
+    });
 
     function editorChanged() {
       if (composing || !editable || destroyed) return;
@@ -320,22 +410,11 @@
     dialog?.addEventListener('keydown', event => { if (event.key === 'Escape') hide(true); });
     apply?.addEventListener('click', async () => {
       if (!editable || !plan || apply.disabled || submitting || destroyed) return;
+      if (plan.batch) return saveDrafts(plan.updates);
       refreshPlan();
       if (!plan || apply.disabled) return;
       const updates = plan.updates;
-      if (settings.writebackSubmitMode === 'draft') {
-        const store = scopedDrafts();
-        const entries = { ...store[project] };
-        for (const { row, ...update } of updates) {
-          const key = identity(row);
-          entries[key] = { identity: key, current: translationOf(row), translation: targetOf(update), savedAt: Date.now() };
-        }
-        storage.set(DRAFTS_KEY, { ...store, [project]: entries });
-        hide();
-        applied = null;
-        applyDraft();
-        return;
-      }
+      if (settings.writebackSubmitMode === 'draft') return saveDrafts(updates);
       submitting = true;
       apply.disabled = true;
       setStatus('正在提交译文…');

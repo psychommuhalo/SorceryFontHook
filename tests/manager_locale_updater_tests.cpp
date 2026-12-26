@@ -6,6 +6,7 @@
 #include "sfh/native_archive_io.h"
 #include "test_framework.h"
 
+#include <chrono>
 #include <filesystem>
 #include <fstream>
 #include <map>
@@ -18,11 +19,17 @@ namespace sfh::test {
 namespace {
 
 namespace fs = std::filesystem;
+using namespace std::chrono_literals;
 using namespace launcher;
 
 struct Response {
     std::string body;
     std::string location;
+    int first_status{};
+    bool truncate_first{};
+    std::atomic_bool* waiting{};
+    int status_responses{1};
+    int requests{};
 };
 
 class LoopbackServer {
@@ -54,7 +61,7 @@ public:
     }
 
     void Start(std::map<std::string, Response> responses) {
-        worker_ = std::jthread([this, responses = std::move(responses)](std::stop_token stop) {
+        worker_ = std::jthread([this, responses = std::move(responses)](std::stop_token stop) mutable {
             while (!stop.stop_requested()) {
                 fd_set fds;
                 FD_ZERO(&fds);
@@ -81,7 +88,7 @@ private:
         }
     }
 
-    static void Serve(SOCKET client, const std::map<std::string, Response>& responses) {
+    static void Serve(SOCKET client, std::map<std::string, Response>& responses) {
         std::string request;
         char buffer[1024];
         while (request.size() < 16384 && request.find("\r\n\r\n") == request.npos) {
@@ -93,13 +100,28 @@ private:
         const auto found = responses.find(request.substr(4, end - 4));
         if (found == responses.end()) {
             Send(client, "HTTP/1.1 404 Not Found\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
-        } else if (!found->second.location.empty()) {
+            return;
+        }
+        auto& response = found->second;
+        const bool first = ++response.requests == 1;
+        if (response.first_status && response.requests <= response.status_responses) {
+            Send(client, "HTTP/1.1 " + std::to_string(response.first_status) +
+                " Test\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
+        } else if (!response.location.empty()) {
             Send(client, "HTTP/1.1 302 Found\r\nConnection: close\r\nContent-Length: 0\r\nLocation: " +
-                         found->second.location + "\r\n\r\n");
+                         response.location + "\r\n\r\n");
         } else {
             Send(client, "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: " +
-                         std::to_string(found->second.body.size()) + "\r\n\r\n");
-            Send(client, found->second.body);
+                         std::to_string(response.body.size()) + "\r\n\r\n");
+            if (response.waiting || (first && response.truncate_first)) {
+                Send(client, std::string_view(response.body).substr(0, 64 * 1024));
+                if (response.waiting) {
+                    response.waiting->store(true);
+                    recv(client, buffer, sizeof(buffer), 0);
+                }
+            } else {
+                Send(client, response.body);
+            }
         }
     }
 
@@ -280,6 +302,62 @@ SFH_TEST(locale_updater_rejects_unsafe_redirects_and_limits_loopback_response) {
     const std::atomic_bool cancel{true};
     SFH_REQUIRE(!HttpFetchText(server.Url(L"/ok"), 100, 3000, &cancel, text, error));
     SFH_REQUIRE(text.empty() && error.find(L"取消") != error.npos);
+}
+
+SFH_TEST(locale_updater_retries_transient_responses_and_restarts_partial_downloads) {
+    LoopbackServer server;
+    const std::string body(96 * 1024, 'x');
+    server.Start({{"/retry", {"recovered", {}, 503}}, {"/missing", {"unexpected", {}, 404}},
+                  {"/exhausted", {"recovered", {}, 503, false, nullptr, 3}},
+                  {"/partial.zip", {body, {}, 0, true}}});
+    std::string text;
+    std::wstring error;
+    SFH_REQUIRE(HttpFetchText(server.Url(L"/retry"), 100, 3000, nullptr, text, error));
+    SFH_REQUIRE(text == "recovered" && error.empty());
+    SFH_REQUIRE(!HttpFetchText(server.Url(L"/missing"), 100, 3000, nullptr, text, error));
+    SFH_REQUIRE(text.empty() && error.find(L"HTTP 404") != error.npos);
+    SFH_REQUIRE(!HttpFetchText(server.Url(L"/exhausted"), 100, 3000, nullptr, text, error));
+    SFH_REQUIRE(text.empty() && error.find(L"HTTP 503") != error.npos);
+    SFH_REQUIRE(HttpFetchText(server.Url(L"/exhausted"), 100, 3000, nullptr, text, error));
+    SFH_REQUIRE(text == "recovered" && error.empty());
+
+    TempDirectory temp;
+    const auto zip = temp.path / L"download.zip";
+    int starts = 0;
+    SFH_REQUIRE(HttpDownloadVerifiedFile(server.Url(L"/partial.zip"), zip, body.size(), Hash(body), body.size(),
+        [&](double progress) { if (progress == 0) ++starts; }, nullptr, error));
+    SFH_REQUIRE(starts == 2 && error.empty());
+    SFH_REQUIRE(ReadFile(zip) == body);
+    SFH_REQUIRE(std::distance(fs::directory_iterator(temp.path), fs::directory_iterator{}) == 1);
+}
+
+SFH_TEST(locale_updater_cancels_a_stalled_read_without_leaving_partial_zip) {
+    std::atomic_bool waiting{}, received{}, cancel{};
+    LoopbackServer server;
+    const std::string body(96 * 1024, 'x');
+    server.Start({{"/stall.zip", {body, {}, 0, false, &waiting}}});
+    TempDirectory temp;
+    const auto zip = temp.path / L"download.zip";
+    std::ofstream(zip, std::ios::binary) << "installed";
+
+    auto cancelled_at = std::chrono::steady_clock::time_point{};
+    std::jthread ui([&](std::stop_token stop) {
+        while (!stop.stop_requested() && (!waiting || !received)) std::this_thread::sleep_for(5ms);
+        if (stop.stop_requested()) return;
+        std::this_thread::sleep_for(100ms);
+        cancelled_at = std::chrono::steady_clock::now();
+        cancel = true;
+    });
+    std::wstring error;
+    SFH_REQUIRE(!HttpDownloadVerifiedFile(server.Url(L"/stall.zip"), zip, body.size(), Hash(body), body.size(),
+        [&](double progress) { if (progress > 0) received = true; }, &cancel, error));
+    const auto finished = std::chrono::steady_clock::now();
+    ui.request_stop();
+    ui.join();
+    SFH_REQUIRE(cancel && error == L"操作已取消");
+    SFH_REQUIRE(finished - cancelled_at < 1s);
+    SFH_REQUIRE(ReadFile(zip) == "installed");
+    SFH_REQUIRE(std::distance(fs::directory_iterator(temp.path), fs::directory_iterator{}) == 1);
 }
 
 }  // namespace sfh::test

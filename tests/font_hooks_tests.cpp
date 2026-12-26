@@ -7,6 +7,7 @@
 #include "test_framework.h"
 
 #include <Windows.h>
+#include <psapi.h>
 
 #include <cstddef>
 #include <cstdint>
@@ -16,6 +17,7 @@
 #include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <functional>
 #include <bit>
 #include <memory>
 #include <string>
@@ -74,7 +76,10 @@ struct H5Fake {
     uint32_t original_split_at{}, retried_split_at{};
     int alignment{};
     RenderTransform rendered{};
-    std::array<int, 12> page_references{};
+    std::function<void(RenderTransform)> draw_label;
+    int relayouts{};
+    bool drawing_label{};
+    std::array<int, 16> page_references{};
     bool multi_page{};
 };
 
@@ -82,7 +87,7 @@ H5Fake* h5_fake{};
 
 enum : uintptr_t {
     h5_split = 32, h5_finish, h5_dealloc, h5_count, h5_at, h5_replace, h5_alignment,
-    h8_render, h5_method_limit,
+    h8_render, font_data_dealloc, p2_label_render, p2_invalidate_layout, h5_method_limit,
 };
 
 constexpr uintptr_t h5_label_class = 119, h5_array_class = 120, h5_style_class = 121;
@@ -151,6 +156,7 @@ bool block_original_run{};
 bool block_original_dealloc{};
 bool missing_super_texture_imp{};
 bool fail_page_proxy_init{};
+bool missing_marker_class{};
 const char* utf8_value{"Baskerville"};
 sfh::ObjcId object_argument{};
 sfh::ObjcId font_data_result{};
@@ -183,7 +189,6 @@ sfh::ObjcId original_program(sfh::ObjcId self, sfh::Selector, const char*, const
     return self;
 }
 std::array<sfh::Imp, 21> proxy_methods{};
-std::array<sfh::Imp, 21> font_data_methods{};
 std::vector<uintptr_t> method_set_order;
 std::vector<uint32_t> observed_codepoints;
 std::vector<sfh::Glyph> observed_glyphs;
@@ -253,7 +258,9 @@ sfh::ObjcClass object_class(const char* name) {
     if (std::strcmp(name, "UIFont") == 0) return pointer_at<sfh::ObjcClass>(112);
     if (std::strcmp(name, "AP_Font_Run") == 0) return pointer_at<sfh::ObjcClass>(113);
     if (std::strcmp(name, "AP_GLProgram") == 0) return pointer_at<sfh::ObjcClass>(114);
-    if (std::strcmp(name, "MapMarkerView") == 0) return pointer_at<sfh::ObjcClass>(115);
+    if (!missing_marker_class && std::strcmp(name, "MapMarkerView") == 0) {
+        return pointer_at<sfh::ObjcClass>(115);
+    }
     if (dynamic_texture_class && std::strcmp(name, "AP_GLTexture") == 0) {
         return pointer_at<sfh::ObjcClass>(117);
     }
@@ -281,6 +288,8 @@ sfh::ObjcMethod object_method(sfh::ObjcClass cls, sfh::Selector selector) {
         cls != pointer_at<sfh::ObjcClass>(112)) {
         return nullptr;
     }
+    if (cls == pointer_at<sfh::ObjcClass>(111) && selector == object_selector("dealloc") &&
+        hook_methods[font_data_dealloc]) return pointer_at<sfh::ObjcMethod>(font_data_dealloc);
     return pointer_at<sfh::ObjcMethod>(reinterpret_cast<uintptr_t>(selector));
 }
 
@@ -312,7 +321,8 @@ const char* object_encoding(sfh::ObjcMethod method) {
     case 7: return bad_release_encoding ? "v12@0:4I8" : "Vv8@0:4";
     case 8: return "r*8@0:4";
     case 9: return "@20@0:4^S8I12f16";
-    case 10: return "v8@0:4";
+    case 10:
+    case font_data_dealloc: return "v8@0:4";
     case 11: return "r^{Header=[8c]ssssssssf[2s]}8@0:4";
     case 12: return bad_texture_encoding ? "v8@0:4" : "@8@0:4";
     case 13: return "r^{Glyph=IsssssSS}12@0:4C8";
@@ -640,8 +650,8 @@ sfh::Imp object_lookup(sfh::ObjcId receiver, sfh::Selector selector) {
     case 9: return hook_methods[9] ? hook_methods[9] : as_imp(&original_run);
     case 10:
         if (object_get_class(receiver) == pointer_at<sfh::ObjcClass>(111) &&
-            font_data_methods[10]) {
-            return font_data_methods[10];
+            hook_methods[font_data_dealloc]) {
+            return hook_methods[font_data_dealloc];
         }
         return hook_methods[10] ? hook_methods[10] : as_imp(&original_dealloc);
     case 13: return proxy_methods[13];
@@ -658,10 +668,11 @@ sfh::Imp object_lookup(sfh::ObjcId receiver, sfh::Selector selector) {
     }
 }
 
-sfh::Imp object_lookup_super(sfh::ObjcSuper*, sfh::Selector selector) {
+sfh::Imp object_lookup_super(sfh::ObjcSuper* super, sfh::Selector selector) {
     if (selector == object_selector("dealloc")) {
         ++super_lookup_calls;
-        return font_data_methods[10] ? font_data_methods[10] : hook_methods[10];
+        if (super->super_class == pointer_at<sfh::ObjcClass>(118)) return hook_methods[10];
+        return hook_methods[font_data_dealloc] ? hook_methods[font_data_dealloc] : hook_methods[10];
     }
     if (selector == object_selector("texture")) {
         ++super_texture_lookup_calls;
@@ -687,12 +698,12 @@ sfh::ObjcBool add_proxy_method(sfh::ObjcClass cls, sfh::Selector selector,
     added_font_data_class = cls;
     added_font_data_selector = selector;
     added_font_data_encoding = encoding ? encoding : "";
-    if (fail_font_data_add || font_data_methods[index]) return 0;
+    if (fail_font_data_add || hook_methods[font_data_dealloc]) return 0;
     if (invoke_dealloc_during_add) {
         using DeallocFn = void (*)(sfh::ObjcId, sfh::Selector);
         std::bit_cast<DeallocFn>(implementation)(pointer_at<sfh::ObjcId>(401), selector);
     }
-    font_data_methods[index] = implementation;
+    hook_methods[font_data_dealloc] = implementation;
     return 1;
 }
 
@@ -703,6 +714,9 @@ sfh::RuntimeApi object_api() {
     sfh::RuntimeApi api{};
     api.objc_getClass = &object_class;
     api.sel_registerName = &object_selector;
+    api.class_getSuperclass = [](sfh::ObjcClass cls) -> sfh::ObjcClass {
+        return cls == pointer_at<sfh::ObjcClass>(111) ? pointer_at<sfh::ObjcClass>(118) : nullptr;
+    };
     api.class_getInstanceMethod = &object_method;
     api.method_getImplementation = &object_method_implementation;
     api.method_getTypeEncoding = &object_encoding;
@@ -805,6 +819,10 @@ sfh::RuntimeApi h5_object_api() {
     api.sel_registerName = [](const char* name) {
         if (hook_methods[h8_render] && std::strcmp(name, "renderWithBoundsToGL:color:") == 0)
             return pointer_at<sfh::Selector>(h8_render);
+        if (hook_methods[p2_label_render] && std::strcmp(name, "renderWithBoundsToGL:alpha:") == 0)
+            return pointer_at<sfh::Selector>(p2_label_render);
+        if (hook_methods[p2_invalidate_layout] && std::strcmp(name, "setNeedsTextLayout") == 0)
+            return pointer_at<sfh::Selector>(p2_invalidate_layout);
         if (std::strcmp(name, "splitAtWidth:leaving:") == 0) return pointer_at<sfh::Selector>(h5_split);
         if (std::strcmp(name, "finishCurrentLine") == 0) return pointer_at<sfh::Selector>(h5_finish);
         if (std::strcmp(name, "count") == 0) return pointer_at<sfh::Selector>(h5_count);
@@ -821,7 +839,6 @@ sfh::RuntimeApi h5_object_api() {
         if (object == h5_id(&h5_fake->alignment)) return pointer_at<sfh::ObjcClass>(h5_style_class);
         return object_get_class(object);
     };
-    api.class_getSuperclass = [](sfh::ObjcClass) -> sfh::ObjcClass { return nullptr; };
     api.class_getInstanceMethod = [](sfh::ObjcClass cls, sfh::Selector selector) {
         const auto method = reinterpret_cast<uintptr_t>(selector);
         const auto result = pointer_at<sfh::ObjcMethod>(method);
@@ -831,6 +848,8 @@ sfh::RuntimeApi h5_object_api() {
         switch (method) {
         case h8_render:
         case h5_split: return cls == pointer_at<sfh::ObjcClass>(113) ? result : nullptr;
+        case p2_label_render:
+        case p2_invalidate_layout:
         case h5_finish: return cls == pointer_at<sfh::ObjcClass>(h5_label_class) ? result : nullptr;
         case h5_count:
         case h5_at:
@@ -841,9 +860,11 @@ sfh::RuntimeApi h5_object_api() {
     };
     api.method_getTypeEncoding = [](sfh::ObjcMethod method) -> const char* {
         switch (reinterpret_cast<uintptr_t>(method)) {
+        case p2_label_render: return "v36@0:4{CGAffineTransform=ffffff}8f32";
         case h8_render: return "v48@0:4{CGAffineTransform=ffffff}8(_GLKVector4={?=ffff}{?=ffff}{?=ffff}[4f])32";
         case h5_split: return h5_fake->bad_method ? "@16@0:4i8^@12" : "@16@0:4f8^@12";
         case h5_dealloc:
+        case p2_invalidate_layout:
         case h5_finish: return "v8@0:4";
         case h5_count: return "I8@0:4";
         case h5_at: return "@12@0:4I8";
@@ -893,6 +914,7 @@ sfh::RuntimeApi h5_object_api() {
         switch (reinterpret_cast<uintptr_t>(selector)) {
         case h5_split: return hook_methods[h5_split];
         case h5_finish: return hook_methods[h5_finish];
+        case p2_invalidate_layout: return hook_methods[p2_invalidate_layout];
         case h5_count: return as_imp(&h5_line_run_count);
         case h5_at: return as_imp(&h5_line_run_at);
         case h5_replace: return as_imp(&h5_replace_line_run);
@@ -950,7 +972,6 @@ std::unique_ptr<sfh::DynamicFontAtlas> make_dynamic_atlas(const sfh::MasterFont&
 void reset_hook_fake() {
     hook_methods.fill(nullptr);
     proxy_methods.fill(nullptr);
-    font_data_methods.fill(nullptr);
     hook_methods[4] = as_imp(&return_font_data);
     hook_methods[9] = as_imp(&original_run);
     hook_methods[10] = as_imp(&original_dealloc);
@@ -1001,6 +1022,7 @@ void reset_hook_fake() {
     block_original_dealloc = false;
     missing_super_texture_imp = false;
     fail_page_proxy_init = false;
+    missing_marker_class = false;
     utf8_value = "Baskerville";
     object_argument = nullptr;
     font_data_result = nullptr;
@@ -1212,6 +1234,54 @@ SFH_TEST(font_hook_scales_only_marker_font_creation_without_compounding) {
     hooks.retire_after_rollback();
 }
 
+SFH_TEST(font_hook_scales_western_run_with_original_uifont) {
+    reset_hook_fake();
+    missing_marker_class = true;
+    hook_methods[23] = as_imp(+[](sfh::ObjcId self, sfh::Selector command, sfh::ObjcId name, float size) {
+        SFH_REQUIRE(self == pointer_at<sfh::ObjcId>(112) && command == object_selector("fontWithName:size:"));
+        SFH_REQUIRE(name == pointer_at<sfh::ObjcId>(301));
+        marker_factory_size = size;
+        return pointer_at<sfh::ObjcId>(406);
+    });
+    hook_methods[9] = as_imp(+[](sfh::ObjcId self, sfh::Selector, const uint16_t* chars, uint32_t length, float kern) {
+        const std::u16string_view expected = u"goat’s";
+        SFH_REQUIRE(length == expected.size() && kern == 1.5f);
+        for (size_t i = 0; i < length; ++i) SFH_REQUIRE(chars[i] == expected[i]);
+        ++original_run_calls;
+        return self;
+    });
+    const auto config = sfh::load_config(make_hook_config_root("1.15"));
+    SFH_REQUIRE(config.config);
+    auto api = object_api();
+    sfh::RuntimeBridge bridge(api);
+    sfh::ProxyRegistry proxies(api);
+    sfh::HookGate gate;
+    sfh::LocaleState locale({});
+    sfh::FontHookState hooks(api, *config.config, proxies, pointer_at<sfh::ObjcClass>(103), nullptr, &locale);
+    SFH_REQUIRE(hooks.prepare(bridge, gate));
+    sfh::HookTransaction transaction(api);
+    SFH_REQUIRE(hooks.stage(transaction));
+    gate.enable();
+
+    const auto font = pointer_at<sfh::ObjcId>(402);
+    const auto scaled = pointer_at<sfh::ObjcId>(406);
+    const uint16_t text[]{u'g', u'o', u'a', u't', 0x2019, u's'};
+    const auto run = [&] {
+        return sfh::font_run_hook(font, object_selector("runForChars:size:kerning:"), text, std::size(text), 1.5f);
+    };
+    SFH_REQUIRE(run() == scaled);
+    SFH_REQUIRE(std::abs(marker_factory_size - point_size_value * 1.15f) < 1e-5f);
+    marker_factory_size = 0.f;
+    SFH_REQUIRE(run() == scaled && marker_factory_size == 0.f);
+    locale.set_mode(sfh::LocaleMode::en);
+    SFH_REQUIRE(run() == font && marker_factory_size == 0.f && original_run_calls == 3);
+
+    gate.disable();
+    SFH_REQUIRE(transaction.rollback() && gate.wait_idle(1000));
+    hooks.retire_after_rollback();
+    SFH_REQUIRE(hooks.release_cached_proxies_after_idle());
+}
+
 SFH_TEST(font_hooks_markup_italic_applies_configured_body_style_only_in_chinese) {
     std::array<char, 16> mode{};
     const auto mode_length = GetEnvironmentVariableA("SFH_MARKUP_ITALIC_CHILD", mode.data(),
@@ -1324,7 +1394,7 @@ SFH_TEST(font_hook_targets_uifont_ap_category_owner) {
     SFH_REQUIRE(added_font_data_class == pointer_at<sfh::ObjcClass>(111));
     SFH_REQUIRE(added_font_data_selector == object_selector("dealloc"));
     SFH_REQUIRE(added_font_data_encoding == "v8@0:4");
-    SFH_REQUIRE(font_data_methods[10] == as_imp(&sfh::font_data_dealloc_hook));
+    SFH_REQUIRE(hook_methods[font_data_dealloc] == as_imp(&sfh::font_data_dealloc_hook));
     SFH_REQUIRE(method_set_order == std::vector<uintptr_t>({4, 9}));
     SFH_REQUIRE(class_lookup_names == std::vector<std::string>({
         "AP_Font_Data", "UIFont", "AP_Font_Run", "NSString", "NSString", "NSData",
@@ -1417,7 +1487,7 @@ SFH_TEST(font_hook_proxy_lookup_mismatch_delegates_once) {
     SFH_REQUIRE(added_font_data_class == pointer_at<sfh::ObjcClass>(111));
     SFH_REQUIRE(added_font_data_selector == object_selector("dealloc"));
     SFH_REQUIRE(added_font_data_encoding == "v8@0:4");
-    SFH_REQUIRE(font_data_methods[10] == as_imp(&sfh::font_data_dealloc_hook));
+    SFH_REQUIRE(hook_methods[font_data_dealloc] == as_imp(&sfh::font_data_dealloc_hook));
     SFH_REQUIRE(method_set_order == std::vector<uintptr_t>({21, 4, 9}));
     SFH_REQUIRE(original_dealloc_calls == 1);
 
@@ -1570,9 +1640,9 @@ SFH_TEST(font_hook_proxy_lookup_mismatch_delegates_once) {
     SFH_REQUIRE(CloseHandle(blocked_run_release) != FALSE);
     SFH_REQUIRE(CloseHandle(blocked_run_entered) != FALSE);
     SFH_REQUIRE(method_set_order.size() >= 6u);
-    const auto rollback_begin = method_set_order.end() - 3;
+    const auto rollback_begin = method_set_order.end() - 4;
     SFH_REQUIRE(std::vector<uintptr_t>(rollback_begin, method_set_order.end())
-        == std::vector<uintptr_t>({9, 4, 21}));
+        == std::vector<uintptr_t>({9, 4, 21, font_data_dealloc}));
     const auto dealloc_calls_after_rollback = original_dealloc_calls;
     sfh::font_data_dealloc_hook(font_data, object_selector("dealloc"));
     SFH_REQUIRE(original_dealloc_calls == dealloc_calls_after_rollback + 1);
@@ -1620,7 +1690,7 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
         SFH_REQUIRE(added_font_data_selector == object_selector("dealloc"));
         SFH_REQUIRE(added_font_data_encoding == "v8@0:4");
         SFH_REQUIRE(method_set_order.empty());
-        SFH_REQUIRE(font_data_methods[10] == nullptr);
+        SFH_REQUIRE(hook_methods[font_data_dealloc] == nullptr);
         transaction.rollback();
         SFH_REQUIRE(gate.wait_idle(1000));
         hooks.retire_after_rollback();
@@ -1634,7 +1704,7 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
         SFH_REQUIRE(retry_hooks.prepare(bridge, retry_gate));
         sfh::HookTransaction retry_transaction(api);
         SFH_REQUIRE(retry_hooks.stage(retry_transaction));
-        SFH_REQUIRE(font_data_methods[10] == as_imp(&sfh::font_data_dealloc_hook));
+        SFH_REQUIRE(hook_methods[font_data_dealloc] == as_imp(&sfh::font_data_dealloc_hook));
         retry_transaction.rollback();
         SFH_REQUIRE(retry_gate.wait_idle(1000));
         retry_hooks.retire_after_rollback();
@@ -1659,7 +1729,7 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
         sfh::HookTransaction transaction(api);
         SFH_REQUIRE(!hooks.stage(transaction));
         SFH_REQUIRE(font_data_add_calls == 1);
-        SFH_REQUIRE(font_data_methods[10] == as_imp(&sfh::font_data_dealloc_hook));
+        SFH_REQUIRE(hook_methods[font_data_dealloc] == as_imp(&sfh::font_data_dealloc_hook));
         const auto expected_stage_order = is_init_failure_child()
             ? std::vector<uintptr_t>({4, 4})
             : std::vector<uintptr_t>({4, 9, 9});
@@ -1668,15 +1738,15 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
         SFH_REQUIRE(gate.wait_idle(1000));
         hooks.retire_after_rollback();
         const auto expected_rollback_order = is_init_failure_child()
-            ? std::vector<uintptr_t>({4, 4})
-            : std::vector<uintptr_t>({4, 9, 9, 4});
+            ? std::vector<uintptr_t>({4, 4, font_data_dealloc})
+            : std::vector<uintptr_t>({4, 9, 9, 4, font_data_dealloc});
         SFH_REQUIRE(method_set_order == expected_rollback_order);
         SFH_REQUIRE(hook_methods[4] == as_imp(&return_font_data));
         SFH_REQUIRE(hook_methods[9] == as_imp(&original_run));
         SFH_REQUIRE(hook_methods[10] == as_imp(&original_dealloc));
         const auto dealloc_calls_before = original_dealloc_calls;
-        std::bit_cast<void (*)(sfh::ObjcId, sfh::Selector)>(font_data_methods[10])(
-            pointer_at<sfh::ObjcId>(401), object_selector("dealloc"));
+        SFH_REQUIRE(hook_methods[font_data_dealloc] == as_imp(&original_dealloc));
+        sfh::font_data_dealloc_hook(pointer_at<sfh::ObjcId>(401), object_selector("dealloc"));
         SFH_REQUIRE(original_dealloc_calls == dealloc_calls_before + 1);
         return;
     }
@@ -1685,12 +1755,13 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
     const bool enlarged = GetEnvironmentVariableW(L"SFH_PLAYER_SCALE_CHILD", nullptr, 0) != 0;
     const bool distance = GetEnvironmentVariableW(L"SFH_DISTANCE_CHILD", nullptr, 0) != 0;
     dynamic_texture_class = true;
-    const auto root = make_hook_config_root(enlarged ? "1.25" : "1.0");
+    missing_marker_class = enlarged;
+    const auto root = make_hook_config_root(enlarged ? "1.25\nmap_label_scale=1.5" : "1.0");
     const auto config = sfh::load_config(root);
     SFH_REQUIRE(config.status == sfh::ConfigLoadStatus::loaded);
     SFH_REQUIRE(config.config.has_value());
     const auto master = make_master(
-        {uint32_t(u'?'), uint32_t(u'A'), 0x4E39u, uint32_t(u'B')});
+        {u'?', u'A', 0x4E39u, u'B', u'1', u'2', 0x20000u});
     auto api = object_api();
     sfh::RuntimeBridge bridge(api);
     sfh::ProxyRegistry proxies(api);
@@ -1744,8 +1815,10 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
     const uint16_t western[] = {0x2018, 0x2019, 0x201C, 0x201D, 0x2014, 0x2026, 0x00A0};
     const auto run_selector = object_selector("runForChars:size:kerning:");
     const auto original_result = pointer_at<sfh::ObjcId>(500);
-    SFH_REQUIRE(sfh::font_run_hook(font, run_selector, western,
-                                   static_cast<uint32_t>(std::size(western)), 1.5f) == original_result);
+    if (!enlarged) {
+        SFH_REQUIRE(sfh::font_run_hook(font, run_selector, western,
+                                       static_cast<uint32_t>(std::size(western)), 1.5f) == original_result);
+    }
     SFH_REQUIRE(route_logger.flush());
     {
         std::ifstream western_log(route_log_path, std::ios::binary);
@@ -1764,7 +1837,7 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
     utf8_value = "Baskerville";
     SFH_REQUIRE(sfh::font_data_init_hook(font_data, object_selector("initWithName:data:"),
                                          name, data) == font_data);
-    SFH_REQUIRE(original_run_calls == 6);
+    SFH_REQUIRE(original_run_calls == (enlarged ? 5 : 6));
     route_logger.close();
     std::ifstream route_log_input(route_log_path, std::ios::binary);
     const std::string route_log{std::istreambuf_iterator<char>{route_log_input},
@@ -1823,6 +1896,7 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
                                          name, data) == font_data);
 
     sfh::font_data_dealloc_hook(font_data, object_selector("dealloc"));
+    super_lookup_calls = 0;
     original_dealloc_calls = 0;
     SFH_REQUIRE(!hooks.identities().find(font_data));
     SFH_REQUIRE(sfh::font_run_hook(font, object_selector("runForChars:size:kerning:"),
@@ -1872,16 +1946,26 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
     SFH_REQUIRE(super_lookup_calls == 0);
     SFH_REQUIRE(original_dealloc_calls == 0);
 
-    const uint16_t ascii[] = {uint16_t(u'A'), 0};
-    SFH_REQUIRE(sfh::font_run_hook(font, object_selector("runForChars:size:kerning:"),
-                                   ascii, 1, 0.0f) == pointer_at<sfh::ObjcId>(500));
-    SFH_REQUIRE(original_run_calls == 4);
+    const uint16_t latin_name[] = {u'A', u'B'};
+    const uint16_t digits[] = {u'1', u'2'};
+    for (const auto* text : {latin_name, digits}) {
+        observed_codepoints.clear();
+        SFH_REQUIRE(sfh::font_run_hook(font, run_selector, text, 2, 0.0f) ==
+                    (enlarged ? run : original_result));
+        if (enlarged) {
+            SFH_REQUIRE(size_argument == 29.375f);
+            SFH_REQUIRE(observed_codepoints == std::vector<uint32_t>(text, text + 2));
+            SFH_REQUIRE(objects.release(run));
+        }
+    }
+    const auto expected_delegate_calls = enlarged ? 3 : 5;
+    SFH_REQUIRE(original_run_calls == expected_delegate_calls);
     SFH_REQUIRE(hooks.mapping_enabled("Baskerville"));
 
     super_texture_value = nullptr;
     SFH_REQUIRE(sfh::font_run_hook(font, object_selector("runForChars:size:kerning:"),
                                    mixed, 3, 1.5f) == run);
-    SFH_REQUIRE(original_run_calls == 4);
+    SFH_REQUIRE(original_run_calls == expected_delegate_calls);
     SFH_REQUIRE(hooks.mapping_enabled("Baskerville"));
     SFH_REQUIRE(super_texture_lookup_calls == 0);
     SFH_REQUIRE(texture_getter_calls == 0);
@@ -1891,6 +1975,13 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
     SFH_REQUIRE(proxy_retain_count == 1);
     SFH_REQUIRE(run_retain_count == 0);
     SFH_REQUIRE(texture_retain_count == 0);
+
+    const uint16_t supplementary_han[] = {u'A', 0xD840, 0xDC00};
+    observed_codepoints.clear();
+    SFH_REQUIRE(sfh::font_run_hook(font, run_selector, supplementary_han, 3, 0.0f) == run);
+    SFH_REQUIRE(observed_codepoints == std::vector<uint32_t>({u'A', 0x200Bu, 0x20000u}));
+    SFH_REQUIRE(original_run_calls == expected_delegate_calls);
+    SFH_REQUIRE(objects.release(run));
 
     gate.disable();
     transaction.rollback();
@@ -1910,8 +2001,8 @@ SFH_TEST(font_hook_success_child_routes_external_run_and_cleans_proxy_chain) {
     SFH_REQUIRE(!proxies.find(proxy));
     SFH_REQUIRE(!hooks.identities().find(proxy).has_value());
     const auto dealloc_calls_after_rollback = original_dealloc_calls;
-    std::bit_cast<void (*)(sfh::ObjcId, sfh::Selector)>(font_data_methods[10])(
-        font_data, object_selector("dealloc"));
+    SFH_REQUIRE(hook_methods[font_data_dealloc] == as_imp(&original_dealloc));
+    sfh::font_data_dealloc_hook(font_data, object_selector("dealloc"));
     SFH_REQUIRE(original_dealloc_calls == dealloc_calls_after_rollback + 1);
 }
 
@@ -2193,7 +2284,14 @@ void check_h5_line_callbacks(const sfh::RuntimeApi& api, H5Fake& fake, sfh::Objc
     const auto split_elapsed = std::chrono::steady_clock::now() - split_start;
     SFH_REQUIRE(fake.split_widths.size() == 2 && fake.split_widths[0] == width);
     SFH_REQUIRE(fake.split_widths[1] >= candidate_width && fake.split_widths[1] > width);
-    SFH_REQUIRE(head == h5_id(&fake.rebuilt) && tail == h5_id(&fake.split_runs[3]));
+    SFH_REQUIRE(head == h5_id(&fake.split_runs[2]) && tail == h5_id(&fake.split_runs[3]));
+    SFH_REQUIRE(fake.rebuilt.references == 0);
+    fake.line_runs = {head};
+    fake.label = {pointer_at<sfh::ObjcClass>(h5_label_class), h5_id(&fake.line_runs),
+                  width, {candidate_width, 11.0f}, h5_id(&fake.alignment), 2};
+    fake.alignment = 1;
+    finish(h5_id(&fake.label), finish_selector);
+    SFH_REQUIRE(fake.replacements == 1 && fake.line_runs.front() == h5_id(&fake.rebuilt));
     SFH_REQUIRE(fake.rebuilt.start == 0 && fake.rebuilt.end == 5);
     SFH_REQUIRE(fake.split_runs[3].start == 6 && fake.split_runs[3].end == 7);
     SFH_REQUIRE(fake.rebuilt.origin.x == 7.0f && fake.rebuilt.origin.y == 11.0f);
@@ -2207,7 +2305,11 @@ void check_h5_line_callbacks(const sfh::RuntimeApi& api, H5Fake& fake, sfh::Objc
         std::printf("H5 split/retry/rebake: 1 call in %.3f us\n",
                     std::chrono::duration<double, std::micro>(split_elapsed).count());
     }
-    SFH_REQUIRE(objects.release(head));
+    fake.line_runs.clear();
+    SFH_REQUIRE(objects.release(h5_id(&fake.rebuilt)));
+    SFH_REQUIRE(objects.release(h5_id(&fake.rebuilt)));
+    fake.alignment = 0;
+    fake.finishes = fake.replacements = 0;
     release_split_runs();
 
     const auto deallocations = fake.deallocations;
@@ -2387,6 +2489,119 @@ SFH_TEST(font_hook_h5_runs_in_isolated_runtime) {
     SFH_REQUIRE(run_hook_child_process(L"SFH_H5_RUNTIME_CHILD", L"font_hook_h5_runtime_child", L"bad_ivar", 0) == 0);
 }
 
+SFH_TEST(font_hook_render_refresh_switches_language_and_preserves_mixed_runs) {
+    if (GetEnvironmentVariableW(L"SFH_FONT_LOCALE_CHILD", nullptr, 0) == 0) {
+        SFH_REQUIRE(run_hook_child_process(L"SFH_FONT_LOCALE_CHILD",
+            L"font_hook_render_refresh_switches_language_and_preserves_mixed_runs", L"1", 0) == 0);
+        return;
+    }
+    reset_hook_fake();
+    H5Fake fake;
+    h5_fake = &fake;
+    hook_methods[h5_split] = as_imp(&h5_original_split);
+    hook_methods[h5_dealloc] = as_imp(&h5_original_dealloc);
+    hook_methods[h8_render] = as_imp(+[](sfh::ObjcId, sfh::Selector, RenderTransform bounds, RenderColor) {
+        h5_fake->rendered = bounds;
+    });
+    dynamic_texture_class = true;
+    const auto config = sfh::load_config(make_hook_config_root("1.25"));
+    SFH_REQUIRE(config.config);
+    const auto western = make_master({u'?', u' ', u'A'});
+    auto api = h5_object_api();
+    sfh::RuntimeBridge bridge(api);
+    sfh::ProxyRegistry proxies(api);
+    sfh::HookGate gate;
+    sfh::LocaleState locale({});
+    using Render = void (*)(sfh::ObjcId, sfh::Selector, RenderTransform, RenderColor);
+    std::array<int, 4> calls{};
+    std::size_t call_count{};
+    struct Listener {
+        int number;
+        std::array<int, 4>& calls;
+        std::size_t& count;
+        sfh::LocaleState& locale;
+        sfh::ObjcId run;
+        sfh::Selector selector;
+    };
+    const auto run = h5_id(&fake.run);
+    const auto render_selector = bridge.selector("renderWithBoundsToGL:color:");
+    Listener first{1, calls, call_count, locale, run, render_selector};
+    Listener second{2, calls, call_count, locale, run, render_selector};
+    const auto record = +[](void* context, sfh::LocaleMode mode) noexcept {
+        const auto& listener = *static_cast<const Listener*>(context);
+        SFH_REQUIRE(listener.count < listener.calls.size());
+        listener.calls[listener.count++] = mode == sfh::LocaleMode::en ? listener.number : -listener.number;
+        if (listener.number == 1 && mode == sfh::LocaleMode::en) {
+            listener.locale.set_mode(sfh::LocaleMode::zh);
+            std::bit_cast<Render>(hook_methods[h8_render])(listener.run, listener.selector, {}, {});
+        }
+    };
+    SFH_REQUIRE(locale.register_refresh_listener(&first, record));
+    sfh::FontHookState hooks(api, *config.config, proxies, sfh::register_proxy_class(bridge, proxies), nullptr, &locale);
+    SFH_REQUIRE(hooks.bind_dynamic_atlas("Baskerville", western, make_dynamic_atlas(*western)));
+    SFH_REQUIRE(hooks.prepare(bridge, gate));
+    SFH_REQUIRE(locale.register_refresh_listener(&second, record));
+    sfh::HookTransaction transaction(api);
+    SFH_REQUIRE(hooks.stage(transaction));
+    gate.enable();
+
+    const auto font = pointer_at<sfh::ObjcId>(402);
+    const auto font_data = pointer_at<sfh::ObjcId>(401);
+    SFH_REQUIRE(sfh::font_data_init_hook(font_data, object_selector("initWithName:data:"),
+        pointer_at<sfh::ObjcId>(301), pointer_at<sfh::ObjcId>(302)) == font_data);
+    const auto run_selector = object_selector("runForChars:size:kerning:");
+    const auto render = std::bit_cast<Render>(hook_methods[h8_render]);
+    const uint16_t latin[]{u'A'};
+    const uint16_t mixed[]{u'A', 0x4E39};
+    const auto require_dynamic = [&](std::span<const uint16_t> input, const std::vector<uint32_t>& visible) {
+        SFH_REQUIRE(sfh::font_run_hook(font, run_selector, input.data(), static_cast<uint32_t>(input.size()), 0.f) == run);
+        SFH_REQUIRE(size_argument == point_size_value * 1.25f);
+        SFH_REQUIRE(observed_visible_codepoints() == visible);
+    };
+    const sfh::ObjcObjects objects(api);
+    const auto generation = locale.generation();
+    locale.set_mode(sfh::LocaleMode::zh);
+    SFH_REQUIRE(locale.generation() == generation);
+    require_dynamic(latin, {u'A'});
+    SFH_REQUIRE(objects.release(run));
+    require_dynamic(mixed, {u'A', 0x4E39});
+    render(run, render_selector, {}, {});
+    SFH_REQUIRE(call_count == 0);
+    SFH_REQUIRE(objects.release(run));
+
+    locale.set_mode(sfh::LocaleMode::en);
+    locale.set_mode(sfh::LocaleMode::en);
+    SFH_REQUIRE(locale.generation() == generation + 1);
+    SFH_REQUIRE(sfh::font_run_hook(font, run_selector, latin, 1, 0.f) == pointer_at<sfh::ObjcId>(500));
+    SFH_REQUIRE(original_run_calls == 1);
+    require_dynamic(mixed, {u'A', 0x4E39});
+    SFH_REQUIRE(call_count == 0);
+    render(run, render_selector, {.002f, 0, 0, -.002f, 0, .0048f}, {});
+    SFH_REQUIRE(call_count == 2 && calls[0] == 1 && calls[1] == 2);
+    SFH_REQUIRE(fake.rendered.ty == .0048f);
+    SFH_REQUIRE(objects.release(run));
+
+    locale.set_mode(sfh::LocaleMode::zh);
+    SFH_REQUIRE(locale.generation() == generation + 2);
+    require_dynamic(mixed, {u'A', 0x4E39});
+    render(run, render_selector, {}, {});
+    SFH_REQUIRE((calls == std::array{1, 2, -1, -2}));
+    render(run, render_selector, {}, {});
+    SFH_REQUIRE(call_count == 4);
+    SFH_REQUIRE(objects.release(run));
+    require_dynamic(latin, {u'A'});
+    SFH_REQUIRE(original_run_calls == 1);
+    SFH_REQUIRE(objects.release(run));
+
+    gate.disable();
+    SFH_REQUIRE(transaction.rollback() && gate.wait_idle(1000));
+    hooks.retire_after_rollback();
+    locale.unregister_refresh_listener(&first);
+    locale.unregister_refresh_listener(&second);
+    SFH_REQUIRE(hooks.release_cached_proxies_after_idle());
+    h5_fake = nullptr;
+}
+
 SFH_TEST(font_hook_h8_routes_and_emphasis) {
     char mode[16]{};
     if (!GetEnvironmentVariableA("SFH_H8_RUNTIME_CHILD", mode, sizeof(mode))) {
@@ -2404,6 +2619,16 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     hook_methods[h8_render] = as_imp(+[](sfh::ObjcId, sfh::Selector, RenderTransform bounds, RenderColor color) {
         h5_fake->rendered = bounds;
         SFH_REQUIRE(color.rgba[3] == .75f);
+    });
+    hook_methods[p2_label_render] = as_imp(+[](sfh::ObjcId, sfh::Selector, RenderTransform bounds, float alpha) {
+        SFH_REQUIRE(alpha == .75f);
+        const bool was_drawing = std::exchange(h5_fake->drawing_label, true);
+        h5_fake->draw_label(bounds);
+        h5_fake->drawing_label = was_drawing;
+    });
+    hook_methods[p2_invalidate_layout] = as_imp(+[](sfh::ObjcId, sfh::Selector) {
+        SFH_REQUIRE(!h5_fake->drawing_label);
+        ++h5_fake->relayouts;
     });
     hook_methods[22] = as_imp(&original_marker_style);
     hook_methods[23] = as_imp(&original_marker_factory);
@@ -2466,7 +2691,7 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     const auto current = gl_entry<BOOL(WINAPI*)(HDC, HGLRC)>(gl, "wglMakeCurrent");
     const auto destroy = gl_entry<BOOL(WINAPI*)(HGLRC)>(gl, "wglDeleteContext");
     const auto viewport = gl_entry<void(WINAPI*)(int, int, int, int)>(gl, "glViewport");
-    const auto window = CreateWindowExW(0, L"STATIC", L"", WS_POPUP, 0, 0, 1, 1,
+    const auto window = CreateWindowExW(0, L"STATIC", L"", WS_POPUP, 0, 0, 1280, 1080,
                                         nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
     SFH_REQUIRE(window);
     const auto dc = GetDC(window);
@@ -2480,68 +2705,145 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     SFH_REQUIRE(pixel_format && SetPixelFormat(dc, pixel_format, &format));
     const auto context = create(dc);
     SFH_REQUIRE(context && current(dc, context));
-    viewport(0, 0, 1280, 1000);
-    SFH_REQUIRE(sfh::DynamicFontAtlas::viewport_height() == 1000);
+    int height = 1080;
+    viewport(0, 0, 1280, height);
+    SFH_REQUIRE(sfh::DynamicFontAtlas::viewport_height() == height);
     using Render = void (*)(sfh::ObjcId, sfh::Selector, RenderTransform, RenderColor);
     const auto render = std::bit_cast<Render>(hook_methods[h8_render]);
-    const auto draw = [&](sfh::ObjcId run, float scale, float rotation) {
-        render(run, bridge.selector("renderWithBoundsToGL:color:"),
-               {.002f, rotation, 0, -.002f * scale, 0, .0048f}, {{0, 0, 0, .75f}});
-        return fake.rendered.ty;
+    const auto render_selector = bridge.selector("renderWithBoundsToGL:color:");
+    const auto render_run = [&](sfh::ObjcId run, RenderTransform bounds) {
+        render(run, render_selector, bounds, {{0, 0, 0, .75f}});
     };
-    const auto first = make_run(font, 2);
-    SFH_REQUIRE(draw(first, 1, 0) == .0048f);
-    SFH_REQUIRE(objects.release(first));
-    const auto pinned = make_run(font, 2);
-    const auto first_pixel = run_proxy;
-    SFH_REQUIRE(observed_glyphs.back().texture_x / 2048 == 1);
-    SFH_REQUIRE(observed_glyphs.back().x_advance == normal + (options.italic ? 167 : 0));
-    SFH_REQUIRE(std::abs(draw(pinned, 1, 0) - .004f) < 1e-6f);
-    {
-        auto* pinned_run = reinterpret_cast<H5Run*>(pinned);
-        pinned_run->origin.y = 24.7f;
-        const float snapped_ty = draw(pinned, 1, 0);
-        const float final_y_px = (snapped_ty + (-.002f) * pinned_run->origin.y + 1.f) * 500.f;
-        SFH_REQUIRE(std::abs(final_y_px - std::round(final_y_px)) < 1e-4f);
-        pinned_run->origin.y = 0.f;
-    }
-    SFH_REQUIRE(draw(pinned, 1, .1f) == .0048f);
-    SFH_REQUIRE(draw(pinned, 1.2f, 0) == .0048f);
-    const auto check_page = [&](float expected) {
-        const auto run = make_run(font, 2);
+    const auto bounds_at = [&](float scale, float rotation = 0.f) {
+        const float axis = 2.f * scale / height;
+        return RenderTransform{axis, rotation, 0, -axis, 0, .0048f};
+    };
+    using LabelRender = void (*)(sfh::ObjcId, sfh::Selector, RenderTransform, float);
+    const auto label_render = std::bit_cast<LabelRender>(hook_methods[p2_label_render]);
+    const auto label_selector = bridge.selector("renderWithBoundsToGL:alpha:");
+    const auto draw = [&](float scale, float rotation = 0.f) {
+        label_render(h5_id(&fake.label), label_selector, bounds_at(scale, rotation), .75f);
+    };
+    const auto check_pixel_em = [&](float expected) {
         SFH_REQUIRE(observed_glyphs.back().texture_x / 2048 == 1);
         const auto* header = sfh::proxy_header(run_proxy, object_selector("header"));
-        SFH_REQUIRE(header && std::abs(header->uv_scale * 1000.f - expected) < .0001f);
-        SFH_REQUIRE(objects.release(run));
+        SFH_REQUIRE(header && std::abs(header->uv_scale * header->units_per_em - expected) < .0001f);
     };
-    check_page(24.f);
-    for (const auto px : {28.f, 32.f, 40.f}) {
-        viewport(0, 0, 1280, static_cast<int>(px * 50.f));
-        draw(pinned, 1, 0);
-        check_page(px);
-    }
-    SFH_REQUIRE(proxies.find(first_pixel));
-    SFH_REQUIRE(objects.release(pinned));
-    SFH_REQUIRE(!proxies.find(first_pixel));
-    point_size_value = 21.f;
-    advance(font, 2);
+    const auto ordinary = make_run(font, 2);
     SFH_REQUIRE(observed_glyphs.back().texture_x / 2048 == 4);
+    fake.draw_label = [&](RenderTransform bounds) { render_run(ordinary, bounds); };
+    draw(1.f);
+    SFH_REQUIRE(fake.relayouts == 1);
+    SFH_REQUIRE(objects.release(ordinary));
+    point_size_value = 12.f;
+    const auto prelaid = make_run(font, 2);
+    check_pixel_em(12.f);
+    fake.draw_label = [&](RenderTransform bounds) { render_run(prelaid, bounds); };
+    draw(1.25f);
+    SFH_REQUIRE(fake.relayouts == 2 && fake.rendered.ty == .0048f);
+    draw(1.25f);
+    SFH_REQUIRE(fake.relayouts == 2);
+    SFH_REQUIRE(objects.release(prelaid));
+
+    sfh::ObjcId toolbar{};
+    fake.draw_label = [&](RenderTransform bounds) {
+        if (!toolbar) toolbar = make_run(font, 2);
+        auto* run = h5_get_run(toolbar);
+        run->origin.y = 24.7f;
+        render_run(toolbar, bounds);
+        const float final_y_px = (fake.rendered.ty + bounds.d * run->origin.y + 1.f) * height * .5f;
+        SFH_REQUIRE(std::abs(final_y_px - std::round(final_y_px)) < 1e-4f);
+    };
+    for (const int drawable : {1080, 1440}) {
+        height = drawable;
+        SFH_REQUIRE(SetWindowPos(window, nullptr, 0, 0, 1280, height, SWP_NOMOVE | SWP_NOZORDER));
+        viewport(0, 0, 1280, height);
+        draw(1.25f);
+        check_pixel_em(15.f);
+        SFH_REQUIRE(fake.relayouts == 2 && objects.release(toolbar));
+        toolbar = nullptr;
+    }
+    fake.draw_label = [&](RenderTransform bounds) {
+        const auto check_nested_run = [&](float em) {
+            const auto run = make_run(font, 2);
+            check_pixel_em(em);
+            render_run(run, bounds);
+            SFH_REQUIRE(objects.release(run));
+        };
+        if (std::abs(bounds.d) < 2.f / height) {
+            check_nested_run(10.8f);
+        } else {
+            check_nested_run(15.f);
+            draw(.9f);
+            check_nested_run(15.f);
+        }
+    };
+    draw(1.25f);
+    SFH_REQUIRE(fake.relayouts == 2);
+    const auto rotated_prelaid = make_run(font, 2);
+    check_pixel_em(12.f);
+    fake.draw_label = [&](RenderTransform bounds) { render_run(rotated_prelaid, bounds); };
+    draw(1.25f, .1f);
+    SFH_REQUIRE(fake.relayouts == 3 && fake.rendered.ty == .0048f);
+    draw(1.25f, .1f);
+    SFH_REQUIRE(fake.relayouts == 3 && objects.release(rotated_prelaid));
+    fake.draw_label = [&](RenderTransform bounds) {
+        const auto run = make_run(font, 2);
+        SFH_REQUIRE(observed_glyphs.back().texture_x / 2048 == 4);
+        render_run(run, bounds);
+        SFH_REQUIRE(fake.rendered.ty == .0048f && objects.release(run));
+    };
+    draw(1.25f, .1f);
+    SFH_REQUIRE(fake.relayouts == 3);
+
+    std::array<sfh::ObjcId, 2> nearby{};
+    for (int i = 0; i < 8; ++i) {
+        const auto index = i % 2;
+        point_size_value = index ? 17.25f : 17.f;
+        const auto run = make_run(font, 2);
+        check_pixel_em(point_size_value);
+        if (i < 2) nearby[index] = run_proxy;
+        else SFH_REQUIRE(nearby[index] == run_proxy);
+        SFH_REQUIRE(objects.release(run));
+    }
     point_size_value = 20.f;
     std::bit_cast<void (*)(sfh::ObjcId, sfh::Selector)>(hook_methods[22])(option_font, object_selector("restyleIfNeeded"));
     const auto marker = make_run(option_font, 2);
     SFH_REQUIRE(observed_glyphs.back().texture_x / 2048 == 4);
-    SFH_REQUIRE(draw(marker, .5f, 0) == .0048f);
+    render_run(marker, bounds_at(.5f));
+    SFH_REQUIRE(fake.rendered.ty == .0048f);
     SFH_REQUIRE(objects.release(marker));
-    check_page(40.f);
-    viewport(0, 0, 1280, 1000);
-    const auto resized = make_run(font, 2);
-    draw(resized, 1.01f, 0);
-    check_page(20.2f);
-    const auto fractional = run_proxy;
-    draw(resized, 1.02f, 0);
-    check_page(20.4f);
-    SFH_REQUIRE(!proxies.find(fractional));
-    SFH_REQUIRE(objects.release(resized));
+    const auto normal_run = make_run(font, 2);
+    check_pixel_em(20.f);
+    SFH_REQUIRE(observed_glyphs.back().x_advance == normal + (options.italic ? 167 : 0));
+    const auto first_pixel = run_proxy;
+
+    point_size_value = 17.f;
+    fake.draw_label = [&](RenderTransform bounds) {
+        const auto run = make_run(font, 2);
+        SFH_REQUIRE(run_proxy == nearby.front());
+        render_run(run, bounds);
+        SFH_REQUIRE(objects.release(run));
+    };
+    draw(1.004f);
+    draw(1.006f);
+    SFH_REQUIRE(fake.relayouts == 3);
+
+    fake.draw_label = [&](RenderTransform bounds) {
+        const auto run = make_run(font, 2);
+        if (point_size_value > 40.f) SFH_REQUIRE(observed_glyphs.back().texture_x / 2048 == 4);
+        else check_pixel_em(point_size_value);
+        render_run(run, bounds);
+        SFH_REQUIRE(objects.release(run));
+    };
+    for (const auto points : {21.f, 24.f, 28.f, 32.f, 36.f, 40.f, 41.f}) {
+        point_size_value = points;
+        draw(1.f);
+    }
+    SFH_REQUIRE(fake.relayouts == 3);
+    SFH_REQUIRE(proxies.find(first_pixel));
+    SFH_REQUIRE(objects.release(normal_run));
+    SFH_REQUIRE(!proxies.find(first_pixel));
     gate.disable();
     SFH_REQUIRE(gate.wait_idle(1000) && hooks.release_cached_proxies_after_idle());
     for (const auto count : fake.page_references) SFH_REQUIRE(count == 0);
@@ -2553,12 +2855,69 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     h5_fake = nullptr;
 }
 
+SFH_TEST(font_hook_nine_profiles_startup_child) {
+    wchar_t mode[8]{};
+    if (!GetEnvironmentVariableW(L"SFH_FONT_STARTUP", mode, 8)) return;
+    const bool lazy = std::wcscmp(mode, L"lazy") == 0;
+    reset_hook_fake();
+    dynamic_texture_class = true;
+    const auto root = make_hook_config_root();
+    const auto game = sfh::test::game_directory();
+    const auto config_dir = sfh::test::fixtures().parent_path().parent_path() / L"config";
+    std::filesystem::copy_file(config_dir / L"SorceryFontHook.release.ini", root / L"mods/SorceryFontHook.ini",
+                               std::filesystem::copy_options::overwrite_existing);
+    const auto config = sfh::load_config(root);
+    SFH_REQUIRE(config.config && config.config->mappings().size() == sfh::vector_font_profiles.size());
+    sfh::DynamicFontAtlasOptions options;
+    options.primary.file = config_dir / L"font-shared/京華老宋体GB.ttf";
+    options.calibration = sfh::DynamicFontCalibration{86.f, -7.466f};
+    auto api = object_api();
+    sfh::RuntimeBridge bridge(api);
+    sfh::ProxyRegistry proxies(api);
+    sfh::HookGate gate;
+    const auto start = std::chrono::steady_clock::now();
+    const auto proxy_class = sfh::register_proxy_class(bridge, proxies);
+    sfh::FontHookState hooks(api, *config.config, proxies, proxy_class, nullptr);
+    if (lazy) {
+        for (auto name : sfh::vector_font_profiles)
+            SFH_REQUIRE(hooks.bind_lazy_dynamic_atlas(name, options, game));
+    } else {
+        const auto originals = sfh::load_original_western_fonts(game);
+        SFH_REQUIRE(originals);
+        for (auto name : sfh::vector_font_profiles) {
+            const auto& original = (*originals)[sfh::vector_font_profile_index(name)];
+            auto atlas = sfh::DynamicFontAtlas::create(options, {*original.master, original.coverage});
+            SFH_REQUIRE(hooks.bind_dynamic_atlas(name, original.master, std::move(atlas)));
+        }
+    }
+    SFH_REQUIRE(hooks.prepare(bridge, gate));
+    sfh::HookTransaction transaction(api);
+    SFH_REQUIRE(hooks.stage(transaction));
+    gate.enable();
+    const auto elapsed = std::chrono::steady_clock::now() - start;
+    PROCESS_MEMORY_COUNTERS_EX memory{};
+    SFH_REQUIRE(GetProcessMemoryInfo(GetCurrentProcess(), reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&memory), sizeof(memory)));
+    std::printf("nine profiles %ls: %.3f ms, private %zu B\n", mode,
+                std::chrono::duration<double, std::milli>(elapsed).count(), memory.PrivateUsage);
+    for (auto name : sfh::vector_font_profiles) SFH_REQUIRE(hooks.mapping_enabled(name));
+    gate.disable();
+    SFH_REQUIRE(transaction.rollback() && gate.wait_idle(1000));
+    hooks.retire_after_rollback();
+    SFH_REQUIRE(hooks.release_cached_proxies_after_idle());
+}
+
+SFH_TEST(font_hook_nine_profiles_startup) {
+    for (const auto mode : {L"eager", L"lazy"})
+        SFH_REQUIRE(run_hook_child_process(L"SFH_FONT_STARTUP", L"font_hook_nine_profiles_startup_child", mode, 0) == 0);
+}
+
 SFH_TEST(font_hook_dynamic_runtime_child) {
     std::array<wchar_t, 16> mode{};
     if (!GetEnvironmentVariableW(L"SFH_DYNAMIC_HOOK_CHILD", mode.data(), static_cast<DWORD>(mode.size()))) return;
     const bool unavailable = std::wcscmp(mode.data(), L"missing") == 0;
     const bool retry_init = std::wcscmp(mode.data(), L"retry_init") == 0;
     const bool retry_construction = std::wcscmp(mode.data(), L"retry_run") == 0;
+    const bool missing_western = std::wcscmp(mode.data(), L"lazy_missing") == 0;
     const bool native_gl = std::wcscmp(mode.data(), L"wgl") == 0;
     const bool real_gl = native_gl || std::wcscmp(mode.data(), L"gl") == 0;
     reset_hook_fake();
@@ -2574,8 +2933,8 @@ SFH_TEST(font_hook_dynamic_runtime_child) {
     SFH_REQUIRE(std::filesystem::exists(options.primary.file));
     options.calibration = sfh::DynamicFontCalibration{24.0f, 0.0f};
     options.bold = true;
-    auto atlas = sfh::DynamicFontAtlas::create(options, {*western, coverage});
-    SFH_REQUIRE(atlas);
+    auto atlas = missing_western ? nullptr : sfh::DynamicFontAtlas::create(options, {*western, coverage});
+    SFH_REQUIRE(missing_western || atlas);
     const auto* original_a = western->glyph_for(u'A');
     auto* atlas_view = atlas.get();
 
@@ -2586,7 +2945,8 @@ SFH_TEST(font_hook_dynamic_runtime_child) {
     SFH_REQUIRE(proxy_class);
     sfh::HookGate gate;
     sfh::FontHookState hooks(api, *config.config, proxies, proxy_class, nullptr);
-    SFH_REQUIRE(hooks.bind_dynamic_atlas("Baskerville", western, std::move(atlas)));
+    if (missing_western) SFH_REQUIRE(hooks.bind_lazy_dynamic_atlas("Baskerville", options, root / L"absent"));
+    else SFH_REQUIRE(hooks.bind_dynamic_atlas("Baskerville", western, std::move(atlas)));
     SFH_REQUIRE(hooks.prepare(bridge, gate));
     sfh::HookTransaction transaction(api);
     SFH_REQUIRE(hooks.stage(transaction));
@@ -2601,6 +2961,17 @@ SFH_TEST(font_hook_dynamic_runtime_child) {
     const uint16_t western_only[]{u'A'};
     SFH_REQUIRE(sfh::font_run_hook(font, run_selector, western_only, 1, 0) == pointer_at<sfh::ObjcId>(500));
     SFH_REQUIRE(proxy_alloc_calls == 0);
+    if (missing_western) {
+        SFH_REQUIRE(hooks.mapping_enabled("Baskerville"));
+        const uint16_t mixed[]{u'A', 0x4E39};
+        SFH_REQUIRE(sfh::font_run_hook(font, run_selector, mixed, 2, 0) == pointer_at<sfh::ObjcId>(500));
+        SFH_REQUIRE(!hooks.mapping_enabled("Baskerville") && proxy_alloc_calls == 0);
+        gate.disable();
+        SFH_REQUIRE(transaction.rollback() && gate.wait_idle(1000));
+        hooks.retire_after_rollback();
+        SFH_REQUIRE(hooks.release_cached_proxies_after_idle());
+        return;
+    }
 
     emit_glyph_calls = true;
     if (unavailable) {
@@ -2660,6 +3031,7 @@ SFH_TEST(font_hook_dynamic_routes_without_context_and_falls_back_as_run) {
     SFH_REQUIRE(run_hook_child_process(L"SFH_DYNAMIC_HOOK_CHILD", L"font_hook_dynamic_runtime_child", L"missing") == 0);
     SFH_REQUIRE(run_hook_child_process(L"SFH_DYNAMIC_HOOK_CHILD", L"font_hook_dynamic_runtime_child", L"retry_init") == 0);
     SFH_REQUIRE(run_hook_child_process(L"SFH_DYNAMIC_HOOK_CHILD", L"font_hook_dynamic_runtime_child", L"retry_run") == 0);
+    SFH_REQUIRE(run_hook_child_process(L"SFH_DYNAMIC_HOOK_CHILD", L"font_hook_dynamic_runtime_child", L"lazy_missing") == 0);
 }
 
 SFH_TEST(font_hook_dynamic_wgl_reads_back_rgba_page) {

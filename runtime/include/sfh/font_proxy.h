@@ -3,7 +3,6 @@
 #include "sfh/typography_engine.h"
 #include "sfh/runtime_bridge.h"
 
-#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -12,7 +11,6 @@
 
 namespace sfh {
 
-class Logger;
 class DynamicFontAtlas;
 class DynamicPageTexture;
 struct ProxyRegistryState;
@@ -24,16 +22,9 @@ struct DynamicTextureMethods {
     Selector size{};
 };
 
-struct ProxyDiagnostic {
-    Logger* logger{};
-    std::string font;
-    std::uint32_t start_codepoint{};
-};
-
 struct ProxyState {
     ProxyState(std::shared_ptr<const MasterFont> master_value, const Header& header_value,
-               const Glyph& missing_value, ObjcId texture_value, Selector release_selector,
-               Imp release_imp) noexcept;
+               const Glyph& missing_value) noexcept;
     ~ProxyState() noexcept;
 
     ProxyState(const ProxyState&) = delete;
@@ -42,12 +33,7 @@ struct ProxyState {
     std::shared_ptr<const MasterFont> master;
     Header header{};
     Glyph missing_glyph{};
-    ObjcId texture{};
-    Selector texture_release_selector{};
-    Imp texture_release_imp{};
     std::unique_ptr<DynamicPageTexture> dynamic_texture;
-    std::optional<ProxyDiagnostic> diagnostic;
-    mutable std::atomic<std::uint64_t> texture_calls{};
 };
 
 class ProxyRegistry {
@@ -58,20 +44,14 @@ public:
     ProxyRegistry(const ProxyRegistry&) = delete;
     ProxyRegistry& operator=(const ProxyRegistry&) = delete;
 
-    bool attach(ObjcId proxy, std::shared_ptr<const MasterFont> master, ObjcId texture) noexcept;
     bool attach_page(ObjcId proxy, std::shared_ptr<const MasterFont> western, const Header& header,
                      const Glyph& missing, std::shared_ptr<DynamicFontAtlas> atlas, uint16_t page,
                      DynamicTextureMethods methods) noexcept;
-    bool attach_diagnostic(ObjcId proxy, std::shared_ptr<const MasterFont> master,
-                           ObjcId texture, ProxyDiagnostic diagnostic) noexcept;
     std::shared_ptr<const ProxyState> find(ObjcId proxy) const noexcept;
     void erase(ObjcId proxy) noexcept;
 
 private:
     friend ObjcClass register_proxy_class(RuntimeBridge&, ProxyRegistry&) noexcept;
-    bool attach(ObjcId proxy, std::shared_ptr<const MasterFont> master, ObjcId texture,
-                const Header& header, const Glyph& missing,
-                std::optional<ProxyDiagnostic> diagnostic) noexcept;
     RuntimeApi api_;
     std::shared_ptr<ProxyRegistryState> state_;
 };

@@ -11,6 +11,7 @@ const coreSource = fs.readFileSync(new URL('../userscript/15-core.js', import.me
 const require = createRequire(import.meta.url);
 const flow = require('../userscript/40-flow.js');
 const routes = require('../userscript/25-routes.js');
+const site = require('../userscript/45-site.js');
 const layout = require('../userscript/46-layout.js');
 const sentences = require('../userscript/30-sentences.js');
 const settingsSource = fs.readFileSync(new URL('../userscript/52-ui-settings.js', import.meta.url), 'utf8');
@@ -48,6 +49,8 @@ function panelHarness({ getRows, settings, document = new AssignmentDocument(), 
   document.body.appendChild(host);
   let listener;
   let tab;
+  let currentRow = null;
+  const routeEvents = [];
   let indexBuilds = 0;
   let completeViews = 0;
   const patches = [];
@@ -56,9 +59,15 @@ function panelHarness({ getRows, settings, document = new AssignmentDocument(), 
   const deps = {
     api: { files: getFiles, async fileStrings(id, options) { fetches.push([String(id), Boolean(options?.force)]); return getRows(id, options); } },
     site: {
-      currentFileId: location => Number(new URL(location.href).searchParams.get('file')),
+      currentFileId: location => new URL(location.href).searchParams.get('file'),
       mountPanel(options) { tab = options; return { tab: host, destroy() {} }; },
-      subscribeCurrent(callback) { listener = callback; return () => { listener = null; }; },
+      subscribeCurrent(callback) {
+        listener = callback;
+        const inspect = reason => { routeEvents.push(reason); if (currentRow) listener(currentRow, { state: 'active', reason }); };
+        return Object.assign(() => { listener = null; }, {
+          refresh: () => inspect('refresh'), notifyRouteChange: () => inspect('route-change'),
+        });
+      },
     },
     sentences: { ...sentences,
       buildFastIndex(rows) { indexBuilds += 1; return sentences.buildFastIndex(rows); },
@@ -67,12 +76,14 @@ function panelHarness({ getRows, settings, document = new AssignmentDocument(), 
       rebuildFile() { fullBuilds.push('sync'); return []; },
       async rebuildFileAsync() { fullBuilds.push('async'); return []; },
     },
+    batchImport: require('../userscript/48-batch-import.js'), writeback,
     flow, layout, popout, routes: getFiles ? routes : undefined,
   };
   const panel = ui.createUI({ document, window, host, deps, settings, deferMount: true });
   const field = name => host.querySelector(`[data-field="${name}"]`);
   const tick = () => new Promise(resolve => setImmediate(resolve));
-  return { panel, ui, host, document, window, deps, field, tick, fetches, fullBuilds, patches,
+  return { panel, ui, host, document, window, deps, field, tick, fetches, fullBuilds, patches, routeEvents,
+    setCurrent(row) { currentRow = row; },
     show() { panel.mount?.(); tab?.onShow?.(); },
     select(row, reason = 'row-click') {
       assert.equal(typeof listener, 'function', 'the visible tab subscribes to native row changes');
@@ -103,8 +114,9 @@ function writebackHarness({ enabled = true, mode = 'api', rows, api, site = {}, 
     slotBindings: [{ token: '⟦Choice:01⟧', sourceIndex: 0, targetExpression: '等候', rows: rows.slice(1) }] };
   const settings = { reverseMappingEnabled: enabled, writebackSubmitMode: mode };
   const updates = [];
-  const controller = uiWriteback.mount({ host, window: { Event, setTimeout, clearTimeout }, document,
-    deps: { core, writeback: mapper, api, site, assignmentUi: assignmentCards }, settings, currentRow: () => root,
+  const controller = uiWriteback.mount({ host, window: { Event, setTimeout, clearTimeout,
+    location: new URL('https://paratranz.cn/projects/14173/strings') }, document,
+    deps: { core, writeback: mapper, api: { projectId: 14173, ...api }, site, assignmentUi: assignmentCards }, settings, currentRow: () => root,
     resolveUpdateRow: reference => rows.find(row => core.sameRow(reference, row)),
     baselineForRow: row => row.translation,
     onSaved: update => { updates.push(update); update.row.translation = update.translation; },
@@ -252,7 +264,11 @@ test('settings persist reading and export choices without starting export', asyn
   await click('settings');
   assert.equal(field('settings').hidden, false);
   assert.equal(settings.reverseMappingEnabled, false);
-  for (const [key, initial] of [['showEnglishSentence', true], ['showChineseSentence', true], ['flowEnabled', true], ['exportUntranslatedParts', false]]) {
+  const projects = host.querySelector('[data-setting="projectIds"]');
+  projects.value = '14，35, 14';
+  projects.dispatchEvent({ type: 'change' });
+  assert.equal(settings.projectIds, '14, 35');
+  for (const [key, initial] of [['showEnglishSentence', true], ['showChineseSentence', true], ['flowEnabled', true], ['exportUntranslatedParts', false], ['exportAipe', false]]) {
     const control = host.querySelector(`[data-setting="${key}"]`);
     assert.equal(control.checked, initial);
     control.checked = !initial;
@@ -599,6 +615,62 @@ test('a stale file response cannot replace the current panel or rebuild its inde
   assert.deepEqual(harness.fullBuilds, []);
 });
 
+test('route changes and each show catch up while Vue retains editor authority and cancels a stale file response', async t => {
+  const first = { id: 1, file: 17, key: 'first', original: 'First.', translation: '第一句。' };
+  const second = { id: 2, file: '18', key: 'second', original: 'Second.', translation: '第二句。' };
+  const pending = new Map();
+  const harness = panelHarness({ settings: { flowEnabled: false }, getRows(id, { signal }) {
+    if (id === '17') return [first];
+    return new Promise(resolve => pending.set(id, { signal, resolve }));
+  } });
+  const { panel, window } = harness;
+  t.after(() => panel.destroy());
+  harness.setCurrent({ ...first, authoritative: true });
+  harness.show();
+  await harness.tick();
+  window.location.search = '?file=18';
+  panel.syncRoute();
+  assert.deepEqual(harness.fetches, [['17', false]], 'the retained native editor still identifies file 17');
+  harness.setCurrent({ ...second, authoritative: true });
+  harness.show();
+  assert.deepEqual(harness.routeEvents, ['refresh', 'route-change', 'refresh']);
+  assert.ok(pending.has('18'));
+
+  window.location.search = '?file=19';
+  harness.setCurrent({ ...second, authoritative: false });
+  panel.syncRoute();
+  assert.equal(pending.get('18').signal.aborted, true);
+  assert.ok(pending.has('19'), 'the URL outranks a list row from another file');
+  window.location.search = '';
+  harness.setCurrent({ ...first, authoritative: true });
+  harness.show();
+  assert.equal(pending.get('19').signal.aborted, true);
+  pending.get('19').resolve([]);
+  pending.get('18').resolve([second]);
+  await harness.tick();
+  assert.deepEqual(harness.fetches, [['17', false], ['18', false], ['19', false]]);
+  assert.equal(harness.indexBuilds, 1);
+  assert.equal(panel.activeSentence.row.id, 1);
+});
+
+test('empty or failed file inventory is retried on the next file', async t => {
+  let calls = 0;
+  const harness = panelHarness({ settings: { flowEnabled: false }, getRows: () => [], async getFiles() {
+    calls++;
+    if (calls === 1) throw new Error('暂不可用');
+    return calls === 2 ? [] : [{ id: 19, name: 'file.json' }];
+  } });
+  t.after(() => harness.panel.destroy());
+  harness.show();
+  await harness.tick();
+  for (const file of [18, 19, 20]) {
+    harness.window.location.search = '?file=' + file;
+    harness.panel.syncRoute();
+    await harness.tick();
+  }
+  assert.equal(calls, 3);
+});
+
 test('manual refresh reports the current outcome and replaces the index only after success', async t => {
   const row = { id: 31, fileId: 17, key: 'refresh', original: 'Refresh.', translation: '刷新。', stage: 2 };
   let reject = false;
@@ -656,6 +728,7 @@ test('a popout reuses the current sentence and closes with its owning page', asy
 test('SPA lifecycle waits for the native tab, remounts after replacement and respects the project route', async t => {
   const document = new AssignmentDocument();
   document.querySelector = selector => document.body?.querySelector(selector);
+  document.querySelectorAll = selector => document.body?.querySelectorAll(selector) || [];
   const observers = [];
   class MutationObserver {
     constructor(callback) { this.callback = callback; observers.push(this); }
@@ -667,17 +740,8 @@ test('SPA lifecycle waits for the native tab, remounts after replacement and res
   const originalPush = window.history.pushState;
   const ui = loadPanel(window);
   window.document = document;
-  const deps = { site: {
-    findTabReference: (_doc, sidebar) => sidebar?.querySelector('[role="tab"]'),
-    mountPanel({ element, reference }) {
-      const sidebar = reference.parentNode;
-      sidebar.appendChild(element);
-      const tab = document.createElement('button');
-      sidebar.appendChild(tab);
-      return { tab, destroy() { tab.remove(); } };
-    },
-  } };
-  const lifecycle = ui.installLifecycle({ document, window, deps });
+  const deps = { site };
+  const lifecycle = ui.installLifecycle({ document, window, deps, projectIds: [14173, 273] });
   t.after(() => lifecycle.destroy());
   const tick = () => new Promise(resolve => setImmediate(resolve));
   const panel = () => document.getElementById(ui.ROOT_ID);
@@ -687,6 +751,7 @@ test('SPA lifecycle waits for the native tab, remounts after replacement and res
     document.body.appendChild(sidebar);
     const nativeTab = document.createElement('button');
     nativeTab.setAttribute('role', 'tab');
+    nativeTab.textContent = '历史';
     sidebar.appendChild(nativeTab);
     return sidebar;
   };
@@ -696,6 +761,7 @@ test('SPA lifecycle waits for the native tab, remounts after replacement and res
   await tick();
   assert.equal(panel(), null, 'the route can arrive before the tab');
   const sidebar = addSidebar();
+  assert.ok(site.findTabReference(document, sidebar), 'the sidebar has a native tab');
   observers[0].callback([{ type: 'childList', target: document.body, addedNodes: [sidebar] }]);
   await tick();
   const first = panel();
@@ -707,10 +773,8 @@ test('SPA lifecycle waits for the native tab, remounts after replacement and res
   const replacement = addSidebar();
   observers[0].callback([{ type: 'childList', target: document.body, addedNodes: [replacement], removedNodes: [sidebar] }]);
   await tick();
-  assert.ok(panel());
-  assert.notEqual(panel(), first);
-  assert.equal(panel().parentNode, replacement);
-  assert.equal(first.parentNode, null);
+  assert.equal(panel(), first);
+  assert.equal(first.parentNode, replacement);
 
   window.history.pushState({}, '', '/projects/14173/files');
   await tick();
@@ -718,4 +782,326 @@ test('SPA lifecycle waits for the native tab, remounts after replacement and res
   lifecycle.destroy();
   assert.equal(window.history.pushState, originalPush);
   assert.equal(observers[0].disconnected, true);
+});
+
+test('SPA retries until native tabs arrive and keeps the panel, cache, selection, dialogs and popout across same-project mounts', async t => {
+  const document = new AssignmentDocument();
+  document.querySelector = selector => document.body.querySelector(selector);
+  document.querySelectorAll = selector => document.body.querySelectorAll(selector);
+  const observers = [];
+  class MutationObserver {
+    constructor(callback) { this.callback = callback; observers.push(this); }
+    observe(target, options) { (this.registrations ||= []).push({ target, options }); }
+    disconnect() { this.disconnected = true; }
+  }
+  const events = new EventTarget();
+  const timers = new Map();
+  const window = { location: new URL('https://paratranz.cn/projects/14173/strings?file=17'), MutationObserver, queueMicrotask,
+    addEventListener: events.addEventListener.bind(events), removeEventListener: events.removeEventListener.bind(events),
+    navigation: new EventTarget(), setTimeout(callback, delay) { const timer = { delay }; timers.set(timer, callback); return timer; },
+    clearTimeout(timer) { timers.delete(timer); } };
+  window.history = { replaceState(_state, _title, href) { window.location = new URL(href, window.location); } };
+  const ui = loadPanel(window);
+  document.defaultView = window;
+  const row = { id: 105, file: 17, rowIndex: 104, key: 'row', original: 'In view.', translation: '当前内容。' };
+  const fetches = [];
+  const popupDocument = new AssignmentDocument();
+  const popupWindow = { document: popupDocument };
+  const popupHost = popupDocument.body.appendChild(popupDocument.createElement('section'));
+  let opens = 0;
+  let closes = 0;
+  let stops = 0;
+  const deps = { sentences, api: { fileStrings(file) { fetches.push(String(file)); return [row]; } },
+    site: { ...site,
+      subscribeCurrent(callback) { callback({ ...row, authoritative: true }); return () => { stops += 1; }; },
+    },
+    popout: {
+      createPopout({ onShellReady }) {
+        return { open() { opens += 1; onShellReady(popupDocument, popupHost, popupWindow); return true; }, close() { closes += 1; } };
+      },
+    },
+  };
+  const addSidebar = () => {
+    const sidebar = document.createElement('aside');
+    sidebar.className = 'sidebar-right';
+    document.body.insertBefore(sidebar, document.body.children[0]);
+    return sidebar;
+  };
+  const sidebar = addSidebar();
+  const list = sidebar.appendChild(document.createElement('div'));
+  const tab = list.appendChild(document.createElement('button'));
+  const options = { document, window, deps, projectIds: [14173, 273] };
+  const originalReplace = window.history.replaceState;
+  const lifecycle = ui.installLifecycle(options);
+  t.after(() => lifecycle.destroy());
+  const tick = () => new Promise(resolve => setImmediate(resolve));
+  const delays = () => [...timers.keys()].map(timer => timer.delay);
+  await tick();
+  const [bodyObserver, themeObserver] = observers;
+  const [bodyWatch] = bodyObserver.registrations;
+  assert.equal(bodyWatch.target, document.body);
+  assert.equal(bodyWatch.options.subtree && bodyWatch.options.childList && bodyWatch.options.attributes, true);
+  assert.deepEqual(Array.from(bodyWatch.options.attributeFilter), ['class', 'role', 'aria-label', 'aria-selected', 'style', 'hidden']);
+  assert.deepEqual(themeObserver.registrations.map(({ target }) => target), [document.documentElement, document.body]);
+  for (const { options } of themeObserver.registrations) {
+    assert.deepEqual(Array.from(options.attributeFilter), ['class', 'style', 'data-theme', 'data-bs-theme']);
+  }
+  assert.deepEqual(delays(), [250]);
+  const first = window.__sorceryParaTranzReviewUI;
+  assert.ok(first && first.mountController === null);
+  const runRetry = () => {
+    const [timer, callback] = timers.entries().next().value;
+    timers.delete(timer);
+    callback();
+  };
+  for (let index = 0; index < 6; index += 1) {
+    runRetry();
+    await tick();
+    assert.deepEqual(delays(), [250]);
+    assert.equal(window.__sorceryParaTranzReviewUI, first);
+  }
+  assert.equal(document.getElementById(ui.ROOT_ID), null);
+  window.navigation.dispatchEvent(new Event('navigatesuccess'));
+  await tick();
+  assert.deepEqual(delays(), [250]);
+  tab.setAttribute('role', 'tab');
+  tab.textContent = '历史';
+  bodyObserver.callback([{ type: 'attributes', target: tab, attributeName: 'role' }]);
+  await tick();
+  assert.equal(bodyObserver.disconnected, undefined);
+  assert.deepEqual(delays(), []);
+  assert.equal(ui.autoMount(options), first);
+  first.mountController.show();
+  await tick();
+  assert.deepEqual(fetches, ['17']);
+  const cache = first.fileCache;
+  const entry = [...first.fileCache.values()][0];
+  const sentence = first.activeSentence;
+  const selection = first.resolvedRow;
+  const settings = first.host.querySelector('[data-action="settings"]');
+  settings.dispatchEvent({ type: 'click' });
+  first.host.querySelector('[data-action="open-popout"]').dispatchEvent({ type: 'click' });
+  assert.equal(settings.getAttribute('aria-expanded'), 'true');
+  assert.equal(opens, 1);
+  const popup = popupWindow.__sorceryParaTranzReviewUI;
+  assert.equal(popup.activeSentence, sentence);
+  assert.equal(first.host.dataset.theme, 'light');
+  document.documentElement.setAttribute('data-bs-theme', 'dark');
+  themeObserver.callback();
+  assert.equal(first.host.dataset.theme, 'dark');
+
+  const overwritten = first.mountController;
+  overwritten.tab.textContent = ' Sorcery校对 ';
+  bodyObserver.callback([{ type: 'childList', target: overwritten.tab }]);
+  await tick();
+  assert.equal(first.mountController, overwritten);
+  overwritten.tab.textContent = '历史';
+  assert.equal(overwritten.tab.getAttribute('data-sorcery-paratranz-review-tab'), 'tab');
+  bodyObserver.callback([{ type: 'childList', target: overwritten.tab }]);
+  await tick();
+  assert.notEqual(first.mountController, overwritten);
+  assert.equal(first.mountController.tab.textContent, 'Sorcery校对');
+  assert.equal(first.mountController.isVisible(), true);
+
+  window.history.replaceState({}, '', '/projects/14173/strings?file=17&page=2');
+  sidebar.hidden = true;
+  const replacement = addSidebar();
+  document.body.appendChild(replacement);
+  bodyObserver.callback([{ type: 'attributes', target: sidebar, attributeName: 'hidden' }]);
+  await tick();
+  assert.equal(sidebar.parentNode, document.body);
+  assert.equal(first.destroyed, false);
+  assert.equal(first.mountController, null);
+  assert.equal(first.host.parentNode, null);
+  assert.equal(closes, 0);
+  assert.equal(stops, 0);
+  assert.deepEqual(delays(), [250]);
+  const nextTab = replacement.appendChild(document.createElement('button'));
+  nextTab.textContent = '术语';
+  runRetry();
+  await tick();
+  assert.equal(ui.autoMount(options), first);
+  assert.ok(first.host.parentNode === replacement);
+  assert.equal(first.mountController.isVisible(), true);
+  assert.equal(first.fileCache, cache);
+  assert.equal([...cache.values()][0], entry);
+  assert.equal(first.activeSentence, sentence);
+  assert.equal(first.resolvedRow, selection);
+  assert.equal(settings.getAttribute('aria-expanded'), 'true');
+  assert.equal(popupWindow.__sorceryParaTranzReviewUI, popup);
+  assert.deepEqual(fetches, ['17'], 'remounting reuses the file and its index');
+  assert.deepEqual(delays(), []);
+
+  first.mountController.hide();
+  const closedController = first.mountController;
+  closedController.tab.hidden = true;
+  bodyObserver.callback([{ type: 'attributes', target: closedController.tab, attributeName: 'hidden' }]);
+  await tick();
+  assert.notEqual(first.mountController, closedController);
+  assert.equal(first.mountController.isVisible(), false);
+  const withoutReference = first.mountController;
+  nextTab.remove();
+  bodyObserver.callback([{ type: 'childList', target: replacement, removedNodes: [nextTab] }]);
+  await tick();
+  assert.equal(first.destroyed, false);
+  assert.equal(first.mountController, null);
+  assert.deepEqual(delays(), [250]);
+  replacement.appendChild(nextTab);
+  runRetry();
+  await tick();
+  assert.notEqual(first.mountController, withoutReference);
+  assert.equal(first.mountController.isVisible(), false);
+
+  window.history.replaceState({}, '', '/projects/273/strings?file=17');
+  await tick();
+  const otherProject = ui.autoMount(options);
+  assert.notEqual(otherProject, first);
+  assert.equal(first.destroyed, true);
+  assert.equal(cache.size, 0);
+  assert.equal(stops, 1);
+  assert.equal(closes, 1);
+  assert.equal(popup.destroyed, true);
+  assert.equal(otherProject.mountController.isVisible(), false);
+  assert.equal(otherProject.fileCache.size, 0);
+  window.history.replaceState({}, '', '/projects/14173/strings?file=17');
+  await tick();
+  const returned = ui.autoMount(options);
+  assert.equal(returned.mountController.isVisible(), false);
+  assert.equal(returned.fileCache.size, 0);
+  replacement.hidden = true;
+  bodyObserver.callback([{ type: 'attributes', target: replacement, attributeName: 'hidden' }]);
+  await tick();
+  assert.deepEqual(delays(), [250]);
+  events.dispatchEvent(new Event('pagehide'));
+  assert.equal(returned.destroyed, true);
+  assert.deepEqual(delays(), []);
+  assert.equal(bodyObserver.disconnected, true);
+  assert.equal(themeObserver.disconnected, true);
+  assert.equal(window.history.replaceState, originalReplace);
+  for (const signal of ['click', 'DOMContentLoaded', 'readystatechange']) assert.equal(document.listeners[signal].length, 0);
+});
+
+test('dropping AIPE TXT previews errors and writes only confirmed local drafts even in API mode', async t => {
+  const store = new Map();
+  const { core, uiWriteback } = loadUiWriteback(store);
+  const document = new AssignmentDocument();
+  const host = document.createElement('section');
+  host.innerHTML = '<div data-field="translation"></div>' + uiWriteback.markup;
+  const row = { id: 29, fileId: 9, key: 'line', original: 'Hello', translation: '你好', stage: 2 };
+  const api = { projectId: 34, files: async () => [{ id: 9, name: 'a.json' }], fileStrings: () => [row],
+    saveStringAsCurrentUser() { assert.fail('TXT must only generate local drafts'); } };
+  const batchImport = require('../userscript/48-batch-import.js');
+  const line = '[34:9:29] 你好呀';
+  assert.equal(batchImport.single(line, row, 34), '你好呀');
+  assert.throws(() => batchImport.single(line, row, 35), /不匹配/);
+  assert.throws(() => batchImport.single(line + '\n[34:9:30] 再见', row, 34), /多句/);
+  const controller = uiWriteback.mount({ host, document, window: { clearTimeout },
+    settings: { reverseMappingEnabled: true, writebackSubmitMode: 'api' },
+    deps: { core, api, batchImport, writeback, routes, sentences } });
+  t.after(() => controller.destroy());
+  controller.show(sentences.rebuildCurrent([row], row), row.translation);
+  const file = { name: 'polished.txt', text: async () => '[34:9:29] 你好呀\n[34:9:50] 不存在' };
+  await host.listeners.drop[0]({ dataTransfer: { files: [file] }, preventDefault() {} });
+  assert.match(host.querySelector('[data-field="writeback-status"]').textContent, /通过 1 句，变更 1 条，拦截 1 句/);
+  assert.equal(store.has(uiWriteback.DRAFTS_KEY), false);
+  const apply = host.querySelector('[data-action="writeback-apply"]');
+  assert.equal(apply.disabled, false);
+  await apply.listeners.click[0]({});
+  assert.match(host.querySelector('[data-field="aipe-status"]').textContent, /已生成 1 条本地草稿.*译文框草稿/);
+  const drafts = Object.values(store.get(uiWriteback.DRAFTS_KEY)['34']);
+  assert.deepEqual(drafts.map(item => item.translation), ['你好呀']);
+  assert.equal(row.translation, '你好');
+});
+
+test('reading mode safely formats the battle text and separates adjacent rounds from the editor', async t => {
+  const rows = ['之前', '<i>现在</i><br><b>加粗</b><t><script>', '之后'].map((translation, i) => ({
+    id: 40 + i, fileId: 17, key: 'Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.0.0.' + i + '.0',
+    original: 'round ' + i, translation, stage: 2,
+  }));
+  const harness = panelHarness({ settings: { flowEnabled: false }, getRows: async () => rows });
+  t.after(() => harness.panel.destroy());
+  harness.show();
+  harness.select(rows[1]);
+  await harness.tick();
+  const body = harness.field('translation');
+  assert.equal(body.querySelector('i').textContent, '现在');
+  assert.ok(body.querySelector('br'));
+  assert.equal(body.querySelector('b').textContent, '加粗');
+  assert.equal(body.querySelector('script'), null);
+  assert.equal(body.textContent, '现在加粗\t<script>');
+  assert.match(harness.field('battle').textContent, /上回合.*之前.*本回合.*现在.*下回合.*之后/);
+});
+
+test('panel omits copy action buttons when writeback is disabled', async t => {
+  const row = { id: 29, fileId: 17, key: 'line', original: 'Hello', translation: '你好<br><br>世界', stage: 2 };
+  const harness = panelHarness({ settings: { flowEnabled: false }, getRows: async () => [row] });
+  t.after(() => harness.panel.destroy());
+  harness.show();
+  harness.select(row);
+  await harness.tick();
+  const action = name => harness.host.querySelector('[data-action="' + name + '"]');
+  assert.equal(action('copy-complete'), null);
+  assert.equal(action('copy-ai'), null);
+  assert.equal(harness.host.querySelector('[data-writeback-actions]').hidden, true);
+  assert.equal(action('writeback-preview').hidden, true);
+});
+
+test('watchdog recovers unintercepted SPA entry, slow >1s loads, nested nav tabs, and VDOM tab overwrites', async t => {
+  const document = new AssignmentDocument();
+  document.querySelector = selector => document.body.querySelector(selector);
+  document.querySelectorAll = selector => document.body.querySelectorAll(selector);
+  const intervals = new Map();
+  let intervalId = 0;
+  const window = {
+    location: new URL('https://paratranz.cn/projects/14173/files'),
+    queueMicrotask,
+    setInterval(callback, delay) { const id = ++intervalId; intervals.set(id, { callback, delay }); return id; },
+    clearInterval(id) { intervals.delete(id); },
+  };
+  const ui = loadPanel(window);
+  const deps = { site };
+  const lifecycle = ui.installLifecycle({ document, window, deps, projectIds: [14173] });
+  t.after(() => lifecycle.destroy());
+  const tick = () => new Promise(resolve => setImmediate(resolve));
+  const poll = async () => { for (const { callback } of [...intervals.values()]) callback(); await tick(); };
+
+  await tick();
+  assert.deepEqual([...intervals.values()].map(({ delay }) => delay), [500]);
+  assert.equal(document.getElementById(ui.ROOT_ID), null);
+
+  // Simulate Vue Router navigating from /files to /strings without triggering patched pushState.
+  window.location = new URL('https://paratranz.cn/projects/14173/strings?file=17&page=1');
+  await poll();
+  assert.equal(document.getElementById(ui.ROOT_ID), null, 'sidebar still loading after >1s');
+
+  // Late sidebar render with nested div > ul.nav.nav-tabs > li > a.nav-link.
+  const sidebar = document.createElement('aside');
+  sidebar.className = 'sidebar-right';
+  const wrap = document.createElement('div');
+  const ul = document.createElement('ul');
+  ul.className = 'nav nav-tabs';
+  const link = document.createElement('a');
+  link.className = 'nav-link';
+  link.textContent = '术语(3)';
+  ul.appendChild(document.createElement('li')).appendChild(link);
+  wrap.appendChild(ul);
+  sidebar.appendChild(wrap);
+  document.body.appendChild(sidebar);
+  assert.ok(site.findTabReference(document, sidebar), 'the nested sidebar has a native tab');
+  await poll();
+  const mounted = ui.autoMount({ document, window, deps, projectIds: [14173] });
+  assert.ok(mounted && document.getElementById(ui.ROOT_ID));
+
+  // Simulate Vue VDOM patching over our tab marker after pagination.
+  window.location = new URL('https://paratranz.cn/projects/14173/strings?file=17&page=2');
+  const previousTab = mounted.mountController.tab;
+  previousTab.removeAttribute('data-sorcery-paratranz-review-tab');
+  await poll();
+  const remounted = document.getElementById(ui.ROOT_ID);
+  assert.equal(remounted, mounted.host);
+  assert.notEqual(mounted.mountController.tab, previousTab);
+  assert.equal(previousTab.parentNode.parentNode, null);
+
+  lifecycle.destroy();
+  assert.equal(intervals.size, 0);
 });

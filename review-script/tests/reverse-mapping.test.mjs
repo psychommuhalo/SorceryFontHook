@@ -1,11 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { performance } from 'node:perf_hooks';
+import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const writeback = require('../userscript/49-writeback.js');
 const sentences = require('../userscript/30-sentences.js');
+const routes = require('../userscript/25-routes.js');
 
 const templateRow = {
   id: 100, key: 'line.__template__', fileId: 7, rowIndex: 0,
@@ -36,6 +40,113 @@ const sentence = {
     { token: '⟦Action:02⟧', sourceIndex: 1, targetExpression: '{转身|等待}', rows: action },
   ],
 };
+
+test('numbered AIPE keeps literal pipes in the exact physical leaf', () => {
+  const row = { id: 1, key: 'aipe.__template__', original: 'Before ⟦Choice:01⟧', translation: '此前⟦Choice:01⟧' };
+  const left = { id: 2, key: 'aipe.left', original: 'left | right', translation: '左 | 右' };
+  const right = { id: 3, key: 'aipe.right', original: 'other', translation: '另一项' };
+  const rows = [row, left, right];
+  const seq = (children, fields) => ({ type: 'sequence', children, ...fields });
+  const txt = (value, row) => ({ type: 'text', value, row });
+  const choice = { type: 'choice', options: [seq([txt(left.translation, left)]), seq([txt(right.translation, right)])] };
+  const ast = seq([txt('此前'), seq([choice], { ownerRow: row, slotToken: '⟦Choice:01⟧', slotIndex: 0 })], { ownerRow: row });
+  const sentence = { row, rows, kind: 'template', sentenceAST: { english: ast, chinese: ast } };
+  const copy = writeback.copyAnchoredSentence(sentence);
+  const editedLeaf = copy.replace('左 | 右', '↔｜左 / 右｜中');
+  const plan = writeback.reverseMapInput(sentence, rows, editedLeaf, 'complete', { requireAnchors: true });
+  assert.equal(plan.ok, true, JSON.stringify(plan.diagnostics));
+  assert.deepEqual(plan.updates.map(update => [update.row, update.translation]), [[left, '↔|左 / 右|中']]);
+  const structuralEdit = copy.replace('左 | 右', '{左|右}');
+  const bad = writeback.reverseMapInput(sentence, rows, structuralEdit, 'complete', { requireAnchors: true });
+  assert.equal(bad.ok, false);
+  assert.deepEqual(bad.updates, []);
+});
+
+test('fallback folds only the AST slice for an unchanged nested slot', () => {
+  const first = '⟦Nested:01⟧';
+  const second = '⟦Direct:02⟧';
+  const row = { id: 1, key: 'fold.__template__', original: 'Before ' + first + second,
+    translation: '此前' + first + second };
+  const left = { id: 2, key: 'fold.1.0', original: 'left', translation: '左' };
+  const right = { id: 3, key: 'fold.1.1', original: 'right', translation: '右' };
+  const rows = [row, left, right];
+  const seq = (children, fields) => ({ type: 'sequence', children, ...fields });
+  const txt = (value, row) => ({ type: 'text', value, row });
+  const choice = (...options) => ({ type: 'choice', options: options.map(node => seq([node])) });
+  const slot = (slotToken, slotIndex, node) => seq([node], { ownerRow: row, slotToken, slotIndex });
+  const nested = choice(choice(txt('[call]'), txt('[fallback]')), txt('[skip]'));
+  const ast = seq([txt('此前'), slot(first, 0, nested),
+    slot(second, 1, choice(txt(left.translation, left), txt(right.translation, right)))], { ownerRow: row });
+  const sentence = { row, rows, kind: 'template', templateTranslation: row.translation,
+    sentenceAST: { english: ast, chinese: ast },
+    slotBindings: [
+      { token: first, sourceIndex: 0, sourceExpression: '{{[call]|[fallback]}|[skip]}', targetExpression: '{stale}',
+        ownerBody: row, childBindings: new Map(), rows: [] },
+      { token: second, sourceIndex: 1, sourceExpression: '{left|right}', targetExpression: '{左|右}', rows: [left, right] },
+    ] };
+  const plan = writeback.reverseMapInput(sentence, rows, '此后{{[call]|[fallback]}|[skip]}{左改|右改}', 'complete');
+  assert.equal(plan.ok, true, JSON.stringify(plan.diagnostics));
+  assert.deepEqual(plan.updates.map(update => [update.row.id, update.translation]), [
+    [1, '此后' + first + second], [2, '左改'], [3, '右改'],
+  ]);
+});
+
+const s2Corpus = process.env.SFH_H_CORPUS_ROOT ?? fileURLToPath(new URL('../../utf8/模版句/', import.meta.url));
+const s2Shards = [1, 2].map(part => 'Sorcery2/Sorcery2.csv.__ptpart-00' + part + '-of-002.json');
+const hasS2Shards = s2Shards.every(name => existsSync(path.join(s2Corpus, name)));
+
+test('large Sorcery2 sentences map warm indexed edits under 2 ms',
+  { skip: !process.env.SFH_H_CORPUS_ROOT && !hasS2Shards && 'checkout has no Sorcery2 shards' }, async t => {
+    const files = s2Shards.map((name, index) => ({ name, id: index + 1 }));
+    const payloads = s2Shards.map((name, index) =>
+      JSON.parse(readFileSync(path.join(s2Corpus, name), 'utf8').replace(/^\uFEFF/, ''))
+        .map((row, position) => ({ ...row, id: (index + 1) * 100_000 + position })));
+    const api = { fileStrings: async id => payloads[id - 1] };
+    const rows = await routes.loadFileGroup(api, 1, api.fileStrings(1), files);
+    assert.ok(rows.length >= 24_847);
+    const fastIndex = sentences.buildFastIndex(rows);
+
+    for (const [key, members] of [['progress_fight.0-6', 130], ['spell_goes_wrong.1-3', 133]]) {
+      const row = rows.find(item => item.key === 's2.buildingBlocks.' + key + '.root.__body_template__');
+      const select = () => sentences.rebuildCurrent(rows, row, { fastIndex });
+      const sentence = select();
+      assert.equal(sentence.rows.length, members);
+      assert.ok(sentence.sentenceAST?.chinese, key + ' must exercise the occurrence-bound AST');
+      const copy = writeback.copyAnchoredSentence(sentence);
+      assert.match(copy, /\{#[1-9]\d* /);
+      const plain = sentences.completeSentenceView(sentence).chinese;
+      const [, anchor, leafText] = copy.match(/(\{#[1-9]\d* )([^{}⟦⟧|\[\]\n]+)(?=\})/) || [];
+      assert.ok(anchor && leafText, key + ' must contain an editable leaf');
+      const edits = [
+        ['unnumbered skeleton', n => '校订' + n + '。' + plain],
+        ['AIPE leaf', n => copy.replace(anchor + leafText + '}', anchor + leafText + '｜校订' + n + '}')],
+      ];
+      for (const [label, edit] of edits) {
+        const inputs = Array.from({ length: 50 }, (_, index) => edit(index));
+        const timings = [];
+        for (const [iteration, input] of inputs.entries()) {
+          const start = performance.now();
+          const result = writeback.reverseMapInput(select(), rows, input, 'complete');
+          const elapsed = performance.now() - start;
+          assert.equal(result.ok, true, key + ' ' + label + ' ' + JSON.stringify(result.diagnostics));
+          assert.equal(result.updates.length, 1, key + ' ' + label);
+          const [update] = result.updates;
+          if (label === 'unnumbered skeleton') {
+            assert.equal(update.row, row);
+            assert.ok(update.translation.startsWith('校订' + iteration + '。'));
+          } else {
+            assert.notEqual(update.row, row);
+            assert.ok(update.translation.endsWith('|校订' + iteration));
+          }
+          if (iteration >= 10) timings.push(elapsed);
+        }
+        timings.sort((left, right) => left - right);
+        const p95 = timings[Math.ceil(timings.length * 0.95) - 1];
+        t.diagnostic(key + ' ' + label + ' p95 ' + p95.toFixed(3) + ' ms');
+        assert.ok(p95 < 2, key + ' ' + label + ' p95 ' + p95.toFixed(3) + ' ms (budget <2 ms)');
+      }
+    }
+  });
 
 test('template mode accepts repeated token occurrences when multiplicities match', () => {
   const row = { id: 200, key: 'repeat.__template__', fileId: 9, rowIndex: 0,
@@ -591,6 +702,13 @@ test('real repeat branches expose only direct owner cards and update the exact c
   assert.equal(plan.ok, true, JSON.stringify(plan.diagnostics));
   assert.deepEqual(plan.updates.map(update => update.row.id), expectedIds);
   assert.deepEqual(plan.updates.filter(update => [7, 8].includes(update.row.id)).map(update => update.translation), ['新甲', '新乙']);
+  const adjacentChoices = '{站到指定|进入指定|回到指定}{位置|阵地}';
+  assert.ok(sentence.chineseComplete.includes(adjacentChoices));
+  const spacedInput = input.replace(adjacentChoices, adjacentChoices.replace('}{', '}  {'));
+  const spacedPlan = writeback.reverseMapInput(sentence, rows, spacedInput, 'complete');
+  assert.equal(spacedPlan.ok, true, JSON.stringify(spacedPlan.diagnostics));
+  assert.deepEqual(spacedPlan.updates.filter(update => update.row.id === 9).map(update => update.translation),
+    [byId.get(9).translation.replace(' ⟦Place:03⟧', '  ⟦Place:03⟧')]);
   const choice = plan.assignmentChoices.find(item => item.parentPath === 'root' && item.groupIndex === 0);
   assert.deepEqual(choice.candidates.map(candidate => candidate.token), ['⟦YouNod:01⟧']);
   assert.deepEqual(choice.candidates[0].leafOccurrences.map(item => item.nested), [false, true, true]);

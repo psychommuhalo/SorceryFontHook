@@ -118,6 +118,67 @@ SFH_TEST(config_load_outcomes_are_distinct) {
     SFH_REQUIRE(CloseHandle(locked_file) != 0);
 }
 
+SFH_TEST(config_accepts_log_level_without_font_root) {
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    const auto ini = std::string(valid_ini.substr(valid_ini.find("max_resource_bytes")));
+    write_config(root, "[general]\nlog_level=info\n" + ini);
+    const auto loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.status == sfh::ConfigLoadStatus::loaded);
+    SFH_REQUIRE(loaded.config->log_level() == sfh::LogSeverity::info);
+    write_config(root, "[general]\nlog_level=unknown\n" + ini);
+    SFH_REQUIRE(sfh::load_config(root).status == sfh::ConfigLoadStatus::invalid);
+}
+
+SFH_TEST(config_language_hotkey_accepts_virtual_keys_without_loose_locale_root) {
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    SFH_REQUIRE(sfh::parse_toggle_key("F1") == VK_F1);
+    SFH_REQUIRE(sfh::parse_toggle_key("f24") == VK_F24);
+    SFH_REQUIRE(sfh::parse_toggle_key("121") == VK_F10);
+    SFH_REQUIRE(sfh::parse_toggle_key("9") == VK_TAB);
+    SFH_REQUIRE(sfh::parse_toggle_key("q") == 'Q');
+    for (const std::string_view key : {"", "0", "255", "F0", "F25", "121junk", "-1"}) {
+        SFH_REQUIRE(sfh::parse_toggle_key(key) == 0);
+    }
+
+    write_config(root, std::string(valid_ini) +
+        "\n[language]\nprofile=original\ntoggle_key=121\ntoggle_enabled=off\n");
+    auto loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.config && loaded.config->locale());
+    SFH_REQUIRE(!loaded.config->locale_root());
+    sfh::LocaleState disabled(*loaded.config->locale());
+    SFH_REQUIRE(disabled.mode() == sfh::LocaleMode::en);
+    SFH_REQUIRE(disabled.toggle_virtual_key() == VK_F10);
+    SFH_REQUIRE(!disabled.toggle_enabled());
+    sfh::LocaleTogglePoller poller;
+    SFH_REQUIRE(!poller.start(disabled, GetCurrentProcessId()));
+    SFH_REQUIRE(!poller.running());
+
+    write_config(root, std::string(valid_ini) + "\n[language]\ntoggle_key=F25\ntoggle_enabled=on\n");
+    loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.config && loaded.config->locale());
+    SFH_REQUIRE(loaded.config->locale()->toggle_virtual_key == 'Q');
+    SFH_REQUIRE(loaded.config->locale()->toggle_enabled);
+}
+
+SFH_TEST(config_language_hotkey_overrides_legacy_settings) {
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    auto ini = with_release_chinese_features();
+    ini.insert(ini.find("locale_root="), "locale_toggle=3\n");
+    write_config(root, ini);
+    auto loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.config && loaded.config->locale());
+    SFH_REQUIRE(loaded.config->locale()->toggle_virtual_key == '3');
+
+    write_config(root, ini + "\n[language]\ntoggle_key=F24\n");
+    loaded = sfh::load_config(root);
+    SFH_REQUIRE(loaded.config && loaded.config->locale());
+    SFH_REQUIRE(loaded.config->locale()->toggle_virtual_key == VK_F24);
+    SFH_REQUIRE(loaded.config->locale()->toggle_enabled);
+}
+
 SFH_TEST(config_vector_font_bindings_round_trip_through_manager) {
     namespace fs = std::filesystem;
     using namespace sfh::launcher;

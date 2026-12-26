@@ -3,11 +3,9 @@
 #include "resource_hook.h"
 #include "pak_route_hook.h"
 #include "spirit_hook.h"
-#include "sfh/atlas_image.h"
 #include "sfh/config.h"
 #include "sfh/dynamic_font_atlas.h"
 #include "sfh/external_resource_store.h"
-#include "sfh/font_format.h"
 #include "sfh/font_hooks.h"
 #include "sfh/font_proxy.h"
 #include "sfh/hook_control.h"
@@ -21,6 +19,7 @@
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <cerrno>
 #include <charconv>
 #include <cmath>
 #include <filesystem>
@@ -175,7 +174,6 @@ BootstrapState run_bootstrap(const BootstrapActions& actions) noexcept {
         bool (*action)(void*) noexcept;
     };
     const std::array mandatory_prepare_stages{
-        StartupStage{"load_masters", actions.load_masters},
         StartupStage{"wait_runtime", actions.wait_runtime},
         StartupStage{"pin_module", actions.pin_module},
         StartupStage{"register_proxy", actions.register_proxy},
@@ -248,12 +246,6 @@ bool stop_bootstrap(const BootstrapActions& actions, DWORD timeout_ms) noexcept 
 }
 
 namespace {
-struct LoadedMaster {
-    std::string original;
-    std::shared_ptr<const sfh::MasterFont> font;
-    std::unique_ptr<sfh::DynamicFontAtlas> dynamic;
-};
-
 struct ProductionContext {
     sfh::Logger logger;
     std::optional<sfh::Config> config;
@@ -261,7 +253,6 @@ struct ProductionContext {
     sfh::LocaleTogglePoller locale_poller;
     std::unique_ptr<sfh::ExternalResourceStore> store;
     std::shared_ptr<const sfh::LocalePak> locale_pak;
-    std::vector<LoadedMaster> masters;
     sfh::RuntimeApi api;
     std::unique_ptr<sfh::RuntimeBridge> bridge;
     std::unique_ptr<sfh::ProxyRegistry> registry;
@@ -326,20 +317,28 @@ sfh::detail::BootstrapConfig production_load_config(void* value) noexcept {
 
         auto loaded = sfh::load_config(directory);
         if (loaded.status == sfh::ConfigLoadStatus::missing) {
-            current->logger.write(sfh::LogSeverity::info, "configuration missing; delegating");
+            current->logger.write(sfh::LogSeverity::warning, "SorceryFontHook.ini missing error=%lu", ERROR_FILE_NOT_FOUND);
             return sfh::detail::BootstrapConfig::delegate;
         }
         if (loaded.status != sfh::ConfigLoadStatus::loaded || !loaded.config) {
-            current->logger.write(sfh::LogSeverity::error, "configuration invalid; disabling");
+            current->logger.write(sfh::LogSeverity::error, "SorceryFontHook.ini invalid error=%lu", ERROR_INVALID_DATA);
             return sfh::detail::BootstrapConfig::invalid;
         }
         current->config = std::move(loaded.config);
+        current->logger.set_min_level(current->config->log_level());
         if (current->config->mappings().empty()) {
             current->logger.write(sfh::LogSeverity::info, "configuration empty; delegating");
             return sfh::detail::BootstrapConfig::delegate;
         }
-        current->store = std::make_unique<sfh::ExternalResourceStore>(*current->config);
         current->locale_pak = sfh::open_locale_pak(directory / L"localization" / L"locale.sfhpak");
+        if (current->locale_pak) current->config->use_packed_locale();
+        else {
+            const auto pak = directory / L"localization" / L"locale.sfhpak";
+            const DWORD error = GetFileAttributesW(pak.c_str()) == INVALID_FILE_ATTRIBUTES
+                ? GetLastError() : ERROR_INVALID_DATA;
+            current->logger.write(sfh::LogSeverity::warning, "open %ls failed error=%lu", pak.c_str(), error);
+        }
+        current->store = std::make_unique<sfh::ExternalResourceStore>(*current->config);
         current->locale_state = sfh::detail::make_overlay_locale_state(
             *current->config, current->locale_pak != nullptr, &current->logger);
         return sfh::detail::BootstrapConfig::ready;
@@ -348,35 +347,34 @@ sfh::detail::BootstrapConfig production_load_config(void* value) noexcept {
     }
 }
 
-bool production_load_masters(void* value) noexcept {
-    auto* current = context(value);
-    if (!current || !current->config || !current->store) return false;
-    try {
-        const auto hook = dll_path();
-        const auto game = game_directory();
-        if (!hook || !game) return false;
-        const auto vector_root = hook->parent_path() / L"mods/fonts/vector";
-        std::ifstream table(vector_root / L"font-profiles.tsv", std::ios::binary);
-        const auto profiles = sfh::detail::parse_font_profiles_tsv(table);
-        const auto western = sfh::load_original_western_fonts(*game);
-        if (!profiles || !western) return false;
-        current->masters.reserve(current->config->mappings().size());
-        for (const auto& mapping : current->config->mappings()) {
-            if (bootstrap_cancelled.load(std::memory_order_acquire)) return false;
-            const auto index = sfh::vector_font_profile_index(mapping.original_name);
-            if (index == western->size()) return false;
-            const auto options = sfh::detail::vector_profile_options(*profiles, index,
-                current->config->vector_font_binding_for(mapping.original_name), vector_root, *game);
-            if (!options) return false;
-            const auto& [master, coverage] = (*western)[index];
-            auto dynamic = sfh::DynamicFontAtlas::create(*options, {*master, coverage});
-            if (!dynamic) return false;
-            current->masters.push_back({mapping.original_name, master, std::move(dynamic)});
-        }
-        return current->masters.size() == current->config->mappings().size();
-    } catch (...) {
+bool bind_font_profiles(ProductionContext& current) {
+    const auto hook = dll_path();
+    const auto game = game_directory();
+    if (!hook || !game) return false;
+    const auto vector_root = hook->parent_path() / L"mods/fonts/vector";
+    const auto path = vector_root / L"font-profiles.tsv";
+    std::ifstream table(path, std::ios::binary);
+    if (!table) {
+        current.logger.write(sfh::LogSeverity::error, "open %ls failed errno=%d", path.c_str(), errno);
         return false;
     }
+    const auto profiles = sfh::detail::parse_font_profiles_tsv(table);
+    if (!profiles) {
+        current.logger.write(sfh::LogSeverity::error, "invalid font-profiles.tsv error=%lu", ERROR_INVALID_DATA);
+        return false;
+    }
+    for (const auto& mapping : current.config->mappings()) {
+        const auto index = sfh::vector_font_profile_index(mapping.original_name);
+        if (index == profiles->profiles.size()) return false;
+        auto options = sfh::detail::vector_profile_options(*profiles, index,
+            current.config->vector_font_binding_for(mapping.original_name), vector_root, *game);
+        if (!options || !current.font_hooks->bind_lazy_dynamic_atlas(mapping.original_name, std::move(*options), *game)) {
+            current.logger.write(sfh::LogSeverity::error, "font-profiles.tsv invalid profile=%s error=%lu",
+                                 mapping.original_name.c_str(), ERROR_INVALID_DATA);
+            return false;
+        }
+    }
+    return true;
 }
 
 bool runtime_classes_ready(const sfh::RuntimeApi& api) noexcept {
@@ -416,8 +414,9 @@ bool production_wait_runtime(void* value) noexcept {
             const bool bundle = api_resolved && api.objc_getClass("AP_Bundle");
             current->logger.write(
                 sfh::LogSeverity::error,
-                "runtime readiness timeout module=%d api_resolved=%d UIFont=%d "
+                "objc2.dll readiness timeout error=%lu module=%d api_resolved=%d UIFont=%d "
                 "AP_Font_Data=%d AP_Font_Run=%d AP_Bundle=%d",
+                runtime_module ? ERROR_TIMEOUT : ERROR_MOD_NOT_FOUND,
                 runtime_module != nullptr, api_resolved, font, font_data, font_run, bundle);
             return false;
         }
@@ -451,32 +450,31 @@ bool production_register_proxy(void* value) noexcept {
         if (current->locale_pak) {
             current->pak_routes = std::make_unique<sfh::PakRouteObserver>(
                 current->api, sfh::make_pak_locale_loader(*current->store),
-                current->locale_state.get(), nullptr, current->locale_pak);
+                current->locale_state.get(), &current->logger, current->locale_pak);
         } else {
             current->pak_routes = sfh::detail::make_pak_routes(
-                current->api, *current->store, current->locale_state.get(), nullptr);
+                current->api, *current->store, current->locale_state.get(), &current->logger);
         }
         const auto* locale = current->locale_state.get();
-        if (current->config->combat_zh_punctuation_cleanup_enabled()) {
-            const auto& rules = current->config->developer_punctuation_rules();
-            if (locale) {
-                current->punctuation_hooks = std::make_unique<sfh::PunctuationHookState>(
-                    current->api, true, locale, &current->logger, rules);
-            } else {
-                current->punctuation_hooks = std::make_unique<sfh::PunctuationHookState>(
-                    current->api, true, true, &current->logger, rules);
-            }
+        const bool combat_cleanup = current->config->combat_zh_punctuation_cleanup_enabled();
+        auto rules = current->config->developer_punctuation_rules();
+        const auto pronouns = sfh::read_locale_pak_metadata(current->locale_pak, "combat-pronouns.tsv");
+        if (!pronouns.bytes.empty()) {
+            rules.combat_pronouns_tsv = {reinterpret_cast<const char*>(pronouns.bytes.data()), pronouns.bytes.size()};
+        }
+        if (locale) {
+            current->punctuation_hooks = std::make_unique<sfh::PunctuationHookState>(
+                current->api, combat_cleanup, locale, &current->logger, rules);
+        } else {
+            current->punctuation_hooks = std::make_unique<sfh::PunctuationHookState>(
+                current->api, combat_cleanup, true, &current->logger, rules);
         }
         if (!current->config->spirit_names().empty()) {
             current->spirit_hooks = std::make_unique<sfh::SpiritHookState>(
-                current->api, *current->config, &current->logger);
+                current->api, *current->config, locale, &current->logger, current->locale_pak);
         }
         current->transaction = std::make_unique<sfh::HookTransaction>(current->api);
-        for (auto& master : current->masters) {
-            if (!current->font_hooks->bind_dynamic_atlas(master.original, master.font,
-                                                        std::move(master.dynamic))) return false;
-        }
-        return true;
+        return bind_font_profiles(*current);
     } catch (...) {
         return false;
     }
@@ -551,6 +549,7 @@ bool production_stage_spirit(void* value) noexcept {
     }
     if (!current->spirit_hooks->stage(*current->transaction)) {
         current->spirit_hooks_prepared = false;
+        current->spirit_hooks->retire_after_rollback();
         current->logger.write(sfh::LogSeverity::warning,
                               "spirit name hook staging failed; continuing without spirit names");
     }
@@ -560,7 +559,11 @@ bool production_stage_spirit(void* value) noexcept {
 bool production_stage_pak(void* value) noexcept {
     auto* current = context(value);
     if (!current || !current->pak_routes || !current->pak_routes_prepared) return true;
-    current->pak_routes->stage();
+    if (!current->pak_routes->stage(*current->transaction)) {
+        current->pak_routes_prepared = false;
+        current->pak_routes->retire_after_rollback();
+        current->logger.write(sfh::LogSeverity::warning, "pak route staging failed");
+    }
     return true;
 }
 
@@ -568,6 +571,7 @@ bool production_stage_ui_text(void* value) noexcept {
     auto* current = context(value);
     if (current && current->ui_text_hooks && current->transaction &&
         !current->ui_text_hooks->stage(*current->transaction)) {
+        current->ui_text_hooks->retire_after_rollback();
         current->logger.write(sfh::LogSeverity::warning, "UI text hook staging failed");
     }
     return true;
@@ -609,8 +613,8 @@ void production_enable(void* value) noexcept {
     AcquireSRWLockShared(&lifecycle_lock);
     if (!bootstrap_cancelled.load(std::memory_order_acquire)) {
         current->gate.enable();
-        if (current->locale_state && current->config && current->config->locale() &&
-            current->config->locale_root() &&
+        if (current->locale_state && current->locale_state->toggle_enabled() && current->config &&
+            (current->config->locale_root() || current->locale_pak) &&
             !current->locale_poller.start(
                 *current->locale_state, GetCurrentProcessId())) {
             current->logger.write(sfh::LogSeverity::warning,
@@ -675,9 +679,7 @@ void production_disable(void* value) noexcept {
 bool production_rollback(void* value) noexcept {
     auto* current = context(value);
     if (!current) return true;
-    const bool primary_rolled_back = !current->transaction || current->transaction->rollback();
-    const bool pak_rolled_back = !current->pak_routes || current->pak_routes->rollback();
-    return primary_rolled_back && pak_rolled_back;
+    return !current->transaction || current->transaction->rollback();
 }
 
 bool production_wait_idle(void* value, DWORD timeout_ms, bool rollback_succeeded) noexcept {
@@ -695,7 +697,7 @@ bool production_wait_idle(void* value, DWORD timeout_ms, bool rollback_succeeded
 }
 
 sfh::detail::BootstrapActions production_actions(ProductionContext* current) noexcept {
-    return {current, &production_load_config, &production_load_masters, &production_wait_runtime,
+    return {current, &production_load_config, &production_wait_runtime,
             &production_pin_module, &production_register_proxy, &production_prepare_font,
              &production_prepare_spirit, &production_prepare_resource, &production_stage_font,
              &production_stage_spirit, &production_stage_resource,
@@ -722,16 +724,6 @@ DWORD WINAPI bootstrap_worker(void*) noexcept {
 }
 
 namespace sfh {
-const LocaleState* active_locale() noexcept {
-    const auto* current = production_context.load(std::memory_order_acquire);
-    return current ? current->locale_state.get() : nullptr;
-}
-
-std::shared_ptr<const LocalePak> ui_locale_pak(const std::filesystem::path& directory) {
-    const auto* current = production_context.load(std::memory_order_acquire);
-    return current ? current->locale_pak : open_locale_pak(directory / L"localization/locale.sfhpak");
-}
-
 bool start_bootstrap() noexcept {
     AcquireSRWLockExclusive(&lifecycle_lock);
     if (bootstrap_state_value.load(std::memory_order_acquire) != BootstrapState::idle) {

@@ -1,6 +1,7 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include "manager_ui_layout.h"
+#include "ui_layout_rects.h"
 #include "sfh/utf8.h"
 
 #include <shobjidl.h>
@@ -333,7 +334,7 @@ class PreviewTextRenderer final : public Microsoft::WRL::RuntimeClass<
         Microsoft::WRL::RuntimeClassFlags<Microsoft::WRL::ClassicCom>,
         Microsoft::WRL::ChainInterfaces<IDWriteTextRenderer, IDWritePixelSnapping>> {
 public:
-    PreviewTextRenderer(ID2D1RenderTarget* target, ID2D1Brush* brush, const VectorFontPreviewDrawFaces& faces)
+    PreviewTextRenderer(ID2D1RenderTarget* target, ID2D1Brush* brush, std::span<const PreviewGlyphRunFace> faces)
         : target_(target), brush_(brush), faces_(faces) {}
 
     HRESULT STDMETHODCALLTYPE IsPixelSnappingDisabled(void*, BOOL* disabled) override {
@@ -356,14 +357,21 @@ public:
     }
 
     HRESULT STDMETHODCALLTYPE DrawGlyphRun(void*, FLOAT x, FLOAT y, DWRITE_MEASURING_MODE mode,
-                                          const DWRITE_GLYPH_RUN* run, const DWRITE_GLYPH_RUN_DESCRIPTION*,
+                                          const DWRITE_GLYPH_RUN* run, const DWRITE_GLYPH_RUN_DESCRIPTION* description,
                                           IUnknown*) override {
         DWRITE_GLYPH_RUN glyphs = *run;
         ComPtr<IDWriteFontFace3> face;
         ComPtr<IDWriteFontFaceReference> reference;
-        if (SUCCEEDED(run->fontFace->QueryInterface(IID_PPV_ARGS(&face))) &&
-            SUCCEEDED(face->GetFontFaceReference(&reference)) && faces_.source->Equals(reference.Get())) {
-            glyphs.fontFace = faces_.simulated.Get();
+        if (description && SUCCEEDED(run->fontFace->QueryInterface(IID_PPV_ARGS(&face))) &&
+            SUCCEEDED(face->GetFontFaceReference(&reference))) {
+            for (const auto& candidate : faces_) {
+                const auto pos = description->textPosition;
+                if (pos >= candidate.range.startPosition && pos - candidate.range.startPosition < candidate.range.length &&
+                    candidate.faces.source && candidate.faces.simulated && candidate.faces.source->Equals(reference.Get())) {
+                    glyphs.fontFace = candidate.faces.simulated.Get();
+                    break;
+                }
+            }
         }
         target_->DrawGlyphRun({x, y}, &glyphs, brush_, mode);
         return S_OK;
@@ -382,7 +390,7 @@ public:
 private:
     ID2D1RenderTarget* target_;
     ID2D1Brush* brush_;
-    const VectorFontPreviewDrawFaces& faces_;
+    std::span<const PreviewGlyphRunFace> faces_;
 };
 
 }  // namespace
@@ -515,6 +523,43 @@ bool LoadVectorFontPreview(IDWriteFactory5* factory, const VectorFontPreviewSour
     return true;
 }
 
+const VectorFontPreview& BookTextPreviewCache::Face(IDWriteFactory5* factory, const fs::path& game_root,
+                                                   std::size_t slot, const std::wstring& binding) {
+    auto& entry = faces[slot];
+    if (factory && (!entry.resolved || entry.binding != binding)) {
+        if (!defaults) defaults = LoadVectorFontPreviewDefaults(game_root);
+        entry.binding = binding;
+        entry.resolved = true;
+        const auto parsed = parse_vector_font_binding(WideToUtf8(binding));
+        const auto source = ResolveVectorFontPreviewSource(*defaults, slot, game_root, parsed ? &*parsed : nullptr);
+        if (!LoadVectorFontPreview(factory, source, entry.face) && parsed) {
+            LoadVectorFontPreview(factory, (*defaults)[slot], entry.face);
+        }
+    }
+    return entry.face;
+}
+
+std::size_t BookPreviewEmphasisSlot(std::wstring_view style, bool chinese) noexcept {
+    if (!chinese || style == L"italic") return vector_font_profile_index("Baskerville-Italic");
+    if (style == L"bold_italic") return vector_font_profile_index("Baskerville-BoldItalic");
+    return vector_font_profile_index("Baskerville-Bold");
+}
+
+HRESULT DrawVectorFontPreviewLayout(ID2D1RenderTarget* target, IDWriteTextLayout* layout,
+                                   const D2D1_RECT_F& rect, ID2D1Brush* brush,
+                                   std::span<const PreviewGlyphRunFace> faces) {
+    if (std::ranges::none_of(faces, [](const auto& face) { return face.faces.simulated.Get() != nullptr; })) {
+        target->DrawTextLayout({rect.left, rect.top}, layout, brush, D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        return S_OK;
+    }
+    const auto renderer = Microsoft::WRL::Make<PreviewTextRenderer>(target, brush, faces);
+    if (!renderer) return E_OUTOFMEMORY;
+    target->PushAxisAlignedClip(rect, D2D1_ANTIALIAS_MODE_ALIASED);
+    const auto drawn = layout->Draw(nullptr, renderer.Get(), rect.left, rect.top);
+    target->PopAxisAlignedClip();
+    return drawn;
+}
+
 HRESULT DrawVectorFontPreviewSample(IDWriteFactory* factory, ID2D1RenderTarget* target,
                                    std::wstring_view text, IDWriteTextFormat* format,
                                    const D2D1_RECT_F& rect, ID2D1Brush* brush,
@@ -524,12 +569,8 @@ HRESULT DrawVectorFontPreviewSample(IDWriteFactory* factory, ID2D1RenderTarget* 
     const auto created = factory->CreateTextLayout(text.data(), static_cast<UINT32>(text.size()), format,
                                                   rect.right - rect.left, rect.bottom - rect.top, &layout);
     if (FAILED(created)) return created;
-    const auto renderer = Microsoft::WRL::Make<PreviewTextRenderer>(target, brush, faces);
-    if (!renderer) return E_OUTOFMEMORY;
-    target->PushAxisAlignedClip(rect, D2D1_ANTIALIAS_MODE_ALIASED);
-    const auto drawn = layout->Draw(nullptr, renderer.Get(), rect.left, rect.top);
-    target->PopAxisAlignedClip();
-    return drawn;
+    const PreviewGlyphRunFace run{{0, static_cast<UINT32>(text.size())}, faces};
+    return DrawVectorFontPreviewLayout(target, layout.Get(), rect, brush, {&run, 1});
 }
 
 bool LoadVectorFontPreview(IDWriteFactory5* factory, const std::wstring& system_family,
@@ -658,6 +699,7 @@ void SpellbookApp::OpenFontPicker(HitId target, size_t slot) {
     font_key_focus = HitId::font_candidate;
     font_scroll = font_wheel_delta = 0;
     hover_hit = HitId::none;
+    font_hover_slot = -1;
     dirty_p3_left = true;
     FilterFontPicker(font_bindings[slot]);
     StartFontPickerTransition();
@@ -675,6 +717,8 @@ void SpellbookApp::CloseFontPicker() {
     if (edit_font_search) ShowWindow(edit_font_search, SW_HIDE);
     SetFocus(hwnd);
     hover_hit = HitId::none;
+    font_hover_slot = -1;
+    font_hover_row = -1;
     RefreshFontPreview();
 }
 
@@ -741,6 +785,7 @@ void SpellbookApp::ChangeFontPickerSource(bool browse) {
 }
 
 int SpellbookApp::FontCandidateAt(float y) const noexcept {
+    if (y < kFontList.t || y >= kFontList.b) return -1;
     const int row = font_scroll + static_cast<int>((y - kFontList.t) / kFontCandidateHeight);
     return row < static_cast<int>(font_matches.size()) ? row : -1;
 }

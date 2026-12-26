@@ -178,8 +178,37 @@ class FakeDocument {
     this.body = new FakeElement(this, 'body');
   }
   createElement(tagName) { return new FakeElement(this, tagName); }
+  createTextNode(value) {
+    const node = new FakeElement(this, '#text');
+    node.textContent = value;
+    return node;
+  }
   getElementById(id) { return this.elements.get(id) || null; }
 }
+
+test('prepared AST renders literal syntax and approved inline tags, and clicks the exact row', () => {
+  const document = new FakeDocument();
+  const container = document.createElement('div');
+  const row = { key: 'one', original: 'A|{B} <b>bold</b><br><i>italic</i><t><script>literal</script>' };
+  const other = { ...row, key: 'two' };
+  const leaf = item => ({ type: 'text', value: item.original, row: item });
+  const ast = { type: 'sequence', children: [leaf(row), leaf(other), { type: 'text', value: 'check()', silent: true }] };
+  const sentence = { row, rows: [row, other], sentenceAST: { english: ast, chinese: ast } };
+  const selected = [];
+  const controller = flow.render(container, sentence, { mode: 'english', onSelect(_path, hit) {
+    selected.push(sentences.rowsForFlowEntry(sentence, hit)[0]);
+  } });
+  const nodes = container.querySelectorAll('.pt-flow-node');
+  assert.equal(nodes.length, 2);
+  assert.equal(controller.model.languageLeaves.english[0].value, row.original);
+  assert.equal(controller.model.languageLeaves.english[0].type, 'text');
+  const label = nodes[0].children[1];
+  assert.equal(label.children[0].children.find(run => run['font-weight'] === 'bold')?.textContent, 'bold');
+  assert.equal(label.children[1].children.find(run => run['font-style'] === 'italic')?.textContent, 'italic');
+  assert.match(label.children[1].children.at(-1).textContent, /<script>literal<\/script>/);
+  nodes[1].dispatchEvent({ type: 'click', stopPropagation() {} });
+  assert.deepEqual(selected, [other]);
+});
 
 for (const docked of [true, false]) {
   test(`flow controls work in the ${docked ? 'external hosts' : 'graph overlay'}`, t => {

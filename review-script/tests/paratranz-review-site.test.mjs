@@ -31,12 +31,14 @@ class Node {
   setAttribute(name, value) { this.attributes[name] = String(value); }
   getAttribute(name) { return this.attributes[name] ?? null; }
   removeAttribute(name) { delete this.attributes[name]; }
+  get nextSibling() { return this.parentElement?.children[this.parentElement.children.indexOf(this) + 1] || null; }
   click() { this.clicked = true; this.listeners.click?.({ target: this }); }
   querySelector(selector) {
     const matches = (node) => selector.split(',').some((part) => {
       const value = part.trim();
       if (value === '.nav-link') return node.className.split(/\s+/).includes('nav-link');
       if (value === '[role="tab"]') return node.getAttribute('role') === 'tab' || node.role === 'tab';
+      if (value === '[data-sorcery-paratranz-review-tab="tab"]') return node.getAttribute('data-sorcery-paratranz-review-tab') === 'tab';
       return node.tagName.toLowerCase() === value;
     });
     const queue = [...this.children];
@@ -1054,6 +1056,167 @@ test('initial genuine absence is an explicit no-selection state', () => {
   stop();
 });
 
+test('the 105th row preserves its occurrence on page two and the legacy callback reports its page position', () => {
+  const document = new Document();
+  document.location = new URL('https://paratranz.cn/projects/14173/strings?file=9&page=2');
+  document.nodes = Array.from({ length: 5 }, (_, index) => {
+    const row = new Node(document);
+    row.className = index === 4 ? 'string active' : 'string';
+    row.setAttribute('data-string-id', 101 + index);
+    row.setAttribute('data-row-index', 100 + index);
+    return row;
+  });
+  const site = load(document);
+  const visible = site.visibleStringRows(document).at(-1);
+  assert.deepEqual([visible.id, visible.rowIndex, visible.visibleIndex, visible.index], [105, 104, 4, undefined]);
+  assert.equal(site.currentStringRow(document).rowIndex, 104);
+  const indexes = [];
+  const stop = site.onSentenceChange(index => indexes.push(index));
+  assert.deepEqual(indexes, [4]);
+  stop();
+});
+
+test('Vue editor identity works with an inner, outer or combined string-editor and a read-only control', () => {
+  for (const nesting of ['inner', 'outer', 'combined']) {
+    const document = new Document();
+    const editor = new Node(document);
+    editor.className = nesting === 'combined' ? 'editor string-editor' : 'editor';
+    const component = nesting === 'combined' ? editor : new Node(document);
+    component.className = nesting === 'combined' ? editor.className : 'string-editor';
+    if (nesting === 'inner') editor.appendChild(component);
+    if (nesting === 'outer') component.appendChild(editor);
+    document.nodes = [nesting === 'outer' ? component : editor];
+    component.__vue__ = { item: { id: '105', file: '18', rowIndex: 104, key: 'vue', original: 'Source', translation: '服务器译文' } };
+    const control = new Node(document, '', 'textarea');
+    control.className = 'translation';
+    control.value = '当前译文';
+    const another = new Node(document, '', 'textarea');
+    another.className = 'translation active';
+    another.value = '不可借用';
+    const controls = [control];
+    installTextareaControls(editor, controls);
+    if (nesting === 'outer') component.querySelectorAll = editor.querySelectorAll;
+    isolateEditorQueries(document, editor);
+    const query = document.querySelector.bind(document);
+    document.querySelector = selector => selector === '.string-editor' ? component : query(selector);
+    const site = load(document);
+    assert.equal(site.currentStringRow(document).translation, '当前译文', nesting);
+    control.disabled = true;
+    const disabled = site.currentStringRow(document);
+    assert.deepEqual([disabled.id, disabled.fileId, disabled.rowIndex, disabled.control, disabled.readOnly, disabled.authoritative,
+      disabled.translation], [105, 18, 104, null, true, true, '服务器译文'], nesting);
+    control.disabled = false;
+    editor.appendChild(another);
+    controls.push(another);
+    assert.equal(site.currentStringRow(document).control, null, nesting);
+    document.activeElement = control;
+    assert.equal(site.currentStringRow(document).control, control, nesting);
+    document.activeElement = null;
+    component.__vue__.item.id = 'invalid';
+    another.className = 'translation';
+    assert.equal(site.currentEditorState(document), null, nesting);
+  }
+});
+
+test('route and file signals retry an in-place Vue page update and stop on identity changes, row clicks or teardown', () => {
+  const document = new Document();
+  document.location = new URL('https://paratranz.cn/projects/14173/strings?file=9');
+  document.defaultView = new EventTarget();
+  const component = new Node(document);
+  component.className = 'string-editor';
+  component.__vue__ = { item: { id: 5, file: 9, key: 'first', original: 'First' } };
+  document.nodes = [component];
+  const query = document.querySelector.bind(document);
+  document.querySelector = selector => selector === '.string-editor' ? component : query(selector);
+  const timers = new Map();
+  const seen = [];
+  const site = load(document);
+  const stop = site.observeCurrent({ onChange: row => seen.push(row?.id), setTimeout(callback, delay) {
+    const ticket = { delay };
+    timers.set(ticket, callback);
+    return ticket;
+  }, clearTimeout(ticket) { timers.delete(ticket); } });
+  const delays = () => [...timers.keys()].map(ticket => ticket.delay);
+  const retryDelays = [80, 250, 600, 1200];
+  const run = delay => {
+    const ticket = [...timers.keys()].find(value => value.delay === delay);
+    const callback = timers.get(ticket);
+    timers.delete(ticket);
+    callback();
+  };
+  const next = new Node(document, '2', 'button');
+  next.className = 'page-link';
+  document.listeners.click({ target: next });
+  assert.deepEqual(delays(), retryDelays);
+  run(80);
+  assert.deepEqual(delays(), [250, 600, 1200]);
+  component.__vue__.item = { id: 105, file: 9, key: 'next', original: 'Next' };
+  run(250);
+  assert.deepEqual(seen, [5, 105]);
+  assert.deepEqual(delays(), []);
+
+  const select = new Node(document, '', 'select');
+  select.setAttribute('name', 'file');
+  document.listeners.change({ type: 'change', target: select });
+  assert.deepEqual(delays(), retryDelays);
+  document.location.search = '?file=18';
+  document.defaultView.dispatchEvent(new Event('popstate'));
+  assert.deepEqual(delays(), retryDelays);
+  document.location.hash = '#latest';
+  document.defaultView.dispatchEvent(new Event('hashchange'));
+  assert.deepEqual(delays(), retryDelays);
+  document.location.hash = '#silent';
+  run(80);
+  assert.deepEqual(delays(), []);
+  stop.notifyRouteChange();
+  const row = new Node(document, 'ID 201');
+  row.className = 'string';
+  document.listeners.click({ target: row });
+  assert.equal(seen.at(-1), 201);
+  assert.deepEqual(delays(), []);
+  stop.refresh();
+  assert.equal(seen.at(-1), 105);
+  stop.notifyRouteChange();
+  stop();
+  document.defaultView.dispatchEvent(new Event('hashchange'));
+  assert.deepEqual(delays(), []);
+});
+
+test('mutations inside retained Vue editor and list row descendants refresh the authoritative identity', () => {
+  const document = new Document();
+  const component = new Node(document);
+  component.className = 'string-editor';
+  component.__vue__ = { item: { id: 5, file: 9 } };
+  const row = new Node(document);
+  row.className = 'string';
+  const label = row.appendChild(new Node(document));
+  const text = label.appendChild(new Node(document, 'label', '#text'));
+  const editorText = component.appendChild(new Node(document, 'value', '#text'));
+  document.nodes = [component, row];
+  const query = document.querySelector.bind(document);
+  document.querySelector = selector => selector === '.string-editor' ? component : query(selector);
+  let mutate;
+  class Observer {
+    constructor(callback) { mutate = callback; }
+    observe(_target, options) { assert.equal(options.characterData, true); }
+    disconnect() {}
+  }
+  const frames = [];
+  const seen = [];
+  const site = load(document);
+  const stop = site.observeCurrent({ MutationObserver: Observer, onChange: value => seen.push(value.id),
+    requestAnimationFrame(callback) { frames.push(callback); } });
+  for (const [index, [type, target]] of [['characterData', text], ['childList', label], ['attributes', label],
+    ['characterData', editorText]].entries()) {
+    component.__vue__.item.id = 105 + index;
+    mutate([{ type, target, attributeName: 'title' }]);
+    assert.equal(frames.length, 1);
+    frames.shift()();
+  }
+  assert.deepEqual(seen, [5, 105, 106, 107, 108]);
+  stop();
+});
+
 test('an explicit site no-selection signal confirms a same-route clear', async () => {
   const document = new Document();
   const row = new Node(document);
@@ -1237,6 +1400,131 @@ test('mountPanel accepts the UI host element and emits the visible row index', (
   const stop = site.onSentenceChange(value => { index = value; });
   assert.equal(index, 0);
   stop();
+});
+
+test('recognizes current ParaTranz labels and tooltip attributes, and falls back to at least two visible native controls', () => {
+  const document = new Document();
+  const sidebar = document.body.appendChild(new Node(document));
+  sidebar.className = 'sidebar-right';
+  document.querySelector = () => sidebar;
+  const site = load(document);
+  const list = sidebar.appendChild(new Node(document, '', 'UL'));
+  const first = list.appendChild(new Node(document, '', 'LI')).appendChild(new Node(document, 'First', 'A'));
+  first.className = 'nav-link';
+  const second = list.appendChild(new Node(document, '', 'LI')).appendChild(new Node(document, 'Second', 'BUTTON'));
+  list.className = 'nav nav-pills';
+  for (const label of ['详情', '信息', '上下文', '备注', '建议', 'AI']) {
+    second.textContent = label;
+    assert.equal(site.findTabReference(document), second);
+  }
+  second.textContent = 'Second';
+  for (const attribute of ['data-original-title', 'data-bs-original-title']) {
+    second.setAttribute(attribute, '备注 (3)');
+    assert.equal(site.findTabReference(document), second);
+    second.removeAttribute(attribute);
+  }
+  for (const className of ['nav nav-pills', 'nav nav-tabs', '']) {
+    list.className = className;
+    if (!className) list.setAttribute('role', 'tablist');
+    assert.equal(site.findTabReference(document), second);
+    first.style.display = 'none';
+    assert.equal(site.visibleNode(first), false);
+    assert.equal(site.findTabReference(document), null);
+    first.style.display = '';
+  }
+});
+
+test('inserts after the last native tab and keeps the panel within the right sidebar', () => {
+  const document = new Document();
+  const sidebar = document.body.appendChild(new Node(document));
+  sidebar.className = 'sidebar-right';
+  document.querySelector = () => sidebar;
+  const outside = document.body.appendChild(new Node(document));
+  outside.setAttribute('role', 'tabpanel');
+  document.getElementById = () => outside;
+  const list = sidebar.appendChild(new Node(document));
+  list.setAttribute('role', 'tablist');
+  const history = list.appendChild(new Node(document, '历史', 'BUTTON'));
+  history.setAttribute('aria-controls', 'out-of-bounds');
+  const native = list.appendChild(new Node(document, 'Second', 'BUTTON'));
+  const nativePane = list.appendChild(new Node(document));
+  nativePane.setAttribute('role', 'tabpanel');
+  nativePane.appendChild(new Node(document, 'Panel action', 'BUTTON'));
+  const site = load(document);
+  const controller = site.mountPanel({ document, reference: history });
+  assert.deepEqual(list.children, [history, native, controller.tab, nativePane]);
+  assert.equal(controller.panel.parentElement, sidebar);
+  controller.destroy();
+  assert.equal(site.mountPanel({ document, reference: history, panelParent: outside }).panel.parentElement, sidebar);
+});
+
+test('reuses a visible controller with the trimmed label and repairs a dirty controller', () => {
+  const document = new Document();
+  const sidebar = document.body.appendChild(new Node(document));
+  sidebar.className = 'sidebar-right';
+  document.querySelector = () => sidebar;
+  const reference = sidebar.appendChild(new Node(document, '历史', 'BUTTON'));
+  const site = load(document);
+  const options = { document, reference };
+  let controller = site.mountPanel(options);
+  controller.tab.textContent = ' Sorcery校对 ';
+  assert.equal(site.mountPanel(options), controller);
+  for (const dirty of [
+    handle => { handle.tab.textContent = '历史'; },
+    handle => { handle.tab.hidden = true; },
+    handle => { handle.panel.remove(); document.body.appendChild(handle.panel); },
+    handle => { handle.panel = null; },
+  ]) {
+    const previous = controller;
+    dirty(previous);
+    controller = site.mountPanel(options);
+    assert.notEqual(controller, previous);
+    assert.equal(previous.tab.isConnected, false);
+    assert.equal(controller.tab.textContent, 'Sorcery校对');
+    assert.equal(controller.panel.parentElement, sidebar);
+  }
+});
+
+test('reapplies the shown state after Vue handles the click and clears the pending timer on destroy', () => {
+  const document = new Document();
+  const sidebar = document.body.appendChild(new Node(document));
+  sidebar.className = 'sidebar-right';
+  document.querySelector = () => sidebar;
+  const reference = sidebar.appendChild(new Node(document, '历史', 'BUTTON'));
+  const timers = new Map();
+  let nextId = 0;
+  document.defaultView = {
+    setTimeout(callback, delay) { assert.equal(delay, 0); timers.set(++nextId, callback); return nextId; },
+    clearTimeout(id) { timers.delete(id); },
+  };
+  const site = load(document);
+  const controller = site.mountPanel({ document, reference });
+  controller.tab.click();
+  assert.equal(controller.isCurrentActive(), true);
+  controller.tab.setAttribute('aria-selected', 'false');
+  reference.setAttribute('aria-selected', 'true');
+  controller.panel.hidden = true;
+  const drain = () => {
+    const [id, callback] = timers.entries().next().value;
+    timers.delete(id);
+    callback();
+  };
+  drain();
+  assert.equal(controller.isCurrentActive(), true);
+  assert.equal(controller.panel.hidden, false);
+  assert.equal(reference.getAttribute('aria-selected'), 'false');
+  controller.tab.click();
+  const afterHide = timers.values().next().value;
+  controller.hide();
+  assert.equal(timers.size, 0);
+  afterHide();
+  assert.equal(controller.panel.hidden, true);
+  controller.tab.click();
+  const late = timers.values().next().value;
+  controller.destroy();
+  assert.equal(timers.size, 0);
+  late();
+  assert.equal(controller.panel.hidden, true);
 });
 
 test('mounted review panel sizes the right column only while shown', () => {

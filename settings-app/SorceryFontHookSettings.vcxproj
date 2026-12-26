@@ -45,7 +45,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(SolutionDir)runtime\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)runtime\include;$(SolutionDir)shared\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <ExceptionHandling>Sync</ExceptionHandling>
       <RuntimeTypeInfo>false</RuntimeTypeInfo>
       <WarningLevel>Level4</WarningLevel>
@@ -57,7 +57,7 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <EntryPointSymbol>wmainCRTStartup</EntryPointSymbol>
-      <AdditionalDependencies>Bcrypt.lib;User32.lib;Comctl32.lib;d2d1.lib;dwrite.lib;windowscodecs.lib;dwmapi.lib;ole32.lib;shell32.lib;gdi32.lib;winhttp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>Bcrypt.lib;User32.lib;Comctl32.lib;d2d1.lib;dwrite.lib;windowscodecs.lib;dwmapi.lib;ole32.lib;shell32.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalManifestDependencies>type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='x86' publicKeyToken='6595b64144ccf1df' language='*';%(AdditionalManifestDependencies)</AdditionalManifestDependencies>
       <IgnoreSpecificDefaultLibraries Condition="!Exists('$(UniversalCRTSdkDir)Lib\$(WindowsTargetPlatformVersion)\ucrt\x86\OLDNAMES.lib')">OLDNAMES.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <AdditionalOptions>/Brepro %(AdditionalOptions)</AdditionalOptions>
@@ -79,8 +79,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="..\runtime\include\sfh\utf8.h" />
-    <ClInclude Include="..\runtime\include\sfh\manager_settings.h" />
+    <ClInclude Include="..\shared\include\sfh\utf8.h" />
+    <ClInclude Include="..\shared\include\sfh\manager_settings.h" />
     <ClInclude Include="launcher_manager_ui.h" />
     <ClInclude Include="launcher_manager_resource_ids.h" />
     <ClInclude Include="manager_glyphs.h" />
@@ -88,23 +88,29 @@
     <ClInclude Include="manager_font_builder.h" />
     <ClInclude Include="manager_font_builder_ui.h" />
     <ClInclude Include="manager_ui_layout.h" />
+    <ClInclude Include="ui_layout_rects.h" />
+    <ClInclude Include="ui_task_queue.h" />
     <ClInclude Include="manager_obb_assets.h" />
     <ClInclude Include="manager_overlay_ops.h" />
     <ClInclude Include="manager_pack_import.h" />
     <ClInclude Include="manager_page_curl.h" />
-    <ClInclude Include="..\runtime\include\sfh\native_archive_io.h" />
-    <ClInclude Include="..\runtime\include\sfh\native_json.h" />
-    <ClInclude Include="..\runtime\include\sfh\vector_font_binding.h" />
-    <ClInclude Include="..\runtime\include\sfh\win32_handle.h" />
-    <ClInclude Include="..\runtime\include\sfh\obb_archive.h" />
+    <ClInclude Include="..\shared\include\sfh\native_archive_io.h" />
+    <ClInclude Include="..\shared\include\sfh\native_json.h" />
+    <ClInclude Include="..\shared\include\sfh\vector_font_binding.h" />
+    <ClInclude Include="..\shared\include\sfh\win32_handle.h" />
+    <ClInclude Include="..\shared\include\sfh\obb_archive.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\runtime\src\native_archive_io.cpp" />
-    <ClCompile Include="..\runtime\src\native_json.cpp" />
-    <ClCompile Include="..\runtime\src\obb_archive.cpp" />
+    <ClCompile Include="..\shared\src\native_archive_io.cpp" />
+    <ClCompile Include="..\shared\src\native_json.cpp" />
+    <ClCompile Include="..\shared\src\obb_archive.cpp" />
     <ClCompile Include="settings_main.cpp" />
     <ClCompile Include="manager_ui_resources.cpp" />
     <ClCompile Include="manager_ui_pages.cpp" />
+    <ClCompile Include="page_home.cpp" />
+    <ClCompile Include="page_settings.cpp" />
+    <ClCompile Include="page_gallery.cpp" />
+    <ClCompile Include="page_font_picker.cpp" />
     <ClCompile Include="manager_ui_curl.cpp" />
     <ClCompile Include="manager_ui_input.cpp" />
     <ClCompile Include="manager_ui_window.cpp" />
@@ -119,6 +125,7 @@
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="launcher_manager_resources.rc" />
+    <Image Include="manager_assets\chrome\spellbook_*.jpg" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />

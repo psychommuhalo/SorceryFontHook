@@ -12,6 +12,18 @@ bool RectF::contains(float x, float y) const noexcept {
 
 D2D1_RECT_F RectF::d2d() const noexcept { return D2D1::RectF(l, t, r, b); }
 
+BookRaster BookRaster::Fit(UINT width, UINT height) noexcept {
+    if (width >= 2 && height && std::lround(width * kBookH / kBookW) == static_cast<LONG>(height)) {
+        const auto size = D2D1::SizeU(width, height);
+        return {size, {0, 0}, size};
+    }
+    const auto scale = std::min(width / kBookW, height / kBookH);
+    const auto w = std::max(2L, std::lround(scale * kBookW));
+    const auto h = std::max(1L, std::lround(scale * kBookH));
+    return {D2D1::SizeU(w, h), {(static_cast<LONG>(width) - w) / 2, (static_cast<LONG>(height) - h) / 2},
+            D2D1::SizeU(width, height)};
+}
+
 UINT BookRaster::Spine() const noexcept { return pixels.width / 2; }
 
 D2D1_SIZE_U BookRaster::PagePixels(bool right) const noexcept {
@@ -187,6 +199,27 @@ void SpellbookApp::PaintFrame(HDC copy_to_dc) {
     } frame_guard{painting_frame};
     if (!copy_to_dc) paint_retry = true;
     if (!EnsureDeviceResources()) return;
+    if (live_resizing && !copy_to_dc && frame_rt) {
+        ComPtr<ID2D1Bitmap> cached_frame;
+        HRESULT hr = frame_rt->GetBitmap(&cached_frame);
+        if (SUCCEEDED(hr) && cached_frame) {
+            const auto raster = ClientRaster(hwnd);
+            const float x = static_cast<float>(raster.origin.x);
+            const float y = static_cast<float>(raster.origin.y);
+            const auto bounds = D2D1::RectF(x, y, x + raster.pixels.width, y + raster.pixels.height);
+            rt->BeginDraw();
+            rt->SetTransform(D2D1::Matrix3x2F::Identity());
+            rt->Clear(D2D1::ColorF(0x18130E));
+            rt->DrawBitmap(cached_frame.Get(), bounds, 1.0f, D2D1_BITMAP_INTERPOLATION_MODE_LINEAR);
+            hr = rt->EndDraw();
+            if (SUCCEEDED(hr)) {
+                paint_retry = false;
+                return;
+            }
+            if (hr == D2DERR_RECREATE_TARGET) ReleaseDeviceResources();
+            else ReleaseFrameTargets();
+        }
+    }
     UploadVisiblePageBitmaps();
     const auto raster = ClientRaster(hwnd);
     const bool turning = curl.active && (curl.dragging || curl.animating || curl.riffle_active);
@@ -201,7 +234,7 @@ void SpellbookApp::PaintFrame(HDC copy_to_dc) {
         next = spreads[(k + 1) * 5 / curl.riffle_total];
     }
     if (spread == 1 && !curl.active && glyph_check_due) {
-        StartGlyphCheck(false);
+        StartGlyphCheck(true);
     }
     if (current == 1 || next == 1) {
         EnsureEditControlsCreated();
@@ -229,7 +262,7 @@ void SpellbookApp::PaintFrame(HDC copy_to_dc) {
 
     auto left_page = [&](int index) -> ID2D1Bitmap* {
         if (index == 1) return p1_l_bmp.Get();
-        if (index == 2) return bmp_mon_gal_l || !curl.riffle_active ? bmp_mon_gal_l.Get() : bmp_spell_pages[0].Get();
+        if (index == 2) return GalleryPageBitmap(*this, false);
         if (index == 3) return p3_l_bmp.Get();
         if (index >= 4) {
             auto* page = bmp_spell_pages[(index - 4) * 2].Get();
@@ -240,8 +273,7 @@ void SpellbookApp::PaintFrame(HDC copy_to_dc) {
     auto right_page = [&](int index) -> ID2D1Bitmap* {
         if (index == 0) return p0_r_bmp.Get();
         if (index == 1) return p1_r_bmp.Get();
-        if (index == 2 && bmp_mon_gal_r) return bmp_mon_gal_r.Get();
-        if (index == 2 && curl.riffle_active && bmp_spell_pages[1]) return bmp_spell_pages[1].Get();
+        if (index == 2) return GalleryPageBitmap(*this, true);
         if (index == 3) return p3_r_bmp.Get();
         if (index >= 4) {
             auto* page = bmp_spell_pages[(index - 4) * 2 + 1].Get();
@@ -297,8 +329,8 @@ void SpellbookApp::PaintFrame(HDC copy_to_dc) {
                                back ? back : bmp_leaf_right.Get(), !back);
     }
 
-    // 5. Discreet Top-Right Window Buttons (top: 2.0%, right: 2.2% — zero content overlap)
-    auto draw_win_btn = [&](float cx, float cy, bool is_close, bool hovered, bool disabled) {
+    auto draw_win_btn = [&](Vec2 center, bool is_close, bool hovered, bool disabled) {
+        const auto [cx, cy] = center;
         const float r = 17.5f;
         const float opacity = disabled ? 0.35f : 1.0f;
         const bool wax = is_close && hovered && !disabled;
@@ -330,19 +362,44 @@ void SpellbookApp::PaintFrame(HDC copy_to_dc) {
             }
         }
     };
-    draw_win_btn(kBookW - 82.0f, 36.0f, false, hover_hit == HitId::win_min, false);
-    draw_win_btn(kBookW - 40.0f, 36.0f, true, hover_hit == HitId::win_close, !CanClose());
+    draw_win_btn(ui_layout::kWindowMinCenter, false, hover_hit == HitId::win_min, false);
+    draw_win_btn(ui_layout::kWindowCloseCenter, true, hover_hit == HitId::win_close, !CanClose());
 
     // 6. Torn-Linen Floating Toast
     const std::uint64_t now = GetTickCount64();
     if (!toast_text.empty() && now < toast_until_ms) {
-        const float tw = std::clamp(static_cast<float>(toast_text.size()) * 22.0f + 86.0f, 220.0f, 560.0f);
-        const float th = 56.0f;
-        const auto tr = D2D1::RectF((kBookW - tw) * 0.5f, kBookH * 0.915f - th * 0.5f,
-                                    (kBookW + tw) * 0.5f, kBookH * 0.915f + th * 0.5f);
-        DrawTornPaperScrap(target, tr);
-        auto fmt_t = MakeFormat(false, 21.0f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
-        DrawTextLine(target, toast_text, fmt_t.Get(), tr, kColInk);
+        constexpr float layout_width = kBookW - 200.0f;
+        constexpr float bottom_margin = kBookH * 0.055f;
+        constexpr float max_height = kBookH - bottom_margin - 90.0f;
+        if (!toast_format) {
+            toast_layout.Reset();
+            for (float size = 21.0f; size >= 1.0f; size *= 0.8f) {
+                auto format = MakeFormat(false, size, true, false, DWRITE_TEXT_ALIGNMENT_CENTER,
+                                         DWRITE_PARAGRAPH_ALIGNMENT_NEAR, DWRITE_WORD_WRAPPING_CHARACTER);
+                ComPtr<IDWriteTextLayout> layout;
+                if (!format || FAILED(dw_factory->CreateTextLayout(toast_text.data(),
+                        static_cast<UINT32>(toast_text.size()), format.Get(), layout_width, max_height, &layout))) break;
+                DWRITE_TEXT_METRICS metrics{};
+                if (FAILED(layout->GetMetrics(&metrics))) break;
+                if (metrics.height > max_height) continue;
+                toast_layout_width = metrics.widthIncludingTrailingWhitespace;
+                toast_layout_height = metrics.height;
+                toast_layout = std::move(layout);
+                toast_format = std::move(format);
+                break;
+            }
+        }
+        if (toast_layout) {
+            const float width = std::max(220.0f, toast_layout_width + 86.0f);
+            const float height = std::max(56.0f, toast_layout_height + 24.0f);
+            const float bottom = kBookH - bottom_margin;
+            DrawTornPaperScrap(target, D2D1::RectF((kBookW - width) * 0.5f, bottom - height,
+                                                   (kBookW + width) * 0.5f, bottom));
+            if (auto* ink = SolidBrush(target, kColInk)) {
+                target->DrawTextLayout(D2D1::Point2F((kBookW - layout_width) * 0.5f,
+                    bottom - (height + toast_layout_height) * 0.5f), toast_layout.Get(), ink);
+            }
+        }
     }
 
     // 7. Drag-and-Drop Torn-Linen Overlay
@@ -371,7 +428,7 @@ void SpellbookApp::PaintFrame(HDC copy_to_dc) {
         target->SetTransform(identity);
         HDC source = nullptr;
         if (SUCCEEDED(gdi->GetDC(D2D1_DC_INITIALIZE_MODE_COPY, &source))) {
-            BitBlt(copy_to_dc, 0, 0, static_cast<int>(raster.pixels.width),
+            BitBlt(copy_to_dc, raster.origin.x, raster.origin.y, static_cast<int>(raster.pixels.width),
                    static_cast<int>(raster.pixels.height), source, 0, 0, SRCCOPY);
             const RECT unchanged{};
             gdi->ReleaseDC(&unchanged);
@@ -386,10 +443,12 @@ void SpellbookApp::PaintFrame(HDC copy_to_dc) {
     ComPtr<ID2D1Bitmap> completed_frame;
     hr = frame_rt->GetBitmap(&completed_frame);
     if (SUCCEEDED(hr)) {
-        const auto bounds = D2D1::RectF(0.0f, 0.0f, static_cast<float>(raster.pixels.width),
-                                      static_cast<float>(raster.pixels.height));
+        const float x = static_cast<float>(raster.origin.x);
+        const float y = static_cast<float>(raster.origin.y);
+        const auto bounds = D2D1::RectF(x, y, x + raster.pixels.width, y + raster.pixels.height);
         rt->BeginDraw();
         rt->SetTransform(identity);
+        rt->Clear(D2D1::ColorF(0x18130E));
         rt->DrawBitmap(completed_frame.Get(), bounds, 1.0f, D2D1_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR);
         hr = rt->EndDraw();
     }

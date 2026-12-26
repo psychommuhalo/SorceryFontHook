@@ -1,6 +1,6 @@
 #pragma once
 
-#include "sfh/font_format.h"
+#include "sfh/atlas_image.h"
 #include "sfh/config.h"
 #include "sfh/font_proxy.h"
 #include "sfh/hook_control.h"
@@ -8,8 +8,8 @@
 #include "sfh/typography_engine.h"
 #include "sfh/runtime_bridge.h"
 
-#include <array>
 #include <cstddef>
+#include <filesystem>
 #include <memory>
 #include <optional>
 #include <span>
@@ -19,26 +19,9 @@
 namespace sfh {
 
 class DynamicFontAtlas;
-
-enum class Route {
-    original,
-    external,
-};
-
-struct RouteDecision {
-    Route route{Route::original};
-    RunPlan plan;
-    PlanError error{PlanError::none};
-};
-
-struct DiagnosticObservation {
-    std::uint16_t codepoint{};
-    std::uint32_t master_index{};
-    std::uint32_t run_length{};
-    std::uint32_t distinct_codepoint_count{};
-};
-
-using CarrierFont = std::array<std::byte, sizeof(DiskHeader) + sizeof(DiskGlyph)>;
+struct DynamicFontAtlasOptions;
+std::optional<OriginalWesternFont> load_original_western_font(const std::filesystem::path& game_root,
+                                                              std::size_t profile) noexcept;
 
 class FontIdentityRegistry {
 public:
@@ -66,16 +49,20 @@ public:
     FontHookState(const RuntimeApi& api, const Config& config, ProxyRegistry& proxies,
                   ObjcClass proxy_class, Logger* logger = nullptr,
                   const LocaleState* locale_state = nullptr) noexcept;
+    ~FontHookState() noexcept;
+    FontHookState(const FontHookState&) = delete;
+    FontHookState& operator=(const FontHookState&) = delete;
 
     bool bind_dynamic_atlas(std::string_view original_name, std::shared_ptr<const MasterFont> western,
                             std::unique_ptr<DynamicFontAtlas> atlas) noexcept;
+    bool bind_lazy_dynamic_atlas(std::string_view original_name, DynamicFontAtlasOptions options,
+                                 std::filesystem::path game_root) noexcept;
     bool prepare(RuntimeBridge& bridge, HookGate& gate) noexcept;
     bool stage(HookTransaction& transaction) noexcept;
     bool release_cached_proxies_after_idle() noexcept;
     void retire_after_rollback() noexcept;
     bool mapping_enabled(std::string_view original_name) const noexcept;
     const FontIdentityRegistry& identities() const noexcept;
-    std::optional<DiagnosticObservation> diagnostic_observation() const noexcept;
 
 private:
     std::shared_ptr<State> state_;

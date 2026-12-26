@@ -48,6 +48,27 @@ def _format_arguments(text: str) -> list[tuple[str | None, str]]:
     return arguments
 
 
+PRONOUN_PREFIX = "combat.pronoun."
+
+
+def combat_pronouns_tsv(rows: Iterable[Mapping[str, Any]]) -> bytes:
+    lines = ["gender\tword\ttranslation\n"]
+    for row in rows:
+        key = row["key"]
+        if not key.startswith(PRONOUN_PREFIX) or row["stage"] <= 0:
+            continue
+        gender, _, word = key[len(PRONOUN_PREFIX):].partition(".")
+        translation = row["translation"].strip()
+        if not translation:
+            continue
+        if (gender not in {"neuter", "male", "female", "plural"}
+                or word not in {"he", "his", "he's", "him", "himself"}
+                or any(c in translation for c in "\t\r\n\0")):
+            raise ValueError(f"Invalid combat pronoun: {key}")
+        lines.append(f"{gender}\t{word}\t{translation}\n")
+    return "".join(lines).encode()
+
+
 def compile_ui_strings(
     rows: Iterable[Mapping[str, Any]],
     *,
@@ -59,7 +80,7 @@ def compile_ui_strings(
         key, original, translation, stage = (
             row["key"], row["original"], row["translation"], row["stage"]
         )
-        if stage <= 0:
+        if stage <= 0 or key.startswith(PRONOUN_PREFIX):
             continue
         text = translation.strip()
         if not text or text == original.strip():

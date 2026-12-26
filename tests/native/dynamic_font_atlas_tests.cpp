@@ -956,7 +956,7 @@ SFH_TEST(dynamic_font_atlas_wgl_readback_preserves_pixels_and_unpack_state) {
     const auto get_parameter = graphics_function<decltype(&glGetTexParameteriv)>(gl, "glGetTexParameteriv");
 
     const auto window = CreateWindowExW(0, L"STATIC", L"", WS_POPUP | WS_CLIPSIBLINGS | WS_CLIPCHILDREN,
-                                        0, 0, 1, 1, nullptr, nullptr, nullptr, nullptr);
+                                        0, 0, 64, 64, nullptr, nullptr, nullptr, nullptr);
     SFH_REQUIRE(window);
     const auto dc = GetDC(window);
     SFH_REQUIRE(dc);
@@ -982,8 +982,27 @@ SFH_TEST(dynamic_font_atlas_wgl_readback_preserves_pixels_and_unpack_state) {
     SFH_REQUIRE(sfh::DynamicFontAtlas::has_current_context());
     SFH_REQUIRE(sfh::DynamicFontAtlas::current_context() == modern_context);
     const auto viewport = graphics_function<decltype(&glViewport)>(gl, "glViewport");
+    const auto gen_framebuffers = std::bit_cast<void(WINAPI*)(int, unsigned*)>(wgl_proc("glGenFramebuffers"));
+    const auto bind_framebuffer = std::bit_cast<void(WINAPI*)(unsigned, unsigned)>(wgl_proc("glBindFramebuffer"));
+    const auto delete_framebuffers = std::bit_cast<void(WINAPI*)(int, const unsigned*)>(wgl_proc("glDeleteFramebuffers"));
+    SFH_REQUIRE(gen_framebuffers && bind_framebuffer && delete_framebuffers);
+    constexpr unsigned framebuffer_target = 0x8d40; // GL_FRAMEBUFFER
+    GLuint framebuffer{};
+    gen_framebuffers(1, &framebuffer);
+    SFH_REQUIRE(framebuffer);
+    bind_framebuffer(framebuffer_target, framebuffer);
     viewport(0, 0, 17, 29);
     SFH_REQUIRE(sfh::DynamicFontAtlas::viewport_height() == 29);
+    bind_framebuffer(framebuffer_target, 0);
+    viewport(0, 0, 64, 64);
+    SFH_REQUIRE(sfh::DynamicFontAtlas::viewport_height() == 64);
+    delete_framebuffers(1, &framebuffer);
+    SFH_REQUIRE(sfh::DynamicFontAtlas::display_scale() == 0.f);
+    viewport(0, 0, 64, 0);
+    for (int i = 0; i < 63; ++i) SFH_REQUIRE(sfh::DynamicFontAtlas::viewport_height() == 64);
+    SFH_REQUIRE(sfh::DynamicFontAtlas::viewport_height() == 0);
+    viewport(0, 0, 64, 64);
+    SFH_REQUIRE(sfh::DynamicFontAtlas::viewport_height() == 64);
 
     GLuint prior_binding{};
     gen_textures(1, &prior_binding);

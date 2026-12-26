@@ -2,15 +2,19 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import sentences from '../userscript/30-sentences.js';
+import writeback from '../userscript/49-writeback.js';
 
 const {
   addressContains, approvedEmpty, buildFastIndex, completeSentenceView, currentRowContext,
-  effectiveStage, rebuildCurrent, rebuildFile, rebuildFileAsync, rowUsesTranslation, templateAddress,
+  effectiveStage, isTemplateRow, rebuildCurrent, rebuildFile, rebuildFileAsync, rowUsesTranslation, templateAddress,
 } = sentences;
 
 const load = file => JSON.parse(readFileSync(new URL(`../../utf8/模版句/${file}`, import.meta.url), 'utf8'));
 const s1 = () => load('Sorcery1/Sorcery1_Localization.csv.json');
-const s2 = () => load('Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json');
+const s2 = () => [
+  ...load('Sorcery2/Sorcery2.csv.__ptpart-001-of-002.json'),
+  ...load('Sorcery2/Sorcery2.csv.__ptpart-002-of-002.json'),
+];
 const find = (rows, pattern) => {
   const row = rows.find(value => pattern.test(value.key));
   assert.ok(row, String(pattern));
@@ -41,6 +45,74 @@ test('translation stage preserves approved deletions, unchanged targets and nonb
     assert.equal(completeSentenceView(select([row])(row)).chinese, target, JSON.stringify(row));
   }
   assert.equal(effectiveStage({ stage: 0, translation: ' ' }), 1);
+});
+
+test('authored battle templates keep their English literals and report them', () => {
+  const rows = load('Sorcery1/FightScenes/elvin_extract.csv.json')
+    .filter(row => /opening\.plays\.playerLines\.strong\.0\.0(?:\.|$)/.test(row.key));
+  const root = find(rows, /\.0\.0\.__template__$/);
+  const fixed = find(rows, /\.0\.0\.0$/);
+  assert.ok(fixed.translation.includes('毫不迟疑'));
+  root.translation = 'You waste no time, and ⟦BearDownOnHim:01⟧。接着，⟦ButHeIsToo:02⟧';
+  const sentence = select(rows)(root);
+  const display = completeSentenceView(sentence);
+  assert.match(display.chinese, /^You waste no time, and \{猛地向他冲去\|直取他的咽喉\}/);
+  assert.equal(display.warning?.reason, 'untranslated_fight_english');
+  assert.equal(sentence.authorTargetIssues.find(issue => issue.key === root.key)?.reason, 'mixed_fight_english');
+
+  root.translation = '你毫不迟疑，⟦BearDownOnHim:01⟧。⟦ButHeIsToo:02⟧';
+  assert.equal(completeSentenceView(select(rows)(root)).warning, undefined);
+});
+
+test('battle context keeps the current formatStrings round and its numeric neighbors', () => {
+  const prefix = 'Sorcery1.skunkbear.situationContent.playerDefends.formatStrings.';
+  const row = (position, original) => ({ key: prefix + position, original, translation: original, stage: 2 });
+  const previous = row('0.0.0.0', 'Previous.');
+  const first = row('0.0.1.2', 'Current ');
+  const selected = row('0.0.1.10', 'round.');
+  const next = row('0.0.10.0', 'Next.');
+  const rows = [next, selected, previous, first];
+  const index = buildFastIndex(rows);
+  const result = sentences.battleContext(index, selected);
+  assert.deepEqual([result.previous.id, result.current.id, result.next.id], ['0.0.0', '0.0.1', '0.0.10']);
+  assert.equal(result.current.english, 'Current round.');
+  assert.equal(result.current.sentenceAST.english.children[1].children[0].row.key, selected.key);
+});
+
+test('glue removes only standalone Chinese gaps and keeps legal English spaces', () => {
+  const rows = load('Sorcery1/FightScenes/elvin_extract.csv.json')
+    .filter(row => /opening\.plays\.playerLines\.strong\.0\.0(?:\.|$)/.test(row.key));
+  const root = find(rows, /\.0\.0\.__template__$/);
+  const leaf = find(rows, /\.0\.0\.1\.then$/);
+  root.translation = '⟦BearDownOnHim:01⟧ ⟦ButHeIsToo:02⟧';
+  const twoBranches = /\{猛地向他冲去\|直取他的咽喉\}\{可他的动作更快/;
+  assert.match(completeSentenceView(select(rows)(root)).chinese, twoBranches);
+
+  leaf.translation = 'take aim';
+  const mixed = completeSentenceView(select(rows)(root));
+  assert.match(mixed.chinese, /\{take aim\|直取他的咽喉\} \{可他的动作更快/);
+  assert.equal(mixed.warning?.reason, 'untranslated_fight_english');
+
+  leaf.translation = ' ';
+  leaf.stage = 0;
+  assert.match(completeSentenceView(select(rows)(root)).chinese, /\{\|直取他的咽喉\}\{可他的动作更快/);
+});
+
+test('all eleven 255-character body keys retain their API identity and bind by topology', () => {
+  const rows = s2().map((row, rowIndex) => ({ ...row, id: rowIndex + 1, fileId: 20, rowIndex }));
+  const clipped = rows.filter(row => row.key.length === 255 && isTemplateRow(row));
+  assert.equal(clipped.length, 11);
+  const current = select(rows);
+  for (const row of clipped) {
+    const key = row.key;
+    assert.ok(templateAddress(row)?.window, key);
+    const preview = current(row);
+    assert.equal(preview?.kind, 'template', key);
+    assert.ok(preview.rows.some(member => member.key === key), key);
+    assert.equal(row.key, key);
+  }
+  assert.equal(isTemplateRow({ key: 'x'.repeat(255) }), false);
+  assert.equal(isTemplateRow({ key: clipped[0].key.slice(0, 254) + 'z' }), false);
 });
 
 test('a route-less single file claims exact fixed literals and exact leaves containing spell codes', () => {
@@ -217,4 +289,19 @@ test('vlada_game_hub resolves a reciprocal child window that uses a local root e
   assert.match(preview.chineseComplete, /\{with glee\|\|for the third time\|\}\{counting\|stacking\}筹码/);
   const binding = preview.slotBindings.find(value => value.token === '⟦WaitingToPlay:03⟧');
   assert.deepEqual(binding.childBodyPaths.get(binding.childBodies[0]), ['children', 0, 'options', 1]);
+});
+
+test('battle plays use the selected leaf in the same scene without changing the editable sentence', () => {
+  const rows = load('Sorcery1/FightScenes/assassin_extract.csv.json');
+  const index = buildFastIndex(rows);
+  const selected = find(rows, /playerDefends\.plays\.monsterLines\.strong\.0\.0\.1\.cycle\.1$/);
+  const view = sentences.battleContext(index, selected);
+  assert.match(view.format.chinese, /\[MONSTER TEXT\]/);
+  assert.ok(view.example.includes(selected.translation));
+  assert.doesNotMatch(view.example, /\[(?:PLAYER|MONSTER) TEXT\]/);
+  assert.ok(view.current.rows.every(row => row.key.includes('playerDefends.plays.monsterLines.strong.0.0')));
+  const opening = sentences.battleContext(index, find(rows, /opening\.plays\.playerLines\.weak\.0\.0$/));
+  assert.ok(opening.example.includes(opening.current.chinese));
+  assert.doesNotMatch(opening.example, /\[(?:PLAYER|MONSTER) TEXT\]/);
+  assert.equal(sentences.battleContext(index, find(rows, /monstersPlan\.plays\.monsterLines\.strong\.0\.0\.__template__$/)).format, undefined);
 });

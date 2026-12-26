@@ -15,6 +15,7 @@
   const adjacentTokens = new RegExp(`(${TOKEN_PATTERN.source})\\s+(?=${TOKEN_PATTERN.source})`, 'g');
 
   const AGGREGATE_NAME = 'Sorcery-ParaTranz-完整句中英对照.txt';
+  const TEMPLATE_SEQUENCE_NAME = 'Sorcery-ParaTranz-带模板序列完整句.txt';
   const UNTRANSLATED_NAME = 'Sorcery-ParaTranz-未翻译部分.txt';
   const UNTRANSLATED_DIRECTORY = '未翻译部分';
   const DEFAULT_CONCURRENCY = 6;
@@ -436,12 +437,21 @@
   function* artifactSteps(file, rebuilt, sentences, inputRows, options) {
     const path = filePath(file);
     const pairs = yield* pairSteps(rebuilt, sentences);
+    const records = [];
+    if (options.aipe) {
+      for (const sentence of rebuilt) {
+        if (sentence.row?.id && sentence.kind !== 'fallback') {
+          records.push(options.aipe.record(sentence, options.projectId, fileId(file)));
+        }
+        yield;
+      }
+    }
     const authorTargets = yield* unresolvedAuthorRows(file, rebuilt, inputRows);
     const untranslated = options.exportUntranslatedParts
       ? yield* untranslatedProjection(file, rebuilt, inputRows, sentences) : null;
     const unresolved = yield* unresolvedRows(file, rebuilt);
     return pairs.length || untranslated?.missingRows.length || unresolved.length || authorTargets.length
-      ? { sourcePath: path, path: reviewPath(path), pairs, untranslated, unresolved, authorTargets } : null;
+      ? { sourcePath: path, path: reviewPath(path), pairs, records, untranslated, unresolved, authorTargets } : null;
   }
 
   async function artifactFrom(file, rebuilt, sentences, inputRows, options = {}) {
@@ -468,6 +478,7 @@
 
   function assembleExport(materialized, failures = [], options = {}) {
     const merged = new Map();
+    const records = [];
     const unresolvedByIdentity = new Map();
     const authorsByIdentity = new Map();
     for (const item of Array.isArray(materialized) ? materialized : []) {
@@ -477,6 +488,7 @@
       if (!merged.has(item.sourcePath)) merged.set(item.sourcePath, { ...item, pairs: [], authorTargets: [], authorTargetIdentities: new Set(), untranslated: { entries: [], missingRows: [], sentenceCount: 0 } });
       const output = merged.get(item.sourcePath);
       output.pairs.push(...item.pairs);
+      if (options.aipe) records.push(...item.records);
       for (const row of item.authorTargets || []) {
         const identity = row.identity + '\t' + row.reason;
         if (!output.authorTargetIdentities.has(identity)) {
@@ -522,6 +534,8 @@
     }
     const result = { files: artifacts.length, outputFiles: artifacts.length, sentences: count, artifacts, index, status: failures.length ? 'PARTIAL' : 'COMPLETE',
       unresolvedTemplates, unresolvedTemplateManifest, unresolvedAuthorTargets: unresolvedAuthorTargetManifest.length, unresolvedAuthorTargetManifest };
+    if (options.aipe) result.aipe = { path: TEMPLATE_SEQUENCE_NAME,
+      text: [...new Set(records)].join('\n') + '\n' };
     if (options.exportUntranslatedParts) {
       const values = [...merged.values()].filter(item => item.untranslated.missingRows.length || item.authorTargets.length);
       result.untranslatedManifest = values.flatMap(item => item.untranslated.missingRows);
@@ -690,7 +704,8 @@
     if (typeof sentences.completeSentenceView !== 'function') throw new TypeError('shared complete-sentence view is unavailable');
     checkAbort(signal);
     progress({ phase: 'files', current: 0, total: 0, message: '正在读取文件列表…' });
-    const files = await api.files(options.projectId || 14173);
+    options = { ...options, projectId: options.projectId ?? api.projectId };
+    const files = await api.files(options.projectId);
     if (!Array.isArray(files)) throw new TypeError('无法读取文件列表：响应不是数组');
     const validFiles = files.filter(file => fileId(file) != null && filePath(file));
     checkAbort(signal);
@@ -730,6 +745,8 @@
             progress({ phase: 'rebuild', current: completed, total: validFiles.length, file: path, message: `正在重建：${path}` });
             const inputRows = reconstructionRows(group);
             group.parts.clear();
+            await root.SorceryParaTranz?.topology?.ensureForRows?.(inputRows, path, { signal });
+            checkAbort(signal);
             const rebuilt = await sentences.rebuildFileAsync(inputRows, {
               // A grouped part set must not be filtered down to one physical
               // filename. Every clone still carries its exact physical target.
@@ -780,7 +797,7 @@
       throw error;
     }
     if (options.directoryHandle) {
-      const outputs = result.artifacts.concat(result.untranslatedArtifacts || [],
+      const outputs = result.artifacts.concat(result.aipe || [], result.untranslatedArtifacts || [],
         result.untranslatedIndex ? [{ path: UNTRANSLATED_DIRECTORY + '/index.txt', text: result.untranslatedIndex }] : [],
         [{ path: 'index.txt', text: result.index }]);
       validateOutputPaths(outputs);
@@ -797,6 +814,7 @@
       return { ...result, mode: 'directory', directoryName };
     }
     const download = options.download || browserDownload;
+    if (result.aipe) await download(result.aipe.path, result.aipe.text);
     await download(failures.length ? AGGREGATE_NAME.replace(/\.txt$/, '-PARTIAL.txt') : AGGREGATE_NAME, aggregateText(result));
     checkAbort(signal);
     if (options.exportUntranslatedParts) {
@@ -807,5 +825,5 @@
     return { ...result, mode: 'download' };
   }
 
-  return { AGGREGATE_NAME, UNTRANSLATED_NAME, UNTRANSLATED_DIRECTORY, DEFAULT_CONCURRENCY, DEFAULT_TIME_BUDGET_MS, safeRelative, physicalFilePath, filePath, reviewPath, pairsOf, buildExport, aggregateText, untranslatedAggregateText, createDownloadLink, exportDirectoryName, exportAll };
+  return { AGGREGATE_NAME, TEMPLATE_SEQUENCE_NAME, UNTRANSLATED_NAME, UNTRANSLATED_DIRECTORY, DEFAULT_CONCURRENCY, DEFAULT_TIME_BUDGET_MS, safeRelative, physicalFilePath, filePath, reviewPath, pairsOf, buildExport, aggregateText, untranslatedAggregateText, createDownloadLink, exportDirectoryName, exportAll };
 });

@@ -18,8 +18,10 @@
   const ID_RE = /\b(?:string\s*)?ID\s*[:#]?\s*(\d+)\b/i;
   const TAB_LABELS = new Set([
     'history', 'histories', '历史', '历史记录',
-    'glossary', 'terminology', '术语',
-    'comment', 'comments', '注释', '评论',
+    'glossary', 'terminology', 'terms', 'term', '术语', '词典',
+    'comment', 'comments', '注释', '评论', '讨论',
+    'similar', '相似', '参考', 'machine', '机翻', '机器翻译',
+    '详情', '信息', '上下文', '备注', '建议', 'ai',
   ]);
   // ParaTranz's editor/list DOM has used all three names over time.  Keep
   // their precedence explicit so a stale textual ``ID …`` label can never
@@ -76,8 +78,8 @@
 
   function rowFileId(row) {
     if (!row || typeof row !== 'object') return null;
-    for (const key of ['fileId', 'file_id']) {
-      const value = numberId(row[key]);
+    for (const field of [row.fileId, row.file_id, row.__fileId, row.file?.id, row.file]) {
+      const value = numberId(field);
       if (value != null) return value;
     }
     return null;
@@ -195,7 +197,7 @@
 
   function editorRootCandidate(node) {
     if (!node) return false;
-    if (hasClassToken(node, 'editor')) return true;
+    if (hasClassToken(node, 'editor') || hasClassToken(node, 'string-editor')) return true;
     return ID_ATTRIBUTES.some(name => hasNodeAttribute(node, name))
       || ['data-string-editor', 'data-editor'].some(name => hasNodeAttribute(node, name));
   }
@@ -233,7 +235,7 @@
       || tokens.includes('active') || tokens.includes('current') || tokens.includes('selected');
   }
 
-  function editorControl(documentLike, root) {
+  function editorControl(documentLike, root, { requireFocus = false } = {}) {
     const selectors = [
       { value: 'textarea.translation', translation: true },
       { value: 'textarea[name="translation"]', translation: true },
@@ -270,9 +272,7 @@
     // appearing earlier in DOM order.
     const markedTranslationControls = controls.filter(node => hintedTranslationControls.has(node) || isTranslationControl(node));
     const candidates = markedTranslationControls.length ? markedTranslationControls : controls;
-    const usable = candidates.filter(node => nodeAttribute(node, 'aria-disabled').toLowerCase() !== 'true'
-      && node.disabled !== true
-      && visibleNode(node));
+    const usable = candidates.filter(usableEditorControl);
     if (usable.length <= 1) return usable[0] || null;
 
     // A transition can leave two live controls under one root.  The focused
@@ -280,6 +280,7 @@
     const activeElement = search?.ownerDocument?.activeElement || documentLike?.activeElement;
     const focused = usable.filter(node => node === activeElement || nodeWithin(activeElement, node));
     if (focused.length === 1) return focused[0];
+    if (requireFocus) return null;
 
     // Some ParaTranz/Vue versions expose current state on the control rather
     // than focusing it.  Accept exactly one semantic current marker; two
@@ -293,6 +294,11 @@
     return null;
   }
 
+  function usableEditorControl(node) {
+    return node && !node.disabled && nodeAttribute(node, 'aria-disabled').toLowerCase() !== 'true'
+      && visibleNode(node);
+  }
+
   function editorRoots(documentLike) {
     if (!documentLike) return [];
     const selectors = ['.editor', '[data-string-editor]', '[data-editor]'];
@@ -303,6 +309,10 @@
       seen.add(node);
       roots.push(node);
     };
+    if (hasNativeDocumentTree(documentLike)) {
+      for (const node of queryAll(documentLike, '.editor,.string-editor,[data-string-editor],[data-editor]')) add(node);
+      return roots;
+    }
     if (typeof documentLike.querySelectorAll === 'function') {
       for (const selector of selectors) {
         try {
@@ -315,18 +325,34 @@
         try { add(documentLike.querySelector(selector)); } catch (_) { /* test DOM */ }
       }
     }
+    add(documentLike.querySelector?.('.string-editor'));
     return roots;
   }
 
-  function editorRootAndControl(documentLike) {
+  function editorComponent(root, hint) {
+    if (hint && (nodeWithin(hint, root) || nodeWithin(root, hint))) return hint;
+    return ancestors(root).find(node => hasClassToken(node, 'string-editor'))
+      || root?.querySelector?.('.string-editor');
+  }
+
+  function vueEditorRow(component) {
+    const row = component?.__vue__?.item || component?.__vue__?.value;
+    return numberId(row?.id) == null ? null : row;
+  }
+
+  function editorRootAndControl(documentLike, hint) {
     const candidates = editorRoots(documentLike);
     let best = null;
     let bestControl = null;
+    let bestComponent = null;
     let bestScore = -Infinity;
     for (const root of candidates) {
-      const control = editorControl(documentLike, root);
-      if (!control || !visibleNode(root)) continue;
-      let score = 0;
+      if (!visibleNode(root)) continue;
+      const component = editorComponent(root, hint);
+      const nativeRow = vueEditorRow(component);
+      const control = editorControl(documentLike, root, { requireFocus: Boolean(nativeRow) });
+      if (!control && !nativeRow) continue;
+      let score = (control ? 10 : 0) + (nativeRow ? 40 : 0);
       if (root === documentLike.activeElement || nodeWithin(documentLike.activeElement, root)) score += 100;
       if (semanticCurrent(root)) score += 20;
       // Keep DOM order as the tie-breaker, but always prefer a root with a
@@ -334,10 +360,11 @@
       if (score > bestScore) {
         best = root;
         bestControl = control;
+        bestComponent = component;
         bestScore = score;
       }
     }
-    return { root: best, control: bestControl };
+    return { root: best, control: bestControl, component: bestComponent };
   }
 
   function editorRoot(documentLike) {
@@ -369,19 +396,27 @@
 
   function currentEditorState(documentLike = global.document, root, control, stringEditorNode) {
     if (root === undefined && control === undefined) {
-      const resolved = editorRootAndControl(documentLike);
+      const resolved = editorRootAndControl(documentLike, stringEditorNode);
       root = resolved.root;
       control = resolved.control;
+      stringEditorNode = resolved.component;
     } else if (control === undefined) {
-      control = editorControl(documentLike, root);
+      control = editorControl(documentLike, root, { requireFocus: Boolean(vueEditorRow(editorComponent(root, stringEditorNode))) });
     }
-    if (!control) return null;
-    const owner = root || control.parentElement || control.parentNode;
+    const owner = root || parentOf(control);
     // ParaTranz's native stringEditor keeps the selected StringItem in Vue;
     // its rendered textarea/header have no numeric id or key attributes.
-    const component = (stringEditorNode && nodeWithin(stringEditorNode, owner) ? stringEditorNode : owner?.querySelector?.('.string-editor'))?.__vue__;
-    const componentRow = component?.item || component?.value;
-    const nativeRow = componentRow && numberId(componentRow.id) != null ? componentRow : null;
+    const nativeRow = vueEditorRow(editorComponent(owner, stringEditorNode));
+    if (!control) {
+      if (!nativeRow || !visibleNode(owner)) return null;
+      const occurrence = rowIndex(nativeRow) ?? numberAttribute(owner, ['data-row-index', 'data-rowindex']);
+      return {
+        id: numberId(nativeRow.id), key: text(nativeRow.key).trim(), original: text(nativeRow.original).trim(),
+        fileId: rowFileId(nativeRow), ...(occurrence == null ? {} : { rowIndex: occurrence }),
+        translation: text(nativeRow.translation ?? nativeRow.translated), control: null, root,
+        authoritative: true, readOnly: true,
+      };
+    }
     const core = control.closest?.('.editor-core')?.__vue__;
     // The root may be retained by Vue during a row transition.  Its id/key
     // can therefore describe the previous row while the live translation
@@ -400,10 +435,10 @@
       || attributeValue(owner, ['data-original', 'data-source'])
       || editorField(owner, ['textarea.original', '[data-field="original"]', '[data-field="source"]', '.original', '.source']);
     const fileId = attributeValue(control, ['data-file-id', 'data-fileid', 'data-file'])
-      || text(nativeRow?.file?.id ?? nativeRow?.file ?? nativeRow?.fileId)
+      || text(rowFileId(nativeRow))
       || attributeValue(owner, ['data-file-id', 'data-fileid', 'data-file']);
     const occurrence = numberAttribute(control, ['data-row-index', 'data-rowindex'])
-      ?? numberAttribute(owner, ['data-row-index', 'data-rowindex']);
+      ?? numberAttribute(owner, ['data-row-index', 'data-rowindex']) ?? rowIndex(nativeRow);
     return {
       id, key: key.trim(), original: original.trim(),
       fileId: numberId(fileId),
@@ -419,7 +454,7 @@
     const fileId = currentFileId(documentLike?.location || documentLike?.defaultView?.location || global.location);
     // An editor-provided file id is part of its exact identity.  The route is
     // only a fallback while the native editor has not exposed one yet.
-    return { ...editor, ...(editor.fileId == null && fileId != null ? { fileId } : {}) };
+    return { ...editor, ...(editor.fileId == null && fileId != null ? { fileId, fileIdFromRoute: true } : {}) };
   }
 
   function currentUserIdentity(documentLike = global.document) {
@@ -568,7 +603,12 @@
     if (typeof documentLike.querySelector === 'function') {
       try {
         const sidebar = documentLike.querySelector('.sidebar-right');
-        if (sidebar && hasClassToken(sidebar, 'sidebar-right')) return sidebar;
+        if (sidebar && hasClassToken(sidebar, 'sidebar-right')) {
+          if (visibleNode(sidebar)) return sidebar;
+          const visible = queryAll(documentLike, '.sidebar-right')
+            .find((node) => hasClassToken(node, 'sidebar-right') && visibleNode(node));
+          return visible || sidebar;
+        }
       } catch (_) { /* test DOM */ }
     }
     // On a browser Document, a null querySelector result is authoritative:
@@ -620,7 +660,7 @@
       const identity = item.id == null ? item.element : item.id;
       if (seen.has(identity)) continue;
       seen.add(identity);
-      item.index = result.length;
+      item.visibleIndex = result.length;
       result.push(item);
     }
     return result;
@@ -641,15 +681,13 @@
 
   function nativeCurrentRow(documentLike, cachedHint) {
     const componentNode = documentLike?.querySelector?.('.string-editor');
-    const component = componentNode?.__vue__;
-    const nativeRow = component?.item || component?.value;
-    if (numberId(nativeRow?.id) == null) return null;
+    if (!vueEditorRow(componentNode)) return null;
     let editor = null;
     if (cachedHint?.authoritative && cachedHint.root && cachedHint.control
       && connectedElement(cachedHint.root, documentLike)
       && connectedElement(cachedHint.control, documentLike)
-      && nodeWithin(componentNode, cachedHint.root)
-      && visibleNode(cachedHint.control)) {
+      && editorComponent(cachedHint.root, componentNode) === componentNode
+      && cachedHint.control === documentLike.activeElement && usableEditorControl(cachedHint.control)) {
       editor = currentEditorRow(documentLike, cachedHint.root, cachedHint.control, componentNode);
     }
     if (!editor) editor = currentEditorRow(documentLike, undefined, undefined, componentNode);
@@ -731,6 +769,16 @@
       };
     }
     return null;
+  }
+
+  function isRouteControl(target) {
+    if (isReviewPanelNode(target)) return false;
+    return ancestors(target).some(node => {
+      const classes = className(node);
+      return /(?:^|\s)(?:b-pagination|pagination|page-item|page-link|file-select|file-selector|file-picker|file-list|file-item)(?:\s|$)/.test(classes)
+        || ['page', 'file', 'fileId', 'file_id'].includes(nodeAttribute(node, 'name'))
+        || hasNodeAttribute(node, 'data-file-id') || hasNodeAttribute(node, 'data-page');
+    });
   }
 
   function isReviewPanelNode(node, cache) {
@@ -840,6 +888,14 @@
     return recordNodesMatch(record, isStringNode);
   }
 
+  function mutationWithinStringRow(node, cache) {
+    if (!node) return false;
+    if (cache.has(node)) return cache.get(node);
+    const match = hasClassToken(node, 'string') || mutationWithinStringRow(parentOf(node), cache);
+    cache.set(node, match);
+    return match;
+  }
+
   function mutationHasEditorSignal(record) {
     if (!record) return false;
     if (record.type === 'attributes') {
@@ -859,6 +915,7 @@
 
   function observeCurrent(options = {}) {
     const documentLike = options.document || global.document;
+    const view = documentLike?.defaultView || global;
     const callback = typeof options.onChange === 'function' ? options.onChange : () => {};
     let cachedHref = null;
     let cachedRoute = null;
@@ -868,6 +925,7 @@
       if (cachedRoute && href === cachedHref) return cachedRoute;
       cachedHref = href;
       cachedRoute = {
+        href,
         fileId: currentFileId(loc),
         page: currentPage(loc),
       };
@@ -900,12 +958,21 @@
     let queuedKnownRowMutation = false;
     let absenceTimer = null;
     let settleTimer = null;
+    const routeTimers = new Set();
+    let pendingHref = null;
+    const clearRouteTimers = () => {
+      for (const timer of routeTimers) cancelLater?.call(global, timer);
+      routeTimers.clear();
+      pendingHref = null;
+    };
+    const identityOf = row => row && compositeKey(rowFileId(row), rowIndex(row), rowId(row), rowKey(row), rowIdentity(row).original);
     const emit = (row, event = {}) => {
       if (stopped) return;
       const state = event.state || (row ? 'active' : 'no-selection');
       const identity = row && rowIdentity(row);
       const next = identity ? compositeKey(state, rowFileId(row), rowIndex(row),
-        identity.id, identity.key, identity.original, row.translation) : state;
+        identity.id, identity.key, identity.original, row.translation, row.authoritative, row.fileIdFromRoute, row.readOnly) : state;
+      if (row && state === 'active' && identityOf(row) !== identityOf(lastRow)) clearRouteTimers();
       if (next === last && !options.emitSame) return;
       last = next;
       if (row) lastRow = row;
@@ -956,6 +1023,7 @@
     };
     const inspect = (reason = 'mutation', inspectOptions = {}) => {
       const currentRoute = route();
+      if (pendingHref !== null && pendingHref !== currentRoute.href) clearRouteTimers();
       const changedRoute = routeKey(currentRoute) !== routeKey(lastRoute);
       let row = inspectOptions.fast ? fastCurrentRow(inspectOptions.preferKnown) : null;
       if (!row && inspectOptions.allowFallback !== false) row = currentStringRow(documentLike);
@@ -972,6 +1040,7 @@
         return;
       }
       if (explicitNoSelection()) {
+        clearRouteTimers();
         clearAbsenceTimer();
         clearSettleTimer();
         lastRow = null;
@@ -988,17 +1057,38 @@
         if (!inspectOptions.settled) scheduleStableFallback();
       }
     };
+    const refresh = () => { if (!stopped) inspect('refresh', { allowFallback: true, settled: true }); };
+    const notifyRouteChange = () => {
+      if (stopped) return;
+      clearRouteTimers();
+      clearSettleTimer();
+      const href = route().href;
+      const previous = identityOf(lastRow);
+      inspect('route-change', { allowFallback: true, settled: true });
+      if (stopped || typeof later !== 'function' || (lastRow && identityOf(lastRow) !== previous)) return;
+      pendingHref = href;
+      for (const delay of [80, 250, 600, 1200]) {
+        const timer = later.call(global, () => {
+          if (!routeTimers.delete(timer) || stopped) return;
+          if (route().href !== href) { clearRouteTimers(); return; }
+          inspect('route-settle', { allowFallback: true, settled: true });
+        }, delay);
+        routeTimers.add(timer);
+      }
+    };
     const clickHandler = (event) => {
       const row = rowAtTarget(event && event.target);
       if (row) {
+        clearRouteTimers();
         clearAbsenceTimer();
         clearSettleTimer();
         emit(mergeEditorTranslation(row, documentLike), { state: 'active', reason: 'row-click', optimistic: true });
-      }
+      } else if (isRouteControl(event?.target)) notifyRouteChange();
     };
     const editorChangeHandler = (event) => {
       const target = event?.target;
       if (event?.isComposing || isReviewPanelNode(target)) return;
+      if (event?.type === 'change' && isRouteControl(target)) { notifyRouteChange(); return; }
       if (target && lastRow?.authoritative && target === lastRow.control && target === documentLike.activeElement
         && connectedElement(target, documentLike) && nodeWithin(target, lastRow.root)
         && routeKey(route()) === routeKey(lastRoute)) {
@@ -1030,6 +1120,7 @@
       documentLike.addEventListener('compositionend', editorChangeHandler, true);
       documentLike.addEventListener('change', editorChangeHandler, true);
     }
+    for (const name of ['popstate', 'hashchange']) view.addEventListener?.(name, notifyRouteChange);
     const flush = () => {
       queued = false;
       queuedHandle = null;
@@ -1059,6 +1150,7 @@
       // list render. Cache ancestor walks for this delivery so classification
       // remains linear in record count rather than repeating the same DOM walk.
       const classificationCache = { review: new WeakMap(), relevant: new WeakMap() };
+      const stringRows = new WeakMap();
       // Rendering the Sorcery panel must not cause the row observer to scan
       // the page again. Native list/tab mutations still schedule one scan.
       const nativeRow = lastRow?.authoritative === true;
@@ -1080,11 +1172,12 @@
         }
         const directString = mutationHasDirectStringSignal(record);
         const editorSignal = nativeRow && mutationHasEditorSignal(record);
-        if ((stableElement || stableNative) && !touches && !directString && !editorSignal) continue;
+        const stringContent = stableNative && mutationWithinStringRow(record.target, stringRows);
+        if ((stableElement || stableNative) && !touches && !directString && !editorSignal && !stringContent) continue;
         // A record touching the retained anchor is already sufficient to
         // re-read the current row.  Do not inspect its added subtree again;
         // editor/list replacement can carry a large transient subtree.
-        if (touches || editorSignal) {
+        if (touches || editorSignal || stringContent) {
           relevant = true;
           if (touchesKnown || !lastElement) break;
           continue;
@@ -1111,12 +1204,15 @@
     if (observer && documentLike.body) observer.observe(documentLike.body, {
       childList: true,
       subtree: true,
+      characterData: true,
       attributes: true,
-      attributeFilter: ['class', 'title', 'aria-current', 'aria-selected', 'data-active'],
+      attributeFilter: ['class', 'title', 'aria-current', 'aria-selected', 'data-active', 'disabled', 'aria-disabled',
+        'aria-hidden', 'hidden', 'style', ...ID_ATTRIBUTES, 'data-key', 'data-file-id', 'data-file', 'data-row-index'],
     });
     if (options.immediate !== false) inspect('initial');
-    return () => {
+    const stop = () => {
       stopped = true;
+      clearRouteTimers();
       clearAbsenceTimer();
       clearSettleTimer();
       if (queuedHandle != null && queuedKind === 'frame' && typeof cancelFrame === 'function') cancelFrame.call(global, queuedHandle);
@@ -1129,7 +1225,9 @@
         documentLike.removeEventListener('change', editorChangeHandler, true);
       }
       if (observer && typeof observer.disconnect === 'function') observer.disconnect();
+      for (const name of ['popstate', 'hashchange']) view.removeEventListener?.(name, notifyRouteChange);
     };
+    return Object.assign(stop, { notifyRouteChange, refresh });
   }
 
   function subscribeCurrent(listener, options = {}) {
@@ -1137,38 +1235,79 @@
   }
 
   function isReferenceTab(node) {
-    return [node?.textContent, nodeAttribute(node, 'aria-label'), nodeAttribute(node, 'title')].some(value => {
+    return [node?.textContent, nodeAttribute(node, 'aria-label'), nodeAttribute(node, 'title'),
+      nodeAttribute(node, 'data-original-title'), nodeAttribute(node, 'data-bs-original-title')].some(value => {
       const label = text(value).toLowerCase().replace(/[：:]/g, '').trim();
-      return TAB_LABELS.has(label) || TAB_LABELS.has(label.replace(/\s*\d+$/, ''));
+      const stripped = label.replace(/[\s(（]*\d+\+?[\s)）]*$/, '').trim();
+      return TAB_LABELS.has(label) || TAB_LABELS.has(stripped);
     });
   }
 
   function isTabList(node) {
-    return nodeAttribute(node, 'role').toLowerCase() === 'tablist';
+    return nodeAttribute(node, 'role').toLowerCase() === 'tablist'
+      || (text(node?.tagName).toLowerCase() === 'ul' && hasClassToken(node, 'nav')
+        && (hasClassToken(node, 'nav-pills') || hasClassToken(node, 'nav-tabs')));
   }
 
-  function tabControl(node) {
+  function tabListItem(control) {
+    for (let item = control; parentOf(item); item = parentOf(item)) {
+      if (isTabList(parentOf(item))) return item;
+    }
+    const parent = parentOf(control);
+    const list = parentOf(parent);
+    return list && (text(parent.tagName).toLowerCase() === 'li'
+      || nodeAttribute(parent, 'role').toLowerCase() === 'presentation'
+      || (nodeAttribute(control, 'role').toLowerCase() === 'tab' && text(list.tagName).toLowerCase() === 'ul'))
+      ? parent : control;
+  }
+
+  function tabControl(node, allowUntyped) {
     if (!node) return null;
     const tag = text(node.tagName).toLowerCase();
     if (['a', 'button'].includes(tag) || nodeAttribute(node, 'role').toLowerCase() === 'tab'
       || hasClassToken(node, 'nav-link')) return node;
-    return node.querySelector?.('.nav-link,[role="tab"],a,button') || (isReferenceTab(node) ? node : null);
+    return node.querySelector?.('.nav-link,[role="tab"],a,button') || (allowUntyped && isReferenceTab(node) ? node : null);
+  }
+
+  function isNativeTab(control) {
+    return control && !control.__sorceryTabController && !nodeAttribute(control, `data-${TAB_MARKER}`);
+  }
+
+  function nativeTabsInList(list, visibleOnly = true) {
+    const structural = isTabList(list);
+    const items = elementChildren(list).filter(item => !contentLike(item));
+    return items.map(item => tabControl(item, !structural)).filter(control => isNativeTab(control)
+      && (structural || isReferenceTab(control)) && (!visibleOnly || visibleNode(control)));
+  }
+
+  function hasNativeTab(tab) {
+    const list = parentOf(tabListItem(tab));
+    const controls = nativeTabsInList(list).filter(control => control !== tab);
+    return controls.some(isReferenceTab) || (isTabList(list) && controls.length >= 2);
   }
 
   function nativeSidebarTabCandidates(sidebar) {
-    if (!sidebar) return [];
+    if (!sidebar || !visibleNode(sidebar)) return [];
     const direct = elementChildren(sidebar);
-    const nav = direct.find((node) => {
-      const tag = text(node.tagName).toLowerCase();
-      return isTabList(node) || ((tag === 'ul' || tag === 'ol') && hasClassToken(node, 'nav')
-        && (hasClassToken(node, 'nav-pills') || hasClassToken(node, 'nav-tabs')));
-    });
-    if (nav) return elementChildren(nav).map(tabControl).filter(isReferenceTab);
-    for (const list of queryAll(sidebar, '[role="tablist"]')) {
-      const controls = elementChildren(list).map(tabControl).filter(isReferenceTab);
-      if (controls.length) return controls;
+    const lists = direct.filter(isTabList);
+    let fallback = [];
+    const knownInList = list => {
+      const controls = nativeTabsInList(list);
+      if (!fallback.length && controls.length >= 2 && isTabList(list)) fallback = controls;
+      return controls.filter(isReferenceTab);
+    };
+    for (const list of lists) {
+      const known = knownInList(list);
+      if (known.length) return known;
     }
-    return direct.filter(isReferenceTab);
+    for (const list of queryAll(sidebar, '[role="tablist"],ul.nav,ol.nav,.nav-tabs,.nav-pills')) {
+      if (lists.includes(list)) continue;
+      const known = knownInList(list);
+      if (known.length) return known;
+    }
+    const known = [...queryAll(sidebar, '[role="tab"],.nav-link'), ...direct]
+      .filter(control => isNativeTab(control) && isReferenceTab(control) && visibleNode(control));
+    return known.length ? known : fallback;
   }
 
   function findTabReference(documentLike = global.document, sidebarOverride) {
@@ -1194,9 +1333,9 @@
         const hasPane = descendants(ancestor).some(contentLike);
         return group.length >= 2 && hasPane;
       });
-      nodes = all.filter(inDetailsGroup);
+      nodes = all.filter(node => isNativeTab(node) && isReferenceTab(node) && visibleNode(node) && inDetailsGroup(node));
     }
-    const candidates = nodes.filter(isReferenceTab);
+    const candidates = nodes;
     if (!candidates.length) return null;
     const score = (node) => {
       const parent = parentOf(node);
@@ -1250,19 +1389,24 @@
   function findPanelParent(reference, tabParent, documentLike, sidebar) {
     const isTabPane = node => nodeAttribute(node, 'role').toLowerCase() === 'tabpanel'
       || hasClassToken(node, 'tab-pane') || hasClassToken(node, 'ant-tabs-tabpane');
+    const resolveParent = node => {
+      const parent = isTabPane(node) ? parentOf(node) : node;
+      return sidebar && !nodeWithin(parent, sidebar) ? sidebar : parent;
+    };
     const controlled = controlledPanel(reference, documentLike);
     if (controlled && (!sidebar || nodeWithin(controlled, sidebar))) {
-      return isTabPane(controlled) ? parentOf(controlled) : controlled;
+      return resolveParent(controlled);
     }
     for (const ancestor of ancestors(reference)) {
+      if (sidebar && !nodeWithin(ancestor, sidebar)) break;
       if (ancestor === tabParent || !nodeWithin(tabParent, ancestor)) continue;
       const direct = elementChildren(ancestor).find(child => !nodeWithin(tabParent, child) && contentLike(child));
       const content = direct || descendants(ancestor).find(child => !nodeWithin(child, tabParent)
         && !nodeWithin(tabParent, child) && contentLike(child));
-      if (content) return isTabPane(content) ? parentOf(content) : content;
+      if (content) return resolveParent(content);
       if (ancestor === sidebar) break;
     }
-    return tabParent === sidebar ? sidebar : parentOf(tabParent) || tabParent;
+    return sidebar || parentOf(tabParent) || tabParent;
   }
 
   function setHidden(node, hidden) {
@@ -1314,7 +1458,8 @@
     const documentLike = options.document || global.document;
     if (!documentLike || !documentLike.createElement) return null;
     const view = documentLike.defaultView || global;
-    const rightSidebar = findRightSidebar(documentLike);
+    const rightSidebar = options.sidebar || findRightSidebar(documentLike);
+    const label = options.label || 'Sorcery校对';
     // Once the right column exists, look for our marker only inside that
     // column.  The previous document-wide query ran on every lifecycle retry
     // while Vue was still rendering and made large pages spend seconds in
@@ -1326,13 +1471,17 @@
         : null);
     if (existing && existing.__sorceryTabController) {
       const controller = existing.__sorceryTabController;
-      if (options.element && controller.element !== options.element && controller.panel && typeof controller.panel.appendChild === 'function') {
-        controller.panel.appendChild(options.element);
+      if (existing.textContent.trim() === label && visibleNode(existing) && existing.isConnected !== false
+        && controller.panel && controller.panel.isConnected !== false && (!rightSidebar || nodeWithin(controller.panel, rightSidebar))
+        && (!options.element || controller.element === options.element)) {
+        return controller;
       }
-      return controller;
+      controller.destroy();
+    } else {
+      existing?.remove?.();
     }
     const reference = options.reference || findTabReference(documentLike, rightSidebar);
-    if (!reference) return null;
+    if (!reference || !visibleNode(reference)) return null;
     // Never honor an explicit project-navigation reference when the actual
     // right details sidebar is present.  This protects callers that cache a
     // stale anchor across SPA transitions from mounting into the left nav.
@@ -1350,19 +1499,12 @@
     // the anchor does not consistently expose role=tab.
     // Clone the complete `li` so Vue's tab list sees a real sibling tab;
     // older/test DOMs that expose the link directly continue to work.
-    const referenceItem = parentOf(reference);
-    const itemRole = nodeAttribute(referenceItem, 'role').toLowerCase();
-    const referenceHasWrapper = referenceItem && (
-      text(referenceItem.tagName).toLowerCase() === 'li' ||
-      itemRole === 'presentation' ||
-      (!isTabList(referenceItem) && isTabList(parentOf(referenceItem))) ||
-      (nodeAttribute(reference, 'role').toLowerCase() === 'tab' && parentOf(referenceItem) &&
-        text(parentOf(referenceItem).tagName).toLowerCase() === 'ul')
-    );
-    const tabItem = referenceHasWrapper && typeof referenceItem.cloneNode === 'function'
+    const referenceItem = tabListItem(reference);
+    const tabItem = referenceItem !== reference && typeof referenceItem.cloneNode === 'function'
       ? referenceItem.cloneNode(true)
       : null;
-    const parent = tabItem ? parentOf(referenceItem) : referenceItem;
+    if (tabItem) tabItem.removeAttribute?.('id');
+    const parent = parentOf(tabItem ? referenceItem : reference);
     if (!parent) return null;
     const tab = tabItem
       ? (typeof tabItem.querySelector === 'function' && tabItem.querySelector('.nav-link,[role="tab"],a,button')) || tabItem
@@ -1370,14 +1512,10 @@
         ? reference.cloneNode(true)
         : documentLike.createElement(options.tabTag || 'button'));
     tab.type = 'button';
-    tab.textContent = options.label || 'Sorcery校对';
+    tab.textContent = label;
     tab.setAttribute?.('id', `${TAB_MARKER}-button`);
     tab.setAttribute?.('role', 'tab');
     tab.setAttribute?.(`data-${TAB_MARKER}`, 'tab');
-    // Keep an explicit marker comparison for SPA remount probes; Vue may
-    // replace the cloned native item while leaving other sidebar DOM intact.
-    // Remount identity invariant: data-${TAB_MARKER} === 'tab'.
-    tab.__sorceryTabMarker = tab.getAttribute?.(`data-${TAB_MARKER}`) === 'tab';
     tab.setAttribute?.('aria-selected', 'false');
     const panel = options.element || documentLike.createElement(options.panelTag || 'section');
     if (!nodeAttribute(panel, 'id')) panel.setAttribute?.('id', `${TAB_MARKER}-panel`);
@@ -1386,8 +1524,9 @@
     panel.setAttribute?.('aria-labelledby', `${TAB_MARKER}-button`);
     tab.setAttribute?.('aria-controls', nodeAttribute(panel, 'id') || `${TAB_MARKER}-panel`);
     if (options.content != null && !options.element) panel.textContent = text(options.content);
-    const panelParent = options.panelParent || findPanelParent(reference, parent, documentLike, rightSidebar);
-    if (!panelParent || (rightSidebar && !nodeWithin(panelParent, rightSidebar))) return null;
+    const requestedParent = options.panelParent || findPanelParent(reference, parent, documentLike, rightSidebar);
+    const panelParent = rightSidebar && !nodeWithin(requestedParent, rightSidebar) ? rightSidebar : requestedParent;
+    if (!panelParent) return null;
     if (panel?.style) {
       panel.style.minHeight = '0';
       panel.style.height = '100%';
@@ -1409,7 +1548,8 @@
     setTabControlActive(tab, false);
     setHidden(panel, true);
     if (panel.style) panel.style.display = 'none';
-    const insertionReference = tabItem ? referenceItem : reference;
+    const lastNativeTab = nativeTabsInList(parent, false).at(-1);
+    const insertionReference = lastNativeTab ? tabListItem(lastNativeTab) : (tabItem ? referenceItem : reference);
     if (typeof parent.insertBefore === 'function') parent.insertBefore(tabItem || tab, insertionReference.nextSibling || null);
     else if (typeof parent.appendChild === 'function') parent.appendChild(tabItem || tab);
     if (typeof panelParent.appendChild === 'function' && parentOf(panel) !== panelParent) panelParent.appendChild(panel);
@@ -1422,12 +1562,14 @@
     let restoreParent = [];
     let restoreTabs = [];
     let panelObserver;
+    let showTimer;
     const concealedPanels = new Set();
-    const nativeTabs = () => elementChildren(parent).map(tabControl).filter(control => control !== tab && isReferenceTab(control));
+    const nativeTabs = () => nativeTabsInList(parent, false);
     const syncNativePanels = () => {
       if (!visible) return;
+      const nativeItems = panelParent === parent ? new Set(nativeTabs().map(tabListItem)) : null;
       const nativePanels = new Set(elementChildren(panelParent).filter(node => node !== panel && node !== (tabItem || tab)
-        && !nodeWithin(parent, node) && (panelParent !== parent || !isReferenceTab(tabControl(node)))));
+        && !nodeWithin(parent, node) && !nativeItems?.has(node)));
       for (const node of concealedPanels) {
         if (nativePanels.has(node)) continue;
         node.removeAttribute?.(concealment);
@@ -1437,6 +1579,13 @@
         if (!concealedPanels.has(node)) node.setAttribute?.(concealment, 'true');
         concealedPanels.add(node);
       }
+    };
+    const syncShowState = () => {
+      syncNativePanels();
+      setHidden(panel, false);
+      if (panel.style) panel.style.display = 'flex';
+      for (const control of nativeTabs()) setTabControlActive(control, false);
+      setTabControlActive(tab, true);
     };
     const show = () => {
       if (visible || destroyed) return controller;
@@ -1452,30 +1601,26 @@
         const selected = control.getAttribute?.('aria-selected');
         const active = hasClassToken(control, 'active');
         const isActive = hasClassToken(control, 'is-active');
-        setTabControlActive(control, false);
         return () => {
           restoreAttribute(control, 'aria-selected', selected);
           control.classList?.toggle('active', active);
           control.classList?.toggle('is-active', isActive);
         };
       });
-      syncNativePanels();
+      syncShowState();
       if (view.MutationObserver) {
         panelObserver = new view.MutationObserver(syncNativePanels);
         panelObserver.observe(panelParent, { childList: true });
       }
-      setHidden(panel, false);
-      if (panel.style) {
-        panel.style.display = 'flex';
-        panel.style.maxHeight = fitsParent ? '100%' : 'calc(100dvh - 3rem)';
-      }
-      setTabControlActive(tab, true);
+      if (panel.style) panel.style.maxHeight = fitsParent ? '100%' : 'calc(100dvh - 3rem)';
       options.onShow?.(panel);
       return controller;
     };
     const hide = ({ restoreNative = true } = {}) => {
       if (!visible) return controller;
       visible = false;
+      if (showTimer != null) view.clearTimeout?.(showTimer);
+      showTimer = null;
       setHidden(panel, true);
       if (panel.style) panel.style.display = 'none';
       setTabControlActive(tab, false);
@@ -1487,6 +1632,7 @@
       restoreParent.forEach(restore => restore());
       restoreTabs = [];
       restoreParent = [];
+      options.onHide?.(panel);
       return controller;
     };
     const toggle = () => visible ? hide() : show();
@@ -1494,6 +1640,12 @@
       event?.preventDefault?.();
       event?.stopPropagation?.();
       show();
+      if (showTimer == null) {
+        showTimer = view.setTimeout?.(() => {
+          showTimer = null;
+          if (visible && !destroyed) syncShowState();
+        }, 0);
+      }
     };
     tab.addEventListener?.('click', click);
     tab.addEventListener?.('mousedown', click);
@@ -1516,6 +1668,7 @@
       activate: show,
       deactivate: hide,
       destroy: () => {
+        if (destroyed) return;
         hide();
         destroyed = true;
         parent.removeEventListener?.('click', nativeClick, true);
@@ -1528,7 +1681,7 @@
       },
     };
     tab.__sorceryTabController = controller;
-    if (options.visible) show();
+    if (options.initialVisible ?? options.visible) show();
     return controller;
   }
 
@@ -1631,7 +1784,17 @@
   }
 
   function onSentenceChange(listener, options = {}) {
-    return subscribeCurrent((row, event) => listener(options.raw ? (row || null) : (row ? (row.index ?? rowIndex(row)) : null), event), options);
+    if (options.raw) return subscribeCurrent(listener, options);
+    const documentLike = options.document || global.document;
+    return subscribeCurrent((row, event) => {
+      let index = row?.visibleIndex ?? row?.index;
+      if (row && index == null) {
+        const visible = visibleStringRows(documentLike).find(item => item.element === row.element
+          || (item.id != null && item.id === row.id));
+        index = visible?.visibleIndex ?? rowIndex(row);
+      }
+      listener(index ?? null, event);
+    }, options);
   }
 
   return {
@@ -1648,7 +1811,10 @@
     requestAsCurrentUser,
     observeCurrent,
     subscribeCurrent,
+    findRightSidebar,
     findTabReference,
+    hasNativeTab,
+    visibleNode,
     mountPanel,
     hasPanelHeight,
     onSentenceChange,

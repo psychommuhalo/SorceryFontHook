@@ -14,11 +14,6 @@
 
 namespace sfh::launcher {
 
-void LoadObbHomeAssets(const std::wstring&, ObbAssetBundle&);
-void LoadObbSettingsAssets(const std::wstring&, ObbAssetBundle&);
-void LoadObbMonsterCatalog(const std::wstring&, ObbAssetBundle&);
-void LoadObbSpellbookAssets(const std::wstring&, ObbAssetBundle&);
-
 EditSurface::~EditSurface() {
     if (font) DeleteObject(font);
     if (paper) DeleteObject(paper);
@@ -27,14 +22,8 @@ EditSurface::~EditSurface() {
 SpellbookApp::SpellbookApp(const std::wstring& root) : game_root(root) {}
 
 SpellbookApp::~SpellbookApp() {
-    shutting_down.store(true);
-    StopLocaleWorker();
-    for (auto& prefetch : monster_prefetch)
-        if (prefetch.worker.joinable()) prefetch.worker.join();
-    if (asset_worker.joinable()) asset_worker.join();
-    if (op_worker.joinable()) op_worker.join();
-    if (glyph_worker.joinable()) glyph_worker.join();
-    if (import_worker.joinable()) import_worker.join();
+    cancel_locale_update.store(true);
+    tasks.Stop();
     RemoveLocaleUpdateZip();
     ReleaseDeviceResources();
     font_preview_format.Reset();
@@ -45,7 +34,7 @@ SpellbookApp::~SpellbookApp() {
 
 bool SpellbookApp::IsBusy() const noexcept { return mode == AppMode::busy; }
 
-bool SpellbookApp::CanClose() const noexcept { return !IsBusy() || locale_worker.joinable(); }
+bool SpellbookApp::CanClose() const noexcept { return !IsBusy() || locale_pending; }
 
 bool SpellbookApp::CanDropImport() const noexcept {
     return !IsBusy() && spread != 3 && !curl.riffle_active;
@@ -133,6 +122,7 @@ void SpellbookApp::LoadEmbeddedHomeAssets() {
     load(IDR_SFH_SP2_RIGHT, true, img_sp2_right);
     load(IDR_SFH_LEAF_RIGHT, false, img_leaf_right_straight);
     load(IDR_SFH_PREVIEW_RIGHT, true, img_preview_right);
+    LoadHomePngs(obb);
     img_leaf_right_premul = img_leaf_right_straight;
     PremultiplyBgraInPlace(img_leaf_right_premul);
 }
@@ -274,7 +264,7 @@ bool SpellbookApp::EnsureDeviceResources() {
         D2D1_RENDER_TARGET_TYPE_DEFAULT,
         D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_IGNORE),
         96.0f, 96.0f, D2D1_RENDER_TARGET_USAGE_GDI_COMPATIBLE);
-    auto hwnd_props = D2D1::HwndRenderTargetProperties(hwnd, ClientRaster(hwnd).pixels, D2D1_PRESENT_OPTIONS_NONE);
+    auto hwnd_props = D2D1::HwndRenderTargetProperties(hwnd, ClientRaster(hwnd).client, D2D1_PRESENT_OPTIONS_NONE);
     HRESULT hr = d2d_factory->CreateHwndRenderTarget(props, hwnd_props, &rt);
     if (FAILED(hr)) {
         props.usage = D2D1_RENDER_TARGET_USAGE_NONE;
@@ -383,11 +373,27 @@ void SpellbookApp::UploadVisiblePageBitmaps() {
     if (PageAssetsAffectFrame(AssetPage::home_monster) && !bmp_mon_uninst) {
         bmp_mon_uninst = UploadBitmap(page_mon_uninst);
     }
-    if (PageAssetsAffectFrame(AssetPage::spellbook)) {
-        for (size_t i = 0; i < bmp_spell_pages.size(); ++i) {
-            UploadAndRelease(obb.spellbook_pages[i], bmp_spell_pages[i]);
-        }
+    for (size_t i = 0; i < bmp_spell_pages.size(); ++i) {
+        UploadAndRelease(obb.spellbook_pages[i], bmp_spell_pages[i]);
     }
+}
+
+bool SpellbookApp::PrepareFontSpread() {
+    if (!assets_loaded[static_cast<size_t>(AssetPage::spellbook)]) {
+        font_spread_pending = true;
+        QueuePageAssets();
+        return false;
+    }
+    if (!EnsureDeviceResources()) return false;
+    UploadVisiblePageBitmaps();
+    if (std::any_of(bmp_spell_pages.begin(), bmp_spell_pages.end(), [](const auto& page) { return !page; }))
+        return false;
+    const auto raster = ClientRaster(hwnd);
+    ComPtr<ID2D1Bitmap> left, right;
+    return SUCCEEDED(PreparePageBitmap(raster, false, page_p3_left_rt, dirty_p3_left, left,
+        [this](auto* t) { DrawPage3LeftContent(t); })) &&
+        SUCCEEDED(PreparePageBitmap(raster, true, page_p3_right_rt, dirty_p3_right, right,
+        [this](auto* t) { DrawPage3RightContent(t); }));
 }
 
 void SpellbookApp::PrepareHomeAssets() {
@@ -397,21 +403,17 @@ void SpellbookApp::PrepareHomeAssets() {
 }
 
 bool SpellbookApp::StartPageAssets(AssetPage page) {
-    if (assets_loaded[static_cast<size_t>(page)] || asset_worker.joinable()) return false;
-    const HWND window = hwnd;
-    const auto seed = rng();
-    asset_worker = std::thread([this, window, page, seed] {
-        SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
+    if (assets_loaded[static_cast<size_t>(page)] || assets_pending) return false;
+    assets_pending = true;
+    tasks.Submit(hwnd, [this, page, seed = rng()] {
         PageAssets loaded;
         const auto& root = game_root;
-        const HRESULT com = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
         try {
             switch (page) {
             case AssetPage::settings: {
-                if (!obb.feathered_map.valid()) LoadObbHomeAssets(root, loaded.obb);
                 std::span<const std::uint8_t> bytes;
                 if (LoadModuleRcData(IDR_SFH_SP2_LEFT, bytes)) DecodeWicImage(bytes, true, loaded.cover_left);
-                LoadObbSettingsAssets(root, loaded.obb);
+                LoadSettingsPngs(loaded.obb);
                 break;
             }
             case AssetPage::home_monster:
@@ -441,7 +443,7 @@ bool SpellbookApp::StartPageAssets(AssetPage page) {
                 break;
             }
             case AssetPage::spellbook:
-                LoadObbSpellbookAssets(root, loaded.obb);
+                LoadSpellbookPngs(loaded.obb);
                 for (size_t i = 0; i < loaded.obb.spellbook_pages.size(); ++i) {
                     auto& page_image = loaded.obb.spellbook_pages[i];
                     DecodedImage composed;
@@ -455,9 +457,9 @@ bool SpellbookApp::StartPageAssets(AssetPage page) {
         } catch (...) {
             // The page can still draw with its built-in paper and text.
         }
-        if (SUCCEEDED(com)) CoUninitialize();
-        pending_assets = std::move(loaded);
-        if (!shutting_down.load()) PostMessageW(window, kMsgAssetsReady, static_cast<WPARAM>(page), 0);
+        return [this, page, loaded = std::move(loaded)]() mutable {
+            ApplyPageAssets(page, std::move(loaded));
+        };
     });
     return true;
 }
@@ -468,7 +470,7 @@ bool SpellbookApp::PageAssetsAffectFrame(AssetPage page) const noexcept {
     case AssetPage::settings:
         return spread != 0 || turning || curl.riffle_active;
     case AssetPage::gallery:
-        return spread == 2 || curl.riffle_active || (turning && curl.pair == 1);
+        return spread == 2 || (turning && !curl.riffle_active && curl.pair == 1);
     case AssetPage::home_monster:
         return (spread == 0 || (turning && !curl.riffle_active && curl.pair == 0)) &&
                (IsBusy() ? pre_busy_mode : mode) == AppMode::uninstalled;
@@ -481,34 +483,26 @@ bool SpellbookApp::PageAssetsAffectFrame(AssetPage page) const noexcept {
 }
 
 void SpellbookApp::QueuePageAssets() {
-    if (asset_worker.joinable()) return;
+    if (assets_pending) return;
     if (StartPageAssets(AssetPage::settings)) return;
-    constexpr std::array pages{AssetPage::gallery, AssetPage::home_monster, AssetPage::spellbook};
-    for (auto page : pages) {
+    for (auto page : {AssetPage::gallery, AssetPage::home_monster, AssetPage::spellbook}) {
+        if (page == AssetPage::home_monster && !home_monster_requested) continue;
         if (PageAssetsAffectFrame(page) && StartPageAssets(page)) return;
     }
     StartPageAssets(AssetPage::spellbook);
 }
 
-void SpellbookApp::ApplyPageAssets(AssetPage page) {
-    if (!asset_worker.joinable()) return;
-    asset_worker.join();
-    auto loaded = std::exchange(pending_assets, {});
+void SpellbookApp::ApplyPageAssets(AssetPage page, PageAssets loaded) {
+    assets_pending = false;
     assets_loaded[static_cast<size_t>(page)] = true;
     switch (page) {
     case AssetPage::settings:
         img_sp2_left = std::move(loaded.cover_left);
-        if (!obb.feathered_map.valid()) {
-            loaded.obb.monsters = std::move(obb.monsters);
-            obb = std::move(loaded.obb);
-            if (rt) UploadHomeBitmaps();
-        } else {
-            obb.canvas_highlight = std::move(loaded.obb.canvas_highlight);
-            obb.stitches = std::move(loaded.obb.stitches);
-            obb.toggle_track = std::move(loaded.obb.toggle_track);
-            obb.gem_blue = std::move(loaded.obb.gem_blue);
-            obb.gem_off = std::move(loaded.obb.gem_off);
-        }
+        obb.canvas_highlight = std::move(loaded.obb.canvas_highlight);
+        obb.stitches = std::move(loaded.obb.stitches);
+        obb.toggle_track = std::move(loaded.obb.toggle_track);
+        obb.gem_blue = std::move(loaded.obb.gem_blue);
+        obb.gem_off = std::move(loaded.obb.gem_off);
         MarkPagesDirty();
         break;
     case AssetPage::gallery:
@@ -529,6 +523,8 @@ void SpellbookApp::ApplyPageAssets(AssetPage page) {
         break;
     case AssetPage::spellbook:
         obb.spellbook_pages = std::move(loaded.obb.spellbook_pages);
+        if (std::exchange(font_spread_pending, false)) FlipFontSpread(true);
+        RequestRepaint();
         break;
     case AssetPage::count:
         break;
@@ -537,9 +533,14 @@ void SpellbookApp::ApplyPageAssets(AssetPage page) {
     QueuePageAssets();
 }
 
-void SpellbookApp::PrefetchMonster(int slot) {
-    auto& prefetch = monster_prefetch[slot];
-    if (obb.monsters.empty() || prefetch.worker.joinable()) return;
+void SpellbookApp::ShuffleMonster(int slot) {
+    if (monster_pending[slot]) return;
+    if (slot == 0 && !home_monster_requested) {
+        home_monster_requested = true;
+        QueuePageAssets();
+        return;
+    }
+    if (obb.monsters.empty()) return;
     const std::size_t n = obb.monsters.size();
     std::size_t next = rng() % n;
     if (slot == 0 && n > 1 && next == mon_uninst_idx) next = (next + 1) % n;
@@ -549,68 +550,41 @@ void SpellbookApp::PrefetchMonster(int slot) {
         next = (current + 1) % n;
         if (next == other && n > 2) next = (next + 1) % n;
     }
-    const HWND window = hwnd;
-    prefetch.index = next;
-    prefetch.worker = std::thread([this, window, slot, ref = obb.monsters[next]] {
-        SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
+    monster_pending[slot] = true;
+    tasks.Submit(hwnd, [this, slot, next, ref = obb.monsters[next]] {
         DecodedImage raw, page;
-        const HRESULT com = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
-        try {
-            if (LoadMonsterImage(ref, game_root, raw))
-                ComposeLinearBurnMonsterPage(img_leaf_right_straight, raw, slot == 1, page);
-        } catch (...) {
-        }
-        if (SUCCEEDED(com)) CoUninitialize();
-        monster_prefetch[slot].page = std::move(page);
-        if (!shutting_down.load()) PostMessageW(window, kMsgMonsterReady, static_cast<WPARAM>(slot), 0);
+        if (LoadMonsterImage(ref, game_root, raw))
+            ComposeLinearBurnMonsterPage(img_leaf_right_straight, raw, slot == 1, page);
+        return [this, slot, next, page = std::move(page)]() mutable {
+            monster_pending[slot] = false;
+            if (!page.valid()) return;
+            const auto other = slot == 1 ? mon_gal_right_idx : mon_gal_left_idx;
+            if (slot != 0 && obb.monsters.size() > 2 && next == other) {
+                ShuffleMonster(slot);
+                return;
+            }
+            if (slot == 0) {
+                mon_uninst_idx = next;
+                page_mon_uninst = std::move(page);
+                bmp_mon_uninst.Reset();
+                dirty_p0_right = true;
+            } else if (slot == 1) {
+                mon_gal_left_idx = next;
+                page_mon_gal_l = std::move(page);
+                bmp_mon_gal_l.Reset();
+            } else {
+                mon_gal_right_idx = next;
+                page_mon_gal_r = std::move(page);
+                bmp_mon_gal_r.Reset();
+            }
+            if (PageAssetsAffectFrame(slot == 0 ? AssetPage::home_monster : AssetPage::gallery)) RequestRepaint();
+        };
     });
 }
 
-void SpellbookApp::ShuffleMonster(int slot) {
-    if (obb.monsters.empty()) return;
-    auto& prefetch = monster_prefetch[slot];
-    prefetch.requested = true;
-    if (prefetch.worker.joinable()) return;
-    if (prefetch.page.valid()) ShowPrefetchedMonster(slot);
-    else PrefetchMonster(slot);
-}
-
-void SpellbookApp::CompleteMonsterPrefetch(int slot) {
-    auto& prefetch = monster_prefetch[slot];
-    if (!prefetch.worker.joinable()) return;
-    prefetch.worker.join();
-    if (prefetch.requested) ShowPrefetchedMonster(slot);
-}
-
-void SpellbookApp::ShowPrefetchedMonster(int slot) {
-    auto& prefetch = monster_prefetch[slot];
-    prefetch.requested = false;
-    if (!prefetch.page.valid()) return;
-    const auto other = slot == 1 ? mon_gal_right_idx : mon_gal_left_idx;
-    if (slot != 0 && obb.monsters.size() > 2 && prefetch.index == other) {
-        prefetch.page = {};
-        ShuffleMonster(slot);
-        return;
-    }
-    if (slot == 0) {
-        mon_uninst_idx = prefetch.index;
-        page_mon_uninst = std::exchange(prefetch.page, {});
-        bmp_mon_uninst.Reset();
-        dirty_p0_right = true;
-    } else if (slot == 1) {
-        mon_gal_left_idx = prefetch.index;
-        page_mon_gal_l = std::exchange(prefetch.page, {});
-        bmp_mon_gal_l.Reset();
-    } else {
-        mon_gal_right_idx = prefetch.index;
-        page_mon_gal_r = std::exchange(prefetch.page, {});
-        bmp_mon_gal_r.Reset();
-    }
-    if (PageAssetsAffectFrame(slot == 0 ? AssetPage::home_monster : AssetPage::gallery)) RequestRepaint();
-}
-
 void SpellbookApp::StartGlyphCheck(bool scan_all_pack) {
-    if (glyph_worker.joinable()) return;
+    if (glyph_pending) return;
+    glyph_pending = true;
     glyph_check_due = false;
     glyph_summary = L"正在检测…";
     dirty_p1_right = true;
@@ -619,14 +593,20 @@ void SpellbookApp::StartGlyphCheck(bool scan_all_pack) {
     std::optional<std::wstring> input;
     if (!scan_all_pack) input = glyph_input_text;
     const fs::path root(game_root);
-    const HWND window = hwnd;
-    glyph_worker = std::thread([this, window, root, input = std::move(input)] {
-        std::wstring report = DiagnoseGlyphs(root, input);
-        {
-            std::lock_guard<std::mutex> lock(worker_mu);
-            pending_glyph_report = std::move(report);
-        }
-        if (!shutting_down.load()) PostMessageW(window, kMsgGlyphDone, 0, 0);
+    tasks.Submit(hwnd, [this, root, input = std::move(input)] {
+        auto report = DiagnoseGlyphs(root, input);
+        return [this, report = std::move(report)]() mutable {
+            glyph_pending = false;
+            glyph_full_report = std::move(report);
+            glyph_summary = FormatConciseGlyphSummary(glyph_full_report);
+            if (std::exchange(scan_pack_after_glyph_check, false)) {
+                StartGlyphCheck(true);
+            } else if (std::exchange(refresh_glyph_after_scan, false)) {
+                StartGlyphCheck(false);
+            }
+            dirty_p1_right = true;
+            RequestRepaint();
+        };
     });
 }
 
@@ -695,7 +675,7 @@ void SpellbookApp::PrepareEditSurface(HWND ed, RectF box, float px, bool highlig
     if (font_h != surface.font_height) {
         const auto font = CreateFontW(font_h, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
                                       DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-                                      CLEARTYPE_NATURAL_QUALITY, DEFAULT_PITCH | FF_ROMAN, L"SimSun");
+                                      CLEARTYPE_NATURAL_QUALITY, DEFAULT_PITCH | FF_SWISS, L"Microsoft YaHei UI");
         if (font) {
             SendMessageW(ed, WM_SETFONT, reinterpret_cast<WPARAM>(font), FALSE);
             if (surface.font) DeleteObject(surface.font);
@@ -707,10 +687,12 @@ void SpellbookApp::PrepareEditSurface(HWND ed, RectF box, float px, bool highlig
     const LONG spine = static_cast<LONG>(raster.Spine());
     const RECT bounds{spine + std::lround((box.l + 12.0f) * sx), std::lround((box.t + 10.0f) * sy),
                       spine + std::lround((box.r - 12.0f) * sx), std::lround((box.b - 10.0f) * sy)};
-    const bool moved = !EqualRect(&bounds, &surface.pixels);
+    const bool moved = !EqualRect(&bounds, &surface.pixels) || surface.origin.x != raster.origin.x ||
+                       surface.origin.y != raster.origin.y;
     if (!moved && surface.paper && surface.highlighted == highlight) return;
     surface.snapshot.Reset();
     surface.pixels = bounds;
+    surface.origin = raster.origin;
     surface.highlighted = highlight;
     const int w = std::max(1L, bounds.right - bounds.left);
     const int h = std::max(1L, bounds.bottom - bounds.top);
@@ -746,7 +728,7 @@ void SpellbookApp::PrepareEditSurface(HWND ed, RectF box, float px, bool highlig
         DeleteObject(crop);
     }
     if (!surface.paper) surface.paper = CreateSolidBrush(RGB(0xDC, 0xD0, 0xB8));
-    if (moved) MoveWindow(ed, bounds.left, bounds.top, w, h, FALSE);
+    if (moved) MoveWindow(ed, bounds.left + raster.origin.x, bounds.top + raster.origin.y, w, h, FALSE);
     SendMessageW(ed, EM_SETMARGINS, EC_LEFTMARGIN | EC_RIGHTMARGIN, 0);
     InvalidateRect(ed, nullptr, TRUE);
 }
@@ -798,8 +780,7 @@ void SpellbookApp::PrepareIdleEditor(HWND ed, RectF box, float px) {
 BookRaster ClientRaster(HWND hwnd) noexcept {
     RECT rc{};
     GetClientRect(hwnd, &rc);
-    return {D2D1::SizeU(static_cast<UINT>(std::max(2L, rc.right)),
-                        static_cast<UINT>(std::max(1L, rc.bottom)))};
+    return BookRaster::Fit(std::max(2L, rc.right), std::max(1L, rc.bottom));
 }
 
 std::string WideToUtf8(std::wstring_view value) {

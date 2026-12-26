@@ -6,9 +6,18 @@
 #include "sfh/runtime_bridge.h"
 
 #include <memory>
+#include <optional>
 #include <string_view>
 
 namespace sfh {
+
+struct LocaleResourceRequest {
+    std::string_view resource;
+    std::string_view type;
+};
+
+std::optional<LocaleResourceRequest> normalize_locale_resource_request(
+    std::string_view resource) noexcept;
 
 struct PakLocaleLoader {
     const void* context{};
@@ -26,9 +35,13 @@ struct LocalePakBytes {
     std::span<const std::byte> bytes;
 };
 
+// A main locale.sfhpak also loads optional locale-s1.sfhpak through locale-s4.sfhpak siblings.
+// Resources prefer the main pak and use their book volume for missing entries.
+// Metadata is read from the main pak.
 std::shared_ptr<const LocalePak> open_locale_pak(const std::filesystem::path& path) noexcept;
 LocalePakBytes read_locale_pak_metadata(const std::shared_ptr<const LocalePak>& pak,
                                        std::string_view name) noexcept;
+ObjcId localized_map_title(ObjcId title, LocaleMode mode) noexcept;
 
 class PakRouteObserver {
 public:
@@ -38,9 +51,11 @@ public:
     PakRouteObserver(const RuntimeApi& api, PakLocaleLoader locale_loader,
                      const LocaleState* locale_state, Logger* logger = nullptr,
                      std::shared_ptr<const LocalePak> pak = {}) noexcept;
+    ~PakRouteObserver();
+    PakRouteObserver(const PakRouteObserver&) = delete;
+    PakRouteObserver& operator=(const PakRouteObserver&) = delete;
     bool prepare(RuntimeBridge& bridge, HookGate& gate) noexcept;
-    bool stage() noexcept;
-    bool rollback() noexcept;
+    bool stage(HookTransaction& transaction) noexcept;
     void retire_after_rollback() noexcept;
 
 private:

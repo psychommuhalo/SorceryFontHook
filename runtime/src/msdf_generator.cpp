@@ -17,6 +17,7 @@
 #include <cmath>
 #include <cstring>
 #include <limits>
+#include <type_traits>
 #include <utility>
 
 #if defined(_M_IX86) || defined(_M_X64) || defined(__i386__) || defined(__x86_64__)
@@ -138,6 +139,28 @@ struct Scratch {
     std::vector<TileRange> ranges;
     std::vector<uint8_t> inside, stencil, order, correction;
     std::vector<Texel> texels;
+
+    void trim() noexcept {
+        constexpr size_t retained_bytes_per_buffer = 256 * 1024;
+        const auto trim_buffer = [](auto& buffer) {
+            using Buffer = std::remove_reference_t<decltype(buffer)>;
+            if (buffer.capacity() > retained_bytes_per_buffer / sizeof(typename Buffer::value_type))
+                Buffer{}.swap(buffer);
+        };
+        trim_buffer(edges);
+        trim_buffer(contours);
+        trim_buffer(corners);
+        trim_buffer(crossings);
+        trim_buffer(offsets);
+        trim_buffer(cursors);
+        trim_buffer(candidates);
+        trim_buffer(ranges);
+        trim_buffer(inside);
+        trim_buffer(stencil);
+        trim_buffer(order);
+        trim_buffer(correction);
+        trim_buffer(texels);
+    }
 };
 
 class OutlineSink final : public IDWriteGeometrySink {
@@ -1088,15 +1111,15 @@ struct RowJob {
             correct_rows(scratch, width, height, row, row+1);
     }
 
-    static void CALLBACK run(PTP_CALLBACK_INSTANCE, void* context, PTP_WORK) noexcept {
-        auto& job = *static_cast<RowJob*>(context);
+    void run() noexcept {
+        auto& job = *this;
         for (;;) {
-            const int next = job.next.fetch_add(1, std::memory_order_relaxed);
+            const int index = job.next.fetch_add(1, std::memory_order_relaxed);
             const int pairs = (job.height+1)/2;
-            if (next >= pairs) break;
+            if (index >= pairs) break;
             // Schedule the dense center before the nearly empty padded rows.
             const int center = pairs / 2;
-            const int pair = (next % 2 == 0) ? center + next/2 : center - (next+1)/2;
+            const int pair = (index % 2 == 0) ? center + index/2 : center - (index+1)/2;
             const int first = 2*pair;
             const int last = std::min(first+2, job.height);
             fill_winding(job.scratch, job.width, first, last, job.left, job.top, job.alternate);
@@ -1109,6 +1132,19 @@ struct RowJob {
             correct_rows(job.scratch, job.width, job.height, first, local_end);
         }
     }
+};
+
+struct RowWork {
+    static void CALLBACK run(PTP_CALLBACK_INSTANCE, void* context, PTP_WORK) noexcept {
+        static_cast<RowWork*>(context)->job->run();
+    }
+
+    ~RowWork() {
+        if (work) CloseThreadpoolWork(work);
+    }
+
+    RowJob* job{};
+    PTP_WORK work = CreateThreadpoolWork(run, this, nullptr);
 };
 #endif
 
@@ -1124,13 +1160,16 @@ void render(Scratch& scratch, int width, int height, int left, int top,
 #if SFH_MSDF_X86
     static const bool avx2 = supports_avx2();
     if (avx2 && parallel_rows && height >= 16 && height <= 128 && scratch.edges.size() >= 72) {
-        RowJob job{scratch, width, height, left, top, radius, orientation, alternate};
-        if (const auto work = CreateThreadpoolWork(RowJob::run, &job, nullptr)) {
-            const auto workers = std::min<DWORD>(11, GetActiveProcessorCount(ALL_PROCESSOR_GROUPS)-1);
-            for (DWORD i = 0; i < workers; ++i) SubmitThreadpoolWork(work);
-            RowJob::run(nullptr, &job, nullptr);
-            WaitForThreadpoolWorkCallbacks(work, TRUE);
-            CloseThreadpoolWork(work);
+        static const auto workers = std::min<DWORD>(11,
+            (std::max)(1ul, GetActiveProcessorCount(ALL_PROCESSOR_GROUPS)) - 1);
+        thread_local RowWork rows;
+        if (rows.work && workers) {
+            RowJob job{scratch, width, height, left, top, radius, orientation, alternate};
+            rows.job = &job;
+            for (DWORD i = 0; i < workers; ++i) SubmitThreadpoolWork(rows.work);
+            job.run();
+            WaitForThreadpoolWorkCallbacks(rows.work, TRUE);
+            rows.job = nullptr;
             return;
         }
     }
@@ -1154,6 +1193,10 @@ std::optional<MsdfBitmap> generate_msdf(IDWriteFontFace& face, uint16_t glyph,
         !std::isfinite(distance_range) || distance_range <= 0) return std::nullopt;
     try {
         thread_local Scratch scratch;
+        struct TrimScratch {
+            Scratch& scratch;
+            ~TrimScratch() { scratch.trim(); }
+        } trim{scratch};
         scratch.edges.clear();
         scratch.contours.clear();
         bool quadratic = face.GetType() == DWRITE_FONT_FACE_TYPE_TRUETYPE;

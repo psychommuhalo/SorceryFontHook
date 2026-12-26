@@ -63,6 +63,10 @@
     return { physical, logical, sharded: physical !== logical };
   }
 
+  function ensureTopology(rows, route, options) {
+    return root.SorceryParaTranz?.topology?.ensureForRows?.(rows, route, options);
+  }
+
   const filePath = file => {
     if (!file || typeof file !== 'object') return '';
     const raw = file.relative_path || file.relativePath || file.path || file.filePath || file.filename || file.name;
@@ -197,13 +201,13 @@
 
     const annotatePart = async (file, pending) => {
       const id = fileId(file);
+      const physical = filePath(file);
       const rows = Array.isArray(pending) ? pending : await pending;
       if (!Array.isArray(rows)) throw new Error('无法读取文件分片');
       checkCancelled();
       const len = rows.length;
       const annotated = new Array(len);
       if (!len) return annotated;
-      const physical = filePath(file);
       const logical = physical ? logicalRoute(physical) : '';
       let sliceStart = customSchedule ? 0 : now();
       if (physical) {
@@ -239,6 +243,7 @@
       const id = fileId(file);
       const pending = String(id) === targetId ? selectedRows : api.fileStrings(id, options);
       const result = await annotatePart(file, pending);
+      await ensureTopology(result, filePath(file), { signal, refresh: options.refreshTopology });
       checkCancelled();
       return result;
     }
@@ -259,6 +264,8 @@
       const partRows = parts[i];
       for (let j = 0, n = partRows.length; j < n; j += 1) combined[offset++] = partRows[j];
     }
+    await ensureTopology(combined, filePath(group[0]), { signal, refresh: options.refreshTopology });
+    checkCancelled();
     return combined;
   }
 

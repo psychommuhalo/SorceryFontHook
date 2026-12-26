@@ -14,7 +14,7 @@ from compiler.packager.build_contracts import load_font_build_config
 from compiler.packager.build_symbol_fallback_font import build_symbol_font
 from compiler.packager.build_vector_fonts import build_vector_fonts
 from compiler.packager.font_converter.model import read_template_font
-from compiler.packager.font_converter.profile_config import _load_profile
+from compiler.packager.font_converter.profile_config import load_profile
 from compiler.packager.font_converter.source_font import read_font_codepoints, source_cmap
 from compiler.packager.locale_pak import read_locale_pak
 from compiler.packager.release_verify import MAX_PLAYER_ARCHIVE_BYTES
@@ -62,7 +62,11 @@ class VectorFontTests(unittest.TestCase):
         self.config.write_text(
             'schema_version = 1\n[font_build]\nprofile_root = "profiles"\n'
             'release_profiles = ["Baskerville", "Baskerville-Bold"]\n'
-            'character_sources = ["characters.txt"]\noutput_dir = "fonts"\n',
+            'character_sources = ["characters.txt"]\noutput_dir = "fonts"\n'
+            '[font_build.profiles.Baskerville]\nsource_font = "../../font-shared/body.ttf"\n'
+            'size = 32\nsynthetic_bold = "none"\nsynthetic_oblique = "none"\n'
+            '[font_build.profiles.Baskerville-Bold]\nsource_font = "../../font-shared/body.ttf"\n'
+            'size = 40\nsynthetic_bold = "auto"\nsynthetic_oblique = "auto"\n',
             encoding="utf-8",
         )
         self.shared = root / "font-shared"
@@ -76,18 +80,10 @@ class VectorFontTests(unittest.TestCase):
         _write_font(self.shared / "SorceryFallbackSymbols.ttf", "⊢∃∆衪")
         self.obb = root / "common.obb"
         members = []
-        for name, compressed, size, native in (
-            ("Baskerville", False, 32, "A?西Ω"),
-            ("Baskerville-Bold", True, 40, "A?西戏Ω"),
+        for name, compressed, native in (
+            ("Baskerville", False, "A?西Ω"),
+            ("Baskerville-Bold", True, "A?西戏Ω"),
         ):
-            directory = self.profiles / name
-            directory.mkdir(parents=True)
-            (directory / "font-converter.ini").write_text(
-                f"[profile]\nsource_font=../../font-shared/body.ttf\nsize={size}\n"
-                f"synthetic_bold={'auto' if compressed else 'none'}\n"
-                f"synthetic_oblique={'auto' if compressed else 'none'}\ntext=乙\n",
-                encoding="utf-8",
-            )
             member = f"{name}.font"
             (root / member).write_bytes(_template_bytes(native))
             members.append({"name": member, "original_name": member, "is_compressed": compressed})
@@ -136,12 +132,35 @@ class VectorFontTests(unittest.TestCase):
         self.assertEqual(_characters(active["SorceryFallbackSymbols.ttf"]), set("⊢∃∆衪"))
         self.assertTrue(active["font-profiles.tsv"].read_text("utf-8").endswith("fallback\tfile:SorceryFallbackSymbols.ttf\n"))
 
+    def test_local_ini_overrides_only_listed_settings(self):
+        directory = self.profiles / "Baskerville-Bold"
+        directory.mkdir(parents=True)
+        _write_font(directory / "local.ttf", "A?0z中戏甲乙φ")
+        (directory / "font-converter.ini").write_text(
+            "[profile]\nsource_font=local.ttf\nsize=36\nsynthetic_bold=none\ntext=乙\n",
+            encoding="utf-8",
+        )
+        assets = self.build()
+        rows = [line.split("\t") for line in assets["font-profiles.tsv"].read_text("utf-8").splitlines()]
+        self.assertEqual(rows[1][:5], ["Baskerville-Bold", "file:local.ttf", "0", "1", "36"])
+
+        config = self.config.read_text("utf-8").split("[font_build.profiles.", 1)[0]
+        self.config.write_text(config, encoding="utf-8")
+        self.assertEqual(load_font_build_config(self.config).profiles, {})
+        legacy = load_profile(directory)
+        self.assertEqual(legacy.source_font, directory / "local.ttf")
+        self.assertEqual(legacy.pixel_size, 36)
+        self.assertFalse(legacy.italic)
+
 
 def verify_release_fonts(archive: Path):
     root = TOOLS.parent
     vector = "SorceryFontHook/mods/fonts/vector/"
     config = load_font_build_config(root / "config/font-build.toml")
-    primary = {name: _load_profile(root / config.profile_root / name).source_font for name in config.release_profiles}
+    primary = {
+        name: load_profile(root / config.profile_root / name, config.profiles.get(name)).source_font
+        for name in config.release_profiles
+    }
     shared = root / "config/font-shared"
     fallback_sources = {"fallback-ofl.otf": shared / "ChillDuanHeiSongPro_Regular.otf",
                         "SorceryFallbackSymbols.ttf": shared / "SorceryFallbackSymbols.ttf"}

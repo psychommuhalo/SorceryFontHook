@@ -1,16 +1,17 @@
 #include "sfh/font_hooks.h"
 #include "sfh/dynamic_font_atlas.h"
+#include "sfh/hook_slot.h"
 #include "sfh/objc_objects.h"
 #include "sfh/font_shader.h"
 #include "sfh/typography_engine.h"
 
 #include <algorithm>
 #include <atomic>
-#include <bit>
 #include <cfloat>
 #include <cmath>
 #include <cstring>
 #include <limits>
+#include <map>
 #include <mutex>
 #include <string>
 #include <unordered_map>
@@ -45,12 +46,32 @@ struct Transform { float a, b, c, d, tx, ty; };
 struct Color { float rgba[4]; };
 constexpr char render_encoding[] =
     "v48@0:4{CGAffineTransform=ffffff}8(_GLKVector4={?=ffff}{?=ffff}{?=ffff}[4f])32";
+constexpr char label_render_encoding[] = "v36@0:4{CGAffineTransform=ffffff}8f32";
+
+bool rotated(Transform bounds) noexcept {
+    return std::abs(bounds.b) >= 1e-4f || std::abs(bounds.c) >= 1e-4f;
+}
+
+float measured_scale(Transform bounds, float half_height, bool rotation) noexcept {
+    const float scale = std::abs(bounds.d) * half_height;
+    return !rotation && std::isfinite(scale) ? scale : 0.f;
+}
+
+bool pixel_em(float em) noexcept { return em >= .5f && em <= 40.f; }
+
+struct LabelRenderScope {
+    float scale{};
+    bool valid{}, mismatch{};
+};
+
+thread_local LabelRenderScope* active_label{};
 
 struct RunSlice {
     std::shared_ptr<const RunMeta> meta;
     size_t begin{}, end{};
     bool wrapped{};
     bool inclusive{};
+    float split_width{};
 };
 
 struct LineHooks {
@@ -61,8 +82,12 @@ struct LineHooks {
         return slots[(reinterpret_cast<uintptr_t>(run_data) >> 4) % slots.size()];
     }
     std::unordered_multimap<void*, std::pair<ObjcId, RunSlice>> runs;
-    ObjcMethod split{}, dealloc{}, finish{}, render{};
-    OriginalImpSlot split_original, dealloc_original, finish_original, render_original;
+    ObjcMethod split{}, finish{}, render{}, label_render{};
+    OriginalImpSlot split_original, finish_original, render_original, label_render_original;
+    Selector invalidate_layout{};
+    struct Relayout { ObjcId label{}; float scale{}; bool rotated{}; };
+    std::array<Relayout, 128> relayouts{};
+    size_t next_relayout{};
     std::optional<std::ptrdiff_t> font_data;
     std::ptrdiff_t data{}, start{}, end{}, origin{}, width{}, cursor{}, line_runs{}, style{}, line_count{};
     Selector count{}, at{}, replace{}, alignment{};
@@ -118,25 +143,76 @@ struct FontHookState::State {
         int key;
     };
 
-    struct DynamicResource : Pages {
-        using Pages::Pages;
-        std::mutex pixels_mutex;
-        std::array<std::shared_ptr<PixelPages>, 4> pixels;
+    struct DynamicResource {
+        struct LazySource {
+            DynamicFontAtlasOptions options;
+            std::filesystem::path game_root;
+            size_t profile;
+        };
 
-        std::shared_ptr<PixelPages> pixel_pages(float em, const ObjcObjects& objects) {
-            if (!(em >= .5f && em <= 40.f)) return {};
-            const auto key = std::lround(em);
+        DynamicResource(std::shared_ptr<const MasterFont> master, std::unique_ptr<DynamicFontAtlas> atlas)
+            : base(std::make_unique<Pages>(std::move(master), std::move(atlas))) {}
+        DynamicResource(LazySource source) : lazy(std::move(source)) {}
+
+        mutable std::mutex mutex;
+        std::optional<LazySource> lazy;
+        std::unique_ptr<Pages> base;
+        std::array<std::shared_ptr<PixelPages>, 6> pixels;
+
+        std::unique_ptr<DynamicFontAtlas> create_atlas(std::shared_ptr<const MasterFont>& western,
+                                                     std::optional<float> em, Logger* logger) {
+            const auto* source = base ? base.get() : pixels.front().get();
+            if (source) {
+                western = source->western;
+                const auto uv = em ? std::optional{*em / western->header().units_per_em} : std::nullopt;
+                return source->atlas->create_variant_atlas(*western, uv, logger);
+            }
+            if (!lazy) return {};
+            const auto original = load_original_western_font(lazy->game_root, lazy->profile);
+            if (!original || !original->master || !original->master->missing_glyph()) {
+                if (logger) logger->write(LogSeverity::warning, "font western data unavailable profile=%zu",
+                                          lazy->profile);
+                lazy.reset();
+                return {};
+            }
+            western = original->master;
+            const auto uv = em ? std::optional{*em / western->header().units_per_em} : std::nullopt;
+            auto atlas = DynamicFontAtlas::create(lazy->options, {*western, original->coverage}, uv, logger);
+            if (!atlas && uv)
+                atlas = DynamicFontAtlas::create(lazy->options, {*western, original->coverage}, {}, logger);
+            lazy.reset();
+            return atlas;
+        }
+
+        Pages* base_pages(Logger* logger) {
+            std::lock_guard lock{mutex};
+            if (!base) {
+                std::shared_ptr<const MasterFont> western;
+                auto atlas = create_atlas(western, {}, logger);
+                if (atlas) base = std::make_unique<Pages>(std::move(western), std::move(atlas));
+            }
+            return base.get();
+        }
+
+        std::shared_ptr<PixelPages> pixel_pages(float em, const ObjcObjects& objects, Logger* logger) {
+            if (!pixel_em(em)) return {};
+            const auto key = std::lround(em * 4.f);
             std::shared_ptr<PixelPages> evicted;
-            std::lock_guard lock{pixels_mutex};
+            std::lock_guard lock{mutex};
             auto found = std::find_if(pixels.begin(), pixels.end(), [key](const auto& item) {
                 return item && item->key == key;
             });
-            const float scale = em / western->header().units_per_em;
-            if (found == pixels.end() || std::abs((*found)->atlas->header().uv_scale - scale) > scale * 1e-5f) {
-                auto next = atlas->create_pixel_atlas(*western, scale);
+            if (found == pixels.end() ||
+                std::abs((*found)->atlas->header().uv_scale * (*found)->western->header().units_per_em - em) > em * .015f) {
+                std::shared_ptr<const MasterFont> western;
+                auto next = create_atlas(western, em, logger);
                 if (!next) return {};
+                if (!next->uses_pixel_coverage()) {
+                    base = std::make_unique<Pages>(std::move(western), std::move(next));
+                    return {};
+                }
                 if (found == pixels.end()) --found;
-                auto replacement = std::make_shared<PixelPages>(western, std::move(next), objects, key);
+                auto replacement = std::make_shared<PixelPages>(std::move(western), std::move(next), objects, key);
                 evicted = std::exchange(*found, std::move(replacement));
             }
             std::rotate(pixels.begin(), found, found + 1);
@@ -163,6 +239,8 @@ struct FontHookState::State {
     ObjcClass proxy_class{};
     Logger* logger{};
     const LocaleState* locale_state{};
+    std::atomic<uint32_t> rendered_generation{};
+    std::atomic<float> ui_px_per_pt{0.f};
     ObjcClass font_data_class{};
     ObjcClass run_class{};
     Selector run_alloc_selector{};
@@ -182,8 +260,9 @@ struct FontHookState::State {
     DynamicTextureMethods texture_methods;
     ObjcMethod marker_style_method{};
     ObjcMethod font_factory_method{};
+    ObjcId font_factory_receiver{};
+    Selector font_factory_selector{};
     ObjcMethod markup_italic_method{};
-    Imp inherited_dealloc{};
     OriginalImpSlot init_original;
     OriginalImpSlot run_original;
     OriginalImpSlot shader_original;
@@ -193,13 +272,12 @@ struct FontHookState::State {
     HookGate* gate{};
     bool prepared{};
     bool stage_started{};
-    bool dealloc_callback_published{};
     bool retired{};
     FontIdentityRegistry identities;
     std::atomic<unsigned> identity_revision{};
-    std::atomic<float> ui_px_per_pt{};
     std::mutex fonts_mutex;
     std::unordered_set<ObjcId> map_fonts, emphasis_italic_fonts;
+    std::map<std::pair<std::string, float>, ObjcId> scaled_western_fonts;
 
     // Pin the exact UIFont instances until the owning pool is drained. Other
     // users of the same AP_Font_Data (e.g. option buttons) keep their own role.
@@ -227,40 +305,24 @@ using DeallocFn = void (*)(ObjcId, Selector);
 using RunFn = ObjcId (*)(ObjcId, Selector, const uint16_t*, uint32_t, float);
 using TextureFn = ObjcId (*)(ObjcId, Selector);
 using PointSizeFn = float (*)(ObjcId, Selector);
+using FactoryFn = ObjcId (*)(ObjcId, Selector, ObjcId, float);
 
 HookStateSlot<FontHookState::State> hook_state;
-std::atomic<Imp> font_data_dealloc_delegate;
+LocaleDeallocHook font_data_cleanup, run_cleanup;
+HookSlot retired_init, retired_run, retired_split, retired_finish, retired_render, retired_label_render;
+HookSlot retired_shader, retired_font_factory, retired_marker_style, retired_markup_italic;
 std::mutex hook_install_mutex;
 constinit thread_local bool run_hook_active{};
+constinit thread_local bool render_refresh_active{};
 thread_local bool marker_font_active{};
-
-template <typename Function>
-Function typed_imp(Imp implementation) noexcept {
-    static_assert(sizeof(Function) == sizeof(Imp));
-    return std::bit_cast<Function>(implementation);
-}
-
-template <typename Function>
-Imp callback_imp(Function callback) noexcept {
-    static_assert(sizeof(Function) == sizeof(Imp));
-    return std::bit_cast<Imp>(callback);
-}
-
-struct ReentrancyGuard {
-    explicit ReentrancyGuard(bool& value) noexcept : slot(value), previous(value) { slot = true; }
-    ~ReentrancyGuard() { slot = previous; }
-    bool& slot;
-    bool previous;
-};
 
 void marker_style_hook(ObjcId self, Selector command) noexcept {
     const auto state = hook_state.acquire();
-    if (!state || !state->gate) return;
-    auto call = state->gate->enter();
-    const auto original = state->marker_style_original.wait();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    const auto original = state ? state->marker_style_original.wait() : retired_marker_style.load();
     if (!original) return;
     try {
-        if (call.extension_enabled() &&
+        if (call && call->extension_enabled() &&
             (!state->locale_state || state->locale_state->mode() != LocaleMode::en)) {
             ReentrancyGuard marker_scope{marker_font_active};
             typed_imp<DeallocFn>(original)(self, command);
@@ -274,37 +336,70 @@ void marker_style_hook(ObjcId self, Selector command) noexcept {
 ObjcId marker_font_factory_hook(ObjcId self, Selector command, ObjcId name,
                                 float size) noexcept {
     const auto state = hook_state.acquire();
-    if (!state || !state->gate) return nullptr;
-    auto call = state->gate->enter();
-    const auto original = state->font_factory_original.wait();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    const auto original = state ? state->font_factory_original.wait() : retired_font_factory.load();
     if (!original) return nullptr;
     // Scale the font when the marker creates it, so its measured layout and
     // rendered glyphs agree. Every restyle starts from the game's base size.
-    if (call.extension_enabled() && marker_font_active && std::isfinite(size) && size > 0) {
+    const bool marker = call && call->extension_enabled() && marker_font_active;
+    if (marker && std::isfinite(size) && size > 0) {
         const auto scaled = size * state->config.map_label_scale();
         if (std::isfinite(scaled)) size = scaled;
     }
-    using FactoryFn = ObjcId (*)(ObjcId, Selector, ObjcId, float);
     try {
         const auto font = typed_imp<FactoryFn>(original)(self, command, name, size);
-        if (call.extension_enabled() && marker_font_active) state->remember_font(state->map_fonts, font);
+        if (marker) state->remember_font(state->map_fonts, font);
         return font;
     } catch (...) {
         return nullptr;
     }
 }
 
+float font_point_size(const FontHookState::State& state, ObjcId font) {
+    const auto getter = state.api.objc_msg_lookup(font, state.point_size_selector);
+    return getter ? typed_imp<PointSizeFn>(getter)(font, state.point_size_selector) : 0.f;
+}
+
+ObjcId scaled_western_font(FontHookState::State& state, ObjcId font, ObjcId font_data, float size) {
+    if (!(size > 0) || !std::isfinite(size)) return nullptr;
+    const auto factory = typed_imp<FactoryFn>(state.font_factory_original.wait());
+    if (!factory) return nullptr;
+    auto name = state.font_name_ivar ? state.api.object_getIvar(font, state.font_name_ivar) : nullptr;
+    const auto* utf8 = name ? state.objects.utf8_string(name) : nullptr;
+    std::pair<std::string, float> key{{}, size};
+    if (utf8 && *utf8) {
+        key.first = utf8;
+    } else {
+        const auto identity = state.identities.read(font_data);
+        key.first = identity.name;
+        if (key.first.empty()) return nullptr;
+        name = state.objects.string_with_utf8(key.first.c_str());
+        if (!name) return nullptr;
+    }
+    {
+        std::lock_guard lock{state.fonts_mutex};
+        if (const auto it = state.scaled_western_fonts.find(key); it != state.scaled_western_fonts.end())
+            return it->second;
+    }
+    const auto scaled = factory(state.font_factory_receiver, state.font_factory_selector, name, size);
+    if (!scaled) return nullptr;
+    std::lock_guard lock{state.fonts_mutex};
+    auto [it, added] = state.scaled_western_fonts.try_emplace(std::move(key), scaled);
+    if (added && !state.objects.retain(scaled)) state.scaled_western_fonts.erase(it);
+    else return it->second;
+    return scaled;
+}
+
 ObjcId markup_italic_hook(ObjcId self, Selector command) noexcept {
     const auto state = hook_state.acquire();
-    if (!state || !state->gate) return nullptr;
-    auto call = state->gate->enter();
-    const auto original = state->markup_italic_original.wait();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    const auto original = state ? state->markup_italic_original.wait() : retired_markup_italic.load();
     if (!original) return nullptr;
     using FontGetterFn = ObjcId (*)(ObjcId, Selector);
     ObjcId italic_font{};
     try {
         italic_font = typed_imp<FontGetterFn>(original)(self, command);
-        if (!call.extension_enabled() ||
+        if (!call || !call->extension_enabled() ||
             (state->locale_state && state->locale_state->mode() == LocaleMode::en) ||
             !italic_font) return italic_font;
 
@@ -376,11 +471,10 @@ ObjcId font_shader_init_hook(ObjcId self, Selector command, const char* vertex,
                             const char* fragment, int mask) noexcept {
     using ProgramFn = ObjcId (*)(ObjcId, Selector, const char*, const char*, int);
     const auto state = hook_state.acquire();
-    if (!state || !state->gate) return nullptr;
-    const auto original = state->shader_original.wait();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    const auto original = state ? state->shader_original.wait() : retired_shader.load();
     if (!original) return nullptr;
-    auto call = state->gate->enter();
-    if (call.extension_enabled() && vertex && fragment) {
+    if (call && call->extension_enabled() && vertex && fragment) {
         if (const auto selected = distance_font_shader(vertex, fragment)) {
             vertex = selected->vertex;
             fragment = selected->fragment;
@@ -426,6 +520,7 @@ TypographyOptions typography_options(const Config& config) noexcept {
 
 struct RecentDynamicRun {
     unsigned instance{};
+    LocaleMode mode{};
     ObjcId font_data{};
     unsigned identity_revision{};
     ObjcId font{};
@@ -440,10 +535,10 @@ struct RecentDynamicRun {
 std::optional<uint16_t> resolve_dynamic_run(FontHookState::State::Pages& resource,
                                             std::span<const uint16_t> input, RunMeta& meta,
                                             TypographyOptions options, float point_size, float kerning,
-                                            bool italic_emphasis = false) {
+                                            bool italic_emphasis, PlanError& plan_error) {
     auto& plan = meta.plan;
-    if (plan_text(*resource.western, input, plan, options.kinsoku, true) != PlanError::none)
-        return std::nullopt;
+    plan_error = plan_text(*resource.western, input, plan, options.kinsoku, true);
+    if (plan_error != PlanError::none) return std::nullopt;
 
     thread_local std::vector<uint32_t> codepoints;
     thread_local std::vector<DynamicAtlasGlyph> selected;
@@ -605,27 +700,94 @@ RunSlice tracked_run(FontHookState::State& state, ObjcId run) {
     return {};
 }
 
+void label_render_hook(ObjcId self, Selector command, Transform bounds, float alpha) noexcept {
+    const auto state = hook_state.acquire();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    using RenderFn = void (*)(ObjcId, Selector, Transform, float);
+    const auto render = typed_imp<RenderFn>(state ? state->lines.label_render_original.wait()
+                                                 : retired_label_render.load());
+    if (!render) return;
+    if (!call || !call->extension_enabled()) {
+        render(self, command, bounds, alpha);
+        return;
+    }
+
+    const float half_height = DynamicFontAtlas::viewport_height() * .5f;
+    const bool rotation = rotated(bounds);
+    LabelRenderScope scope{measured_scale(bounds, half_height, rotation), half_height > 0};
+    const auto previous = std::exchange(active_label, &scope);
+    render(self, command, bounds, alpha);
+    active_label = previous;
+
+    auto& lines = state->lines;
+    if (!scope.mismatch || !scope.valid || !lines.invalidate_layout) return;
+    try {
+        const auto invalidate = typed_imp<DeallocFn>(state->api.objc_msg_lookup(self, lines.invalidate_layout));
+        if (!invalidate) return;
+        const float scale = std::round(scope.scale * 64.f);
+        {
+            std::lock_guard lock{lines.mutex};
+            if (std::ranges::any_of(lines.relayouts, [&](const auto& entry) {
+                return entry.label == self && entry.scale == scale && entry.rotated == rotation;
+            })) {
+                return;
+            }
+            lines.relayouts[lines.next_relayout] = {self, scale, rotation};
+            lines.next_relayout = (lines.next_relayout + 1) % lines.relayouts.size();
+        }
+        invalidate(self, lines.invalidate_layout);
+    } catch (...) {}
+}
+
 void render_hook(ObjcId self, Selector command, Transform bounds, Color color) noexcept {
     const auto state = hook_state.acquire();
-    if (!state) return;
-    auto call = state->gate->enter();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    const auto release = [&](ObjcId run) noexcept { state->objects.release(run); };
+    std::unique_ptr<std::remove_pointer_t<ObjcId>, decltype(release)> pinned_run{nullptr, release};
+    if (call && call->extension_enabled() && state->locale_state && !render_refresh_active) {
+        const auto generation = state->locale_state->generation();
+        if (generation != state->rendered_generation.load(std::memory_order_relaxed)) {
+            ReentrancyGuard guard{render_refresh_active};
+            // A listener can rebuild the label that owns this run.
+            pinned_run.reset(state->objects.retain(self));
+            if (pinned_run) {
+                const auto label = std::exchange(active_label, nullptr);
+                state->locale_state->poll_refresh_on_main_thread();
+                active_label = label;
+                state->rendered_generation.store(generation, std::memory_order_relaxed);
+            }
+        }
+    }
     using RenderFn = void (*)(ObjcId, Selector, Transform, Color);
-    const auto render = typed_imp<RenderFn>(state->lines.render_original.wait());
+    const auto render = typed_imp<RenderFn>(state ? state->lines.render_original.wait() : retired_render.load());
     if (!render) return;
-    if (call.extension_enabled() && std::abs(bounds.b) < 1e-4f && std::abs(bounds.c) < 1e-4f) {
+    if (call && call->extension_enabled() && state->lines.split) {
         try {
             const auto slice = tracked_run(*state, self);
             if (slice.meta && !slice.meta->map_font) {
                 const float half_height = DynamicFontAtlas::viewport_height() * .5f;
-                const float scale = std::abs(bounds.d) * half_height;
-                if (scale > 0 && std::isfinite(scale)) {
-                    const float expected = slice.meta->pixel_scale;
-                    if (expected > 0 && std::abs(scale - expected) <= .03f * expected) {
-                        const float origin_y = field<Point>(self, state->lines.origin).y;
-                        const float y = (bounds.ty + bounds.d * origin_y + 1.f) * half_height;
-                        bounds.ty += (std::round(y) - y) / half_height;
+                const bool rotation = rotated(bounds);
+                const float scale = measured_scale(bounds, half_height, rotation);
+                const float current = state->ui_px_per_pt.load(std::memory_order_relaxed);
+                if (scale > 0 && std::abs(scale - current) > current * .03f) {
+                    const float display = DynamicFontAtlas::display_scale();
+                    const float reference = display > 0 ? display : current;
+                    // Prefer measurements near the display scale. Without SDL, keep the first normal scale stable.
+                    if (reference > 0 ? std::abs(scale - reference) <= reference * .08f
+                                      : scale >= (2.f / 3.f) && scale <= 1.5f) {
+                        state->ui_px_per_pt.store(scale, std::memory_order_relaxed);
                     }
-                    state->ui_px_per_pt.store(scale, std::memory_order_relaxed);
+                }
+                const float expected = slice.meta->pixel_scale;
+                if (half_height > 0 && active_label) {
+                    active_label->mismatch |= expected > 0
+                        ? rotation || std::abs(scale - expected) > .03f * expected
+                        : pixel_em(slice.meta->point_size * scale);
+                }
+                if (scale > 0 && expected > 0 && std::abs(scale - expected) <= .03f * expected) {
+                    const float origin_y = field<Point>(self, state->lines.origin).y;
+                    const float y = (bounds.ty + bounds.d * origin_y + 1.f) * half_height;
+                    bounds.ty += (std::round(y) - y) / half_height;
                 }
             }
         } catch (...) {}
@@ -635,12 +797,9 @@ void render_hook(ObjcId self, Selector command, Transform bounds, Color color) n
 
 void run_dealloc_hook(ObjcId self, Selector command) noexcept {
     const auto state = hook_state.acquire();
-    if (!state) return;
-    auto call = state->gate->enter();
-    auto& lines = state->lines;
-    const auto original = lines.dealloc_original.wait();
-    if (!original) return;
-    if (uses_dynamic_proxy(*state, self)) {
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    if (state && state->lines.split && uses_dynamic_proxy(*state, self)) {
+        auto& lines = state->lines;
         std::lock_guard lock(lines.mutex);
         const auto data = field<void*>(self, lines.data);
         auto& slot = lines.slot(data);
@@ -655,7 +814,7 @@ void run_dealloc_hook(ObjcId self, Selector command) noexcept {
             }
         }
     }
-    typed_imp<DeallocFn>(original)(self, command);
+    run_cleanup.forward(self, command);
 }
 
 float line_units(const RunSlice& slice) noexcept {
@@ -730,13 +889,12 @@ using SplitFn = ObjcId (*)(ObjcId, Selector, float, ObjcId*);
 
 ObjcId split_hook(ObjcId self, Selector command, float width, ObjcId* leaving) noexcept {
     const auto state = hook_state.acquire();
-    if (!state) return nullptr;
-    auto call = state->gate->enter();
-    auto& lines = state->lines;
-    const auto split = typed_imp<SplitFn>(lines.split_original.wait());
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    const auto split = typed_imp<SplitFn>(state ? state->lines.split_original.wait() : retired_split.load());
     if (!split) return nullptr;
-    if (!call.extension_enabled() || !leaving || !(width > 0) || width >= FLT_MAX || !std::isfinite(width))
+    if (!call || !call->extension_enabled() || !leaving || !(width > 0) || width >= FLT_MAX || !std::isfinite(width))
         return split(self, command, width, leaving);
+    auto& lines = state->lines;
     auto head = split(self, command, width, leaving);
     if (!head || !*leaving) return head;
     try {
@@ -814,7 +972,9 @@ ObjcId split_hook(ObjcId self, Selector command, float width, ObjcId* leaving) n
             }
         }
         track_run(lines, *leaving, tail);
+        if (lines.finish) line.split_width = width;
         track_run(lines, head, line);
+        if (line.split_width) return head;
         const auto result = adjust(line);
         delta.back() -= result.hanging_em;
         return rebake(*state, head, line, delta, result.shift_em, true);
@@ -823,14 +983,13 @@ ObjcId split_hook(ObjcId self, Selector command, float width, ObjcId* leaving) n
     }
 }
 
-void justify_label(FontHookState::State& state, ObjcId label) {
+void finish_label(FontHookState::State& state, ObjcId label) {
     auto& lines = state.lines;
     const auto width = field<float>(label, lines.width);
     auto cursor = field<Point>(label, lines.cursor);
     const auto list = field<ObjcId>(label, lines.line_runs);
     const auto style = field<ObjcId>(label, lines.style);
-    if (!(width > 0 && width < FLT_MAX && cursor.x > 0 && cursor.x < width) || !list || !style ||
-        field<uint32_t>(label, lines.line_count) == 1) return;
+    if (!list) return;
     const auto& api = state.api;
     using CountFn = uint32_t (*)(ObjcId, Selector);
     using AtFn = ObjcId (*)(ObjcId, Selector, uint32_t);
@@ -839,22 +998,25 @@ void justify_label(FontHookState::State& state, ObjcId label) {
         const auto cls = api.object_getClass(object);
         return cls && api.class_getInstanceMethod(cls, selector) ? api.objc_msg_lookup(object, selector) : nullptr;
     };
-    const auto alignment = typed_imp<CountFn>(lookup(style, lines.alignment));
-    if (!alignment || alignment(style, lines.alignment) != 0) return;
+    const auto alignment = style ? typed_imp<CountFn>(lookup(style, lines.alignment)) : nullptr;
+    const bool justify = alignment && alignment(style, lines.alignment) == 0 && width > 0 &&
+        width < FLT_MAX && cursor.x > 0 && field<uint32_t>(label, lines.line_count) != 1;
     const auto count = typed_imp<CountFn>(lookup(list, lines.count));
     const auto at = typed_imp<AtFn>(lookup(list, lines.at));
     const auto replace = typed_imp<ReplaceFn>(lookup(list, lines.replace));
     if (!count || !at || !replace) return;
     const auto n = count(list, lines.count);
     if (!n) return;
-    struct Part { ObjcId run; RunSlice slice; size_t offset; float em; };
+    struct Part { ObjcId run; RunSlice slice; size_t offset; float em; float shift{}; };
     std::vector<Part> parts;
     std::vector<RunPosition> positions;
     std::vector<GlyphMetricsCache> metrics;
+    float adjusted_width = cursor.x;
+    const auto options = typography_options(state.config);
     for (uint32_t i = 0; i < n; ++i) {
         const auto run = at(list, lines.at, i);
-        if (!run || api.object_getClass(run) != state.run_class) return;
-        auto slice = tracked_run(state, run);
+        if (!run) return;
+        const auto slice = api.object_getClass(run) == state.run_class ? tracked_run(state, run) : RunSlice{};
         const float em = slice.meta ? line_units(slice) * slice.meta->units_to_points : 0;
         parts.push_back({run, slice, positions.size(), em});
         if (!(em > 0)) continue;
@@ -866,12 +1028,29 @@ void justify_label(FontHookState::State& state, ObjcId label) {
         positions.push_back({u'\n', synthetic_glyph_index, {}});
         metrics.emplace_back();
     }
-    // A soft split is the positive evidence for another line. Final and hard breaks lack it.
-    const float em = parts.back().em;
-    if (!parts.back().slice.wrapped || !(em > 0)) return;
     std::vector<float> delta(positions.size());
-    justify_typography_line(positions, metrics, typography_options(state.config),
-        {cursor.x / em, width / em, true, true, false, false, true, false}, delta);
+    for (auto& part : parts) {
+        const auto& slice = part.slice;
+        if (!slice.split_width || !(part.em > 0)) continue;
+        const auto length = slice.end - slice.begin;
+        const auto changes = std::span(delta).subspan(part.offset, length);
+        const auto result = layout_typography_line(std::span(positions).subspan(part.offset, length),
+            std::span(metrics).subspan(part.offset, length), options,
+            {slice_width(slice) / part.em, slice.split_width / part.em, true, true, false, false, true, false},
+            changes);
+        changes.back() -= result.hanging_em;
+        part.shift = result.shift_em;
+        float adjustment = part.shift;
+        for (const auto change : changes) adjustment += change;
+        adjusted_width += adjustment * part.em;
+    }
+    const float em = parts.back().em;
+    std::vector<float> fill;
+    if (justify && parts.back().slice.wrapped && em > 0 && adjusted_width < width) {
+        fill.resize(delta.size());
+        justify_typography_line(positions, metrics, options,
+            {adjusted_width / em, width / em, true, true, false, false, true, false}, fill);
+    }
     float added = 0;
     for (uint32_t i = 0; i < n; ++i) {
         auto& part = parts[i];
@@ -879,12 +1058,16 @@ void justify_label(FontHookState::State& state, ObjcId label) {
         auto run = part.run;
         if (part.em > 0) {
             auto changes = std::span(delta).subspan(part.offset, slice.end - slice.begin);
-            for (auto& value : changes) value *= em / part.em;
-            run = rebake(state, run, slice, changes, 0, false);
+            if (!fill.empty()) {
+                for (size_t j = 0; j < changes.size(); ++j) changes[j] += fill[part.offset + j] * em / part.em;
+            }
+            run = rebake(state, run, slice, changes, part.shift, false);
         }
-        auto origin = field<Point>(run, lines.origin);
-        origin.x += added;
-        set_point(run, lines.origin, origin);
+        if (added && api.object_getClass(run) == state.run_class) {
+            auto origin = field<Point>(run, lines.origin);
+            origin.x += added;
+            set_point(run, lines.origin, origin);
+        }
         if (run == part.run) continue;
         const auto baked = tracked_run(state, run);
         if (!baked.meta) continue;
@@ -897,19 +1080,17 @@ void justify_label(FontHookState::State& state, ObjcId label) {
 
 void finish_hook(ObjcId self, Selector command) noexcept {
     const auto state = hook_state.acquire();
-    if (!state) return;
-    auto call = state->gate->enter();
-    const auto original = state->lines.finish_original.wait();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    const auto original = state ? state->lines.finish_original.wait() : retired_finish.load();
     if (!original) return;
     try {
-        if (call.extension_enabled()) justify_label(*state, self);
+        if (call && call->extension_enabled()) finish_label(*state, self);
     } catch (...) {}
     typed_imp<DeallocFn>(original)(self, command);
 }
 
 void prepare_lines(FontHookState::State& state, RuntimeBridge& bridge) {
     const auto& api = state.api;
-    if (!api.ivar_getTypeEncoding || !api.ivar_getOffset || !api.class_getInstanceSize) return;
     auto& lines = state.lines;
     const auto bind = [&](ObjcClass cls, const char* name, std::string_view types, std::ptrdiff_t& offset) {
         const auto ivar = bridge.validated_ivar(cls, name);
@@ -926,22 +1107,28 @@ void prepare_lines(FontHookState::State& state, RuntimeBridge& bridge) {
     };
     const auto cls = state.run_class;
     const auto render = method(cls, bridge.selector("renderWithBoundsToGL:color:"), render_encoding);
+    if (state.locale_state) lines.render = render;
+    if (!state.page_proxy_init || !api.ivar_getTypeEncoding || !api.ivar_getOffset ||
+        !api.class_getInstanceSize) return;
     if (!render && state.config.typography_mode() == TypographyMode::off) return;
     const auto split = method(cls, bridge.selector("splitAtWidth:leaving:"), "@16@0:4f8^@12");
     if (!split) return;
-    const auto cleanup = method(cls, state.dealloc_selector, "v8@0:4");
-    const auto base = bridge.superclass(cls);
-    if (!cleanup || (base && api.class_getInstanceMethod(base, state.dealloc_selector) == cleanup)) return;
+    if (!method(cls, state.dealloc_selector, "v8@0:4")) return;
     if (!bind(cls, "_runData", "^@", lines.data) || !bind(cls, "_start", "Ii", lines.start) ||
         !bind(cls, "_end", "Ii", lines.end) || !bind(cls, "_origin", "{", lines.origin)) return;
     std::ptrdiff_t font_data{};
     if (bind(cls, "_fontData", "@", font_data))
         lines.font_data = font_data;
     lines.split = split;
-    lines.dealloc = cleanup;
     lines.render = render;
-    if (state.config.typography_mode() != TypographyMode::strict_mode) return;
     const auto label = api.objc_getClass("AP_Label");
+    if (render) {
+        const auto label_render = method(label, bridge.selector("renderWithBoundsToGL:alpha:"), label_render_encoding);
+        if (label_render && api.method_getImplementation(label_render)) lines.label_render = label_render;
+        const auto invalidate = bridge.selector("setNeedsTextLayout");
+        if (method(label, invalidate, "v8@0:4")) lines.invalidate_layout = invalidate;
+    }
+    if (state.config.typography_mode() != TypographyMode::strict_mode) return;
     const auto finish = method(label, bridge.selector("finishCurrentLine"), "v8@0:4");
     if (!finish || !bind(label, "_layoutWidth", "f", lines.width) || !bind(label, "_cursor", "{", lines.cursor) ||
         !bind(label, "_currentLineRuns", "@", lines.line_runs) || !bind(label, "_currentStyle", "@", lines.style) ||
@@ -1032,6 +1219,10 @@ FontHookState::FontHookState(const RuntimeApi& api, const Config& config, ProxyR
     }
 }
 
+FontHookState::~FontHookState() noexcept {
+    retire_after_rollback();
+}
+
 bool FontHookState::bind_dynamic_atlas(std::string_view original_name,
                                        std::shared_ptr<const MasterFont> western,
                                        std::unique_ptr<DynamicFontAtlas> atlas) noexcept {
@@ -1041,6 +1232,20 @@ bool FontHookState::bind_dynamic_atlas(std::string_view original_name,
         if (state_->prepared || state_->retired || !state_->mappings.contains(original_name)) return false;
         return state_->dynamic_resources.try_emplace(std::string{original_name},
             std::move(western), std::move(atlas)).second;
+    } catch (...) {
+        return false;
+    }
+}
+
+bool FontHookState::bind_lazy_dynamic_atlas(std::string_view original_name, DynamicFontAtlasOptions options,
+                                          std::filesystem::path game_root) noexcept {
+    const auto profile = vector_font_profile_index(original_name);
+    if (!state_ || profile == vector_font_profiles.size() || game_root.empty()) return false;
+    try {
+        std::lock_guard lock{hook_install_mutex};
+        if (state_->prepared || state_->retired || !state_->mappings.contains(original_name)) return false;
+        return state_->dynamic_resources.try_emplace(std::string{original_name},
+            State::DynamicResource::LazySource{std::move(options), std::move(game_root), profile}).second;
     } catch (...) {
         return false;
     }
@@ -1081,8 +1286,6 @@ bool FontHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
             ? api.class_getInstanceMethod(font_data_class, init_selector) : nullptr;
         const auto dealloc_method = font_data_class
             ? api.class_getInstanceMethod(font_data_class, dealloc_selector) : nullptr;
-        const auto inherited_dealloc = dealloc_method
-            ? api.method_getImplementation(dealloc_method) : nullptr;
         const auto run_method = font_class
             ? api.class_getInstanceMethod(font_class, run_selector) : nullptr;
         const auto point_size_method = font_class
@@ -1128,9 +1331,7 @@ bool FontHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
             !encoding_equals(api.method_getTypeEncoding(run_release_method), "Vv8@0:4") ||
             !encoding_equals(api.method_getTypeEncoding(proxy_release_method), "Vv8@0:4") ||
             !encoding_equals(api.method_getTypeEncoding(utf8_method), "r*8@0:4") ||
-            !encoding_equals(api.method_getTypeEncoding(texture_method), "@8@0:4") ||
-            !inherited_dealloc ||
-            inherited_dealloc == callback_imp(&font_data_dealloc_hook)) {
+            !encoding_equals(api.method_getTypeEncoding(texture_method), "@8@0:4")) {
             return false;
         }
 
@@ -1146,7 +1347,6 @@ bool FontHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
         state_->dealloc_selector = dealloc_selector;
         state_->init_method = init_method;
         state_->run_method = run_method;
-        state_->inherited_dealloc = inherited_dealloc;
         const auto body_italic_style = state_->config.body_italic_style();
         if (const auto markup_class = api.objc_getClass("INKMarkupFontSet")) {
             const auto italic_selector = bridge.selector("italic");
@@ -1199,22 +1399,37 @@ bool FontHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
                 state_->page_proxy_init = nullptr;
             }
         }
-        if (state_->page_proxy_init) prepare_lines(*state_, bridge);
-        if (state_->config.map_label_scale() != 1.0f || state_->lines.render) {
-            const auto style = bridge.instance_method("MapMarkerView", bridge.selector("restyleIfNeeded"));
-            const auto factory = bridge.class_method("UIFont", bridge.selector("fontWithName:size:"));
-            if (style && factory && encoding_equals(api.method_getTypeEncoding(style), "v8@0:4") &&
-                encoding_equals(api.method_getTypeEncoding(factory), "@16@0:4@8f12") &&
-                api.method_getImplementation(style) && api.method_getImplementation(factory)) {
-                state_->marker_style_method = style;
-                state_->font_factory_method = factory;
-            } else if (state_->config.map_label_scale() != 1.0f) return false;
-            else state_->lines.render = nullptr;
+        if (state_->page_proxy_init || state_->locale_state) prepare_lines(*state_, bridge);
+        const bool marker_scope = state_->config.map_label_scale() != 1.0f ||
+            (state_->lines.render && state_->lines.split);
+        if (marker_scope || state_->config.font_scale() != 1.0f) {
+            const auto selector = bridge.selector("fontWithName:size:");
+            const auto factory = bridge.class_method("UIFont", selector);
+            if (factory && encoding_equals(api.method_getTypeEncoding(factory), "@16@0:4@8f12") &&
+                api.method_getImplementation(factory)) {
+                if (marker_scope) {
+                    const auto style = bridge.instance_method("MapMarkerView", bridge.selector("restyleIfNeeded"));
+                    if (style && encoding_equals(api.method_getTypeEncoding(style), "v8@0:4") &&
+                        api.method_getImplementation(style)) state_->marker_style_method = style;
+                }
+                if (state_->marker_style_method || state_->config.font_scale() != 1.0f) {
+                    state_->font_factory_method = factory;
+                    state_->font_factory_receiver = reinterpret_cast<ObjcId>(font_class);
+                    state_->font_factory_selector = selector;
+                }
+            }
         }
         state_->gate = &gate;
         gate.disable();
 
         if (!hook_state.install(state_)) {
+            return false;
+        }
+        if (state_->locale_state && !state_->locale_state->register_refresh_listener(
+                state_.get(), [](void* context, LocaleMode) noexcept {
+                    static_cast<State*>(context)->identity_revision.fetch_add(1, std::memory_order_release);
+                })) {
+            hook_state.clear(state_.get());
             return false;
         }
         state_->prepared = true;
@@ -1231,46 +1446,52 @@ bool FontHookState::stage(HookTransaction& transaction) noexcept {
         std::lock_guard install_lock{hook_install_mutex};
         if (!state_->prepared || state_->stage_started || state_->retired) return false;
         state_->stage_started = true;
-        Imp expected{};
-        if (!font_data_dealloc_delegate.compare_exchange_strong(
-                expected, state_->inherited_dealloc,
-                std::memory_order_release, std::memory_order_acquire) &&
-            expected != state_->inherited_dealloc) {
-            state_->stage_started = false;
+        const auto fail = [&](const char* step) {
+            if (state_->logger) state_->logger->write(LogSeverity::error, "stage_font failed step=%s", step);
             return false;
-        }
-        if (!state_->api.class_addMethod(state_->font_data_class, state_->dealloc_selector,
-                                         callback_imp(&font_data_dealloc_hook), "v8@0:4")) {
-            // class_addMethod failed before publishing our trampoline.  Leave
-            // the prepared state retryable; retire_after_rollback() will clear
-            // the global slots when this failed attempt is abandoned.
+        };
+        if (!font_data_cleanup.stage(state_->api, transaction, state_->font_data_class,
+                                     callback_imp(&font_data_dealloc_hook))) {
             state_->stage_started = false;
-            return false;
+            return fail("font_data_dealloc");
         }
-        state_->dealloc_callback_published = true;
+        const auto stage = [&](ObjcMethod method, std::string_view encoding, Imp replacement,
+                               OriginalImpSlot& original, HookSlot& retired) {
+            const auto previous = state_->api.method_getImplementation(method);
+            if (previous && previous != replacement) retired.store(previous);
+            const auto displaced = transaction.stage(method, encoding, replacement, original);
+            if (displaced && displaced != replacement) retired.store(displaced);
+            return displaced != nullptr;
+        };
         auto& lines = state_->lines;
-        if (lines.split &&
-            (!transaction.stage(lines.dealloc, "v8@0:4", callback_imp(&run_dealloc_hook), lines.dealloc_original) ||
-             !transaction.stage(lines.split, "@16@0:4f8^@12", callback_imp(&split_hook), lines.split_original)))
-            return false;
-        if (lines.finish && !transaction.stage(lines.finish, "v8@0:4", callback_imp(&finish_hook),
-                                                lines.finish_original)) return false;
-        if (lines.render && !transaction.stage(lines.render, render_encoding, callback_imp(&render_hook),
-                                               lines.render_original)) return false;
-        if (state_->shader_method && !transaction.stage(state_->shader_method,
-                "@20@0:4r*8r*12i16", callback_imp(&font_shader_init_hook),
-                state_->shader_original)) return false;
-        if (state_->marker_style_method &&
-            (!transaction.stage(state_->font_factory_method, "@16@0:4@8f12",
-                                callback_imp(&marker_font_factory_hook), state_->font_factory_original) ||
-             !transaction.stage(state_->marker_style_method, "v8@0:4",
-                                callback_imp(&marker_style_hook), state_->marker_style_original))) return false;
-        if (state_->markup_italic_method && !transaction.stage(state_->markup_italic_method,
-                "@8@0:4", callback_imp(&markup_italic_hook), state_->markup_italic_original)) return false;
-        return transaction.stage(state_->init_method, "@16@0:4@8@12",
-                                 callback_imp(&font_data_init_hook), state_->init_original) &&
-            transaction.stage(state_->run_method, "@20@0:4^S8I12f16",
-                              callback_imp(&font_run_hook), state_->run_original);
+        if (lines.split) {
+            if (!run_cleanup.stage(state_->api, transaction, state_->run_class, callback_imp(&run_dealloc_hook)))
+                return fail("run_dealloc");
+            if (!stage(lines.split, "@16@0:4f8^@12", callback_imp(&split_hook), lines.split_original, retired_split))
+                return fail("split");
+        }
+        if (lines.finish && !stage(lines.finish, "v8@0:4", callback_imp(&finish_hook),
+                                   lines.finish_original, retired_finish)) return fail("finish");
+        if (lines.render && !stage(lines.render, render_encoding, callback_imp(&render_hook),
+                                   lines.render_original, retired_render)) return fail("render");
+        if (lines.label_render && !stage(lines.label_render, label_render_encoding, callback_imp(&label_render_hook),
+                lines.label_render_original, retired_label_render)) return fail("label_render");
+        if (state_->shader_method && !stage(state_->shader_method, "@20@0:4r*8r*12i16",
+                callback_imp(&font_shader_init_hook), state_->shader_original, retired_shader)) return fail("shader");
+        if (state_->font_factory_method && !stage(state_->font_factory_method, "@16@0:4@8f12",
+                callback_imp(&marker_font_factory_hook), state_->font_factory_original, retired_font_factory))
+            return fail("font_factory");
+        if (state_->marker_style_method && !stage(state_->marker_style_method, "v8@0:4",
+                callback_imp(&marker_style_hook), state_->marker_style_original, retired_marker_style))
+            return fail("marker_style");
+        if (state_->markup_italic_method && !stage(state_->markup_italic_method, "@8@0:4",
+                callback_imp(&markup_italic_hook), state_->markup_italic_original, retired_markup_italic))
+            return fail("markup_italic");
+        if (!stage(state_->init_method, "@16@0:4@8@12", callback_imp(&font_data_init_hook),
+                   state_->init_original, retired_init)) return fail("init");
+        if (!stage(state_->run_method, "@20@0:4^S8I12f16", callback_imp(&font_run_hook),
+                   state_->run_original, retired_run)) return fail("run");
+        return true;
     } catch (...) {
         return false;
     }
@@ -1285,6 +1506,8 @@ bool FontHookState::release_cached_proxies_after_idle() noexcept {
             std::erase_if(*fonts, [&](ObjcId font) { return objects.release(font); });
             released &= fonts->empty();
         }
+        std::erase_if(state_->scaled_western_fonts, [&](const auto& entry) { return objects.release(entry.second); });
+        released &= state_->scaled_western_fonts.empty();
         for (auto& [name, resource] : state_->dynamic_resources) {
             (void)name;
             std::lock_guard lock{resource.mutex};
@@ -1293,7 +1516,9 @@ bool FontHookState::release_cached_proxies_after_idle() noexcept {
                 if (!bucket || bucket->release_pages(objects)) bucket.reset();
                 else released = false;
             }
-            released &= resource.release_pages(objects);
+            if (resource.base && !resource.base->release_pages(objects)) released = false;
+            else resource.base.reset();
+            resource.lazy.reset();
         }
         return released;
     } catch (...) {
@@ -1309,12 +1534,8 @@ void FontHookState::retire_after_rollback() noexcept {
         if (state_->gate) state_->gate->disable();
         state_->retired = true;
         state_->prepared = false;
-        if (state_->dealloc_callback_published) return;
-        if (hook_state.clear(state_.get())) {
-            Imp expected = state_->inherited_dealloc;
-            font_data_dealloc_delegate.compare_exchange_strong(
-                expected, nullptr, std::memory_order_acq_rel, std::memory_order_acquire);
-        }
+        if (state_->locale_state) state_->locale_state->unregister_refresh_listener(state_.get());
+        hook_state.clear(state_.get());
     } catch (...) {
     }
 }
@@ -1326,7 +1547,10 @@ bool FontHookState::mapping_enabled(std::string_view original_name) const noexce
         const auto mapping = state_->mappings.find(original_name);
         if (mapping == state_->mappings.end()) return false;
         const auto found = state_->dynamic_resources.find(original_name);
-        return found != state_->dynamic_resources.end() && found->second.atlas;
+        if (found == state_->dynamic_resources.end()) return false;
+        const auto& resource = found->second;
+        std::lock_guard resource_lock{resource.mutex};
+        return resource.lazy || resource.base || resource.pixels.front();
     } catch (...) {
         return false;
     }
@@ -1339,11 +1563,10 @@ const FontIdentityRegistry& FontHookState::identities() const noexcept {
 
 ObjcId font_data_init_hook(ObjcId self, Selector command, ObjcId name, ObjcId data) noexcept {
     const auto state = hook_state.acquire();
-    if (!state || !state->gate) return nullptr;
-    auto call = state->gate->enter();
-    const auto original = state->init_original.wait();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    const auto original = state ? state->init_original.wait() : retired_init.load();
     if (!original) return nullptr;
-    if (!call.extension_enabled()) {
+    if (!call || !call->extension_enabled()) {
         try {
             return typed_imp<FontDataInitFn>(original)(self, command, name, data);
         } catch (...) {
@@ -1367,33 +1590,20 @@ ObjcId font_data_init_hook(ObjcId self, Selector command, ObjcId name, ObjcId da
 }
 
 void font_data_dealloc_hook(ObjcId self, Selector command) noexcept {
-    const auto delegate = font_data_dealloc_delegate.load(std::memory_order_acquire);
-    if (!delegate) return;
-    const auto call_delegate = [&]() noexcept {
-        try {
-            typed_imp<DeallocFn>(delegate)(self, command);
-        } catch (...) {
-        }
-    };
     const auto state = hook_state.acquire();
-    if (!state || !state->gate) {
-        call_delegate();
-        return;
-    }
-    auto call = state->gate->enter();
-    if (call.extension_enabled()) {
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    if (call && call->extension_enabled()) {
         state->identities.erase(self);
         state->identity_revision.fetch_add(1, std::memory_order_release);
     }
-    call_delegate();
+    font_data_cleanup.forward(self, command);
 }
 
 ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
                      uint32_t length, float kerning) noexcept {
     const auto state = hook_state.acquire();
-    if (!state || !state->gate) return nullptr;
-    auto call = state->gate->enter();
-    const auto original = state->run_original.wait();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    const auto original = state ? state->run_original.wait() : retired_run.load();
     if (!original) return nullptr;
     const auto delegate = [&]() noexcept -> ObjcId {
         try {
@@ -1402,13 +1612,13 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
             return nullptr;
         }
     };
-    if (!call.extension_enabled()) return delegate();
-    if (state->locale_state && state->locale_state->mode() == LocaleMode::en) {
-        return delegate();
-    }
-    if (!characters) return delegate();
+    if (!call || !call->extension_enabled()) return delegate();
+    if (!characters || length == 0) return delegate();
     const std::span<const uint16_t> input{characters, length};
-    if (!needs_replacement(input)) return delegate();
+    const auto mode = state->locale_state ? state->locale_state->mode() : LocaleMode::zh;
+    const float font_scale = state->config.font_scale();
+    const bool replace = needs_replacement(input);
+    if (!replace && (mode == LocaleMode::en || font_scale == 1.0f)) return delegate();
     ObjcId observed_font_data{};
     ObjcClass observed_font_data_class{};
     std::string unmapped_original;
@@ -1446,21 +1656,32 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
             log_ordinary_failure("font_data_class_mismatch");
             return delegate();
         }
+        if (!replace && state->font_factory_method) {
+            const auto scaled = scaled_western_font(*state, self, font_data, font_point_size(*state, self) * font_scale);
+            return scaled ? typed_imp<RunFn>(original)(scaled, command, characters, length, kerning) : delegate();
+        }
         thread_local std::array<RecentDynamicRun, 16> recent_runs;
         const auto revision = state->identity_revision.load(std::memory_order_acquire);
-        const float observed_scale = state->ui_px_per_pt.load(std::memory_order_relaxed);
+        float observed_scale{};
+        if (state->lines.render && state->lines.split) {
+            if (active_label && active_label->valid) {
+                observed_scale = active_label->scale;
+            } else {
+                observed_scale = state->ui_px_per_pt.load(std::memory_order_relaxed);
+                if (!(observed_scale > 0)) observed_scale = DynamicFontAtlas::display_scale();
+            }
+        }
         for (auto entry = recent_runs.begin(); entry != recent_runs.end(); ++entry) {
             const auto& recent = *entry;
-            if (!recent.meta || recent.instance != state->instance || recent.identity_revision != revision ||
+            if (!recent.meta || recent.instance != state->instance || recent.mode != mode ||
+                recent.identity_revision != revision ||
                 recent.font_data != font_data || recent.font != self || recent.observed_scale != observed_scale ||
                 recent.meta->kerning != kerning || recent.characters.size() != input.size() ||
                 std::memcmp(recent.characters.data(), input.data(), input.size_bytes()) != 0) continue;
             const auto pixels = recent.pixel_pages.lock();
             if (recent.meta->pixel_scale && !pixels) continue;
-            const auto getter = state->api.objc_msg_lookup(self, state->point_size_selector);
             const auto proxy = recent.resource->pages[recent.page].load(std::memory_order_acquire);
-            if (!proxy || !getter || typed_imp<PointSizeFn>(getter)(self, state->point_size_selector) *
-                    state->config.font_scale() != recent.meta->point_size) continue;
+            if (!proxy || font_point_size(*state, self) * font_scale != recent.meta->point_size) continue;
             const char* failure{};
             const auto run = construct_run(*state, proxy, *recent.meta, failure);
             if (!run) {
@@ -1513,15 +1734,7 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
             return delegate();
         }
 
-        float point_size{};
-        try {
-            const auto getter = state->api.objc_msg_lookup(self, state->point_size_selector);
-            if (getter) {
-                point_size = typed_imp<PointSizeFn>(getter)(self, state->point_size_selector);
-            }
-        } catch (...) {
-        }
-        point_size *= state->config.font_scale();
+        const float point_size = font_point_size(*state, self) * font_scale;
         observed_point_size = point_size;
         if (!std::isfinite(point_size) || point_size <= 0.0f || !std::isfinite(kerning)) {
             log_ordinary_failure("point_size_lookup_failed");
@@ -1529,11 +1742,11 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
         }
 
         const auto found = state->dynamic_resources.find(ordinary_original);
-        if (found == state->dynamic_resources.end() || !found->second.atlas) {
+        if (found == state->dynamic_resources.end()) {
             log_ordinary_failure("resource_missing");
             return delegate();
         }
-        auto& base = found->second;
+        auto& resources = found->second;
         if (!state->page_proxy_init) {
             log_ordinary_failure("dynamic_proxy_unavailable");
             return delegate();
@@ -1547,39 +1760,42 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
         }
         std::shared_ptr<FontHookState::State::PixelPages> pixels;
         if (!map_font && observed_scale > 0)
-            pixels = base.pixel_pages(point_size * observed_scale, state->objects);
-        FontHookState::State::Pages* pages = &base;
-        if (pixels) pages = pixels.get();
+            pixels = resources.pixel_pages(point_size * observed_scale, state->objects, state->logger);
+        FontHookState::State::Pages* pages = pixels ? pixels.get() : resources.base_pages(state->logger);
+        if (!pages) {
+            log_ordinary_failure("atlas_unavailable");
+            return delegate();
+        }
         auto selected = std::make_shared<RunMeta>();
         selected->map_font = map_font;
         const auto options = typography_options(state->config);
-        auto page = resolve_dynamic_run(*pages, input, *selected, options, point_size, kerning, italic_emphasis);
+        PlanError plan_error{};
+        auto page = resolve_dynamic_run(*pages, input, *selected, options, point_size, kerning,
+                                        italic_emphasis, plan_error);
         if (!page && pixels) {
             pixels.reset();
-            pages = &base;
-            page = resolve_dynamic_run(base, input, *selected, options, point_size, kerning, italic_emphasis);
+            pages = resources.base_pages(state->logger);
+            if (!pages) return delegate();
+            page = resolve_dynamic_run(*pages, input, *selected, options, point_size, kerning,
+                                       italic_emphasis, plan_error);
         }
         auto& resource = *pages;
         if (!page) {
             const char* reason = "dynamic_run_unavailable";
             if (state->logger) {
-                for (uint32_t index = 0; index < length; ++index) {
-                    const uint32_t codepoint = characters[index];
-                    if (codepoint >= 0xD800 && codepoint <= 0xDFFF) {
-                        observed_failure_codepoint = codepoint;
-                        reason = "route_surrogate";
-                        break;
-                    }
-                    if (classify_break(static_cast<char16_t>(codepoint)) == BreakToken::both) {
-                        if (resource.western->glyph_for(u' ')) continue;
-                        observed_failure_codepoint = u' ';
-                        reason = "route_missing_glyph";
-                        break;
-                    }
-                    if (!resource.atlas->resolve(codepoint)) {
-                        observed_failure_codepoint = codepoint;
-                        reason = "route_missing_glyph";
-                        break;
+                if (plan_error == PlanError::surrogate) {
+                    reason = "route_surrogate";
+                } else if (plan_error == PlanError::missing_glyph) {
+                    observed_failure_codepoint = u' ';
+                    reason = "route_missing_glyph";
+                } else {
+                    for (const auto& position : selected->plan.positions) {
+                        if (position.glyph_index != synthetic_glyph_index &&
+                            !resource.atlas->resolve(position.codepoint)) {
+                            observed_failure_codepoint = position.codepoint;
+                            reason = "route_missing_glyph";
+                            break;
+                        }
                     }
                 }
                 if (observed_failure_codepoint &&
@@ -1599,19 +1815,6 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
         selected->proxy = proxy;
         selected->proxy_state = state->proxies->find(proxy).get();
 
-        auto& recent = recent_runs.back();
-        recent.characters.assign(input.begin(), input.end());
-        recent.instance = state->instance;
-        recent.font_data = font_data;
-        recent.identity_revision = revision;
-        recent.font = self;
-        recent.observed_scale = observed_scale;
-        recent.resource = pages;
-        recent.pixel_pages = pixels;
-        recent.meta = selected;
-        recent.page = *page;
-        std::rotate(recent_runs.begin(), recent_runs.end() - 1, recent_runs.end());
-
         const char* failure{};
         const auto run = construct_run(*state, proxy, *selected, failure);
         if (!run) {
@@ -1620,6 +1823,23 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
         }
         if (state->lines.split)
             track_run(state->lines, run, {selected, 0, selected->plan.positions.size()});
+
+        try {
+            auto& recent = recent_runs.back();
+            recent.characters.assign(input.begin(), input.end());
+            recent.instance = state->instance;
+            recent.mode = mode;
+            recent.font_data = font_data;
+            recent.identity_revision = revision;
+            recent.font = self;
+            recent.observed_scale = observed_scale;
+            recent.resource = pages;
+            recent.pixel_pages = pixels;
+            recent.meta = selected;
+            recent.page = *page;
+            std::rotate(recent_runs.begin(), recent_runs.end() - 1, recent_runs.end());
+        } catch (...) {
+        }
         return run;
     } catch (...) {
         log_ordinary_failure("exception");

@@ -167,6 +167,25 @@ Imp HookTransaction::stage(ObjcMethod method, std::string_view encoding, Imp rep
     return displaced;
 }
 
+bool HookTransaction::record_added(ObjcMethod method, std::string_view encoding, Imp rollback_imp,
+                                   OriginalImpSlot& original_slot) noexcept {
+    if (committed_ || !method || !rollback_imp || !api_.method_getTypeEncoding ||
+        !api_.method_setImplementation ||
+        !encoding_equals(api_.method_getTypeEncoding(method), encoding)) {
+        original_slot.publish(nullptr);
+        return false;
+    }
+    try {
+        records_.push_back({method, rollback_imp});
+    } catch (...) {
+        api_.method_setImplementation(method, rollback_imp);
+        original_slot.publish(nullptr);
+        return false;
+    }
+    original_slot.publish(rollback_imp);
+    return true;
+}
+
 void HookTransaction::commit() noexcept {
     committed_ = true;
 }

@@ -118,7 +118,7 @@ test('Sorcery2 shard preparation and large-sentence highlighting stay within the
     assert.equal(rows.length, inputRowCount);
     reportBudget(t, 'Sorcery2 local JSON decode, index and first flow model', loadSamples, 300);
 
-    // Count real child builds without adding instrumentation to the release bundle.
+    // A sentence with a prepared AST must bypass all expression topology builds.
     const flowSource = readFileSync(new URL('../userscript/40-flow.js', import.meta.url), 'utf8');
     const signature = /function templateTopology\([^\n]+\) \{\r?\n/;
     assert.ok(signature.test(flowSource), 'locate topology entry for call counting');
@@ -128,7 +128,7 @@ test('Sorcery2 shard preparation and large-sentence highlighting stay within the
       countTopology: options => topologyRows.push(options.row?.key) };
     vm.runInNewContext(flowSource.replace(signature, '$&    countTopology(options);\n'), sandbox);
     const index = sentences.buildFastIndex(rows);
-    for (const [key, size] of [['progress_fight.0-6', 117], ['spell_goes_wrong.1-3', 115]]) {
+    for (const [key, size] of [['progress_fight.0-6', 130], ['spell_goes_wrong.1-3', 133]]) {
       const row = rows.find(item => item.key === `s2.buildingBlocks.${key}.root.__body_template__`);
       const first = select(rows, row, index);
       assert.equal(first.rows.length, size);
@@ -146,13 +146,10 @@ test('Sorcery2 shard preparation and large-sentence highlighting stay within the
         assert.ok(hit.paths.length);
       }
       reportBudget(t, `${key} reconstruct, build model and highlight`, samples, 25);
-      if (size === 117) {
+      if (key === 'progress_fight.0-6') {
         topologyRows.length = 0;
         modelOf(select(rows, row, index), sandbox.module.exports);
-        const children = topologyRows.slice(1);
-        assert.ok(children.length > 0 && children.length <= 27, `child topology builds: ${children.length}`);
-        assert.equal(new Set(children).size, children.length);
-        t.diagnostic(`${key} child topology builds ${children.length}`);
+        assert.deepEqual(topologyRows, []);
       }
     }
   });

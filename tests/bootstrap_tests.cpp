@@ -16,7 +16,6 @@ std::unique_ptr<PakRouteObserver> make_pak_routes(
 namespace {
 enum class Event : std::uint8_t {
     config,
-    masters,
     runtime,
     pin,
     proxy,
@@ -82,7 +81,6 @@ sfh::detail::BootstrapConfig load_config(void* context) noexcept {
 #define SFH_STAGE_ACTION(name, event) \
     bool name(void* context) noexcept { return fake(context).stage(Event::event); }
 
-SFH_STAGE_ACTION(load_masters, masters)
 SFH_STAGE_ACTION(wait_runtime, runtime)
 SFH_STAGE_ACTION(pin_module, pin)
 SFH_STAGE_ACTION(register_proxy, proxy)
@@ -150,7 +148,7 @@ bool wait_idle(void* context, DWORD, bool rollback_succeeded) noexcept {
 
 sfh::detail::BootstrapActions actions_for(FakeBootstrap& value) {
     sfh::detail::BootstrapActions actions{
-            &value, &load_config, &load_masters, &wait_runtime, &pin_module, &register_proxy,
+            &value, &load_config, &wait_runtime, &pin_module, &register_proxy,
             &prepare_font, &prepare_spirit, &prepare_resource,
             &stage_font, &stage_spirit, &stage_resource, &commit, &enable,
             &cancelled, &cancel, &join, nullptr, &disable, &rollback, &wait_idle};
@@ -223,7 +221,7 @@ SFH_TEST(bootstrap_no_config_delegates_without_later_actions) {
 
 SFH_TEST(bootstrap_failures_disable_and_rollback_without_later_actions) {
     constexpr std::array stages{
-        Event::config, Event::masters, Event::runtime, Event::pin, Event::proxy,
+        Event::config, Event::runtime, Event::pin, Event::proxy,
         Event::prepare_font, Event::prepare_resource,
         Event::stage_font, Event::stage_resource,
     };
@@ -250,7 +248,7 @@ SFH_TEST(bootstrap_success_commits_once_and_enables_last) {
 
     SFH_REQUIRE(sfh::detail::run_bootstrap(actions_for(value)) == sfh::BootstrapState::active);
     SFH_REQUIRE(events_equal(value.events,
-        {Event::config, Event::masters, Event::runtime, Event::pin, Event::proxy,
+        {Event::config, Event::runtime, Event::pin, Event::proxy,
          Event::prepare_font, Event::prepare_resource, Event::prepare_spirit,
          Event::stage_font, Event::stage_resource, Event::stage_spirit,
          Event::commit, Event::enable}));
@@ -258,7 +256,7 @@ SFH_TEST(bootstrap_success_commits_once_and_enables_last) {
 
 SFH_TEST(bootstrap_reports_failed_stage_and_active_terminal_state) {
     FakeBootstrap failure;
-    failure.failed_stage = 2;
+    failure.failed_stage = 1;
     SFH_REQUIRE(sfh::detail::run_bootstrap(actions_for(failure)) ==
                 sfh::BootstrapState::disabled);
     SFH_REQUIRE(failure.terminal_reports == std::vector<std::string>{"wait_runtime"});
@@ -276,7 +274,7 @@ SFH_TEST(bootstrap_cancellation_before_next_stage_is_not_reported_as_stage_failu
                 sfh::BootstrapState::disabled);
     SFH_REQUIRE(value.terminal_reports.empty());
     SFH_REQUIRE(events_equal(value.events,
-        {Event::config, Event::masters, Event::disable, Event::rollback, Event::wait_idle}));
+        {Event::config, Event::runtime, Event::disable, Event::rollback, Event::wait_idle}));
 }
 
 SFH_TEST(bootstrap_cancellation_during_enable_is_not_reported_active) {
@@ -324,7 +322,7 @@ SFH_TEST(bootstrap_optional_pak_failure_does_not_disable_font_resource_startup) 
 
     SFH_REQUIRE(sfh::detail::run_bootstrap(actions) == sfh::BootstrapState::active);
     SFH_REQUIRE(events_equal(value.events,
-        {Event::config, Event::masters, Event::runtime, Event::pin, Event::proxy,
+        {Event::config, Event::runtime, Event::pin, Event::proxy,
          Event::prepare_font, Event::prepare_resource, Event::prepare_spirit,
          Event::prepare_pak, Event::stage_font, Event::stage_resource,
          Event::stage_spirit, Event::stage_pak, Event::commit, Event::enable}));
@@ -338,7 +336,7 @@ SFH_TEST(bootstrap_optional_punctuation_failure_does_not_disable_font_resource_s
 
     SFH_REQUIRE(sfh::detail::run_bootstrap(actions) == sfh::BootstrapState::active);
     SFH_REQUIRE(events_equal(value.events,
-        {Event::config, Event::masters, Event::runtime, Event::pin, Event::proxy,
+        {Event::config, Event::runtime, Event::pin, Event::proxy,
          Event::prepare_font, Event::prepare_resource, Event::prepare_spirit,
          Event::prepare_punctuation, Event::stage_font, Event::stage_resource,
          Event::stage_spirit, Event::stage_punctuation, Event::commit, Event::enable}));
@@ -352,7 +350,7 @@ SFH_TEST(bootstrap_optional_spirit_failure_does_not_disable_font_resource_startu
 
     SFH_REQUIRE(sfh::detail::run_bootstrap(actions) == sfh::BootstrapState::active);
     SFH_REQUIRE(events_equal(value.events,
-        {Event::config, Event::masters, Event::runtime, Event::pin, Event::proxy,
+        {Event::config, Event::runtime, Event::pin, Event::proxy,
          Event::prepare_font, Event::prepare_resource, Event::prepare_pak,
          Event::stage_font, Event::stage_resource, Event::stage_pak,
          Event::commit, Event::enable}));

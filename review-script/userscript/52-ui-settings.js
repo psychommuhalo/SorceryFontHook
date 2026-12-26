@@ -6,7 +6,8 @@
   const DEFAULT = {
     theme: 'auto', showEnglishSentence: true, showChineseSentence: true,
     flowEnabled: true, autoFollowCurrent: true, flowLanguage: 'chinese',
-    reverseMappingEnabled: false, writebackSubmitMode: 'draft', exportUntranslatedParts: false,
+    reverseMappingEnabled: false, writebackSubmitMode: 'draft', exportUntranslatedParts: false, exportAipe: false,
+    projectIds: '', topologyBaseUrl: '',
   };
   const getter = typeof GM_getValue === 'function' ? GM_getValue : root.GM_getValue;
   const setter = typeof GM_setValue === 'function' ? GM_setValue : root.GM_setValue;
@@ -15,7 +16,8 @@
       try { return getter?.(key, fallback) ?? fallback; } catch (_) { return fallback; }
     },
     set(key, value) {
-      try { setter?.(key, value); } catch (_) { /* Settings remain available in this panel. */ }
+      if (!setter) return false;
+      try { setter(key, value); return true; } catch { return false; }
     },
   };
 
@@ -29,6 +31,9 @@
     if (['auto', 'light', 'dark'].includes(value?.theme)) settings.theme = value.theme;
     if (['english', 'chinese', 'bilingual'].includes(value?.flowLanguage)) settings.flowLanguage = value.flowLanguage;
     if (value?.writebackSubmitMode === 'api') settings.writebackSubmitMode = 'api';
+    settings.projectIds = [...new Set(String(value?.projectIds || '').split(/[,，\s]+/)
+      .filter(id => /^[1-9]\d*$/.test(id)))].join(', ');
+    settings.topologyBaseUrl = namespace.topology?.normalizeBaseUrl(value?.topologyBaseUrl) || '';
     return settings;
   }
 
@@ -42,7 +47,7 @@
   const GROUP_KEYS = {
     sentence: ['showEnglishSentence', 'showChineseSentence', 'flowEnabled', 'autoFollowCurrent', 'theme'],
     writeback: ['reverseMappingEnabled', 'writebackSubmitMode'],
-    export: ['exportUntranslatedParts'],
+    export: ['exportUntranslatedParts', 'exportAipe'],
   };
 
   const markup = `<div class="pt-settings" data-field="settings" hidden>
@@ -75,6 +80,8 @@
           <h3 class="pt-settings-title">数据</h3>
         </header>
         <div class="pt-settings-controls pt-settings-stack">
+          <label class="pt-token-field"><span>项目 ID</span><input type="text" data-setting="projectIds" placeholder="逗号分隔，留空支持全部项目"></label>
+          <label class="pt-token-field"><span>S3/S4 卷拓扑地址</span><input type="url" data-setting="topologyBaseUrl" placeholder="https://" autocomplete="off" spellcheck="false"></label>
           <label class="pt-token-field"><span>Token</span><input type="password" data-token-input autocomplete="off" spellcheck="false" placeholder="ParaTranz API Token"></label>
           <div class="pt-token-row">
             <label class="pt-switch"><input type="checkbox" role="switch" data-token-remember><span>记住</span></label>
@@ -93,6 +100,7 @@
         </header>
         <div class="pt-settings-controls pt-settings-stack">
           <label class="pt-switch"><input type="checkbox" role="switch" data-setting="exportUntranslatedParts"><span>另列未译片段</span></label>
+          <label class="pt-switch"><input type="checkbox" role="switch" data-setting="exportAipe"><span>导出带模板序列完整句</span></label>
           <div class="pt-export-actions">
             <button class="pt-button-secondary" type="button" data-action="export-review">导出完整句</button>
             <button class="pt-button-tertiary" type="button" data-action="cancel-export" hidden>取消导出</button>
@@ -116,6 +124,7 @@
   }
 
   function mount({ host, window: win, document: doc, deps, settings, onChange, onTokenChange, readOnly }) {
+    if (!readOnly) namespace.topology?.configure(settings.topologyBaseUrl);
     const field = name => host.querySelector(`[data-field="${name}"]`);
     const action = name => host.querySelector(`[data-action="${name}"]`);
     const { api, reviewExport: exporter, sentences } = deps;
@@ -260,6 +269,7 @@
     };
     const change = (key, value) => {
       Object.assign(settings, saveSettings({ ...settings, [key]: value }));
+      if (key === 'topologyBaseUrl') namespace.topology?.configure(settings.topologyBaseUrl);
       syncControls();
       onChange(key);
     };
@@ -302,7 +312,8 @@
       try {
         const files = [];
         const result = await runReviewExport({ window: win, api, exporter, sentences,
-          projectId: 14173, signal: controller.signal, exportUntranslatedParts: settings.exportUntranslatedParts,
+          projectId: api.projectId, signal: controller.signal, exportUntranslatedParts: settings.exportUntranslatedParts,
+          aipe: settings.exportAipe ? deps.batchImport : null,
           onProgress: progress => { if (!destroyed && !controller.signal.aborted) setExportStatus(progress.message); },
           download: (name, text) => files.push({ name, text }),
         });

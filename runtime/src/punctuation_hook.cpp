@@ -1,12 +1,12 @@
 #include "sfh/punctuation_hook.h"
 
+#include "sfh/hook_slot.h"
 #include "sfh/objc_objects.h"
 #include "sfh/utf8.h"
 
 #include <algorithm>
 #include <array>
 #include <atomic>
-#include <bit>
 #include <cstdint>
 #include <cstring>
 #include <mutex>
@@ -15,6 +15,7 @@
 #include <string>
 #include <string_view>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 namespace sfh {
@@ -110,8 +111,57 @@ struct CompiledPunctuationTable {
     }
 };
 
-constexpr std::array pronoun_strings{
-    "它", "它的", "他", "他的", "她", "她的", "它们", "它们的", "gender"};
+constexpr std::array<std::string_view, 4> pronoun_genders{"neuter", "male", "female", "plural"};
+constexpr std::array<std::string_view, 5> pronoun_words{"he", "his", "he's", "him", "himself"};
+constexpr std::array pronoun_defaults{"它", "他", "她", "它们"};
+constexpr std::array pronoun_keys{"he", "his", "he's", "him", "himself", "pronouns", "gender"};
+
+struct PronounText {
+    std::string text;
+    mutable std::atomic<ObjcId> retained{};
+};
+
+using PronounTable = std::array<std::array<PronounText, pronoun_words.size()>, pronoun_genders.size()>;
+
+void read_pronouns(PronounTable& table, std::string_view tsv) {
+    const auto header_end = tsv.find('\n');
+    if (header_end == tsv.npos) return;
+    tsv.remove_prefix(header_end + 1);
+    while (!tsv.empty()) {
+        const auto end = tsv.find('\n');
+        auto row = tsv.substr(0, end);
+        tsv.remove_prefix(end == tsv.npos ? tsv.size() : end + 1);
+        if (row.ends_with('\r')) row.remove_suffix(1);
+        const auto gender_end = row.find('\t');
+        if (gender_end == row.npos) continue;
+        const auto word_end = row.find('\t', gender_end + 1);
+        if (word_end == row.npos) continue;
+        const auto gender = std::ranges::find(pronoun_genders, row.substr(0, gender_end));
+        const auto word = std::ranges::find(pronoun_words, row.substr(gender_end + 1, word_end - gender_end - 1));
+        const auto text = row.substr(word_end + 1);
+        if (gender != pronoun_genders.end() && word != pronoun_words.end() && !text.empty() &&
+            text.find('\t') == text.npos && text.find('\0') == text.npos && valid_utf8(text)) {
+            table[gender - pronoun_genders.begin()][word - pronoun_words.begin()].text = text;
+        }
+    }
+}
+
+struct ReleaseCombatObject {
+    const ObjcObjects* objects;
+    void operator()(ObjcId object) const noexcept { objects->release(object); }
+};
+
+using OwnedCombatObject = std::unique_ptr<objc_object, ReleaseCombatObject>;
+
+struct LiveCombatGenerator {
+    OwnedCombatObject modifiers;
+    LocaleMode mode;
+};
+
+struct LiveCombat {
+    ObjcId generator;
+    std::string resource;
+};
 
 }
 
@@ -123,9 +173,12 @@ struct CompiledPunctuationRules::State {
 
 struct PunctuationHookState::State {
     State(const RuntimeApi& api_value, const LocaleState* locale_state_value,
-          bool static_zh_value, Logger* logger_value, PunctuationRules rules_value)
-        : api(api_value), locale_state(locale_state_value), static_zh(static_zh_value),
-          logger(logger_value), punctuation(std::move(rules_value)) {}
+          bool combat_cleanup_enabled_value, Logger* logger_value, PunctuationRules rules_value,
+          std::string_view pronoun_tsv)
+        : api(api_value), locale_state(locale_state_value), combat_cleanup_enabled(combat_cleanup_enabled_value),
+          logger(logger_value), punctuation(std::move(rules_value)) {
+        read_pronouns(pronouns, pronoun_tsv);
+    }
 
     bool is_zh() const noexcept {
         return locale_state ? locale_state->mode() == LocaleMode::zh : static_zh;
@@ -135,6 +188,7 @@ struct PunctuationHookState::State {
     ObjcObjects objects{api, ObjcObjects::Lookup::cached};
     const LocaleState* locale_state{};
     bool static_zh{};
+    const bool combat_cleanup_enabled;
     Logger* logger{};
     const CompiledPunctuationRules punctuation;
     ObjcMethod method{};
@@ -147,11 +201,37 @@ struct PunctuationHookState::State {
     OriginalImpSlot pronoun_original;
     ObjcIvar enemy_dictionary{};
     Selector object_for_key{};
-    mutable std::array<std::atomic<ObjcId>, pronoun_strings.size()> pronouns{};
+    PronounTable pronouns;
+    mutable std::array<std::atomic<ObjcId>, pronoun_keys.size()> pronoun_key_objects{};
+    mutable std::array<std::atomic<ObjcId>, pronoun_defaults.size()> pronoun_default_objects{};
     mutable std::atomic<ObjcMethod> dictionary_method{};
     mutable std::atomic<ObjcClass> dictionary_class{};
     std::ptrdiff_t player_is_female_offset{-1};
     std::size_t player_is_female_size{};
+    ObjcClass combat_class{};
+    ObjcClass generator_class{};
+    ObjcMethod combat_init{};
+    ObjcMethod generator_init{};
+    OriginalImpSlot combat_init_original;
+    OriginalImpSlot generator_init_original;
+    ObjcIvar enemy_ref{};
+    ObjcIvar text_generator{};
+    std::ptrdiff_t enemy_name_offset{};
+    std::ptrdiff_t proper_name_offset{};
+    std::ptrdiff_t dictionary_offset{};
+    std::ptrdiff_t encounter_modifiers_offset{};
+    std::ptrdiff_t player_content_offset{};
+    std::ptrdiff_t monster_content_offset{};
+    ObjcId resource_receiver{};
+    ObjcId array_receiver{};
+    Selector resource_selector{};
+    Selector array_selector{};
+    Selector rebuild_selector{};
+    Selector bool_value_selector{};
+    std::atomic_bool tracking_combat{};
+    std::recursive_mutex live_combat_mutex;
+    std::unordered_map<ObjcId, LiveCombat> live_combat;
+    std::unordered_map<ObjcId, LiveCombatGenerator> live_generators;
     HookGate* gate{};
     std::atomic_uint32_t repairs{};
     std::atomic_flag unavailable_logged = ATOMIC_FLAG_INIT;
@@ -233,17 +313,18 @@ PunctuationRules compiled_punctuation_rules() {
 namespace {
 
 constexpr std::string_view combat_encoding{"@12@0:4@8"};
+constexpr std::string_view two_objects_encoding{"@16@0:4@8@12"};
 constexpr std::string_view append_encoding{"v12@0:4@8"};
 
 using CombatFn = ObjcId (*)(ObjcId, Selector, ObjcId);
+using TwoObjectsFn = ObjcId (*)(ObjcId, Selector, ObjcId, ObjcId);
 using AppendFn = void (*)(ObjcId, Selector, ObjcId);
 using CurrentStringFn = ObjcId (*)(ObjcId, Selector);
 
 HookStateSlot<PunctuationHookState::State> hook_state;
-// A captured replacement IMP can be invoked after rollback.  Retain its
-// original delegate independently of the gate so this path remains valid
-// after the gate's stack owner and the active state have gone away.
-std::atomic<std::shared_ptr<PunctuationHookState::State>> retired_hook_state;
+HookSlot punctuation_fallback, append_fallback, pronoun_fallback;
+HookSlot combat_init_fallback, generator_init_fallback;
+LocaleDeallocHook combat_cleanup, generator_cleanup;
 std::mutex hook_install_mutex;
 thread_local bool punctuation_hook_active{};
 thread_local bool pronoun_hook_active{};
@@ -254,26 +335,6 @@ thread_local struct {
     ObjcId backing{};
     InterwordAppendCursor cursor;
 } append_tail;
-
-template <typename Function>
-Function typed_imp(Imp implementation) noexcept {
-    static_assert(sizeof(Function) == sizeof(Imp));
-    return std::bit_cast<Function>(implementation);
-}
-
-template <typename Function>
-Imp callback_imp(Function callback) noexcept {
-    static_assert(sizeof(Function) == sizeof(Imp));
-    return std::bit_cast<Imp>(callback);
-}
-
-struct ReentrancyGuard {
-    explicit ReentrancyGuard(bool& value) noexcept : slot(value), previous(value) { slot = true; }
-    ~ReentrancyGuard() { slot = previous; }
-
-    bool& slot;
-    bool previous;
-};
 
 void log_unavailable(PunctuationHookState::State& state, const char* reason) noexcept {
     if (state.logger && !state.unavailable_logged.test_and_set(std::memory_order_relaxed)) {
@@ -661,13 +722,10 @@ bool repair_chinese_boundaries_impl(std::string_view input, std::string& output,
 }
 
 ObjcId punctuation_hook(ObjcId self, Selector command, ObjcId value) noexcept {
-    const auto active_state = hook_state.acquire();
-    const bool active = active_state && active_state->method;
-    const auto retired = active ? nullptr : retired_hook_state.load(std::memory_order_acquire);
-    auto* const state = active ? active_state.get() : retired.get();
-    if (!state || !state->method) return nullptr;
+    const auto state = hook_state.acquire();
+    const bool active = state && state->method;
     const auto call = active ? std::optional{state->gate->enter()} : std::nullopt;
-    const auto original = state->original.wait();
+    const auto original = active ? state->original.wait() : punctuation_fallback.load();
     if (!original) {
         if (active) log_fallback(*state, "original_missing");
         return nullptr;
@@ -737,13 +795,10 @@ void repair_story_append(PunctuationHookState::State& state, ObjcId chunk, ObjcI
 }
 
 void append_hook(ObjcId self, Selector command, ObjcId text) noexcept {
-    const auto active_state = hook_state.acquire();
-    const bool active = active_state && active_state->append_method;
-    const auto retired = active ? nullptr : retired_hook_state.load(std::memory_order_acquire);
-    auto* const state = active ? active_state.get() : retired.get();
-    if (!state || !state->append_method) return;
+    const auto state = hook_state.acquire();
+    const bool active = state && state->append_method;
     const auto call = active ? std::optional{state->gate->enter()} : std::nullopt;
-    const auto original = typed_imp<AppendFn>(state->append_original.wait());
+    const auto original = typed_imp<AppendFn>(active ? state->append_original.wait() : append_fallback.load());
     if (!original) return;
     if (!call || !call->extension_enabled() || append_hook_active || !self || !text ||
         !state->is_zh() || !state->punctuation.rules().enabled) {
@@ -782,19 +837,40 @@ void prepare_append(PunctuationHookState::State& state, RuntimeBridge& bridge) n
     state.append_method = method;
 }
 
-ObjcId cached_pronoun_string(const PunctuationHookState::State& state, std::size_t index) {
-    auto& slot = state.pronouns[index];
+ObjcId cached_pronoun_string(const ObjcObjects& objects, std::atomic<ObjcId>& slot, const char* text) {
     if (const auto cached = slot.load(std::memory_order_acquire)) return cached;
-    const auto value = state.objects.string_with_utf8(pronoun_strings[index]);
+    const auto value = objects.string_with_utf8(text);
     if (!value) return nullptr;
-    if (const auto retained = state.objects.retain(value)) {
+    if (const auto retained = objects.retain(value)) {
         ObjcId existing{};
         if (slot.compare_exchange_strong(existing, retained, std::memory_order_acq_rel))
             return retained;
-        state.objects.release(retained);
+        objects.release(retained);
         return existing;
     }
     return value;
+}
+
+ObjcId pronoun_dictionary_value(const PunctuationHookState::State& state, ObjcId dictionary,
+                               std::size_t key_index) {
+    if (!dictionary) return nullptr;
+    const auto cls = state.api.object_getClass(dictionary);
+    if (!cls) return nullptr;
+    ObjcMethod method{};
+    if (cls == state.dictionary_class.load(std::memory_order_acquire)) {
+        method = state.dictionary_method.load(std::memory_order_relaxed);
+    } else {
+        method = state.api.class_getInstanceMethod(cls, state.object_for_key);
+        if (!method || !encoding_equals(state.api.method_getTypeEncoding(method), combat_encoding))
+            return nullptr;
+        ObjcMethod empty{};
+        if (state.dictionary_method.compare_exchange_strong(empty, method, std::memory_order_relaxed))
+            state.dictionary_class.store(cls, std::memory_order_release);
+    }
+    const auto lookup = typed_imp<CombatFn>(method ? state.api.method_getImplementation(method) : nullptr);
+    const auto key = cached_pronoun_string(state.objects, state.pronoun_key_objects[key_index],
+                                           pronoun_keys[key_index]);
+    return lookup && key ? lookup(dictionary, state.object_for_key, key) : nullptr;
 }
 
 ObjcId chinese_pronoun(const PunctuationHookState::State& state, ObjcId self, ObjcId value) {
@@ -802,38 +878,28 @@ ObjcId chinese_pronoun(const PunctuationHookState::State& state, ObjcId self, Ob
     const auto* request_text = objects.utf8_string(value);
     if (!request_text) return nullptr;
     const std::string_view request{request_text};
-    const bool possessive = request == "his" || request == "His";
-    if (!possessive && request != "he" && request != "He") return nullptr;
+    if (request.empty()) return nullptr;
+    const auto word = std::ranges::find_if(pronoun_words, [&](std::string_view candidate) {
+        return request == candidate || (request.front() == 'H' && request.substr(1) == candidate.substr(1));
+    });
+    if (word == pronoun_words.end()) return nullptr;
+    const auto word_index = static_cast<std::size_t>(word - pronoun_words.begin());
 
-    std::string_view gender;
-    if (const auto dictionary = state.api.object_getIvar(self, state.enemy_dictionary)) {
-        const auto cls = state.api.object_getClass(dictionary);
-        ObjcMethod method{};
-        if (cls && cls == state.dictionary_class.load(std::memory_order_acquire)) {
-            method = state.dictionary_method.load(std::memory_order_relaxed);
-        } else if (cls) {
-            method = state.api.class_getInstanceMethod(cls, state.object_for_key);
-            if (!method || !encoding_equals(state.api.method_getTypeEncoding(method), combat_encoding))
-                return nullptr;
-            ObjcMethod empty{};
-            if (state.dictionary_method.compare_exchange_strong(empty, method,
-                                                                 std::memory_order_relaxed)) {
-                state.dictionary_class.store(cls, std::memory_order_release);
-            }
-        }
-        const auto lookup = method ? state.api.method_getImplementation(method) : nullptr;
-        const auto key = cached_pronoun_string(state, pronoun_strings.size() - 1);
-        if (!lookup || !key) return nullptr;
-        const auto gender_value = typed_imp<CombatFn>(lookup)(dictionary, state.object_for_key, key);
-        if (const auto* text = objects.utf8_string(gender_value)) gender = text;
+    const auto dictionary = state.api.object_getIvar(self, state.enemy_dictionary);
+    const auto battle_pronouns = pronoun_dictionary_value(state, dictionary, pronoun_words.size());
+    if (const auto translation = pronoun_dictionary_value(state, battle_pronouns, word_index)) {
+        if (const auto* text = objects.utf8_string(translation); text && *text && valid_utf8(text))
+            return translation;
     }
+    const auto gender_value = pronoun_dictionary_value(state, dictionary, pronoun_keys.size() - 1);
+    const auto* gender_text = gender_value ? objects.utf8_string(gender_value) : nullptr;
+    const std::string_view gender = gender_text ? gender_text : "";
 
     std::size_t pronoun = 0;
-    if (gender == "male") pronoun = 2;
-    else if (gender == "female") pronoun = 4;
-    else if (gender == "plural") pronoun = 6;
-    else if (gender == "neuterReflectPlayer" && state.player_is_female_offset >= 0 &&
-             state.player_is_female_size != 0) {
+    if (const auto found = std::ranges::find(pronoun_genders, gender); found != pronoun_genders.end()) {
+        pronoun = static_cast<std::size_t>(found - pronoun_genders.begin());
+    } else if (gender == "neuterReflectPlayer" && state.player_is_female_offset >= 0 &&
+               state.player_is_female_size != 0) {
         const auto* bytes = reinterpret_cast<const unsigned char*>(self);
         bool is_female{};
         if (state.player_is_female_size == sizeof(int)) {
@@ -843,20 +909,21 @@ ObjcId chinese_pronoun(const PunctuationHookState::State& state, ObjcId self, Ob
         } else {
             is_female = bytes[state.player_is_female_offset] != 0;
         }
-        pronoun = is_female ? 4 : 2;
+        pronoun = is_female ? 2 : 1;
     }
 
-    return cached_pronoun_string(state, pronoun + possessive);
+    const auto& entry = state.pronouns[pronoun][word_index];
+    if (!entry.text.empty()) {
+        if (const auto result = cached_pronoun_string(objects, entry.retained, entry.text.c_str())) return result;
+    }
+    return cached_pronoun_string(objects, state.pronoun_default_objects[pronoun], pronoun_defaults[pronoun]);
 }
 
 ObjcId pronoun_hook(ObjcId self, Selector command, ObjcId value) noexcept {
-    const auto active_state = hook_state.acquire();
-    const bool active = active_state && active_state->pronoun_method;
-    const auto retired = active ? nullptr : retired_hook_state.load(std::memory_order_acquire);
-    auto* const state = active ? active_state.get() : retired.get();
-    if (!state || !state->pronoun_method) return nullptr;
+    const auto state = hook_state.acquire();
+    const bool active = state && state->pronoun_method;
     const auto delegate = [&]() noexcept -> ObjcId {
-        const auto original = state->pronoun_original.wait();
+        const auto original = active ? state->pronoun_original.wait() : pronoun_fallback.load();
         if (!original) return nullptr;
         try {
             return typed_imp<CombatFn>(original)(self, command, value);
@@ -867,12 +934,23 @@ ObjcId pronoun_hook(ObjcId self, Selector command, ObjcId value) noexcept {
     if (!active) return delegate();
 
     auto call = state->gate->enter();
-    if (!call.extension_enabled() || !state->is_zh() || !self || !value || pronoun_hook_active) {
+    if (!call.extension_enabled() || !self || !value || pronoun_hook_active) {
         return delegate();
     }
     ReentrancyGuard guard{pronoun_hook_active};
     try {
-        if (const auto replacement = chinese_pronoun(*state, self, value)) return replacement;
+        auto chinese = state->is_zh();
+        std::unique_lock lock{state->live_combat_mutex, std::defer_lock};
+        if (state->tracking_combat.load(std::memory_order_acquire)) {
+            lock.lock();
+            if (const auto found = state->live_generators.find(self); found != state->live_generators.end())
+                chinese = found->second.mode == LocaleMode::zh;
+        }
+        if (chinese) {
+            if (const auto replacement = chinese_pronoun(*state, self, value)) return replacement;
+        } else {
+            return delegate();
+        }
     } catch (...) {
     }
     return delegate();
@@ -918,6 +996,249 @@ void prepare_pronoun(PunctuationHookState::State& state, RuntimeBridge& bridge, 
         state.logger->write(LogSeverity::warning,
                             "combat zh pronoun hook unavailable reason=target_validation");
     }
+}
+
+Imp combat_method(const RuntimeApi& api, ObjcClass cls, Selector selector, std::string_view encoding) {
+    const auto method = cls && selector ? api.class_getInstanceMethod(cls, selector) : nullptr;
+    return method && encoding_equals(api.method_getTypeEncoding(method), encoding)
+        ? api.method_getImplementation(method) : nullptr;
+}
+
+void swap_combat_object(ObjcId object, std::ptrdiff_t offset, OwnedCombatObject& replacement) noexcept {
+    auto* storage = reinterpret_cast<unsigned char*>(object) + offset;
+    ObjcId previous{};
+    std::memcpy(&previous, storage, sizeof(previous));
+    const auto next = replacement.release();
+    std::memcpy(storage, &next, sizeof(next));
+    replacement.reset(previous);
+}
+
+void reload_combat(PunctuationHookState::State& state, ObjcId combat, const LiveCombat& live,
+                   LiveCombatGenerator& generator, LocaleMode mode) {
+    const auto& api = state.api;
+    const auto hold = [&](ObjcId value) {
+        return OwnedCombatObject{state.objects.retain(value), ReleaseCombatObject{&state.objects}};
+    };
+    const auto load = typed_imp<TwoObjectsFn>(combat_method(
+        api, api.object_getClass(state.resource_receiver), state.resource_selector, two_objects_encoding));
+    const auto array = typed_imp<CurrentStringFn>(combat_method(
+        api, api.object_getClass(state.array_receiver), state.array_selector, "@8@0:4"));
+    const auto rebuild = typed_imp<AppendFn>(combat_method(
+        api, api.object_getClass(live.generator), state.rebuild_selector, append_encoding));
+    if (!load || !array || !rebuild) return;
+
+    const auto path = state.objects.string_with_utf8(live.resource.c_str());
+    const auto generation = state.locale_state->generation();
+    if (!path || state.locale_state->mode() != mode) return;
+    auto dictionary = hold(load(state.resource_receiver, state.resource_selector, path, nullptr));
+    if (!dictionary || generation != state.locale_state->generation() || state.locale_state->mode() != mode) return;
+    const auto get = typed_imp<CombatFn>(combat_method(
+        api, api.object_getClass(dictionary.get()), state.object_for_key, combat_encoding));
+    if (!get) return;
+    const auto lookup = [&](const char* key) -> ObjcId {
+        const auto object = state.objects.string_with_utf8(key);
+        return object ? get(dictionary.get(), state.object_for_key, object) : nullptr;
+    };
+    auto name = hold(lookup("name"));
+    if (!name || !state.objects.utf8_string(name.get())) return;
+    int proper{};
+    if (const auto value = lookup("proper")) {
+        const auto read = typed_imp<int (*)(ObjcId, Selector)>(combat_method(
+            api, api.object_getClass(value), state.bool_value_selector, "i8@0:4"));
+        if (!read) return;
+        proper = read(value, state.bool_value_selector);
+    }
+
+    // The game's initializer rebuilds the modifier keys from the caller's player/monster sets.
+    std::array<ObjcId, 2> sets{};
+    auto modifiers = hold(nullptr);
+    if (generator.modifiers) {
+        const auto get_set = typed_imp<CombatFn>(combat_method(
+            api, api.object_getClass(generator.modifiers.get()), state.object_for_key, combat_encoding));
+        const auto player_key = state.objects.string_with_utf8("player");
+        const auto monster_key = state.objects.string_with_utf8("monster");
+        if (!get_set || !player_key || !monster_key) return;
+        sets = {get_set(generator.modifiers.get(), state.object_for_key, player_key),
+                get_set(generator.modifiers.get(), state.object_for_key, monster_key)};
+        modifiers = hold(array(state.array_receiver, state.array_selector));
+        if (!modifiers) return;
+    }
+    swap_combat_object(live.generator, state.encounter_modifiers_offset, modifiers);
+    try {
+        for (const auto set : sets)
+            if (set) rebuild(live.generator, state.rebuild_selector, set);
+    } catch (...) {
+        swap_combat_object(live.generator, state.encounter_modifiers_offset, modifiers);
+        throw;
+    }
+
+    swap_combat_object(live.generator, state.dictionary_offset, dictionary);
+    swap_combat_object(combat, state.enemy_name_offset, name);
+    auto* proper_storage = reinterpret_cast<unsigned char*>(combat) + state.proper_name_offset;
+    std::memcpy(proper_storage, &proper, sizeof(proper));
+    // reportTextFromOutcome:state: builds these from the active dictionary for each report.
+    auto player = hold(nullptr);
+    auto monster = hold(nullptr);
+    swap_combat_object(live.generator, state.player_content_offset, player);
+    swap_combat_object(live.generator, state.monster_content_offset, monster);
+    generator.mode = mode;
+}
+
+void refresh_combat(void* context, LocaleMode mode) noexcept {
+    auto& state = *static_cast<PunctuationHookState::State*>(context);
+    const auto call = state.gate->enter();
+    if (!call.extension_enabled() || !state.tracking_combat.load(std::memory_order_acquire)) return;
+    try {
+        std::lock_guard lock{state.live_combat_mutex};
+        std::vector<ObjcId> combats;
+        combats.reserve(state.live_combat.size());
+        for (const auto& entry : state.live_combat) combats.push_back(entry.first);
+        for (const auto combat : combats) {
+            const auto found = state.live_combat.find(combat);
+            if (found == state.live_combat.end()) continue;
+            const auto& live = found->second;
+            const auto generator = state.live_generators.find(live.generator);
+            if (generator == state.live_generators.end() || generator->second.mode == mode) continue;
+            const OwnedCombatObject retained{state.objects.retain(combat), ReleaseCombatObject{&state.objects}};
+            if (!retained || state.api.object_getIvar(combat, state.text_generator) != live.generator) continue;
+            try {
+                reload_combat(state, combat, live, generator->second, mode);
+            } catch (...) {
+            }
+        }
+    } catch (...) {
+    }
+}
+
+ObjcId combat_init_hook(ObjcId self, Selector command, ObjcId dictionary) noexcept {
+    const auto state = hook_state.acquire();
+    const auto original = state && state->combat_init ? state->combat_init_original.wait()
+                                                       : combat_init_fallback.load();
+    if (!original) return nullptr;
+    ObjcId result{};
+    try {
+        if (!state) return typed_imp<CombatFn>(original)(self, command, dictionary);
+        const auto call = state->gate->enter();
+        result = typed_imp<CombatFn>(original)(self, command, dictionary);
+        if (!result || !call.extension_enabled() || !state->tracking_combat.load(std::memory_order_acquire))
+            return result;
+        const auto generator = state->api.object_getIvar(result, state->text_generator);
+        const auto ref = state->api.object_getIvar(result, state->enemy_ref);
+        const auto* name = ref ? state->objects.utf8_string(ref) : nullptr;
+        std::lock_guard lock{state->live_combat_mutex};
+        if (name && *name && state->live_generators.contains(generator)) {
+            state->live_combat.insert_or_assign(result, LiveCombat{generator, std::string{"FightScenes/"} + name + ".json"});
+        }
+    } catch (...) {
+    }
+    return result;
+}
+
+ObjcId generator_init_hook(ObjcId self, Selector command, ObjcId dictionary, ObjcId modifiers) noexcept {
+    const auto state = hook_state.acquire();
+    const auto original = state && state->generator_init ? state->generator_init_original.wait()
+                                                          : generator_init_fallback.load();
+    if (!original) return nullptr;
+    ObjcId result{};
+    try {
+        if (!state) return typed_imp<TwoObjectsFn>(original)(self, command, dictionary, modifiers);
+        const auto call = state->gate->enter();
+        const auto mode = state->locale_state->mode();
+        result = typed_imp<TwoObjectsFn>(original)(self, command, dictionary, modifiers);
+        if (!result || !call.extension_enabled() || !state->tracking_combat.load(std::memory_order_acquire))
+            return result;
+        OwnedCombatObject retained{state->objects.retain(modifiers), ReleaseCombatObject{&state->objects}};
+        if (modifiers && !retained) return result;
+        std::lock_guard lock{state->live_combat_mutex};
+        state->live_generators.insert_or_assign(result, LiveCombatGenerator{std::move(retained), mode});
+    } catch (...) {
+    }
+    return result;
+}
+
+void combat_dealloc(ObjcId self, Selector command) noexcept {
+    if (const auto state = hook_state.acquire()) {
+        std::lock_guard lock{state->live_combat_mutex};
+        state->live_combat.erase(self);
+    }
+    combat_cleanup.forward(self, command);
+}
+
+void generator_dealloc(ObjcId self, Selector command) noexcept {
+    if (const auto state = hook_state.acquire()) {
+        // A modifier set can release game objects. Remove the entry before releasing it.
+        decltype(state->live_generators)::node_type removed;
+        {
+            std::lock_guard lock{state->live_combat_mutex};
+            removed = state->live_generators.extract(self);
+            if (removed) {
+                std::erase_if(state->live_combat, [self](const auto& entry) {
+                    return entry.second.generator == self;
+                });
+            }
+        }
+    }
+    generator_cleanup.forward(self, command);
+}
+
+void prepare_combat_tracking(PunctuationHookState::State& state, RuntimeBridge& bridge,
+                             ObjcClass generator) {
+    const auto& api = state.api;
+    if (!state.locale_state || !state.pronoun_method || !api.class_getSuperclass) return;
+    const auto combat = api.objc_getClass("Combat");
+    const auto resource_class = api.objc_getClass("NSDictionary");
+    const auto array_class = api.objc_getClass("NSMutableArray");
+    const auto load = bridge.selector("dictionaryWithResource:ofType:");
+    const auto array = bridge.selector("array");
+    const auto rebuild = bridge.selector("getAttackDefendModsFromDictionary:");
+    const auto bool_value = bridge.selector("boolValue");
+    const auto own_init = [&](ObjcClass cls, const char* name, std::string_view type) -> ObjcMethod {
+        const auto selector = bridge.selector(name);
+        if (!combat_method(api, cls, selector, type)) return nullptr;
+        const auto method = api.class_getInstanceMethod(cls, selector);
+        const auto parent = api.class_getSuperclass(cls);
+        return !parent || method != api.class_getInstanceMethod(parent, selector) ? method : nullptr;
+    };
+    const auto combat_init = own_init(combat, "initWithDictionary:", combat_encoding);
+    const auto generator_init = own_init(generator, "initWithEnemyDictionary:modifierSet:", two_objects_encoding);
+    if (!combat_init || !generator_init || !resource_class || !array_class || !bool_value ||
+        !combat_method(api, api.object_getClass(reinterpret_cast<ObjcId>(resource_class)), load, two_objects_encoding) ||
+        !combat_method(api, api.object_getClass(reinterpret_cast<ObjcId>(array_class)), array, "@8@0:4") ||
+        !combat_method(api, generator, rebuild, append_encoding)) return;
+
+    const auto object_ivar = [&](ObjcClass cls, const char* name) -> ObjcIvar {
+        const auto ivar = bridge.validated_ivar(cls, name);
+        const auto* encoding = ivar ? api.ivar_getTypeEncoding(ivar) : nullptr;
+        return encoding && *encoding == '@' ? ivar : nullptr;
+    };
+    const auto ref = object_ivar(combat, "_enemyRef");
+    const auto text = object_ivar(combat, "_textGenerator");
+    const auto name = object_ivar(combat, "_enemyName");
+    const auto proper = bridge.validated_ivar(combat, "_enemyNameIsProperNoun");
+    const auto modifiers = object_ivar(generator, "_encounterModifierSet");
+    const auto player = object_ivar(generator, "_playerContent");
+    const auto monster = object_ivar(generator, "_monsterContent");
+    if (!ref || !text || !name || !proper || !modifiers || !player || !monster ||
+        !encoding_equals(api.ivar_getTypeEncoding(proper), "i")) return;
+
+    state.combat_class = combat;
+    state.generator_class = generator;
+    state.combat_init = combat_init;
+    state.generator_init = generator_init;
+    state.enemy_ref = ref;
+    state.text_generator = text;
+    state.enemy_name_offset = api.ivar_getOffset(name);
+    state.proper_name_offset = api.ivar_getOffset(proper);
+    state.dictionary_offset = api.ivar_getOffset(state.enemy_dictionary);
+    state.encounter_modifiers_offset = api.ivar_getOffset(modifiers);
+    state.player_content_offset = api.ivar_getOffset(player);
+    state.monster_content_offset = api.ivar_getOffset(monster);
+    state.resource_receiver = reinterpret_cast<ObjcId>(resource_class);
+    state.array_receiver = reinterpret_cast<ObjcId>(array_class);
+    state.resource_selector = load;
+    state.array_selector = array;
+    state.rebuild_selector = rebuild;
+    state.bool_value_selector = bool_value;
 }
 
 }
@@ -1094,21 +1415,23 @@ bool repair_chinese_interword_append_utf8(
     return repair_append(input, boundary, cursor, output, rules.state_->rules, &rules.state_->table);
 }
 
-PunctuationHookState::PunctuationHookState(const RuntimeApi& api, bool enabled,
+PunctuationHookState::PunctuationHookState(const RuntimeApi& api, bool combat_cleanup_enabled,
                                            const LocaleState* locale_state, Logger* logger,
                                            PunctuationRules rules) noexcept {
-    if (!enabled) return;
     try {
+        const auto pronoun_tsv = rules.combat_pronouns_tsv;
         if (rules.replacements.empty()) rules = compiled_punctuation_rules();
-        state_ = std::make_shared<State>(api, locale_state, false, logger, rules);
+        rules.combat_pronouns_tsv = {};
+        state_ = std::make_shared<State>(api, locale_state, combat_cleanup_enabled, logger,
+                                         std::move(rules), pronoun_tsv);
     } catch (...) {
     }
 }
 
-PunctuationHookState::PunctuationHookState(const RuntimeApi& api, bool enabled, bool static_zh,
+PunctuationHookState::PunctuationHookState(const RuntimeApi& api, bool combat_cleanup_enabled, bool static_zh,
                                            Logger* logger, PunctuationRules rules) noexcept
-    : PunctuationHookState(api, enabled && static_zh, nullptr, logger, std::move(rules)) {
-    if (state_) state_->static_zh = true;
+    : PunctuationHookState(api, combat_cleanup_enabled, nullptr, logger, std::move(rules)) {
+    if (state_) state_->static_zh = static_zh;
 }
 
 bool PunctuationHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexcept {
@@ -1125,18 +1448,21 @@ bool PunctuationHookState::prepare(RuntimeBridge& bridge, HookGate& gate) noexce
             return false;
         }
         const auto target_class = api.objc_getClass("CombatTextGenerator");
-        const auto target_selector = bridge.selector("tidyPunctuationAndCasing:");
-        const auto target_method = target_class && target_selector
-            ? api.class_getInstanceMethod(target_class, target_selector) : nullptr;
-        const auto target_implementation = target_method
-            ? api.method_getImplementation(target_method) : nullptr;
-        if (target_method && target_implementation && target_implementation != callback_imp(&punctuation_hook) &&
-            encoding_equals(api.method_getTypeEncoding(target_method), combat_encoding)) {
-            state_->method = target_method;
+        if (target_class) {
+            if (state_->combat_cleanup_enabled) {
+                const auto selector = bridge.selector("tidyPunctuationAndCasing:");
+                const auto method = selector ? api.class_getInstanceMethod(target_class, selector) : nullptr;
+                const auto implementation = method ? api.method_getImplementation(method) : nullptr;
+                if (implementation && implementation != callback_imp(&punctuation_hook) &&
+                    encoding_equals(api.method_getTypeEncoding(method), combat_encoding)) {
+                    state_->method = method;
+                }
+            }
             prepare_pronoun(*state_, bridge, target_class);
+            prepare_combat_tracking(*state_, bridge, target_class);
         }
         prepare_append(*state_, bridge);
-        if (!state_->method && !state_->append_method) {
+        if (!state_->method && !state_->pronoun_method && !state_->append_method) {
             log_unavailable(*state_, "target_validation");
             return false;
         }
@@ -1162,28 +1488,42 @@ bool PunctuationHookState::stage(HookTransaction& transaction) noexcept {
         std::lock_guard install_lock{hook_install_mutex};
         if (!state_->prepared || state_->stage_started || state_->retired) return false;
         state_->stage_started = true;
-        const auto checkpoint = transaction.checkpoint();
-        const bool staged = (!state_->method || transaction.stage(state_->method, combat_encoding,
-                                                    callback_imp(&punctuation_hook), state_->original)) &&
-            (!state_->append_method || transaction.stage(state_->append_method, append_encoding,
-                                                callback_imp(&append_hook), state_->append_original));
-        if (!staged) {
+        const auto stage_hook = [&](ObjcMethod method, std::string_view encoding, Imp replacement,
+                                    OriginalImpSlot& original, HookSlot& fallback, const char* name) {
+            if (!method) return false;
+            const auto checkpoint = transaction.checkpoint();
+            if (const auto displaced = transaction.stage(method, encoding, replacement, original)) {
+                fallback.store(displaced);
+                if (state_->logger) state_->logger->write(LogSeverity::info, "%s hook staged", name);
+                return true;
+            }
             transaction.rollback_to(checkpoint);
-            state_->stage_started = false;
-            log_unavailable(*state_, "stage_failed");
+            if (state_->logger) state_->logger->write(LogSeverity::warning,
+                                                     "%s hook unavailable reason=stage_failed", name);
             return false;
+        };
+        const bool combat = stage_hook(state_->method, combat_encoding, callback_imp(&punctuation_hook),
+                                        state_->original, punctuation_fallback, "combat zh punctuation");
+        const bool append = stage_hook(state_->append_method, append_encoding, callback_imp(&append_hook),
+                                        state_->append_original, append_fallback, "story zh append");
+        const bool pronoun = stage_hook(state_->pronoun_method, combat_encoding, callback_imp(&pronoun_hook),
+                                        state_->pronoun_original, pronoun_fallback, "combat zh pronoun");
+        if (pronoun && state_->combat_init) {
+            const auto checkpoint = transaction.checkpoint();
+            if (combat_cleanup.stage(state_->api, transaction, state_->combat_class, callback_imp(&combat_dealloc)) &&
+                generator_cleanup.stage(state_->api, transaction, state_->generator_class, callback_imp(&generator_dealloc)) &&
+                stage_hook(state_->combat_init, combat_encoding, callback_imp(&combat_init_hook),
+                           state_->combat_init_original, combat_init_fallback, "combat locale init") &&
+                stage_hook(state_->generator_init, two_objects_encoding, callback_imp(&generator_init_hook),
+                           state_->generator_init_original, generator_init_fallback, "combat generator locale init") &&
+                state_->locale_state->register_refresh_listener(state_.get(), &refresh_combat)) {
+                state_->tracking_combat.store(true, std::memory_order_release);
+            } else {
+                transaction.rollback_to(checkpoint);
+            }
         }
-        if (state_->pronoun_method &&
-            !transaction.stage(state_->pronoun_method, combat_encoding, callback_imp(&pronoun_hook),
-                               state_->pronoun_original) && state_->logger) {
-            state_->logger->write(LogSeverity::warning,
-                                  "combat zh pronoun hook unavailable reason=stage_failed");
-        }
-        if (state_->logger) {
-            state_->logger->write(LogSeverity::info,
-                                  "combat zh punctuation hook staged");
-        }
-        return true;
+        state_->stage_started = combat || append || pronoun;
+        return state_->stage_started;
     } catch (...) {
         state_->stage_started = false;
         log_unavailable(*state_, "stage_exception");
@@ -1199,7 +1539,8 @@ void PunctuationHookState::retire_after_rollback() noexcept {
         state_->retired = true;
         state_->prepared = false;
         state_->stage_started = false;
-        retired_hook_state.store(state_, std::memory_order_release);
+        if (state_->tracking_combat.exchange(false, std::memory_order_acq_rel))
+            state_->locale_state->unregister_refresh_listener(state_.get());
         const auto repairs = state_->repairs.load(std::memory_order_relaxed);
         if (repairs != 0 && state_->logger &&
             !state_->repair_summary_logged.test_and_set(std::memory_order_relaxed)) {
@@ -1208,10 +1549,19 @@ void PunctuationHookState::retire_after_rollback() noexcept {
                                   static_cast<unsigned>(repairs));
         }
         if (hook_state.clear(state_.get())) {
-            for (auto& pronoun : state_->pronouns) {
-                if (const auto retained = pronoun.exchange(nullptr, std::memory_order_acq_rel))
-                    state_->objects.release(retained);
+            {
+                std::lock_guard lock{state_->live_combat_mutex};
+                state_->live_combat.clear();
+                state_->live_generators.clear();
             }
+            const auto release = [&](std::atomic<ObjcId>& slot) {
+                if (const auto retained = slot.exchange(nullptr, std::memory_order_acq_rel))
+                    state_->objects.release(retained);
+            };
+            for (auto& key : state_->pronoun_key_objects) release(key);
+            for (auto& value : state_->pronoun_default_objects) release(value);
+            for (auto& gender : state_->pronouns)
+                for (auto& value : gender) release(value.retained);
         }
     } catch (...) {
     }

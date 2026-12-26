@@ -130,6 +130,12 @@ jobs:
             --version "$version" \
             --utf8-root .generated/sync \
             --paratranz-status-json .generated/sync/status.json
+          report=.generated/update/qa-report.json
+          jq -r '.issues | group_by(.kind)[] | "译文 QA：\(.[0].kind) × \(length)"' "$report"
+          extra="$(jq -r '.outside_charset // empty' "$report")"
+          if [ -n "$extra" ]; then
+            echo "::warning::译文字库超出 7000+symbols.txt，需核对随包字体覆盖：$extra"
+          fi
       - name: 发布滚动更新
         if: steps.compare.outputs.should_publish == 'true'
         env:

@@ -4,6 +4,7 @@
 #include <array>
 #include <cfloat>
 #include <cmath>
+#include <cstring>
 #include <limits>
 #include <string_view>
 
@@ -58,6 +59,44 @@ SFH_TEST(typography_engine_classifies_jis_punctuation_kana_and_width_variants) {
     SFH_REQUIRE(sfh::jis_class(U'㎏') == JisClass::postfix);
     SFH_REQUIRE(sfh::jis_class(0xFE0F) == JisClass::combining);
     SFH_REQUIRE(sfh::jis_class(0x2060) == JisClass::word_joiner);
+}
+
+SFH_TEST(typography_engine_plans_supplementary_han_as_one_glyph) {
+    const sfh::DiskHeader header{{'f', 'o', 'n', 't', 'e', 'x', '0', '2'},
+        3, 0, 0, 1000, 800, 0, 1000, 64, 1.0f, {0, 0}};
+    const std::array glyphs{sfh::DiskGlyph{u'A'}, sfh::DiskGlyph{0x20000}, sfh::DiskGlyph{0x20020}};
+    std::array<std::byte, sizeof(header) + sizeof(glyphs)> bytes{};
+    std::memcpy(bytes.data(), &header, sizeof(header));
+    std::memcpy(bytes.data() + sizeof(header), glyphs.data(), sizeof(glyphs));
+    const auto master = sfh::parse_font(bytes, {64, 64});
+    SFH_REQUIRE(master.ok());
+
+    sfh::RunPlan plan;
+    const std::u16string_view text = u"A\U00020000\U00020020";
+    SFH_REQUIRE(sfh::plan_text(*master.font, text, plan, sfh::KinsokuMode::strict, false) ==
+                sfh::PlanError::none);
+    SFH_REQUIRE(plan.positions.size() == 5 && plan.tokens.size() == 5);
+    SFH_REQUIRE(plan.positions[0].codepoint == u'A');
+    for (const size_t slot : {size_t{1}, size_t{3}}) {
+        SFH_REQUIRE(plan.positions[slot].codepoint == 0x200B);
+        SFH_REQUIRE(plan.tokens[slot] == static_cast<uint8_t>(sfh::BreakToken::word));
+    }
+    SFH_REQUIRE(plan.positions[2].glyph.codepoint == 0x20000);
+    SFH_REQUIRE(plan.positions[4].glyph.codepoint == 0x20020);
+    SFH_REQUIRE(plan.tokens[4] == static_cast<uint8_t>(sfh::BreakToken::ordinary));
+
+    const uint16_t missing[] = {0xD840, 0xDC01};
+    SFH_REQUIRE(sfh::plan_text(*master.font, missing, plan, sfh::KinsokuMode::strict, true) ==
+                sfh::PlanError::none);
+    SFH_REQUIRE(plan.positions.size() == 1 && plan.positions[0].codepoint == 0x20001);
+    SFH_REQUIRE(sfh::plan_text(*master.font, missing, plan, sfh::KinsokuMode::strict, false) ==
+                sfh::PlanError::missing_glyph);
+    const uint16_t malformed[] = {0xDC00, u'A', 0xD840};
+    for (const auto input : {std::span(malformed).first<2>(), std::span(malformed).last<2>()}) {
+        SFH_REQUIRE(sfh::plan_text(*master.font, input, plan, sfh::KinsokuMode::strict, true) ==
+                    sfh::PlanError::surrogate);
+        SFH_REQUIRE(plan.positions.empty() && plan.tokens.empty());
+    }
 }
 
 SFH_TEST(typography_engine_routes_breakable_spacing_and_optical_kerning) {

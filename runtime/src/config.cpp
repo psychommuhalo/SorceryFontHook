@@ -284,29 +284,6 @@ bool parse_locale_mode(std::string_view value, LocaleMode& result) noexcept {
     return false;
 }
 
-bool parse_locale_virtual_key(std::string_view value, std::uint8_t& result) noexcept {
-    if (value.size() == 1) {
-        const char character = value.front();
-        if ((character >= 'A' && character <= 'Z') ||
-            (character >= 'a' && character <= 'z') ||
-            (character >= '0' && character <= '9')) {
-            result = static_cast<std::uint8_t>(character >= 'a' && character <= 'z'
-                ? character - 'a' + 'A' : character);
-            return true;
-        }
-        return false;
-    }
-    if (value.size() < 2 || value.front() != 'F') return false;
-    std::uint32_t number{};
-    const auto parsed = std::from_chars(value.data() + 1, value.data() + value.size(), number, 10);
-    if (parsed.ec != std::errc{} || parsed.ptr != value.data() + value.size() ||
-        number < 1 || number > 12) {
-        return false;
-    }
-    result = static_cast<std::uint8_t>(VK_F1 + number - 1);
-    return true;
-}
-
 bool is_spirit_identifier(std::string_view value) noexcept {
     if (value.empty() || !((value.front() >= 'A' && value.front() <= 'Z') ||
                            (value.front() >= 'a' && value.front() <= 'z')) ||
@@ -485,6 +462,8 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         bool saw_locale_root = false;
         bool saw_locale_initial = false;
         bool saw_locale_toggle = false;
+        std::optional<std::uint8_t> language_toggle_key;
+        std::optional<bool> language_toggle_enabled;
         bool saw_combat_zh_punctuation_cleanup = false;
         bool saw_ui_text_localization = false;
         bool saw_ui_text_capture = false;
@@ -496,7 +475,6 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         bool saw_cjk_latin_spacing = false;
         std::optional<bool> cjk_latin_spacing;
         bool saw_max_resource_bytes = false;
-        std::filesystem::path relative_font_root;
         std::filesystem::path relative_ui_textures_root;
         std::filesystem::path relative_locale_root;
         LocaleConfig locale_config;
@@ -544,8 +522,16 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
             }
             const auto equals = content.find('=');
             if (section == Section::language && content.front() != '[') {
-                if (equals != std::string_view::npos && trim(content.substr(0, equals)) == "profile") {
-                    original_language_profile = trim(content.substr(equals + 1)) == "original";
+                if (equals != std::string_view::npos) {
+                    const auto key = trim(content.substr(0, equals));
+                    const auto value = trim(content.substr(equals + 1));
+                    if (key == "profile") {
+                        original_language_profile = value == "original";
+                    } else if (key == "toggle_key" && !language_toggle_key) {
+                        language_toggle_key = parse_toggle_key(value);
+                    } else if (key == "toggle_enabled" && !language_toggle_enabled) {
+                        if (value == "on" || value == "off") language_toggle_enabled = value == "on";
+                    }
                 }
                 continue;
             }
@@ -571,11 +557,16 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
 
             if (section == Section::general) {
                 if (key == "font_root" && !saw_font_root) {
-                    relative_font_root = std::filesystem::path(value);
-                    if (!is_safe_relative_path(relative_font_root)) {
+                    if (!is_safe_relative_path(std::filesystem::path(value))) {
                         return {ConfigLoadStatus::invalid, std::nullopt};
                     }
                     saw_font_root = true;
+                } else if (key == "log_level") {
+                    if (value == "debug") config.log_level_ = LogSeverity::debug;
+                    else if (value == "info") config.log_level_ = LogSeverity::info;
+                    else if (value == "warning") config.log_level_ = LogSeverity::warning;
+                    else if (value == "error") config.log_level_ = LogSeverity::error;
+                    else return {ConfigLoadStatus::invalid, std::nullopt};
                 } else if (key == "ui_textures_root" && relative_ui_textures_root.empty()) {
                     relative_ui_textures_root = std::filesystem::path(value);
                     if (!is_strict_safe_relative_path(relative_ui_textures_root) ||
@@ -594,9 +585,10 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                     }
                     saw_locale_initial = true;
                 } else if ((key == "toggle_key" || key == "locale_toggle") && !saw_locale_toggle) {
-                    if (!parse_locale_virtual_key(value, locale_config.toggle_virtual_key)) {
-                        locale_config.toggle_virtual_key = 'Q';
-                    }
+                    // A single digit in a legacy key names the corresponding keyboard key.
+                    const auto parsed = value.size() == 1 && value.front() >= '0' && value.front() <= '9'
+                        ? static_cast<std::uint8_t>(value.front()) : parse_toggle_key(value);
+                    if (parsed) locale_config.toggle_virtual_key = parsed;
                     saw_locale_toggle = true;
                 } else if (key == "combat_zh_punctuation_cleanup" &&
                            !saw_combat_zh_punctuation_cleanup) {
@@ -700,19 +692,19 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
         }
-        if (!input.eof() || !saw_general || !saw_fonts || !saw_font_root || !saw_max_resource_bytes) {
+        if (!input.eof() || !saw_general || !saw_fonts || !saw_max_resource_bytes) {
             return {ConfigLoadStatus::invalid, std::nullopt};
         }
         config.cjk_latin_spacing_ = cjk_latin_spacing.value_or(config.typography_mode_ != TypographyMode::off);
         if (original_language_profile) {
             locale_config.initial_mode = LocaleMode::en;
         }
-        if (saw_spirit_names && config.spirit_names_.empty()) {
-            return {ConfigLoadStatus::invalid, std::nullopt};
+        if (language_toggle_key) {
+            locale_config.toggle_virtual_key = *language_toggle_key ? *language_toggle_key
+                : LocaleConfig{}.toggle_virtual_key;
         }
-        config.font_root_ = std::filesystem::weakly_canonical(canonical_dll_directory / relative_font_root, error);
-        if (error || !is_allowed_resolved_path(canonical_dll_directory,
-                canonical_dll_directory / relative_font_root, config.font_root_)) {
+        if (language_toggle_enabled) locale_config.toggle_enabled = *language_toggle_enabled;
+        if (saw_spirit_names && config.spirit_names_.empty()) {
             return {ConfigLoadStatus::invalid, std::nullopt};
         }
         if (!relative_ui_textures_root.empty()) {
@@ -736,11 +728,11 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                 return {ConfigLoadStatus::invalid, std::nullopt};
             }
             config.locale_root_ = locale_root;
-            config.locale_ = locale_config;
         } else if (saw_locale_initial || saw_locale_toggle) {
             return {ConfigLoadStatus::invalid, std::nullopt};
         }
-        if (original_language_profile) config.locale_ = locale_config;
+        if (saw_locale_root || original_language_profile || language_toggle_key || language_toggle_enabled)
+            config.locale_ = locale_config;
 #if SFH_DEVELOPER_RULES
         PunctuationRules developer_rules = compiled_punctuation_rules();
         bool limit_exceeded = false;

@@ -86,7 +86,7 @@ jobs:
         env:
           SORCERY_REVIEW_TEST_BUNDLE: review-script/userscript/sorcery-paratranz-review.user.js
         run: |
-          node --test review-script/tests/paratranz-review-bundle.test.mjs
+          node --test review-script/tests/paratranz-review-bundle-installed.test.mjs
           exit $LASTEXITCODE
 
       - uses: microsoft/setup-msbuild@v2

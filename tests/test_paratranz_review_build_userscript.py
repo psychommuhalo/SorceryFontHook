@@ -14,18 +14,20 @@ builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
 
 
-EXPECTED_USERSCRIPT_VERSION = "0.4.24"
+EXPECTED_USERSCRIPT_VERSION = "0.5.0"
 EXPECTED_MODULES = (
     "15-core.js",
     "20-api.js",
     "25-routes.js",
     "28-topology.js",
+    "28-topology-runtime.js",
     "30-sentences.js",
     "40-flow.js",
     "45-site.js",
     "46-layout.js",
     "47-popout.js",
     "48-export.js",
+    "48-batch-import.js",
     "49-owner.js",
     "49-assignment-ui.js",
     "49-writeback.js",
@@ -43,7 +45,7 @@ class BuildUserscriptTests(unittest.TestCase):
     def _modules(self, root: Path) -> None:
         for name in builder.MODULES:
             marker = f"// sorcery-paratranz-review:module={Path(name).stem}"
-            (root / name).write_text(f"{marker}\nwindow.__{Path(name).stem} = true;\n", encoding="utf-8")
+            (root / name).write_text(f'{marker}\nwindow["{Path(name).stem}"] = true;\n', encoding="utf-8")
 
     def _assert_spa_entry_urls_match(self, metadata: str) -> None:
         match_patterns = [
@@ -119,7 +121,7 @@ class BuildUserscriptTests(unittest.TestCase):
             self.assertEqual([line.split()[-1] for line in text.splitlines() if "@version" in line],
                              [EXPECTED_USERSCRIPT_VERSION])
             self.assertNotIn("// @name Module", text)
-            self.assertIn(body, text)
+            self.assertIn('window["15-core"]=!0', text)
 
     def test_metadata_garbage_is_rejected_without_replacing_previous_bundle(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -190,19 +192,16 @@ class BuildUserscriptTests(unittest.TestCase):
             builder.build_userscript(source_dir, output)
             self.assertLess(output.stat().st_size, builder.MAX_BUNDLE_BYTES)
 
-    def test_oversized_utf8_bundle_does_not_replace_existing_output(self):
+    def test_large_raw_source_can_compile_to_a_compact_bundle(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             self._modules(root)
-            output = root / "existing.user.js"
-            output.write_text("existing bundle", encoding="utf-8")
             (root / builder.MODULES[0]).write_text(
-                f"// sorcery-paratranz-review:module={Path(builder.MODULES[0]).stem}\n/*" + "汉" * (builder.MAX_BUNDLE_BYTES // 3) + "*/",
+                f"// sorcery-paratranz-review:module={Path(builder.MODULES[0]).stem}\n/*" + "汉" * 700_000 + "*/",
                 encoding="utf-8",
             )
-            with self.assertRaisesRegex(builder.UserscriptBuildError, "below 2 MB"):
-                builder.build_userscript(root, output)
-            self.assertEqual(output.read_text(encoding="utf-8"), "existing bundle")
+            output = builder.build_userscript(root)
+            self.assertLess(output.stat().st_size, builder.MAX_BUNDLE_BYTES)
 
     def test_checked_in_bundle_matches_fresh_build(self):
         source_dir = PACKAGE_DIR / "userscript"

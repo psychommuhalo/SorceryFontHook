@@ -48,7 +48,7 @@
 
   function rowIdentityKey(row, mode) {
     const { key, id, index, physical, route, original } = rowIdentity(row);
-    if (mode === 'draft') return compositeKey(route, index, key, id, original);
+    if (mode === 'draft') return compositeKey(route, index, key, /^\d+$/.test(id) ? id : '', normalizedSource(original));
     if (mode === 'writeback') {
       const pointer = sourcePointer(row);
       return physical || key || id || index !== null || pointer
@@ -65,13 +65,37 @@
   }
 
   const normalizedSource = value => value.replace(/\r\n?/g, '\n').trim();
+
+  function sameLogicalFile(left, right) {
+    if (left === right) return true;
+    if (!left || !right) return false;
+    const aRoute = left.logicalRoute || rowIdentity(left).route;
+    const bRoute = right.logicalRoute || rowIdentity(right).route;
+    if (aRoute && bRoute) return aRoute === bRoute || routeKey(aRoute) === routeKey(bRoute);
+    const aId = left.__fileId ?? left.fileId ?? left.file_id ?? left.file?.id;
+    const bId = right.__fileId ?? right.fileId ?? right.file_id ?? right.file?.id;
+    return aId == null || bId == null || String(aId) === String(bId);
+  }
+
   function sameRow(left, right, options = {}) {
+    return compareRows(left, right, options, false);
+  }
+
+  function sameWritebackRow(left, right) {
+    return compareRows(left, right, { writeback: true }, true);
+  }
+
+  function compareRows(left, right, options, exactWriteback) {
     if (!left || !right) return false;
     if (left === right) return true;
+    if (exactWriteback && !sameLogicalFile(left, right)) return false;
     const a = rowIdentity(left);
     const b = rowIdentity(right);
     if (a.route && b.route && routeKey(a.route) !== routeKey(b.route)) return false;
     if (a.key !== b.key || (a.index !== null && b.index !== null && a.index !== b.index)) return false;
+    const differentShard = a.physical && b.physical && a.physical.toLowerCase() !== b.physical.toLowerCase();
+    const sameId = a.id && a.id === b.id;
+    if (exactWriteback && differentShard && !sameId) return false;
     if (options.writeback || options.owner) {
       const leftPointer = sourcePointer(left);
       const rightPointer = sourcePointer(right);
@@ -83,6 +107,9 @@
         if (a.index !== null || b.index !== null) return a.index === b.index;
         return Boolean(leftPointer && leftPointer === rightPointer);
       }
+      if (differentShard && !sameId && !(leftPointer && leftPointer === rightPointer)) return false;
+      if (!Array.isArray(options.universe) && a.original && b.original && !a.id && !b.id
+          && !leftPointer && !rightPointer) return false;
     }
     if (options.requireSource && (!a.key || !a.original || normalizedSource(a.original) !== normalizedSource(b.original))) return false;
     if (!a.key) return a.id || b.id ? Boolean(a.id && a.id === b.id) : a.index !== null && a.index === b.index;
@@ -124,6 +151,28 @@
       else if (source[index] === '}' && --depth === 0) return index;
     }
     return -1;
+  }
+
+  function braceGroups(value) {
+    const source = text(value);
+    const groups = [];
+    const openings = [];
+    const errors = [];
+    let start = -1;
+    for (let index = 0; index < source.length; index += 1) {
+      if (source[index] === '{') {
+        if (!openings.length) start = index;
+        openings.push(index);
+      } else if (source[index] === '}') {
+        if (!openings.length) errors.push({ start: index, end: index + 1, message: '多余 }' });
+        else {
+          openings.pop();
+          if (!openings.length) groups.push({ start, end: index + 1, value: source.slice(start, index + 1) });
+        }
+      }
+    }
+    for (const index of openings) errors.push({ start: index, end: index + 1, message: '缺少 }' });
+    return { groups, unbalanced: errors.length > 0, errors: errors.sort((a, b) => a.start - b.start) };
   }
 
   function isBranchOpening(source, index) {
@@ -196,8 +245,9 @@
     throw new TypeError(`Unknown AST node type: ${ast.type}`);
   }
 
-  const api = { rowIdentity, rowIdentityKey, sameRow, sourcePointer, decodeHtmlEntities, normalizeRoute, physicalRoute, routeKey,
-    compositeKey, SHARD_RE, matchingBrace, isBranchOpening, parseBraceExpr, serializeBraceExpr };
+  const api = { rowIdentity, rowIdentityKey, sameRow, sameLogicalFile, sameWritebackRow, sourcePointer, decodeHtmlEntities,
+    normalizeRoute, physicalRoute, routeKey, compositeKey, SHARD_RE, matchingBrace, braceGroups, isBranchOpening,
+    parseBraceExpr, serializeBraceExpr };
   (root.SorceryParaTranz ||= {}).core = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof unsafeWindow !== 'undefined' ? unsafeWindow : (typeof window !== 'undefined' ? window : globalThis));

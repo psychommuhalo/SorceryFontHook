@@ -35,7 +35,6 @@ struct BootstrapActions {
     BootstrapConfig (*load_config)(void*) noexcept{};
     // The bootstrap core is mandatory: it must either stage both font and
     // resource hooks or roll the whole transaction back.
-    bool (*load_masters)(void*) noexcept{};
     bool (*wait_runtime)(void*) noexcept{};
     bool (*pin_module)(void*) noexcept{};
     bool (*register_proxy)(void*) noexcept{};
@@ -69,8 +68,6 @@ struct BootstrapActions {
     bool (*stage_ui_text)(void*) noexcept{};
 };
 
-bool is_committed_zh_cn_profile(std::uint32_t schema_version, std::string_view phase,
-                                std::string_view active_profile) noexcept;
 BootstrapState run_bootstrap(const BootstrapActions& actions) noexcept;
 bool stop_bootstrap(const BootstrapActions& actions, DWORD timeout_ms) noexcept;
 }

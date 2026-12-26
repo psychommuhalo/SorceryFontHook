@@ -61,8 +61,8 @@ bool is_locale_json_name(std::string_view resource) noexcept {
         resource.remove_prefix(end + 1);
     }
 }
-constexpr std::array<std::string_view, 7> locale_containers{
-    "common", "s1", "s1_stub", "s2", "s2_stub", "s3_stub", "s4_stub"};
+constexpr std::array<std::string_view, 9> locale_containers{
+    "common", "s1", "s1_stub", "s2", "s2_stub", "s3", "s3_stub", "s4", "s4_stub"};
 
 std::size_t locale_container_index(std::string_view container) noexcept {
     return static_cast<std::size_t>(

@@ -80,7 +80,6 @@ public:
     std::span<const Glyph> glyphs() const noexcept { return glyphs_; }
     std::span<const Ligature> ligatures() const noexcept { return ligatures_; }
     std::span<const Kerning> kernings() const noexcept { return kernings_; }
-    uint32_t max_kerning_codepoint() const noexcept { return max_kerning_codepoint_; }
 
     std::optional<uint32_t> index_for(uint32_t codepoint) const noexcept;
     const Glyph* glyph_for(uint32_t codepoint) const noexcept;

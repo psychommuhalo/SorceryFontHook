@@ -1,5 +1,5 @@
 #include "sfh/atlas_image.h"
-#include "sfh/utf8.h"
+#include "sfh/native_archive_io.h"
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -7,11 +7,9 @@
 #include <array>
 #include <cstdlib>
 #include <cstring>
-#include <bit>
-#include <limits>
 #include <type_traits>
 #include <fstream>
-#include <string>
+#include <string_view>
 #include <utility>
 
 namespace {
@@ -30,13 +28,6 @@ std::uint32_t read_big_endian_u32(std::span<const std::byte> bytes, std::size_t 
         std::to_integer<std::uint32_t>(bytes[offset + 3]);
 }
 
-std::uint32_t read_little_endian_u32(std::span<const std::byte> bytes, std::size_t offset) noexcept {
-    return std::to_integer<std::uint32_t>(bytes[offset]) |
-        (std::to_integer<std::uint32_t>(bytes[offset + 1]) << 8) |
-        (std::to_integer<std::uint32_t>(bytes[offset + 2]) << 16) |
-        (std::to_integer<std::uint32_t>(bytes[offset + 3]) << 24);
-}
-
 bool chunk_type_is(std::span<const std::byte> bytes, std::size_t offset, const char (&tag)[5]) noexcept {
     return bytes[offset] == static_cast<std::byte>(tag[0]) &&
         bytes[offset + 1] == static_cast<std::byte>(tag[1]) &&
@@ -44,87 +35,17 @@ bool chunk_type_is(std::span<const std::byte> bytes, std::size_t offset, const c
         bytes[offset + 3] == static_cast<std::byte>(tag[3]);
 }
 
-// Win32 z_stream ABI, also used by native_archive_io.cpp for raw deflate.
-struct ZStream {
-    const unsigned char* next_in;
-    unsigned int avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned int avail_out;
-    unsigned long total_out;
-    const char* msg;
-    void* state;
-    void* zalloc;
-    void* zfree;
-    void* opaque;
-    int data_type;
-    unsigned long adler;
-    unsigned long reserved;
-};
-
-constexpr std::uint32_t obb_header_size = 16;
-constexpr std::uint32_t obb_record_size = 20;
-constexpr std::uint32_t max_obb_entries = 1'000'000;
 constexpr std::uint32_t max_font_entry_size = 32 * 1024 * 1024;
 
-struct ObbFontEntry {
-    std::uint32_t offset{};
-    std::uint32_t packed{};
-    std::uint32_t decoded{};
-};
-
-bool read_obb_bytes(std::ifstream& obb, std::uint32_t offset, void* data, std::size_t size) {
-    return obb.seekg(offset) && obb.read(static_cast<char*>(data), size);
-}
-
-using WesternEntries = std::array<std::array<ObbFontEntry, 2>, sfh::vector_font_profiles.size()>;
-
-std::optional<WesternEntries> find_obb_fonts(std::ifstream& obb) {
-    const std::streamoff file_size = obb.tellg();
-    std::array<std::byte, obb_header_size> header;
-    if (!read_obb_bytes(obb, 0, header.data(), header.size()) ||
-        std::memcmp(header.data(), "AP_Pack!", 8) != 0) return {};
-    const auto size = read_little_endian_u32(header, 8);
-    const auto table_offset = read_little_endian_u32(header, 12);
-    if (size != file_size || table_offset < obb_header_size || table_offset > size ||
-        (size - table_offset) % obb_record_size ||
-        (size - table_offset) / obb_record_size > max_obb_entries) return {};
-
-    std::vector<std::byte> table(size - table_offset);
-    if (!read_obb_bytes(obb, table_offset, table.data(), table.size())) return {};
-    const auto in_payload = [&](std::uint32_t offset, std::uint32_t length) {
-        return offset >= obb_header_size && offset <= table_offset && length <= table_offset - offset;
-    };
-    WesternEntries entries{};
-    std::array<char, 64> name;
-    for (std::size_t offset = 0; offset < table.size(); offset += obb_record_size) {
-        const auto name_size = read_little_endian_u32(table, offset + 4);
-        if (!name_size || name_size > name.size()) continue;
-        const auto name_offset = read_little_endian_u32(table, offset);
-        if (!in_payload(name_offset, name_size) ||
-            !read_obb_bytes(obb, name_offset, name.data(), name_size)) return {};
-        const std::string_view member{name.data(), name_size};
-        const auto dot = member.rfind('.');
-        if (dot == member.npos) continue;
-        const auto profile = sfh::vector_font_profile_index(member.substr(0, dot));
-        const auto suffix = member.substr(dot);
-        if (profile == entries.size() || (suffix != ".font" && suffix != ".ktx")) continue;
-        auto& entry = entries[profile][suffix == ".ktx"];
-        if (entry.packed) return {};
-        entry = {read_little_endian_u32(table, offset + 8), read_little_endian_u32(table, offset + 12),
-                 read_little_endian_u32(table, offset + 16)};
-        if (!entry.packed || !entry.decoded || entry.packed > max_font_entry_size ||
-            entry.decoded > max_font_entry_size || !in_payload(entry.offset, entry.packed)) return {};
-    }
-    return entries;
-}
-
-std::vector<std::byte> read_obb_font_entry(std::ifstream& obb, ObbFontEntry entry, HMODULE zlib) {
-    if (!entry.packed) return {};
-    std::vector<std::byte> packed(entry.packed);
-    if (!read_obb_bytes(obb, entry.offset, packed.data(), packed.size())) return {};
-    if (entry.packed == entry.decoded) return packed;
-    std::vector<std::byte> decoded(entry.decoded);
+std::vector<std::byte> read_obb_font_entry(std::ifstream& obb, const sfh::installer::ObbEntry& entry,
+                                           HMODULE zlib) {
+    if (!entry.packed_size || entry.packed_size > max_font_entry_size ||
+        !entry.original_size || entry.original_size > max_font_entry_size) return {};
+    std::vector<std::byte> packed(entry.packed_size);
+    if (!obb.seekg(entry.data_offset) ||
+        !obb.read(reinterpret_cast<char*>(packed.data()), packed.size())) return {};
+    if (entry.packed_size == entry.original_size) return packed;
+    std::vector<std::byte> decoded(entry.original_size);
     if (!sfh::zlib_decompress(packed, decoded, zlib)) return {};
     return decoded;
 }
@@ -197,59 +118,76 @@ std::vector<std::uint8_t> decode_gray_coverage(std::span<const std::byte> png,
     }
     return coverage;
 }
+
+std::optional<sfh::OriginalWesternFont> read_western_font(
+    std::ifstream& obb, const sfh::installer::ObbResult& directory,
+    std::string_view profile, HMODULE zlib) {
+    const sfh::installer::ObbEntry* font_entry = nullptr;
+    const sfh::installer::ObbEntry* atlas_entry = nullptr;
+    for (const auto& entry : directory.entries) {
+        const std::string_view name = entry.name;
+        if (!name.starts_with(profile)) continue;
+        const auto suffix = name.substr(profile.size());
+        if (suffix == ".font") font_entry = &entry;
+        if (suffix == ".ktx") atlas_entry = &entry;
+        if (font_entry && atlas_entry) break;
+    }
+    if (!font_entry || !atlas_entry) return {};
+    const auto font = read_obb_font_entry(obb, *font_entry, zlib);
+    if (font.empty()) return {};
+    const auto png = read_obb_font_entry(obb, *atlas_entry, zlib);
+    const auto header = sfh::decode_png_atlas_header(png);
+    if (!header || header->bit_depth != 8 || header->color_type != 0 ||
+        header->size.width > max_atlas_dimension || header->size.height > max_atlas_dimension ||
+        png[26] != std::byte{0} || png[27] != std::byte{0} || png[28] != std::byte{0}) return {};
+    auto parsed = sfh::parse_font(font, header->size);
+    if (!parsed.ok()) return {};
+    auto coverage = decode_gray_coverage(png, header->size, zlib);
+    if (coverage.empty()) return {};
+    return sfh::OriginalWesternFont{std::move(parsed.font), std::move(coverage)};
+}
+
+struct WesternFontArchive {
+    explicit WesternFontArchive(const std::filesystem::path& game_root)
+        : path(std::filesystem::absolute(game_root) / L"common.obb"),
+          file(path, std::ios::binary),
+          directory(file ? sfh::installer::inspect_obb(path.native()) : sfh::installer::ObbResult{}),
+          zlib(directory.ok ? LoadLibraryExW((path.parent_path() / L"zlib1.dll").c_str(),
+                                             nullptr, LOAD_WITH_ALTERED_SEARCH_PATH) : nullptr,
+               &FreeLibrary) {}
+
+    const std::filesystem::path path;
+    std::ifstream file;
+    sfh::installer::ObbResult directory;
+    std::unique_ptr<std::remove_pointer_t<HMODULE>, decltype(&FreeLibrary)> zlib;
+};
 }
 
 namespace sfh {
 
-bool zlib_decompress(std::span<const std::byte> input, std::span<std::byte> output,
-                     void* module) noexcept {
-    const auto limit = (std::numeric_limits<unsigned int>::max)();
-    if (input.empty() || output.empty() || input.size() > limit || output.size() > limit) return false;
-    const auto zlib = module ? static_cast<HMODULE>(module) : GetModuleHandleW(L"zlib1.dll");
-    if (!zlib) return false;
-    using Init = int(__cdecl*)(ZStream*, const char*, int);
-    using Inflate = int(__cdecl*)(ZStream*, int);
-    using End = int(__cdecl*)(ZStream*);
-    using Version = const char*(__cdecl*)();
-    const auto init = std::bit_cast<Init>(GetProcAddress(zlib, "inflateInit_"));
-    const auto inflate = std::bit_cast<Inflate>(GetProcAddress(zlib, "inflate"));
-    const auto end = std::bit_cast<End>(GetProcAddress(zlib, "inflateEnd"));
-    const auto version = std::bit_cast<Version>(GetProcAddress(zlib, "zlibVersion"));
-    if (!init || !inflate || !end || !version) return false;
-    ZStream stream{};
-    if (init(&stream, version(), sizeof(stream)) != 0) return false;
-    stream.next_in = reinterpret_cast<const unsigned char*>(input.data());
-    stream.avail_in = static_cast<unsigned int>(input.size());
-    stream.next_out = reinterpret_cast<unsigned char*>(output.data());
-    stream.avail_out = static_cast<unsigned int>(output.size());
-    constexpr int z_finish = 4, z_stream_end = 1;
-    const bool ok = inflate(&stream, z_finish) == z_stream_end && !stream.avail_in && !stream.avail_out;
-    end(&stream);
-    return ok;
+std::optional<OriginalWesternFont> load_original_western_font(
+    const std::filesystem::path& game_root, std::size_t profile_index) noexcept {
+    if (profile_index >= vector_font_profiles.size()) return {};
+    try {
+        WesternFontArchive archive(game_root);
+        if (!archive.zlib) return {};
+        return read_western_font(archive.file, archive.directory, vector_font_profiles[profile_index],
+                                 archive.zlib.get());
+    } catch (...) {
+        return {};
+    }
 }
 
 std::optional<OriginalWesternFonts> load_original_western_fonts(const std::filesystem::path& game_root) noexcept {
     try {
-        std::ifstream obb(game_root / L"common.obb", std::ios::binary | std::ios::ate);
-        const auto entries = find_obb_fonts(obb);
-        if (!entries) return {};
-        const auto dll = std::filesystem::absolute(game_root / L"zlib1.dll");
-        const std::unique_ptr<std::remove_pointer_t<HMODULE>, decltype(&FreeLibrary)> zlib{
-            LoadLibraryExW(dll.c_str(), nullptr, LOAD_WITH_ALTERED_SEARCH_PATH), &FreeLibrary};
-        if (!zlib) return {};
+        WesternFontArchive archive(game_root);
+        if (!archive.zlib) return {};
         OriginalWesternFonts fonts;
         for (std::size_t i = 0; i < fonts.size(); ++i) {
-            const auto font = read_obb_font_entry(obb, (*entries)[i][0], zlib.get());
-            const auto png = read_obb_font_entry(obb, (*entries)[i][1], zlib.get());
-            const auto header = decode_png_atlas_header(png);
-            if (!header || header->bit_depth != 8 || header->color_type != 0 ||
-                header->size.width > max_atlas_dimension || header->size.height > max_atlas_dimension ||
-                png[26] != std::byte{0} || png[27] != std::byte{0} || png[28] != std::byte{0}) return {};
-            auto parsed = parse_font(font, header->size);
-            if (!parsed.ok()) return {};
-            auto coverage = decode_gray_coverage(png, header->size, zlib.get());
-            if (coverage.empty()) return {};
-            fonts[i] = {std::move(parsed.font), std::move(coverage)};
+            auto font = read_western_font(archive.file, archive.directory, vector_font_profiles[i],
+                                          archive.zlib.get());
+            if (!font) return {};
+            fonts[i] = std::move(*font);
         }
         return fonts;
     } catch (...) {

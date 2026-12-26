@@ -1,10 +1,12 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include "sfh/manager_settings.h"
+#include "../settings-app/launcher_manager_resource_ids.h"
 #include "../settings-app/manager_obb_assets.h"
 #include "../settings-app/manager_overlay_ops.h"
 #include "../settings-app/manager_font_builder_ui.h"
 #include "../settings-app/manager_ui_layout.h"
+#include "../settings-app/ui_layout_rects.h"
 #include "../settings-app/manager_glyphs.h"
 #include "../settings-app/manager_pack_import.h"
 #include "../settings-app/manager_page_curl.h"
@@ -177,23 +179,49 @@ SFH_TEST(manager_overlay_restores_the_packaged_proxy) {
     const auto proxy = dir.path / L"version.dll";
     const auto disabled = hook / L"version.dll.disabled";
     std::wstring error;
-    WriteBytes(proxy, "current");
+    wchar_t executable[MAX_PATH];
+    SFH_REQUIRE(GetModuleFileNameW(nullptr, executable, MAX_PATH));
+    const auto binaries = fs::path(executable).parent_path();
+    const auto current = ReadBytes(binaries / L"version.dll");
+    const auto vector = hook / L"mods/fonts/vector";
+    std::string manifest;
+    for (const auto profile : vector_font_profiles)
+        manifest += std::string(profile) + "\tfile:body.ttf\t0\t0\t24\t0\n";
+    WriteBytes(vector / L"font-profiles.tsv", manifest);
+    const auto config = fs::path(__FILEW__).parent_path().parent_path() / L"config";
+    fs::copy_file(config / L"font-shared/SorceryFallbackSymbols.ttf", vector / L"body.ttf");
+    WriteBytes(hook / L"localization/locale.sfhpak", test::MakeSingleEntryLocalePak("ui-strings.tsv", "exact\tx\ty\n"));
+    fs::copy_file(binaries / L"SorceryFontHook.dll", hook / L"SorceryFontHook.dll");
+    WriteBytes(proxy, current);
     WriteBytes(disabled, "previous");
-    WriteBytes(hook / L"defaults/mods/SorceryFontHook.ini", "defaults");
+    const auto defaults = ReadBytes(config / L"SorceryFontHook.release.ini");
+    WriteBytes(hook / L"defaults/mods/SorceryFontHook.ini", defaults);
     SFH_REQUIRE(EnableOverlay(dir.path, error));
     SFH_REQUIRE(DisableOverlay(dir.path, error));
     SFH_REQUIRE(DisableOverlay(dir.path, error));
-    SFH_REQUIRE(!IsOverlayEnabled(dir.path) && ReadBytes(disabled) == "current");
+    SFH_REQUIRE(!IsOverlayEnabled(dir.path) && ReadBytes(disabled) == current);
     SFH_REQUIRE(EnableOverlay(dir.path, error));
-    SFH_REQUIRE(!fs::exists(disabled) && ReadBytes(proxy) == "current");
+    SFH_REQUIRE(!fs::exists(disabled) && ReadBytes(proxy) == current);
     const auto ini = hook / L"mods/SorceryFontHook.ini";
-    SFH_REQUIRE(ReadBytes(ini) == "defaults");
+    SFH_REQUIRE(ReadBytes(ini) == defaults);
     WriteBytes(ini, "player");
-    WriteBytes(hook / L"version.dll", "copy");
-    SFH_REQUIRE(DisableOverlay(dir.path, error) && EnableOverlay(dir.path, error));
-    SFH_REQUIRE(ReadBytes(proxy) == "current" && ReadBytes(ini) == "player");
+    WriteBytes(hook / L"defaults/version.dll", current);
+    SpellbookApp app(dir.path.wstring());
+    SFH_REQUIRE(DisableOverlay(dir.path, error) && app.ReadInstallMode() == AppMode::uninstalled);
+    SFH_REQUIRE(EnableOverlay(dir.path, error));
+    SFH_REQUIRE(ReadBytes(proxy) == current && ReadBytes(ini) == "player");
     fs::remove(proxy);
-    SFH_REQUIRE(EnableOverlay(dir.path, error) && ReadBytes(proxy) == "copy");
+    SFH_REQUIRE(app.ReadInstallMode() == AppMode::repair);
+    SFH_REQUIRE(EnableOverlay(dir.path, error) && ReadBytes(proxy) == current);
+    SFH_REQUIRE(app.ReadInstallMode() == AppMode::installed);
+    WriteBytes(proxy, "broken");
+    SFH_REQUIRE(EnableOverlay(dir.path, error) && ReadBytes(proxy) == current);
+    WriteBytes(vector / L"body.ttf", "OTTO");
+    SFH_REQUIRE(!EnableOverlay(dir.path, error) && error.find(L"body.ttf") != error.npos);
+    fs::remove(vector / L"body.ttf");
+    WriteBytes(hook / L"localization/locale.sfhpak", "broken");
+    SFH_REQUIRE(!EnableOverlay(dir.path, error));
+    SFH_REQUIRE(error.find(L"body.ttf") != error.npos && error.find(L"locale.sfhpak") != error.npos);
 }
 
 SFH_TEST(manager_glyphs_checks_bundled_vector_and_custom_faces) {
@@ -225,6 +253,12 @@ SFH_TEST(manager_glyphs_checks_bundled_vector_and_custom_faces) {
     SFH_REQUIRE(bundled.find(L"缺字 1 处，部分字体缺字 0 处，待确认 0 处。") != bundled.npos);
     SFH_REQUIRE(bundled.find(L"U+1F600　缺字　第 2 行，第 1 列") != bundled.npos);
 
+    const auto pack = hook / L"localization/locale.sfhpak";
+    WriteBytes(pack, test::MakeSingleEntryLocalePak("font-coverage.txt", "中★\U0001F600\n"));
+    const auto coverage = DiagnoseGlyphs(dir.path, std::nullopt);
+    SFH_REQUIRE(coverage.find(L"缺字 1 处") != coverage.npos && coverage.find(L"U+1F600") != coverage.npos);
+    WriteBytes(pack, "bad");
+    SFH_REQUIRE(DiagnoseGlyphs(dir.path, std::nullopt).starts_with(L"检查未完成"));
     WriteBytes(dir.path / L"Localization/模版句/story.json",
                R"([{"key":"intro","original":"China","translation":"中","stage":1}])");
     WriteBytes(dir.path / L"Localization/完整句/story.json",
@@ -367,6 +401,68 @@ SFH_TEST(manager_pack_import_requires_packed_ui_strings) {
     SFH_REQUIRE(ReadBytes(pak) == new_pak);
     SFH_REQUIRE(ReadBytes(receipt) == R"({"version":"update"})");
     SFH_REQUIRE(ReadBytes(texture) == "updated texture");
+    const auto original = ReadBytes(zip);
+    for (const auto marker : {"update\"}", "Save", "updated texture"}) {
+        auto corrupt = original;
+        corrupt.at(corrupt.find(marker)) ^= 1;
+        WriteBytes(zip, corrupt);
+        SFH_REQUIRE(!ImportLocalizationPack(dir.path, zip).ok);
+        SFH_REQUIRE(ReadBytes(pak) == new_pak && ReadBytes(texture) == "updated texture");
+    }
+}
+
+SFH_TEST(manager_pack_import_reports_progress_for_zip_and_directory) {
+    TempDir dir(L"sfh-pack-progress");
+    const auto zlib = test::game_directory() / L"zlib1.dll";
+    const auto content = test::MakeSingleEntryLocalePak("ui-strings.tsv", "exact\tSave\tSave\n");
+    const std::vector<std::pair<std::string, std::string>> files{
+        {"update.manifest.json", R"({"version":"update"})"},
+        {"localization/locale.sfhpak", content},
+        {"localization/textures/test.png", "texture"},
+    };
+    const auto zip = dir.path / L"LocaleUpdate.zip";
+    const auto folder = dir.path / L"folder";
+    WriteBytes(zip, test::make_locale_update_zip(files, true));
+    for (const auto& [name, bytes] : files) WriteBytes(folder / name, bytes);
+
+    for (const auto& [source, first_stage] : {std::pair{zip, PackImportStage::extract},
+                                             std::pair{folder, PackImportStage::read}}) {
+        const auto game = dir.path / source.stem();
+        fs::create_directories(game);
+        const auto pak = game / L"SorceryFontHook/localization/locale.sfhpak";
+        const auto receipt = pak.parent_path() / L"update.manifest.json";
+        std::vector<std::pair<PackImportStage, double>> updates;
+        updates.reserve(16);
+        bool receipt_published_at_completion = false;
+        const auto imported = ImportLocalizationPack(game, source, zlib, [&](PackImportStage stage, double fraction) {
+            updates.emplace_back(stage, fraction);
+            if (stage == PackImportStage::write && fraction == 1.0) {
+                std::error_code ec;
+                receipt_published_at_completion = fs::is_regular_file(receipt, ec);
+            }
+        });
+        SFH_REQUIRE(imported.ok && imported.files_imported == 2);
+        SFH_REQUIRE(receipt_published_at_completion && ReadBytes(pak) == content);
+        SFH_REQUIRE(updates.size() > 4);
+        SFH_REQUIRE(updates.front().first == first_stage && updates.front().second == 0.0);
+        SFH_REQUIRE(updates.back().first == PackImportStage::write && updates.back().second == 1.0);
+        SFH_REQUIRE(std::ranges::is_sorted(updates));
+        const auto write_start = std::ranges::find_if(updates, [](const auto& update) {
+            return update.first == PackImportStage::write;
+        });
+        SFH_REQUIRE(write_start - updates.begin() >= 3);
+        SFH_REQUIRE((write_start - 1)->second == 1.0 && write_start->second == 0.0);
+        SFH_REQUIRE((write_start + 1)->second > 0.0 && (write_start + 1)->second < 1.0);
+    }
+
+    const auto blocked = dir.path / L"blocked";
+    fs::create_directories(blocked / L"SorceryFontHook/localization/update.manifest.json");
+    double last_write = -1.0;
+    const auto failed = ImportLocalizationPack(blocked, zip, zlib, [&](PackImportStage stage, double fraction) noexcept {
+        if (stage == PackImportStage::write) last_write = fraction;
+    });
+    SFH_REQUIRE(!failed.ok && last_write > 0.0 && last_write < 1.0);
+    SFH_REQUIRE(!fs::exists(blocked / L"SorceryFontHook/localization/locale.sfhpak"));
 }
 
 SFH_TEST(manager_pack_import_real_zip_timing) {
@@ -392,24 +488,243 @@ SFH_TEST(manager_pack_import_real_zip_timing) {
 }
 
 SFH_TEST(manager_ui_split_layout_preserves_page_hits) {
+    using namespace ui_layout;
     SFH_REQUIRE(kBookW == 1365.0f && kBookH == 1024.0f);
     SpellbookApp app(L"");
     app.mode = AppMode::installed;
     app.spread = 1;
+    static_assert(std::size(kPage1SettingRows) == 6 && std::size(kSettingsSwitches) == 3);
+    float previous_bottom = kPageH * 0.172f;
     for (const auto& row : kPage1SettingRows) {
+        const auto first = row.SegmentBounds(0);
+        SFH_REQUIRE(first.t > previous_bottom && first.l > kPageW * 0.195f + 100.0f);
+        float previous_right = first.l;
         for (size_t i = 0; i < row.segments.size(); ++i) {
             const auto box = row.SegmentBounds(i);
+            SFH_REQUIRE(box.l >= previous_right - 0.001f && box.r <= kPageW * 0.852f + 0.001f);
             SFH_REQUIRE(app.HitTest((box.l + box.r) * 0.5f, row.y) == row.segments[i].id);
+            previous_right = box.r;
         }
+        previous_bottom = first.b;
     }
-    for (const auto& link : kPage1Links) {
-        SFH_REQUIRE(app.HitTest((link.bounds.l + link.bounds.r) * 0.5f,
-                               (link.bounds.t + link.bounds.b) * 0.5f) == link.id);
+    const auto hit_center = [&](RectF box) {
+        return app.HitTest((box.l + box.r) * 0.5f, (box.t + box.b) * 0.5f);
+    };
+    for (const auto& control : kSettingsSwitches) {
+        SFH_REQUIRE(control.row.t > previous_bottom && hit_center(control.row) == control.id);
+        previous_bottom = control.row.b;
     }
+    for (const auto& link : kPage1Links) SFH_REQUIRE(hit_center(link.bounds) == link.id);
+    for (size_t i : {0u, 2u}) {
+        const auto left = kPage1Links[i].bounds;
+        const auto right = kPage1Links[i + 1].bounds;
+        SFH_REQUIRE(left.t > previous_bottom && left.t == right.t && left.b == right.b && left.r < right.l);
+        previous_bottom = left.b;
+    }
+    SFH_REQUIRE(previous_bottom < kSettingsRevert.t && previous_bottom < kSettingsSave.t);
     SFH_REQUIRE(app.HitTest(kSpineX + kGlyphBox.l + 10.0f, kGlyphBox.t + 10.0f) == HitId::p1_glyph_box);
     app.mode = AppMode::busy;
     SFH_REQUIRE(app.HitTest(kSpineX + kGlyphBox.l + 10.0f, kGlyphBox.t + 10.0f) == HitId::none);
-    SFH_REQUIRE(app.HitTest(kBookW - 40.0f, 36.0f) == HitId::win_close);
+    SFH_REQUIRE(app.HitTest(ui_layout::kWindowCloseCenter.x, ui_layout::kWindowCloseCenter.y) == HitId::win_close);
+}
+
+SFH_TEST(manager_ui_hotkey_and_mirror_segments_sync_ini_and_dirty_pages) {
+    SpellbookApp app(L"");
+    app.hwnd = CreateWindowExW(0, L"STATIC", L"", WS_POPUP, 0, 0, 1365, 1024,
+                               nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
+    SFH_REQUIRE(app.hwnd != nullptr);
+    app.mode = AppMode::installed;
+    app.spread = 1;
+    const auto& toggle = kPage1SettingRows[4];
+    const auto& mirror = kPage1SettingRows[5];
+    const auto click = [&](RectF box) {
+        const auto raster = ClientRaster(app.hwnd);
+        const auto p = raster.PageTransform(false).TransformPoint({(box.l + box.r) * 0.5f, (box.t + box.b) * 0.5f});
+        const auto point = app.ClientToBook(static_cast<int>(raster.origin.x + std::lround(p.x)),
+                                            static_cast<int>(raster.origin.y + std::lround(p.y)));
+        app.SelectSettingSegment(app.HitTest(point.x, point.y));
+    };
+    const auto start = [&](std::string_view snippet) {
+        std::wstring error;
+        SFH_REQUIRE(parse_manager_settings_snippet(snippet, app.draft, error));
+        app.saved_settings = app.draft;
+        app.SyncIniTextFromDraft();
+        app.dirty_p1_left = app.dirty_p1_right = false;
+        SFH_REQUIRE(!app.HasUnsavedSettings());
+    };
+    start("[language]\ntoggle_key=F10\ntoggle_enabled=on\n[update]\nmirror_url=https://example.test/github/\n");
+    SFH_REQUIRE(toggle.segments.size() == 2 && mirror.segments.size() == 2);
+    SFH_REQUIRE(toggle.IsSelected(app.draft, toggle.segments[1]) && !toggle.IsSelected(app.draft, toggle.segments[0]));
+    SFH_REQUIRE(ui_layout::ToggleKeySegmentLabel(app.draft.toggle_key, false) == L"F10");
+    SFH_REQUIRE(mirror.IsSelected(app.draft, mirror.segments[1]) && !mirror.IsSelected(app.draft, mirror.segments[0]));
+    SFH_REQUIRE(ui_layout::MirrorSegmentLabel(app.draft.update_mirror_url) == L"自定义");
+    click(kPage1SettingRows[3].SegmentBounds(1));
+    SFH_REQUIRE(app.draft.toggle_key == "F10" && app.draft.update_mirror_url == L"https://example.test/github/");
+    SFH_REQUIRE(app.ini_text.find(L"toggle_key=F10") != app.ini_text.npos);
+    SFH_REQUIRE(app.ini_text.find(L"mirror_url=https://example.test/github/") != app.ini_text.npos);
+    click(toggle.SegmentBounds(0));
+    SFH_REQUIRE(!app.draft.toggle_enabled && app.draft.toggle_key == "F10" && !app.capturing_toggle_key);
+    SFH_REQUIRE(app.ini_text.find(L"toggle_enabled=off") != app.ini_text.npos);
+    click(toggle.SegmentBounds(1));
+    SFH_REQUIRE(app.draft.toggle_enabled && app.draft.toggle_key == "F10" && !app.capturing_toggle_key);
+    click(toggle.SegmentBounds(1));
+    SFH_REQUIRE(app.capturing_toggle_key);
+    SFH_REQUIRE(ui_layout::ToggleKeySegmentLabel(app.draft.toggle_key, app.capturing_toggle_key) == L"请按键…");
+    SFH_REQUIRE(app.HandleToggleKeyCapture(VK_SHIFT) && app.capturing_toggle_key);
+    SFH_REQUIRE(app.HandleToggleKeyCapture(VK_ESCAPE) && !app.capturing_toggle_key && app.draft.toggle_key == "F10");
+    click(toggle.SegmentBounds(1));
+    SFH_REQUIRE(app.capturing_toggle_key && app.HandleToggleKeyCapture(VK_F8) && !app.capturing_toggle_key);
+    SFH_REQUIRE(app.draft.toggle_enabled && app.draft.toggle_key == "F8");
+    SFH_REQUIRE(app.ini_text.find(L"toggle_key=F8") != app.ini_text.npos);
+    SFH_REQUIRE(app.dirty_p1_left && app.dirty_p1_right && app.HasUnsavedSettings());
+
+    start("[language]\ntoggle_key=f8\ntoggle_enabled=on\n[update]\nmirror_url=https://ghfast.top\n");
+    SFH_REQUIRE(ui_layout::ToggleKeySegmentLabel(app.draft.toggle_key, false) == L"F8");
+    SFH_REQUIRE(ui_layout::MirrorSegmentLabel(app.draft.update_mirror_url) == L"镜像1");
+    click(mirror.SegmentBounds(1));
+    SFH_REQUIRE(app.draft.update_mirror_url == kMirrorPresets[1].url);
+    SFH_REQUIRE(ui_layout::MirrorSegmentLabel(app.draft.update_mirror_url) == L"镜像2");
+    click(mirror.SegmentBounds(1));
+    SFH_REQUIRE(app.draft.update_mirror_url == kMirrorPresets[2].url);
+    SFH_REQUIRE(ui_layout::MirrorSegmentLabel(app.draft.update_mirror_url) == L"镜像3");
+    click(mirror.SegmentBounds(1));
+    SFH_REQUIRE(app.draft.update_mirror_url == kMirrorPresets[0].url);
+    SFH_REQUIRE(ui_layout::MirrorSegmentLabel(app.draft.update_mirror_url) == L"镜像1");
+    click(mirror.SegmentBounds(0));
+    SFH_REQUIRE(app.draft.update_mirror_url.empty() && mirror.IsSelected(app.draft, mirror.segments[0]));
+    SFH_REQUIRE(ui_layout::MirrorSegmentLabel(app.draft.update_mirror_url) == L"镜像1");
+    click(mirror.SegmentBounds(1));
+    SFH_REQUIRE(app.draft.update_mirror_url == kMirrorPresets[0].url && mirror.IsSelected(app.draft, mirror.segments[1]));
+    SFH_REQUIRE(app.dirty_p1_left && app.dirty_p1_right && app.HasUnsavedSettings());
+    app.RevertDraftSettings();
+    SFH_REQUIRE(app.draft.toggle_key == "f8" && app.draft.update_mirror_url == L"https://ghfast.top");
+    SFH_REQUIRE(!app.HasUnsavedSettings());
+    DestroyWindow(app.hwnd);
+    app.hwnd = nullptr;
+}
+
+SFH_TEST(manager_ui_book_preview_slots_and_styles) {
+    using namespace ui_layout;
+    SFH_REQUIRE(vector_font_profiles[kMapFlagPreviewSlot] == "Baskerville-Bold");
+    SFH_REQUIRE(vector_font_profiles[kBattleHintPreviewSlot] == "Baskerville-BoldItalic");
+    for (const auto profile : vector_font_profiles) {
+        const auto [bold, italic] = BookPreviewLineStyle(vector_font_profile_index(profile));
+        SFH_REQUIRE(bold == (profile == "Baskerville-Bold" || profile == "Baskerville-BoldItalic" ||
+                            profile == "Helvetica-Bold"));
+        SFH_REQUIRE(italic == (profile == "Baskerville-Italic" || profile == "Baskerville-BoldItalic" ||
+                              profile == "Helvetica-Oblique"));
+    }
+}
+
+SFH_TEST(manager_ui_book_window_rect_preserves_aspect_in_all_sizing_directions) {
+    constexpr RECT work{-1600, 100, 0, 1000};
+    constexpr SIZE pad{16, 38};
+    constexpr SIZE minimum{720, 540};
+    struct Direction { WPARAM edge; bool left; bool top; };
+    constexpr Direction directions[]{
+        {WMSZ_LEFT, true, false}, {WMSZ_RIGHT, false, false}, {WMSZ_TOP, false, true}, {WMSZ_BOTTOM, false, false},
+        {WMSZ_TOPLEFT, true, true}, {WMSZ_TOPRIGHT, false, true}, {WMSZ_BOTTOMLEFT, true, false}, {WMSZ_BOTTOMRIGHT, false, false},
+    };
+    for (const auto [edge, left, top] : directions) {
+        const auto check = [&](RECT rect) {
+            const RECT input = rect;
+            ConstrainBookWindowRect(rect, edge, work, pad, minimum);
+            const LONG width = rect.right - rect.left - pad.cx;
+            const LONG height = rect.bottom - rect.top - pad.cy;
+            const double aspect = static_cast<double>(kBookW) / kBookH;
+            SFH_REQUIRE(std::abs(height - width / aspect) <= 1.0);
+            SFH_REQUIRE(std::abs(width - height * aspect) <= 1.0);
+            const auto raster = BookRaster::Fit(width, height);
+            SFH_REQUIRE(!raster.origin.x && !raster.origin.y);
+            SFH_REQUIRE(raster.pixels.width == raster.client.width && raster.pixels.height == raster.client.height);
+            SFH_REQUIRE(width >= minimum.cx && height >= minimum.cy);
+            SFH_REQUIRE(rect.left >= work.left && rect.top >= work.top && rect.right <= work.right && rect.bottom <= work.bottom);
+            SFH_REQUIRE(left ? rect.right == input.right : rect.left == input.left);
+            SFH_REQUIRE(top ? rect.bottom == input.bottom : rect.top == input.top);
+            return SIZE{width, height};
+        };
+        check({-1300, 200, -300, 840});
+        const LONG x = left ? -120 : -1480;
+        const LONG y = top ? 900 : 200;
+        const auto minRect = check({left ? x - 60 : x, top ? y - 20 : y, left ? x : x + 60, top ? y : y + 20});
+        SFH_REQUIRE(minRect.cx == minimum.cx && minRect.cy == minimum.cy);
+        const auto maxRect = check({left ? x - 2100 : x, top ? y - 1600 : y, left ? x : x + 2100, top ? y : y + 1600});
+        SFH_REQUIRE(maxRect.cx > minimum.cx && maxRect.cy > minimum.cy);
+    }
+    // Corner drags stay strictly monotonic without oscillating back toward the start size.
+    LONG prev_grow = 0;
+    for (LONG step = 0; step <= 80; step += 8) {
+        const auto sized = [&](RECT r) {
+            ConstrainBookWindowRect(r, WMSZ_BOTTOMRIGHT, work, pad, minimum);
+            return r.right - r.left;
+        }({-1500, 150, -500 + step, 900 + step / 4});
+        SFH_REQUIRE(sized >= prev_grow);
+        prev_grow = sized;
+    }
+    LONG prev_shrink = 10000;
+    for (LONG step = 0; step <= 160; step += 16) {
+        const auto sized = [&](RECT r) {
+            ConstrainBookWindowRect(r, WMSZ_BOTTOMRIGHT, work, pad, minimum);
+            return r.right - r.left;
+        }({-1500, 150, -500 - step, 900});
+        SFH_REQUIRE(sized <= prev_shrink);
+        prev_shrink = sized;
+    }
+    SFH_REQUIRE(prev_shrink < 1000);
+}
+
+SFH_TEST(manager_obb_embedded_book_pages_decode_at_native_jpeg_size) {
+    const HRESULT hr = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+    constexpr unsigned ids[]{
+        IDR_SFH_SP1_LEFT, IDR_SFH_SP2_LEFT, IDR_SFH_SP2_RIGHT,
+        IDR_SFH_SPELLBOOK_04_LEFT, IDR_SFH_SPELLBOOK_05_RIGHT, IDR_SFH_SPELLBOOK_06_LEFT,
+        IDR_SFH_SPELLBOOK_07_RIGHT, IDR_SFH_SPELLBOOK_11_LEFT, IDR_SFH_SPELLBOOK_13_RIGHT,
+    };
+    for (const unsigned id : ids) {
+        std::span<const std::uint8_t> bytes;
+        SFH_REQUIRE(LoadModuleRcData(id, bytes) && bytes.size() > 2 && bytes[0] == 0xff && bytes[1] == 0xd8);
+        DecodedImage image;
+        SFH_REQUIRE(DecodeWicImage(bytes, true, image));
+        SFH_REQUIRE(image.valid() && image.premultiplied && image.width == 683 && image.height == 1024);
+    }
+    if (SUCCEEDED(hr)) CoUninitialize();
+}
+
+SFH_TEST(manager_ui_fit_preserves_scaled_hits_and_rejects_letterbox) {
+    using namespace ui_layout;
+    SpellbookApp app(L"");
+    app.mode = AppMode::installed;
+    app.spread = 1;
+    for (const auto size : {D2D1::SizeU(1280, 800), D2D1::SizeU(1920, 1200), D2D1::SizeU(1280, 1200)}) {
+        const auto raster = BookRaster::Fit(size.width, size.height);
+        SFH_REQUIRE(raster.client.width == size.width && raster.client.height == size.height);
+        SFH_REQUIRE(raster.origin.x == static_cast<LONG>((size.width - raster.pixels.width) / 2));
+        SFH_REQUIRE(raster.origin.y == static_cast<LONG>((size.height - raster.pixels.height) / 2));
+        SFH_REQUIRE(raster.origin.x > 0 || raster.origin.y > 0);
+        if (size.width == 1280 && size.height == 800) {
+            SFH_REQUIRE(raster.pixels.width == 1066 && raster.pixels.height == 800);
+            SFH_REQUIRE(raster.origin.x == 107 && raster.origin.y == 0);
+        }
+        const auto hit = [&](Vec2 pixel) {
+            const auto p = ClientToBook(raster, static_cast<int>(std::lround(pixel.x)),
+                                        static_cast<int>(std::lround(pixel.y)));
+            return app.HitTest(p.x, p.y);
+        };
+        const auto hit_page = [&](bool right, RectF bounds) {
+            const auto p = raster.PageTransform(right).TransformPoint({(bounds.l + bounds.r) * 0.5f,
+                                                                      (bounds.t + bounds.b) * 0.5f});
+            return hit({p.x + raster.origin.x, p.y + raster.origin.y});
+        };
+        SFH_REQUIRE(hit_page(false, kSettingsSwitches[0].row) == HitId::p1_sw_selector);
+        SFH_REQUIRE(hit_page(true, kGlyphBox) == HitId::p1_glyph_box);
+        SFH_REQUIRE(hit_page(true, kIniBox) == HitId::p1_ini_box);
+        SFH_REQUIRE(hit({raster.origin.x + kWindowMinCenter.x * raster.pixels.width / kBookW,
+                         raster.origin.y + kWindowMinCenter.y * raster.pixels.height / kBookH}) == HitId::win_min);
+        SFH_REQUIRE(app.HitTest(-1.0f, kBookH * 0.5f) == HitId::none);
+        SFH_REQUIRE(app.HitTest(kBookW + 1.0f, kBookH * 0.5f) == HitId::none);
+        SFH_REQUIRE(hit({static_cast<float>(raster.origin.x) - 1.0f, size.height * 0.5f}) == HitId::none);
+        SFH_REQUIRE(hit({size.width * 0.5f, static_cast<float>(raster.origin.y) - 1.0f}) == HitId::none);
+    }
 }
 
 SFH_TEST(manager_ui_split_raster_preserves_spine_and_page_bounds) {
@@ -447,10 +762,39 @@ SFH_TEST(manager_ui_split_font_picker_preserves_scroll_and_binding) {
     SFH_REQUIRE(app.font_scroll == 5);
     SFH_REQUIRE(std::fabs(app.FontScrollThumb().b - kFontScroll.b) < 0.001f);
     SFH_REQUIRE(app.FontCandidateAt(kFontList.t) == 5);
+    SFH_REQUIRE(app.FontCandidateAt(kFontList.t - 1.0f) == -1);
+    SFH_REQUIRE(app.FontCandidateAt(kFontList.b) == -1);
     SFH_REQUIRE(app.HitTest(kSpineX + kFontList.l + 10.0f, kFontList.t + 10.0f) == HitId::font_candidate);
     app.reduced_motion = true;
     app.StartFontPickerTransition();
     SFH_REQUIRE(app.font_picker_transition_until_ms == 0);
+}
+
+SFH_TEST(manager_ui_font_page_actions_follow_draft_bindings) {
+    using namespace ui_layout;
+    SpellbookApp app(L"");
+    app.mode = AppMode::installed;
+    app.spread = 3;
+    const auto hit = [&](RectF box, bool right = false) {
+        return app.HitTest((right ? kSpineX : 0.0f) + (box.l + box.r) * 0.5f, (box.t + box.b) * 0.5f);
+    };
+    const auto row = FontRowBounds(1);
+    SFH_REQUIRE(hit(FontPickBounds(row)) == HitId::font_pick);
+    SFH_REQUIRE(hit(FontClearBounds(row)) == HitId::font_row);
+    SFH_REQUIRE(hit(kFontClearAll) == HitId::none);
+    app.font_bindings[1] = L"system:Arial";
+    SFH_REQUIRE(hit(FontClearBounds(row)) == HitId::font_clear);
+    SFH_REQUIRE(hit(kFontClearAll) == HitId::font_clear_all);
+    SFH_REQUIRE(hit(kFontApply, true) == HitId::font_apply);
+    app.saved_settings.vector_font_bindings = app.draft.vector_font_bindings = app.font_bindings;
+    app.font_bindings = {};
+    SFH_REQUIRE(hit(kFontClearAll) == HitId::none);
+    SFH_REQUIRE(hit(kFontApply, true) == HitId::font_apply);
+    SFH_REQUIRE(hit(kFontCopyDiagnostics, true) == HitId::p1_copy_diag);
+    SFH_REQUIRE(BookPreviewEmphasisSlot(L"bold", true) == vector_font_profile_index("Baskerville-Bold"));
+    SFH_REQUIRE(BookPreviewEmphasisSlot(L"bold_italic", true) == vector_font_profile_index("Baskerville-BoldItalic"));
+    SFH_REQUIRE(BookPreviewEmphasisSlot(L"italic", true) == vector_font_profile_index("Baskerville-Italic"));
+    SFH_REQUIRE(BookPreviewEmphasisSlot(L"bold", false) == vector_font_profile_index("Baskerville-Italic"));
 }
 
 SFH_TEST(manager_custom_font_presets_keep_individual_assignments) {
@@ -638,12 +982,11 @@ SFH_TEST(manager_obb_soft_alpha_shadow_falls_off_and_preserves_artwork) {
 
 SFH_TEST(manager_obb_assets_decode_local_game_if_present) {
     const fs::path game_root = fs::path(__FILEW__).parent_path().parent_path().parent_path();
-    if (!fs::is_regular_file(game_root / L"common.obb") || !fs::is_regular_file(game_root / L"s1.obb")) {
-        return;  // Skip smoothly in environments without game OBBs
-    }
     const HRESULT hr = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     ObbAssetBundle bundle;
-    LoadObbAssetBundle(game_root.wstring(), bundle);
+    LoadHomePngs(bundle);
+    LoadSettingsPngs(bundle);
+    LoadSpellbookPngs(bundle);
     SFH_REQUIRE(bundle.flag_left.valid() && bundle.flag_right.valid());
     SFH_REQUIRE(bundle.flag_left.display_width == 399 && bundle.flag_left.display_height == 276);
     SFH_REQUIRE(bundle.flag_right.display_width == 468 && bundle.flag_right.display_height == 274);
@@ -653,20 +996,23 @@ SFH_TEST(manager_obb_assets_decode_local_game_if_present) {
         std::uint32_t height;
     };
     const ExpectedAsset textures[] = {
+        {bundle.flag_left, 512, 256},        {bundle.flag_right, 512, 256},
         {bundle.canvas_highlight, 512, 256}, {bundle.stitches, 1024, 64},
         {bundle.toggle_track, 512, 128},     {bundle.gem_blue, 128, 128},
         {bundle.gem_off, 64, 64},
         {bundle.brass_ring, 256, 256},       {bundle.gold_medallion, 32, 32},
         {bundle.red_seal, 128, 128},         {bundle.red_seal_hi, 128, 128},
+        {bundle.separator, 492, 3},
     };
     for (const auto& [image, width, height] : textures) {
         SFH_REQUIRE(image.valid() && image.premultiplied && image.width == width && image.height == height);
     }
     for (const auto& spell_page : bundle.spellbook_pages) {
         SFH_REQUIRE(spell_page.valid() && spell_page.premultiplied &&
-                    spell_page.width == 512 && spell_page.height == 1024);
+                    spell_page.width == 683 && spell_page.height == 1024);
     }
-    SFH_REQUIRE(bundle.linen_scrap.valid() && bundle.separator.valid());
+    SFH_REQUIRE(bundle.monsters.empty());
+    SFH_REQUIRE(bundle.linen_scrap.valid());
     const auto& linen = bundle.linen_scrap;
     SFH_REQUIRE(linen.premultiplied && linen.width == 536 && linen.height == 280);
     SFH_REQUIRE(bundle.linen_scrap_pad_x_ratio == 12.0f / 512.0f);
@@ -684,20 +1030,20 @@ SFH_TEST(manager_obb_assets_decode_local_game_if_present) {
     }
     SFH_REQUIRE(rim_alpha <= 1 && peak_alpha > 100);
     SFH_REQUIRE(bundle.feathered_map.valid() && bundle.feathered_map.width == 320 && bundle.feathered_map.height == 320);
-    SFH_REQUIRE(bundle.monsters.size() >= 60);
-
-    DecodedImage monster;
-    SFH_REQUIRE(LoadMonsterImage(bundle.monsters.front(), game_root.wstring(), monster));
-    SFH_REQUIRE(monster.valid() && monster.display_width > 64 && monster.display_height > 64);
-
-    // Compose a Linear-Burn monster page using embedded leaf_right.png
     const fs::path leaf_png = fs::path(__FILEW__).parent_path().parent_path() / L"settings-app\\manager_assets\\leaf_right.png";
     const std::string png_raw = ReadBytes(leaf_png);
     DecodedImage leaf;
     SFH_REQUIRE(DecodeWicImage({reinterpret_cast<const std::uint8_t*>(png_raw.data()), png_raw.size()}, false, leaf));
     DecodedImage page;
-    SFH_REQUIRE(ComposeLinearBurnMonsterPage(leaf, monster, false, page));
-    SFH_REQUIRE(page.valid() && page.width == 683 && page.height == 1024 && page.premultiplied);
+    if (fs::is_regular_file(game_root / L"common.obb") && fs::is_regular_file(game_root / L"s1.obb")) {
+        LoadObbMonsterCatalog(game_root.wstring(), bundle);
+        SFH_REQUIRE(bundle.monsters.size() >= 60);
+        DecodedImage monster;
+        SFH_REQUIRE(LoadMonsterImage(bundle.monsters.front(), game_root.wstring(), monster));
+        SFH_REQUIRE(monster.valid() && monster.display_width > 64 && monster.display_height > 64);
+        SFH_REQUIRE(ComposeLinearBurnMonsterPage(leaf, monster, false, page));
+        SFH_REQUIRE(page.valid() && page.width == 683 && page.height == 1024 && page.premultiplied);
+    }
 
     for (const bool is_left : {true, false}) {
         const auto& spell_page = bundle.spellbook_pages[is_left ? 0 : 1];

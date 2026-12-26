@@ -55,6 +55,11 @@ class SorceryPackageTests(unittest.TestCase):
             settings = b"settings" * 1024
             (native / "SorceryFontHook Settings.exe").write_bytes(settings)
             (native / "SorceryFontHook.pdb").write_bytes(b"symbols")
+            textures = root / "mods/textures/zh"
+            textures.mkdir(parents=True)
+            (textures / "flag.png").write_bytes(b"flag")
+            (textures / "label.ktx").write_bytes(b"label")
+            (textures / "preview.txt").write_bytes(b"ignored")
 
             documents = {f"common/document-{index}.json": b'{}' for index in range(83)}
             compiled = SimpleNamespace(
@@ -97,6 +102,9 @@ class SorceryPackageTests(unittest.TestCase):
 
             contents = {
                 "version.dll": b"proxy",
+                "SorceryFontHook/defaults/version.dll": b"proxy",
+                "SorceryFontHook/mods/textures/zh/flag.png": b"flag",
+                "SorceryFontHook/mods/textures/zh/label.ktx": b"label",
                 "SorceryFontHook Settings.exe": settings,
                 "SorceryFontHook/SorceryFontHook.dll": b"hook",
                 "SorceryFontHook/defaults/mods/SorceryFontHook.ini": b"[general]\n",
@@ -139,6 +147,8 @@ class SorceryPackageTests(unittest.TestCase):
             self.assertEqual(feed["progress"], status["progress"])
             with ZipFile(update["locale_update"]) as package:
                 self.assertEqual(package.read("localization/locale.sfhpak"), player_pak)
+                self.assertEqual(package.read("localization/textures/flag.png"), b"flag")
+                self.assertEqual(package.read("localization/textures/label.ktx"), b"label")
             for name, value in (("percent", 101), ("checked_percent", -0.1), ("reviewed_percent", 100.1)):
                 invalid = dict(status, progress={**status["progress"], name: value})
                 status_path.write_text(json.dumps(invalid), encoding="utf-8")

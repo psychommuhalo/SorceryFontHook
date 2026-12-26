@@ -1,5 +1,6 @@
 #define WIN32_LEAN_AND_MEAN
 #include "sfh/manager_settings.h"
+#include "sfh/locale.h"
 #include "launcher_manager_ui.h"
 #include "sfh/utf8.h"
 #include "sfh/win32_handle.h"
@@ -313,6 +314,9 @@ void populate_settings(std::string_view general_text, ManagerSettings& result) {
     }
 
     const auto lang_sec = section(general_text, "[language]");
+    const auto key = get(general_text, lang_sec, "toggle_key");
+    if (parse_toggle_key(key)) result.toggle_key = key;
+    result.toggle_enabled = get(general_text, lang_sec, "toggle_enabled") != "off";
     if (get(general_text, lang_sec, "profile") == "original") result.language = L"original";
     else result.language = L"zh-CN";
 
@@ -432,6 +436,12 @@ bool save_manager_settings(const std::wstring& game_root, const ManagerSettings&
     }
     if (!update_bindings(text, settings.vector_font_bindings, nullptr, error)) return false;
     set(text, "[language]", "profile", settings.language == L"zh-CN" ? "zh-CN" : "original");
+    if (!parse_toggle_key(settings.toggle_key)) return fail(error, L"toggle_key 格式无效。");
+    const auto language = section(text, "[language]");
+    const bool write_enabled = !settings.toggle_enabled || !entries(text, language, "toggle_enabled").empty();
+    if (settings.toggle_key != "Q" || !entries(text, language, "toggle_key").empty())
+        set(text, "[language]", "toggle_key", settings.toggle_key);
+    if (write_enabled) set(text, "[language]", "toggle_enabled", settings.toggle_enabled ? "on" : "off");
     if (settings.show_selector.has_value()) {
         set_bool_preserving(text, "[language]", "show_selector", *settings.show_selector);
     }
@@ -516,7 +526,9 @@ std::string format_manager_settings_snippet(const ManagerSettings& settings) {
     out += "profile="; out += lang; out += "\r\n";
     out += "show_selector="; out += sel;
     out += "\r\n";
-    out += "[update]\r\nshow_reviewed_progress=";
+    out += "toggle_key=" + settings.toggle_key + "\r\n";
+    out += settings.toggle_enabled ? "toggle_enabled=on\r\n" : "toggle_enabled=off\r\n";
+    out += "[update]\r\nmirror_url=" + WideToUtf8(settings.update_mirror_url) + "\r\nshow_reviewed_progress=";
     out += settings.show_reviewed_progress.value_or(false) ? "on\r\n" : "off\r\n";
     out += vector_font_section;
     for (size_t index = 0; index < vector_font_profiles.size(); ++index) {
@@ -557,6 +569,11 @@ bool parse_manager_settings_snippet(std::string_view snippet_utf8, ManagerSettin
         const std::string_view key = trim(line.substr(0, eq));
         const std::string_view val = trim(line.substr(eq + 1));
 
+        const bool language = equals_ascii_ci(key, "profile") || equals_ascii_ci(key, "show_selector") ||
+                              equals_ascii_ci(key, "toggle_key") || equals_ascii_ci(key, "toggle_enabled");
+        const bool update = equals_ascii_ci(key, "mirror_url") || equals_ascii_ci(key, "show_reviewed_progress");
+        if (language && !equals_ascii_ci(current_section, "[language]")) return fail(error, L"请检查 [language] 设置。");
+        if (update && !equals_ascii_ci(current_section, "[update]")) return fail(error, L"请检查 [update] 设置。");
         if (equals_ascii_ci(current_section, vector_font_section)) {
             const auto index = vector_font_profile_index(key);
             if (index == vector_font_profiles.size() || seen_vector_fonts[index] ||
@@ -565,6 +582,18 @@ bool parse_manager_settings_snippet(std::string_view snippet_utf8, ManagerSettin
             }
             seen_vector_fonts[index] = true;
             parsed.vector_font_bindings[index] = Utf8ToWide(val);
+        } else if (equals_ascii_ci(key, "mirror_url")) {
+            if (val.find_first_of("\r\0", 0, 2) != val.npos) return fail(error, L"镜像地址格式无效。");
+            parsed.update_mirror_url = Utf8ToWide(val);
+        } else if (equals_ascii_ci(key, "toggle_key")) {
+            if (!parse_toggle_key(val)) return fail(error, L"toggle_key 格式无效。");
+            parsed.toggle_key = val;
+        } else if (equals_ascii_ci(key, "toggle_enabled")) {
+            if (val != "on" && val != "off") return fail(error, L"toggle_enabled 仅支持 on 或 off。");
+            parsed.toggle_enabled = val == "on";
+        } else if (!language && !update && !equals_ascii_ci(current_section, "[general]") &&
+                   !(equals_ascii_ci(current_section, "[punctuation]") && equals_ascii_ci(key, "enabled"))) {
+            return fail(error, L"请检查配置行与设置。");
         } else if (equals_ascii_ci(key, "font_scale")) {
             float v{};
             const auto r = std::from_chars(val.data(), val.data() + val.size(), v);

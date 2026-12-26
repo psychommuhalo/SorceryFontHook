@@ -5,17 +5,19 @@ import json
 import os
 import shutil
 import tempfile
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from zipfile import ZipFile
 
-from compiler.packager.locale_pak import build_locale_pak
+from compiler.packager.locale_pak import build_locale_paks
+from compiler.packager.release_verify import archive_limit, volume_config
 
 
 UPDATE_ARCHIVE = "SorceryFontHook-LocaleUpdate.zip"
 LOCALE_FEED = "locale-update.json"
 _ARCHIVE_BASE = "https://github.com/psychommuhalo/SorceryFontHook/releases/download/locale-latest"
-_MAX_ARCHIVE_BYTES = 1_750_000
+_MAX_ARCHIVE_BYTES = 7 * 1024 * 1024 // 4
 
 
 def _read_paratranz_status(path: Path) -> dict:
@@ -56,13 +58,18 @@ def _read_paratranz_status(path: Path) -> dict:
     return status
 
 
-def localization_files(compiled) -> dict[str, bytes]:
-    return {"localization/locale.sfhpak": build_locale_pak({
+def localization_files(compiled, *, split_books=()) -> dict[str, bytes]:
+    paks = build_locale_paks({
         **compiled.members,
         "ui-strings.tsv": compiled.ui_strings_tsv,
         "ui-strings.json": compiled.ui_strings_json,
         "font-coverage.txt": compiled.font_coverage_txt,
-    })}
+    }, split_books=split_books)
+    for book in split_books:
+        name = f"locale-{book}.sfhpak"
+        if name not in paks:
+            raise ValueError(f"missing localization for {book}")
+    return {f"localization/{name}": data for name, data in paks.items()}
 
 
 def update_manifest(files, version=None, meta=None):
@@ -97,7 +104,14 @@ def package_locale_update(
     source_root = source_root or root / "localization/source"
     utf8_root = utf8_root or root / "utf8"
     meta = _read_paratranz_status(paratranz_status_json) if paratranz_status_json is not None else {}
+    config = volume_config(root)
     compiled = compile_locale(root, source_root, utf8_root)
+    qa = getattr(compiled, "qa_report", {"issues": []})
+    summary = Counter(item["kind"] for item in qa["issues"])
+    charset = root / "config/font-shared/7000+symbols.txt"
+    if charset.is_file():
+        uncovered = set(compiled.font_coverage_txt.decode().strip()) - set(charset.read_text(encoding="utf-8-sig"))
+        qa["outside_charset"] = "".join(sorted(ch for ch in uncovered if not ch.isspace()))
     files = localization_files(compiled)
     for path in (root / "mods/textures/zh").glob("*"):
         if path.is_file() and path.suffix in {".png", ".ktx"}:
@@ -120,8 +134,9 @@ def package_locale_update(
             if len(names) != len(files) or set(names) != files.keys():
                 raise ValueError(f"unexpected ZIP members in {archive.name}")
         size = archive.stat().st_size
-        if size > _MAX_ARCHIVE_BYTES:
-            raise ValueError(f"{archive.name} is {size} bytes, limit is {_MAX_ARCHIVE_BYTES}")
+        limit = archive_limit(_MAX_ARCHIVE_BYTES, config)
+        if size > limit:
+            raise ValueError(f"{archive.name} is {size} bytes, limit is {limit}")
         with archive.open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest().upper()
         feed = {
@@ -141,6 +156,7 @@ def package_locale_update(
             "notes": "ParaTranz 自动同步更新" if meta else "本地译文构建",
         }
         (staged / LOCALE_FEED).write_bytes((json.dumps(feed, ensure_ascii=False) + "\n").encode("utf-8"))
+        (staged / "qa-report.json").write_text(json.dumps(qa, ensure_ascii=False, indent=2), encoding="utf-8")
         if output.exists():
             output.rename(previous)
         try:
@@ -156,5 +172,6 @@ def package_locale_update(
         "output_dir": str(output),
         "locale_update": str(output / UPDATE_ARCHIVE),
         "feed": str(output / LOCALE_FEED),
-        "payload": {"status": "verified", "replacements": len(compiled.members), "format": "SFHPAK01"},
+        "qa_summary": dict(summary),
+        "payload": {"status": "verified", "replacements": sum("/" in key for key in compiled.members), "format": "SFHPAK01"},
     }

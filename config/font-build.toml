@@ -1,8 +1,8 @@
 schema_version = 1
 
 [font_build]
-# Both font builders use these profiles. The vector builder reads their primary
-# fonts and style flags, and calibrates against the originals in common.obb.
+# The vector builder calibrates these fonts against the originals in common.obb.
+# Each local profile directory can override its defaults in font-converter.ini.
 profile_root = "config/font-profiles"
 release_profiles = [
   "Baskerville",
@@ -16,6 +16,59 @@ release_profiles = [
   "ShangriLaNF",
 ]
 character_sources = [".generated/localization/characters.txt"]
-# The vector builder combines the release character list with the other profile
-# character sources and publishes fonts and font-profiles.json under vector/.
+# The vector builder publishes fonts and font-profiles.tsv under vector/.
 output_dir = ".generated/fonts"
+
+[font_build.profiles.Baskerville]
+source_font = "../../font-shared/京華老宋体GB.ttf"
+size = "auto"
+synthetic_bold = "none"
+synthetic_oblique = "none"
+
+[font_build.profiles.Baskerville-Bold]
+source_font = "../../font-shared/京華老宋体GB.ttf"
+size = "auto"
+synthetic_bold = "auto"
+synthetic_oblique = "none"
+
+[font_build.profiles.Baskerville-BoldItalic]
+source_font = "../../font-shared/京華老宋体GB.ttf"
+size = "auto"
+synthetic_bold = "auto"
+synthetic_oblique = "auto"
+
+[font_build.profiles.Baskerville-Italic]
+source_font = "CorpSrcWinSong-.4.ttf"
+size = "auto"
+synthetic_bold = "none"
+synthetic_oblique = "auto"
+
+[font_build.profiles.Helvetica]
+source_font = "FrexSansGB-Medium.ttf"
+size = "auto"
+synthetic_bold = "none"
+synthetic_oblique = "none"
+
+[font_build.profiles.Helvetica-Bold]
+source_font = "../../font-shared/FrexSansGB-Bold.ttf"
+size = "auto"
+synthetic_bold = "none"
+synthetic_oblique = "none"
+
+[font_build.profiles.Helvetica-Oblique]
+source_font = "../../font-shared/FrexSansGB-Bold.ttf"
+size = "auto"
+synthetic_bold = "none"
+synthetic_oblique = "auto"
+
+[font_build.profiles.Journal]
+source_font = "LikeJianJianTi-Regular-ntgt.ttf"
+size = "auto"
+synthetic_bold = "none"
+synthetic_oblique = "none"
+
+[font_build.profiles.ShangriLaNF]
+source_font = "XiaoLangTianQiong.ttf"
+size = "auto"
+synthetic_bold = "none"
+synthetic_oblique = "none"

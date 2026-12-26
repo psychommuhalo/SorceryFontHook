@@ -24,6 +24,8 @@ using installer::Sha256;
 constexpr std::size_t kFeedLimit = 256 * 1024;
 constexpr std::uint64_t kLocaleArchiveLimit = 64 * 1024 * 1024;
 constexpr int kNetworkTimeout = 15000;
+constexpr DWORD kCancelPollMs = 20;
+constexpr int kMaxAttempts = 3;
 
 #define SFH_WINHTTP_FUNCTIONS(X) \
     X(WinHttpCrackUrl) \
@@ -32,6 +34,7 @@ constexpr int kNetworkTimeout = 15000;
     X(WinHttpSetTimeouts) \
     X(WinHttpConnect) \
     X(WinHttpOpenRequest) \
+    X(WinHttpSetStatusCallback) \
     X(WinHttpSetOption) \
     X(WinHttpSendRequest) \
     X(WinHttpReceiveResponse) \
@@ -135,9 +138,94 @@ bool CheckCancelled(const std::atomic_bool* flag, std::wstring& error) {
     return !flag || !flag->load() || Fail(error, L"操作已取消");
 }
 
-bool WinHttpError(const std::atomic_bool* flag, std::wstring& error) {
-    const DWORD code = GetLastError();
-    return CheckCancelled(flag, error) && Fail(error, L"网络请求失败（WinHTTP " + std::to_wstring(code) + L"）");
+bool WinHttpError(DWORD code, const std::atomic_bool* flag, bool& retry, std::wstring& error) {
+    if (!CheckCancelled(flag, error)) return false;
+    std::wstring_view message = L"网络请求失败，请检查网络或镜像地址";
+    switch (code) {
+        case ERROR_WINHTTP_TIMEOUT:
+            message = L"网络请求超时，请检查网络或稍后再试";
+            retry = true;
+            break;
+        case ERROR_WINHTTP_NAME_NOT_RESOLVED:
+            message = L"无法解析更新服务器地址，请检查网络或镜像地址";
+            retry = true;
+            break;
+        case ERROR_WINHTTP_CANNOT_CONNECT:
+        case ERROR_WINHTTP_CONNECTION_ERROR:
+        case ERROR_WINHTTP_RESEND_REQUEST:
+            message = L"无法打开更新地址，请检查网络或稍后再试";
+            retry = true;
+            break;
+        case ERROR_WINHTTP_SECURE_FAILURE:
+            message = L"网络安全检查失败，请检查系统时间和网络设置";
+            break;
+    }
+    return Fail(error, std::wstring(message) + L"（WinHTTP " + std::to_wstring(code) + L"）");
+}
+
+struct AsyncRequest {
+    HINTERNET value{};
+    HANDLE completed{CreateEventW(nullptr, FALSE, FALSE, nullptr)};
+    HANDLE closed{CreateEventW(nullptr, FALSE, FALSE, nullptr)};
+    DWORD error{};
+    DWORD read_bytes{};
+    bool callback_installed{};
+
+    ~AsyncRequest() {
+        if (value && WinHttp().WinHttpCloseHandle(value) && callback_installed)
+            WaitForSingleObject(closed, INFINITE);
+        if (closed) CloseHandle(closed);
+        if (completed) CloseHandle(completed);
+    }
+
+    DWORD Await(BOOL started, const std::atomic_bool* cancel, ULONGLONG deadline) const {
+        if (!started) {
+            const auto code = GetLastError();
+            if (code != ERROR_IO_PENDING) return code;
+        }
+        for (;;) {
+            if (cancel && cancel->load()) return ERROR_WINHTTP_OPERATION_CANCELLED;
+            const auto now = GetTickCount64();
+            if (now >= deadline) return ERROR_WINHTTP_TIMEOUT;
+            const auto interval = (std::min)(deadline - now, static_cast<ULONGLONG>(cancel ? kCancelPollMs : INFINITE - 1));
+            const DWORD wait = WaitForSingleObject(completed, static_cast<DWORD>(interval));
+            if (wait == WAIT_OBJECT_0) return error;
+            if (wait != WAIT_TIMEOUT) return GetLastError();
+        }
+    }
+
+    static void CALLBACK Status(HINTERNET, DWORD_PTR context, DWORD status, void* info, DWORD length) {
+        auto& request = *reinterpret_cast<AsyncRequest*>(context);
+        // WinHTTP sends HANDLE_CLOSING after it has finished using the request context and read buffer.
+        if (status == WINHTTP_CALLBACK_STATUS_HANDLE_CLOSING) {
+            SetEvent(request.closed);
+            return;
+        }
+        request.error = status == WINHTTP_CALLBACK_STATUS_REQUEST_ERROR ?
+            static_cast<WINHTTP_ASYNC_RESULT*>(info)->dwError : ERROR_SUCCESS;
+        request.read_bytes = status == WINHTTP_CALLBACK_STATUS_READ_COMPLETE ? length : 0;
+        SetEvent(request.completed);
+    }
+};
+
+HINTERNET OpenSession(bool secure) {
+    const auto& api = WinHttp();
+    const auto open = [&](DWORD access) {
+        return api.WinHttpOpen(L"SorceryFontHook/1", access, WINHTTP_NO_PROXY_NAME,
+                               WINHTTP_NO_PROXY_BYPASS, WINHTTP_FLAG_ASYNC);
+    };
+    if (!secure) return open(WINHTTP_ACCESS_TYPE_NO_PROXY);
+    if (const auto session = open(WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY)) return session;
+    switch (GetLastError()) {
+        case ERROR_INVALID_PARAMETER:
+        case ERROR_NOT_SUPPORTED:
+        case ERROR_CALL_NOT_IMPLEMENTED:
+        case ERROR_INVALID_FUNCTION:
+        case ERROR_WINHTTP_INVALID_OPTION:
+            return open(WINHTTP_ACCESS_TYPE_DEFAULT_PROXY);
+        default:
+            return nullptr;
+    }
 }
 
 std::wstring RedirectLocation(HINTERNET request) {
@@ -154,43 +242,59 @@ std::wstring RedirectLocation(HINTERNET request) {
 }
 
 template<typename Sink>
-bool Receive(std::wstring_view url, std::uint64_t max_bytes, int timeout_ms, ULONGLONG deadline,
-             const std::atomic_bool* cancel_flag, Sink sink, std::wstring& error) {
+bool ReceiveOnce(std::wstring_view url, std::uint64_t max_bytes, int timeout_ms, ULONGLONG deadline,
+                 const std::atomic_bool* cancel_flag, const Sink& sink, bool& retry, std::wstring& error) {
     if (!CheckCancelled(cancel_flag, error)) return false;
     const auto& api = WinHttp();
     if (!api.available) return Fail(error, L"无法加载系统 WinHTTP");
     HttpUrl target;
     if (!ParseUrl(url, target)) return Fail(error, L"更新地址无效，须使用 HTTPS 或本地回环 HTTP");
     std::wstring current(url);
-    InternetHandle session{api.WinHttpOpen(L"SorceryFontHook/1", target.secure ? WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY :
-        WINHTTP_ACCESS_TYPE_NO_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0)};
-    if (!session.value) return WinHttpError(cancel_flag, error);
+    const auto ready = [&] {
+        return CheckCancelled(cancel_flag, error) &&
+            (GetTickCount64() < deadline || Fail(error, L"网络请求超时"));
+    };
+    const auto winhttp_error = [&](DWORD code) { return WinHttpError(code, cancel_flag, retry, error); };
+    std::array<char, 32 * 1024> buffer;
     for (int redirects = 0; redirects <= 5; ++redirects) {
-        auto ready = [&] {
-            return CheckCancelled(cancel_flag, error) &&
-                (GetTickCount64() < deadline || Fail(error, L"网络请求超时"));
-        };
         if (!ready()) return false;
         const auto now = GetTickCount64();
         if (now >= deadline) return Fail(error, L"网络请求超时");
         const int timeout = static_cast<int>((std::min)(static_cast<ULONGLONG>(timeout_ms), deadline - now));
+        InternetHandle session{OpenSession(target.secure)};
+        if (!session.value) return winhttp_error(GetLastError());
         if (!api.WinHttpSetTimeouts(session.value, timeout, timeout, timeout, timeout))
-            return WinHttpError(cancel_flag, error);
+            return winhttp_error(GetLastError());
         InternetHandle connection{api.WinHttpConnect(session.value, target.host.c_str(), target.port, 0)};
-        if (!connection.value) return WinHttpError(cancel_flag, error);
-        InternetHandle request{api.WinHttpOpenRequest(connection.value, L"GET", target.target.c_str(),
-            nullptr, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, target.secure ? WINHTTP_FLAG_SECURE : 0)};
-        if (!request.value) return WinHttpError(cancel_flag, error);
+        if (!connection.value) return winhttp_error(GetLastError());
+        AsyncRequest request;
+        if (!request.completed || !request.closed) return Fail(error, L"无法启动网络请求");
+        request.value = api.WinHttpOpenRequest(connection.value, L"GET", target.target.c_str(),
+            nullptr, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, target.secure ? WINHTTP_FLAG_SECURE : 0);
+        if (!request.value) return winhttp_error(GetLastError());
+        DWORD_PTR context = reinterpret_cast<DWORD_PTR>(&request);
         DWORD disabled = WINHTTP_DISABLE_REDIRECTS | WINHTTP_DISABLE_COOKIES | WINHTTP_DISABLE_AUTHENTICATION;
         if (!api.WinHttpSetOption(request.value, WINHTTP_OPTION_DISABLE_FEATURE, &disabled, sizeof(disabled)) ||
-            !api.WinHttpSendRequest(request.value, WINHTTP_NO_ADDITIONAL_HEADERS, 0,
-                                WINHTTP_NO_REQUEST_DATA, 0, 0, 0) ||
-            !api.WinHttpReceiveResponse(request.value, nullptr)) return WinHttpError(cancel_flag, error);
+            !api.WinHttpSetOption(request.value, WINHTTP_OPTION_CONTEXT_VALUE, &context, sizeof(context)))
+            return winhttp_error(GetLastError());
+        constexpr DWORD notifications = WINHTTP_CALLBACK_FLAG_SENDREQUEST_COMPLETE |
+            WINHTTP_CALLBACK_FLAG_HEADERS_AVAILABLE | WINHTTP_CALLBACK_FLAG_READ_COMPLETE |
+            WINHTTP_CALLBACK_FLAG_REQUEST_ERROR | WINHTTP_CALLBACK_STATUS_HANDLE_CLOSING;
+        if (api.WinHttpSetStatusCallback(request.value, AsyncRequest::Status, notifications, 0) == WINHTTP_INVALID_STATUS_CALLBACK)
+            return winhttp_error(GetLastError());
+        request.callback_installed = true;
+        if (!ready()) return false;
+        const DWORD sent = request.Await(api.WinHttpSendRequest(request.value, WINHTTP_NO_ADDITIONAL_HEADERS, 0,
+            WINHTTP_NO_REQUEST_DATA, 0, 0, context), cancel_flag, deadline);
+        if (sent != ERROR_SUCCESS) return winhttp_error(sent);
+        if (!ready()) return false;
+        const DWORD received = request.Await(api.WinHttpReceiveResponse(request.value, nullptr), cancel_flag, deadline);
+        if (received != ERROR_SUCCESS) return winhttp_error(received);
         if (!ready()) return false;
         DWORD status{}, bytes = sizeof(status);
         if (!api.WinHttpQueryHeaders(request.value, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
                                  WINHTTP_HEADER_NAME_BY_INDEX, &status, &bytes, WINHTTP_NO_HEADER_INDEX))
-            return WinHttpError(cancel_flag, error);
+            return winhttp_error(GetLastError());
         if (status == 301 || status == 302 || status == 303 || status == 307 || status == 308) {
             const auto location = RedirectLocation(request.value);
             HttpUrl next;
@@ -202,20 +306,59 @@ bool Receive(std::wstring_view url, std::uint64_t max_bytes, int timeout_ms, ULO
             target = std::move(next);
             continue;
         }
-        if (status != 200) return Fail(error, L"更新服务器返回 HTTP " + std::to_wstring(status));
-        std::array<char, 32 * 1024> buffer;
+        if (status != 200) {
+            retry = status == 408 || status == 429 || status == 500 || status == 502 || status == 503 || status == 504;
+            auto message = L"更新服务器返回 HTTP " + std::to_wstring(status);
+            if (retry) message += L"，请稍后再试";
+            else if (status == 404) message += L"，请检查更新地址";
+            else if (status == 401 || status == 403) message += L"，请检查镜像设置";
+            return Fail(error, std::move(message));
+        }
+        DWORD content_length{};
+        bytes = sizeof(content_length);
+        const bool has_length = api.WinHttpQueryHeaders(request.value,
+            WINHTTP_QUERY_CONTENT_LENGTH | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX,
+            &content_length, &bytes, WINHTTP_NO_HEADER_INDEX) != FALSE;
         std::uint64_t total{};
         while (ready()) {
-            DWORD count{};
-            if (!api.WinHttpReadData(request.value, buffer.data(), static_cast<DWORD>(buffer.size()), &count))
-                return WinHttpError(cancel_flag, error);
+            const DWORD read = request.Await(api.WinHttpReadData(request.value, buffer.data(),
+                static_cast<DWORD>(buffer.size()), nullptr), cancel_flag, deadline);
+            if (read != ERROR_SUCCESS) return winhttp_error(read);
             if (!ready()) return false;
-            if (!count) return true;
+            const DWORD count = request.read_bytes;
+            if (!count) {
+                if (has_length && total < content_length)
+                    return winhttp_error(ERROR_WINHTTP_CONNECTION_ERROR);
+                return true;
+            }
             if (count > max_bytes - total) return Fail(error, L"更新内容超出大小上限");
             total += count;
             if (!sink(std::string_view(buffer.data(), count), total)) return false;
         }
         return false;
+    }
+    return false;
+}
+
+template<typename Sink, typename Reset>
+bool Receive(std::wstring_view url, std::uint64_t max_bytes, int timeout_ms, ULONGLONG deadline,
+             const std::atomic_bool* cancel_flag, const Sink& sink, const Reset& reset, std::wstring& error) {
+    for (int attempt = 0; attempt < kMaxAttempts; ++attempt) {
+        bool retry = false;
+        const bool received = ReceiveOnce(url, max_bytes, timeout_ms, deadline, cancel_flag, sink, retry, error);
+        if (!CheckCancelled(cancel_flag, error)) return false;
+        if (received) {
+            error.clear();
+            return true;
+        }
+        if (!retry || attempt + 1 == kMaxAttempts) return false;
+        const ULONGLONG retry_at = GetTickCount64() + 250 * (attempt + 1);
+        if (retry_at >= deadline) return false;
+        for (auto now = GetTickCount64(); now < retry_at; now = GetTickCount64()) {
+            if (!CheckCancelled(cancel_flag, error)) return false;
+            Sleep(static_cast<DWORD>((std::min)(retry_at - now, static_cast<ULONGLONG>(kCancelPollMs))));
+        }
+        if (!CheckCancelled(cancel_flag, error) || !reset()) return false;
     }
     return false;
 }
@@ -310,7 +453,7 @@ bool HttpFetchText(std::wstring_view url, std::size_t max_bytes, int timeout_ms,
     std::string text;
     if (!Receive(url, max_bytes, timeout_ms, GetTickCount64() + static_cast<ULONGLONG>(timeout_ms),
         cancel_flag, [&](std::string_view chunk, std::uint64_t) { text.append(chunk); return true; },
-        out_error)) return false;
+        [&] { text.clear(); return true; }, out_error)) return false;
     out_text = std::move(text);
     return true;
 }
@@ -345,7 +488,14 @@ bool HttpDownloadVerifiedFile(std::wstring_view url, const fs::path& destination
             if (progress_cb && total < expected_size)
                 progress_cb(static_cast<double>(total) / static_cast<double>(expected_size));
             return true;
+        }, [&] {
+            LARGE_INTEGER start{};
+            if (!SetFilePointerEx(download.file, start, nullptr, FILE_BEGIN) || !SetEndOfFile(download.file))
+                return Fail(out_error, L"无法重置更新包临时文件");
+            if (progress_cb) progress_cb(0.0);
+            return true;
         }, out_error)) return false;
+    if (!CheckCancelled(cancel_flag, out_error)) return false;
     std::uint64_t actual_size{};
     LARGE_INTEGER length{};
     if (!GetFileSizeEx(download.file, &length) || static_cast<std::uint64_t>(length.QuadPart) != expected_size)

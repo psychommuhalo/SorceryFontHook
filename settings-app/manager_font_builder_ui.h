@@ -14,6 +14,8 @@
 #include <array>
 #include <cstddef>
 #include <filesystem>
+#include <optional>
+#include <span>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -74,6 +76,11 @@ struct VectorFontPreviewDrawFaces {
     Microsoft::WRL::ComPtr<IDWriteFontFace> simulated;
 };
 
+struct PreviewGlyphRunFace {
+    DWRITE_TEXT_RANGE range;
+    VectorFontPreviewDrawFaces faces;
+};
+
 struct VectorFontPreview {
     Microsoft::WRL::ComPtr<IDWriteFontCollection1> collection;
     std::wstring family;
@@ -82,6 +89,31 @@ struct VectorFontPreview {
     DWRITE_FONT_STRETCH stretch{DWRITE_FONT_STRETCH_NORMAL};
     VectorFontPreviewDrawFaces draw_faces;
 };
+
+struct BookTextPreviewCache {
+    struct Entry {
+        std::wstring binding;
+        VectorFontPreview face;
+        bool resolved{};
+    };
+
+    std::optional<VectorFontPreviewDefaults> defaults;
+    std::array<Entry, vector_font_profiles.size()> faces;
+
+    const VectorFontPreview& Face(IDWriteFactory5* factory, const std::filesystem::path& game_root,
+                                  std::size_t slot, const std::wstring& binding);
+};
+
+std::size_t BookPreviewEmphasisSlot(std::wstring_view style, bool chinese) noexcept;
+
+HRESULT DrawVectorFontPreviewLayout(ID2D1RenderTarget* target, IDWriteTextLayout* layout,
+                                   const D2D1_RECT_F& rect, ID2D1Brush* brush,
+                                   std::span<const PreviewGlyphRunFace> faces);
+
+struct SpellbookApp;
+void DrawBookPreviewLine(const SpellbookApp& app, ID2D1RenderTarget* target, std::wstring_view text,
+                         const D2D1_RECT_F& rect, float px, std::size_t slot, D2D1_COLOR_F color,
+                         bool wrap = false);
 
 // Pass the returned attributes to CreateTextFormat. On failure, preview is cleared.
 bool LoadVectorFontPreview(IDWriteFactory5* factory, const VectorFontPreviewSource& source,

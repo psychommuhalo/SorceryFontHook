@@ -1,7 +1,7 @@
 // sorcery-paratranz-review:module=49-owner
 // Pure ownership helpers for nested template writeback.  Real Sorcery 1&2
 // templates resolve ownership directly from compiled Ink AST topology
-// (28-topology.js); non-topology fixtures fall back to explicit metadata and
+// (28-topology-runtime.js); non-topology fixtures fall back to explicit metadata and
 // owner key prefixes.
 (function installOwner(root, factory) {
   'use strict';
@@ -15,11 +15,11 @@
   const text = value => value == null ? '' : String(value);
   const trim = value => text(value).trim();
   const core = root.SorceryParaTranz?.core || require('./15-core.js');
-  const { decodeHtmlEntities, sourcePointer: rowPointer } = core;
-  const localTopology = typeof require === 'function'
-    ? (() => { try { return require('./28-topology.js'); } catch (_) { return null; } })() : null;
+  const { decodeHtmlEntities, sourcePointer: rowPointer, sameLogicalFile } = core;
+  const localTopology = typeof module === 'object' && module.exports ? require('./28-topology-runtime.js') : null;
   const getTopology = () => root?.SorceryParaTranz?.topology || localTopology;
-  const { splitAlternatives, tokenList, TEMPLATE_SUFFIX_RE, compactOwnerContains, compactOwnerReference } =
+  const { splitAlternatives, tokenList, TEMPLATE_SUFFIX_RE, isTemplateRow: isSentenceTemplateRow,
+    compactOwnerContains, compactOwnerReference } =
     root.SorceryParaTranz?.sentences || require('./30-sentences.js');
 
   function rowField(row, names) {
@@ -90,9 +90,7 @@
   const slotToken = slot => trim(rowField(slot, ['token', 'slotToken', 'slot_token', 'name', 'id']));
   const templateBase = rowOrKey => (typeof rowOrKey === 'string' ? trim(rowOrKey) : fastKey(rowOrKey)).replace(TEMPLATE_SUFFIX_RE, '');
   function isTemplateRow(row) {
-    const key = fastKey(row);
-    const len = key.length;
-    return len >= 8 && key.charCodeAt(len - 1) === 95 && key.charCodeAt(len - 2) === 95 && TEMPLATE_SUFFIX_RE.test(key);
+    return isSentenceTemplateRow(typeof row?.key === 'string' && row.key ? row : { key: fastKey(row) });
   }
   const prefixOf = rowOrKey => { const base = templateBase(rowOrKey); return base ? `${base}.` : ''; };
   const keyUnder = (owner, row) => { const prefix = prefixOf(owner); return Boolean(prefix && fastKey(row).startsWith(prefix)); };
@@ -119,21 +117,6 @@
     if (!row || typeof row !== 'object') return '';
     if (typeof row.logicalRoute === 'string' && row.logicalRoute) return row.logicalRoute;
     return core.rowIdentity(row).route;
-  }
-
-  function sameLogicalFile(left, right) {
-    if (left === right) return true;
-    if (!left || !right) return false;
-    const aL = left.logicalRoute, bL = right.logicalRoute;
-    if (typeof aL === 'string' && aL && typeof bL === 'string' && bL) {
-      return aL === bL || cachedRouteKey(aL) === cachedRouteKey(bL);
-    }
-    const aRoute = fastRouteString(left);
-    const bRoute = fastRouteString(right);
-    if (aRoute && bRoute) return aRoute === bRoute || cachedRouteKey(aRoute) === cachedRouteKey(bRoute);
-    const aId = left.__fileId ?? left.fileId ?? left.file_id ?? left.file?.id;
-    const bId = right.__fileId ?? right.fileId ?? right.file_id ?? right.file?.id;
-    return aId == null || bId == null || String(aId) === String(bId);
   }
 
   const universeIndexCache = new WeakMap();
@@ -213,14 +196,6 @@
   }
 
   function sameRow(left, right, universe = null) {
-    if (!left || !right) return false;
-    if (left === right) return true;
-    if (fastKey(left) !== fastKey(right)) return false;
-    const a = core.rowIdentity(left), b = core.rowIdentity(right);
-    const leftPtr = fastRowPointer(left), rightPtr = fastRowPointer(right);
-    if (a.physical && b.physical && a.physical.toLowerCase() !== b.physical.toLowerCase()
-        && !(a.id && a.id === b.id) && !(leftPtr && leftPtr === rightPtr)) return false;
-    if (!Array.isArray(universe) && a.original && b.original && !a.id && !b.id && !leftPtr && !rightPtr) return false;
     return core.sameRow(left, right, { owner: true, universe, count: row => keyMultiplicity(universe, row) });
   }
 

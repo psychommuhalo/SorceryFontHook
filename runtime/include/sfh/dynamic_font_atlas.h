@@ -8,6 +8,7 @@
 
 namespace sfh {
 
+class Logger;
 struct ProxyState;
 
 class KerningScope {
@@ -81,10 +82,12 @@ public:
     static constexpr int raster_em = 48;
     static constexpr float distance_range = 8.0f;
     static std::unique_ptr<DynamicFontAtlas> create(const DynamicFontAtlasOptions& options,
-                                                   DynamicWesternFont western) noexcept;
+        DynamicWesternFont western, std::optional<float> pixel_uv = {}, Logger* logger = nullptr) noexcept;
     // Shares the original Western template. Pass physical pixels per layout unit.
     std::unique_ptr<DynamicFontAtlas> create_pixel_atlas(const MasterFont& western,
                                                         float physical_uv_scale) const noexcept;
+    std::unique_ptr<DynamicFontAtlas> create_variant_atlas(const MasterFont& western,
+        std::optional<float> pixel_uv, Logger* logger = nullptr) const noexcept;
     ~DynamicFontAtlas();
 
     const Header& header() const noexcept;
@@ -105,6 +108,7 @@ public:
     static void* current_context() noexcept;
     static bool has_current_context() noexcept;
     static int viewport_height() noexcept;
+    static float display_scale() noexcept;
     static uint32_t bound_texture_2d() noexcept;
     static void bind_texture_2d(uint32_t texture) noexcept;
     // A nonzero texture is owned by the caller. On failure, retry with the same
@@ -116,7 +120,7 @@ public:
 private:
     struct State;
     static std::unique_ptr<DynamicFontAtlas> create_atlas(const DynamicFontAtlasOptions& options,
-        DynamicWesternFont western, std::optional<float> pixel_uv) noexcept;
+        DynamicWesternFont western, std::optional<float> pixel_uv, Logger* logger) noexcept;
     explicit DynamicFontAtlas(std::unique_ptr<State> state) noexcept;
     std::unique_ptr<State> state_;
 };

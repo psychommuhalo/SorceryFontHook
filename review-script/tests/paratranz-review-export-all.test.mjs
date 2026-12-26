@@ -229,6 +229,9 @@ test('export uses the live sentence rebuild contract for reordered and partially
     { id: 509, key: 'partial.quietly', rowIndex: 8, original: 'quietly', translation: '悄悄地', stage: 2 },
     { id: 510, key: 'partial.boldly', rowIndex: 9, original: 'boldly', translation: '', stage: 0 },
   ];
+  for (const [owner, members] of [[rows[0], rows.slice(1, 5)], [rows[5], rows.slice(6)]]) {
+    owner.context += '\nTemplate members: ' + JSON.stringify(members.map(({ key, original }) => ({ key, original })));
+  }
 
   const current = sentenceRebuild.rebuildFile(rows);
   const result = await reviewExport.buildExport(
@@ -238,7 +241,7 @@ test('export uses the live sentence rebuild contract for reordered and partially
   );
 
   assert.equal(result.sentences, current.length);
-  assert.match(result.artifacts[0].text, /你腹中的疼痛 啃噬着你 肚子 空荡荡的。/);
+  assert.match(result.artifacts[0].text, /你腹中的疼痛啃噬着你肚子空荡荡的。/);
   assert.match(result.artifacts[0].text, /先\{转身\|wait\}，然后\{悄悄地\|boldly\}。/);
   assert.ok(
     result.artifacts[0].text.indexOf('你腹中的疼痛') < result.artifacts[0].text.indexOf('先{转身|wait}'),

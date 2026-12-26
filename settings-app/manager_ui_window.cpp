@@ -15,6 +15,11 @@
 
 namespace sfh::launcher {
 
+namespace {
+constexpr float kDownloadProgressEnd = 0.75f;
+constexpr float kPackReadProgressEnd = 0.6f;
+}
+
 bool PickImportFileDialog(HWND owner, std::wstring& selected_path) {
     ComPtr<IFileOpenDialog> dlg;
     if (FAILED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dlg)))) {
@@ -39,7 +44,12 @@ bool PickImportFileDialog(HWND owner, std::wstring& selected_path) {
 }
 
 AppMode SpellbookApp::ReadInstallMode() const {
-    return IsOverlayEnabled(game_root) ? AppMode::installed : AppMode::uninstalled;
+    if (IsOverlayEnabled(game_root)) return AppMode::installed;
+    const auto hook = fs::path(game_root) / L"SorceryFontHook";
+    if (GetFileAttributesW((hook / L"version.dll.disabled").c_str()) == INVALID_FILE_ATTRIBUTES &&
+        GetFileAttributesW((hook / L"defaults/version.dll").c_str()) != INVALID_FILE_ATTRIBUTES)
+        return AppMode::repair;
+    return AppMode::uninstalled;
 }
 
 void SpellbookApp::ApplyInstallMode(AppMode inspected) {
@@ -54,7 +64,7 @@ void SpellbookApp::ApplyInstallMode(AppMode inspected) {
 }
 
 void SpellbookApp::StartOverlayChange(bool enable) {
-    if (IsBusy() || op_worker.joinable()) return;
+    if (IsBusy()) return;
     if (GameMayBeRunning()) {
         ShowToast(L"请先退出正在运行的游戏");
         return;
@@ -73,24 +83,43 @@ void SpellbookApp::StartOverlayChange(bool enable) {
     MarkPagesDirty();
     RequestRepaint();
 
-    op_worker = std::thread([this, enable, window = hwnd] {
+    tasks.Submit(hwnd, [this, enable] {
         std::wstring err;
-        pending_op_ok = enable ? EnableOverlay(game_root, err) : DisableOverlay(game_root, err);
-        pending_op_error = std::move(err);
-        if (!shutting_down.load()) PostMessageW(window, kMsgOpDone, 0, 0);
+        const bool ok = enable ? EnableOverlay(game_root, err) : DisableOverlay(game_root, err);
+        return [this, ok, err = std::move(err)]() mutable {
+            exit_code = ok ? 0 : 7;
+            if (ok) {
+                ApplyInstallMode(ReadInstallMode());
+                LoadSettingsFromDisk();
+                ShowToast(mode == AppMode::installed ? L"已启用汉化" : L"已停用汉化");
+            } else {
+                mode = AppMode::error;
+                error_title = L"切换汉化失败";
+                error_detail = std::move(err);
+            }
+            MarkPagesDirty();
+            RequestRepaint();
+        };
     });
 }
 
-void SpellbookApp::StartPackImport(const std::wstring& source_path) {
-    if (IsBusy() || import_worker.joinable() || source_path.empty()) return;
+bool SpellbookApp::StartPackImport(const std::wstring& source_path) {
+    if (IsBusy() || source_path.empty()) return false;
+    if (GameMayBeRunning()) {
+        ShowToast(L"请先退出正在运行的游戏");
+        return false;
+    }
     HideAllEdits();
     locale_offer.reset();
     pre_busy_mode = mode;
     mode = AppMode::busy;
     spread = 0;
     curl.active = false;
-    busy_stage_text = L"正在导入汉化包…";
-    busy_progress = locale_update_version.empty() ? 0.35f : 0.75f;
+    uninstall_confirm = false;
+    busy_stage_text = L"正在读取汉化包…";
+    import_progress.store({});
+    import_progress_base = locale_update_zip.empty() ? 0.0f : kDownloadProgressEnd;
+    busy_progress = import_progress_base;
     error_title.clear();
     error_detail.clear();
     MarkPagesDirty();
@@ -98,19 +127,40 @@ void SpellbookApp::StartPackImport(const std::wstring& source_path) {
 
     const fs::path root(game_root);
     const fs::path src(source_path);
-    import_worker = std::thread([this, root, src] {
-        auto res = ImportLocalizationPack(root, src);
-        {
-            std::lock_guard<std::mutex> lock(worker_mu);
-            pending_import_result = std::move(res);
-        }
-        if (!shutting_down.load() && hwnd) PostMessageW(hwnd, kMsgImportDone, 0, 0);
+    import_pending = true;
+    tasks.Submit(hwnd, [this, root, src] {
+        auto res = ImportLocalizationPack(root, src, {}, [this](PackImportStage stage, double fraction) noexcept {
+            import_progress.store({stage, static_cast<float>(fraction)});
+        });
+        return [this, res = std::move(res)]() mutable { FinishPackImport(std::move(res)); };
     });
+    return true;
 }
 
-void SpellbookApp::StopLocaleWorker() {
-    cancel_locale_update.store(true);
-    if (locale_worker.joinable()) locale_worker.join();
+bool SpellbookApp::CanCancelLocaleDownload() const noexcept {
+    return IsBusy() && locale_pending && !locale_update_zip.empty() && !cancel_locale_update.load();
+}
+
+void SpellbookApp::FinishPackImport(PackImportResult res) {
+    import_pending = false;
+    RemoveLocaleUpdateZip();
+    if (!res.ok) {
+        locale_update_version.clear();
+        mode = AppMode::error;
+        error_title = L"导入失败";
+        error_detail = res.error;
+        RequestRepaint();
+        return;
+    }
+    mode = pre_busy_mode;
+    const auto version = std::exchange(locale_update_version, {});
+    ShowToast(version.empty() ? std::format(L"已导入 {} 个译文文件", res.files_imported)
+                                   : std::format(L"已更新译文（{}）", version));
+    refresh_glyph_after_scan = false;
+    if (glyph_pending) scan_pack_after_glyph_check = true;
+    else StartGlyphCheck(true);
+    MarkPagesDirty();
+    RequestRepaint();
 }
 
 void SpellbookApp::RemoveLocaleUpdateZip() {
@@ -121,7 +171,7 @@ void SpellbookApp::RemoveLocaleUpdateZip() {
 }
 
 void SpellbookApp::StartLocaleUpdate() {
-    if (IsBusy() || locale_worker.joinable()) return;
+    if (IsBusy()) return;
     const bool downloading = locale_offer.has_value();
     if (downloading && GameMayBeRunning()) {
         ShowToast(L"请先退出正在运行的游戏");
@@ -129,7 +179,7 @@ void SpellbookApp::StartLocaleUpdate() {
     }
 
     const fs::path root(game_root);
-    const auto mirror_url = draft.update_mirror_url;
+    const auto mirror_url = saved_settings.update_mirror_url;
     if (downloading) {
         locale_update_zip = root / (L".sfh-locale-" + std::to_wstring(GetCurrentProcessId()) + L"-" +
                                    std::to_wstring(GetTickCount64()) + L".zip");
@@ -138,20 +188,21 @@ void SpellbookApp::StartLocaleUpdate() {
     pre_busy_mode = mode;
     mode = AppMode::busy;
     uninstall_confirm = false;
-    busy_stage_text = downloading ? L"正在下载并校验译文…" : L"正在检查译文更新…";
+    busy_stage_text = downloading ? L"正在下载译文…" : L"正在检查译文更新…";
     busy_progress = 0.0f;
     cancel_locale_update.store(false);
     locale_download_progress.store(0.0f);
     RequestRepaint();
 
     auto offer = std::exchange(locale_offer, std::nullopt);
-    locale_worker = std::thread([this, root, mirror_url, offer = std::move(offer), zip = locale_update_zip]() mutable {
+    locale_pending = true;
+    tasks.Submit(hwnd, [this, root, mirror_url, offer = std::move(offer), zip = locale_update_zip]() mutable {
         LocaleUpdateInfo result;
         try {
             if (offer) {
                 result = std::move(*offer);
                 const auto progress = [this](double fraction) {
-                    locale_download_progress.store(0.75f * static_cast<float>(fraction));
+                    locale_download_progress.store(kDownloadProgressEnd * static_cast<float>(fraction));
                 };
                 if (!DownloadLocaleUpdate(result, zip, progress, &cancel_locale_update, result.error)) {
                     result.status = LocaleUpdateStatus::error;
@@ -163,9 +214,42 @@ void SpellbookApp::StartLocaleUpdate() {
             result.status = LocaleUpdateStatus::error;
             result.error = Utf8ToWide(ex.what());
         }
-        pending_locale_update = std::move(result);
-        if (!shutting_down.load()) PostMessageW(hwnd, kMsgLocaleUpdateDone, 0, 0);
+        return [this, result = std::move(result)]() mutable { FinishLocaleUpdate(std::move(result)); };
     });
+}
+
+void SpellbookApp::FinishLocaleUpdate(LocaleUpdateInfo result) {
+    locale_pending = false;
+    const bool downloaded = !locale_update_zip.empty();
+    const bool cancelled = cancel_locale_update.exchange(false);
+    mode = pre_busy_mode;
+    if (downloaded && cancelled) {
+        RemoveLocaleUpdateZip();
+        result.status = LocaleUpdateStatus::available;
+        result.error.clear();
+        locale_offer = std::move(result);
+        ShowToast(L"已取消下载");
+    } else if (result.status == LocaleUpdateStatus::error) {
+        RemoveLocaleUpdateZip();
+        const auto* title = downloaded ? L"下载译文失败" : L"检查译文更新失败";
+        ShowToast(result.error.empty() ? std::wstring(title) : std::format(L"{}：{}", title, result.error), 5000);
+    } else if (downloaded) {
+        locale_update_version = result.version;
+        if (!StartPackImport(locale_update_zip.wstring())) {
+            locale_update_version.clear();
+            RemoveLocaleUpdateZip();
+            locale_offer = std::move(result);
+        }
+    } else if (result.status == LocaleUpdateStatus::up_to_date) {
+        const auto summary = FormatLocaleProgress(result, draft.show_reviewed_progress.value_or(false));
+        if (summary.empty())
+            ShowToast(std::format(L"当前译文已是最新（{}）", result.version));
+        else
+            ShowToast(std::format(L"当前译文已是最新 · {}", summary), 4000);
+    } else {
+        locale_offer = std::move(result);
+    }
+    RequestRepaint();
 }
 
 void SpellbookApp::EnsureEditControlsCreated() {
@@ -230,7 +314,7 @@ void SpellbookApp::PullGlyphEditBox(bool trigger_scan) {
     glyph_input_text = std::move(txt);
     dirty_p1_right = true;
     if (trigger_scan && std::exchange(glyph_edit_changed, false)) {
-        if (glyph_worker.joinable()) refresh_glyph_after_scan = true;
+        if (glyph_pending) refresh_glyph_after_scan = true;
         else StartGlyphCheck(false);
     }
 }
@@ -246,11 +330,10 @@ void SpellbookApp::PullIniEditBox(bool sync_controls) {
     if (sync_controls) {
         ManagerSettings candidate = draft;
         std::wstring err;
-        if (parse_manager_settings_snippet(WideToUtf8(ini_text), candidate, err)) {
-            draft = candidate;
-            dirty_p0_right = true;
-            dirty_p1_left = true;
-        }
+        ini_parse_failed = !parse_manager_settings_snippet(WideToUtf8(ini_text), candidate, err);
+        if (!ini_parse_failed) draft = std::move(candidate);
+        dirty_p0_right = true;
+        dirty_p1_left = true;
     }
     dirty_p1_right = true;
 }
@@ -337,6 +420,69 @@ LRESULT CALLBACK SpellbookApp::EditSubclassProc(HWND ed, UINT msg, WPARAM wp, LP
     return result;
 }
 
+namespace {
+LONG BookHeight(LONG width) noexcept {
+    return std::lround(width * kBookH / kBookW);
+}
+
+SIZE FramePadding(HWND hwnd) noexcept {
+    RECT outer{}, client{};
+    GetWindowRect(hwnd, &outer);
+    GetClientRect(hwnd, &client);
+    return {outer.right - outer.left - client.right, outer.bottom - outer.top - client.bottom};
+}
+
+SIZE MinimumBook(UINT dpi) noexcept {
+    const LONG width = std::lround(720.0 * dpi / 96.0);
+    return {width, BookHeight(width)};
+}
+
+void WaitForCompositor(HWND hwnd, double start) noexcept {
+    const auto painted = MonotonicNowMs();
+    if (painted - start >= 2.0) return;
+    if (SUCCEEDED(DwmFlush()) && MonotonicNowMs() - painted >= 2.0) return;
+    MONITORINFOEXW info{};
+    info.cbSize = sizeof(info);
+    DEVMODEW display{};
+    display.dmSize = sizeof(display);
+    if (GetMonitorInfoW(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), &info))
+        EnumDisplaySettingsW(info.szDevice, ENUM_CURRENT_SETTINGS, &display);
+    const auto hz = display.dmDisplayFrequency > 1 ? display.dmDisplayFrequency : 60;
+    const auto remaining = 1000.0 / hz - (MonotonicNowMs() - start);
+    if (remaining > 0) MsgWaitForMultipleObjectsEx(0, nullptr, static_cast<DWORD>(std::ceil(remaining)),
+                                                  QS_ALLINPUT, MWMO_INPUTAVAILABLE);
+}
+}
+
+void ConstrainBookWindowRect(RECT& rect, WPARAM edge, const RECT& work, SIZE pad, SIZE minimum) noexcept {
+    const bool left = edge == WMSZ_LEFT || edge == WMSZ_TOPLEFT || edge == WMSZ_BOTTOMLEFT;
+    const bool top = edge == WMSZ_TOP || edge == WMSZ_TOPLEFT || edge == WMSZ_TOPRIGHT;
+    const LONG width = rect.right - rect.left - pad.cx;
+    const LONG height = rect.bottom - rect.top - pad.cy;
+    const LONG availableWidth = left ? rect.right - work.left : work.right - rect.left;
+    const LONG availableHeight = top ? rect.bottom - work.top : work.bottom - rect.top;
+    const LONG maxWidth = std::max(1L, std::min(availableWidth - pad.cx,
+        std::lround((availableHeight - pad.cy) * kBookW / kBookH)));
+    const LONG minWidth = std::min(maxWidth, std::max(minimum.cx, std::lround(minimum.cy * kBookW / kBookH)));
+    const LONG byHeight = std::lround(height * kBookW / kBookH);
+    const bool vertical = edge == WMSZ_TOP || edge == WMSZ_BOTTOM;
+    const bool horizontal = edge == WMSZ_LEFT || edge == WMSZ_RIGHT;
+    const double diagSq = static_cast<double>(kBookW) * kBookW + static_cast<double>(kBookH) * kBookH;
+    const LONG projected = std::lround(
+        (static_cast<double>(width) * kBookW + static_cast<double>(height) * kBookH) * kBookW / diagSq);
+    const LONG wanted = vertical ? byHeight : horizontal ? width : projected;
+    const LONG w = std::clamp(wanted, minWidth, maxWidth);
+    const LONG h = BookHeight(w);
+    if (left) rect.left = rect.right - w - pad.cx;
+    else rect.right = rect.left + w + pad.cx;
+    if (top) rect.top = rect.bottom - h - pad.cy;
+    else rect.bottom = rect.top + h + pad.cy;
+}
+
+bool SpellbookApp::NeedsContinuousRender() const noexcept {
+    return curl.NeedsContinuousAnimation() || font_picker_transition_until_ms != 0;
+}
+
 LRESULT CALLBACK SpellbookApp::WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     auto* app = reinterpret_cast<SpellbookApp*>(GetWindowLongPtrW(hwnd, GWLP_USERDATA));
     if (msg == WM_NCCREATE) {
@@ -363,8 +509,8 @@ LRESULT CALLBACK SpellbookApp::WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
         return 0;
     }
     case WM_DESTROY:
-        app->shutting_down.store(true);
-        app->StopLocaleWorker();
+        app->cancel_locale_update.store(true);
+        app->tasks.Stop();
         KillTimer(hwnd, kTimerTick);
         if (app->drop_target) {
             RevokeDragDrop(hwnd);
@@ -374,13 +520,59 @@ LRESULT CALLBACK SpellbookApp::WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
         PostQuitMessage(app->exit_code);
         return 0;
     case WM_CLOSE:
-        if (app->CanClose()) DestroyWindow(hwnd);
+        if (app->CanClose() && app->ConfirmFontPageExit()) DestroyWindow(hwnd);
         return 0;
     case WM_ERASEBKGND:
         return 1;
+    case WM_ENTERSIZEMOVE:
+        app->live_resizing = true;
+        app->resized_during_modal = false;
+        app->CancelToggleKeyCapture();
+        app->HideAllEdits();
+        if (app->edit_font_search && IsWindowVisible(app->edit_font_search)) {
+            ShowWindow(app->edit_font_search, SW_HIDE);
+        }
+        return 0;
+    case WM_EXITSIZEMOVE:
+        app->live_resizing = false;
+        if (app->resized_during_modal) {
+            app->resized_during_modal = false;
+            app->ReleaseFrameTargets();
+            app->ShowFontSearch(false);
+            if (!app->NeedsContinuousRender()) {
+                app->PaintFrame();
+                ValidateRect(hwnd, nullptr);
+            } else {
+                app->RequestRepaint();
+            }
+        } else if (app->FontPickerOpen() && app->font_faces.empty()) {
+            app->ShowFontSearch(false);
+        }
+        return 0;
+    case WM_GETMINMAXINFO:
+    case WM_SIZING: {
+        MONITORINFO info{sizeof(info)};
+        if (!GetMonitorInfoW(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), &info)) break;
+        const auto pad = FramePadding(hwnd);
+        const auto minimum = MinimumBook(QueryMonitorDpi(hwnd));
+        if (msg == WM_SIZING) {
+            auto& rect = *reinterpret_cast<RECT*>(lp);
+            ConstrainBookWindowRect(rect, wp, info.rcWork, pad, minimum);
+            return TRUE;
+        }
+        auto& limits = *reinterpret_cast<MINMAXINFO*>(lp);
+        RECT minRect{info.rcWork.left, info.rcWork.top, info.rcWork.left, info.rcWork.top}, maxRect = info.rcWork;
+        ConstrainBookWindowRect(minRect, WMSZ_RIGHT, info.rcWork, pad, minimum);
+        ConstrainBookWindowRect(maxRect, WMSZ_RIGHT, info.rcWork, pad, minimum);
+        limits.ptMinTrackSize = {minRect.right - minRect.left, minRect.bottom - minRect.top};
+        limits.ptMaxTrackSize = {maxRect.right - maxRect.left, maxRect.bottom - maxRect.top};
+        return 0;
+    }
     case WM_DPICHANGED: {
-        const auto& r = *reinterpret_cast<const RECT*>(lp);
-        const int width = std::min<int>(r.right - r.left, std::lround((r.bottom - r.top) * kBookW / kBookH));
+        auto r = *reinterpret_cast<const RECT*>(lp);
+        MONITORINFO monitor{sizeof(monitor)};
+        if (GetMonitorInfoW(MonitorFromRect(&r, MONITOR_DEFAULTTONEAREST), &monitor))
+            ConstrainBookWindowRect(r, WMSZ_RIGHT, monitor.rcWork, FramePadding(hwnd), MinimumBook(LOWORD(wp)));
         app->RefreshTextRenderingParams();
         for (auto* surface : {&app->glyph_surface, &app->ini_surface, &app->font_search_surface}) {
             surface->font_height = 0;
@@ -388,7 +580,7 @@ LRESULT CALLBACK SpellbookApp::WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
             if (surface->paper) DeleteObject(surface->paper);
             surface->paper = nullptr;
         }
-        SetWindowPos(hwnd, nullptr, r.left, r.top, width, std::lround(width * kBookH / kBookW),
+        SetWindowPos(hwnd, nullptr, r.left, r.top, r.right - r.left, r.bottom - r.top,
                      SWP_NOZORDER | SWP_NOACTIVATE);
         app->ShowFontSearch(false);
         app->MarkPagesDirty();
@@ -397,21 +589,37 @@ LRESULT CALLBACK SpellbookApp::WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
     }
     case WM_SIZE:
         if (app->rt && wp != SIZE_MINIMIZED) {
-            const auto size = ClientRaster(hwnd).pixels;
+            const auto size = ClientRaster(hwnd).client;
             const auto old = app->rt->GetPixelSize();
             if (old.width != size.width || old.height != size.height) {
-                if (SUCCEEDED(app->rt->Resize(size))) app->ReleaseFrameTargets();
-                else app->ReleaseDeviceResources();
+                if (SUCCEEDED(app->rt->Resize(size))) {
+                    if (app->live_resizing && app->frame_rt) {
+                        app->resized_during_modal = true;
+                    } else {
+                        app->ReleaseFrameTargets();
+                    }
+                } else {
+                    app->ReleaseDeviceResources();
+                }
+                app->dirty_p1_right = true;
+                if (!app->live_resizing) app->ShowFontSearch(false);
+                if (!app->NeedsContinuousRender()) {
+                    app->PaintFrame();
+                    ValidateRect(hwnd, nullptr);
+                } else {
+                    app->RequestRepaint();
+                }
+                return 0;
             }
         }
         app->dirty_p1_right = true;
-        if (wp != SIZE_MINIMIZED) app->ShowFontSearch(false);
+        if (wp != SIZE_MINIMIZED && !app->live_resizing) app->ShowFontSearch(false);
         app->RequestRepaint();
         return 0;
     case WM_PAINT: {
         PAINTSTRUCT ps{};
         BeginPaint(hwnd, &ps);
-        if (!app->curl.NeedsContinuousAnimation()) app->PaintFrame();
+        if (!app->NeedsContinuousRender()) app->PaintFrame();
         EndPaint(hwnd, &ps);
         return 0;
     }
@@ -423,21 +631,36 @@ LRESULT CALLBACK SpellbookApp::WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
         if (wp == kTimerTick) {
             const std::uint64_t now = GetTickCount64();
             bool need_paint = app->paint_retry && !IsIconic(hwnd);
-            if (app->font_picker_transition_until_ms) {
-                if (now >= app->font_picker_transition_until_ms) app->font_picker_transition_until_ms = 0;
-                app->dirty_p3_right = true;
-                need_paint = true;
-            }
             if (app->mode == AppMode::busy) {
-                if (app->locale_worker.joinable()) {
+                if (app->locale_pending) {
                     app->busy_progress = app->locale_download_progress.load();
-                } else if (app->locale_update_version.empty()) {
+                } else if (app->import_pending) {
+                    const auto progress = app->import_progress.load();
+                    const auto fraction = std::clamp(progress.fraction, 0.0f, 1.0f);
+                    float import_fraction = kPackReadProgressEnd * fraction;
+                    switch (progress.stage) {
+                    case PackImportStage::read:
+                        app->busy_stage_text = L"正在读取汉化包…";
+                        break;
+                    case PackImportStage::extract:
+                        app->busy_stage_text = L"正在解压汉化包…";
+                        break;
+                    case PackImportStage::write:
+                        app->busy_stage_text = L"正在写入译文…";
+                        import_fraction = kPackReadProgressEnd + (1.0f - kPackReadProgressEnd) * fraction;
+                        break;
+                    }
+                    app->busy_progress = app->import_progress_base + (1.0f - app->import_progress_base) * import_fraction;
+                    // The progress strip rounds to the nearest percent.
+                    if (import_fraction < 1.0f) app->busy_progress = std::min(app->busy_progress, 0.99f);
+                } else {
                     app->busy_progress = std::min(0.92f, app->busy_progress + 0.0025f);
                 }
                 need_paint = true;
             }
             if (!app->toast_text.empty() && now >= app->toast_until_ms) {
                 app->toast_text.clear();
+                app->toast_layout.Reset();
                 need_paint = true;
             }
             if (need_paint) app->RequestRepaint();
@@ -451,6 +674,7 @@ LRESULT CALLBACK SpellbookApp::WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
     }
     case WM_MOUSELEAVE:
         app->font_hover_row = -1;
+        app->font_hover_slot = -1;
         if (app->curl.hover_peel && !app->curl.dragging && !app->curl.animating) {
             app->curl.hover_peel = false;
             app->curl.target_ax = kLeafX1;
@@ -506,7 +730,14 @@ LRESULT CALLBACK SpellbookApp::WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
     case WM_MOUSEWHEEL:
         app->HandleMouseWheel(GET_WHEEL_DELTA_WPARAM(wp));
         return 0;
+    case WM_KILLFOCUS:
+        app->CancelToggleKeyCapture();
+        return 0;
+    case WM_SYSKEYDOWN:
+        if (app->capturing_toggle_key && app->HandleToggleKeyCapture(wp)) return 0;
+        break;
     case WM_KEYDOWN:
+        if (app->capturing_toggle_key && app->HandleToggleKeyCapture(wp)) return 0;
         if (app->FontPickerOpen()) {
             if (app->HandleFontPickerKey(wp, false)) return 0;
             break;
@@ -569,98 +800,9 @@ LRESULT CALLBACK SpellbookApp::WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
         }
         return 0;
     }
-    case kMsgAssetsReady: {
-        app->ApplyPageAssets(static_cast<AssetPage>(wp));
+    case UiTaskQueue::message:
+        app->tasks.Dispatch();
         return 0;
-    }
-    case kMsgMonsterReady:
-        if (wp < app->monster_prefetch.size()) app->CompleteMonsterPrefetch(static_cast<int>(wp));
-        return 0;
-    case kMsgOpDone: {
-        if (app->op_worker.joinable()) app->op_worker.join();
-        app->exit_code = app->pending_op_ok ? 0 : 7;
-        if (app->pending_op_ok) {
-            app->ApplyInstallMode(app->ReadInstallMode());
-            app->LoadSettingsFromDisk();
-            app->ShowToast(app->mode == AppMode::installed ? L"已启用汉化" : L"已停用汉化");
-        } else {
-            app->mode = AppMode::error;
-            app->error_title = L"切换汉化失败";
-            app->error_detail = std::move(app->pending_op_error);
-        }
-        app->MarkPagesDirty();
-        app->RequestRepaint();
-        return 0;
-    }
-    case kMsgGlyphDone: {
-        if (app->glyph_worker.joinable()) app->glyph_worker.join();
-        {
-            std::lock_guard<std::mutex> lock(app->worker_mu);
-            app->glyph_full_report = std::move(app->pending_glyph_report);
-        }
-        app->glyph_summary = FormatConciseGlyphSummary(app->glyph_full_report);
-        if (std::exchange(app->refresh_glyph_after_scan, false)) app->glyph_check_due = true;
-        app->dirty_p1_right = true;
-        app->RequestRepaint();
-        return 0;
-    }
-    case kMsgImportDone: {
-        if (app->import_worker.joinable()) app->import_worker.join();
-        app->RemoveLocaleUpdateZip();
-        PackImportResult res;
-        {
-            std::lock_guard<std::mutex> lock(app->worker_mu);
-            res = std::move(app->pending_import_result);
-        }
-        if (!res.ok) {
-            app->locale_update_version.clear();
-            app->mode = AppMode::error;
-            app->error_title = L"导入失败";
-            app->error_detail = res.error;
-            app->RequestRepaint();
-            return 0;
-        }
-        app->mode = app->pre_busy_mode;
-        const auto version = std::exchange(app->locale_update_version, {});
-        app->ShowToast(version.empty() ? std::format(L"已导入 {} 个译文文件", res.files_imported)
-                                       : std::format(L"已更新译文（{}）", version));
-        app->MarkPagesDirty();
-        app->RequestRepaint();
-        return 0;
-    }
-    case kMsgLocaleUpdateDone: {
-        if (app->locale_worker.joinable()) app->locale_worker.join();
-        auto result = std::move(app->pending_locale_update);
-        const bool downloaded = !app->locale_update_zip.empty();
-        app->mode = app->pre_busy_mode;
-        if (result.status == LocaleUpdateStatus::error) {
-            app->RemoveLocaleUpdateZip();
-            const auto* title = downloaded ? L"下载译文失败" : L"检查译文更新失败";
-            app->ShowToast(std::format(L"{}：{}", title, result.error), 5000);
-        } else if (downloaded) {
-            if (GameMayBeRunning()) {
-                app->RemoveLocaleUpdateZip();
-                app->locale_offer = std::move(result);
-                app->ShowToast(L"请先退出正在运行的游戏");
-            } else {
-                app->locale_update_version = std::move(result.version);
-                app->StartPackImport(app->locale_update_zip.wstring());
-            }
-        } else if (result.status == LocaleUpdateStatus::up_to_date) {
-            const auto summary = FormatLocaleProgress(result, app->draft.show_reviewed_progress.value_or(false));
-            if (summary.empty())
-                app->ShowToast(std::format(L"当前译文已是最新（{}）", result.version));
-            else {
-                app->ShowToast(std::format(L"最新 · {}", summary), 4000);
-                if (result.checked_percent && result.reviewed_percent && app->draft.show_reviewed_progress.value_or(false))
-                    app->toast_format = app->MakeFormat(false, 19.5f, true, false, DWRITE_TEXT_ALIGNMENT_CENTER);
-            }
-        } else {
-            app->locale_offer = std::move(result);
-        }
-        app->RequestRepaint();
-        return 0;
-    }
     default:
         break;
     }
@@ -754,7 +896,7 @@ int RunManager(const std::wstring& game_root) {
             WS_EX_APPWINDOW,
             kWindowClass,
             L"SorceryFontHook Settings",
-            WS_POPUP | WS_MINIMIZEBOX | WS_CLIPCHILDREN,
+            WS_POPUP | WS_THICKFRAME | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN,
             bounds.left, bounds.top, bounds.right - bounds.left, bounds.bottom - bounds.top,
             nullptr, nullptr, inst, &app);
         if (!hwnd) {
@@ -765,8 +907,9 @@ int RunManager(const std::wstring& game_root) {
         }
 
         const UINT window_dpi = QueryMonitorDpi(hwnd);
-        if (dpi != window_dpi && GetMonitorInfoW(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), &mi)) {
-            const auto rect = centered_bounds(mi.rcWork, window_dpi);
+        if (GetMonitorInfoW(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), &mi)) {
+            auto rect = centered_bounds(mi.rcWork, window_dpi);
+            ConstrainBookWindowRect(rect, WMSZ_RIGHT, mi.rcWork, FramePadding(hwnd), MinimumBook(window_dpi));
             SetWindowPos(hwnd, nullptr, rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top,
                          SWP_NOZORDER | SWP_NOACTIVATE);
         }
@@ -777,7 +920,7 @@ int RunManager(const std::wstring& game_root) {
 
         MSG msg{};
         while (msg.message != WM_QUIT) {
-            if (!app.curl.NeedsContinuousAnimation() || IsIconic(hwnd)) {
+            if (!app.NeedsContinuousRender() || IsIconic(hwnd)) {
                 if (GetMessageW(&msg, nullptr, 0, 0) <= 0) break;
                 TranslateMessage(&msg);
                 DispatchMessageW(&msg);
@@ -789,13 +932,20 @@ int RunManager(const std::wstring& game_root) {
                 DispatchMessageW(&msg);
             }
             if (msg.message == WM_QUIT || IsIconic(hwnd)) continue;
-            if (!app.curl.NeedsContinuousAnimation()) {
+            if (!app.NeedsContinuousRender()) {
                 app.RequestRepaint();
                 continue;
             }
-            app.curl.TickFine(MonotonicNowMs(), app.reduced_motion, app.spread);
+            if (app.font_picker_transition_until_ms) {
+                if (GetTickCount64() >= app.font_picker_transition_until_ms) app.font_picker_transition_until_ms = 0;
+                app.dirty_p3_right = true;
+            }
+            if (app.curl.NeedsContinuousAnimation())
+                app.curl.TickFine(MonotonicNowMs(), app.reduced_motion, app.spread);
             ValidateRect(hwnd, nullptr);
+            const auto start = MonotonicNowMs();
             app.PaintFrame();
+            WaitForCompositor(hwnd, start);
         }
         exit_code = app.exit_code;
         UnregisterClassW(kWindowClass, inst);

@@ -9,6 +9,8 @@
 
 namespace sfh {
 
+class LocalePak;
+
 struct SpiritPoint {
     float x;
     float y;
@@ -30,8 +32,9 @@ class SpiritHookState {
 public:
     struct State;
 
-    SpiritHookState(const RuntimeApi& api, const Config& config,
-                    Logger* logger = nullptr) noexcept;
+    SpiritHookState(const RuntimeApi& api, const Config& config, const LocaleState* locale_state,
+                    Logger* logger, const std::shared_ptr<const LocalePak>& pak) noexcept;
+    ~SpiritHookState() noexcept;
     bool prepare(RuntimeBridge& bridge, HookGate& gate) noexcept;
     bool stage(HookTransaction& transaction) noexcept;
     void retire_after_rollback() noexcept;

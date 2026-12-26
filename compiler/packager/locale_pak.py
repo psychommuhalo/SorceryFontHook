@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 import struct
 import zlib
+from collections.abc import Iterable
 
 
 _MAGIC = b"SFHPAK01"
@@ -20,7 +21,33 @@ _RAW, _ZLIB = 0, 1
 _MAX_SIZE = 128 * 1024 * 1024
 _MAX_ENTRIES = 4096
 _KEY = re.compile(rb"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*")
-_CONTAINERS = {b"common", b"s1", b"s2", b"s1_stub", b"s2_stub", b"s3_stub", b"s4_stub"}
+_BOOKS = ("s1", "s2", "s3", "s4")
+_CONTAINERS = {b"common", b"s1", b"s1_stub", b"s2", b"s2_stub", b"s3", b"s3_stub", b"s4", b"s4_stub"}
+
+
+def build_locale_paks(entries: dict[str, bytes], *, split_books: Iterable[str] = ()) -> dict[str, bytes]:
+    """Return pak bytes by filename for the selected sources.json split_books.
+
+    Each selected book and its stub share a volume. The main pak holds common
+    resources, metadata and all unselected books. An empty selection writes a
+    single pak with the complete input.
+    """
+    selected = set(split_books)
+    if selected.difference(_BOOKS):
+        raise ValueError("unknown SFHPAK01 split book")
+
+    main = {}
+    books = {book: {} for book in _BOOKS if book in selected}
+    volume_by_container = {container: volume for book, volume in books.items()
+                           for container in (book, f"{book}_stub")}
+    for key, payload in entries.items():
+        container, separator, _ = key.partition("/")
+        volume = volume_by_container.get(container, main) if separator else main
+        volume[key] = payload
+    return {
+        "locale.sfhpak": build_locale_pak(main),
+        **{f"locale-{book}.sfhpak": build_locale_pak(volume) for book, volume in books.items() if volume},
+    }
 
 
 def _align(value: int) -> int:

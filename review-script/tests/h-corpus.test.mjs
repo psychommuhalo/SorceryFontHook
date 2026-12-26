@@ -12,7 +12,8 @@ import owner from '../userscript/49-owner.js';
 const override = process.env.SFH_H_CORPUS_ROOT;
 const corpus = override ? path.resolve(override) : fileURLToPath(new URL('../../utf8/模版句/', import.meta.url));
 const shardName = /^(.+)\.__ptpart-(\d+)-of-(\d+)\.json$/i;
-const templateKey = /\.__((?:body_|postpositive_)?template)__$/;
+const templateSuffix = /\.__((?:body_|postpositive_)?template)__$/;
+const isTemplate = row => sentences.isTemplateRow(row);
 const tokensIn = value => value.match(/⟦[^⟧]+⟧/g) || [];
 const deletionSpace = /^[\t-\r \u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]*$/;
 const han = /\p{Script=Han}/u;
@@ -66,7 +67,9 @@ function ownerLabels(row) {
 // Read source addresses from the actual export grammar, independent of the
 // script's generated compact links and its sentence-selection cache.
 function address(row) {
-  const body = /^s([12])\.((?:stitches|buildingBlocks)\..+)\.(\d+)-(\d+)\.root[^.]*\.__body_template__$/.exec(row.key);
+  const body = (row.key.length === 255 && isTemplate(row)
+    ? /^s([12])\.((?:stitches|buildingBlocks)\..+?)\.(\d+)-(\d+)(?:\.|$)/
+    : /^s([12])\.((?:stitches|buildingBlocks)\..+)\.(\d+)-(\d+)\.root[^.]*\.__body_template__$/).exec(row.key);
   if (body && Number(body[3]) < Number(body[4])) {
     return { scope: body[1], path: body[2].split('.').map(alias), window: [Number(body[3]), Number(body[4])] };
   }
@@ -92,11 +95,11 @@ function contains(parent, child) {
 function skeletonScope(root, member, sourceAddress) {
   const memberPath = member.key.replace(/\[(\d+)\]/g, '.$1').split('.').map(alias);
   const window = sourceAddress?.window;
-  let stem = sourceAddress?.path || root.key.replace(templateKey, '').split('.').map(alias);
+  let stem = sourceAddress?.path || root.key.replace(templateSuffix, '').split('.').map(alias);
   if (stem[0] === 'buildingBlocks') stem = ['BB', ...stem.slice(1)];
   else if (stem[0] === 'stitches') stem = stem.filter(part => part !== 'stitches' && part !== 'content');
   if (memberPath[0] === 'buildingBlocks') memberPath[0] = 'BB';
-  if (sourceAddress?.path.includes('situationContent')) stem = root.key.replace(templateKey, '').split('.').map(alias);
+  if (sourceAddress?.path.includes('situationContent')) stem = root.key.replace(templateSuffix, '').split('.').map(alias);
   return contains({ scope: '', path: stem, window }, { scope: '', path: memberPath });
 }
 
@@ -131,29 +134,38 @@ function probeOccurrence(rows, index, row, sentence, target) {
 }
 
 function tokenGaps(template) {
-  const tokens = [...template.matchAll(/⟦[^⟧]+⟧/g)];
+  const tokens = [{ 0: '', index: 0 }, ...template.matchAll(/⟦[^⟧]+⟧/g), { 0: '', index: template.length }];
   return tokens.slice(1).map(({ 0: right, index: end }, n) => {
     const { 0: left, index: offset } = tokens[n];
     const start = offset + left.length;
-    return { left, right, start, gap: template.slice(start, end) };
+    return { left, right, gap: template.slice(start, end) };
   });
 }
 
-function fixedGapWitness(rows, index, row, sentence, shown) {
-  const root = [...(index.exactCompactOwners.get(row) || [])].find(candidate => candidate.id === sentence.row.id);
-  if (!root) return null;
-  const prefix = `${root.key.replace(templateKey, '')}.`;
-  if (!row.key.startsWith(prefix) || !/^\d+$/.test(row.key.slice(prefix.length))) return null;
-  const source = sentence.sourceTemplate ?? root.original;
-  const target = sentence.targetTemplate ?? '';
-  const sourceGaps = tokenGaps(source).filter(item => item.gap === row.original);
+function fixedGapWitness(row, tree) {
+  const owners = [...(tree?.views.values() || [])].filter(view => view.fixedRows?.some(member => member.id === row.id));
+  if (owners.length !== 1) return null;
+  const [view] = owners;
+  if (sentences.approvedEmpty(view.row)) return { gap: '', owner: view.row.key };
+  const display = view.displayTemplate;
+  const sourceGaps = tokenGaps(view.sourceTemplate).filter(item => item.gap.trim() === row.original.trim());
   if (sourceGaps.length !== 1) return null;
   const [{ left, right }] = sourceGaps;
-  const targetGaps = tokenGaps(target).filter(item => item.left === left && item.right === right);
-  if (targetGaps.length !== 1 || !deletionSpace.test(targetGaps[0].gap)) return null;
-  const { start, gap } = targetGaps[0];
-  const withGap = probeOccurrence(rows, index, root, sentence, marker => target.slice(0, start) + marker + target.slice(start));
-  return withGap?.('') === shown.trim() ? { left, right, gap } : null;
+  const targetGaps = tokenGaps(display);
+  const matchingGap = targetGaps.find(item => item.left === left && item.right === right);
+  if (matchingGap && deletionSpace.test(matchingGap.gap)) {
+    return { left, right, gap: matchingGap.gap, owner: view.row.key };
+  }
+  if (!view.targetTemplate) return null;
+  const original = clean(row.original);
+  if (matchingGap && clean(matchingGap.gap) === original
+      && /(?:^|\/)FightScenes\//i.test(row.logicalRoute)) {
+    return { owner: view.row.key, residual: matchingGap.gap };
+  }
+  if (original && !targetGaps.some(item => clean(item.gap).includes(original))) {
+    return { left, right, gap: matchingGap?.gap ?? '', owner: view.row.key };
+  }
+  return null;
 }
 
 const runtimeReferences = /\{BuildingBlock:[^{}]+\}|\b[A-Za-z_]\w*\((?:…|\.\.\.)?\)|\[(?:The monster(?:'s)?|MONSTER TEXT|PLAYER TEXT)\]|〔动态片段〕/gi;
@@ -176,7 +188,7 @@ const metrics = () => ({ owner: tally(), ownerQualified: tally(), ownerQualified
   nested: tally(), nestedIndex: tally(), parentToChild: tally(), childToParent: tally(), nestedAncestors: 0,
   dynamicContext: tally(), dynamicAuthored: tally(), dynamicUntranslated: tally(), dynamicUntranslatedRows: [],
   dynamicOtherTargets: tally(), dynamicSlots: tally(), empty: tally(), emptyStage9: tally(),
-  emptyBranches: tally(), emptyApprovalStages: tally(), emptyFixedGaps: [],
+  emptyBranches: tally(), emptyApprovalStages: tally(), emptyFixedGaps: [], retainedFightEnglish: [],
   pureTokens: tally(), pureTokenOrder: tally(), pureTokensWithChineseEvidence: tally(),
   pureTokenChineseVisible: tally(), pureTokenOutcomes: {},
   pureTokensWithoutDirectChineseEvidence: 0, pureTokensDisabled: 0, emptyByStage: {} });
@@ -198,7 +210,7 @@ function templateTree(sentence) {
 
 function inspectRows(rows, logicalRoute, stats, allSkeletons, options = {}) {
   const index = sentences.buildFastIndex(rows);
-  const templates = rows.filter(row => templateKey.test(row.key));
+  const templates = rows.filter(isTemplate);
   const byKey = new Map();
   const bySkeleton = new Map();
   const addresses = new Map();
@@ -341,7 +353,7 @@ function inspectRows(rows, logicalRoute, stats, allSkeletons, options = {}) {
     const empty = approved && deletionSpace.test(target);
     const context = contextOf(row);
     const dynamic = context.includes('〔动态片段〕');
-    const pure = templateKey.test(row.key) && tokensIn(target).length > 0
+    const pure = isTemplate(row) && tokensIn(target).length > 0
       && deletionSpace.test(target.replace(/⟦[^⟧]+⟧/g, ''));
     if (pure && stage < 0) stats.pureTokensDisabled += 1;
     const activePure = pure && (approved || (stage === 0 && target.trim() !== row.original.trim()));
@@ -355,9 +367,9 @@ function inspectRows(rows, logicalRoute, stats, allSkeletons, options = {}) {
       const usesTarget = stage >= 0 && (approved || (target.trim() && target.trim() !== row.original.trim()));
       const authoredChinese = usesTarget && han.test(target.replace(/⟦[^⟧]+⟧/g, ''));
       const ownText = usesTarget ? (empty ? '' : target) : row.original;
-      const isTemplate = templateKey.test(row.key);
-      const probe = member && probeOccurrence(rows, index, row, sentence, marker => isTemplate ? marker + target : marker);
-      const matchesDisplay = probe && (isTemplate
+      const template = isTemplate(row);
+      const probe = member && probeOccurrence(rows, index, row, sentence, marker => template ? marker + target : marker);
+      const matchesDisplay = probe && (template
         ? probe('') === shown.trim()
         : [ownText, ownText.trim()].some(value => probe(value) === shown.trim()));
       const reason = !member ? 'active-row-absent' : !probe ? 'occurrence-not-visible'
@@ -375,7 +387,14 @@ function inspectRows(rows, logicalRoute, stats, allSkeletons, options = {}) {
       const bucket = stats.emptyByStage[stage] ??= tally();
       const branch = sentence?.row?.id !== row.id;
       const probe = member && branch && probeOccurrence(rows, index, row, sentence, marker => marker);
-      const gap = member && branch && !probe && fixedGapWitness(rows, index, row, sentence, shown);
+      const gap = member && branch && !probe && fixedGapWitness(row, treeFor(sentence));
+      if (gap?.residual) {
+        const preview = sentences.completeSentenceView(sentence);
+        assert.ok(preview.chinese.includes(gap.residual), gap.owner);
+        assert.equal(preview.warning?.reason, 'untranslated_fight_english', gap.owner);
+        stats.retainedFightEnglish.push({ ...sample, ...gap });
+        continue;
+      }
       if (gap) stats.emptyFixedGaps.push({ ...sample, ...gap, shown });
       const reason = !member ? 'active-row-absent' : !branch ? shown === '' ? '' : 'nonempty-target'
         : gap ? '' : !probe ? 'occurrence-not-visible' : probe('') === shown.trim() ? ''
@@ -468,7 +487,7 @@ test('template corpus through single-file and sharded ParaTranz API responses',
     assert.ok(physical.length > 0, corpus);
     const files = [...canonical, ...incomplete].flat();
     const allSkeletons = new Set(canonical.flatMap(group => group.flatMap(file => file.rows
-      .filter(row => templateKey.test(row.key)).map(row => clean(row.original)))));
+      .filter(isTemplate).map(row => clean(row.original)))));
     const current = metrics();
     const stale = metrics();
     const rows = await scan(canonical, current, files, allSkeletons);

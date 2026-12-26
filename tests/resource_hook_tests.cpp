@@ -755,17 +755,6 @@ SFH_TEST(resource_hook_locale_store_allows_only_json_and_inkcontent) {
                                         "unknown").bytes);
 }
 
-SFH_TEST(resource_hook_classifies_pak_item_names_including_credits) {
-    const auto story = sfh::normalize_locale_resource_request("Sorcery1.inkcontent");
-    SFH_REQUIRE(story && story->resource == "Sorcery1" && story->type == "inkcontent");
-    const auto credits = sfh::normalize_locale_resource_request("credits.html");
-    SFH_REQUIRE(credits && credits->resource == "credits" && credits->type == "html");
-    const auto fight = sfh::normalize_locale_resource_request("FightScenes/ogre.json");
-    SFH_REQUIRE(fight && fight->resource == "FightScenes/ogre" && fight->type == "json");
-    SFH_REQUIRE(!sfh::normalize_locale_resource_request("zh_Baskerville.ktx"));
-    SFH_REQUIRE(!sfh::normalize_locale_resource_request(".json"));
-}
-
 SFH_TEST(resource_hook_delegates_localization_to_the_game_pak_loader) {
     if (!enter_isolated_resource_case(
             L"locale_delegates", L"resource_hook_delegates_localization_to_the_game_pak_loader")) return;

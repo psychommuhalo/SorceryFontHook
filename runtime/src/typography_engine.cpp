@@ -95,6 +95,19 @@ RunPosition synthetic_position(uint32_t cp) noexcept {
 }
 
 template<class CodeUnit>
+uint32_t read_codepoint(std::span<const CodeUnit> input, size_t& offset) noexcept {
+    const uint32_t high = input[offset++];
+    if (between(high, 0xD800, 0xDBFF) && offset < input.size()) {
+        const uint32_t low = input[offset];
+        if (between(low, 0xDC00, 0xDFFF)) {
+            ++offset;
+            return 0x10000 + ((high - 0xD800) << 10) + (low - 0xDC00);
+        }
+    }
+    return high;
+}
+
+template<class CodeUnit>
 PlanError build_plan(const MasterFont& master, std::span<const CodeUnit> input, RunPlan& plan,
                      KinsokuMode mode, bool dynamic) noexcept {
     plan.positions.clear();
@@ -123,17 +136,18 @@ PlanError build_plan(const MasterFont& master, std::span<const CodeUnit> input, 
         JisClass previous = JisClass::other;
         size_t spaces_end = 0;
         bool protected_spaces = false;
-        for (size_t i = 0; i < input.size(); ++i) {
-            const uint32_t cp = input[i];
+        for (size_t offset = 0; offset < input.size();) {
+            const auto i = offset;
+            const uint32_t cp = read_codepoint(input, offset);
             if (between(cp, 0xD800, 0xDFFF)) return fail(PlanError::surrogate);
             const auto kind = jis_class(cp);
-            auto token = classify_break(static_cast<char16_t>(cp));
+            auto token = cp <= 0xFFFF ? classify_break(static_cast<char16_t>(cp)) : BreakToken::ordinary;
             if (line_separator(cp)) {
                 if (!space) return fail(PlanError::missing_glyph);
                 auto position = synthetic_position(cp);
                 position.glyph.x_advance = space->x_advance;
                 position.glyph.tail = space->tail;
-                if (cp == u'\r' && i+1 < input.size() && input[i+1] == u'\n') token = BreakToken::ordinary;
+                if (cp == u'\r' && offset < input.size() && input[offset] == u'\n') token = BreakToken::ordinary;
                 append(position, token);
             } else {
                 // Prefer a font-defined ligature over a break between its components.
@@ -165,7 +179,8 @@ PlanError build_plan(const MasterFont& master, std::span<const CodeUnit> input, 
                             explicit_space |= word_space(input[spaces_end]);
                             ++spaces_end;
                         }
-                        const uint32_t next_cp = spaces_end < input.size() ? input[spaces_end] : 0;
+                        auto next = spaces_end;
+                        const uint32_t next_cp = next < input.size() ? read_codepoint(input, next) : 0;
                         protected_spaces = joined || forbidden(previous, next_cp, jis_class(next_cp), mode) ||
                             (!explicit_space && i >= 2 && grouped_number(input[i-2], previous, next_cp));
                     }

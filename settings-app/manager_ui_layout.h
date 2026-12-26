@@ -13,19 +13,19 @@
 #include "manager_pack_import.h"
 #include "manager_page_curl.h"
 #include "sfh/manager_settings.h"
+#include "ui_layout_rects.h"
+#include "ui_task_queue.h"
 
 #include <array>
 #include <atomic>
 #include <cstdint>
 #include <filesystem>
 #include <functional>
-#include <mutex>
 #include <optional>
 #include <random>
 #include <span>
 #include <string>
 #include <string_view>
-#include <thread>
 #include <tuple>
 #include <vector>
 
@@ -38,13 +38,6 @@ namespace fs = std::filesystem;
 inline constexpr wchar_t kWindowClass[] = L"SFHSpellbookManagerWindow";
 inline constexpr wchar_t kWindowTitle[] = L"Sorcery! 汉化管理";
 
-inline constexpr UINT kMsgStage = WM_APP + 1;
-inline constexpr UINT kMsgOpDone = WM_APP + 2;
-inline constexpr UINT kMsgAssetsReady = WM_APP + 3;
-inline constexpr UINT kMsgGlyphDone = WM_APP + 4;
-inline constexpr UINT kMsgImportDone = WM_APP + 5;
-inline constexpr UINT kMsgLocaleUpdateDone = WM_APP + 6;
-inline constexpr UINT kMsgMonsterReady = WM_APP + 10;
 inline constexpr UINT_PTR kTimerTick = 1;
 
 inline constexpr int kEditGlyphId = 2001;
@@ -71,149 +64,12 @@ inline const D2D1_COLOR_F kColParchHighlight = D2D1::ColorF(0xFFFAEC, 0.72f);
 
 enum class AppMode { uninstalled, installed, repair, busy, error };
 
-enum class HitId {
-    none,
-    win_min,
-    win_close,
-    // Page 0 Left
-    uninst_install,
-    uninst_import,
-    inst_primary,
-    inst_repair,
-    inst_import,
-    inst_update,
-    inst_update_cancel,
-    inst_uninstall,
-    inst_confirm_yes,
-    inst_confirm_no,
-    error_copy,
-    // Page 0 Right
-    p0_monster,
-    p0_choice,
-    p0_flag_short,
-    p0_flag_long,
-    p0_slider_body,
-    p0_slider_map,
-    p0_revert,
-    p0_save,
-    // Page 1 Left
-    p1_body_bold,
-    p1_body_bold_italic,
-    p1_body_italic,
-    p1_kinsoku_loose,
-    p1_kinsoku_strict,
-    p1_typography_off,
-    p1_typography_standard,
-    p1_typography_strict,
-    p1_lang_zh,
-    p1_lang_en,
-    p1_sw_selector,
-    p1_sw_punct,
-    p1_sw_reviewed,
-    p1_font_builder,
-    p1_open_log,
-    p1_open_dir,
-    p1_copy_diag,
-    p1_revert,
-    p1_save,
-    // Page 1 Right
-    p1_emphasis_preview,
-    p1_glyph_scan,
-    p1_glyph_box,
-    p1_glyph_summary,
-    p1_ini_reset,
-    p1_ini_box,
-    p1_r_revert,
-    p1_r_save,
-    // Page 2 Left & Right
-    p2_monster_left,
-    p2_monster_right,
-    // Spread 3
-    font_back,
-    font_preset_body,
-    font_preset_ui,
-    font_preset_choices,
-    font_preset_all,
-    font_clear_all,
-    font_row,
-    font_pick,
-    font_clear,
-    font_apply,
-    font_search,
-    font_filter,
-    font_candidate,
-    font_scroll,
-    font_faces,
-    font_browse,
-    font_confirm,
-    font_cancel,
-    // Edge curl zones
-    edge_right,
-    edge_left,
-};
-
-struct RectF {
-    float l{}, t{}, r{}, b{};
-    [[nodiscard]] bool contains(float x, float y) const noexcept;
-    [[nodiscard]] D2D1_RECT_F d2d() const noexcept;
-};
-
-inline constexpr float kPage1SelectorY = 0.465f;
-inline constexpr float kPage1PunctuationY = 0.519f;
-inline constexpr float kPage1ReviewedY = 0.573f;
-
-struct Page1Segment {
-    const wchar_t* text;
-    const wchar_t* value;
-    float width;
-    HitId id;
-};
-
-inline constexpr Page1Segment kBodyStyleSegments[] = {
-    {L"粗体", L"bold", 66.0f, HitId::p1_body_bold},
-    {L"粗斜", L"bold_italic", 66.0f, HitId::p1_body_bold_italic},
-    {L"斜体", L"italic", 66.0f, HitId::p1_body_italic},
-};
-inline constexpr Page1Segment kKinsokuSegments[] = {
-    {L"宽松", L"loose", 78.0f, HitId::p1_kinsoku_loose},
-    {L"严格", L"strict", 78.0f, HitId::p1_kinsoku_strict},
-};
-inline constexpr Page1Segment kTypographySegments[] = {
-    {L"关闭", L"off", 66.0f, HitId::p1_typography_off},
-    {L"标准", L"standard", 66.0f, HitId::p1_typography_standard},
-    {L"严格", L"strict", 66.0f, HitId::p1_typography_strict},
-};
-inline constexpr Page1Segment kLanguageSegments[] = {
-    {L"中文", L"zh-CN", 80.0f, HitId::p1_lang_zh},
-    {L"English", L"original", 92.0f, HitId::p1_lang_en},
-};
-
-struct Page1SettingRow {
-    const wchar_t* label;
-    float y;
-    std::wstring ManagerSettings::*value;
-    std::span<const Page1Segment> segments;
-
-    [[nodiscard]] RectF SegmentBounds(std::size_t index) const noexcept;
-};
-
-inline constexpr Page1SettingRow kPage1SettingRows[] = {
-    {L"正文强调", kPageH * 0.215f, &ManagerSettings::body_italic_style, kBodyStyleSegments},
-    {L"避头尾", kPageH * 0.271f, &ManagerSettings::kinsoku_mode, kKinsokuSegments},
-    {L"行排版与挤压", kPageH * 0.327f, &ManagerSettings::typography_mode, kTypographySegments},
-    {L"游戏语言", kPageH * 0.383f, &ManagerSettings::language, kLanguageSegments},
-};
-
-struct Page1Link {
-    const wchar_t* text;
-    RectF bounds;
-    HitId id;
-};
-
-extern const Page1Link kPage1Links[4];
-
 struct BookRaster {
     D2D1_SIZE_U pixels;
+    POINT origin{};
+    D2D1_SIZE_U client{};
+
+    static BookRaster Fit(UINT width, UINT height) noexcept;
 
     [[nodiscard]] UINT Spine() const noexcept;
 
@@ -227,104 +83,14 @@ struct BookRaster {
 };
 
 BookRaster ClientRaster(HWND hwnd) noexcept;
-
-inline constexpr float kHomeLeft = kPageW * 0.164f;
-inline constexpr float kHomeRight = kPageW * 0.888f;
-inline constexpr float kHomeTop = kPageH * 0.094f;
-inline constexpr float kHomeHeight = kPageH * 0.814f;
-inline constexpr float kHomeCenter = (kHomeLeft + kHomeRight) * 0.5f;
-
-float HomeRowY(int row) noexcept;
-
-RectF HomeRow(int row, int part = 0) noexcept;
-
-RectF MapFlagBounds(bool left, const DecodedImage& image) noexcept;
-
-D2D1::Matrix3x2F RightFlagRotation(RectF r) noexcept;
-
-inline constexpr float kToolsX = kPageW * 0.143f;
-inline constexpr float kToolsW = kPageW * 0.654f;
-inline constexpr float kToolsRight = kToolsX + kToolsW;
-inline constexpr RectF kEmphasisBox{kToolsX, 164.0f, kToolsRight, 246.0f};
-inline constexpr RectF kGlyphTitle{kToolsX, 278.0f, kToolsRight, 318.0f};
-inline constexpr RectF kGlyphBox{kToolsX, 323.0f, kToolsRight, 425.0f};
-inline constexpr RectF kGlyphSummary{kToolsX, 432.0f, kToolsRight, 474.0f};
-inline constexpr RectF kIniTitle{kToolsX, 512.0f, kToolsRight, 552.0f};
-inline constexpr RectF kIniBox{kToolsX, 557.0f, kToolsRight, 773.0f};
-inline constexpr RectF kToolsRevert{kToolsX, kPageH * 0.850f, kToolsX + 64.0f, kPageH * 0.892f};
-inline constexpr RectF kToolsSave{kToolsX + 69.0f, kPageH * 0.850f, kToolsX + 137.0f, kPageH * 0.892f};
-
-inline constexpr float kFontLeft = kPageW * 0.195f;
-inline constexpr float kFontRight = kPageW * 0.852f;
-inline constexpr float kFontPresetLeft = (kFontLeft + kFontRight - 320.0f) / 2.0f;
-inline constexpr RectF kFontBack{kFontLeft, kPageH * 0.850f, kFontLeft + 113.0f, kPageH * 0.892f};
-inline constexpr RectF kFontPresets[]{
-    {kFontPresetLeft, 166.0f, kFontPresetLeft + 74.0f, 204.0f},
-    {kFontPresetLeft + 82.0f, 166.0f, kFontPresetLeft + 156.0f, 204.0f},
-    {kFontPresetLeft + 164.0f, 166.0f, kFontPresetLeft + 238.0f, 204.0f},
-    {kFontPresetLeft + 246.0f, 166.0f, kFontPresetLeft + 320.0f, 204.0f},
-};
-inline constexpr RectF kFontClearAll{kFontRight - 66.0f, kFontBack.t, kFontRight, kFontBack.b};
-inline constexpr float kFontRowHeight = 52.0f;
-inline constexpr float kFontRowY[9]{
-    230.0f, 282.0f, 334.0f,
-    406.0f,
-    478.0f, 530.0f, 582.0f,
-    654.0f,
-    726.0f,
-};
-inline constexpr float kFontGroupDividerY[4]{396.0f, 468.0f, 644.0f, 716.0f};
-inline constexpr float kFontGroupRailW = 84.0f;
-inline constexpr float kFontRailLineX = kFontLeft + 92.0f;
-inline constexpr float kFontRowTrackX = kFontLeft + 100.0f;
-inline constexpr float kFontFileX = kFontRowTrackX + 78.0f;
-inline constexpr float kFontChooseX = kFontRight - 84.0f;
-inline constexpr float kFontClearX = kFontRight - 30.0f;
-inline constexpr RectF kFontApply{kToolsX + kToolsW / 2 - 90.0f, 534.0f, kToolsX + kToolsW / 2 + 90.0f, 584.0f};
-inline constexpr RectF kFontPickerPreview{kToolsX, 172.0f, kToolsRight, 336.0f};
-inline constexpr RectF kFontChinese{kToolsRight - 102.0f, 350.0f, kToolsRight, 400.0f};
-inline constexpr RectF kFontSearch{kToolsX, kFontChinese.t, kFontChinese.l - 12.0f, kFontChinese.b};
-inline constexpr std::uint64_t kFontPickerTransitionMs = 132;
-inline constexpr int kFontVisibleRows = 10;
-inline constexpr float kFontCandidateHeight = 36.0f;
-inline constexpr RectF kFontList{kToolsX, 412.0f, kToolsRight, 412.0f + kFontVisibleRows * kFontCandidateHeight};
-inline constexpr RectF kFontScroll{kToolsRight - 18.0f, kFontList.t + 4.0f, kToolsRight - 4.0f, kFontList.b - 4.0f};
-inline constexpr RectF kFontBrowse{kToolsX, 838.0f, kToolsX + 109.0f, 883.0f};
-inline constexpr RectF kFontFaces{kFontBrowse.r + 6.0f, kFontBrowse.t, kToolsX + 247.0f, kFontBrowse.b};
-inline constexpr RectF kFontCancel{kToolsRight - 153.0f, kFontBrowse.t, kToolsRight - 81.0f, kFontBrowse.b};
-inline constexpr RectF kFontConfirm{kToolsRight - 73.0f, kFontBrowse.t, kToolsRight, kFontBrowse.b};
-
-struct FontGroupLayout {
-    const wchar_t* title;
-    size_t first;
-    size_t count;
-};
-
-inline constexpr FontGroupLayout kFontGroups[]{
-    {L"正文", 0, 3},
-    {L"选项", 3, 1},
-    {L"界面", 4, 3},
-    {L"笔记", 7, 1},
-    {L"装饰标题", 8, 1},
-};
-
-inline constexpr const wchar_t* kFontVariantLabels[9]{
-    L"标准", L"粗体", L"粗斜体",
-    L"斜体",
-    L"标准", L"粗体", L"斜体",
-    L"",
-    L"",
-};
-
-RectF FontRowBounds(size_t slot) noexcept;
-
-std::optional<size_t> FontRowAt(float y) noexcept;
+void ConstrainBookWindowRect(RECT& rect, WPARAM edge, const RECT& work, SIZE nc_pad, SIZE min_client) noexcept;
 
 struct EditSurface {
     HFONT font{};
     HBRUSH paper{};
     ComPtr<ID2D1Bitmap> snapshot;
     RECT pixels{};
+    POINT origin{};
     int font_height{};
     bool highlighted{};
 
@@ -394,6 +160,8 @@ struct SpellbookApp {
     bool syncing_edit{};
     bool glyph_edit_changed{};
     bool refresh_glyph_after_scan{};
+    bool scan_pack_after_glyph_check{};
+    bool ini_parse_failed{};
     BookDropTarget* drop_target{};
     WNDPROC orig_glyph_edit_proc{};
     WNDPROC orig_ini_edit_proc{};
@@ -410,6 +178,9 @@ struct SpellbookApp {
     bool glyph_check_due{true};
     bool active_slider_body{};
     bool active_slider_map{};
+    bool capturing_toggle_key{};
+    bool live_resizing{};
+    bool resized_during_modal{};
     bool painting_frame{};
     bool paint_retry{};
     double wheel_lock_until_ms{};
@@ -423,7 +194,7 @@ struct SpellbookApp {
     ManagerSettings draft;
     std::wstring ini_text;
     std::wstring glyph_input_text{L"你随军士长缓步走向训练场，路上他用皮革将长棍底端细心包裹起来。"};
-    std::wstring glyph_summary{L"无缺字"};
+    std::wstring glyph_summary{L"等待检测"};
     std::wstring glyph_full_report;
     std::wstring busy_stage_text;
     float busy_progress{0.18f};
@@ -431,6 +202,9 @@ struct SpellbookApp {
     std::wstring error_detail;
     std::wstring toast_text;
     ComPtr<IDWriteTextFormat> toast_format;
+    ComPtr<IDWriteTextLayout> toast_layout;
+    float toast_layout_width{};
+    float toast_layout_height{};
     std::uint64_t toast_until_ms{};
 
     // Monster gallery indices
@@ -449,7 +223,8 @@ struct SpellbookApp {
         std::array<DecodedImage, 3> monster_pages;
         std::array<std::size_t, 3> monster_indices{};
     };
-    PageAssets pending_assets;
+    bool assets_pending{};
+    bool home_monster_requested{};
 
     DecodedImage img_sp1_left;
     DecodedImage img_sp2_left;
@@ -458,7 +233,6 @@ struct SpellbookApp {
     DecodedImage img_leaf_right_straight;
     DecodedImage img_preview_right;
 
-    // Runtime OBB assets + composed monster pages (CPU copies)
     ObbAssetBundle obb;
     DecodedImage page_mon_uninst;
     DecodedImage page_mon_gal_l;
@@ -491,6 +265,7 @@ struct SpellbookApp {
     decltype(ManagerSettings::vector_font_bindings) font_bindings;
     size_t font_focus{};
     VectorFontPreviewDefaults font_preview_defaults;
+    mutable BookTextPreviewCache book_text_preview;
     ComPtr<IDWriteTextFormat> font_preview_format;
     VectorFontPreviewDrawFaces font_preview_draw_faces;
     std::wstring font_preview_source;
@@ -511,6 +286,7 @@ struct SpellbookApp {
     std::optional<float> font_scroll_grab;
     HitId font_key_focus{HitId::font_candidate};
     int font_hover_row{-1};
+    int font_hover_slot{-1};
     bool font_chinese_only{};
     std::wstring font_picker_error;
     std::uint64_t font_picker_transition_until_ms{};
@@ -550,33 +326,22 @@ struct SpellbookApp {
     bool dirty_p3_left{true};
     bool dirty_p3_right{true};
 
-    // Background workers
-    std::mutex worker_mu;
-    std::thread asset_worker;
-    struct MonsterPrefetch {
-        std::thread worker;
-        DecodedImage page;
-        std::size_t index{};
-        bool requested{};
-    };
-    std::array<MonsterPrefetch, 3> monster_prefetch;
-    std::thread op_worker;
-    std::thread glyph_worker;
-    std::thread import_worker;
-    std::thread locale_worker;
-    bool pending_op_ok{};
-    bool pending_op_from_import{};
-    std::wstring pending_op_error;
-    std::wstring pending_stage_msg;
-    std::wstring pending_glyph_report;
-    PackImportResult pending_import_result;
-    LocaleUpdateInfo pending_locale_update;
+    UiTaskQueue tasks;
+    bool glyph_pending{};
+    bool locale_pending{};
+    bool import_pending{};
+    std::array<bool, 3> monster_pending{};
     std::optional<LocaleUpdateInfo> locale_offer;
     fs::path locale_update_zip;
     std::wstring locale_update_version;
     std::atomic_bool cancel_locale_update{false};
     std::atomic<float> locale_download_progress{0.0f};
-    std::atomic<bool> shutting_down{false};
+    struct ImportProgress {
+        PackImportStage stage{PackImportStage::read};
+        float fraction{};
+    };
+    std::atomic<ImportProgress> import_progress{};
+    float import_progress_base{};
 
     explicit SpellbookApp(const std::wstring& root);
 
@@ -587,6 +352,8 @@ struct SpellbookApp {
     [[nodiscard]] bool CanDropImport() const noexcept;
     [[nodiscard]] bool CanFlip() const noexcept;
     [[nodiscard]] bool IsDirty() const noexcept;
+    [[nodiscard]] bool HasUnsavedSettings() const noexcept;
+    [[nodiscard]] bool CanCancelLocaleDownload() const noexcept;
 
     void MarkPagesDirty() noexcept;
 
@@ -663,15 +430,8 @@ struct SpellbookApp {
 
     void QueuePageAssets();
 
-    void ApplyPageAssets(AssetPage page);
-
-    void PrefetchMonster(int slot);
-
+    void ApplyPageAssets(AssetPage page, PageAssets loaded);
     void ShuffleMonster(int slot);
-
-    void CompleteMonsterPrefetch(int slot);
-
-    void ShowPrefetchedMonster(int slot);
 
     void StartGlyphCheck(bool scan_all_pack);
 
@@ -679,6 +439,9 @@ struct SpellbookApp {
 
     void RefreshFontPreview();
 
+    [[nodiscard]] bool ConfirmFontPageExit();
+    bool PrepareFontSpread();
+    bool font_spread_pending{};
     void FlipFontSpread(bool open);
 
     void ApplyFontBindings();
@@ -723,13 +486,13 @@ struct SpellbookApp {
 
     bool HandleFontPickerKey(WPARAM key, bool in_search);
 
-    static void StageCallback(void* ctx, const wchar_t* text);
 
     void StartOverlayChange(bool enable);
 
-    void StartPackImport(const std::wstring& source_path);
+    bool StartPackImport(const std::wstring& source_path);
 
-    void StopLocaleWorker();
+    void FinishLocaleUpdate(LocaleUpdateInfo result);
+    void FinishPackImport(PackImportResult result);
 
     void RemoveLocaleUpdateZip();
 
@@ -838,6 +601,7 @@ struct SpellbookApp {
     // -------------------------------------------------------------------------
     // Full Frame Composite
     // -------------------------------------------------------------------------
+    bool NeedsContinuousRender() const noexcept;
     void PaintFrame(HDC copy_to_dc = nullptr);
 
     // -------------------------------------------------------------------------
@@ -856,6 +620,9 @@ struct SpellbookApp {
     // -------------------------------------------------------------------------
     void HandleMouseMove(int mx, int my);
 
+    void SelectSettingSegment(HitId hit);
+    void CancelToggleKeyCapture();
+    bool HandleToggleKeyCapture(WPARAM vk);
     void HandleLButtonDown(int mx, int my);
 
     void HandleLButtonDblClk(int mx, int my);

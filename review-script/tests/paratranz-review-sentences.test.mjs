@@ -21,6 +21,16 @@ const {
 } = require('../userscript/30-sentences.js');
 const flow = require('../userscript/40-flow.js');
 
+function declareMembers(owner, ...members) {
+  const references = members.map(member => {
+    member.key ??= owner.key + '.leaf.' + (member.id ?? member.original);
+    return { key: member.key, original: member.original };
+  });
+  owner.context += '\nTemplate members: ' + JSON.stringify(references);
+}
+
+const slotBinding = (token, sourceExpression, rows, sourceIndex = 0) => ({ token, sourceExpression, rows, sourceIndex });
+
 test('fast index selects the exact owner of a repeated leaf and edits only that sentence', () => {
   const makeGroup = (name, id, translation) => {
     const pointer = `/story/${name}`;
@@ -125,6 +135,7 @@ test('template leaves remain complete when the API returns them before or after 
     ['foo', 'bar', 'root'], ['bar', 'foo', 'root'],
   ]) {
     const rows = makeRows(order);
+    declareMembers(rows.find(row => row.id === 1), ...rows.filter(row => row.id !== 1));
     const sentences = rebuildFile(rows);
     assert.equal(sentences.length, 1, order.join(','));
     const sentence = sentences[0];
@@ -225,12 +236,14 @@ test('fixed text from a translated template is preserved while token identities 
   const rows = [
     {
       key: 'entrance.name', original: '⟦Name:01⟧', translation: '高塔', stage: 2,
+      context: '所属槽位：⟦Name:01⟧',
     },
     {
       key: 'entrance.__template__', original: 'You enter ⟦Name:01⟧.', translation: '你进入⟦Name:01⟧。', stage: 2,
       context: '完整句子：You enter ⟦Name:01⟧.\nSlots:\n⟦Name:01⟧ = the tower',
     },
   ];
+  declareMembers(rows[1], rows[0]);
   const [sentence] = rebuildFile(rows);
   assert.equal(sentence.translation, '你进入高塔。');
   assert.equal(sentence.row.key, 'entrance.__template__');
@@ -249,7 +262,7 @@ test('fixed token references without a direct leaf do not leak source brackets i
   assert.equal(sentence.slotBindings[0].targetExpression, '');
 });
 
-test('body template derives positional choices from legacy complete-sentence context', () => {
+test('complete-sentence context alone does not declare positional slots or claim leaves', () => {
   const rows = [
     {
       key: 'legacy.__body_template__', original: 'You ⟦Name:01⟧ for ⟦Place:02⟧.',
@@ -261,9 +274,12 @@ test('body template derives positional choices from legacy complete-sentence con
     { key: 'tower', original: 'the tower', translation: '高塔', stage: 2 },
     { key: 'camp', original: 'the camp', translation: '营地', stage: 2 },
   ];
-  const [sentence] = rebuildFile(rows);
-  assert.equal(sentence.translation, '你前往{高塔|营地}，并向{点头|挥手}致意。');
-  assert.equal(sentence.templateTranslation, '你前往⟦Place:02⟧，并向⟦Name:01⟧致意。');
+  const sentences = rebuildFile(rows);
+  const [sentence] = sentences;
+  assert.equal(sentence.translation, rows[0].translation);
+  assert.equal(sentence.englishComplete, rows[0].original);
+  assert.deepEqual(sentence.rows.map(row => row.key), [rows[0].key]);
+  assert.deepEqual(sentences.slice(1).map(item => item.translation), ['点头', '挥手', '高塔', '营地']);
 });
 
 test('body template cannot omit a slot identity from its Chinese translation', () => {
@@ -271,6 +287,7 @@ test('body template cannot omit a slot identity from its Chinese translation', (
     key: 'empty.__body_template__', original: 'You ⟦Name:01⟧.', translation: '你保持沉默。', stage: 0,
     context: 'Source expression: You ⟦Name:01⟧.\nSlots:\n⟦Name:01⟧ = {nod|wave}',
   }, { key: 'nod', original: 'nod', translation: '点头', stage: 2 }];
+  declareMembers(rows[0], rows[1]);
   const result = rebuildFile(rows);
   assert.equal(result.length, 1);
   assert.equal(result[0].row.key, 'nod');
@@ -296,6 +313,7 @@ test('structured template reorders complete fragment slots, merges leaves afterw
     { id: 32, original: 'turns left', translation: '向左转', stage: 3 },
     { id: 33, original: 'waits', translation: '等待', stage: 3 },
   ];
+  declareMembers(rows[0], ...rows.slice(1));
   const result = rebuildFile(rows);
   assert.equal(result.length, 1, 'leaf rows belong to the template and must not become standalone sentences');
   assert.equal(result[0].source, 'Before {quietly|} after {turns left|waits}.');
@@ -337,6 +355,7 @@ test('real Slash template expands Chinese leaves only inside the Chinese fixed s
     { id: 406, original: 'chest', translation: '胸膛', stage: 3 },
     { id: 407, original: 'torso', translation: '躯干', stage: 3 },
   ];
+  declareMembers(rows[0], ...rows.slice(1));
   const result = rebuildFile(rows);
   assert.equal(result.length, 1);
   const sentence = result[0];
@@ -344,7 +363,7 @@ test('real Slash template expands Chinese leaves only inside the Chinese fixed s
   assert.equal(sentence.sourceTemplate, 'you ⟦Slash:01⟧ ⟦Violently:02⟧ across his ⟦Chest:03⟧.');
   assert.equal(sentence.targetTemplate, '你将剑刃⟦Slash:01⟧ ⟦Violently:02⟧他的⟦Chest:03⟧上。');
   assert.equal(sentence.englishComplete, 'you {slash|cut} {violently|savagely} across his {chest|torso}.');
-  assert.equal(sentence.chineseComplete, '你将剑刃{劈过|划过} {狠狠地|凶猛地}他的{胸膛|躯干}上。');
+  assert.equal(sentence.chineseComplete, '你将剑刃{劈过|划过}{狠狠地|凶猛地}他的{胸膛|躯干}上。');
   assert.deepEqual(completeSentenceView(sentence), {
     english: sentence.englishComplete,
     chinese: sentence.chineseComplete,
@@ -365,6 +384,7 @@ test('adjacent optional fragments keep their own translated leaves and empty alt
       stage: 3, context: `完整句子：Pick ${source}.\nSlots:\n${token} = ${source}` },
     ...[['One', '甲'], ['Two', '乙'], ['Other', '丙']].map(([original, translation], index) =>
       ({ id: index + 2, original, translation, stage: 3 }))];
+    declareMembers(rows[0], ...rows.slice(1));
     const [sentence] = rebuildFile(rows);
     assert.deepEqual(completeSentenceView(sentence), { english: `Pick ${source}.`, chinese: `选${target}。` });
   }
@@ -378,7 +398,7 @@ test('nested combat fixture rebuilds the complete Chinese sentence from template
     '⟦Effort:02⟧ = {less than full force|precise in measure}',
     '⟦Enough:03⟧ = {already enough|more than enough}',
     '⟦Result:04⟧ = {{hit|force} you {staggering|backward|stumbling}|{draw blood|taste your own blood}}',
-  ].join('\\n');
+  ].join('\n');
   const rows = [
     { key: 'fight.__template__', original: 'His ⟦Strike:01⟧ appears ⟦Effort:02⟧, but ⟦Enough:03⟧, enough to ⟦Result:04⟧.', translation: '他这⟦Strike:01⟧看似⟦Effort:02⟧，但⟦Enough:03⟧，足以⟦Result:04⟧。', stage: 3, context },
     { original: '⟦Strike:01⟧', translation: '{一击|一招}', stage: 3 },
@@ -386,11 +406,13 @@ test('nested combat fixture rebuilds the complete Chinese sentence from template
     { original: '⟦Enough:03⟧', translation: '{已经足够|绰绰有余}', stage: 3 },
     { original: '⟦Result:04⟧', translation: '{{打得|逼得}你{踉跄不稳|向后退去|跌跌撞撞}|{见血|尝到自己鲜血的滋味}}', stage: 3 },
   ];
+  for (const row of rows.slice(1)) row.context = '所属槽位：' + row.original;
+  declareMembers(rows[0], ...rows.slice(1));
   const [sentence] = rebuildFile(rows);
   assert.equal(sentence.chineseComplete, '他这{一击|一招}看似{未尽全力|分寸精准}，但{已经足够|绰绰有余}，足以{{打得|逼得}你{踉跄不稳|向后退去|跌跌撞撞}|{见血|尝到自己鲜血的滋味}}。');
 });
 
-test('malformed template leaf cannot collapse the complete Chinese sentence', () => {
+test('malformed template translation falls back to its declared leaves without adopting an undeclared sentence', () => {
   const rows = [
     { id: 601, key: 'collapse.__template__', original: 'he ⟦Action:01⟧ now', translation: '割开', stage: 2,
       context: 'Source expression: he ⟦Action:01⟧ now\n完整句子：he {cuts|slashes} now\n包含叶子：\n⟦Action:01⟧ = {cuts|slashes}' },
@@ -398,11 +420,14 @@ test('malformed template leaf cannot collapse the complete Chinese sentence', ()
     { id: 603, original: 'slashes', translation: '划过', stage: 2 },
     { id: 604, original: 'he cuts now', translation: '他割开了', stage: 2 },
   ];
-  const [sentence] = rebuildFile(rows);
+  declareMembers(rows[0], rows[1], rows[2]);
+  const [sentence, standalone] = rebuildFile(rows);
   assert.equal(sentence.kind, 'template');
   assert.equal(sentence.englishComplete, 'he {cuts|slashes} now');
-  assert.equal(sentence.chineseComplete, '他割开了');
+  assert.equal(sentence.chineseComplete, 'he {割开|划过} now');
   assert.notEqual(sentence.chineseComplete, '割开');
+  assert.equal(standalone.row.id, 604);
+  assert.equal(standalone.chineseComplete, '他割开了');
 });
 
 test('token-only Chinese template preserves an explicit reordered slot sequence', () => {
@@ -425,10 +450,11 @@ test('token-only Chinese template preserves an explicit reordered slot sequence'
     { id: 504, original: 'belly', translation: '肚子', stage: 2 },
     { id: 505, original: 'gnaws at you with', translation: '啃噬着你', stage: 2 },
   ];
+  declareMembers(rows[0], ...rows.slice(1));
   const [sentence] = rebuildFile(rows);
   assert.equal(sentence.kind, 'template');
   assert.equal(sentence.targetTemplate, '⟦TheAchingInYour:01⟧ ⟦GnawsAtYouWith:04⟧ ⟦Belly:03⟧ ⟦Empty:02⟧');
-  assert.equal(sentence.chineseComplete, '你腹中的疼痛 啃噬着你 肚子 空荡荡的');
+  assert.equal(sentence.chineseComplete, '你腹中的疼痛啃噬着你肚子空荡荡的');
   assert.ok(sentence.chineseComplete.indexOf('啃噬着你') < sentence.chineseComplete.indexOf('肚子'));
   assert.ok(sentence.chineseComplete.indexOf('肚子') < sentence.chineseComplete.indexOf('空荡荡的'));
   assert.equal(sentence.englishComplete, 'the aching in your empty belly gnaws at you with');
@@ -474,6 +500,7 @@ test('canonical template without a target template stays visible using source te
   },
   { original: 'slash', translation: '劈过', stage: 3 },
   { original: 'cut', translation: '划过', stage: 3 }];
+  declareMembers(rows[0], ...rows.slice(1));
   const result = rebuildFile(rows);
   assert.equal(result.length, 1);
   assert.equal(result[0].kind, 'template');
@@ -493,6 +520,7 @@ test('partially translated template leaves preserve untranslated source choices 
   { original: 'wait', translation: '', stage: 0 },
   { original: 'quietly', translation: '悄悄地', stage: 3 },
   { original: 'boldly', translation: '', stage: 0 }];
+  declareMembers(rows[0], ...rows.slice(1));
   const [sentence] = rebuildFile(rows);
   assert.equal(sentence.chineseComplete, '先{转身|wait}，然后{悄悄地|boldly}。');
   assert.equal(sentence.fallbackStatus, 'partial-leaves');
@@ -514,10 +542,13 @@ test('duplicate slot identity invalidates a translated template without hiding i
     translation: '⟦One:01⟧、⟦One:01⟧和⟦Two:02⟧', stage: 3,
     context: '完整句子：{one} and {two}\n包含叶子：\n⟦One:01⟧ = one\n⟦Two:02⟧ = two',
   }, { original: 'one', translation: '一', stage: 3 }, { original: 'two', translation: '二', stage: 3 }];
-  assert.deepEqual(rebuildFile(rows).map(sentence => [sentence.source, sentence.translation]), [
+  declareMembers(rows[0], ...rows.slice(1));
+  const result = rebuildFile(rows);
+  assert.deepEqual(result.map(sentence => [sentence.source, sentence.translation]), [
     ['one', '一'],
     ['two', '二'],
   ]);
+  assert.equal(result.authorDiagnostics[0].authorTargetIssues[0].reason, 'source-proof-required');
 });
 
 test('foreign slot identity invalidates a translated template without hiding its visible leaves', () => {
@@ -526,6 +557,7 @@ test('foreign slot identity invalidates a translated template without hiding its
     translation: '⟦One:01⟧、⟦Two:02⟧和⟦Three:03⟧', stage: 3,
     context: '完整句子：{one} and {two}\n包含叶子：\n⟦One:01⟧ = one\n⟦Two:02⟧ = two',
   }, { original: 'one', translation: '一', stage: 3 }, { original: 'two', translation: '二', stage: 3 }];
+  declareMembers(rows[0], ...rows.slice(1));
   assert.deepEqual(rebuildFile(rows).map(sentence => [sentence.source, sentence.translation]), [
     ['one', '一'],
     ['two', '二'],
@@ -537,6 +569,7 @@ test('untranslated real-text leaf remains visible when its invalid template cann
     key: 'invalid.__body_template__', original: 'A ⟦One:01⟧', translation: '甲', stage: 3,
     context: '完整句子：A {one}\n包含叶子：\n⟦One:01⟧ = one',
   }, { key: 'invalid.one', original: 'one', translation: '', stage: 0 }];
+  declareMembers(rows[0], rows[1]);
   const result = rebuildFile(rows);
   assert.equal(result.length, 1);
   assert.equal(result[0].row.key, 'invalid.one');
@@ -551,6 +584,7 @@ test('translated real-text row remains visible when its invalid template cannot 
     key: 'invalid.one', original: 'one', translation: '一', stage: 3,
     context: '完整句子：A one',
   }];
+  declareMembers(rows[0], rows[1]);
   const result = rebuildFile(rows);
   assert.equal(result.length, 1);
   assert.equal(result[0].row.key, 'invalid.one');
@@ -607,6 +641,7 @@ test('body template expands Hurry choices and preserves a separate row with the 
       context: '完整句子：You {hurry|walk} with the Sergeant to the training ground, and he wraps the base of his staff in leather.',
     },
   ];
+  declareMembers(rows[0], rows[1], rows[2]);
   const result = rebuildFile(rows);
   assert.equal(result.length, 2);
   assert.equal(result[0].source, bodySource);
@@ -636,6 +671,7 @@ test('nested YouNod and Indicate legacy templates are resolved into one Chinese 
     },
     { id: 15, key: 'indicate', original: indicateSource, translation: '你{示意|打手势让|比划着让|挥手让}他{站到指定|进入指定|回到指定}{位置|阵地}。', stage: 2 },
   ];
+  declareMembers(rows[0], ...rows.slice(1));
   const result = rebuildFile(rows);
   assert.equal(result.length, 1);
   assert.equal(result[0].source, parentSource);
@@ -666,6 +702,8 @@ test('nested body templates emit only the owning parent sentence', () => {
     { id: 102, original: 'x', translation: '艾', stage: 2 },
     { id: 103, original: 'y', translation: '伊', stage: 2 },
   ];
+  declareMembers(rows[0], rows[1]);
+  declareMembers(rows[1], rows[2], rows[3]);
   const result = rebuildFile(rows);
   assert.equal(result.length, 1, 'a child body is part of its parent, not another sentence');
   assert.equal(result[0].row.id, 100);
@@ -702,6 +740,7 @@ test('YouSeemToRemember keeps an empty breathlessness branch', () => {
     { original: 'Good', translation: '很好', stage: 2 },
     { original: 'Excellent', translation: '太棒了', stage: 2 },
   ];
+  declareMembers(rows[0], ...rows.slice(1));
   const result = rebuildFile(rows);
   assert.equal(result.length, 1);
   assert.equal(
@@ -719,6 +758,7 @@ test('sentence helpers resolve current row, proximity context, and slot leaf row
     { id: 13, key: 'leave', original: 'leave', translation: '离开', stage: 2 },
     { id: 14, key: 'last', original: 'Last', translation: '最后一句', stage: 2, context: '完整句子：Last' },
   ];
+  declareMembers(rows[1], rows[2], rows[3]);
   const sentences = rebuildFile(rows);
   const current = rows.find(row => row.id === 12);
   const candidates = findSentenceCandidates(sentences, current);
@@ -739,7 +779,7 @@ test('postpositive review-only roots remain visible without runtime leaf rows', 
     context: [
       'Source expression: {BuildingBlock:article} little girl {you met|∅}',
       'Slots:',
-      '⟦Article:01⟧ = {a|an}',
+      '⟦Article:01⟧ = {BuildingBlock:article}',
       '⟦YouMet:02⟧ = {you met|∅}',
     ].join('\n'),
   };
@@ -773,6 +813,7 @@ test('flow nodes resolve token and fixed text rows without losing sentence order
     { id: 11, key: 'enter', original: 'enter', translation: '进入', stage: 2 },
     { id: 12, key: 'leave', original: 'leave', translation: '离开', stage: 2 },
   ];
+  declareMembers(rows[0], rows[1], rows[2]);
   const [sentence] = rebuildFile(rows);
   const tokenRows = rowsForFlowEntry(sentence, { english: { type: 'token', value: 'Name:01' } }, rows);
   assert.deepEqual(tokenRows.map(row => row.id), [11, 12]);
@@ -790,6 +831,7 @@ test('flow navigation keeps fixed nodes on the current template and token rows i
   const sentence = {
     row: body,
     rows: [body, nearby],
+    slotBindings: [slotBinding('⟦Name:01⟧', '{enter|leave}', [nearby])],
     context: {
       sourceExpression: 'You ⟦Name:01⟧.',
       fullSentence: 'You ⟦Name:01⟧.',
@@ -811,7 +853,8 @@ test('current template and untranslated slot rows map by key to root and all own
   };
   const slot = { id: 101, key: 'choice.slot', original: '⟦Choice:01⟧', translation: '', stage: 0, __rowIndex: 1 };
   const same = { id: 102, key: 'choice.same', original: 'same', translation: '相同', __rowIndex: 2 };
-  const sentence = { row: body, rows: [body, slot, same], context: currentRowContext(body) };
+  const sentence = { row: body, rows: [body, slot, same], context: currentRowContext(body),
+    slotBindings: [slotBinding('⟦Choice:01⟧', '{same|other}', [slot, same])] };
   const model = flow.buildModel({ ...sentence, source: body.original, templateTranslation: body.translation, mode: 'bilingual' });
 
   const templateTarget = flowTargetForRow(sentence, { id: 999, key: 'body.__body_template__', original: 'wrong duplicate' }, model, [slot, same]);
@@ -837,7 +880,9 @@ test('duplicate leaf text selects the occurrence owned by the exact row identity
   const first = { id: 201, key: 'one.same', original: 'same', translation: '第一处', __rowIndex: 1 };
   const second = { id: 202, key: 'two.same', original: 'same', translation: '', stage: 0, __rowIndex: 3 };
   const rows = [body, first, { id: 203, key: 'one.first', original: 'first', translation: '第一', __rowIndex: 2 }, second];
-  const sentence = { row: body, rows, context: currentRowContext(body) };
+  const sentence = { row: body, rows, context: currentRowContext(body), slotBindings: [
+    slotBinding('⟦One:01⟧', '{same|first}', [first, rows[2]]), slotBinding('⟦Two:02⟧', '{same|second}', [second], 1),
+  ] };
   const model = flow.buildModel({ ...sentence, source: body.original, templateTranslation: body.translation, mode: 'bilingual' });
   const sameLeaves = model.leaves.filter(entry => entry.english?.type === 'text' && entry.english.value === 'same');
   assert.equal(sameLeaves.length, 2);
@@ -872,7 +917,8 @@ test('slot navigation retains an untranslated key and excludes equal-source rows
   };
   const untranslated = { id: 401, key: 'choice.same', original: 'same', translation: '', stage: 0, __rowIndex: 1 };
   const collision = { id: 402, key: 'other.same', original: 'same', translation: '另一句译文', __rowIndex: 2 };
-  const sentence = { row: body, rows: [body, untranslated], context: currentRowContext(body) };
+  const sentence = { row: body, rows: [body, untranslated], context: currentRowContext(body),
+    slotBindings: [slotBinding('⟦Choice:01⟧', 'same', [untranslated])] };
   const rows = rowsForFlowEntry(sentence, { english: { type: 'token', value: 'Choice:01' } }, [untranslated, collision]);
   assert.deepEqual(rows.map(row => row.key), ['choice.same']);
   assert.equal(rows[0].translation, '');
@@ -885,7 +931,8 @@ test('same key across pages is disambiguated by fileId and rowIndex in slot owne
   };
   const owned = { key: 'shared.same', fileId: 12, rowIndex: 101, original: 'same', translation: '' };
   const otherPage = { key: 'shared.same', fileId: 13, rowIndex: 1, original: 'same', translation: '错误页' };
-  const sentence = { row: body, rows: [body, owned], context: currentRowContext(body) };
+  const sentence = { row: body, rows: [body, owned], context: currentRowContext(body),
+    slotBindings: [slotBinding('⟦Choice:01⟧', 'same', [owned])] };
   const mapped = mapSentenceSlots(sentence, [otherPage, owned]);
   assert.deepEqual(mapped.byToken['⟦Choice:01⟧'].candidates.map(row => [row.fileId, row.rowIndex]), [[12, 101]]);
   const model = flow.buildModel({ ...sentence, source: body.original, templateTranslation: body.translation, mode: 'bilingual' });
@@ -952,6 +999,7 @@ test('every visible non-structural row is claimed by identity or emitted as its 
     { id: 706, key: 'repeat.second', original: 'Repeated fixed text.', translation: '', stage: 0 },
     { id: 707, key: 'blank.source', original: '', translation: '不可见', stage: 2 },
   ];
+  declareMembers(rows[0], rows[1], rows[2]);
   const expectedIdentity = index => rowIdentityKey({ ...rows[index], __rowIndex: index });
   const assertCoverage = rebuilt => {
     const covered = rebuilt.flatMap(sentence => sentence.rows).map(row => rowIdentityKey(row));

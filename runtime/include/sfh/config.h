@@ -1,5 +1,6 @@
 #pragma once
 #include "sfh/locale.h"
+#include "sfh/log.h"
 #include "sfh/typography_engine.h"
 #include "sfh/vector_font_binding.h"
 #include <array>
@@ -46,6 +47,7 @@ struct PunctuationRules {
     bool repeat_until_stable{true};
     bool remove_cjk_interword_spaces{true};
     std::vector<PunctuationReplacement> replacements;
+    std::string_view combat_pronouns_tsv{};
 };
 
 PunctuationRules compiled_punctuation_rules();
@@ -58,6 +60,8 @@ public:
     const std::string* spirit_name_for(std::string_view original_name) const noexcept;
     std::span<const SpiritNameMapping> spirit_names() const noexcept;
     const std::optional<std::filesystem::path>& locale_root() const noexcept;
+    void use_packed_locale() noexcept { locale_root_.reset(); }
+    LogSeverity log_level() const noexcept { return log_level_; }
     const std::optional<std::filesystem::path>& ui_textures_root() const noexcept;
     const std::optional<LocaleConfig>& locale() const noexcept;
     bool combat_zh_punctuation_cleanup_enabled() const noexcept;
@@ -72,7 +76,7 @@ public:
     const PunctuationRules& developer_punctuation_rules() const noexcept;
 
 private:
-    std::filesystem::path font_root_;
+    LogSeverity log_level_{LogSeverity::warning};
     std::optional<std::filesystem::path> ui_textures_root_;
     std::optional<std::filesystem::path> locale_root_;
     std::optional<LocaleConfig> locale_;

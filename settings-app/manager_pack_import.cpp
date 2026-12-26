@@ -203,7 +203,8 @@ bool ReadRegularFileBytes(const fs::path& path, std::size_t max_bytes, std::stri
 }
 
 bool CollectFromZip(const fs::path& zip_path, const fs::path& game_root, const fs::path& zlib_override,
-                    PackFiles& out, std::wstring& error) {
+                    PackFiles& out, std::wstring& error, const PackImportProgress& progress) {
+    if (progress) progress(PackImportStage::extract, 0.0);
     std::string raw;
     if (!ReadRegularFileBytes(zip_path, kMaxZipBytes, raw, error)) return false;
     const auto* bytes = reinterpret_cast<const std::uint8_t*>(raw.data());
@@ -234,7 +235,7 @@ bool CollectFromZip(const fs::path& zip_path, const fs::path& game_root, const f
     const std::uint16_t total_entries = ReadLe16(bytes + eocd + 10);
     const std::uint32_t cd_size = ReadLe32(bytes + eocd + 12);
     const std::uint32_t cd_offset = ReadLe32(bytes + eocd + 16);
-    if (static_cast<std::uint64_t>(cd_offset) + cd_size > len || total_entries > kMaxImportFiles * 4) {
+    if (static_cast<std::uint64_t>(cd_offset) + cd_size > eocd || total_entries > kMaxImportFiles * 4) {
         error = L"ZIP 中央目录范围无效。";
         return false;
     }
@@ -278,90 +279,102 @@ bool CollectFromZip(const fs::path& zip_path, const fs::path& game_root, const f
         const std::string_view raw_name(reinterpret_cast<const char*>(bytes + pos + 46), name_len);
         pos += 46 + name_len + extra_len + comment_len;
 
-        if (raw_name.empty() || raw_name.ends_with('/') || raw_name.ends_with('\\')) continue;
         std::wstring entry_name;
-        if (!DecodeZipEntryName(raw_name, (flags & 0x0800u) != 0, entry_name)) {
-            if (!DecodeZipEntryName(raw_name, false, entry_name)) continue;
+        if (!DecodeZipEntryName(raw_name, (flags & 0x0800u) != 0, entry_name) &&
+            !DecodeZipEntryName(raw_name, false, entry_name)) {
+            error = L"ZIP 条目路径无效。";
+            return false;
         }
         std::vector<std::wstring> parts;
         if (!SplitSafeRelativePath(entry_name, parts)) {
             error = L"ZIP 内包含非法路径：" + entry_name;
             return false;
         }
-        const auto relative = PackPath(parts);
-        if (relative.empty()) continue;
+        const bool is_directory = raw_name.ends_with('/') || raw_name.ends_with('\\');
+        const auto relative = is_directory ? std::string{} : PackPath(parts);
         if ((flags & 0x0001u) != 0) {
             error = L"不支持加密的 ZIP 压缩包。";
             return false;
         }
         const auto file_limit = relative == locale_overlay_path ? kMaxOverlayBytes : kMaxFileBytes;
-        if (out.size() >= kMaxImportFiles || uncomp_size > file_limit ||
+        if ((!relative.empty() && out.size() >= kMaxImportFiles) || uncomp_size > file_limit ||
             total_unpacked + uncomp_size > kMaxTotalImportBytes) {
             error = L"汉化包内文件数量或总大小超出限制。";
             return false;
         }
 
-        if (static_cast<std::uint64_t>(lfh_offset) + 30 > len || ReadLe32(bytes + lfh_offset) != 0x04034b50u) {
+        if (static_cast<std::uint64_t>(lfh_offset) + 30 > cd_offset ||
+            ReadLe32(bytes + lfh_offset) != 0x04034b50u) {
             error = L"ZIP 本地文件头损坏。";
             return false;
         }
         const std::uint16_t lfh_name_len = ReadLe16(bytes + lfh_offset + 26);
         const std::uint16_t lfh_extra_len = ReadLe16(bytes + lfh_offset + 28);
         const std::uint64_t data_off = static_cast<std::uint64_t>(lfh_offset) + 30 + lfh_name_len + lfh_extra_len;
-        if (data_off + comp_size > len) {
+        if (data_off + comp_size > cd_offset) {
             error = L"ZIP 条目数据区越界。";
             return false;
         }
 
-        std::string payload;
+        std::string decoded;
+        std::string_view payload;
         if (method == 0) {
             if (comp_size != uncomp_size) {
                 error = L"ZIP Stored 条目长度不一致。";
                 return false;
             }
-            payload.assign(reinterpret_cast<const char*>(bytes + data_off), comp_size);
+            payload = std::string_view(raw).substr(static_cast<std::size_t>(data_off), comp_size);
         } else if (method == 8) {
             if (!ensure_inflater()) {
                 error = L"缺少 zlib1.dll，无法解压 Deflate 压缩的汉化包。";
                 return false;
             }
-            payload.resize(uncomp_size);
+            decoded.resize(uncomp_size);
             if (!native_archive_io::zlib_inflate_raw(*inflater,
                     std::as_bytes(std::span(bytes + data_off, comp_size)),
-                    std::as_writable_bytes(std::span(payload)))) {
+                    std::as_writable_bytes(std::span(decoded)))) {
                 error = L"ZIP 条目解压失败或内容损坏。";
                 return false;
             }
+            payload = decoded;
         } else {
             error = L"不支持的 ZIP 压缩算法（仅支持 Stored 与 Deflate）。";
             return false;
         }
 
-        if (relative == locale_overlay_path && ZipCrc32(payload) != crc) {
-            error = L"译文覆盖包的 ZIP CRC32 校验失败。";
+        if (ZipCrc32(payload) != crc ||
+            ((flags & 0x0008u) == 0 && ReadLe32(bytes + lfh_offset + 14) != crc)) {
+            error = L"ZIP CRC32 校验失败：" + entry_name;
             return false;
         }
         total_unpacked += payload.size();
-        if (!out.emplace(relative, std::move(payload)).second) {
-            error = L"更新包内存在重复路径：" + fs::path(relative).wstring();
-            return false;
+        if (!relative.empty()) {
+            if (method == 0) decoded.assign(payload);
+            if (!out.emplace(relative, std::move(decoded)).second) {
+                error = L"更新包内存在重复路径：" + fs::path(relative).wstring();
+                return false;
+            }
         }
+        if (progress && idx + 1 < total_entries)
+            progress(PackImportStage::extract, static_cast<double>(idx + 1) / static_cast<double>(total_entries));
     }
+    if (pos != cd_offset + cd_size) {
+        error = L"ZIP 中央目录条目数量无效。";
+        return false;
+    }
+    if (progress) progress(PackImportStage::extract, 1.0);
     return true;
 }
 
-bool CollectFromDirectory(const fs::path& dir_path, PackFiles& out, std::wstring& error) {
-    std::size_t total_bytes = 0;
+bool CollectFromDirectory(const fs::path& dir_path, PackFiles& out, std::wstring& error,
+                          const PackImportProgress& progress) {
+    if (progress) progress(PackImportStage::read, 0.0);
     std::error_code ec;
     const auto localization = dir_path / L"localization";
     if (!fs::exists(localization)) return true;
+    std::vector<std::pair<std::string, fs::path>> sources;
     const auto update_manifest = dir_path / kUpdateManifest;
-    if (fs::exists(update_manifest)) {
-        std::string content;
-        if (!ReadRegularFileBytes(update_manifest, kMaxFileBytes, content, error)) return false;
-        total_bytes = content.size();
-        out.emplace(kUpdateManifest, std::move(content));
-    }
+    if (fs::exists(update_manifest)) sources.emplace_back(kUpdateManifest, update_manifest);
     for (auto it = fs::recursive_directory_iterator(localization, fs::directory_options::none, ec);
          !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
         const auto st = it->symlink_status(ec);
@@ -371,32 +384,44 @@ bool CollectFromDirectory(const fs::path& dir_path, PackFiles& out, std::wstring
         if (!SplitSafeRelativePath(rel, parts)) continue;
         const auto relative = PackPath(parts);
         if (relative.empty()) continue;
-        if (out.size() >= kMaxImportFiles) {
+        if (sources.size() >= kMaxImportFiles) {
             error = L"导入目录内的文件数量超出限制。";
             return false;
         }
+        sources.emplace_back(relative, it->path());
+    }
+    if (ec) {
+        error = L"遍历导入目录失败。";
+        return false;
+    }
+    std::size_t total_bytes = 0;
+    std::size_t files_read = 0;
+    for (const auto& [relative, path] : sources) {
         std::string payload;
         const auto file_limit = relative == locale_overlay_path ? kMaxOverlayBytes : kMaxFileBytes;
-        if (!ReadRegularFileBytes(it->path(), file_limit, payload, error)) return false;
+        if (!ReadRegularFileBytes(path, file_limit, payload, error)) return false;
         if (total_bytes + payload.size() > kMaxTotalImportBytes) {
             error = L"导入目录总大小超出限制。";
             return false;
         }
         total_bytes += payload.size();
         out.emplace(relative, std::move(payload));
-    }
-    if (ec) {
-        error = L"遍历导入目录失败。";
-        return false;
+        ++files_read;
+        if (progress) progress(PackImportStage::read, static_cast<double>(files_read) / static_cast<double>(sources.size()));
     }
     return true;
 }
 
 }  // namespace
 
+bool IsCurrentLocalePak(std::string_view pak) noexcept {
+    return CheckLocalePakDirectory(pak) == LocalePakFormat::current;
+}
+
 PackImportResult ImportLocalizationPack(const std::filesystem::path& game_root,
                                         const std::filesystem::path& source_path,
-                                        const std::filesystem::path& zlib_path_override) {
+                                        const std::filesystem::path& zlib_path_override,
+                                        const PackImportProgress& progress) {
     PackImportResult result;
     if (game_root.empty() || !game_root.is_absolute()) {
         result.error = L"游戏目录路径无效。";
@@ -412,9 +437,9 @@ PackImportResult ImportLocalizationPack(const std::filesystem::path& game_root,
     try {
         PackFiles files;
         if (fs::is_directory(st)) {
-            if (!CollectFromDirectory(source_path, files, result.error)) return result;
+            if (!CollectFromDirectory(source_path, files, result.error, progress)) return result;
         } else if (fs::is_regular_file(st) && AsciiLower(source_path.extension().wstring()) == L".zip") {
-            if (!CollectFromZip(source_path, game_root, zlib_path_override, files, result.error)) return result;
+            if (!CollectFromZip(source_path, game_root, zlib_path_override, files, result.error, progress)) return result;
         }
         const auto overlay = files.find(locale_overlay_path);
         if (overlay == files.end()) {
@@ -451,7 +476,9 @@ PackImportResult ImportLocalizationPack(const std::filesystem::path& game_root,
         }
         artifacts.emplace_back(locale_overlay_path, std::move(overlay->second));
         artifacts.emplace_back(kInstalledUpdateManifest, std::move(receipt->second));
-        if (!CommitLocalePak(game_root, artifacts, result.error)) return result;
+        std::function<void(double)> write_progress;
+        if (progress) write_progress = [&progress](double fraction) { progress(PackImportStage::write, fraction); };
+        if (!CommitLocalePak(game_root, artifacts, result.error, write_progress)) return result;
         result.ok = true;
         result.files_imported = artifacts.size() - 1;
     } catch (const std::exception&) {

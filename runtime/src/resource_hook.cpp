@@ -1,25 +1,15 @@
 #include "resource_hook.h"
 
+#include "sfh/hook_slot.h"
 #include "sfh/objc_objects.h"
 
-#include <atomic>
-#include <bit>
 #include <cstdint>
 #include <limits>
 #include <mutex>
+#include <optional>
 #include <span>
 
 namespace sfh {
-
-std::optional<LocaleResourceRequest> normalize_locale_resource_request(
-    std::string_view resource) noexcept {
-    const auto dot = resource.rfind('.');
-    if (dot == 0 || dot == std::string_view::npos) return std::nullopt;
-    const auto type = resource.substr(dot + 1);
-    if (type == "json" || type == "inkcontent" || type == "html")
-        return LocaleResourceRequest{resource.substr(0, dot), type};
-    return std::nullopt;
-}
 
 struct ResourceHookState::State {
     State(const RuntimeApi& api_value, UiTextureLoader ui_texture_loader_value,
@@ -43,35 +33,9 @@ namespace {
 using ResourceFn = ObjcId (*)(ObjcId, Selector, ObjcId, ObjcId);
 
 HookStateSlot<ResourceHookState::State> hook_state;
-// Keep the most recently retired callback state reachable for callers which
-// captured the replacement IMP before rollback.  The callback is a single
-// process-wide function pointer, so it cannot carry its state in the IMP
-// itself.  This fallback is deliberately consulted only when no live state is
-// installed; it also bypasses the retired gate, whose owner may already have
-// gone out of scope.
-std::atomic<std::shared_ptr<ResourceHookState::State>> retired_hook_state;
+HookSlot retired_original;
 std::mutex hook_install_mutex;
 thread_local bool resource_hook_active{};
-
-template <typename Function>
-Function typed_imp(Imp implementation) noexcept {
-    static_assert(sizeof(Function) == sizeof(Imp));
-    return std::bit_cast<Function>(implementation);
-}
-
-template <typename Function>
-Imp callback_imp(Function callback) noexcept {
-    static_assert(sizeof(Function) == sizeof(Imp));
-    return std::bit_cast<Imp>(callback);
-}
-
-struct ReentrancyGuard {
-    explicit ReentrancyGuard(bool& value) noexcept : slot(value), previous(value) { slot = true; }
-    ~ReentrancyGuard() { slot = previous; }
-
-    bool& slot;
-    bool previous;
-};
 
 ResourceBytes load_store_ui_texture(const void* context, std::string_view resource,
                                     std::string_view type, LocaleMode mode) noexcept {
@@ -81,22 +45,10 @@ ResourceBytes load_store_ui_texture(const void* context, std::string_view resour
 
 ObjcId resource_hook(ObjcId self, Selector command, ObjcId resource_name,
                      ObjcId resource_type) noexcept {
-    const auto active_state = hook_state.acquire();
-    const auto retired = active_state ? nullptr : retired_hook_state.load(std::memory_order_acquire);
-    auto* const state = active_state ? active_state.get() : retired.get();
-    if (!state) return nullptr;
-    if (!active_state) {
-        const auto original = state->original.wait();
-        if (!original) return nullptr;
-        try {
-            return typed_imp<ResourceFn>(original)(self, command, resource_name, resource_type);
-        } catch (...) {
-            return nullptr;
-        }
-    }
-    if (!state->gate) return nullptr;
-    auto call = state->gate->enter();
-    const auto original = state->original.wait();
+    const auto state = hook_state.acquire();
+    std::optional<HookGate::CallToken> call;
+    if (state) call.emplace(state->gate->enter());
+    const auto original = state ? state->original.wait() : retired_original.load();
     if (!original) return nullptr;
     const auto delegate = [&]() noexcept -> ObjcId {
         try {
@@ -105,7 +57,7 @@ ObjcId resource_hook(ObjcId self, Selector command, ObjcId resource_name,
             return nullptr;
         }
     };
-    if (!call.extension_enabled() || resource_hook_active) return delegate();
+    if (!call || !call->extension_enabled() || resource_hook_active) return delegate();
     ReentrancyGuard guard{resource_hook_active};
 
     try {
@@ -230,8 +182,8 @@ void ResourceHookState::retire_after_rollback() noexcept {
         if (!state_->prepared || state_->retired) return;
         state_->retired = true;
         state_->prepared = false;
+        if (state_->stage_started) retired_original.store(state_->original.wait());
         state_->stage_started = false;
-        retired_hook_state.store(state_, std::memory_order_release);
         hook_state.clear(state_.get());
     } catch (...) {
     }

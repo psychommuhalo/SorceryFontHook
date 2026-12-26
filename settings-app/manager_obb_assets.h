@@ -35,9 +35,9 @@ struct MonsterRef {
 };
 
 struct ObbAssetBundle {
-    DecodedImage flag_left;       // common.obb/choice-flag-left.ktx (PBGRA)
-    DecodedImage flag_right;      // common.obb/choice-flag-right.ktx (PBGRA)
-    DecodedImage linen_scrap;     // common.obb/canvas1.ktx (PBGRA)
+    DecodedImage flag_left;
+    DecodedImage flag_right;
+    DecodedImage linen_scrap;
     float linen_scrap_pad_x_ratio{};  // Padding on one side / original texture width
     float linen_scrap_pad_y_ratio{};  // Padding on one side / original texture height
     DecodedImage canvas_highlight;
@@ -49,9 +49,9 @@ struct ObbAssetBundle {
     DecodedImage gold_medallion;
     DecodedImage red_seal;
     DecodedImage red_seal_hi;
-    DecodedImage separator;       // common.obb/settings-menu-item-separator.png (PBGRA)
-    std::array<DecodedImage, 6> spellbook_pages;  // common.obb pages 04L, 05R, 06L, 07R, 11L, 13R (PBGRA)
-    DecodedImage feathered_map;   // s1.obb/S1_map.crn inked + Gaussian-blurred radial feather (PBGRA)
+    DecodedImage separator;
+    std::array<DecodedImage, 6> spellbook_pages;  // 04L, 05R, 06L, 07R, 11L, 13R (PBGRA)
+    DecodedImage feathered_map;
     std::vector<MonsterRef> monsters;  // All numeric illustrations in s1.obb & s2.obb
 };
 
@@ -74,9 +74,13 @@ void PremultiplyBgraInPlace(DecodedImage& img);
 void BakeSoftAlphaShadow(DecodedImage& img, int pad_px, int blur_radius,
                          int offset_x, int offset_y, float peak_alpha);
 
-// Load runtime UI textures + monster catalog from the game's local OBB archives.
-// Missing OBBs simply leave the corresponding images empty so the UI degrades gracefully.
-void LoadObbAssetBundle(const std::wstring& game_root, ObbAssetBundle& bundle);
+void LoadHomePngs(ObbAssetBundle& bundle);
+void LoadSettingsPngs(ObbAssetBundle& bundle);
+// Decode the six precomposited JPEG pages; their leaf masks are applied after loading.
+void LoadSpellbookPngs(ObbAssetBundle& bundle);
+
+// Read the local story archives when the monster catalog is requested.
+void LoadObbMonsterCatalog(const std::wstring& game_root, ObbAssetBundle& bundle);
 
 // Decode a single monster illustration (straight BGRA32 + true .img display dimensions).
 bool LoadMonsterImage(const MonsterRef& ref, const std::wstring& game_root, DecodedImage& out);
@@ -85,7 +89,7 @@ bool LoadMonsterImage(const MonsterRef& ref, const std::wstring& game_root, Deco
 bool ComposeLinearBurnMonsterPage(const DecodedImage& leaf_right_straight, const DecodedImage& monster,
                                   bool is_left_page, DecodedImage& out_premultiplied);
 
-// Fit upright spellbook artwork to the parchment and preserve the leaf alpha mask.
+// Apply the mirrored or right leaf alpha mask to an opaque 683x1024 spellbook page.
 bool ComposeSpellbookLeafPage(const DecodedImage& leaf_right_straight, const DecodedImage& spell_page,
                               bool is_left_page, DecodedImage& out_premultiplied);
 

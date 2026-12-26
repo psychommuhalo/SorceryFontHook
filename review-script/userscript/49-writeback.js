@@ -14,7 +14,8 @@
   'use strict';
 
   const core = root.SorceryParaTranz?.core || require('./15-core.js');
-  const { parseBraceExpr, serializeBraceExpr, matchingBrace, sourcePointer: rowPointer } = core;
+  const { parseBraceExpr, serializeBraceExpr, matchingBrace, braceGroups, sameLogicalFile,
+    sameWritebackRow: sameRow, sourcePointer: rowPointer } = core;
   const ownerApi = root.SorceryParaTranz?.owner || require('./49-owner.js');
   const sentences = root.SorceryParaTranz?.sentences || require('./30-sentences.js');
   const { TOKEN_RE, TOKEN_ONE_RE, tokenList, hasCjkOutsideTokens, safeSourceExpression, TEMPLATE_SUFFIX_RE,
@@ -46,24 +47,12 @@
   // Template rows own the fixed skeleton. They are never leaf targets: a
   // natural-language edit may update the root skeleton, while dynamic values
   // must be written only to occurrence-level leaf rows.
-  const isTemplateRow = row => TEMPLATE_SUFFIX_RE.test(rowKey(row));
+  const isTemplateRow = ownerApi.isTemplateRow;
   const rowFile = row => trim(rowValue(row, ['fileId', 'file_id', '__fileId', 'relative_path', 'relativePath', 'file', 'path', '__file']));
-  const sameLogicalFile = ownerApi.sameLogicalFile;
   const rowIndex = row => core.rowIdentity(row).index;
   const rowId = row => core.rowIdentity(row).id;
   const rowOriginal = row => trim(core.rowIdentity(row).original);
   const rowIdentity = row => core.rowIdentityKey(row, 'writeback');
-  const sameRow = (left, right) => {
-    if (!left || !right) return false;
-    if (left === right) return true;
-    if (!sameLogicalFile(left, right)) return false;
-    const a = core.rowIdentity(left);
-    const b = core.rowIdentity(right);
-    // A shard-local index can repeat in another physical file.
-    if (a.physical && b.physical && a.physical.toLowerCase() !== b.physical.toLowerCase()
-        && !(a.id && a.id === b.id)) return false;
-    return core.sameRow(left, right, { writeback: true });
-  };
 
   function diagnostics(code, message, extra = {}) {
     return { code, message, ...extra };
@@ -132,34 +121,6 @@
     return missing.length || unknown.length
       ? diagnostics('irreversible', 'template slot identities are missing, duplicated, or unknown', { missing, unknown })
       : null;
-  }
-
-  // Scan balanced {...} groups.  Sorcery expressions can contain nested
-  // choices (for example {{spins|turns} his sword|...}), so a regular
-  // non-greedy regexp is insufficient here.
-  function braceGroups(value) {
-    const source = text(value);
-    const groups = [];
-    const stack = [];
-    const errors = [];
-    let start = -1;
-    for (let index = 0; index < source.length; index += 1) {
-      if (source[index] === '{') {
-        if (!stack.length) start = index;
-        stack.push(index);
-      } else if (source[index] === '}') {
-        if (!stack.length) errors.push({ start: index, end: index + 1, message: '多余 }' });
-        else {
-          stack.pop();
-          if (!stack.length) {
-            groups.push({ start, end: index + 1, value: source.slice(start, index + 1) });
-            start = -1;
-          }
-        }
-      }
-    }
-    stack.forEach(index => errors.push({ start: index, end: index + 1, message: '缺少 }' }));
-    return { groups, unbalanced: errors.length > 0, errors: errors.sort((a, b) => a.start - b.start) };
   }
 
   function assignmentFailure(groups, slots, assignment, extra, offset = 0, nested = false) {
@@ -721,11 +682,20 @@
   // large files when every slot repeats it. Keep duplicate buckets in source
   // order, then retain sameRow as the final authority for route/occurrence
   // identity and ambiguity semantics.
+  const rowLookupCache = new WeakMap();
+
   function buildRowLookup(rows) {
     const universe = Array.isArray(rows) ? rows : [];
+    const cached = rowLookupCache.get(universe);
+    if (cached && cached.snapshot.length === universe.length) {
+      let index = 0;
+      while (index < universe.length && cached.snapshot[index] === universe[index]) index += 1;
+      if (index === universe.length) return cached.lookup;
+    }
     const byId = new Map();
     const byKey = new Map();
     const byKeyIndex = new Map();
+    const resolved = new WeakMap();
     const add = (map, key, row) => {
       if (!key) return;
       const bucket = map.get(key);
@@ -733,10 +703,9 @@
       else map.set(key, [row]);
     };
     for (const row of universe) {
-      add(byId, rowId(row), row);
-      const key = rowKey(row);
+      const { id, key, index } = core.rowIdentity(row);
+      add(byId, id, row);
       add(byKey, key, row);
-      const index = rowIndex(row);
       if (key && index !== null) add(byKeyIndex, `${key}\u0000${index}`, row);
     }
     const candidatesFor = row => {
@@ -749,9 +718,13 @@
     };
     const resolveAll = row => {
       if (!row || typeof row !== 'object') return [];
-      return candidatesFor(row).filter(candidate => sameRow(candidate, row));
+      const cached = resolved.get(row);
+      if (cached) return cached;
+      const matches = candidatesFor(row).filter(candidate => sameRow(candidate, row));
+      resolved.set(row, matches);
+      return matches;
     };
-    return {
+    const lookup = {
       universe,
       resolveAll,
       resolveReference(reference) {
@@ -775,6 +748,8 @@
         return matches.length ? matches[0] : null;
       },
     };
+    rowLookupCache.set(universe, { snapshot: universe.slice(), lookup });
+    return lookup;
   }
 
   function sentenceRows(sentence, rows, lookup = null) {
@@ -1032,70 +1007,6 @@
         ownerPath, slotRef, slotLabel: humanSlotLabel(slot.token, sourceIndex),
       };
     });
-  }
-
-  function targetOrder(sentence, templateRow, slots) {
-    const template = trim(sentence?.templateTranslation || sentence?.slotTemplate
-      || rowValue(templateRow, ['translation', 'translated']));
-    const order = tokenList(template);
-    const byToken = new Map();
-    slots.forEach((slot, index) => {
-      const token = trim(slot?.token);
-      if (!token) return;
-      const values = byToken.get(token) || [];
-      values.push(slot);
-      byToken.set(token, values);
-    });
-    const ordered = order.map(token => {
-      const values = byToken.get(token) || [];
-      return values.shift() || null;
-    }).filter(Boolean);
-    for (const slot of slots) if (!ordered.includes(slot)) ordered.push(slot);
-    return ordered;
-  }
-
-  // Infer slot identity from the target alternatives when the complete input
-  // does not carry explicit ⟦Token⟧ markers.  Position alone is unsafe once a
-  // translated template has reordered slots, so only a unique assignment is
-  // accepted; otherwise the caller receives an ambiguity diagnostic.
-  function inferSlotOrder(groups, slots, sentence, allRows) {
-    const expected = slots.map(slot => splitAlternatives(slot.targetExpression || slot.expression));
-    const groupValues = groups.map(group => splitAlternatives(group.value));
-    const compatible = (groupIndex, slotIndex) => {
-      const actual = groupValues[groupIndex];
-      const wanted = expected[slotIndex];
-      if (actual.length !== wanted.length) return false;
-      for (let index = 0; index < actual.length; index += 1) {
-        if (!trim(wanted[index]) && trim(actual[index])) return false;
-        if (trim(wanted[index]) && !trim(actual[index])) return false;
-      }
-      // A changed translation may have no textual overlap with the old one;
-      // preserve only the structural emptiness pattern here.  If multiple
-      // slots share that pattern the assignment remains ambiguous and fails
-      // closed below.
-      return true;
-    };
-    const candidates = groupValues.map((_, groupIndex) => slots
-      .map((_, slotIndex) => slotIndex)
-      .filter(slotIndex => compatible(groupIndex, slotIndex)));
-    if (candidates.some(value => value.length === 0)) return { order: null, ambiguous: false };
-    const assignments = [];
-    const visit = (groupIndex, used, path) => {
-      if (assignments.length > 2) return;
-      if (groupIndex === candidates.length) {
-        assignments.push(path.slice());
-        return;
-      }
-      for (const slotIndex of candidates[groupIndex]) {
-        if (used.has(slotIndex)) continue;
-        used.add(slotIndex); path.push(slotIndex);
-        visit(groupIndex + 1, used, path);
-        path.pop(); used.delete(slotIndex);
-      }
-    };
-    visit(0, new Set(), []);
-    if (assignments.length !== 1) return { order: null, ambiguous: assignments.length > 1 };
-    return { order: assignments[0].map(index => slots[index]), ambiguous: false };
   }
 
   function resolveRows(slot, allRows, sentence, lookup = null) {
@@ -1958,6 +1869,17 @@
     return output;
   }
 
+  function choiceSkeleton(input, groups, order) {
+    const parts = [];
+    let cursor = 0;
+    for (const [index, group] of groups.entries()) {
+      parts.push(input.slice(cursor, group.start), order[index].token);
+      cursor = group.end;
+    }
+    parts.push(input.slice(cursor));
+    return parts.join('');
+  }
+
   function mapChildBody(child, actualText, allRows, assignedRows, depth = 0, options = {}, ownerPath = 'root') {
     const rowLookup = options.__rowLookup || buildRowLookup(allRows);
     if (!child) return { ok: false, updates: [], diagnostics: [diagnostics('ambiguous', 'nested child owner is missing')] };
@@ -1989,22 +1911,24 @@
       })]);
     }
     const slots = model.slots;
+    const choiceSlots = slots.filter(slot => !isOpaqueRuntimeSlot(slot)
+      && braceGroups(slot.expression || slot.targetExpression).groups.length > 0);
+    let currentSkeleton;
     if (typeof options.__currentText === 'string') {
       const current = braceGroups(options.__currentText);
-      const currentChoices = slots.filter(slot => !isOpaqueRuntimeSlot(slot)
-        && braceGroups(slot.expression || slot.targetExpression).groups.length > 0);
       const currentAssignment = !current.unbalanced && assignGroups(options.__currentText, current.groups,
-        currentChoices, model.template, model.sentence.ownerPath || ownerPath);
-      if (currentAssignment?.order) currentAssignment.order.forEach((slot, index) => {
-        slot.__currentExpression = current.groups[index].value;
-      });
+        choiceSlots, model.template, model.sentence.ownerPath || ownerPath);
+      if (currentAssignment?.order) {
+        currentAssignment.order.forEach((slot, index) => {
+          slot.__currentExpression = current.groups[index].value;
+        });
+        currentSkeleton = choiceSkeleton(options.__currentText, current.groups, currentAssignment.order).trim();
+      }
     }
     const opaqueError = opaqueRuntimeTokenError(slots, actualText);
     if (opaqueError) return resultOk([], [opaqueError]);
     const scanned = braceGroups(actualText);
     if (scanned.unbalanced) return { ok: false, updates: [], diagnostics: [diagnostics('irreversible', 'nested child input has unbalanced braces')] };
-    const choiceSlots = slots.filter(slot => !isOpaqueRuntimeSlot(slot)
-      && braceGroups(slot.expression || slot.targetExpression).groups.length > 0);
     if (!choiceSlots.length) {
       const skeleton = restoreOmittedFixedAnchor(restoreMissingFixedSlotTokens(
         replaceFixedSlotLiterals(trim(actualText), slots), slots, model.template,
@@ -2021,15 +1945,10 @@
           templateKey: rowKey(child), templateRowIndex: rowIndex(child) }, options.__inputOffset || 0, true)]);
     }
     const updates = [];
-    const skeletonParts = [];
-    let cursor = 0;
     const groups = scanned.groups;
     for (let groupIndex = 0; groupIndex < groups.length; groupIndex += 1) {
       const group = groups[groupIndex];
       const slot = assignment.order[groupIndex];
-      skeletonParts.push(text(actualText).slice(cursor, group.start));
-      skeletonParts.push(slot.token);
-      cursor = group.end;
       const nestedChildren = slot.childBodies || [];
       if (nestedChildren.length > 1) {
         const nested = mapNestedOwners(slot, group, groupIndex, model.sentence.ownerPath || ownerPath,
@@ -2141,11 +2060,13 @@
         updates.push(makeUpdate(row, value));
       }
     }
-    skeletonParts.push(text(actualText).slice(cursor));
-    const skeleton = restoreMissingFixedSlotTokens(
-      replaceFixedSlotLiterals(skeletonParts.join('').trim(), slots), slots, model.template,
-    );
-    if (skeleton !== model.template) updates.unshift(makeUpdate(child, skeleton));
+    const draftSkeleton = choiceSkeleton(actualText, groups, assignment.order).trim();
+    if (draftSkeleton !== currentSkeleton) {
+      const skeleton = restoreMissingFixedSlotTokens(
+        replaceFixedSlotLiterals(draftSkeleton, slots), slots, model.template,
+      );
+      if (skeleton !== model.template) updates.unshift(makeUpdate(child, skeleton));
+    }
     return resultOk(updates);
   }
 
@@ -2231,21 +2152,29 @@
   function foldUnchangedTargetSlots(sentence, templateRow, slots, input, rowLookup) {
     let value = text(input);
     const tokens = new Set();
-    const targets = new Map(slots.map(slot => {
-      const flow = slot.binding?.childBindings instanceof Map
-        ? root.SorceryParaTranz?.flow || require('./40-flow.js') : null;
-      const display = flow?.templateCompleteText({ ...sentence,
-          context: { sourceExpression: slot.token }, sourceTemplate: slot.token, targetTemplate: slot.token,
+    const directSlots = anchorModel(sentence)?.directSlots;
+    const targets = new Map();
+    const counts = new Map();
+    for (const slot of slots) {
+      const key = core.compositeKey(slot.sourceIndex, slot.token);
+      let target = directSlots?.get(key);
+      if (target === undefined && slot.binding?.childBindings instanceof Map) {
+        const flow = root.SorceryParaTranz?.flow || require('./40-flow.js');
+        target = flow?.templateCompleteText({ row: templateRow, rows: sentence.rows, opaqueDisplay: sentence.opaqueDisplay,
+          sourceTemplate: slot.token, targetTemplate: slot.token,
           slotBindings: [{ ...slot.binding, sourceIndex: 0 }],
-        });
-      return [slot, text(display?.chinese || slot.targetExpression)];
-    }));
+        })?.chinese;
+      }
+      target = normalizeSmartPaste(target ?? slot.targetExpression);
+      targets.set(slot, target);
+      counts.set(target, (counts.get(target) || 0) + 1);
+    }
     for (const slot of slots) {
       if (slot.binding?.literalBranches?.length
         || (slot.rows?.length && !slot.childBodies?.length && !hasNestedChoice(slot.expression))) continue;
       const target = targets.get(slot);
       if (!target || target === slot.token || !braceGroups(target).groups.length) continue;
-      if (slots.some(other => other !== slot && targets.get(other) === target)) continue;
+      if (counts.get(target) !== 1) continue;
       const start = value.indexOf(target);
       if (start < 0 || value.indexOf(target, start + target.length) >= 0) continue;
       if (rowIdentity(slot.binding?.ownerBody) !== rowIdentity(templateRow)) continue;
@@ -2647,15 +2576,10 @@
     }
     const ordered = assignedChoiceSlots;
     const updates = [];
-    const skeletonParts = [];
     const assignedRows = new Map();
-    let cursor = 0;
     for (let groupIndex = 0; groupIndex < scanned.groups.length; groupIndex += 1) {
       const group = scanned.groups[groupIndex];
-      skeletonParts.push(text(input).slice(cursor, group.start));
       const slot = ordered[groupIndex];
-      skeletonParts.push(slot.token);
-      cursor = group.end;
       if (slot.binding?.literalBranches?.length) {
         const edit = Array.isArray(scopedAssignments) ? scopedAssignments[groupIndex] : null;
         const mapped = mapLiteralBranchSlot(templateRow, slot, allRows, group.value, assignedRows, edit?.texts || edit?.leafTexts,
@@ -2790,9 +2714,8 @@
         updates.push(makeUpdate(row, value));
       }
     }
-    skeletonParts.push(text(input).slice(cursor));
     const skeleton = restoreMissingFixedSlotTokens(
-      replaceFixedSlotLiterals(skeletonParts.join(''), slots), slots, currentTemplate,
+      replaceFixedSlotLiterals(choiceSkeleton(input, scanned.groups, ordered), slots), slots, currentTemplate,
     );
     const hasFixedSlotLiteral = slots.some(slot => {
       if (braceGroups(slot.expression || slot.targetExpression).groups.length) return false;
@@ -2847,13 +2770,386 @@
       'current exact occurrence or template owner is unavailable', { reason: admission.reason });
   }
 
+  const anchorIntent = /\{\s*#/;
+  const anchorHeader = /^#([1-9]\d*) /;
+  const anchorModels = new WeakMap();
+  const fullWidthSyntax = { '｛': '{', '｜': '|', '｝': '}' };
+  const paragraphTags = /(?:<br\s*\/?>){2,}/gi;
+  const paragraphSize = tags => tags.match(/<br/gi).length;
+  const leafSyntax = /\{BuildingBlock:[^{}]+\}|⟦[^⟦⟧]+⟧|[{}|]/g;
+  const dynamicSyntax = /[{}⟦⟧]/;
+  const currentTranslation = row => text(rowValue(row, ['translation', 'translated', 'target']));
+  const comparablePaste = value => normalizeSmartPaste(value).replace(paragraphTags, tags => '<br>'.repeat(paragraphSize(tags)));
+  const equalPaste = (previous, next) => previous === next || comparablePaste(previous) === comparablePaste(next);
+
+  function normalizeSmartPaste(value) {
+    return text(value).replace(/\r\n?/g, '\n').replace(/[｛｜｝]/g, symbol => fullWidthSyntax[symbol])
+      .replace(/\n{2,}/g, lines => '<br>'.repeat(lines.length));
+  }
+
+  function leafStructure(value) {
+    let depth = 0;
+    const structure = [];
+    for (const [token] of value.matchAll(leafSyntax)) {
+      if (token === '{') depth += 1;
+      else if (token === '}') depth -= 1;
+      if (token !== '|' || depth > 0) structure.push(token);
+    }
+    return structure.join('\u0000');
+  }
+
+  function anchorModel(sentence) {
+    const ast = sentence?.sentenceAST;
+    if (!ast || typeof ast !== 'object') return null;
+    const cached = anchorModels.get(ast);
+    if (cached && cached.version === sentence.version) return cached.model;
+    const target = ast.chinese;
+    if (!target?.ownerRow || target.type !== 'sequence') return null;
+    const ids = new Map();
+
+    function build(tree) {
+      const occurrences = new Map();
+      function visit(node, scope, rootNode = false) {
+        const { row, ownerRow, slotToken, slotIndex } = node;
+        let key;
+        if (!rootNode && node.type === 'sequence' && ownerRow) {
+          key = slotToken ? core.compositeKey('slot', slotIndex, slotToken)
+            : core.compositeKey('owner', rowIdentity(ownerRow));
+        } else if (row && rowIdentity(row) !== rowIdentity(tree.ownerRow)) {
+          key = core.compositeKey('row', rowIdentity(row), node.occurrence ?? 0);
+        }
+        let id;
+        if (key) {
+          const reference = core.compositeKey(scope, key);
+          const occurrence = occurrences.get(reference) || 0;
+          occurrences.set(reference, occurrence + 1);
+          const occurrenceKey = core.compositeKey(scope, key, occurrence);
+          if (!ids.has(occurrenceKey)) ids.set(occurrenceKey, String(ids.size + 1));
+          id = ids.get(occurrenceKey);
+          scope = id;
+        }
+        const children = node.children?.flatMap(child => {
+          const part = visit(child, scope);
+          return part.type === 'sequence' ? part.children : [part];
+        });
+        const options = node.options?.map(child => visit(child, scope));
+        const content = { ...node, ...(children && { children }), ...(options && { options }) };
+        return id ? { type: 'anchor', id, content } : content;
+      }
+      return visit(tree, '', true);
+    }
+
+    if (ast.english) build(ast.english);
+    const model = build(target);
+    model.anchors = model.children.filter(node => node.type === 'anchor');
+    model.byId = new Map();
+    function collect(node) {
+      if (node.type === 'anchor') {
+        node.bindings = collect(node.content);
+        model.byId.set(node.id, node);
+        return node.bindings;
+      }
+      const bindings = (node.children || node.options || []).flatMap(collect);
+      if (node.type === 'sequence' && node.ownerRow && !node.slotToken) bindings.push(node.ownerRow);
+      if (node.row) bindings.push(node.row);
+      return bindings;
+    }
+    model.bindings = collect(model);
+    model.clipboard = renderAnchors(model);
+    model.normalizedClipboard = normalizeSmartPaste(model.clipboard);
+    model.directSlots = new Map();
+    model.unchangedSlots = null;
+    const grouped = new Map();
+    for (const { content } of model.anchors) {
+      if (!content.slotToken) continue;
+      const value = normalizeSmartPaste(renderAnchors(content, false));
+      model.directSlots.set(core.compositeKey(content.slotIndex, content.slotToken), value);
+      const tokens = grouped.get(value) || [];
+      tokens.push(content.slotToken);
+      grouped.set(value, tokens);
+    }
+    model.rowsByLookup = new WeakMap();
+    if (model.anchors.length && model.children.every(node => node.type === 'text'
+        || (node.type === 'anchor' && node.content.slotToken))
+        && [...grouped.keys()].every(value => value[0] === '{' || value[0] === '⟦')) {
+      model.unchangedSlots = grouped;
+      model.skeleton = model.children.map(node => node.type === 'anchor' ? node.content.slotToken : node.value).join('');
+    }
+    anchorModels.set(ast, { version: sentence.version, model });
+    return model;
+  }
+
+  function renderAnchors(node, numbered = true) {
+    if (node.type === 'anchor') {
+      if (numbered && node.numbered !== undefined) return node.numbered;
+      const value = renderAnchors(node.content, numbered);
+      if (!numbered) return value;
+      node.numbered = '{#' + node.id + ' ' + value + '}';
+      node.normalized = normalizeSmartPaste(node.numbered);
+      return node.numbered;
+    }
+    if (node.type === 'sequence') return node.children.map(child => renderAnchors(child, numbered)).join('');
+    if (node.options) {
+      const body = node.options.map(option => renderAnchors(option, numbered)).join('|');
+      return node.type === 'branch' ? '{{' + body + '}}' : '{' + body + '}';
+    }
+    return serializeBraceExpr(node);
+  }
+
+  function copyAnchoredSentence(sentence) {
+    const model = anchorModel(sentence);
+    const value = model ? model.clipboard : sentences.completeSentenceView(sentence).chinese;
+    return value.replace(paragraphTags, tags => '\n'.repeat(paragraphSize(tags)));
+  }
+
+  function boundAnchorRows(model, lookup) {
+    if (model.rowsByLookup.has(lookup)) return model.rowsByLookup.get(lookup);
+    const bound = new Map();
+    const repeated = new Set();
+    const seen = new Set();
+    for (const reference of model.bindings) {
+      const matches = lookup.resolveAll(reference);
+      if (matches.length !== 1) return null;
+      const row = matches[0];
+      if (seen.has(row)) repeated.add(row);
+      seen.add(row);
+      bound.set(reference, row);
+    }
+    const binding = { bound, repeated };
+    model.rowsByLookup.set(lookup, binding);
+    return binding;
+  }
+
+  function parseAnchors(input, model) {
+    const markers = /\{#([1-9]\d*) /g;
+    const replacement = [];
+    let masked = '';
+    let end = 0;
+    if (input.includes('\u0000')) throw new SyntaxError('invalid character in anchored input');
+    for (let match; (match = markers.exec(input));) {
+      const { index } = match;
+      const id = match[1];
+      const anchor = model.byId.get(id);
+      if (!anchor) throw new SyntaxError('anchor is unknown');
+      // Hide validated subtrees and physical leaf bodies from the brace parser.
+      const unchanged = input.startsWith(anchor.normalized, index);
+      if (!unchanged && anchor.content.type === 'sequence') continue;
+      const close = unchanged ? index + anchor.normalized.length - 1 : matchingBrace(input, index);
+      if (close < 0) throw new SyntaxError('unbalanced leaf anchor');
+      const leaf = unchanged ? undefined : input.slice(markers.lastIndex, close);
+      if (leaf !== undefined && anchorIntent.test(leaf)) throw new SyntaxError('leaf anchor contains another anchor');
+      masked += input.slice(end, index) + '⟦\u0000' + replacement.length + '⟧';
+      replacement.push({ type: 'anchor', id, unchanged, leaf });
+      end = close + 1;
+      markers.lastIndex = end;
+    }
+    masked += input.slice(end);
+
+    function visit(node) {
+      if (node.type === 'token' && node.value[0] === '\u0000') return replacement[Number(node.value.slice(1))];
+      if (node.type === 'sequence') return { ...node, children: node.children.map(visit) };
+      if (!node.options) return node;
+      const first = node.options[0]?.children[0];
+      if (node.type === 'choice' && first?.type === 'text' && /^\s*#/.test(first.value)) {
+        const header = first.value.match(anchorHeader);
+        if (!header) throw new SyntaxError('malformed writeback anchor');
+        const children = [...node.options[0].children];
+        const tail = first.value.slice(header[0].length);
+        if (tail) children[0] = { ...first, value: tail };
+        else children.shift();
+        for (const option of node.options.slice(1)) children.push({ type: 'text', value: '|' }, ...option.children);
+        return { type: 'anchor', id: header[1], content: visit({ type: 'sequence', children }) };
+      }
+      return { ...node, options: node.options.map(visit) };
+    }
+    return visit(parseBraceExpr(masked));
+  }
+
+  function anchoredWriteback(sentence, input, lookup) {
+    const fail = message => resultOk([], [diagnostics('invalid-anchor', message)]);
+    const model = anchorModel(sentence);
+    if (!model) return fail('sentence has no occurrence-bound AST');
+    const drafts = new Map();
+    const binding = boundAnchorRows(model, lookup);
+    if (!binding) return fail('anchor does not identify one current row');
+    const { bound: boundRows, repeated } = binding;
+
+    function stage(row, target) {
+      if (drafts.has(row) && drafts.get(row) !== target) {
+        throw new SyntaxError('repeated occurrences of the same row have different edits');
+      }
+      drafts.set(row, target);
+    }
+
+    function anchorIds(node) {
+      if (node.type === 'anchor') return [node.id];
+      return (node.children || node.options || []).flatMap(anchorIds);
+    }
+
+    function mapChoice(expected, actual) {
+      if (expected.type !== actual.type || expected.options.length !== actual.options.length) {
+        throw new SyntaxError('anchored choice topology changed');
+      }
+      const keys = expected.options.map(option => anchorIds(option).sort().join(','));
+      const used = new Set();
+      actual.options.forEach((option, index) => {
+        const key = anchorIds(option).sort().join(',');
+        const source = key ? keys.indexOf(key) : index;
+        if (source < 0 || keys[source] !== key || used.has(source)) {
+          throw new SyntaxError('anchored alternatives are missing, duplicated, or moved across choices');
+        }
+        used.add(source);
+        mapSequence(expected.options[source], option);
+      });
+    }
+
+    function leafTranslation(node, row, next) {
+      const previous = serializeBraceExpr(node);
+      if (equalPaste(previous, next)) return currentTranslation(row);
+      if (leafStructure(previous) !== leafStructure(next) || (previous.trim() && !next.trim())) {
+        throw new SyntaxError('anchored leaf text changed its syntax');
+      }
+      return next;
+    }
+
+    // A single leaf edit leaves the surrounding serialized tree byte-for-byte intact.
+    function editedLeaf() {
+      const source = model.normalizedClipboard;
+      let diff = 0;
+      while (diff < source.length && source.charCodeAt(diff) === input.charCodeAt(diff)) diff++;
+      const start = source.lastIndexOf('{#', diff);
+      if (start < 0) return null;
+      const body = source.indexOf(' ', start) + 1;
+      if (!body || body > diff) return null;
+      const anchor = model.byId.get(source.slice(start + 2, body - 1));
+      if (!anchor?.content.row || anchor.content.type === 'sequence' || !source.startsWith(anchor.normalized, start)) return null;
+      const row = boundRows.get(anchor.content.row);
+      if (repeated.has(row)) return null;
+      const end = start + anchor.normalized.length - 1;
+      const close = end + input.length - source.length;
+      if (diff > end || close < body || !input.endsWith(source.slice(end))) return null;
+      const next = input.slice(body, close);
+      if (/[{}\u0000]/.test(next)) return null;
+      const value = leafTranslation(anchor.content, row, next);
+      return resultOk(value === currentTranslation(row) ? [] : [makeUpdate(row, value)]);
+    }
+
+    function mapAnchor(expected, actual) {
+      const node = expected.content;
+      if (actual.unchanged) {
+        for (const reference of expected.bindings) {
+          const row = boundRows.get(reference);
+          if (repeated.has(row)) stage(row, currentTranslation(row));
+        }
+      } else if (node.type === 'sequence') {
+        if (!actual.content) throw new SyntaxError('invalid anchor boundary');
+        if (node.slotToken) mapSequence(node, actual.content);
+        else mapOwner(node, actual.content);
+      } else {
+        if (actual.leaf === undefined) throw new SyntaxError('invalid leaf anchor');
+        const row = boundRows.get(node.row);
+        stage(row, leafTranslation(node, row, actual.leaf));
+      }
+      return node.slotToken || (node.row ? text(rowValue(node.row, ['original', 'source'])) : '');
+    }
+
+    function mapSequence(expected, actual, owner = false) {
+      const anchors = new Map(expected.children.filter(node => node.type === 'anchor').map(node => [node.id, node]));
+      const structure = expected.children.filter(node => node.type !== 'anchor' && (!owner || node.type !== 'text'));
+      const inputStructure = actual.children.filter(node => node.type !== 'anchor' && (!owner || node.type !== 'text'));
+      const expectedAnchors = expected.children.filter(node => node.type === 'anchor').length;
+      if (structure.length !== inputStructure.length || anchors.size !== expectedAnchors) {
+        throw new SyntaxError('anchored expression topology changed');
+      }
+      let index = 0;
+      const skeleton = [];
+      for (const node of actual.children) {
+        if (node.type === 'anchor') {
+          const match = anchors.get(node.id);
+          if (!match) throw new SyntaxError('anchor is unknown, duplicated, or moved across owners');
+          anchors.delete(node.id);
+          const token = mapAnchor(match, node);
+          if (owner) skeleton.push(token);
+        } else if (owner && node.type === 'text') {
+          skeleton.push(node.value);
+        } else {
+          const original = structure[index++];
+          if (original.options && node.options) mapChoice(original, node);
+          else if (original.type !== node.type || !equalPaste(original.value, node.value)) {
+            throw new SyntaxError('fixed runtime expression changed');
+          }
+          if (owner) skeleton.push(serializeBraceExpr(original));
+        }
+      }
+      if (anchors.size) throw new SyntaxError('one or more required anchors are missing');
+      return skeleton.join('');
+    }
+
+    function mapOwner(expected, actual) {
+      const previous = expected.skeleton ??= expected.children.map(part => part.type === 'anchor'
+        ? part.content.slotToken || text(rowValue(part.content.row, ['original', 'source']))
+        : serializeBraceExpr(part)).join('');
+      const next = mapSequence(expected, actual, true);
+      const row = boundRows.get(expected.ownerRow);
+      stage(row, equalPaste(previous, next) ? currentTranslation(row) : next);
+    }
+
+    try {
+      if (input === model.normalizedClipboard) return resultOk([]);
+      const direct = editedLeaf();
+      if (direct) return direct;
+      mapOwner(model, parseAnchors(input, model));
+      const updates = [];
+      for (const [row, target] of drafts) if (target !== currentTranslation(row)) updates.push(makeUpdate(row, target));
+      return resultOk(updates);
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+      return fail(error.message);
+    }
+  }
+
+  function restoreUneditedAnchors(sentence, input, lookup) {
+    const model = anchorModel(sentence);
+    if (!model?.unchangedSlots) return null;
+    const parts = [];
+    for (const [value, tokens] of model.unchangedSlots) {
+      let end = 0;
+      for (const token of tokens) {
+        const start = input.indexOf(value, end);
+        if (start < 0) return null;
+        end = start + value.length;
+        parts.push({ start, end, token });
+      }
+      if (input.indexOf(value, end) >= 0) return null;
+    }
+    parts.sort((left, right) => left.start - right.start);
+    let result = '';
+    let end = 0;
+    for (const part of parts) {
+      const gap = input.slice(end, part.start);
+      if (part.start < end || dynamicSyntax.test(gap)) return null;
+      result += gap + part.token;
+      end = part.end;
+    }
+    const tail = input.slice(end);
+    if (dynamicSyntax.test(tail)) return null;
+    const binding = boundAnchorRows(model, lookup);
+    if (!binding) {
+      return resultOk([], [diagnostics('ambiguous', 'unchanged choice members lack exact current occurrence identities')]);
+    }
+    const owner = binding.bound.get(model.ownerRow);
+    const skeleton = result + tail;
+    return resultOk(equalPaste(model.skeleton, skeleton) || currentTranslation(owner) === skeleton
+      ? [] : [makeUpdate(owner, skeleton)]);
+  }
+
   function reverseMapInput(sentence, rows, inputText, inputMode = 'complete', options = {}) {
     const mode = trim(inputMode || 'complete').toLowerCase();
     const assignmentMode = ['full', 'compatible', 'simple'].includes(trim(options?.assignmentMode).toLowerCase())
       ? trim(options.assignmentMode).toLowerCase() : 'compatible';
     // Empty-alternative markers are interpreted by the owning choice mapper,
     // not erased from fixed prose, including whitespace and literal ∅.
-    const input = text(inputText);
+    const input = normalizeSmartPaste(inputText);
     if (!sentence || !Array.isArray(rows) || !input.trim()) {
       const result = resultOk([], [diagnostics('invalid-input', 'sentence, rows, and input text are required')]);
       result.assignmentMode = assignmentMode;
@@ -2861,6 +3157,16 @@
     }
     let result;
     const rowLookup = buildRowLookup(rows);
+    if (mode === 'complete' || mode === 'template') {
+      if (anchorIntent.test(input)) return { ...anchoredWriteback(sentence, input, rowLookup), assignmentMode };
+      if (options.requireAnchors && anchorModel(sentence)?.anchors.length) {
+        return { ...resultOk([], [diagnostics('invalid-anchor', 'required anchors are missing')]), assignmentMode };
+      }
+      if (mode === 'complete' && !options.assignments?.length) {
+        const restored = restoreUneditedAnchors(sentence, input, rowLookup);
+        if (restored) return { ...restored, assignmentMode };
+      }
+    }
     const mapperOptions = { ...options, __rowLookup: rowLookup };
     const currentTemplate = mode === 'template' || mode === 'complete'
       ? templateRowFor(sentence, rows, rowLookup) : null;
@@ -2878,8 +3184,8 @@
     const exactMembersResolve = currentMembers.length > 0
       && currentMembers.every(member => rowLookup.resolveAll(member).length === 1);
     const exactNoopView = Boolean(currentTemplate && rowLookup.resolveAll(currentTemplate).length === 1
-      && exactMembersResolve && (text(inputText) === currentCompleteView
-        || (mode === 'template' && text(inputText) === text(rowValue(currentTemplate, ['translation', 'translated', 'target'])))));
+      && exactMembersResolve && (input === normalizeSmartPaste(currentCompleteView)
+        || (mode === 'template' && input === normalizeSmartPaste(rowValue(currentTemplate, ['translation', 'translated', 'target'])))));
     const scanned = braceGroups(input);
     const needsLeafMapping = options.assignments?.length || sentence.slotBindings?.some(slot =>
       slot.literalBranches?.some(branch => branch.segments.length > 1 || branch.segments.some(({row}) =>
@@ -2962,6 +3268,7 @@
     const message = String(item?.message || item?.detail || '');
     const number = Number.isInteger(item?.templateIndex) ? item.templateIndex + 1 : index + 1;
     if (item?.summary) return `模板 ${number}：${item.summary}`;
+    if (code === 'invalid-anchor') return '请保留原句的全部编号及子模板结构';
     if (code === 'ambiguous' && /permutation|assignment|multiple.*(?:owner|template)/i.test(message)) {
       return `模板 ${number}：请确认槽位或子模板的对应关系`;
     }
@@ -2973,6 +3280,8 @@
 
   return {
     reverseMapInput,
+    copyAnchoredSentence,
+    normalizeSmartPaste,
     contextOf,
     normalizeEmptyMarkers,
     rowIdentity,

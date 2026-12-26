@@ -24,6 +24,7 @@ std::wstring ResolveAssetUrl(std::wstring_view mirror_url, std::wstring_view fee
 bool HttpFetchText(std::wstring_view url, std::size_t max_bytes, int timeout_ms,
                    const std::atomic_bool* cancel_flag, std::string& out_text,
                    std::wstring& out_error);
+// Progress returns to zero when an attempt restarts. The destination is replaced after verification.
 bool HttpDownloadVerifiedFile(std::wstring_view url, const std::filesystem::path& destination,
                               std::uint64_t expected_size, std::string_view expected_sha256,
                               std::uint64_t max_bytes, const DownloadProgress& progress_cb,

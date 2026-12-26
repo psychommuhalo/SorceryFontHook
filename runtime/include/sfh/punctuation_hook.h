@@ -55,11 +55,10 @@ class PunctuationHookState {
 public:
     struct State;
 
-    PunctuationHookState(const RuntimeApi& api, bool enabled, const LocaleState* locale_state,
+    PunctuationHookState(const RuntimeApi& api, bool combat_cleanup_enabled, const LocaleState* locale_state,
                          Logger* logger = nullptr, PunctuationRules rules = {}) noexcept;
-    PunctuationHookState(const RuntimeApi& api, bool enabled, bool static_zh,
+    PunctuationHookState(const RuntimeApi& api, bool combat_cleanup_enabled, bool static_zh,
                          Logger* logger = nullptr, PunctuationRules rules = {}) noexcept;
-    // Combat and story hooks share the punctuation transaction.
     bool prepare(RuntimeBridge& bridge, HookGate& gate) noexcept;
     bool stage(HookTransaction& transaction) noexcept;
     void retire_after_rollback() noexcept;

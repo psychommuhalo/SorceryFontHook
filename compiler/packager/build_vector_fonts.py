@@ -17,7 +17,7 @@ from compiler.packager.apply import read_obb_index
 from compiler.packager.build_contracts import load_font_build_config
 from compiler.packager.font_converter.calibration import calibrate
 from compiler.packager.font_converter.model import read_template_font
-from compiler.packager.font_converter.profile_config import _load_profile
+from compiler.packager.font_converter.profile_config import load_profile
 from compiler.packager.font_converter.source_font import read_font_codepoints
 
 
@@ -60,8 +60,11 @@ def build_vector_fonts(
     *,
     fallback_font: Path | None = None,
 ) -> dict[str, Path]:
-    names = load_font_build_config(config_path).release_profiles
-    profiles = {name: _load_profile(profile_root / name) for name in names}
+    config = load_font_build_config(config_path)
+    profiles = {
+        name: load_profile(profile_root / name, config.profiles.get(name))
+        for name in config.release_profiles
+    }
     shared = profile_root.parent / "font-shared"
     fallbacks = (
         ("fallback-ofl.otf", (fallback_font or shared / "ChillDuanHeiSongPro_Regular.otf").resolve()),

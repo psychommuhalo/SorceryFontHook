@@ -124,6 +124,8 @@ public:
               OriginalImpSlot& original_slot) noexcept;
     Imp stage(ObjcMethod method, std::string_view encoding, Imp replacement,
               OriginalImpSlot& original_slot, Imp expected_original) noexcept;
+    bool record_added(ObjcMethod method, std::string_view encoding, Imp rollback_imp,
+                      OriginalImpSlot& original_slot) noexcept;
     std::size_t checkpoint() const noexcept { return records_.size(); }
     bool rollback_to(std::size_t checkpoint) noexcept;
     void commit() noexcept;

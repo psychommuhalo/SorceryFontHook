@@ -6,9 +6,12 @@
   const STYLE_ID = `${ROOT_ID}-style`;
   const UI_KEY = '__sorceryParaTranzReviewUI';
   const LIFECYCLE_KEY = '__sorceryParaTranzReviewLifecycle';
-  const FILE_CACHE_SIZE = 2;
+  const FILE_CACHE_SIZE = 6;
+  const TAB_MARKER = 'data-sorcery-paratranz-review-tab';
+  const TAB_LABEL = 'Sorcery校对';
   const translationOf = row => String(row?.translation ?? row?.translated ?? '');
-  const fileIdOf = row => row?.fileId ?? row?.file_id ?? row?.__fileId ?? row?.file?.id;
+  const fileIdOf = row => [row?.fileId, row?.file_id, row?.__fileId, row?.file?.id, row?.file]
+    .find(value => (typeof value === 'number' || typeof value === 'string') && /^\d+$/.test(String(value)));
   const pathname = location => location?.pathname || String(location?.href || location || '').replace(/^[^:]+:\/\/[^/]+/, '').split(/[?#]/, 1)[0];
   const projectFromLocation = location => Number(/^\/projects\/(\d+)(?:\/|$)/.exec(pathname(location))?.[1]) || null;
   const isStringsRoute = location => /^\/projects\/\d+\/strings(?:\/|$)/.test(pathname(location));
@@ -139,6 +142,9 @@
     #${ROOT_ID}[data-sorcery-popout-shell="true"] .pt-settings{padding:12px 16px}
     #${ROOT_ID}[data-sorcery-popout-shell="true"] .pt-card{margin:12px 16px 0;padding:14px 16px}
     #${ROOT_ID}[data-sorcery-popout-shell="true"] .pt-flow{margin:12px 16px 16px}
+    #${ROOT_ID} [data-field="battle"]{margin:10px 16px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:var(--pt-muted)}
+    #${ROOT_ID} [data-field="battle"] p{margin:4px 0}
+    #${ROOT_ID} [data-field="battle"] [data-round="current"]{color:var(--pt-ink)}
     #${ROOT_ID} .pt-writeback-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--pt-line) 75%,transparent);transition:opacity var(--pt-motion-ui) var(--pt-motion-ease),transform var(--pt-motion-ui) var(--pt-motion-ease)}
     #${ROOT_ID} .pt-writeback-dialog{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--pt-scrim);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:1;transition:opacity var(--pt-motion-panel) var(--pt-motion-ease)}
     #${ROOT_ID} .pt-writeback-dialog-content{position:relative;display:flex;flex-direction:column;width:min(46rem,100%);max-height:calc(100dvh - 40px);min-height:0;overflow:hidden;border:1px solid var(--pt-line);border-radius:14px;background:var(--pt-panel);color:var(--pt-ink);box-shadow:var(--pt-shadow-lg);opacity:1;transform:translateY(0) scale(1);transition:transform var(--pt-motion-panel) var(--pt-motion-ease),opacity var(--pt-motion-panel) var(--pt-motion-ease)}
@@ -367,54 +373,10 @@
       targetTemplate: template ? targetTemplate : undefined, currentRowOverlay: null };
   }
 
-  // Keep shared row references when moving the current sentence to the pop-out.
-  function packFlowSentence(sentence) {
-    if (!sentence) return null;
-    const rows = [];
-    const refs = new Map();
-    const context = value => value && typeof value === 'object' ? ({
-      sourceExpression: value.sourceExpression, fullSentence: value.fullSentence, slotLabels: value.tokens,
-      slots: value.slots?.map(slot => ({ label: slot.token, expression: slot.expression })),
-    }) : value;
-    const ref = row => {
-      if (!row) return -1;
-      if (!refs.has(row)) {
-        const { id, key, original, index, route, physical } = namespace.core.rowIdentity(row);
-        refs.set(row, rows.length);
-        rows.push({ id, key, original, stage: row.stage, rowIndex: index ?? undefined, logicalRoute: route,
-          __file: route || !fileIdOf(row) ? physical : '',
-          __fileId: fileIdOf(row), translation: translationOf(row), context: context(row.context), __ptContext: context(row.__ptContext) });
-      }
-      return refs.get(row);
-    };
-    const pack = value => ({ kind: value.kind, version: value.version, source: value.source, translation: value.translation,
-      displayTemplate: value.displayTemplate, opaqueDisplay: value.opaqueDisplay, expandedTarget: value.expandedTarget,
-      englishComplete: value.englishComplete, chineseComplete: value.chineseComplete, sourceTemplate: value.sourceTemplate,
-      targetTemplate: value.targetTemplate, context: context(value.context), row: ref(value.row), members: (value.rows || []).map(ref),
-      slotBindings: (value.slotBindings || []).map(binding => ({ label: binding.token, sourceIndex: binding.sourceIndex,
-        sourceExpression: binding.sourceExpression, targetExpression: binding.targetExpression, rows: (binding.rows || []).map(ref),
-        children: (binding.childBodies || []).map(ref), paths: [...(binding.childBodyPaths || [])].map(([row, path]) => [ref(row), path]),
-        targetPaths: [...(binding.childTargetBodyPaths || [])].map(([row, path]) => [ref(row), path]),
-        bindings: [...(binding.childBindings || [])].map(([row, child]) => [ref(row), pack(child)]),
-      })),
-    });
-    return { value: pack(sentence), rows };
-  }
-
-  function unpackFlowSentence(snapshot) {
-    if (!snapshot?.value) return null;
-    const context = value => value && typeof value === 'object' ? ({ ...value, tokens: value.slotLabels,
-      slots: value.slots?.map(slot => ({ token: slot.label, expression: slot.expression })) }) : value;
-    const rows = snapshot.rows.map(row => ({ ...row, context: context(row.context), __ptContext: context(row.__ptContext) }));
-    const unpack = value => ({ ...value, context: context(value.context), row: rows[value.row], rows: value.members.map(index => rows[index]),
-      slotBindings: value.slotBindings.map(binding => ({ token: binding.label, sourceIndex: binding.sourceIndex,
-        sourceExpression: binding.sourceExpression, targetExpression: binding.targetExpression, rows: binding.rows.map(index => rows[index]),
-        childBodies: binding.children.map(index => rows[index]), childBodyPaths: new Map(binding.paths.map(([index, path]) => [rows[index], path])),
-        childTargetBodyPaths: new Map(binding.targetPaths.map(([index, path]) => [rows[index], path])),
-        childBindings: new Map(binding.bindings.map(([index, child]) => [rows[index], unpack(child)])),
-      })),
-    });
-    return unpack(snapshot.value);
+  function enabledRoute(location, options) {
+    if (!isStringsRoute(location)) return false;
+    const ids = options.projectIds ?? namespace.uiSettings.loadSettings().projectIds;
+    return !ids.length || String(ids).split(/,\s*/).includes(String(projectFromLocation(location)));
   }
 
   function createUI(options = {}) {
@@ -430,7 +392,7 @@
     const readOnly = Boolean(options.isPopoutChild);
     const settings = options.settings ? settingsApi.normalizeSettings(options.settings) : settingsApi.loadSettings();
     const host = options.host || doc.createElement('section');
-    host.id = ROOT_ID;
+    host.setAttribute('id', ROOT_ID);
     host.className = 'tab sorcery-review-tab';
     host.dataset.theme = themeOf(doc, settings.theme, win);
     if (readOnly && doc.documentElement?.dataset) doc.documentElement.dataset.theme = host.dataset.theme;
@@ -457,6 +419,7 @@
         <section data-complete-language="chinese"><div class="pt-label">译文</div><div class="pt-translation" data-field="translation"
           role="textbox" aria-label="完整中文译文" aria-multiline="true" spellcheck="false"></div>${writebackApi.markup}</section>
       </div>
+      <section data-field="battle" hidden></section>
       <div class="pt-flow" data-field="flow"></div></div>`;
     const field = name => host.querySelector(`[data-field="${name}"]`);
     const action = name => host.querySelector(`[data-action="${name}"]`);
@@ -466,7 +429,7 @@
     const graphTools = field('flow-tools');
     const panelStatus = field('fallback-status');
     const body = host.querySelector('.pt-body');
-    const state = { window: win, host, deps, settings, rows: [], fileCache: new Map(), activeRow: null, activeSentence: null,
+    const state = { window: win, projectId: projectFromLocation(win.location), host, deps, settings, rows: [], fileCache: new Map(options.initialFileCache), activeRow: null, activeSentence: null,
       resolvedRow: null, loadedFile: null, loadingFile: null, requestSerial: 0, error: '', tokenStatus: '', destroyed: false };
     win[UI_KEY] = state;
     let entry = null;
@@ -474,6 +437,7 @@
     let inventory = null;
     let stopCurrent = null;
     let observing = false;
+    let lastRouteHref = win.location?.href;
     let lastRenderKey = null;
     let lastFlowSentence = null;
     let lastFlowMode = '';
@@ -487,10 +451,16 @@
     let layoutSession = null;
     let popoutChild = null;
     let publishedSentence = null;
-    const activeFile = () => String(site?.currentFileId?.(win.location) ?? fileIdOf(state.activeRow) ?? state.loadedFile ?? '');
+    const activeFile = () => {
+      const row = state.activeRow;
+      const rowFile = fileIdOf(row);
+      const editorFile = row?.authoritative && !row.fileIdFromRoute ? rowFile : undefined;
+      return String(editorFile ?? site?.currentFileId?.(win.location) ?? rowFile ?? state.loadedFile ?? '');
+    };
     const setStatus = () => {
       settingsController.setApiStatus(state.error || state.tokenStatus, state.error);
-      const message = state.error || (state.loadingFile ? '正在读取当前文件…' : '');
+      const warning = state.activeSentence?.untranslatedEnglishWarning?.message;
+      const message = state.error || (state.loadingFile ? '正在读取当前文件…' : warning || '');
       if (panelStatus && panelStatus.textContent !== message) panelStatus.textContent = message;
     };
 
@@ -509,15 +479,32 @@
       }
     }
 
+    function richText(element, value, styles = new Set()) {
+      for (const part of value.split(/(<br\s*\/?\s*>|<\/?[ibt]>)/i)) {
+        if (!part) continue;
+        const tag = part.toLowerCase();
+        if (/^<br\s*\/?\s*>$/.test(tag)) { element.appendChild(doc.createElement('br')); continue; }
+        if (/^<\/?[ib]>$/.test(tag)) {
+          if (tag[1] === '/') styles.delete(tag[2]);
+          else styles.add(tag[1]);
+          continue;
+        }
+        if (tag === '</t>') continue;
+        let parent = element;
+        for (const style of styles) parent = parent.appendChild(doc.createElement(style));
+        parent.appendChild(doc.createTextNode(tag === '<t>' ? '\t' : part));
+      }
+    }
+
     function paint(element, value, language) {
       if (!element) return;
       const model = state.flowController?.model;
       const leaves = model?.languageLeaves?.[language] || [];
       const chunks = [];
       let leafIndex = 0;
-      let hasMark = false;
       let rendered = '';
       function walk(node) {
+        if (node.silent) return;
         if (node.type === 'sequence') { node.children.forEach(walk); return; }
         if (node.type === 'choice' || node.type === 'branch') {
           const fence = node.type === 'branch' ? '{{' : '{';
@@ -535,32 +522,28 @@
         const leaf = leaves[leafIndex++];
         const text = node.type === 'token' ? `⟦${node.value}⟧` : String(node.value ?? '');
         rendered += text;
-        if (leaf?.templateToken) {
-          hasMark = true;
-          chunks.push({ text, leaf });
-        } else {
-          chunks.push(text);
-        }
+        chunks.push(leaf?.templateToken ? { text, leaf } : text);
       }
-      if (model?.[language] && leaves.length) walk(model[language]);
-      if (!hasMark || rendered.trim() !== value.trim()) {
-        element.textContent = value;
-        return;
-      }
-      // The sentence retains the authored boundary whitespace even when its
-      // flow template uses a different amount of padding.
+      element.replaceChildren();
+      const ast = state.activeSentence?.sentenceAST?.[language] || model?.[language];
+      if (ast) walk(ast);
+      if (state.activeSentence?.sentenceAST && rendered.trim() !== value.trim()) value = rendered;
+      if (!rendered || rendered.trim() !== value.trim()) return richText(element, value);
+      const styles = new Set();
       const keepBoundary = rendered === value;
       const start = keepBoundary ? 0 : rendered.length - rendered.trimStart().length;
       const end = keepBoundary ? rendered.length : rendered.trimEnd().length;
       let offset = 0;
-      const nodes = chunks.map(chunk => {
+      if (!keepBoundary) richText(element, value.match(/^\s*/)[0], styles);
+      for (const chunk of chunks) {
         const raw = typeof chunk === 'string' ? chunk : chunk.text;
         const text = raw.slice(Math.max(start - offset, 0), Math.max(end - offset, 0));
         offset += raw.length;
-        if (typeof chunk === 'string' || !text) return text;
+        if (!text) continue;
+        if (typeof chunk === 'string') { richText(element, text, styles); continue; }
         const { leaf } = chunk;
         const mark = doc.createElement('mark');
-        mark.textContent = text;
+        richText(mark, text, styles);
         mark.dataset.slot = leaf.templateToken;
         mark.style.setProperty('--slot-color', leaf.templateColor || '#4b91d1');
         markNodes.set(`${language}:${leaf.path}`, mark);
@@ -572,10 +555,9 @@
             if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate(leaf.templateRows[0]); }
           });
         }
-        return mark;
-      });
-      if (keepBoundary) element.replaceChildren(...nodes);
-      else element.replaceChildren(value.match(/^\s*/)[0], ...nodes, value.slice(value.trimEnd().length));
+        element.appendChild(mark);
+      }
+      if (!keepBoundary) richText(element, value.slice(value.trimEnd().length), styles);
     }
 
     function highlight({ follow = false } = {}) {
@@ -641,6 +623,28 @@
         lastRenderKey = sentence;
         complete = sentence ? sentences.completeSentenceView(sentence) : { english: '等待当前词条', chinese: '' };
         writeback.show(sentence, complete.chinese);
+        if (!readOnly) state.battle = sentence && sentences.battleContext?.(entry?.fastIndex, state.resolvedRow);
+        const battle = field('battle');
+        if (battle) {
+          battle.hidden = !state.battle;
+          battle.replaceChildren();
+          const labels = state.battle?.play
+            ? [['previous', '前一条'], ['current', '当前台词'], ['next', '后一条'], ['format', '本回合']]
+            : [['previous', '上回合'], ['current', '本回合'], ['next', '下回合']];
+          for (const [key, label] of labels) {
+            const round = state.battle?.[key];
+            if (!round) continue;
+            const line = doc.createElement('p');
+            line.dataset.round = key;
+            richText(line, label + '　' + (round.chinese || round.english));
+            battle.appendChild(line);
+          }
+          if (state.battle?.example) {
+            const line = doc.createElement('p');
+            richText(line, '衔接示例　' + state.battle.example);
+            battle.appendChild(line);
+          }
+        }
       }
       let flowChanged = false;
       let newlyCreatedFlow = false;
@@ -751,20 +755,29 @@
       state.tokenStatus = '';
       const promise = work.promise = (async () => {
         try {
-          if (!inventory || options.force) inventory = Promise.resolve(api.files?.()).catch(() => []);
+          if (!inventory || options.force) {
+            const pending = inventory = Promise.resolve().then(() => api.files?.()).catch(() => []);
+            void pending.then(files => { if (inventory === pending && !files?.length) inventory = null; });
+          }
           const fetchOptions = { signal, force: Boolean(options.force) };
           const first = api.fileStrings(fileId, fetchOptions);
           let group = [];
           const groupRows = inventory.then(files => {
-            if (request !== work || state.destroyed || !routes) return first;
+            if (request !== work || state.destroyed || !routes?.loadFileGroup) return first;
             group = routes.siblingFiles(files, fileId);
-            return routes.loadFileGroup(api, fileId, first, files, { ...fetchOptions, siblings: group });
+            return routes.loadFileGroup(api, fileId, first, files, { ...fetchOptions, siblings: group,
+              refreshTopology: options.reason === 'manual-refresh' });
           });
           const [, rows] = await Promise.all([first, groupRows]);
           if (request !== work || state.destroyed) return { ok: false, cancelled: true };
           if (!Array.isArray(rows)) throw new Error('无法读取当前文件');
+          if (!routes?.loadFileGroup) await namespace.topology?.ensureForRows(rows, '', { signal,
+            refresh: options.reason === 'manual-refresh' });
+          if (request !== work || state.destroyed || signal.aborted) return { ok: false, cancelled: true };
           const ids = new Set([fileId, ...group.map(file => String(file.id ?? file.file_id ?? file.fileId))]);
           if (cached) state.fileCache.delete(cached);
+          if (options.reason === 'manual-refresh' && rows.some(row => row?.key?.[0] === '/'
+            && namespace.topology?.volumeOf?.(row.key))) state.fileCache.clear();
           useEntry(fileId, { ids, rows, fastIndex: sentences.buildFastIndex(rows), baselines: new WeakMap() });
           return { ok: true, rows };
         } catch (error) {
@@ -783,7 +796,7 @@
 
     function onCurrent(row, event = {}) {
       if (state.destroyed || readOnly || event.state === 'ambiguous') return;
-      if (event.state === 'loading-file') { const file = activeFile(); if (file) void loadFile(file); return; }
+      if (event.state === 'loading-file') { followFile(); return; }
       const previous = state.activeRow;
       state.activeRow = row;
       if (!core.sameRow(previous, row)) { liveEdit = null; writeback.selectionChanged(); }
@@ -791,7 +804,7 @@
       const file = activeFile();
       const live = typeof row.translation === 'string' || typeof row.translated === 'string';
       if (event.reason === 'editor-change' && live) liveEdit = { fileId: file, row, translation: translationOf(row) };
-      if (file && file !== state.loadedFile) { void loadFile(file); return; }
+      if (file && (file !== state.loadedFile || (request && request.fileId !== file))) { void loadFile(file); return; }
       const resolved = findRow(entry?.fastIndex, row, core);
       if (liveEdit?.row === row && resolved) patch(resolved, liveEdit.translation);
       else if (resolved && resolved === state.resolvedRow && state.activeSentence && state.activeSentence.kind !== 'fallback'
@@ -803,6 +816,16 @@
     }
 
     function onSetting(key) {
+      if (key === 'topologyBaseUrl') {
+        const file = activeFile();
+        state.fileCache.clear();
+        entry = null;
+        state.rows = [];
+        state.loadedFile = null;
+        if (file) void loadFile(file, { force: true });
+        else select();
+        return;
+      }
       if (key === 'autoFollowCurrent') {
         syncAutoFollow();
         if (!settings.autoFollowCurrent) state.flowController?.cancelCamera?.();
@@ -861,7 +884,7 @@
 
     function syncLayout() {
       if (readOnly || !layout?.createLayoutController || !layout.isSupportedLayout) return;
-      const sidebar = doc.querySelector?.('.sidebar-right');
+      const sidebar = findRightSidebar(doc, site);
       const native = site?.currentEditorState?.(doc);
       const parentOf = node => node?.parentElement || node?.parentNode;
       const parent = parentOf(sidebar);
@@ -887,11 +910,30 @@
       else handle.remove();
     }
 
+    function followFile() {
+      const file = activeFile();
+      if (file && (file !== state.loadedFile || (request && request.fileId !== file))) void loadFile(file);
+    }
+
+    function syncRoute(refresh = false) {
+      if (!observing || state.destroyed) return;
+      const href = win.location?.href;
+      if (href !== lastRouteHref) {
+        lastRouteHref = href;
+        stopCurrent?.notifyRouteChange?.();
+      } else if (refresh) stopCurrent?.refresh?.();
+      else return;
+      followFile();
+    }
+
     function begin() {
-      if (observing || readOnly || state.destroyed) return;
-      observing = true;
-      stopCurrent = site?.subscribeCurrent?.(onCurrent, { document: doc })
-        || site?.onSentenceChange?.(onCurrent, { document: doc, raw: true });
+      if (readOnly || state.destroyed) return;
+      if (!observing) {
+        observing = true;
+        stopCurrent = site?.subscribeCurrent?.(onCurrent, { document: doc })
+          || site?.onSentenceChange?.(onCurrent, { document: doc, raw: true });
+      }
+      syncRoute(true);
       syncLayout();
     }
 
@@ -904,7 +946,7 @@
       const childSettings = popoutSettings();
       if (publishedSentence !== state.activeSentence) {
         publishedSentence = state.activeSentence;
-        popoutChild.stateFromParent(packFlowSentence(publishedSentence), key, childSettings);
+        popoutChild.stateFromParent(publishedSentence, key, childSettings, state.battle);
       } else popoutChild.highlightFromParent(key, childSettings);
     }
 
@@ -920,9 +962,10 @@
       },
     });
     state.popoutManager = popoutManager;
-    state.stateFromParent = (snapshot, key, viewSettings) => {
+    state.stateFromParent = (snapshot, key, viewSettings, battle) => {
       if (!readOnly) return;
-      state.activeSentence = unpackFlowSentence(snapshot);
+      state.battle = battle;
+      state.activeSentence = snapshot;
       state.rows = state.activeSentence?.rows || [];
       state.popoutRows = new Map(state.rows.map(row => [core.rowIdentityKey(row), row]));
       state.highlightFromParent(key, viewSettings);
@@ -973,8 +1016,12 @@
     state.render = render;
     state.onCurrent = onCurrent;
     state.loadFile = loadFile;
+    state.syncRoute = syncRoute;
     state.syncLayout = syncLayout;
     state.syncTheme = () => onSetting('theme');
+    state.wasVisible = Boolean(options.initialVisible);
+    state.onPanelShown = () => { state.wasVisible = true; begin(); };
+    state.onPanelHidden = () => { state.wasVisible = false; };
     const onExit = event => { if (!event?.persisted) state.destroy(); };
     state.destroy = () => {
       if (state.destroyed) return;
@@ -1000,7 +1047,8 @@
     state.mount = () => {
       if (state.destroyed || state.mountController) return state.mountController;
       if (!options.standalone && site?.mountPanel) {
-        state.mountController = site.mountPanel({ document: doc, element: host, reference: options.reference, onShow: begin });
+        state.mountController = site.mountPanel({ document: doc, element: host, reference: options.reference,
+          initialVisible: state.wasVisible, onShow: state.onPanelShown, onHide: state.onPanelHidden });
         if (!state.mountController && !options.host) { state.destroy(); return null; }
       }
       if (!state.mountController) {
@@ -1015,29 +1063,50 @@
     return state.destroyed ? null : state;
   }
 
+  function findRightSidebar(doc, site) {
+    const sidebar = site?.findRightSidebar?.(doc) || doc?.querySelector?.('.sidebar-right');
+    return sidebar && sidebar.isConnected !== false && site?.visibleNode?.(sidebar) !== false ? sidebar : null;
+  }
+
+  function isMountHealthy(state, sidebar) {
+    const tab = state?.mountController?.tab;
+    return Boolean(state && !state.destroyed && sidebar && tab && tab.isConnected !== false && sidebar.contains(tab)
+      && state.deps.site?.visibleNode?.(tab) !== false && tab.getAttribute(TAB_MARKER) === 'tab' && tab.textContent.trim() === TAB_LABEL
+      && state.host.isConnected !== false && sidebar.contains(state.host) && state.deps.site?.hasNativeTab?.(tab));
+  }
+
+  function mountIfNeeded(state, doc, sidebar) {
+    if (isMountHealthy(state, sidebar)) {
+      state.syncRoute();
+      state.syncLayout();
+      return;
+    }
+    const { host, mountController, deps: { site } } = state;
+    const wasVisible = Boolean(state.wasVisible || mountController?.isVisible?.());
+    mountController?.destroy?.();
+    state.mountController = null;
+    state.wasVisible = wasVisible;
+    host.remove?.();
+    const reference = sidebar && site?.findTabReference?.(doc, sidebar);
+    if (reference) {
+      state.mountController = site.mountPanel({ document: doc, sidebar, element: host, reference,
+        initialVisible: wasVisible, onShow: state.onPanelShown, onHide: state.onPanelHidden });
+      if (state.mountController) state.syncRoute(true);
+    }
+    state.syncLayout();
+  }
+
   function autoMount(options = {}) {
     const doc = options.document || root.document;
     const win = options.window || doc?.defaultView || root;
     const existing = win[UI_KEY];
-    if (projectFromLocation(win.location) !== 14173 || !isStringsRoute(win.location)) {
-      existing?.destroy?.();
-      return null;
-    }
-    if (!doc?.body) return null;
-    const site = options.deps?.site || namespace.site;
-    const sidebar = doc.querySelector?.('.sidebar-right');
-    const connected = node => Boolean(node && (sidebar?.contains?.(node) ?? doc.body.contains?.(node) ?? node.isConnected));
-    if (existing && !existing.destroyed) {
-      if (connected(existing.host) && (!existing.mountController?.tab || connected(existing.mountController.tab))) {
-        existing.syncLayout();
-        existing.syncTheme();
-        return existing;
-      }
-      existing.destroy();
-    }
-    const reference = site?.findTabReference?.(doc, sidebar);
-    if (!reference) return null;
-    return createUI({ ...options, document: doc, window: win, reference });
+    const projectId = projectFromLocation(win.location);
+    const enabled = enabledRoute(win.location, options);
+    if (!enabled || existing?.projectId !== projectId) existing?.destroy?.();
+    if (!enabled || !doc?.body) return null;
+    const state = createUI({ ...options, document: doc, window: win, deferMount: true });
+    if (state) mountIfNeeded(state, doc, findRightSidebar(doc, state.deps.site));
+    return state;
   }
 
   function installLifecycle(options = {}) {
@@ -1048,79 +1117,104 @@
     let queued = false;
     let destroyed = false;
     let observer = null;
+    let themeObserver = null;
+    let watchedBody = null;
+    let retryTimer = null;
+    let watchdog = null;
+    let routeHref;
     const history = win.history;
     const restoreHistory = [];
-    const schedule = () => {
+    const enqueue = win.queueMicrotask || (callback => Promise.resolve().then(callback));
+    const site = options.deps?.site || namespace.site;
+    const clearRetry = () => {
+      if (retryTimer != null) win.clearTimeout?.(retryTimer);
+      retryTimer = null;
+    };
+    const pollHealth = () => {
+      if (destroyed) return;
+      if (win.location?.href !== routeHref || doc.body !== watchedBody
+        || (enabledRoute(win.location, options) && !isMountHealthy(win[UI_KEY], findRightSidebar(doc, site)))) scheduleMount();
+    };
+    const onDocumentClick = () => enqueue(pollHealth);
+    const observeBody = () => {
+      if (doc.body === watchedBody) return;
+      observer?.disconnect();
+      themeObserver?.disconnect();
+      watchedBody = doc.body;
+      if (!watchedBody || !win.MutationObserver) return;
+      observer = new win.MutationObserver(records => {
+        const host = win[UI_KEY]?.host;
+        if (records.some(({ target }) => !host || (target !== host && !target?.closest?.('#' + ROOT_ID)
+          && !(target?.nodeType === 3 && host.contains(target))))) pollHealth();
+      });
+      observer.observe(watchedBody, { childList: true, subtree: true, attributes: true,
+        attributeFilter: ['class', 'role', 'aria-label', 'aria-selected', 'style', 'hidden'] });
+      themeObserver = new win.MutationObserver(() => {
+        const state = win[UI_KEY];
+        if (!destroyed && state?.settings.theme === 'auto') state.syncTheme();
+      });
+      const themeOptions = { attributes: true, attributeFilter: ['class', 'style', 'data-theme', 'data-bs-theme'] };
+      if (doc.documentElement) themeObserver.observe(doc.documentElement, themeOptions);
+      themeObserver.observe(watchedBody, themeOptions);
+    };
+    const scheduleMount = () => {
       if (queued || destroyed) return;
       queued = true;
-      const enqueue = win.queueMicrotask || (callback => Promise.resolve().then(callback));
       enqueue(() => {
         queued = false;
         if (destroyed) return;
-        if (projectFromLocation(win.location) !== 14173 || !isStringsRoute(win.location)) {
-          observer?.disconnect();
-          observer = null;
-          autoMount({ ...options, document: doc, window: win });
-          return;
-        }
-        if (!observer && doc.documentElement && win.MutationObserver) {
-          let cachedSidebar = null;
-          observer = new win.MutationObserver(records => {
-            const mounted = win[UI_KEY];
-            if (!mounted || mounted.destroyed || !mounted.host.isConnected
-              || mounted.mountController?.tab?.isConnected === false) {
-              cachedSidebar = null;
-              schedule();
-              return;
-            }
-            if (!cachedSidebar || !cachedSidebar.contains?.(mounted.host)) {
-              cachedSidebar = mounted.host.closest?.('.sidebar-right') || null;
-              if (!cachedSidebar) { schedule(); return; }
-            }
-            if (mounted.settings?.theme !== 'auto') return;
-            for (let i = 0; i < records.length; i += 1) {
-              const record = records[i];
-              if (record.type === 'attributes' && (record.target === doc.body || record.target === doc.documentElement)) {
-                schedule();
-                return;
-              }
-            }
-          });
-          observer.observe(doc.documentElement, { childList: true, subtree: true });
-          observer.observe(doc.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-bs-theme'] });
-          if (doc.body) observer.observe(doc.body, { attributes: true, attributeFilter: ['class', 'style', 'data-theme', 'data-bs-theme'] });
-        }
-        autoMount({ ...options, document: doc, window: win });
+        routeHref = win.location?.href;
+        observeBody();
+        const state = autoMount({ ...options, document: doc, window: win });
+        if (!enabledRoute(win.location, options) || isMountHealthy(state, findRightSidebar(doc, site))) clearRetry();
+        else if (retryTimer == null) retryTimer = win.setTimeout?.(() => {
+          retryTimer = null;
+          scheduleMount();
+        }, 250);
       });
     };
     for (const name of ['pushState', 'replaceState']) {
       const original = history?.[name];
       if (typeof original !== 'function') continue;
-      const wrapped = function (...args) { const result = original.apply(this, args); schedule(); return result; };
+      const wrapped = function (...args) { const result = original.apply(this, args); scheduleMount(); return result; };
       history[name] = wrapped;
       restoreHistory.push(() => { if (history[name] === wrapped) history[name] = original; });
     }
     const events = ['popstate', 'hashchange'];
-    for (const name of events) win.addEventListener?.(name, schedule);
-    doc.addEventListener?.('DOMContentLoaded', schedule);
-    doc.addEventListener?.('readystatechange', schedule);
-    const lifecycle = { schedule, destroy() {
+    for (const name of events) win.addEventListener?.(name, scheduleMount);
+    const navigation = win.navigation;
+    navigation?.addEventListener?.('navigatesuccess', scheduleMount);
+    doc.addEventListener?.('click', onDocumentClick, true);
+    doc.addEventListener?.('DOMContentLoaded', scheduleMount);
+    doc.addEventListener?.('readystatechange', scheduleMount);
+    if (typeof win.setInterval === 'function') watchdog = win.setInterval(pollHealth, 500);
+    const onPageHide = event => { if (!event?.persisted) lifecycle.destroy(); };
+    const lifecycle = { schedule: scheduleMount, destroy() {
+      if (destroyed) return;
       destroyed = true;
       observer?.disconnect();
-      for (const name of events) win.removeEventListener?.(name, schedule);
-      doc.removeEventListener?.('DOMContentLoaded', schedule);
-      doc.removeEventListener?.('readystatechange', schedule);
+      themeObserver?.disconnect();
+      clearRetry();
+      if (watchdog != null) win.clearInterval?.(watchdog);
+      watchdog = null;
+      for (const name of events) win.removeEventListener?.(name, scheduleMount);
+      win.removeEventListener?.('pagehide', onPageHide);
+      navigation?.removeEventListener?.('navigatesuccess', scheduleMount);
+      doc.removeEventListener?.('click', onDocumentClick, true);
+      doc.removeEventListener?.('DOMContentLoaded', scheduleMount);
+      doc.removeEventListener?.('readystatechange', scheduleMount);
       restoreHistory.forEach(restore => restore());
       win[UI_KEY]?.destroy?.();
       if (win[LIFECYCLE_KEY] === lifecycle) win[LIFECYCLE_KEY] = null;
     } };
     win[LIFECYCLE_KEY] = lifecycle;
-    schedule();
+    win.addEventListener?.('pagehide', onPageHide);
+    scheduleMount();
     return lifecycle;
   }
 
   const api = { ROOT_ID, createUI, autoMount, installLifecycle, reviewVersion, projectFromLocation, isStringsRoute,
-    flowSentenceOptions, packFlowSentence, unpackFlowSentence };
+    flowSentenceOptions };
   namespace.ui = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof unsafeWindow !== 'undefined' ? unsafeWindow : (typeof window !== 'undefined' ? window : globalThis));

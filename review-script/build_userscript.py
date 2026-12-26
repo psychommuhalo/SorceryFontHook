@@ -2,8 +2,8 @@
 
 The checked-in userscript is intentionally a generated, single-file artifact:
 Tampermonkey can install it directly while the implementation remains split
-into independently editable modules.  This builder performs no network calls
-and never accepts a token; credentials are entered by the script at runtime.
+into independently editable modules. Building requires Node.js and npx.
+The installed script reads credentials only at runtime.
 """
 
 from __future__ import annotations
@@ -11,6 +11,9 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 from typing import Iterable
 
@@ -19,12 +22,14 @@ MODULES: tuple[str, ...] = (
     "20-api.js",
     "25-routes.js",
     "28-topology.js",
+    "28-topology-runtime.js",
     "30-sentences.js",
     "40-flow.js",
     "45-site.js",
     "46-layout.js",
     "47-popout.js",
     "48-export.js",
+    "48-batch-import.js",
     "49-owner.js",
     "49-assignment-ui.js",
     "49-writeback.js",
@@ -34,8 +39,8 @@ MODULES: tuple[str, ...] = (
 )
 MODULE_MARKER_PREFIX = "// sorcery-paratranz-review:module="
 OUTPUT_NAME = "sorcery-paratranz-review.user.js"
-MAX_BUNDLE_BYTES = 2_000_000
-USERSCRIPT_VERSION = "0.4.24"
+MAX_BUNDLE_BYTES = 733_623
+USERSCRIPT_VERSION = "0.5.0"
 DEFAULT_SOURCE_DIR = Path(__file__).with_name("userscript")
 
 _DEFAULT_METADATA = """// ==UserScript==
@@ -59,7 +64,7 @@ _BUNDLE_ENTRY = r'''/* ---- bundle entry ---- */
   const TOKEN_KEY = 'sorcery-paratranz-token';
   let memoryToken = '';
   const VERSION = '__USERSCRIPT_VERSION__';
-  const UPDATE_URL = 'https://paratranz.cn/projects/14173/files';
+  const UPDATE_URL = 'https://paratranz.cn/projects';
   const MODULE_FILES = __MODULE_FILES__;
   function gm(name) {
     try {
@@ -205,7 +210,7 @@ def build_userscript(
         "__MODULE_FILES__", json.dumps(MODULES)
     )
     # Make VERSION available before the panel mounts.
-    pieces: list[str] = [header.rstrip("\n"), entry]
+    pieces: list[str] = []
     for name in MODULES:
         path = root / name
         if not path.is_file():
@@ -218,12 +223,18 @@ def build_userscript(
         body = _strip_metadata(text).strip("\n")
         if not body:
             raise UserscriptBuildError(f"userscript module is empty: {path}")
-        pieces.append(f"/* ---- {name} ---- */\n{body}")
+        pieces.append(f"/*! ---- {name} ---- */\n{body}")
 
-    result = _normalise("\n\n".join(pieces))
+    # esbuild (MIT, https://esbuild.github.io/) compacts the installable copy only.
+    command = [shutil.which("npx") or "npx", "--yes", "esbuild@0.25.12", "--minify",
+               "--charset=utf8", "--legal-comments=inline", "--target=es2022"]
+    # The install bundle already contains the modules used by standalone CommonJS callers.
+    source = "(function (module) {\n" + "\n\n".join(pieces) + "\n})();"
+    compact = subprocess.run(command, input=source.encode(), stdout=subprocess.PIPE, check=True).stdout.decode()
+    result = _normalise("\n\n".join((header.rstrip("\n"), entry, compact.replace("/*! ---- ", "/* ---- "))))
     _check_no_token(result, destination)
     if len(result.encode("utf-8")) >= MAX_BUNDLE_BYTES:
-        raise UserscriptBuildError("userscript bundle must remain below 2 MB; keep project data outside the bundle")
+        raise UserscriptBuildError(f"userscript bundle must remain below {MAX_BUNDLE_BYTES} bytes")
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(result, encoding="utf-8", newline="\n")
     return destination
@@ -238,10 +249,22 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser.add_argument("--source-dir", type=Path, default=DEFAULT_SOURCE_DIR)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--metadata", type=Path, help="optional metadata.template path")
+    parser.add_argument("--rebuild-topology", action="store_true", help="write the four binary volume topologies")
+    parser.add_argument("--topology-output", type=Path, help="output directory for the four binary topologies")
+    parser.add_argument("--native-source-root", type=Path, help="unpacked S3/S4 source root")
     args = parser.parse_args(list(argv) if argv is not None else None)
+    if args.rebuild_topology and args.topology_output is None:
+        parser.error("--rebuild-topology requires --topology-output")
     try:
+        if args.rebuild_topology:
+            repo = Path(__file__).resolve().parents[1]
+            sys.path.insert(0, str(repo))
+            from compiler.packager.review_topology import write_volume_topologies
+            info = write_volume_topologies(repo, repo / "localization/source", repo / "utf8", args.topology_output,
+                                           native_source_root=args.native_source_root)
+            print(json.dumps(info))
         path = build_userscript(args.source_dir, args.output, metadata=args.metadata)
-    except (OSError, UserscriptBuildError) as error:
+    except (OSError, subprocess.CalledProcessError, ValueError) as error:
         parser.error(str(error))
     print(f"built userscript: {path}")
     return 0

@@ -214,7 +214,7 @@ SFH_TEST(manager_settings_reviewed_progress_round_trip_and_snippet) {
     SFH_REQUIRE(game.load() && game.settings.show_reviewed_progress == true);
     SFH_REQUIRE(game.save() && contents(game.player) == prefix + "ON  \r\n");
     const auto snippet = format_manager_settings_snippet(game.settings);
-    SFH_REQUIRE(snippet.find("[update]\r\nshow_reviewed_progress=on\r\n[vector_fonts]") != snippet.npos);
+    SFH_REQUIRE(snippet.find("[update]\r\nmirror_url=\r\nshow_reviewed_progress=on\r\n[vector_fonts]") != snippet.npos);
     ManagerSettings parsed;
     SFH_REQUIRE(parse_manager_settings_snippet(snippet, parsed, game.error) && parsed.show_reviewed_progress == true);
     SFH_REQUIRE(!parse_manager_settings_snippet("[update]\nshow_reviewed_progress=invalid\n", parsed, game.error));
@@ -222,6 +222,37 @@ SFH_TEST(manager_settings_reviewed_progress_round_trip_and_snippet) {
     game.settings.show_reviewed_progress = false;
     SFH_REQUIRE(game.save() && game.load() && game.settings.show_reviewed_progress == false);
     SFH_REQUIRE(contents(game.player) == prefix + "off  \r\n");
+}
+
+SFH_TEST(manager_settings_language_hotkey_and_mirror_require_their_sections) {
+    SettingsGame game;
+    put(game.player, "[general]\n[language]\nprofile=zh-CN\n");
+    SFH_REQUIRE(game.load());
+    auto& settings = game.settings;
+    SFH_REQUIRE(settings.toggle_enabled && settings.toggle_key == "Q");
+    SFH_REQUIRE(parse_manager_settings_snippet("[language]\ntoggle_key=F8\ntoggle_enabled=off\n"
+        "[update]\nmirror_url=https://mirror.example/\n", settings, game.error));
+    SFH_REQUIRE(game.save() && game.load());
+    ManagerSettings parsed;
+    SFH_REQUIRE(parse_manager_settings_snippet(format_manager_settings_snippet(settings), parsed, game.error));
+    SFH_REQUIRE(parsed.toggle_key == "F8" && !parsed.toggle_enabled && parsed.update_mirror_url == L"https://mirror.example/");
+    for (const auto invalid : {"[update]\ntoggle_key=Q", "[language]\nmirror_url=", "[update]\nfont_scale=1",
+                               "[language]\ntoggle_key=F25", "[language]\ntoggle_enabled=bad"})
+        SFH_REQUIRE(!parse_manager_settings_snippet(invalid, parsed, game.error));
+}
+
+SFH_TEST(manager_settings_unrelated_changes_preserve_custom_hotkey_and_mirror) {
+    SettingsGame game;
+    put(game.player, "[general]\r\nfont_scale=1\r\n[language]\r\ntoggle_key=121\r\ntoggle_enabled=on\r\n"
+                     "[update]\r\nmirror_url=https://example.test/a?track=beta\r\n");
+    SFH_REQUIRE(game.load());
+    ManagerSettings draft = game.settings;
+    SFH_REQUIRE(parse_manager_settings_snippet("[general]\nfont_scale=1.25\n", draft, game.error));
+    SFH_REQUIRE(draft.font_scale == 1.25f && draft.toggle_key == "121" && draft.toggle_enabled);
+    game.settings = draft;
+    SFH_REQUIRE(game.save() && game.load());
+    SFH_REQUIRE(game.settings.toggle_key == "121" && game.settings.toggle_enabled);
+    SFH_REQUIRE(game.settings.update_mirror_url == L"https://example.test/a?track=beta");
 }
 
 SFH_TEST(manager_settings_body_italic_style_round_trip_and_snippet) {

@@ -3,9 +3,12 @@ import struct
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from compiler.packager.locale_compiler import _tsv
-from compiler.packager.ui_strings import compile_ui_strings
+from compiler.packager.locale_compiler import _tsv, compile_locale
+from compiler.packager.locale_pak import read_locale_pak
+from compiler.packager.locale_update_package import localization_files
+from compiler.packager.ui_strings import combat_pronouns_tsv, compile_ui_strings
 from compiler.template_lab.ui_strings_extract import extract_ui_strings
 
 
@@ -99,6 +102,21 @@ class UiStringsExtractTests(unittest.TestCase):
 
 
 class UiStringsCompileTests(unittest.TestCase):
+    def test_combat_pronouns_are_separate_from_both_ui_tables(self):
+        rows = [_row("his", "其"), _row("his", "她", key="combat.pronoun.female.his"),
+                _row("he's", "他们", key="combat.pronoun.plural.he's"),
+                _row("him", "未定", stage=0, key="combat.pronoun.male.him")]
+        with (patch("compiler.packager.locale_compiler._documents", return_value=[]),
+              patch("compiler.packager.locale_compiler._rows", return_value=rows)):
+            compiled = compile_locale(Path(), Path(), Path())
+        pak = read_locale_pak(localization_files(compiled)["localization/locale.sfhpak"])
+        self.assertEqual(pak["combat-pronouns.tsv"].decode(),
+                         "gender\tword\ttranslation\nfemale\this\t她\nplural\the's\t他们\n")
+        self.assertEqual(pak["ui-strings.tsv"].decode(), "exact\this\t其\n")
+        self.assertEqual(json.loads(pak["ui-strings.json"])["exact"], {"his": "其"})
+        with self.assertRaisesRegex(ValueError, "combat.pronoun"):
+            combat_pronouns_tsv([_row("his", "错\t行", key="combat.pronoun.male.his")])
+
     def test_compiles_exact_and_compatible_printf_formats(self):
         rows = [
             _row("Cancel", "\u53d6\u6d88"),

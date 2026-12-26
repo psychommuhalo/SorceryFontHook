@@ -7,6 +7,8 @@
 #include <dwrite_3.h>
 #include <wrl/client.h>
 
+#include "sfh/log.h"
+
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -32,14 +34,16 @@ T procedure(HMODULE module, const char* name) noexcept {
     return std::bit_cast<T>(GetProcAddress(module, name));
 }
 
-ComPtr<IDWriteFactory> dwrite_factory() noexcept {
+ComPtr<IDWriteFactory> dwrite_factory(Logger* logger = nullptr) noexcept {
     static const auto create = [] {
         const auto module = LoadLibraryExW(L"dwrite.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
         return module ? procedure<decltype(&DWriteCreateFactory)>(module, "DWriteCreateFactory") : nullptr;
     }();
     ComPtr<IDWriteFactory> factory;
-    if (create) create(DWRITE_FACTORY_TYPE_SHARED, __uuidof(IDWriteFactory),
-                       reinterpret_cast<IUnknown**>(factory.GetAddressOf()));
+    const auto result = create ? create(DWRITE_FACTORY_TYPE_SHARED, __uuidof(IDWriteFactory),
+        reinterpret_cast<IUnknown**>(factory.GetAddressOf())) : HRESULT_FROM_WIN32(ERROR_PROC_NOT_FOUND);
+    if (FAILED(result) && logger)
+        logger->write(LogSeverity::warning, "font dwrite factory unavailable hresult=0x%08lx", result);
     return factory;
 }
 
@@ -70,20 +74,25 @@ bool design_metrics(const Face& face, uint32_t cp, UINT16& index,
         SUCCEEDED(face.font->GetDesignGlyphMetrics(&index, 1, &metrics, FALSE));
 }
 
-ComPtr<IDWriteFontFace> file_face(IDWriteFactory& factory, const DynamicFontFace& source) noexcept {
+ComPtr<IDWriteFontFace> file_face(IDWriteFactory& factory, const DynamicFontFace& source, Logger* logger) noexcept {
     ComPtr<IDWriteFontFile> file;
     BOOL supported{};
     DWRITE_FONT_FILE_TYPE file_type{};
     DWRITE_FONT_FACE_TYPE face_type{};
     UINT32 count{};
     ComPtr<IDWriteFontFace> face;
-    if (SUCCEEDED(factory.CreateFontFileReference(source.file.c_str(), nullptr, &file)) &&
-        SUCCEEDED(file->Analyze(&supported, &file_type, &face_type, &count)) &&
-        supported && source.face_index < count) {
-        auto* files = file.Get();
-        factory.CreateFontFace(face_type, 1, &files, source.face_index,
-                               DWRITE_FONT_SIMULATIONS_NONE, &face);
+    HRESULT result = factory.CreateFontFileReference(source.file.c_str(), nullptr, &file);
+    if (SUCCEEDED(result)) result = file->Analyze(&supported, &file_type, &face_type, &count);
+    if (SUCCEEDED(result)) {
+        if (!supported || source.face_index >= count) result = DWRITE_E_FILEFORMAT;
+        else {
+            auto* files = file.Get();
+            result = factory.CreateFontFace(face_type, 1, &files, source.face_index,
+                                            DWRITE_FONT_SIMULATIONS_NONE, &face);
+        }
     }
+    if (FAILED(result) && logger)
+        logger->write(LogSeverity::warning, "font %ls unavailable hresult=0x%08lx", source.file.c_str(), result);
     return face;
 }
 
@@ -431,6 +440,10 @@ bool uses_cjk_punctuation(uint32_t cp) noexcept {
 }
 
 struct DynamicFontAtlas::State {
+    ~State() {
+        if (raster_work) CloseThreadpoolWork(raster_work);
+    }
+
     Header header{};
     uint16_t tail{};
     std::mutex lock;
@@ -453,6 +466,13 @@ struct DynamicFontAtlas::State {
     bool bold{}, italic{}, pixel_coverage{};
     float scale{1.0f}, shift{}, atlas_scale{}, native_uv{};
     std::array<uint8_t, 256> contrast{};
+    struct RasterBatch {
+        std::span<Tile*> tiles;
+        std::atomic<size_t> next{};
+        std::atomic<bool> failed{};
+    };
+    PTP_WORK raster_work{};
+    RasterBatch* raster_job{};
 
     size_t channels() const noexcept { return pixel_coverage ? 1 : rgba_channels; }
 
@@ -461,13 +481,14 @@ struct DynamicFontAtlas::State {
     }
 
     bool copy_western(DynamicWesternFont source);
-    void load_face(const DynamicFontFace& source, const std::optional<DynamicFontCalibration>& fixed);
+    void load_face(const DynamicFontFace& source, const std::optional<DynamicFontCalibration>& fixed, Logger* logger);
     bool add_system_face(const wchar_t* family, IDWriteFont* font = nullptr);
     std::optional<Tile> prepare_glyph(uint32_t cp);
     bool raster_coverage(Tile& tile, const Face& face, float em, float baseline) const;
     bool set_glyph_bounds(Tile& tile, int left, float top, int width, int height) const noexcept;
     bool raster_pixels(Tile& tile, bool parallel_rows = false) const;
-    bool raster_batch(std::span<Tile*> tiles) const;
+    bool raster_batch(std::span<Tile*> tiles);
+    static void CALLBACK raster_worker(PTP_CALLBACK_INSTANCE, void* context, PTP_WORK) noexcept;
     const uint8_t* tile_pixels(const Tile& tile, Tile& rebuilt);
     void update_dirty(Page& page) const noexcept {
         page.dirty_count.store((page.western_uploaded < western_strips.size() ? 1 : 0) +
@@ -564,10 +585,10 @@ bool DynamicFontAtlas::State::copy_western(DynamicWesternFont source) {
 }
 
 void DynamicFontAtlas::State::load_face(const DynamicFontFace& source,
-                                       const std::optional<DynamicFontCalibration>& fixed) {
+                                       const std::optional<DynamicFontCalibration>& fixed, Logger* logger) {
     if (source.file.empty() && source.family.empty()) return;
     Face face;
-    if (!source.file.empty()) face.font = file_face(*factory.Get(), source);
+    if (!source.file.empty()) face.font = file_face(*factory.Get(), source, logger);
     const auto font = source.file.empty() ? family_font(system.Get(), source.family.c_str(), bold, italic)
                                           : ComPtr<IDWriteFont>{};
     if (!finish_face(face, *factory.Get(), bold, italic, pixel_coverage, font.Get())) return;
@@ -763,42 +784,37 @@ bool DynamicFontAtlas::State::raster_pixels(Tile& result, bool parallel_rows) co
     return true;
 }
 
-bool DynamicFontAtlas::State::raster_batch(std::span<Tile*> tiles) const {
+void CALLBACK DynamicFontAtlas::State::raster_worker(PTP_CALLBACK_INSTANCE, void* context, PTP_WORK) noexcept {
+    const auto& atlas = *static_cast<State*>(context);
+    auto& job = *atlas.raster_job;
+    try {
+        while (!job.failed.load(std::memory_order_relaxed)) {
+            const auto i = job.next.fetch_add(1, std::memory_order_relaxed);
+            if (i >= job.tiles.size()) return;
+            if (!atlas.raster_pixels(*job.tiles[i])) job.failed = true;
+        }
+    } catch (...) {
+        job.failed = true;
+    }
+}
+
+bool DynamicFontAtlas::State::raster_batch(std::span<Tile*> tiles) {
     // Face discovery has finished under the atlas lock. Workers write disjoint tiles.
     if (tiles.size() < 8) {
         return std::all_of(tiles.begin(), tiles.end(), [this](Tile* tile) { return raster_pixels(*tile, true); });
     }
-    struct Batch {
-        const State& atlas;
-        std::span<Tile*> tiles;
-        std::atomic<size_t> next{};
-        std::atomic<bool> failed{};
-
-        static void CALLBACK run(PTP_CALLBACK_INSTANCE, void* context, PTP_WORK) noexcept {
-            auto& batch = *static_cast<Batch*>(context);
-            try {
-                while (!batch.failed.load(std::memory_order_relaxed)) {
-                    const auto i = batch.next.fetch_add(1, std::memory_order_relaxed);
-                    if (i >= batch.tiles.size()) return;
-                    if (!batch.atlas.raster_pixels(*batch.tiles[i])) batch.failed = true;
-                }
-            } catch (...) {
-                batch.failed = true;
-            }
-        }
-    } batch{*this, tiles};
-    const auto work = CreateThreadpoolWork(Batch::run, &batch, nullptr);
-    if (work) {
-        const auto workers = std::min<size_t>({pixel_coverage ? 7u : 15u, tiles.size() / 4,
-            GetActiveProcessorCount(ALL_PROCESSOR_GROUPS) - 1u});
-        for (size_t i = 0; i < workers; ++i) SubmitThreadpoolWork(work);
+    static const auto processors = (std::max)(1ul, GetActiveProcessorCount(ALL_PROCESSOR_GROUPS));
+    const auto workers = std::min<size_t>({pixel_coverage ? 7u : 15u, tiles.size() / 4, processors - 1});
+    RasterBatch job{tiles};
+    raster_job = &job;
+    if (workers && !raster_work) raster_work = CreateThreadpoolWork(raster_worker, this, nullptr);
+    if (raster_work) {
+        for (size_t i = 0; i < workers; ++i) SubmitThreadpoolWork(raster_work);
     }
-    Batch::run(nullptr, &batch, nullptr);
-    if (work) {
-        WaitForThreadpoolWorkCallbacks(work, TRUE);
-        CloseThreadpoolWork(work);
-    }
-    return !batch.failed;
+    raster_worker(nullptr, this, nullptr);
+    if (raster_work) WaitForThreadpoolWorkCallbacks(raster_work, TRUE);
+    raster_job = nullptr;
+    return !job.failed;
 }
 
 const uint8_t* DynamicFontAtlas::State::tile_pixels(const Tile& tile, Tile& rebuilt) {
@@ -815,8 +831,8 @@ DynamicFontAtlas::DynamicFontAtlas(std::unique_ptr<State> state) noexcept : stat
 DynamicFontAtlas::~DynamicFontAtlas() { release_textures(); }
 
 std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create(const DynamicFontAtlasOptions& options,
-                                                           DynamicWesternFont source) noexcept {
-    auto atlas = create_atlas(options, source, std::nullopt);
+        DynamicWesternFont source, std::optional<float> pixel_uv, Logger* logger) noexcept {
+    auto atlas = create_atlas(options, source, pixel_uv, logger);
     if (!atlas) return {};
     try {
         atlas->state_->original = std::make_shared<AtlasSource>(AtlasSource{
@@ -830,14 +846,19 @@ std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create(const DynamicFontAtla
 
 std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create_pixel_atlas(const MasterFont& western,
                                                                      float physical_uv_scale) const noexcept {
+    return create_variant_atlas(western, physical_uv_scale);
+}
+
+std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create_variant_atlas(const MasterFont& western,
+        std::optional<float> pixel_uv, Logger* logger) const noexcept {
     const auto& source = state_->original;
-    auto atlas = create_atlas(source->options, {western, source->western}, physical_uv_scale);
+    auto atlas = create_atlas(source->options, {western, source->western}, pixel_uv, logger);
     if (atlas) atlas->state_->original = source;
     return atlas;
 }
 
 std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create_atlas(const DynamicFontAtlasOptions& options,
-        DynamicWesternFont source, std::optional<float> pixel_uv) noexcept {
+         DynamicWesternFont source, std::optional<float> pixel_uv, Logger* logger) noexcept {
     try {
         if (!options.max_pages || !std::isfinite(options.scale) || options.scale <= 0.0f ||
             options.scale > 8.0f || !std::isfinite(options.baseline_shift_px)) return {};
@@ -848,10 +869,14 @@ std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create_atlas(const DynamicFo
         if (pixel_uv && (!std::isfinite(*pixel_uv) || *pixel_uv <= 0.0f ||
             *pixel_uv * source.font.header().units_per_em > 40.0f)) return {};
         state->pixel_coverage = pixel_uv.has_value();
-        state->factory = dwrite_factory();
+        state->factory = dwrite_factory(logger);
         if (!state->factory) return {};
-        state->factory.As(&state->modern);
-        if (state->pixel_coverage && !state->modern) return {};
+        const auto modern = state->factory.As(&state->modern);
+        if (state->pixel_coverage && !state->modern) {
+            if (logger) logger->write(LogSeverity::debug,
+                "font dwrite native coverage unavailable hresult=0x%08lx", modern);
+            return {};
+        }
         if (state->pixel_coverage) {
             ComPtr<IDWriteRenderingParams> params;
             ComPtr<IDWriteRenderingParams1> grayscale;
@@ -864,8 +889,14 @@ std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create_atlas(const DynamicFo
                     (coverage * (1 + contrast) / (1 + contrast * coverage))));
             }
         }
-        state->factory->GetSystemFontCollection(&state->system, FALSE);
-        if (state->modern) state->modern->GetSystemFontFallback(&state->fallback);
+        const auto collection = state->factory->GetSystemFontCollection(&state->system, FALSE);
+        if (FAILED(collection) && logger)
+            logger->write(LogSeverity::warning, "font dwrite system collection unavailable hresult=0x%08lx", collection);
+        if (state->modern) {
+            const auto fallback = state->modern->GetSystemFontFallback(&state->fallback);
+            if (FAILED(fallback) && logger)
+                logger->write(LogSeverity::debug, "font dwrite font fallback unavailable hresult=0x%08lx", fallback);
+        }
         state->header = source.font.header();
         state->header.atlas_size = side;
         if (const auto* regular = source.font.glyph_for('A')) state->tail = regular->tail;
@@ -875,17 +906,24 @@ std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create_atlas(const DynamicFo
         state->scale = options.scale;
         state->shift = options.baseline_shift_px;
         state->calibration = calibration_target(source.font);
-        state->load_face(options.primary, options.calibration);
-        state->load_face(options.official_fallback, {});
-        for (const auto& fallback : options.additional_fallbacks) state->load_face(fallback, {});
+        state->load_face(options.primary, options.calibration, logger);
+        if (state->faces.empty() && logger && !options.primary.family.empty())
+            logger->write(LogSeverity::warning, "font family %ls unavailable", options.primary.family.c_str());
+        state->load_face(options.official_fallback, {}, logger);
+        for (const auto& fallback : options.additional_fallbacks) state->load_face(fallback, {}, logger);
         state->official_face_count = state->faces.size();
         state->system_names = {L"Microsoft YaHei", L"SimSun", L"Microsoft JhengHei", L"Yu Gothic",
-                               L"Malgun Gothic", L"Segoe UI Symbol", L"Segoe UI"};
+            L"Malgun Gothic", L"Noto Sans CJK SC", L"Noto Sans SC", L"Noto Sans CJK TC",
+            L"Noto Sans CJK JP", L"Noto Sans CJK KR", L"WenQuanYi Zen Hei", L"Droid Sans Fallback",
+            L"Segoe UI Symbol", L"Segoe UI", L"DejaVu Sans", L"Liberation Sans"};
         if (state->faces.empty() && !state->system) return {};
         if (state->faces.empty()) {
             for (const auto& family : state->system_names)
                 if (state->add_system_face(family.c_str())) break;
-            if (state->faces.empty()) return {};
+            if (state->faces.empty()) {
+                if (logger) logger->write(LogSeverity::warning, "font dwrite no usable configured or system face");
+                return {};
+            }
         }
         state->native_uv = state->header.uv_scale;
         if (!(state->native_uv > 0.0f && state->native_uv <= 1.0f)) return {};
@@ -1094,17 +1132,49 @@ bool DynamicFontAtlas::has_current_context() noexcept {
     return gl_api() != nullptr;
 }
 
+namespace {
+struct SdlWindowApi {
+    HMODULE module{};
+    void* (*current_window)(){};
+    void (*drawable_size)(void*, int*, int*){};
+    void (*window_size)(void*, int*, int*){};
+};
+
+const SdlWindowApi& sdl_window_api() noexcept {
+    thread_local SdlWindowApi api;
+    const auto module = GetModuleHandleW(L"SDL2.dll");
+    if (module != api.module) {
+        api = {};
+        api.module = module;
+        if (module) {
+            api.current_window = procedure<decltype(api.current_window)>(module, "SDL_GL_GetCurrentWindow");
+            api.drawable_size = procedure<decltype(api.drawable_size)>(module, "SDL_GL_GetDrawableSize");
+            api.window_size = procedure<decltype(api.window_size)>(module, "SDL_GetWindowSize");
+        }
+    }
+    return api;
+}
+}
+
+float DynamicFontAtlas::display_scale() noexcept {
+    const auto& sdl = sdl_window_api();
+    const auto window = sdl.current_window ? sdl.current_window() : nullptr;
+    if (!window || !sdl.drawable_size || !sdl.window_size) return 0.f;
+    int draw_width{}, draw_height{}, window_width{}, window_height{};
+    sdl.drawable_size(window, &draw_width, &draw_height);
+    sdl.window_size(window, &window_width, &window_height);
+    return draw_height > 0 && window_height > 0 ? static_cast<float>(draw_height) / window_height : 0.f;
+}
+
 int DynamicFontAtlas::viewport_height() noexcept {
     const auto* gl = gl_api();
     if (!gl) return 0;
-    static const auto sdl = GetModuleHandleW(L"SDL2.dll");
-    static const auto current_window = sdl ? procedure<void* (*)()>(sdl, "SDL_GL_GetCurrentWindow") : nullptr;
-    static const auto window_size = sdl ? procedure<void (*)(void*, int*, int*)>(sdl, "SDL_GetWindowSize") : nullptr;
+    const auto& sdl = sdl_window_api();
     const auto context = gl->context();
-    auto window = current_window ? current_window() : nullptr;
+    auto window = sdl.current_window ? sdl.current_window() : nullptr;
     int width{}, height{};
-    if (window && window_size) {
-        window_size(window, &width, &height);
+    if (window && sdl.drawable_size) {
+        sdl.drawable_size(window, &width, &height);
     } else if (gl->desktop) {
         static const auto current_dc = procedure<HDC (WINAPI*)()>(GetModuleHandleW(L"opengl32.dll"),
                                                                  "wglGetCurrentDC");
@@ -1121,15 +1191,17 @@ int DynamicFontAtlas::viewport_height() noexcept {
         const GlApi* backend{};
         void* context{};
         void* window{};
-        int width{}, height{}, viewport_height{}, draws{};
+        int width{}, height{}, viewport_width{}, viewport_height{};
+        unsigned calls{};
     };
     thread_local Viewport cached;
-    if (cached.backend != gl || cached.context != context || cached.window != window ||
-        cached.width != width || cached.height != height || cached.viewport_height > height ||
-        ++cached.draws == 64) {
+    if (++cached.calls == 64 || width <= 0 || height <= 0 ||
+        cached.backend != gl || cached.context != context || cached.window != window ||
+        cached.width != width || cached.height != height ||
+        cached.viewport_width != width || cached.viewport_height != height) {
         int viewport[4]{};
         gl->get_integer(0x0ba2, viewport); // GL_VIEWPORT
-        cached = {gl, context, window, width, height, viewport[3], 0};
+        cached = {gl, context, window, width, height, viewport[2], viewport[3]};
     }
     return cached.viewport_height;
 }

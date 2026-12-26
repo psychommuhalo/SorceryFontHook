@@ -3,12 +3,14 @@
 #include "manager_glyphs.h"
 #include "manager_font_builder_ui.h"
 #include "sfh/manager_settings.h"
+#include "sfh/native_archive_io.h"
 #include "sfh/native_json.h"
 #include "sfh/vector_font_binding.h"
 
 #include <windows.h>
 #include <algorithm>
 #include <atomic>
+#include <cstring>
 #include <fstream>
 #include <format>
 #include <future>
@@ -43,6 +45,63 @@ std::string Read(const fs::path& path, std::streamoff limit = 128 * 1024 * 1024)
     input.seekg(0);
     if (!input.read(data.data(), size)) throw L"资源文件读取不完整　" + path.wstring();
     return data;
+}
+
+std::wstring ReadPackCoverage(const fs::path& game) {
+    const auto path = game / L"SorceryFontHook/localization/locale.sfhpak";
+    const auto invalid = L"汉化包格式无效　" + path.wstring();
+    constexpr std::uint32_t header_size = 16;
+    constexpr std::uint32_t entry_size = 24;
+    constexpr std::uint32_t max_size = 128 * 1024 * 1024;
+    std::ifstream input(path, std::ios::binary | std::ios::ate);
+    const std::streamoff size = input.tellg();
+    if (size < 0) throw L"无法读取汉化包　" + path.wstring();
+    if (size < header_size || size > max_size) throw invalid;
+
+    // SFHPAK01 directory layout from compiler/packager/locale_pak.py.
+    const auto read_at = [&](std::uint32_t offset, std::uint32_t length) {
+        std::string bytes(length, '\0');
+        if (!input.seekg(offset) || !input.read(bytes.data(), length)) throw invalid;
+        return bytes;
+    };
+    const auto read_u32 = [](const std::string& bytes, std::size_t offset) {
+        std::uint32_t value{};
+        std::memcpy(&value, bytes.data() + offset, sizeof(value));
+        return value;
+    };
+    const auto header = read_at(0, header_size);
+    const auto count = read_u32(header, 8);
+    const auto payload_start = read_u32(header, 12);
+    if (!header.starts_with("SFHPAK01") || count > 4096 || payload_start > size) throw invalid;
+    const auto keys_start = header_size + count * entry_size;
+    if (keys_start > payload_start || payload_start - keys_start > count * 255u + 15u) throw invalid;
+
+    const auto directory = read_at(header_size, payload_start - header_size);
+    const std::string_view entries(directory);
+    for (std::uint32_t row = 0; row < count * entry_size; row += entry_size) {
+        const auto key_offset = read_u32(directory, row);
+        const auto key_size = read_u32(directory, row + 4);
+        if (key_offset < keys_start || key_offset > payload_start || !key_size ||
+            key_size > payload_start - key_offset) throw invalid;
+        if (entries.substr(key_offset - header_size, key_size) != "font-coverage.txt") continue;
+
+        const auto offset = read_u32(directory, row + 8);
+        const auto stored = read_u32(directory, row + 12);
+        const auto decoded = read_u32(directory, row + 16);
+        const auto codec = read_u32(directory, row + 20);
+        if (offset < payload_start || offset > size || !stored || stored > size - offset ||
+            !decoded || decoded > max_size || codec > 1 || (codec == 0 && stored != decoded)) throw invalid;
+        const auto bytes = read_at(offset, stored);
+        if (codec == 0) return Wide(bytes);
+
+        installer::ZlibApi zlib;
+        std::wstring error;
+        if (!zlib.load(game / L"zlib1.dll", false, error)) throw L"无法读取 zlib1.dll　" + error;
+        std::vector<std::byte> unpacked;
+        if (!zlib.decompress(std::as_bytes(std::span(bytes)), decoded, unpacked)) throw invalid;
+        return Wide({reinterpret_cast<const char*>(unpacked.data()), unpacked.size()});
+    }
+    throw L"汉化包缺少 font-coverage.txt　" + path.wstring();
 }
 
 ComPtr<IDWriteFontFace3> ReadFace(IDWriteFactory3& factory, const VectorFontPreviewSource& source) {
@@ -248,14 +307,13 @@ std::wstring DiagnoseGlyphs(const std::filesystem::path& game, const std::option
     try {
         const bool has_pasted = pasted && !pasted->empty();
         const auto localization = game / L"Localization";
-        if (!has_pasted && !fs::exists(localization)) {
-            return L"当前精简包不含明文 JSON，请直接在上方粘贴文本排查缺字";
-        }
+        const bool scan_pack = !has_pasted && !fs::exists(localization);
         const auto fonts = ReadFonts(game);
         if (fonts.profiles.empty()) return L"字体覆盖未知，请检查以下资源。" + fonts.unavailable;
         Findings findings{fonts};
         size_t rows = 0;
         if (has_pasted) findings.Check(*pasted, L"", false);
+        else if (scan_pack) findings.Check(ReadPackCoverage(game), L"font-coverage.txt　", false);
         else {
             const auto templates = localization / L"模版句";
             const auto current = ReadRows(fs::is_directory(templates) ? templates : localization);
@@ -272,12 +330,12 @@ std::wstring DiagnoseGlyphs(const std::filesystem::path& game, const std::option
                 findings.Check(Wide(row.text), path + L"　" + Wide(key) + L"　", key.ends_with("template__"));
             }
         }
+        if (!findings.scanned) return L"检查未完成。没有找到可供检查的字符。";
         std::wstring summary = std::format(L"已读取 {} 款字体，检查 {} 个字符。", fonts.profiles.size(), findings.scanned);
-        if (!has_pasted) summary += std::format(L"共 {} 条有效译文。", rows);
+        if (!has_pasted && !scan_pack) summary += std::format(L"共 {} 条有效译文。", rows);
         summary += std::format(L"\r\n缺字 {} 处，部分字体缺字 {} 处，待确认 {} 处。\r\n", findings.missing, findings.partial, findings.uncertain);
         if (findings.missing+findings.partial+findings.uncertain > findings.shown) summary += L"显示前 500 处。\r\n";
         if (!fonts.unavailable.empty()) summary += L"部分字体资源缺失，覆盖结果仅含已读取的字体。" + fonts.unavailable + L"\r\n";
-        if (!has_pasted && !rows) summary += L"当前译文中没有可供检查的非空译文。\r\n";
         return summary + findings.details;
     } catch (const std::wstring& message) {
         return L"检查未完成。\r\n" + message;

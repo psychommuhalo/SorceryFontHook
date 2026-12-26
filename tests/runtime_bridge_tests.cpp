@@ -1,5 +1,6 @@
 #include "sfh/runtime_bridge.h"
 #include "sfh/hook_control.h"
+#include "sfh/locale.h"
 #include "test_framework.h"
 #include "native_test_paths.h"
 #include <Windows.h>
@@ -214,6 +215,75 @@ SFH_TEST(runtime_bridge_resolves_all_bundled_runtime_exports) {
         SFH_REQUIRE(api.objc_disposeClassPair != nullptr);
         sfh::RuntimeBridge bridge{api};
         SFH_REQUIRE(bridge.selector("alloc") != nullptr);
+
+        // Regression test against real GNUstep objc2.dll: staging LocaleDeallocHook
+        // on an already-initialized subclass inheriting dealloc must create a
+        // subclass dtable slot, forward to parent, roll back cleanly, and re-stage.
+        static int real_parent_deallocs = 0;
+        static int real_child_deallocs = 0;
+        static sfh::LocaleDeallocHook real_cleanup;
+        struct RealObjcObject { sfh::ObjcClass isa; };
+        const auto parent_dealloc = +[](sfh::ObjcId, sfh::Selector) noexcept {
+            ++real_parent_deallocs;
+        };
+        const auto child_dealloc = +[](sfh::ObjcId self, sfh::Selector cmd) noexcept {
+            ++real_child_deallocs;
+            real_cleanup.forward(self, cmd);
+        };
+        real_parent_deallocs = 0;
+        real_child_deallocs = 0;
+        const auto dealloc_sel = api.sel_registerName("dealloc");
+        const auto parent_cls = api.objc_allocateClassPair(nullptr, "SFHRealDeallocParent", 0);
+        SFH_REQUIRE(parent_cls != nullptr);
+        SFH_REQUIRE(api.class_addMethod(parent_cls, dealloc_sel,
+                                        reinterpret_cast<sfh::Imp>(parent_dealloc), "v8@0:4") != 0);
+        api.objc_registerClassPair(parent_cls);
+        const auto child_cls = api.objc_allocateClassPair(parent_cls, "SFHRealDeallocChild", 0);
+        SFH_REQUIRE(child_cls != nullptr);
+        api.objc_registerClassPair(child_cls);
+
+        RealObjcObject parent_obj{parent_cls};
+        RealObjcObject child_obj{child_cls};
+        // Force objc2.dll to install dtables for both classes before staging.
+        const auto pre_imp = api.objc_msg_lookup(reinterpret_cast<sfh::ObjcId>(&child_obj), dealloc_sel);
+        SFH_REQUIRE(pre_imp == reinterpret_cast<sfh::Imp>(parent_dealloc));
+        SFH_REQUIRE(api.class_getInstanceMethod(child_cls, dealloc_sel) ==
+                    api.class_getInstanceMethod(parent_cls, dealloc_sel));
+
+        {
+            sfh::HookTransaction tx(api);
+            SFH_REQUIRE(real_cleanup.stage(api, tx, child_cls, reinterpret_cast<sfh::Imp>(child_dealloc)));
+            SFH_REQUIRE(api.class_getInstanceMethod(child_cls, dealloc_sel) !=
+                        api.class_getInstanceMethod(parent_cls, dealloc_sel));
+            const auto child_imp = api.objc_msg_lookup(reinterpret_cast<sfh::ObjcId>(&child_obj), dealloc_sel);
+            SFH_REQUIRE(child_imp == reinterpret_cast<sfh::Imp>(child_dealloc));
+            reinterpret_cast<void (*)(sfh::ObjcId, sfh::Selector)>(child_imp)(
+                reinterpret_cast<sfh::ObjcId>(&child_obj), dealloc_sel);
+            SFH_REQUIRE(real_child_deallocs == 1 && real_parent_deallocs == 1);
+
+            const auto parent_imp = api.objc_msg_lookup(reinterpret_cast<sfh::ObjcId>(&parent_obj), dealloc_sel);
+            SFH_REQUIRE(parent_imp == reinterpret_cast<sfh::Imp>(parent_dealloc));
+            reinterpret_cast<void (*)(sfh::ObjcId, sfh::Selector)>(parent_imp)(
+                reinterpret_cast<sfh::ObjcId>(&parent_obj), dealloc_sel);
+            SFH_REQUIRE(real_child_deallocs == 1 && real_parent_deallocs == 2);
+
+            SFH_REQUIRE(tx.rollback());
+            const auto restored = api.objc_msg_lookup(reinterpret_cast<sfh::ObjcId>(&child_obj), dealloc_sel);
+            SFH_REQUIRE(restored == reinterpret_cast<sfh::Imp>(parent_dealloc));
+            reinterpret_cast<void (*)(sfh::ObjcId, sfh::Selector)>(restored)(
+                reinterpret_cast<sfh::ObjcId>(&child_obj), dealloc_sel);
+            SFH_REQUIRE(real_child_deallocs == 1 && real_parent_deallocs == 3);
+        }
+        {
+            sfh::HookTransaction retry_tx(api);
+            SFH_REQUIRE(real_cleanup.stage(api, retry_tx, child_cls, reinterpret_cast<sfh::Imp>(child_dealloc)));
+            const auto child_imp = api.objc_msg_lookup(reinterpret_cast<sfh::ObjcId>(&child_obj), dealloc_sel);
+            SFH_REQUIRE(child_imp == reinterpret_cast<sfh::Imp>(child_dealloc));
+            reinterpret_cast<void (*)(sfh::ObjcId, sfh::Selector)>(child_imp)(
+                reinterpret_cast<sfh::ObjcId>(&child_obj), dealloc_sel);
+            SFH_REQUIRE(real_child_deallocs == 2 && real_parent_deallocs == 4);
+            SFH_REQUIRE(retry_tx.rollback());
+        }
     }
 
     SFH_REQUIRE(FreeLibrary(module) != FALSE);

@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: '24'
       - name: Install check dependencies
-        run: python -m pip install --disable-pip-version-check orjson -r .github/requirements-checks.txt
+        run: python -m pip install --disable-pip-version-check orjson -r .github/requirements-checks.txt -r requirements-font-converter.txt
       - name: Tracked Markdown links
         run: |
           python -m unittest tests.test_check_markdown_links
@@ -28,6 +28,11 @@ jobs:
         run: |
           python -m json.tool config/sources.json >/dev/null
           python -m unittest tests.test_locale_compiler tests.test_locale_pak
+      - name: Compiler imports, author tools and release contracts
+        if: ${{ !cancelled() }}
+        run: >-
+          python -m unittest tests.test_compiler_hygiene tests.test_ui_strings
+          tests.test_paratranz_api tests.test_sorcery_build tests.test_vector_fonts
       - name: Independent userscript build and byte comparison
         if: ${{ !cancelled() }}
         run: |
