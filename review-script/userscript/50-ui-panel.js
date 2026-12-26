@@ -1064,15 +1064,17 @@
   }
 
   function findRightSidebar(doc, site) {
-    const sidebar = site?.findRightSidebar?.(doc) || doc?.querySelector?.('.sidebar-right');
+    const sidebar = site?.findRightSidebar?.(doc, true) || doc?.querySelector?.('.sidebar-right');
     return sidebar && sidebar.isConnected !== false && site?.visibleNode?.(sidebar) !== false ? sidebar : null;
   }
 
   function isMountHealthy(state, sidebar) {
-    const tab = state?.mountController?.tab;
+    const controller = state?.mountController;
+    const tab = controller?.tab;
     return Boolean(state && !state.destroyed && sidebar && tab && tab.isConnected !== false && sidebar.contains(tab)
       && state.deps.site?.visibleNode?.(tab) !== false && tab.getAttribute(TAB_MARKER) === 'tab' && tab.textContent.trim() === TAB_LABEL
-      && state.host.isConnected !== false && sidebar.contains(state.host) && state.deps.site?.hasNativeTab?.(tab));
+      && state.host.isConnected !== false && sidebar.contains(state.host) && state.deps.site?.hasNativeTab?.(tab)
+      && (!controller.isVisible() || (controller.isCurrentActive() && state.deps.site.visibleNode(state.host))));
   }
 
   function mountIfNeeded(state, doc, sidebar) {
@@ -1082,12 +1084,13 @@
       return;
     }
     const { host, mountController, deps: { site } } = state;
+    const reference = sidebar && site?.findTabReference?.(doc, sidebar);
+    if (!reference && mountController && sidebar?.contains(mountController.tab) && site.visibleNode(mountController.tab)) return;
     const wasVisible = Boolean(state.wasVisible || mountController?.isVisible?.());
     mountController?.destroy?.();
     state.mountController = null;
     state.wasVisible = wasVisible;
     host.remove?.();
-    const reference = sidebar && site?.findTabReference?.(doc, sidebar);
     if (reference) {
       state.mountController = site.mountPanel({ document: doc, sidebar, element: host, reference,
         initialVisible: wasVisible, onShow: state.onPanelShown, onHide: state.onPanelHidden });
@@ -1115,6 +1118,7 @@
     if (!doc) return null;
     if (win[LIFECYCLE_KEY]) return win[LIFECYCLE_KEY];
     let queued = false;
+    let frame = null;
     let destroyed = false;
     let observer = null;
     let themeObserver = null;
@@ -1131,7 +1135,7 @@
       retryTimer = null;
     };
     const pollHealth = () => {
-      if (destroyed) return;
+      if (destroyed || queued) return;
       if (win.location?.href !== routeHref || doc.body !== watchedBody
         || (enabledRoute(win.location, options) && !isMountHealthy(win[UI_KEY], findRightSidebar(doc, site)))) scheduleMount();
     };
@@ -1144,7 +1148,7 @@
       if (!watchedBody || !win.MutationObserver) return;
       observer = new win.MutationObserver(records => {
         const host = win[UI_KEY]?.host;
-        if (records.some(({ target }) => !host || (target !== host && !target?.closest?.('#' + ROOT_ID)
+        if (records.some(({ target }) => !host || target === host || (!target?.closest?.('#' + ROOT_ID)
           && !(target?.nodeType === 3 && host.contains(target))))) pollHealth();
       });
       observer.observe(watchedBody, { childList: true, subtree: true, attributes: true,
@@ -1157,21 +1161,24 @@
       if (doc.documentElement) themeObserver.observe(doc.documentElement, themeOptions);
       themeObserver.observe(watchedBody, themeOptions);
     };
+    const mountAfterRender = () => {
+      frame = null;
+      queued = false;
+      if (destroyed) return;
+      routeHref = win.location?.href;
+      observeBody();
+      const state = autoMount({ ...options, document: doc, window: win });
+      if (!enabledRoute(win.location, options) || isMountHealthy(state, findRightSidebar(doc, site))) clearRetry();
+      else if (retryTimer == null) retryTimer = win.setTimeout?.(() => {
+        retryTimer = null;
+        scheduleMount();
+      }, 250);
+    };
     const scheduleMount = () => {
       if (queued || destroyed) return;
       queued = true;
-      enqueue(() => {
-        queued = false;
-        if (destroyed) return;
-        routeHref = win.location?.href;
-        observeBody();
-        const state = autoMount({ ...options, document: doc, window: win });
-        if (!enabledRoute(win.location, options) || isMountHealthy(state, findRightSidebar(doc, site))) clearRetry();
-        else if (retryTimer == null) retryTimer = win.setTimeout?.(() => {
-          retryTimer = null;
-          scheduleMount();
-        }, 250);
-      });
+      if (win.requestAnimationFrame) frame = win.requestAnimationFrame(mountAfterRender);
+      else enqueue(mountAfterRender);
     };
     for (const name of ['pushState', 'replaceState']) {
       const original = history?.[name];
@@ -1192,6 +1199,7 @@
     const lifecycle = { schedule: scheduleMount, destroy() {
       if (destroyed) return;
       destroyed = true;
+      if (frame != null) win.cancelAnimationFrame?.(frame);
       observer?.disconnect();
       themeObserver?.disconnect();
       clearRetry();

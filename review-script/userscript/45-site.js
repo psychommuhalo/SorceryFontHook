@@ -594,7 +594,7 @@
         || typeof documentLike.body?.querySelectorAll === 'function');
   }
 
-  function findRightSidebar(documentLike) {
+  function findRightSidebar(documentLike, requireTabs = false) {
     if (!documentLike) return null;
     // A real project page has one right details column.  querySelector stops
     // at that root, avoiding a full-document result array on every mount
@@ -604,10 +604,10 @@
       try {
         const sidebar = documentLike.querySelector('.sidebar-right');
         if (sidebar && hasClassToken(sidebar, 'sidebar-right')) {
-          if (visibleNode(sidebar)) return sidebar;
-          const visible = queryAll(documentLike, '.sidebar-right')
-            .find((node) => hasClassToken(node, 'sidebar-right') && visibleNode(node));
-          return visible || sidebar;
+          const ready = node => visibleNode(node) && (!requireTabs || nativeSidebarTabCandidates(node).length);
+          if (ready(sidebar)) return sidebar;
+          return queryAll(documentLike, '.sidebar-right')
+            .find(node => node !== sidebar && hasClassToken(node, 'sidebar-right') && ready(node)) || sidebar;
         }
       } catch (_) { /* test DOM */ }
     }
@@ -1245,7 +1245,7 @@
 
   function isTabList(node) {
     return nodeAttribute(node, 'role').toLowerCase() === 'tablist'
-      || (text(node?.tagName).toLowerCase() === 'ul' && hasClassToken(node, 'nav')
+      || (['ul', 'ol'].includes(text(node?.tagName).toLowerCase()) && hasClassToken(node, 'nav')
         && (hasClassToken(node, 'nav-pills') || hasClassToken(node, 'nav-tabs')));
   }
 
@@ -1389,20 +1389,16 @@
   function findPanelParent(reference, tabParent, documentLike, sidebar) {
     const isTabPane = node => nodeAttribute(node, 'role').toLowerCase() === 'tabpanel'
       || hasClassToken(node, 'tab-pane') || hasClassToken(node, 'ant-tabs-tabpane');
-    const resolveParent = node => {
-      const parent = isTabPane(node) ? parentOf(node) : node;
-      return sidebar && !nodeWithin(parent, sidebar) ? sidebar : parent;
-    };
+    const resolveParent = node => isTabPane(node) ? parentOf(node) : node;
+    const usable = node => node && (!sidebar || nodeWithin(node, sidebar)) && visibleNode(node);
     const controlled = controlledPanel(reference, documentLike);
-    if (controlled && (!sidebar || nodeWithin(controlled, sidebar))) {
-      return resolveParent(controlled);
-    }
+    if (controlled && usable(resolveParent(controlled))) return resolveParent(controlled);
+    const pane = node => !nodeWithin(tabParent, node) && !nodeWithin(node, tabParent)
+      && contentLike(node) && usable(resolveParent(node));
     for (const ancestor of ancestors(reference)) {
       if (sidebar && !nodeWithin(ancestor, sidebar)) break;
       if (ancestor === tabParent || !nodeWithin(tabParent, ancestor)) continue;
-      const direct = elementChildren(ancestor).find(child => !nodeWithin(tabParent, child) && contentLike(child));
-      const content = direct || descendants(ancestor).find(child => !nodeWithin(child, tabParent)
-        && !nodeWithin(tabParent, child) && contentLike(child));
+      const content = elementChildren(ancestor).find(pane) || descendants(ancestor).find(pane);
       if (content) return resolveParent(content);
       if (ancestor === sidebar) break;
     }
@@ -1415,13 +1411,14 @@
     if (typeof node.setAttribute === 'function') node.setAttribute('aria-hidden', hidden ? 'true' : 'false');
   }
 
-  function saveInlineStyle(node, property) {
-    const style = node?.style;
+  function applyInlineStyle(style, property, next) {
     const name = property.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
-    const value = style?.getPropertyValue?.(name) ?? style?.[property];
-    const priority = style?.getPropertyPriority?.(name);
+    const value = style.getPropertyValue?.(name) ?? style[property];
+    const priority = style.getPropertyPriority?.(name);
+    style[property] = next;
+    const applied = style[property];
     return () => {
-      if (!style) return;
+      if (style[property] !== applied) return;
       if (typeof style.getPropertyValue !== 'function') style[property] = value ?? '';
       else if (value) style.setProperty(name, value, priority);
       else style.removeProperty(name);
@@ -1548,8 +1545,10 @@
     setTabControlActive(tab, false);
     setHidden(panel, true);
     if (panel.style) panel.style.display = 'none';
-    const lastNativeTab = nativeTabsInList(parent, false).at(-1);
-    const insertionReference = lastNativeTab ? tabListItem(lastNativeTab) : (tabItem ? referenceItem : reference);
+    // Keep the review tab beside the first native pill when the strip scrolls horizontally.
+    const native = nativeTabsInList(parent, false);
+    const anchor = hasClassToken(parent, 'scroll') ? native[0] : native.at(-1);
+    const insertionReference = anchor ? tabListItem(anchor) : (tabItem ? referenceItem : reference);
     if (typeof parent.insertBefore === 'function') parent.insertBefore(tabItem || tab, insertionReference.nextSibling || null);
     else if (typeof parent.appendChild === 'function') parent.appendChild(tabItem || tab);
     if (typeof panelParent.appendChild === 'function' && parentOf(panel) !== panelParent) panelParent.appendChild(panel);
@@ -1583,7 +1582,10 @@
     const syncShowState = () => {
       syncNativePanels();
       setHidden(panel, false);
-      if (panel.style) panel.style.display = 'flex';
+      if (panel.style) {
+        panel.style.display = 'flex';
+        panel.style.visibility = 'visible';
+      }
       for (const control of nativeTabs()) setTabControlActive(control, false);
       setTabControlActive(tab, true);
     };
@@ -1594,8 +1596,7 @@
       if (panelParent.style && panelParent !== documentLike.body) {
         const layout = { minHeight: '0', display: 'flex', flexDirection: 'column' };
         if (!fitsParent) layout.height = '100%';
-        restoreParent = Object.keys(layout).map(property => saveInlineStyle(panelParent, property));
-        Object.assign(panelParent.style, layout);
+        restoreParent = Object.entries(layout).map(([key, value]) => applyInlineStyle(panelParent.style, key, value));
       }
       restoreTabs = nativeTabs().map(control => {
         const selected = control.getAttribute?.('aria-selected');
@@ -1660,7 +1661,8 @@
       hide,
       toggle,
       isVisible: () => visible,
-      isCurrentActive: () => visible && nodeAttribute(tab, 'aria-selected').toLowerCase() === 'true',
+      isCurrentActive: () => visible && nodeAttribute(tab, 'aria-selected').toLowerCase() === 'true'
+        && (!tab.classList || tab.classList.contains('active')),
       currentActive: () => visible,
       element: panel,
       open: show,

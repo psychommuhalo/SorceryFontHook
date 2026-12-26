@@ -1046,6 +1046,65 @@ test('panel omits copy action buttons when writeback is disabled', async t => {
   assert.equal(action('writeback-preview').hidden, true);
 });
 
+test('pagination waits for Vue, skips an empty sidebar and restores the active review in the visible pane', async t => {
+  const document = new AssignmentDocument();
+  document.querySelector = selector => document.body.querySelector(selector);
+  document.querySelectorAll = selector => document.body.querySelectorAll(selector);
+  const frames = new Map();
+  let sequence = 0;
+  const window = {
+    location: new URL('https://paratranz.cn/projects/14173/strings?file=17'),
+    requestAnimationFrame(callback) { frames.set(++sequence, callback); return sequence; },
+    cancelAnimationFrame(id) { frames.delete(id); },
+    history: { pushState(_, title, url) { window.location = new URL(url, window.location); } },
+  };
+  document.defaultView = window;
+  const ui = loadPanel(window);
+  const sidebar = document.body.appendChild(document.createElement('aside'));
+  sidebar.className = 'sidebar-right';
+  sidebar.innerHTML = '<ul class="nav nav-pills scroll"><li><a class="nav-link">历史</a></li></ul><div class="tabs"></div>';
+  const firstPane = sidebar.querySelector('.tabs');
+  const lifecycle = ui.installLifecycle({ document, window, deps: { site: { ...site, subscribeCurrent: () => () => {} } } });
+  t.after(() => lifecycle.destroy());
+  const frame = async () => {
+    await Promise.resolve();
+    assert.equal(frames.size, 1);
+    const [id, run] = frames.entries().next().value;
+    frames.delete(id);
+    run();
+  };
+  await frame();
+  const state = window.__sorceryParaTranzReviewUI;
+  const { host, fileCache } = state;
+  state.mountController.show();
+  window.history.pushState({}, '', '?file=17&page=2');
+  lifecycle.schedule();
+  host.style.display = 'none';
+  state.mountController.tab.setAttribute('aria-selected', 'false');
+  await frame();
+  assert.equal(host.style.display, 'flex');
+  assert.equal(state.mountController.isCurrentActive(), true);
+  window.history.pushState({}, '', '?file=17&page=3');
+  const shell = document.body.insertBefore(document.createElement('aside'), sidebar);
+  shell.className = 'sidebar-right';
+  firstPane.style.display = 'none';
+  const nextPane = sidebar.appendChild(document.createElement('div'));
+  nextPane.className = 'tabs';
+  await frame();
+  assert.equal(window.__sorceryParaTranzReviewUI, state);
+  assert.equal(state.fileCache, fileCache);
+  assert.ok(host.parentNode === nextPane);
+  assert.equal(state.mountController.isVisible(), true);
+  assert.equal(document.querySelectorAll('[data-sorcery-paratranz-review-tab="tab"]').length, 1);
+  state.mountController.hide();
+  lifecycle.schedule();
+  await frame();
+  assert.equal(host.hidden, true);
+  lifecycle.schedule();
+  lifecycle.destroy();
+  assert.equal(frames.size, 0);
+});
+
 test('watchdog recovers unintercepted SPA entry, slow >1s loads, nested nav tabs, and VDOM tab overwrites', async t => {
   const document = new AssignmentDocument();
   document.querySelector = selector => document.body.querySelector(selector);

@@ -1691,6 +1691,8 @@ test('preserves the real PZAi li.nav-item and a.nav-link structure without role 
   nav.appendChild(item);
   const panels = new Node(document);
   panels.className = 'tabs mt-2';
+  const other = nav.appendChild(new Node(document, '', 'li'));
+  other.appendChild(new Node(document, '术语', 'a')).className = 'nav-link';
   const nativePanel = new Node(document);
   nativePanel.className = 'tab active';
   panels.appendChild(nativePanel);
@@ -1705,6 +1707,8 @@ test('preserves the real PZAi li.nav-item and a.nav-link structure without role 
   assert.match(controller.tab.className, /nav-link/);
   assert.equal(controller.tab.parentElement.tagName, 'LI');
   assert.equal(controller.tab.parentElement.parentElement, nav);
+  assert.equal(item.nextSibling, controller.tab.parentElement);
+  assert.equal(controller.tab.parentElement.nextSibling, other);
   assert.equal(host.parentElement, panels);
 });
 
