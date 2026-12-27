@@ -38,8 +38,9 @@ float directwriteAlpha(float coverage, vec3 fgColor) {
     float luma = dot(fgColor, vec3(0.299, 0.587, 0.114));
     float darkText = 1.0 - smoothstep(0.30, 0.70, luma);
     // Fit the grayscale Direct2D response at gamma 1.8 and enhanced contrast 0.55.
-    float contrast = mix(-0.03, 1.0, darkText);
-    return coverage * (1.0 + contrast) / (1.0 + contrast * coverage);
+    float contrast = mix(-0.002, 1.0, darkText);
+    float alpha = coverage * (1.0 + contrast) / (1.0 + contrast * coverage);
+    return floor(alpha * 255.0 + 0.5) / 255.0;
 }
 float mtsdfCoverage(vec2 uv, float screenRange, float contour, float trueDistanceWeight,
                     float opticalWeight) {
@@ -85,6 +86,10 @@ void main() {
         alpha = directwriteAlpha(alpha, color.rgb);
     }
     vec4 c = vec4(color.rgb, color.a * alpha);
+    // Match Direct2D's 8-bit premultiplied ink before straight-alpha blending.
+    if (_texCoord.x >= 1.0 && c.a > 0.0 && color.a == 1.0) {
+        c.rgb = floor(c.rgb * (255.0 * c.a) + 0.5) / (255.0 * c.a);
+    }
     OUTPUT(c);
 }
 )glsl";

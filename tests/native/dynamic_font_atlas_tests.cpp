@@ -879,8 +879,11 @@ SFH_TEST(dynamic_font_atlas_baskerville_bold_combines_horizontal_native_gray_mas
     SFH_REQUIRE(SUCCEEDED(face.As(&styled)) && styled->GetWeight() < DWRITE_FONT_WEIGHT_DEMI_BOLD);
     const auto factory = grayscale_factory();
     constexpr std::array<std::uint32_t, 6> text{0x85cf, 0x91cc, 0x4ed6, 0x4e00, 0x00b7, 0x2026};
-    // At 36 px the middle dot distinguishes rounding each addend from rounding the sum.
-    for (const float em : {22.0f, 29.0f, 36.0f, 48.0f}) {
+    constexpr std::pair<float, float> weights[]{
+        {12.f, .8f}, {16.f, 16.f / 15}, {22.f, 1.02f}, {24.f, 1.f}, {29.f, 1.f},
+        {36.f, 1.f}, {48.f, 1.f}, {56.f, 1.44f}, {64.f, 1.85f}, {96.f, 1.85f},
+    };
+    for (const auto& [em, bold_x] : weights) {
         const float uv = em / pixel_layout_em;
         options.bold = false;
         const auto regular = sfh::DynamicFontAtlas::create(options, fixture.western(), uv);
@@ -893,7 +896,6 @@ SFH_TEST(dynamic_font_atlas_baskerville_bold_combines_horizontal_native_gray_mas
         const auto regular_page = regular->copy_page_coverage(0);
         const auto bold_page = bold->copy_page_coverage(0);
         SFH_REQUIRE(regular_page && bold_page);
-        const float bold_x = std::clamp(em * 0.038f, 0.55f, 1.85f);
         for (size_t i = 0; i < text.size(); ++i) {
             const auto cp = text[i];
             SFH_REQUIRE(regular_glyphs[i].glyph.codepoint == cp && bold_glyphs[i].glyph.codepoint == cp);
@@ -916,7 +918,7 @@ SFH_TEST(dynamic_font_atlas_baskerville_bold_combines_horizontal_native_gray_mas
             SFH_REQUIRE(bold_glyphs[i].glyph.x_advance > regular_glyphs[i].glyph.x_advance);
             if (i < 3) SFH_REQUIRE(bold_ink > plain_ink); // 藏、里、他
             if (cp == 0x4e00) {
-                // The center of 一 should have a single continuous stroke with the same rows of ink.
+                // A sloped stroke can cross a scanline within the horizontal sampling span.
                 const int col = samples[0].bounds.left + samples[0].width() / 2;
                 const int x = bold_glyphs[i].glyph.texture_x % page_size + col - expected.bounds.left;
                 const int y = bold_glyphs[i].glyph.texture_y;
@@ -925,10 +927,15 @@ SFH_TEST(dynamic_font_atlas_baskerville_bold_combines_horizontal_native_gray_mas
                 for (int row = 0; row < expected.height(); ++row) {
                     const auto alpha = (*bold_page)[size_t(y + row) * page_size + x];
                     const int regular_row = expected.bounds.top + row - samples[0].bounds.top;
-                    const bool regular_ink = regular_row >= 0 && regular_row < samples[0].height() &&
-                        samples[0].alpha[size_t(regular_row) * samples[0].width() + col - samples[0].bounds.left] != 0;
                     const bool ink = alpha != 0;
-                    SFH_REQUIRE(ink == regular_ink);
+                    if (regular_row >= 0 && regular_row < samples[0].height()) {
+                        const auto center = size_t(regular_row) * samples[0].width() + col - samples[0].bounds.left;
+                        if (samples[0].alpha[center]) SFH_REQUIRE(ink);
+                        else if (ink) SFH_REQUIRE(samples[0].alpha[center - 1] ||
+                            (bold_x > 1.f && samples[0].alpha[center - 2]));
+                    } else {
+                        SFH_REQUIRE(!ink);
+                    }
                     strokes += ink && !previous;
                     previous = ink;
                 }

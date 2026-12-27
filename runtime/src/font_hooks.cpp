@@ -606,6 +606,15 @@ std::optional<uint16_t> resolve_dynamic_run(FontHookState::State::Pages& resourc
             }
         }
         meta.kern_after[i] = static_cast<int16_t>(std::clamp(meta.kern_after[i] + pair_adjustment, -32768, 32767));
+        // Carry the unit conversion remainder between glyphs, including across break tokens.
+        if (meta.pixel_scale > 0 && i + 1 < count && plan.positions[i + 1].glyph.texture_x /
+            DynamicFontAtlas::page_size == 1) {
+            const float uv = resource.atlas->header().uv_scale;
+            const float next = (meta.prefix[i] + kerning) * meta.pixel_scale +
+                (left.glyph.x_advance + meta.kern_after[i]) * uv;
+            const long correction = std::lround((std::round(next) - next) / uv);
+            meta.kern_after[i] = static_cast<int16_t>(std::clamp(meta.kern_after[i] + correction, -32768L, 32767L));
+        }
         meta.prefix[i + 1] = meta.prefix[i] + kerning +
             (left.glyph.x_advance + meta.kern_after[i]) * meta.units_to_points;
     }

@@ -2848,6 +2848,23 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     SFH_REQUIRE(observed_glyphs.front().x_advance == western->glyph_for(u'A')->x_advance);
     check_pixel_em(37.5f);
     check_aligned(toolbar, 1.875f);
+    std::array<uint16_t, 80> paragraph;
+    paragraph.fill(0x5A01);
+    const auto line = sfh::font_run_hook(font, run_selector, paragraph.data(), 80, 0.f);
+    SFH_REQUIRE(h5_get_run(line) && fake.kerning.size() + 1 == observed_glyphs.size());
+    const auto* line_header = sfh::proxy_header(run_proxy, object_selector("header"));
+    SFH_REQUIRE(line_header);
+    int pen = 0;
+    unsigned visible = 0;
+    for (size_t i = 0; i < observed_glyphs.size(); ++i) {
+        if (observed_glyphs[i].codepoint == 0x5A01) {
+            const float x = pen * line_header->uv_scale;
+            SFH_REQUIRE(std::abs(x - std::round(x)) < .025f);
+            ++visible;
+        }
+        if (i < fake.kerning.size()) pen += observed_glyphs[i].x_advance + fake.kerning[i];
+    }
+    SFH_REQUIRE(visible == paragraph.size() && objects.release(line));
     marker_factory_size = 0.f;
     SFH_REQUIRE(sfh::font_run_hook(font, run_selector, mixed, 1, 0.f) == pointer_at<sfh::ObjcId>(500));
     SFH_REQUIRE(marker_factory_size == 20.f);

@@ -471,7 +471,7 @@ std::array<float, 16> affine_quad(float u, float v, float ux, float uy, float vx
 }
 
 float expected_alpha(float coverage, bool dark) {
-    const float contrast = dark ? 1.f : -.03f;
+    const float contrast = dark ? 1.f : -.002f;
     return coverage * (1 + contrast) / (1 + contrast * coverage);
 }
 

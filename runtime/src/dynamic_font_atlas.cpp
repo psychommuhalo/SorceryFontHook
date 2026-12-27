@@ -449,7 +449,10 @@ bool snaps_cjk_advance(uint32_t cp, JisClass type) noexcept {
 }
 
 float faux_bold_offset(const Face& face, float em) noexcept {
-    return face.faux_bold ? std::clamp(em * 0.038f, 0.55f, 1.85f) : 0.0f;
+    if (!face.faux_bold) return 0.0f;
+    // One physical pixel keeps small stems legible without closing counters at body sizes.
+    const float body = std::clamp(em / 15.f, .55f, 1.f + std::max(24.f - em, 0.f) * .01f);
+    return body + std::clamp((em - 48.f) * .055f, 0.f, .85f);
 }
 
 }
