@@ -714,7 +714,7 @@ void export_samples(const std::filesystem::path& directory, const OffscreenConte
         options.bold = bold;
         const auto base = sfh::DynamicFontAtlas::create(options, {western, coverage});
         SFH_REQUIRE(base);
-        for (const int size : {16, 22, 29, 36, 48, 64, 96, 128}) {
+        for (const int size : {16, 22, 24, 29, 36, 48, 64, 96, 128}) {
             const float em = static_cast<float>(size);
             const auto atlas = base->create_pixel_atlas(western, em / western.header().units_per_em);
             SFH_REQUIRE(atlas && atlas->uses_pixel_coverage());
