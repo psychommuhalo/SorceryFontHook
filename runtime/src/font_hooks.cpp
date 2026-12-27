@@ -57,11 +57,11 @@ float measured_scale(Transform bounds, float half_height, bool rotation) noexcep
     return !rotation && std::isfinite(scale) ? scale : 0.f;
 }
 
-bool pixel_em(float em) noexcept { return em >= .5f && em <= 40.f; }
+bool pixel_em(float em) noexcept { return em >= .5f && em <= DynamicFontAtlas::max_pixel_em; }
 
 struct LabelRenderScope {
     float scale{};
-    bool valid{}, mismatch{};
+    bool mismatch{};
 };
 
 thread_local LabelRenderScope* active_label{};
@@ -157,7 +157,7 @@ struct FontHookState::State {
         mutable std::mutex mutex;
         std::optional<LazySource> lazy;
         std::unique_ptr<Pages> base;
-        std::array<std::shared_ptr<PixelPages>, 6> pixels;
+        std::array<std::shared_ptr<PixelPages>, 12> pixels;
 
         std::unique_ptr<DynamicFontAtlas> create_atlas(std::shared_ptr<const MasterFont>& western,
                                                      std::optional<float> em, Logger* logger) {
@@ -203,7 +203,7 @@ struct FontHookState::State {
                 return item && item->key == key;
             });
             if (found == pixels.end() ||
-                std::abs((*found)->atlas->header().uv_scale * (*found)->western->header().units_per_em - em) > em * .015f) {
+                std::abs((*found)->atlas->header().uv_scale * (*found)->atlas->header().units_per_em - em) > em * .012f) {
                 std::shared_ptr<const MasterFont> western;
                 auto next = create_atlas(western, em, logger);
                 if (!next) return {};
@@ -601,7 +601,8 @@ std::optional<uint16_t> resolve_dynamic_run(FontHookState::State::Pages& resourc
                 meta.kern_after[i] = static_cast<int16_t>(std::clamp(meta.kern_after[i] - tracking, -32768.f, 32767.f));
             } else if (left.codepoint != 0x200B) {
                 if (const auto* pair = resource.western->kerning_for(left.codepoint, right.codepoint))
-                    pair_adjustment = pair->amount;
+                    pair_adjustment = pair->amount * (resource.atlas->header().units_per_em /
+                                                      resource.western->header().units_per_em);
             }
         }
         meta.kern_after[i] = static_cast<int16_t>(std::clamp(meta.kern_after[i] + pair_adjustment, -32768, 32767));
@@ -712,15 +713,20 @@ void label_render_hook(ObjcId self, Selector command, Transform bounds, float al
         return;
     }
 
-    const float half_height = DynamicFontAtlas::viewport_height() * .5f;
+    const auto vp = DynamicFontAtlas::viewport_info();
+    if (!vp.main_framebuffer || vp.height <= 0) {
+        render(self, command, bounds, alpha);
+        return;
+    }
+    const float half_height = vp.height * .5f;
     const bool rotation = rotated(bounds);
-    LabelRenderScope scope{measured_scale(bounds, half_height, rotation), half_height > 0};
+    LabelRenderScope scope{measured_scale(bounds, half_height, rotation)};
     const auto previous = std::exchange(active_label, &scope);
     render(self, command, bounds, alpha);
     active_label = previous;
 
     auto& lines = state->lines;
-    if (!scope.mismatch || !scope.valid || !lines.invalidate_layout) return;
+    if (!scope.mismatch || !lines.invalidate_layout) return;
     try {
         const auto invalidate = typed_imp<DeallocFn>(state->api.objc_msg_lookup(self, lines.invalidate_layout));
         if (!invalidate) return;
@@ -764,29 +770,29 @@ void render_hook(ObjcId self, Selector command, Transform bounds, Color color) n
     if (call && call->extension_enabled() && state->lines.split) {
         try {
             const auto slice = tracked_run(*state, self);
-            if (slice.meta && !slice.meta->map_font) {
-                const float half_height = DynamicFontAtlas::viewport_height() * .5f;
+            const auto vp = slice.meta && !slice.meta->map_font ? DynamicFontAtlas::viewport_info()
+                                                               : DynamicFontAtlas::ViewportInfo{};
+            if (vp.main_framebuffer && vp.height > 0) {
+                const float half_height = vp.height * .5f;
                 const bool rotation = rotated(bounds);
                 const float scale = measured_scale(bounds, half_height, rotation);
-                const float current = state->ui_px_per_pt.load(std::memory_order_relaxed);
-                if (scale > 0 && std::abs(scale - current) > current * .03f) {
-                    const float display = DynamicFontAtlas::display_scale();
-                    const float reference = display > 0 ? display : current;
-                    // Prefer measurements near the display scale. Without SDL, keep the first normal scale stable.
-                    if (reference > 0 ? std::abs(scale - reference) <= reference * .08f
-                                      : scale >= (2.f / 3.f) && scale <= 1.5f) {
-                        state->ui_px_per_pt.store(scale, std::memory_order_relaxed);
-                    }
+                if (scale >= .5f && scale <= 6.f &&
+                    scale != state->ui_px_per_pt.load(std::memory_order_relaxed)) {
+                    state->ui_px_per_pt.store(scale, std::memory_order_relaxed);
                 }
                 const float expected = slice.meta->pixel_scale;
-                if (half_height > 0 && active_label) {
+                const float error = std::abs(scale - expected);
+                if (active_label) {
                     active_label->mismatch |= expected > 0
-                        ? rotation || std::abs(scale - expected) > .03f * expected
+                        ? rotation || error > .03f * expected
                         : pixel_em(slice.meta->point_size * scale);
                 }
-                if (scale > 0 && expected > 0 && std::abs(scale - expected) <= .03f * expected) {
-                    const float origin_y = field<Point>(self, state->lines.origin).y;
-                    const float y = (bounds.ty + bounds.d * origin_y + 1.f) * half_height;
+                if (vp.width > 0 && scale > 0 && expected > 0 && error <= .03f * expected) {
+                    const float half_width = vp.width * .5f;
+                    const auto origin = field<Point>(self, state->lines.origin);
+                    const float x = (bounds.tx + bounds.a * origin.x + 1.f) * half_width;
+                    const float y = (bounds.ty + bounds.d * origin.y + 1.f) * half_height;
+                    bounds.tx += (std::round(x) - x) / half_width;
                     bounds.ty += (std::round(y) - y) / half_height;
                 }
             }
@@ -1664,11 +1670,15 @@ ObjcId font_run_hook(ObjcId self, Selector command, const uint16_t* characters,
         const auto revision = state->identity_revision.load(std::memory_order_acquire);
         float observed_scale{};
         if (state->lines.render && state->lines.split) {
-            if (active_label && active_label->valid) {
+            if (active_label) {
                 observed_scale = active_label->scale;
             } else {
                 observed_scale = state->ui_px_per_pt.load(std::memory_order_relaxed);
-                if (!(observed_scale > 0)) observed_scale = DynamicFontAtlas::display_scale();
+                if (!(observed_scale > 0)) {
+                    const auto vp = DynamicFontAtlas::viewport_info();
+                    observed_scale = vp.main_framebuffer && vp.height > 0 ? vp.height / 768.f
+                                                                        : DynamicFontAtlas::display_scale();
+                }
             }
         }
         for (auto entry = recent_runs.begin(); entry != recent_runs.end(); ++entry) {

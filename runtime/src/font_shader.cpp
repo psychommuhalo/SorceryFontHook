@@ -34,6 +34,13 @@ precision highp float;
 uniform vec4 color;
 uniform sampler2D tex;
 varying SFH_HIGHP vec2 _texCoord;
+float directwriteAlpha(float coverage, vec3 fgColor) {
+    float luma = dot(fgColor, vec3(0.299, 0.587, 0.114));
+    float darkText = 1.0 - smoothstep(0.30, 0.70, luma);
+    // Fit the grayscale Direct2D response at gamma 1.8 and enhanced contrast 0.55.
+    float contrast = mix(-0.03, 1.0, darkText);
+    return coverage * (1.0 + contrast) / (1.0 + contrast * coverage);
+}
 float mtsdfCoverage(vec2 uv, float screenRange, float contour, float trueDistanceWeight,
                     float opticalWeight) {
     vec4 s = texture2D(tex, uv);
@@ -56,11 +63,12 @@ void main() {
     if (_texCoord.x < 1.0) {
         alpha = TEXTURE_2D_BIAS(tex, _texCoord, -0.25).r;
     } else if (_texCoord.x < pixelPlaneEnd) {
-        alpha = texture2D(tex, fract(_texCoord)).r;
+        // The aligned plane uses the base texture directly at a one-texel footprint.
+        alpha = directwriteAlpha(texture2D(tex, fract(_texCoord)).r, color.rgb);
     } else if (_texCoord.x >= 4.0) {
         vec2 uv = fract(_texCoord);
         float screenRange = max(8.0 / max(footprint, 0.0001), 1.0);
-        float contour = _texCoord.y < 1.0 ? 0.5 : 0.4255;
+        float contour = _texCoord.y < 1.0 ? 0.5 : 0.460;
         float trueDistanceWeight = smoothstep(4.0, 8.0, footprint);
         float opticalWeight = 0.06 * smoothstep(1.15, 2.5, footprint);
         if (footprint > 1.15) {
@@ -74,6 +82,7 @@ void main() {
         } else {
             alpha = mtsdfCoverage(uv, screenRange, contour, trueDistanceWeight, opticalWeight);
         }
+        alpha = directwriteAlpha(alpha, color.rgb);
     }
     vec4 c = vec4(color.rgb, color.a * alpha);
     OUTPUT(c);

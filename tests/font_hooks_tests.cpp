@@ -79,7 +79,7 @@ struct H5Fake {
     std::function<void(RenderTransform)> draw_label;
     int relayouts{};
     bool drawing_label{};
-    std::array<int, 16> page_references{};
+    std::array<int, 40> page_references{};
     bool multi_page{};
 };
 
@@ -2636,7 +2636,7 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
         return self;
     });
     dynamic_texture_class = true;
-    const auto config = sfh::load_config(make_hook_config_root("1.0", mode));
+    const auto config = sfh::load_config(make_hook_config_root("1.25", mode));
     SFH_REQUIRE(config.config);
     auto api = h5_object_api();
     sfh::RuntimeBridge bridge(api);
@@ -2674,7 +2674,8 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
         SFH_REQUIRE(objects.release(run));
         return width;
     };
-    point_size_value = 20.f;
+    const auto set_points = [&](float points) { point_size_value = points / config.config->font_scale(); };
+    set_points(20.f);
     const int stop = advance(font, 3);
     const int normal = advance(font, 2);
     SFH_REQUIRE(observed_glyphs.back().texture_x / 2048 == 4);
@@ -2687,27 +2688,73 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
 
     const auto gl = LoadLibraryW(L"opengl32.dll");
     SFH_REQUIRE(gl);
-    const auto create = gl_entry<HGLRC(WINAPI*)(HDC)>(gl, "wglCreateContext");
+    const auto wgl_proc = gl_entry<PROC(WINAPI*)(LPCSTR)>(gl, "wglGetProcAddress");
     const auto current = gl_entry<BOOL(WINAPI*)(HDC, HGLRC)>(gl, "wglMakeCurrent");
     const auto destroy = gl_entry<BOOL(WINAPI*)(HGLRC)>(gl, "wglDeleteContext");
     const auto viewport = gl_entry<void(WINAPI*)(int, int, int, int)>(gl, "glViewport");
-    const auto window = CreateWindowExW(0, L"STATIC", L"", WS_POPUP, 0, 0, 1280, 1080,
-                                        nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
-    SFH_REQUIRE(window);
-    const auto dc = GetDC(window);
-    PIXELFORMATDESCRIPTOR format{};
-    format.nSize = sizeof(format);
-    format.nVersion = 1;
-    format.dwFlags = PFD_DRAW_TO_WINDOW | PFD_SUPPORT_OPENGL;
-    format.iPixelType = PFD_TYPE_RGBA;
-    format.cColorBits = 32;
-    const auto pixel_format = ChoosePixelFormat(dc, &format);
-    SFH_REQUIRE(pixel_format && SetPixelFormat(dc, pixel_format, &format));
-    const auto context = create(dc);
-    SFH_REQUIRE(context && current(dc, context));
-    int height = 1080;
-    viewport(0, 0, 1280, height);
-    SFH_REQUIRE(sfh::DynamicFontAtlas::viewport_height() == height);
+    int width = 2000, height = 1078;
+    const auto sdl_path = sfh::test::game_directory() / L"SDL2.dll";
+    HMODULE sdl{};
+    void* sdl_window{};
+    void* sdl_context{};
+    HWND window{};
+    HDC dc{};
+    HGLRC context{};
+    if (std::filesystem::exists(sdl_path)) {
+        sdl = LoadLibraryExW(sdl_path.c_str(), nullptr, LOAD_WITH_ALTERED_SEARCH_PATH);
+        SFH_REQUIRE(sdl);
+        constexpr uint32_t sdl_init_video = 0x20;
+        constexpr uint32_t sdl_window_opengl = 0x2, sdl_window_hidden = 0x8;
+        constexpr int sdl_gl_major_version = 17, sdl_gl_minor_version = 18;
+        const auto init = gl_entry<int (*)(uint32_t)>(sdl, "SDL_Init");
+        const auto set_attribute = gl_entry<int (*)(int, int)>(sdl, "SDL_GL_SetAttribute");
+        const auto create_window = gl_entry<void* (*)(const char*, int, int, int, int, uint32_t)>(sdl, "SDL_CreateWindow");
+        const auto create_context = gl_entry<void* (*)(void*)>(sdl, "SDL_GL_CreateContext");
+        SFH_REQUIRE(init(sdl_init_video) == 0);
+        SFH_REQUIRE(set_attribute(sdl_gl_major_version, 3) == 0 && set_attribute(sdl_gl_minor_version, 2) == 0);
+        sdl_window = create_window("SorceryFontHook", 0, 0, width, height, sdl_window_opengl | sdl_window_hidden);
+        SFH_REQUIRE(sdl_window);
+        sdl_context = create_context(sdl_window);
+        SFH_REQUIRE(sdl_context && sfh::DynamicFontAtlas::display_scale() == 1.f);
+    } else {
+        const auto create = gl_entry<HGLRC(WINAPI*)(HDC)>(gl, "wglCreateContext");
+        window = CreateWindowExW(0, L"STATIC", L"", WS_POPUP, 0, 0, width, height,
+                                 nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
+        SFH_REQUIRE(window);
+        dc = GetDC(window);
+        PIXELFORMATDESCRIPTOR format{};
+        format.nSize = sizeof(format);
+        format.nVersion = 1;
+        format.dwFlags = PFD_DRAW_TO_WINDOW | PFD_SUPPORT_OPENGL;
+        format.iPixelType = PFD_TYPE_RGBA;
+        format.cColorBits = 32;
+        const auto pixel_format = ChoosePixelFormat(dc, &format);
+        SFH_REQUIRE(pixel_format && SetPixelFormat(dc, pixel_format, &format));
+        context = create(dc);
+        SFH_REQUIRE(context && current(dc, context));
+    }
+    const auto check_main_viewport = [&] {
+        viewport(0, 0, width, height);
+        const auto vp = sfh::DynamicFontAtlas::viewport_info();
+        SFH_REQUIRE(vp.main_framebuffer && vp.width == width && vp.height == height);
+    };
+    check_main_viewport();
+    const auto gen_framebuffers = std::bit_cast<void(WINAPI*)(int, uint32_t*)>(wgl_proc("glGenFramebuffers"));
+    const auto bind_framebuffer = std::bit_cast<void(WINAPI*)(uint32_t, uint32_t)>(wgl_proc("glBindFramebuffer"));
+    const auto delete_framebuffers = std::bit_cast<void(WINAPI*)(int, const uint32_t*)>(wgl_proc("glDeleteFramebuffers"));
+    SFH_REQUIRE(gen_framebuffers && bind_framebuffer && delete_framebuffers);
+    constexpr uint32_t framebuffer = 0x8D40;
+    uint32_t offscreen{};
+    gen_framebuffers(1, &offscreen);
+    SFH_REQUIRE(offscreen);
+    const auto bind_offscreen = [&] {
+        bind_framebuffer(framebuffer, offscreen);
+        SFH_REQUIRE(!sfh::DynamicFontAtlas::viewport_info().main_framebuffer);
+    };
+    const auto bind_main = [&] {
+        bind_framebuffer(framebuffer, 0);
+        SFH_REQUIRE(sfh::DynamicFontAtlas::viewport_info().main_framebuffer);
+    };
     using Render = void (*)(sfh::ObjcId, sfh::Selector, RenderTransform, RenderColor);
     const auto render = std::bit_cast<Render>(hook_methods[h8_render]);
     const auto render_selector = bridge.selector("renderWithBoundsToGL:color:");
@@ -2715,8 +2762,7 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
         render(run, render_selector, bounds, {{0, 0, 0, .75f}});
     };
     const auto bounds_at = [&](float scale, float rotation = 0.f) {
-        const float axis = 2.f * scale / height;
-        return RenderTransform{axis, rotation, 0, -axis, 0, .0048f};
+        return RenderTransform{2.f * scale / width, rotation, 0, -2.f * scale / height, .0037f, .0048f};
     };
     using LabelRender = void (*)(sfh::ObjcId, sfh::Selector, RenderTransform, float);
     const auto label_render = std::bit_cast<LabelRender>(hook_methods[p2_label_render]);
@@ -2724,74 +2770,143 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     const auto draw = [&](float scale, float rotation = 0.f) {
         label_render(h5_id(&fake.label), label_selector, bounds_at(scale, rotation), .75f);
     };
-    const auto check_pixel_em = [&](float expected) {
+    const auto check_pixel_em = [](float expected) {
         SFH_REQUIRE(observed_glyphs.back().texture_x / 2048 == 1);
         const auto* header = sfh::proxy_header(run_proxy, object_selector("header"));
         SFH_REQUIRE(header && std::abs(header->uv_scale * header->units_per_em - expected) < .0001f);
     };
-    const auto ordinary = make_run(font, 2);
-    SFH_REQUIRE(observed_glyphs.back().texture_x / 2048 == 4);
-    fake.draw_label = [&](RenderTransform bounds) { render_run(ordinary, bounds); };
-    draw(1.f);
-    SFH_REQUIRE(fake.relayouts == 1);
-    SFH_REQUIRE(objects.release(ordinary));
-    point_size_value = 12.f;
-    const auto prelaid = make_run(font, 2);
-    check_pixel_em(12.f);
-    fake.draw_label = [&](RenderTransform bounds) { render_run(prelaid, bounds); };
-    draw(1.25f);
-    SFH_REQUIRE(fake.relayouts == 2 && fake.rendered.ty == .0048f);
-    draw(1.25f);
-    SFH_REQUIRE(fake.relayouts == 2);
-    SFH_REQUIRE(objects.release(prelaid));
-
-    sfh::ObjcId toolbar{};
-    fake.draw_label = [&](RenderTransform bounds) {
-        if (!toolbar) toolbar = make_run(font, 2);
-        auto* run = h5_get_run(toolbar);
-        run->origin.y = 24.7f;
-        render_run(toolbar, bounds);
-        const float final_y_px = (fake.rendered.ty + bounds.d * run->origin.y + 1.f) * height * .5f;
-        SFH_REQUIRE(std::abs(final_y_px - std::round(final_y_px)) < 1e-4f);
+    const auto check_distance_field = [] {
+        SFH_REQUIRE(observed_glyphs.back().texture_x / 2048 == 4);
+        const auto* header = sfh::proxy_header(run_proxy, object_selector("header"));
+        SFH_REQUIRE(header && std::abs(header->uv_scale * header->units_per_em - 64.f) < .0001f);
     };
-    for (const int drawable : {1080, 1440}) {
-        height = drawable;
-        SFH_REQUIRE(SetWindowPos(window, nullptr, 0, 0, 1280, height, SWP_NOMOVE | SWP_NOZORDER));
-        viewport(0, 0, 1280, height);
-        draw(1.25f);
-        check_pixel_em(15.f);
-        SFH_REQUIRE(fake.relayouts == 2 && objects.release(toolbar));
-        toolbar = nullptr;
-    }
+    const auto check_unshifted = [&](RenderTransform bounds) {
+        SFH_REQUIRE(fake.rendered.tx == bounds.tx && fake.rendered.ty == bounds.ty);
+    };
+    const auto check_aligned = [&](sfh::ObjcId run, float scale) {
+        const auto bounds = bounds_at(scale);
+        const auto origin = H5Point{13.2f, 24.7f};
+        h5_get_run(run)->origin = origin;
+        render_run(run, bounds);
+        const float x = (fake.rendered.tx + bounds.a * origin.x + 1.f) * width * .5f;
+        const float y = (fake.rendered.ty + bounds.d * origin.y + 1.f) * height * .5f;
+        SFH_REQUIRE(fake.rendered.tx != bounds.tx && fake.rendered.ty != bounds.ty);
+        SFH_REQUIRE(std::abs(x - std::round(x)) < .0002f && std::abs(y - std::round(y)) < .0002f);
+    };
+
+    bind_offscreen();
+    const auto ordinary = make_run(font, 2);
+    if (sdl) check_pixel_em(20.f);
+    else check_distance_field();
     fake.draw_label = [&](RenderTransform bounds) {
-        const auto check_nested_run = [&](float em) {
+        const auto run = make_run(font, 2);
+        SFH_REQUIRE(h5_get_run(run)->proxy == h5_get_run(ordinary)->proxy);
+        render_run(run, bounds);
+        check_unshifted(bounds);
+        SFH_REQUIRE(objects.release(run));
+    };
+    draw(2.5f);
+    SFH_REQUIRE(fake.relayouts == 0);
+    bind_main();
+
+    set_points(16.f);
+    const auto cold = make_run(font, 2);
+    check_pixel_em(16.f * height / 768.f);
+    SFH_REQUIRE(objects.release(cold));
+    fake.draw_label = [&](RenderTransform bounds) { render_run(ordinary, bounds); };
+    draw(1.404f);
+    SFH_REQUIRE(fake.relayouts == 1 && objects.release(ordinary));
+    set_points(20.f);
+    const auto prelaid = make_run(font, 2);
+    check_pixel_em(28.08f);
+    check_aligned(prelaid, 1.404f);
+    constexpr float updated_scale = 1.404f * 1.02f;
+    check_aligned(prelaid, updated_scale);
+    const auto rescaled = make_run(font, 2);
+    check_pixel_em(20.f * updated_scale);
+    SFH_REQUIRE(objects.release(rescaled));
+
+    width = 2560;
+    height = 1440;
+    if (sdl) gl_entry<void (*)(void*, int, int)>(sdl, "SDL_SetWindowSize")(sdl_window, width, height);
+    else SFH_REQUIRE(SetWindowPos(window, nullptr, 0, 0, width, height, SWP_NOMOVE | SWP_NOZORDER));
+    check_main_viewport();
+    if (sdl) SFH_REQUIRE(sfh::DynamicFontAtlas::display_scale() == 1.f);
+    fake.draw_label = [&](RenderTransform bounds) {
+        render_run(prelaid, bounds);
+        check_unshifted(bounds);
+    };
+    draw(1.875f);
+    draw(1.875f);
+    SFH_REQUIRE(fake.relayouts == 2 && objects.release(prelaid));
+
+    const uint16_t mixed[]{u'A', 0x5A01, u'A'};
+    const auto run_selector = object_selector("runForChars:size:kerning:");
+    const auto toolbar = sfh::font_run_hook(font, run_selector, mixed, 3, 0.f);
+    SFH_REQUIRE(h5_get_run(toolbar) && size_argument == 20.f);
+    SFH_REQUIRE((observed_visible_codepoints() == std::vector<uint32_t>{u'A', 0x5A01, u'A'}));
+    SFH_REQUIRE(observed_glyphs.front().x_advance == western->glyph_for(u'A')->x_advance);
+    check_pixel_em(37.5f);
+    check_aligned(toolbar, 1.875f);
+    marker_factory_size = 0.f;
+    SFH_REQUIRE(sfh::font_run_hook(font, run_selector, mixed, 1, 0.f) == pointer_at<sfh::ObjcId>(500));
+    SFH_REQUIRE(marker_factory_size == 20.f);
+
+    bind_offscreen();
+    fake.draw_label = [&](RenderTransform bounds) {
+        render_run(toolbar, bounds);
+        check_unshifted(bounds);
+    };
+    draw(1.875f);
+    draw(2.5f);
+    SFH_REQUIRE(fake.relayouts == 2);
+    bind_main();
+    const auto after_offscreen = make_run(font, 2);
+    check_pixel_em(37.5f);
+    SFH_REQUIRE(objects.release(after_offscreen));
+    SFH_REQUIRE(objects.release(toolbar));
+
+    fake.draw_label = [&](RenderTransform bounds) {
+        const auto check_nested_run = [&](float em, bool render) {
             const auto run = make_run(font, 2);
             check_pixel_em(em);
-            render_run(run, bounds);
+            if (render) render_run(run, bounds);
             SFH_REQUIRE(objects.release(run));
         };
-        if (std::abs(bounds.d) < 2.f / height) {
-            check_nested_run(10.8f);
+        if (!sfh::DynamicFontAtlas::viewport_info().main_framebuffer) {
+            check_nested_run(25.f, false);
+        } else if (std::abs(bounds.d) < 2.f / height) {
+            check_nested_run(18.f, true);
         } else {
-            check_nested_run(15.f);
+            check_nested_run(25.f, true);
+            bind_offscreen();
+            draw(2.5f);
+            bind_main();
             draw(.9f);
-            check_nested_run(15.f);
+            check_nested_run(25.f, true);
         }
     };
     draw(1.25f);
     SFH_REQUIRE(fake.relayouts == 2);
+    const auto capture_main = make_run(font, 2);
+    render_run(capture_main, bounds_at(1.f));
+    SFH_REQUIRE(objects.release(capture_main));
     const auto rotated_prelaid = make_run(font, 2);
-    check_pixel_em(12.f);
-    fake.draw_label = [&](RenderTransform bounds) { render_run(rotated_prelaid, bounds); };
+    check_pixel_em(20.f);
+    fake.draw_label = [&](RenderTransform bounds) {
+        render_run(rotated_prelaid, bounds);
+        check_unshifted(bounds);
+    };
     draw(1.25f, .1f);
-    SFH_REQUIRE(fake.relayouts == 3 && fake.rendered.ty == .0048f);
+    SFH_REQUIRE(fake.relayouts == 3);
     draw(1.25f, .1f);
     SFH_REQUIRE(fake.relayouts == 3 && objects.release(rotated_prelaid));
     fake.draw_label = [&](RenderTransform bounds) {
         const auto run = make_run(font, 2);
-        SFH_REQUIRE(observed_glyphs.back().texture_x / 2048 == 4);
+        check_distance_field();
         render_run(run, bounds);
-        SFH_REQUIRE(fake.rendered.ty == .0048f && objects.release(run));
+        check_unshifted(bounds);
+        SFH_REQUIRE(objects.release(run));
     };
     draw(1.25f, .1f);
     SFH_REQUIRE(fake.relayouts == 3);
@@ -2799,26 +2914,33 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     std::array<sfh::ObjcId, 2> nearby{};
     for (int i = 0; i < 8; ++i) {
         const auto index = i % 2;
-        point_size_value = index ? 17.25f : 17.f;
+        const float points = index ? 17.25f : 17.f;
+        set_points(points);
         const auto run = make_run(font, 2);
-        check_pixel_em(point_size_value);
+        check_pixel_em(points);
         if (i < 2) nearby[index] = run_proxy;
         else SFH_REQUIRE(nearby[index] == run_proxy);
         SFH_REQUIRE(objects.release(run));
     }
-    point_size_value = 20.f;
+    set_points(20.f);
+    const auto plain_run = make_run(option_font, 2);
+    check_pixel_em(20.f);
+    const auto plain_pixel_advance = observed_glyphs.back().x_advance;
+    SFH_REQUIRE(objects.release(plain_run));
+
     std::bit_cast<void (*)(sfh::ObjcId, sfh::Selector)>(hook_methods[22])(option_font, object_selector("restyleIfNeeded"));
     const auto marker = make_run(option_font, 2);
-    SFH_REQUIRE(observed_glyphs.back().texture_x / 2048 == 4);
-    render_run(marker, bounds_at(.5f));
-    SFH_REQUIRE(fake.rendered.ty == .0048f);
+    check_distance_field();
+    const auto map_bounds = bounds_at(.5f);
+    render_run(marker, map_bounds);
+    check_unshifted(map_bounds);
     SFH_REQUIRE(objects.release(marker));
-    const auto normal_run = make_run(font, 2);
+    const auto emphasis_run = make_run(font, 2);
     check_pixel_em(20.f);
-    SFH_REQUIRE(observed_glyphs.back().x_advance == normal + (options.italic ? 167 : 0));
-    const auto first_pixel = run_proxy;
+    SFH_REQUIRE(observed_glyphs.back().x_advance == plain_pixel_advance + (options.italic ? 167 : 0));
+    SFH_REQUIRE(objects.release(emphasis_run));
 
-    point_size_value = 17.f;
+    set_points(17.f);
     fake.draw_label = [&](RenderTransform bounds) {
         const auto run = make_run(font, 2);
         SFH_REQUIRE(run_proxy == nearby.front());
@@ -2829,28 +2951,89 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     draw(1.006f);
     SFH_REQUIRE(fake.relayouts == 3);
 
+    set_points(7.f);
+    sfh::ObjcId original_bucket{};
+    fake.draw_label = [&](RenderTransform) {
+        const auto run = make_run(font, 2);
+        original_bucket = run_proxy;
+        check_pixel_em(7.f);
+        SFH_REQUIRE(objects.release(run));
+    };
+    draw(1.f);
     fake.draw_label = [&](RenderTransform bounds) {
         const auto run = make_run(font, 2);
-        if (point_size_value > 40.f) SFH_REQUIRE(observed_glyphs.back().texture_x / 2048 == 4);
-        else check_pixel_em(point_size_value);
+        if (std::abs(bounds.d) * height * .5f < 1.012f) {
+            SFH_REQUIRE(run_proxy == original_bucket);
+            check_pixel_em(7.f);
+        } else {
+            SFH_REQUIRE(run_proxy != original_bucket);
+            check_pixel_em(7.f * 1.014f);
+        }
+        SFH_REQUIRE(objects.release(run));
+    };
+    draw(1.01f);
+    draw(1.014f);
+
+    set_points(20.f);
+    sfh::ObjcId retained{};
+    sfh::ObjcId first_pixel{};
+    fake.draw_label = [&](RenderTransform) {
+        retained = make_run(font, 2);
+        first_pixel = run_proxy;
+        check_pixel_em(20.f);
+    };
+    draw(1.f);
+    fake.draw_label = [&](RenderTransform bounds) {
+        const auto run = make_run(font, 2);
+        if (size_argument > 128.f) check_distance_field();
+        else check_pixel_em(size_argument);
         render_run(run, bounds);
         SFH_REQUIRE(objects.release(run));
     };
-    for (const auto points : {21.f, 24.f, 28.f, 32.f, 36.f, 40.f, 41.f}) {
-        point_size_value = points;
+    for (const auto points : {21.f, 24.f, 29.f, 32.f, 36.f, 40.f, 48.f, 56.f, 64.f, 72.f, 96.f}) {
+        set_points(points);
+        draw(1.f);
+    }
+    SFH_REQUIRE(*page_references(first_pixel) == 2);
+    for (const auto points : {128.f, 129.f}) {
+        set_points(points);
         draw(1.f);
     }
     SFH_REQUIRE(fake.relayouts == 3);
-    SFH_REQUIRE(proxies.find(first_pixel));
-    SFH_REQUIRE(objects.release(normal_run));
+    SFH_REQUIRE(proxies.find(first_pixel) && *page_references(first_pixel) == 1);
+    SFH_REQUIRE(objects.release(retained));
     SFH_REQUIRE(!proxies.find(first_pixel));
+
+    const auto large = make_run(font, 2);
+    check_distance_field();
+    set_points(20.f);
+    const auto check_sampled_em = [&](float sample, float expected) {
+        render_run(large, bounds_at(sample));
+        const auto run = make_run(font, 2);
+        check_pixel_em(expected);
+        SFH_REQUIRE(objects.release(run));
+    };
+    check_sampled_em(.49f, 20.f);
+    check_sampled_em(.5f, 10.f);
+    check_sampled_em(5.99f, 119.8f);
+    check_sampled_em(6.1f, 119.8f);
+    SFH_REQUIRE(objects.release(large));
+
     gate.disable();
     SFH_REQUIRE(gate.wait_idle(1000) && hooks.release_cached_proxies_after_idle());
     for (const auto count : fake.page_references) SFH_REQUIRE(count == 0);
     SFH_REQUIRE(transaction.rollback());
     hooks.retire_after_rollback();
-    SFH_REQUIRE(current(nullptr, nullptr) && destroy(context));
-    SFH_REQUIRE(ReleaseDC(window, dc) && DestroyWindow(window));
+    delete_framebuffers(1, &offscreen);
+    if (sdl) {
+        gl_entry<void (*)(void*)>(sdl, "SDL_GL_DeleteContext")(sdl_context);
+        gl_entry<void (*)(void*)>(sdl, "SDL_DestroyWindow")(sdl_window);
+        gl_entry<void (*)()>(sdl, "SDL_Quit")();
+        FreeLibrary(sdl);
+    } else {
+        SFH_REQUIRE(current(nullptr, nullptr) && destroy(context));
+        SFH_REQUIRE(ReleaseDC(window, dc) && DestroyWindow(window));
+    }
     FreeLibrary(gl);
     h5_fake = nullptr;
 }
@@ -2999,8 +3182,8 @@ SFH_TEST(font_hook_dynamic_runtime_child) {
             emit_glyph_calls = true;
         }
         SFH_REQUIRE(sfh::font_run_hook(font, run_selector, mixed, 5, 0) == run);
-        SFH_REQUIRE(observed_atlas_size == 2048 &&
-                    observed_uv_scale == 48.0f / 24.0f * western->header().uv_scale);
+        const float expected_uv = sfh::DynamicFontAtlas::raster_em / 24.0f * western->header().uv_scale;
+        SFH_REQUIRE(observed_atlas_size == 2048 && observed_uv_scale == expected_uv);
         SFH_REQUIRE(observed_codepoints == std::vector<uint32_t>({u'A', 0x200B, 0x4E39, u'\r', u'\n', u'A'}));
         SFH_REQUIRE(observed_tokens == std::vector<uint8_t>({0, 1, 0, 0, 3, 0}));
         for (auto index : {1, 3, 4}) {

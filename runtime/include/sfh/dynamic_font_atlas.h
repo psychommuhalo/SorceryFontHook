@@ -79,8 +79,14 @@ class DynamicFontAtlas {
 public:
     static constexpr uint16_t page_size = 2048;
     static constexpr uint16_t blank_texture_x = 2 * page_size;
-    static constexpr int raster_em = 48;
+    static constexpr float max_pixel_em = 128.0f;
+    static constexpr int raster_em = 64;
     static constexpr float distance_range = 8.0f;
+    struct ViewportInfo {
+        int width{};
+        int height{};
+        bool main_framebuffer{};
+    };
     static std::unique_ptr<DynamicFontAtlas> create(const DynamicFontAtlasOptions& options,
         DynamicWesternFont western, std::optional<float> pixel_uv = {}, Logger* logger = nullptr) noexcept;
     // Shares the original Western template. Pass physical pixels per layout unit.
@@ -107,6 +113,7 @@ public:
 
     static void* current_context() noexcept;
     static bool has_current_context() noexcept;
+    static ViewportInfo viewport_info() noexcept;
     static int viewport_height() noexcept;
     static float display_scale() noexcept;
     static uint32_t bound_texture_2d() noexcept;

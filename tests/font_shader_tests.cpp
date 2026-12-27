@@ -19,7 +19,9 @@
 #define NOMINMAX
 #include <Windows.h>
 #include <GL/gl.h>
+#include <d2d1.h>
 #include <dwrite_2.h>
+#include <wincodec.h>
 #include <wrl/client.h>
 #include "native_test_paths.h"
 
@@ -250,6 +252,8 @@ private:
     X(void, DeleteFramebuffers, (GLsizei, const GLuint*)) \
     X(void, Viewport, (GLint, GLint, GLsizei, GLsizei)) \
     X(void, Disable, (GLenum)) \
+    X(void, Enable, (GLenum)) \
+    X(void, BlendFunc, (GLenum, GLenum)) \
     X(void, PixelStorei, (GLenum, GLint)) \
     X(void, ClearColor, (GLfloat, GLfloat, GLfloat, GLfloat)) \
     X(void, Clear, (GLbitfield)) \
@@ -306,7 +310,7 @@ public:
         constexpr GLfloat identity[]{1, 0, 0, 0, 1, 0, 0, 0, 1};
         UniformMatrix3fv(GetUniformLocation(program_, "transform"), 1, GL_FALSE, identity);
         Uniform1i(GetUniformLocation(program_, "tex"), 0);
-        Uniform4f(GetUniformLocation(program_, "color"), 1, 1, 1, 1);
+        set_color(0xffffff);
         GenBuffers(1, &vertices_);
         BindBuffer(0x8892, vertices_);
         const auto position = GetAttribLocation(program_, "pos");
@@ -355,24 +359,52 @@ public:
         BindTexture(GL_TEXTURE_2D, texture);
     }
 
+    void set_color(unsigned rgb) {
+        const D2D1::ColorF color(rgb);
+        Uniform4f(GetUniformLocation(program_, "color"), color.r, color.g, color.b, 1);
+    }
+
+    Pixels draw_text(GLuint texture, int width, int height, const std::vector<float>& vertices,
+                     unsigned fg, unsigned bg) {
+        BindTexture(GL_TEXTURE_2D, target_);
+        TexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+        Viewport(0, 0, width, height);
+        const D2D1::ColorF paper(bg);
+        ClearColor(paper.r, paper.g, paper.b, 1);
+        Clear(GL_COLOR_BUFFER_BIT);
+        set_color(fg);
+        Enable(GL_BLEND);
+        BlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        BindTexture(GL_TEXTURE_2D, texture);
+        BufferData(0x8892, vertices.size() * sizeof(float), vertices.data(), 0x88E0);
+        DrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(vertices.size() / 4));
+        Disable(GL_BLEND);
+        return readback(width, height);
+    }
+
     Pixels draw(const std::array<float, 16>& vertices, int side = render_side) {
         Viewport(0, 0, side, side);
         ClearColor(0, 0, 0, 0);
         Clear(GL_COLOR_BUFFER_BIT);
         BufferData(0x8892, sizeof(vertices), vertices.data(), 0x88E0);
         DrawArrays(GL_TRIANGLE_STRIP, 0, 4);
-        Pixels output(static_cast<size_t>(side) * side * 4);
-        ReadPixels(0, 0, side, side, GL_RGBA, GL_UNSIGNED_BYTE, output.data());
+        return readback(side, side);
+    }
+
+private:
+    Pixels readback(int width, int height) {
+        Pixels output(static_cast<size_t>(width) * height * 4);
+        ReadPixels(0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, output.data());
         SFH_REQUIRE(GetError() == GL_NO_ERROR);
-        for (int row = 0; row < side / 2; ++row) {
-            auto first = output.begin() + static_cast<size_t>(row) * side * 4;
-            auto opposite = output.begin() + static_cast<size_t>(side - row - 1) * side * 4;
-            std::swap_ranges(first, first + side * 4, opposite);
+        const auto stride = static_cast<size_t>(width) * 4;
+        for (int row = 0; row < height / 2; ++row) {
+            auto first = output.begin() + row * stride;
+            auto opposite = output.begin() + (height - row - 1) * stride;
+            std::swap_ranges(first, first + stride, opposite);
         }
         return output;
     }
 
-private:
     static void require_no_warnings(std::string log) {
         for (auto& ch : log) {
             if (ch >= 'A' && ch <= 'Z') ch = static_cast<char>(ch + 'a' - 'A');
@@ -438,10 +470,16 @@ std::array<float, 16> affine_quad(float u, float v, float ux, float uy, float vx
         1, -1, u + (ux + uy) * side, v + (vx + vy) * side};
 }
 
+float expected_alpha(float coverage, bool dark) {
+    const float contrast = dark ? 1.f : -.03f;
+    return coverage * (1 + contrast) / (1 + contrast * coverage);
+}
+
 void check_constant(ShaderRenderer& renderer, const Pixels& sample, float u, float v,
                     float ux, float uy, float vx, float vy, float expected) {
     renderer.upload(1, 1, sample);
     const auto pixels = renderer.draw(affine_quad(u, v, ux / 2048, uy / 2048, vx / 2048, vy / 2048), 32);
+    if (u >= 1) expected = expected_alpha(expected, false);
     const float tolerance = expected == 0 ? 0.0f : 2.0f;
     for (size_t i = 3; i < pixels.size(); i += 4) {
         SFH_REQUIRE(std::abs(float(pixels[i]) - 255 * expected) <= tolerance);
@@ -449,6 +487,21 @@ void check_constant(ShaderRenderer& renderer, const Pixels& sample, float u, flo
 }
 
 void check_gpu_equations(ShaderRenderer& renderer) {
+    Pixels ramp(512 * 4);
+    for (int i = 0; i < 256; ++i) ramp[i * 4] = static_cast<uint8_t>(i);
+    renderer.upload(512, 1, ramp);
+    for (const bool dark : {true, false}) {
+        renderer.set_color(dark ? 0x262422 : 0xffffff);
+        const auto output = renderer.draw(affine_quad(1, .5f, 1.f / 64, 0, 0, 0));
+        int previous = 0;
+        for (int i = 0; i < 256; ++i) {
+            const int alpha = output[i * 4 + 3];
+            SFH_REQUIRE(alpha >= previous && alpha - previous <= 2);
+            SFH_REQUIRE(std::abs(alpha - expected_alpha(i / 255.f, dark) * 255) <= 1);
+            previous = alpha;
+        }
+        SFH_REQUIRE(previous == 255);
+    }
     check_constant(renderer, {64, 255, 255, 255}, .2f, .2f, 1, 0, 0, 1, 64.0f / 255);
     check_constant(renderer, {96, 255, 255, 0}, 1.2f, .2f, 1, 0, 0, 1, 96.0f / 255);
     for (const float plane : {2 - 4.0f / 2048, 2.2f, 3.2f}) {
@@ -475,14 +528,14 @@ void check_gpu_equations(ShaderRenderer& renderer) {
     check_constant(renderer, {255, 255, 255, 0}, 4.2f, 1.2f, 16, 0, 0, 16, 0);
     const float faint = 4.0f / 255;
     const float fade = faint / .125f;
-    const float faint_coverage = faint + .0745f;
+    const float faint_coverage = faint + .040f;
     const float faint_bold = (faint_coverage + .06f * faint_coverage * (1 - faint_coverage)) *
         fade * fade * (3 - 2 * fade);
     check_constant(renderer, {255, 255, 255, 4}, 4.2f, 1.2f, 16, 0, 0, 16, faint_bold);
     check_constant(renderer, {0, 0, 0, 204}, 4.2f, .2f, 16, 0, 0, 16, .8096f);
     const float bold_edge = 115.0f / 255;
     check_constant(renderer, {0, 255, 115, 128}, 4.2f, .2f, 1, 0, 0, 1, (bold_edge - .5f) * 8 + .5f);
-    check_constant(renderer, {0, 255, 115, 128}, 4.2f, 1.2f, 1, 0, 0, 1, (bold_edge - .4255f) * 8 + .5f);
+    check_constant(renderer, {0, 255, 115, 128}, 4.2f, 1.2f, 1, 0, 0, 1, (bold_edge - .460f) * 8 + .5f);
 }
 
 void check_rotated_grid(ShaderRenderer& renderer) {
@@ -505,12 +558,12 @@ void check_rotated_grid(ShaderRenderer& renderer) {
     // Two samples have median .625 and the other two are fully outside.
     const float coverage = .5f + (.625f - .5f) * (8.0f / 3);
     const float rotated_grid_alpha = .5f * (coverage + .06f * coverage * (1 - coverage));
-    SFH_REQUIRE(std::abs(float(draw_stripe(3)) - 255 * rotated_grid_alpha) <= 2);
+    SFH_REQUIRE(std::abs(float(draw_stripe(3)) - 255 * expected_alpha(rotated_grid_alpha, false)) <= 2);
 }
 
 using Microsoft::WRL::ComPtr;
 constexpr int glyph_border = 6;
-constexpr float source_em = 48;
+constexpr float source_em = sfh::DynamicFontAtlas::raster_em;
 constexpr float baseline_x = 32;
 constexpr float baseline_y = 176;
 constexpr int atlas_side = sfh::DynamicFontAtlas::page_size;
@@ -524,7 +577,7 @@ std::filesystem::path reference_font() {
     return path;
 }
 
-ComPtr<IDWriteFontFace> reference_face(IDWriteFactory& factory) {
+ComPtr<IDWriteFontFace> reference_face(IDWriteFactory& factory, bool bold = false) {
     const auto path = reference_font();
     ComPtr<IDWriteFontFile> file;
     SFH_REQUIRE(SUCCEEDED(factory.CreateFontFileReference(path.c_str(), nullptr, &file)));
@@ -536,7 +589,8 @@ ComPtr<IDWriteFontFace> reference_face(IDWriteFactory& factory) {
     SFH_REQUIRE(supported && faces);
     auto* files = file.Get();
     ComPtr<IDWriteFontFace> face;
-    SFH_REQUIRE(SUCCEEDED(factory.CreateFontFace(face_type, 1, &files, 0, DWRITE_FONT_SIMULATIONS_NONE, &face)));
+    const auto style = bold ? DWRITE_FONT_SIMULATIONS_BOLD : DWRITE_FONT_SIMULATIONS_NONE;
+    SFH_REQUIRE(SUCCEEDED(factory.CreateFontFace(face_type, 1, &files, 0, style, &face)));
     return face;
 }
 
@@ -547,20 +601,14 @@ Pixels dwrite_reference(IDWriteFactory2& factory, IDWriteFontFace& face, UINT16 
     SFH_REQUIRE(SUCCEEDED(factory.CreateGlyphRunAnalysis(&run, nullptr,
         DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC, DWRITE_MEASURING_MODE_NATURAL,
         grid_fit ? DWRITE_GRID_FIT_MODE_ENABLED : DWRITE_GRID_FIT_MODE_DISABLED,
-        grid_fit ? DWRITE_TEXT_ANTIALIAS_MODE_CLEARTYPE : DWRITE_TEXT_ANTIALIAS_MODE_GRAYSCALE,
-        baseline_x, baseline_y, &analysis)));
-    auto texture = grid_fit ? DWRITE_TEXTURE_CLEARTYPE_3x1 : DWRITE_TEXTURE_ALIASED_1x1;
+        DWRITE_TEXT_ANTIALIAS_MODE_GRAYSCALE, baseline_x, baseline_y, &analysis)));
+    constexpr auto texture = DWRITE_TEXTURE_ALIASED_1x1;
     SFH_REQUIRE(SUCCEEDED(analysis->GetAlphaTextureBounds(texture, &bounds)));
-    if (grid_fit && (bounds.right <= bounds.left || bounds.bottom <= bounds.top)) {
-        texture = DWRITE_TEXTURE_ALIASED_1x1;
-        SFH_REQUIRE(SUCCEEDED(analysis->GetAlphaTextureBounds(texture, &bounds)));
-    }
     SFH_REQUIRE(bounds.left >= 0 && bounds.top >= 0 && bounds.right <= render_side && bounds.bottom <= render_side);
     const int width = bounds.right - bounds.left;
     const int height = bounds.bottom - bounds.top;
     SFH_REQUIRE(width > 0 && height > 0);
-    const auto samples = texture == DWRITE_TEXTURE_CLEARTYPE_3x1 ? 3u : 1u;
-    Pixels coverage(static_cast<size_t>(width) * height * samples);
+    Pixels coverage(static_cast<size_t>(width) * height);
     SFH_REQUIRE(SUCCEEDED(analysis->CreateAlphaTexture(texture, &bounds,
         coverage.data(), static_cast<UINT32>(coverage.size()))));
     Pixels rgba(static_cast<size_t>(render_side) * render_side * 4, 255);
@@ -568,9 +616,7 @@ Pixels dwrite_reference(IDWriteFactory2& factory, IDWriteFontFace& face, UINT16 
     for (int y = 0; y < height; ++y) {
         for (int x = 0; x < width; ++x) {
             const auto target = (static_cast<size_t>(bounds.top + y) * render_side + bounds.left + x) * 4;
-            const auto offset = (static_cast<size_t>(y) * width + x) * samples;
-            rgba[target + 3] = samples == 1 ? coverage[offset] : static_cast<std::uint8_t>(
-                (unsigned(coverage[offset]) + coverage[offset + 1] + coverage[offset + 2] + 1) / 3);
+            rgba[target + 3] = coverage[static_cast<size_t>(y) * width + x];
         }
     }
     return rgba;
@@ -622,22 +668,150 @@ void export_comparison(const std::filesystem::path& path, const Pixels& native, 
     SFH_REQUIRE(output);
 }
 
-std::array<float, 16> pixel_glyph_quad(const sfh::Glyph& glyph, float uv_scale) {
+std::array<float, 16> pixel_glyph_quad(const sfh::Glyph& glyph, float uv_scale,
+    float pen_x = baseline_x, float pen_y = baseline_y, float target_w = render_side, float target_h = render_side) {
     constexpr float engine_padding = 4;
     const float width = std::ceil((glyph.box_right - glyph.offset_x) * uv_scale) + 2 * engine_padding;
     const float height = std::ceil((glyph.box_bottom - glyph.offset_y) * uv_scale) + 2 * engine_padding;
-    const float x = baseline_x + std::round(glyph.offset_x * uv_scale) - engine_padding;
-    const float y = baseline_y + std::round(glyph.offset_y * uv_scale) - engine_padding;
-    const float left = 2 * x / render_side - 1;
-    const float right = 2 * (x + width) / render_side - 1;
-    const float top = 1 - 2 * y / render_side;
-    const float bottom = 1 - 2 * (y + height) / render_side;
+    const float x = pen_x + std::round(glyph.offset_x * uv_scale) - engine_padding;
+    const float y = pen_y + std::round(glyph.offset_y * uv_scale) - engine_padding;
+    const float left = 2 * x / target_w - 1;
+    const float right = 2 * (x + width) / target_w - 1;
+    const float top = 1 - 2 * y / target_h;
+    const float bottom = 1 - 2 * (y + height) / target_h;
     const float u0 = (glyph.texture_x - engine_padding) / atlas_side;
     const float v0 = (glyph.texture_y - engine_padding) / atlas_side;
     const float u1 = u0 + width / atlas_side;
     const float v1 = v0 + height / atlas_side;
     return {left, top, u0, v0, left, bottom, u0, v1,
         right, top, u1, v0, right, bottom, u1, v1};
+}
+
+void export_samples(const std::filesystem::path& directory, const OffscreenContext& context,
+                    ShaderRenderer& renderer, const sfh::MasterFont& western, const Pixels& coverage,
+                    sfh::DynamicFontAtlasOptions options, IDWriteFactory2& factory) {
+    std::filesystem::create_directories(directory);
+    ComPtr<IWICImagingFactory> wic;
+    SFH_REQUIRE(SUCCEEDED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER,
+        IID_PPV_ARGS(&wic))));
+    ComPtr<ID2D1Factory> d2d;
+    SFH_REQUIRE(SUCCEEDED(D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, d2d.GetAddressOf())));
+    ComPtr<IDWriteRenderingParams2> params;
+    SFH_REQUIRE(SUCCEEDED(factory.CreateCustomRenderingParams(1.8f, .55f, .55f, 0,
+        DWRITE_PIXEL_GEOMETRY_FLAT, DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC,
+        DWRITE_GRID_FIT_MODE_ENABLED, &params)));
+    constexpr std::wstring_view lines[]{
+        L"你沉默地观察着他。这乞丐显然已经疯了，他",
+        L"“他们藏在岩石里，大人。他们藏在岩石里。”",
+        L"像囊永藏岩",
+    };
+    std::vector<UINT32> text;
+    for (const auto line : lines) text.insert(text.end(), line.begin(), line.end());
+    for (const bool bold : {false, true}) {
+        const auto face = reference_face(factory, bold);
+        std::vector<UINT16> indices(text.size());
+        SFH_REQUIRE(SUCCEEDED(face->GetGlyphIndices(text.data(), static_cast<UINT32>(text.size()), indices.data())));
+        options.bold = bold;
+        const auto base = sfh::DynamicFontAtlas::create(options, {western, coverage});
+        SFH_REQUIRE(base);
+        for (const int size : {16, 22, 29, 36, 48, 64, 96, 128}) {
+            const float em = static_cast<float>(size);
+            const auto atlas = base->create_pixel_atlas(western, em / western.header().units_per_em);
+            SFH_REQUIRE(atlas && atlas->uses_pixel_coverage());
+            const float uv = atlas->header().uv_scale;
+            std::vector<sfh::DynamicAtlasGlyph> glyphs(text.size());
+            const auto page = atlas->resolve_run(text, glyphs);
+            SFH_REQUIRE(page);
+            const auto texture = atlas->upload_page(*page);
+            SFH_REQUIRE(texture);
+            // Give both renderers the same integer pen positions to compare ink independently of spacing.
+            std::vector<float> advances;
+            for (const auto& entry : glyphs) advances.push_back(std::round(entry.glyph.x_advance * uv));
+            const int margin = size / 4;
+            const int pitch = size + margin;
+            const int height = 3 * pitch;
+            int width = 0;
+            size_t index = 0;
+            for (const auto line : lines) {
+                int length = 2 * margin;
+                for (size_t i = 0; i < line.size(); ++i) length += static_cast<int>(advances[index++]);
+                width = std::max(width, length);
+            }
+            std::vector<float> vertices;
+            index = 0;
+            float y = em;
+            for (const auto line : lines) {
+                float x = static_cast<float>(margin);
+                for (size_t i = 0; i < line.size(); ++i, ++index) {
+                    const auto quad = pixel_glyph_quad(glyphs[index].glyph, uv, x, y,
+                        static_cast<float>(width), static_cast<float>(height));
+                    for (const int j : {0, 4, 8, 8, 4, 12})
+                        vertices.insert(vertices.end(), quad.begin() + j, quad.begin() + j + 4);
+                    x += advances[index];
+                }
+                y += pitch;
+            }
+            for (const bool dark : {true, false}) {
+                const unsigned fg = dark ? 0x262422 : 0xffffff;
+                const unsigned bg = dark ? 0xf4f2ea : 0x1b4a9e;
+                auto pixels = renderer.draw_text(texture, width, height, vertices, fg, bg);
+                ComPtr<IWICBitmap> bitmap;
+                SFH_REQUIRE(SUCCEEDED(wic->CreateBitmap(2 * width, height, GUID_WICPixelFormat32bppPBGRA,
+                    WICBitmapCacheOnLoad, &bitmap)));
+                ComPtr<ID2D1RenderTarget> target;
+                const auto properties = D2D1::RenderTargetProperties(D2D1_RENDER_TARGET_TYPE_SOFTWARE,
+                    D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED), 96, 96);
+                SFH_REQUIRE(SUCCEEDED(d2d->CreateWicBitmapRenderTarget(bitmap.Get(), properties, &target)));
+                target->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
+                target->SetTextRenderingParams(params.Get());
+                ComPtr<ID2D1SolidColorBrush> brush;
+                SFH_REQUIRE(SUCCEEDED(target->CreateSolidColorBrush(D2D1::ColorF(fg), &brush)));
+                target->BeginDraw();
+                target->Clear(D2D1::ColorF(bg));
+                index = 0;
+                y = em;
+                for (const auto line : lines) {
+                    const DWRITE_GLYPH_RUN run{face.Get(), em, static_cast<UINT32>(line.size()),
+                        indices.data() + index, advances.data() + index, nullptr, FALSE, 0};
+                    target->DrawGlyphRun({static_cast<float>(margin), y}, &run, brush.Get(), DWRITE_MEASURING_MODE_NATURAL);
+                    index += line.size();
+                    y += pitch;
+                }
+                SFH_REQUIRE(SUCCEEDED(target->EndDraw()));
+                target.Reset();
+                for (size_t i = 0; i < pixels.size(); i += 4) {
+                    std::swap(pixels[i], pixels[i + 2]);
+                    pixels[i + 3] = 255;
+                }
+                WICRect right{width, 0, width, height};
+                ComPtr<IWICBitmapLock> lock;
+                SFH_REQUIRE(SUCCEEDED(bitmap->Lock(&right, WICBitmapLockWrite, &lock)));
+                UINT stride{}, bytes{};
+                BYTE* data{};
+                SFH_REQUIRE(SUCCEEDED(lock->GetStride(&stride)));
+                SFH_REQUIRE(SUCCEEDED(lock->GetDataPointer(&bytes, &data)));
+                const size_t row_bytes = static_cast<size_t>(width) * 4;
+                SFH_REQUIRE(bytes >= (height - 1) * stride + row_bytes);
+                for (int row = 0; row < height; ++row)
+                    std::memcpy(data + row * stride, pixels.data() + row * row_bytes, row_bytes);
+                lock.Reset();
+                const auto path = directory / (std::string(context.name()) + (dark ? "-paper-" : "-blue-")
+                    + (bold ? "bold-" : "regular-") + std::to_string(size) + ".png");
+                ComPtr<IWICStream> stream;
+                SFH_REQUIRE(SUCCEEDED(wic->CreateStream(&stream)));
+                SFH_REQUIRE(SUCCEEDED(stream->InitializeFromFilename(path.c_str(), GENERIC_WRITE)));
+                ComPtr<IWICBitmapEncoder> encoder;
+                SFH_REQUIRE(SUCCEEDED(wic->CreateEncoder(GUID_ContainerFormatPng, nullptr, &encoder)));
+                SFH_REQUIRE(SUCCEEDED(encoder->Initialize(stream.Get(), WICBitmapEncoderNoCache)));
+                ComPtr<IWICBitmapFrameEncode> frame;
+                SFH_REQUIRE(SUCCEEDED(encoder->CreateNewFrame(&frame, nullptr)));
+                SFH_REQUIRE(SUCCEEDED(frame->Initialize(nullptr)));
+                SFH_REQUIRE(SUCCEEDED(frame->WriteSource(bitmap.Get(), nullptr)));
+                SFH_REQUIRE(SUCCEEDED(frame->Commit()));
+                SFH_REQUIRE(SUCCEEDED(encoder->Commit()));
+            }
+        }
+    }
 }
 
 void check_pixel_atlas(const OffscreenContext& context, ShaderRenderer& renderer) {
@@ -709,6 +883,7 @@ void check_pixel_atlas(const OffscreenContext& context, ShaderRenderer& renderer
             RECT reference_bounds{};
             const auto native = dwrite_reference(*factory.Get(), *face.Get(), index, static_cast<float>(em),
                 reference_bounds, true);
+            renderer.set_color(0x262422);
             const auto shader = renderer.draw(pixel_glyph_quad(glyph, uv_scale));
             const int left = static_cast<int>(baseline_x + std::round(glyph.offset_x * uv_scale));
             const int top = static_cast<int>(baseline_y + std::round(glyph.offset_y * uv_scale));
@@ -728,7 +903,8 @@ void check_pixel_atlas(const OffscreenContext& context, ShaderRenderer& renderer
                     }
                     const auto expected = (*coverage)[size_t(atlas_y + dy) * atlas_side + atlas_x + dx];
                     const auto reference = native[(size_t(y) * render_side + x) * 4 + 3];
-                    SFH_REQUIRE(std::abs(int(output) - int(expected)) <= 1);
+                    SFH_REQUIRE(reference == expected);
+                    SFH_REQUIRE(std::abs(output - 255 * expected_alpha(expected / 255.f, true)) <= 1);
                     SFH_REQUIRE((reference == 0) == (output == 0));
                     native_ink += reference;
                     shader_ink += output;
@@ -744,6 +920,7 @@ void check_pixel_atlas(const OffscreenContext& context, ShaderRenderer& renderer
                 export_comparison(export_directory / name.data(), native, shader);
             }
         }
+        renderer.set_color(0xffffff);
         sfh::Glyph separator{};
         separator.codepoint = 0x200b;
         separator.texture_x = sfh::DynamicFontAtlas::blank_texture_x;
@@ -755,6 +932,13 @@ void check_pixel_atlas(const OffscreenContext& context, ShaderRenderer& renderer
             SFH_REQUIRE(result[center] == 255); // The shader ran inside the expanded quad.
             for (size_t i = 3; i < result.size(); i += 4) SFH_REQUIRE(result[i] == 0);
         }
+    }
+    const auto samples = environment(L"SFH_R1_COMPARISON_DIR");
+    if (!samples.empty()) {
+        const auto hr = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+        SFH_REQUIRE(SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE);
+        export_samples(samples, context, renderer, *western.font, western_coverage, options, *factory.Get());
+        if (SUCCEEDED(hr)) CoUninitialize();
     }
 }
 
@@ -849,7 +1033,8 @@ SFH_TEST(font_shader_decodes_western_pixel_blank_and_mtsdf_planes) {
     SFH_REQUIRE(output.find("0.125 * dx + 0.375 * dy") != output.npos);
     SFH_REQUIRE(output.find("0.375 * dx - 0.125 * dy") != output.npos);
     SFH_REQUIRE(output.find("max(8.0 / max(footprint, 0.0001), 1.0)") != output.npos);
-    SFH_REQUIRE(output.find("_texCoord.y < 1.0 ? 0.5 : 0.4255") != output.npos);
+    SFH_REQUIRE(output.find("_texCoord.y < 1.0 ? 0.5 : 0.460") != output.npos);
+    SFH_REQUIRE(output.find("directwriteAlpha(float coverage, vec3 fgColor)") != output.npos);
     SFH_REQUIRE(output.find("smoothstep(0.0, 0.125, s.a)") != output.npos);
     SFH_REQUIRE(output.find("plane ==") == output.npos);
     SFH_REQUIRE(output.find("4096.0") == output.npos);
