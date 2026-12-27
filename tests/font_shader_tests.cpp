@@ -933,7 +933,8 @@ void check_pixel_atlas(const OffscreenContext& context, ShaderRenderer& renderer
             for (size_t i = 3; i < result.size(); i += 4) SFH_REQUIRE(result[i] == 0);
         }
     }
-    const auto samples = environment(L"SFH_R1_COMPARISON_DIR");
+    auto samples = environment(L"SFH_R2_COMPARISON_DIR");
+    if (samples.empty()) samples = environment(L"SFH_R1_COMPARISON_DIR");
     if (!samples.empty()) {
         const auto hr = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
         SFH_REQUIRE(SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE);

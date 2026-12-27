@@ -450,9 +450,8 @@ bool snaps_cjk_advance(uint32_t cp, JisClass type) noexcept {
 
 float faux_bold_offset(const Face& face, float em) noexcept {
     if (!face.faux_bold) return 0.0f;
-    // One physical pixel keeps small stems legible without closing counters at body sizes.
-    const float body = std::clamp(em / 15.f, .55f, 1.f + std::max(24.f - em, 0.f) * .01f);
-    return body + std::clamp((em - 48.f) * .055f, 0.f, .85f);
+    if (em < 14.f) return std::clamp(em / 14.f, .55f, 1.f);
+    return 1.f + std::clamp((em - 48.f) * .055f, 0.f, .85f);
 }
 
 }
@@ -749,15 +748,20 @@ bool DynamicFontAtlas::State::set_glyph_bounds(Tile& result, int left, float top
 }
 
 bool DynamicFontAtlas::State::raster_coverage(Tile& result, const Face& face, float em, float baseline) const {
+    const float bold_x = faux_bold_offset(face, em);
+    // At small sizes a thin stem can straddle two pixels. Let DirectWrite combine
+    // both integer origins before it quantizes the grayscale coverage.
+    const bool paired = bold_x == 1.f && em < 20.f;
+    const UINT16 indices[]{result.index, result.index};
+    const float advances[]{1.f, 0.f};
     const DWRITE_GLYPH_RUN run{
-        face.font.Get(), em, 1, &result.index,
-        nullptr, nullptr, FALSE, 0,
+        face.font.Get(), em, paired ? 2u : 1u, indices,
+        paired ? advances : nullptr, nullptr, FALSE, 0,
     };
     const DWRITE_MATRIX shear{1.0f, 0.0f, -0.20f, 1.0f, 0.0f, 0.0f};
     constexpr auto texture = DWRITE_TEXTURE_ALIASED_1x1;
-    const float bold_x = faux_bold_offset(face, em);
     const std::array offsets{0.0f, bold_x, 0.5f * bold_x};
-    const size_t count = bold_x > 1.05f ? 3 : bold_x > 0.0f ? 2 : 1;
+    const size_t count = paired || bold_x == 0.f ? 1 : bold_x > 1.05f ? 3 : 2;
     struct Stamp {
         ComPtr<IDWriteGlyphRunAnalysis> analysis;
         RECT bounds{};

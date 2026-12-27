@@ -68,13 +68,26 @@ void write_file(const std::filesystem::path& path, std::string_view contents) {
     SFH_REQUIRE(output.write(contents.data(), static_cast<std::streamsize>(contents.size())));
 }
 
-void verify_forwarders(const std::filesystem::path& path, bool missing_private_api = false) {
+HMODULE load_proxy(const std::filesystem::path& path) {
     static_assert(sizeof(void*) == 4);
     SFH_REQUIRE(std::filesystem::file_size(path) <= 32 * 1024);
     const auto proxy = LoadLibraryW(path.c_str());
     SFH_REQUIRE(proxy);
+    return proxy;
+}
+
+void verify_forwarders(HMODULE proxy, bool missing_private_api = false) {
+    // Exercise the first-call resolver before inspecting the final jump slots.
+    using LanguageName = DWORD (WINAPI*)(DWORD, LPWSTR, DWORD);
+    const auto call_proxy = std::bit_cast<LanguageName>(GetProcAddress(proxy, "VerLanguageNameW"));
+    SFH_REQUIRE(call_proxy);
+    std::array<wchar_t, 128> actual{}, expected{};
+    const auto count = call_proxy(0x409, actual.data(), static_cast<DWORD>(actual.size()));
     const auto system = LoadLibraryW(system_version_path().c_str());
     SFH_REQUIRE(system && system != proxy);
+    const auto call_system = std::bit_cast<LanguageName>(GetProcAddress(system, "VerLanguageNameW"));
+    SFH_REQUIRE(call_system && count == call_system(0x409, expected.data(), static_cast<DWORD>(expected.size())));
+    SFH_REQUIRE(actual == expected && actual[0]);
     const auto* base = reinterpret_cast<const unsigned char*>(proxy);
     const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
     const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS32*>(base + dos->e_lfanew);
@@ -107,32 +120,76 @@ void verify_forwarders(const std::filesystem::path& path, bool missing_private_a
             SFH_REQUIRE(!data && !size && GetLastError() == ERROR_CALL_NOT_IMPLEMENTED);
         }
     }
-    using LanguageName = DWORD (WINAPI*)(DWORD, LPWSTR, DWORD);
-    const auto call_proxy = std::bit_cast<LanguageName>(GetProcAddress(proxy, "VerLanguageNameW"));
-    const auto call_system = std::bit_cast<LanguageName>(GetProcAddress(system, "VerLanguageNameW"));
-    std::array<wchar_t, 128> actual{}, expected{};
-    SFH_REQUIRE(call_proxy(0x409, actual.data(), static_cast<DWORD>(actual.size())) ==
-                call_system(0x409, expected.data(), static_cast<DWORD>(expected.size())));
-    SFH_REQUIRE(actual == expected && actual[0]);
     FreeLibrary(system);
-    FreeLibrary(proxy);
 }
 }
 
 SFH_TEST(version_proxy_forwards_all_17_system_exports) {
-    verify_forwarders(executable_path().parent_path() / L"version.dll");
+    const auto proxy = load_proxy(executable_path().parent_path() / L"version.dll");
+    verify_forwarders(proxy);
+    FreeLibrary(proxy);
 }
 
 namespace {
-void run_proxy_child(bool with_hook, bool missing_private_api = false) {
+HMODULE verify_attach_dpi(const std::filesystem::path& path, bool with_hook) {
+    const auto user32 = GetModuleHandleW(L"user32.dll");
+    SFH_REQUIRE(user32);
+    using Context = DPI_AWARENESS_CONTEXT;
+    const auto process_context = std::bit_cast<Context (WINAPI*)(HANDLE)>(
+        GetProcAddress(user32, "GetDpiAwarenessContextForProcess"));
+    const auto thread_context = std::bit_cast<Context (WINAPI*)()>(
+        GetProcAddress(user32, "GetThreadDpiAwarenessContext"));
+    const auto equal = std::bit_cast<BOOL (WINAPI*)(Context, Context)>(
+        GetProcAddress(user32, "AreDpiAwarenessContextsEqual"));
+    const auto valid = std::bit_cast<BOOL (WINAPI*)(Context)>(
+        GetProcAddress(user32, "IsValidDpiAwarenessContext"));
+    const auto aware = std::bit_cast<BOOL (WINAPI*)()>(GetProcAddress(user32, "IsProcessDPIAware"));
+    SFH_REQUIRE(aware);
+    const auto current = [=]() -> Context {
+        if (process_context) return process_context(GetCurrentProcess());
+        return thread_context ? thread_context() : nullptr;
+    };
+
+    const bool system_aware = std::filesystem::exists(path.parent_path() / L"system-aware");
+    if (system_aware) {
+        const auto set_aware = std::bit_cast<BOOL (WINAPI*)()>(GetProcAddress(user32, "SetProcessDPIAware"));
+        SFH_REQUIRE(set_aware && set_aware() && aware());
+    }
+    const auto before = current();
+    const auto was_aware = aware();
+    const auto proxy = load_proxy(path);
+    if (!with_hook || system_aware) {
+        SFH_REQUIRE(aware() == was_aware);
+        if (before && equal) SFH_REQUIRE(equal(current(), before));
+        return proxy;
+    }
+
+    SFH_REQUIRE(!was_aware && aware());
+    if (GetProcAddress(user32, "SetProcessDpiAwarenessContext")) {
+        SFH_REQUIRE(valid && equal && current());
+        Context expected = DPI_AWARENESS_CONTEXT_SYSTEM_AWARE;
+        if (valid(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2)) {
+            expected = DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2;
+        } else if (valid(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE)) {
+            expected = DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE;
+        }
+        SFH_REQUIRE(equal(current(), expected));
+    }
+    return proxy;
+}
+
+void run_proxy_child(bool with_hook, bool missing_private_api = false, bool system_aware = false) {
     ProxyTempDirectory temp;
     const auto root = temp.path();
     const auto child = root / L"sfh-version-proxy-child.exe";
     const auto proxy_source = executable_path().parent_path() / L"version.dll";
     std::filesystem::copy_file(executable_path(), child);
-    std::filesystem::copy_file(proxy_source, root / L"version.dll");
+    // Keep the proxy out of the child loader's search path until the DPI snapshot.
+    const auto staged = root / L"version.staged";
+    std::filesystem::copy_file(proxy_source, staged);
+    if (system_aware) write_file(root / L"system-aware", "1");
     if (missing_private_api) {
-        std::ifstream input(root / L"version.dll", std::ios::binary);
+        std::ifstream input(staged, std::ios::binary);
         SFH_REQUIRE(input);
         std::string image{std::istreambuf_iterator<char>(input), std::istreambuf_iterator<char>()};
         input.close();
@@ -141,7 +198,7 @@ void run_proxy_child(bool with_hook, bool missing_private_api = false) {
         SFH_REQUIRE(lookup != std::string::npos && image.find(name, lookup + name.size()) != std::string::npos);
         // The compiler's lookup string precedes the linker's public export name.
         image.replace(lookup, name.size(), name.size(), 'x');
-        write_file(root / L"version.dll", image);
+        write_file(staged, image);
         write_file(root / L"missing-private-api", "1");
     }
     const auto cwd = root / L"other-working-directory";
@@ -150,8 +207,8 @@ void run_proxy_child(bool with_hook, bool missing_private_api = false) {
     std::filesystem::copy_file(proxy_source, decoy / L"SorceryFontHook.dll");
     if (with_hook) {
         std::filesystem::create_directories(root / L"SorceryFontHook");
-        // The CRT-free proxy also supplies an independently loadable stand-in.
-        std::filesystem::copy_file(proxy_source, root / L"SorceryFontHook/SorceryFontHook.dll");
+        // The stand-in must never set DPI on behalf of the proxy.
+        std::filesystem::copy_file(system_version_path(), root / L"SorceryFontHook/SorceryFontHook.dll");
     }
     const auto quote = std::wstring(1, L'"');
     auto command = quote + child.native() + quote + L" --filter version_proxy_child_probe";
@@ -207,17 +264,27 @@ SFH_TEST(version_proxy_loads_fixed_game_directory_hook) {
     run_proxy_child(true);
 }
 
+SFH_TEST(version_proxy_respects_existing_system_dpi_awareness) {
+    run_proxy_child(true, false, true);
+}
+
 SFH_TEST(version_proxy_child_probe) {
     const auto executable = executable_path();
     if (executable.filename() != L"sfh-version-proxy-child.exe") return;
     const auto root = executable.parent_path();
-    verify_forwarders(root / L"version.dll", std::filesystem::exists(root / L"missing-private-api"));
+    const auto path = root / L"version.dll";
+    std::filesystem::rename(root / L"version.staged", path);
     const auto hook = root / L"SorceryFontHook/SorceryFontHook.dll";
-    if (std::filesystem::exists(hook)) {
+    const bool with_hook = std::filesystem::exists(hook);
+    const auto proxy = verify_attach_dpi(path, with_hook);
+    verify_forwarders(proxy, std::filesystem::exists(root / L"missing-private-api"));
+    SFH_REQUIRE(FreeLibrary(proxy));
+    if (with_hook) {
         const auto deadline = GetTickCount64() + 5000;
         while (!GetModuleHandleW(hook.c_str()) && GetTickCount64() < deadline) Sleep(1);
         SFH_REQUIRE(GetModuleHandleW(hook.c_str()));
     } else {
+        SFH_REQUIRE(!GetModuleHandleW(path.c_str()));
         SFH_REQUIRE(!GetModuleHandleW(hook.c_str()));
     }
     SFH_REQUIRE(!GetModuleHandleW((std::filesystem::current_path() /

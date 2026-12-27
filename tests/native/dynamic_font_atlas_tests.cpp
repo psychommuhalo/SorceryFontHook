@@ -299,9 +299,12 @@ struct GrayGlyph {
 };
 
 GrayGlyph native_gray(IDWriteFactory2& factory, IDWriteFontFace& face, std::uint32_t cp,
-                      float em, float x = 0.0f) {
+                      float em, float x = 0.0f, bool integer_pair = false) {
     const auto index = glyph_index(face, cp);
-    const DWRITE_GLYPH_RUN run{&face, em, 1, &index, nullptr, nullptr, FALSE, 0};
+    const UINT16 indices[]{index, index};
+    const float advances[]{1.f, 0.f};
+    const DWRITE_GLYPH_RUN run{&face, em, integer_pair ? 2u : 1u, indices,
+        integer_pair ? advances : nullptr, nullptr, FALSE, 0};
     ComPtr<IDWriteGlyphRunAnalysis> analysis;
     SFH_REQUIRE(SUCCEEDED(factory.CreateGlyphRunAnalysis(&run, nullptr,
         DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC, DWRITE_MEASURING_MODE_NATURAL,
@@ -880,7 +883,8 @@ SFH_TEST(dynamic_font_atlas_baskerville_bold_combines_horizontal_native_gray_mas
     const auto factory = grayscale_factory();
     constexpr std::array<std::uint32_t, 6> text{0x85cf, 0x91cc, 0x4ed6, 0x4e00, 0x00b7, 0x2026};
     constexpr std::pair<float, float> weights[]{
-        {12.f, .8f}, {16.f, 16.f / 15}, {22.f, 1.02f}, {24.f, 1.f}, {29.f, 1.f},
+        {12.f, 12.f / 14}, {14.f, 1.f}, {16.f, 1.f}, {18.f, 1.f}, {20.f, 1.f},
+        {22.f, 1.f}, {24.f, 1.f}, {29.f, 1.f},
         {36.f, 1.f}, {48.f, 1.f}, {56.f, 1.44f}, {64.f, 1.85f}, {96.f, 1.85f},
     };
     for (const auto& [em, bold_x] : weights) {
@@ -909,7 +913,9 @@ SFH_TEST(dynamic_font_atlas_baskerville_bold_combines_horizontal_native_gray_mas
                 samples[2] = native_gray(*factory.Get(), *face.Get(), cp, em, 0.5f * bold_x);
                 ++sample_count;
             }
-            const auto expected = max_coverage(std::span(samples).first(sample_count));
+            const auto expected = em >= 14.f && em < 20.f
+                ? native_gray(*factory.Get(), *face.Get(), cp, em, 0.f, true)
+                : max_coverage(std::span(samples).first(sample_count));
             const auto plain_ink = require_gray_glyph(*regular_page, regular_glyphs[i].glyph, samples[0], uv);
             const auto bold_ink = require_gray_glyph(*bold_page, bold_glyphs[i].glyph, expected, uv);
             const auto advance = physical_advance(*face.Get(), cp, em);

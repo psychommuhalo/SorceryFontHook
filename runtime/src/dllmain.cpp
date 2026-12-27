@@ -1,6 +1,7 @@
 #include "sfh/bootstrap.h"
 #include <Windows.h>
 #include <atomic>
+#include <bit>
 
 namespace {
 std::atomic<HMODULE> g_module{};
@@ -12,6 +13,30 @@ HMODULE module() noexcept { return g_module.load(std::memory_order_acquire); }
 }
 
 #ifndef SFH_STATIC
+namespace {
+void enable_dpi_awareness() noexcept {
+    const auto user32 = GetModuleHandleW(L"user32.dll");
+    if (!user32) return;
+
+    using SetContext = BOOL (WINAPI*)(DPI_AWARENESS_CONTEXT);
+    const auto set_context = std::bit_cast<SetContext>(GetProcAddress(user32, "SetProcessDpiAwarenessContext"));
+    if (set_context) {
+        const DPI_AWARENESS_CONTEXT contexts[] = {
+            DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2,
+            DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE,
+            DPI_AWARENESS_CONTEXT_SYSTEM_AWARE,
+        };
+        for (const auto context : contexts) {
+            if (set_context(context) || GetLastError() == ERROR_ACCESS_DENIED) return;
+        }
+        return;
+    }
+    using SetAware = BOOL (WINAPI*)();
+    const auto set_aware = std::bit_cast<SetAware>(GetProcAddress(user32, "SetProcessDPIAware"));
+    if (set_aware) set_aware();
+}
+}
+
 BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
         sfh::set_module(instance);
@@ -25,6 +50,7 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID) {
                                     GET_MODULE_HANDLE_EX_FLAG_PIN,
                                 reinterpret_cast<LPCWSTR>(&sfh::start_bootstrap),
                                 &pinned)) return FALSE;
+        enable_dpi_awareness();
         sfh::start_bootstrap();
     }
     return TRUE;

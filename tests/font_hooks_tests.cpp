@@ -48,6 +48,7 @@ struct H5Run {
     void* data{};
     uint32_t start{}, end{};
     H5Point origin{};
+    float* positions{};
     char data_storage{};
     sfh::ObjcId proxy{};
     int references{};
@@ -70,6 +71,7 @@ struct H5Fake {
     std::vector<int16_t> kerning;
     bool capture{true};
     bool bad_method{}, bad_ivar{};
+    bool has_positions{};
     int splits{}, deallocations{}, finishes{}, replacements{};
     std::vector<float> split_widths;
     float finished_cursor_x{};
@@ -87,7 +89,7 @@ H5Fake* h5_fake{};
 
 enum : uintptr_t {
     h5_split = 32, h5_finish, h5_dealloc, h5_count, h5_at, h5_replace, h5_alignment,
-    h8_render, font_data_dealloc, p2_label_render, p2_invalidate_layout, h5_method_limit,
+    h8_render, font_data_dealloc, p2_label_render, p2_invalidate_layout, r2_init_run, h5_method_limit,
 };
 
 constexpr uintptr_t h5_label_class = 119, h5_array_class = 120, h5_style_class = 121;
@@ -417,6 +419,7 @@ sfh::ObjcId return_font_run(sfh::ObjcId self, sfh::Selector, sfh::ObjcId data,
         run->start = 0;
         run->end = length;
         run->origin = {};
+        run->positions = nullptr;
         run->proxy = data;
         static const auto glyph_selector = object_selector("dataForGlyph:");
         static const auto kern_selector = object_selector("kerningForGlyph1:glyph2:");
@@ -744,6 +747,7 @@ constexpr H5Ivar h5_run_ivars[]{
     {"_start", offsetof(H5Run, start), "I"},
     {"_end", offsetof(H5Run, end), "I"},
     {"_origin", offsetof(H5Run, origin), "{CGPoint=ff}"},
+    {"_positions", offsetof(H5Run, positions), "^f"},
 };
 
 constexpr H5Ivar h5_label_ivars[]{
@@ -754,6 +758,20 @@ constexpr H5Ivar h5_label_ivars[]{
     {"_numberOfLines", offsetof(H5Label, line_count), "I"},
 };
 
+sfh::ObjcId original_init_with_run(sfh::ObjcId self, sfh::Selector, sfh::ObjcId parent, int start, int end) {
+    auto* child = h5_get_run(self);
+    const auto* source = h5_get_run(parent);
+    SFH_REQUIRE(child && source && child->references == 0);
+    child->isa = source->isa;
+    child->data = source->data;
+    child->start = static_cast<uint32_t>(start);
+    child->end = static_cast<uint32_t>(end);
+    child->origin = source->origin;
+    child->positions = source->positions;
+    child->references = 1;
+    return self;
+}
+
 sfh::ObjcId h5_original_split(sfh::ObjcId self, sfh::Selector, float width, sfh::ObjcId* leaving) {
     auto& fake = *h5_fake;
     auto* source = h5_get_run(self);
@@ -762,16 +780,8 @@ sfh::ObjcId h5_original_split(sfh::ObjcId self, sfh::Selector, float width, sfh:
     auto& last = fake.split_runs[2 * fake.splits + 1];
     const auto split = fake.splits++ == 0 ? fake.original_split_at : fake.retried_split_at;
     fake.split_widths.push_back(width);
-    first.isa = last.isa = source->isa;
-    first.data = last.data = source->data;
-    first.start = source->start;
-    first.end = split;
-    last.start = split + 1; // consume the break carrier
-    last.end = source->end;
-    first.origin = last.origin = source->origin;
-    first.references = last.references = 1;
-    *leaving = h5_id(&last);
-    return h5_id(&first);
+    *leaving = original_init_with_run(h5_id(&last), nullptr, self, split + 1, source->end);
+    return original_init_with_run(h5_id(&first), nullptr, self, source->start, split);
 }
 
 void h5_original_dealloc(sfh::ObjcId self, sfh::Selector) {
@@ -817,6 +827,8 @@ sfh::RuntimeApi h5_object_api() {
         return object_class(name);
     };
     api.sel_registerName = [](const char* name) {
+        if (hook_methods[r2_init_run] && std::strcmp(name, "initWithRun:start:end:") == 0)
+            return pointer_at<sfh::Selector>(r2_init_run);
         if (hook_methods[h8_render] && std::strcmp(name, "renderWithBoundsToGL:color:") == 0)
             return pointer_at<sfh::Selector>(h8_render);
         if (hook_methods[p2_label_render] && std::strcmp(name, "renderWithBoundsToGL:alpha:") == 0)
@@ -846,6 +858,7 @@ sfh::RuntimeApi h5_object_api() {
             return pointer_at<sfh::ObjcMethod>(h5_dealloc);
         }
         switch (method) {
+        case r2_init_run:
         case h8_render:
         case h5_split: return cls == pointer_at<sfh::ObjcClass>(113) ? result : nullptr;
         case p2_label_render:
@@ -860,6 +873,7 @@ sfh::RuntimeApi h5_object_api() {
     };
     api.method_getTypeEncoding = [](sfh::ObjcMethod method) -> const char* {
         switch (reinterpret_cast<uintptr_t>(method)) {
+        case r2_init_run: return "@20@0:4@8i12i16";
         case p2_label_render: return "v36@0:4{CGAffineTransform=ffffff}8f32";
         case h8_render: return "v48@0:4{CGAffineTransform=ffffff}8(_GLKVector4={?=ffff}{?=ffff}{?=ffff}[4f])32";
         case h5_split: return h5_fake->bad_method ? "@16@0:4i8^@12" : "@16@0:4f8^@12";
@@ -875,6 +889,7 @@ sfh::RuntimeApi h5_object_api() {
     };
     api.class_getInstanceVariable = [](sfh::ObjcClass cls, const char* name) -> sfh::ObjcIvar {
         std::span<const H5Ivar> ivars;
+        if (!h5_fake->has_positions && std::strcmp(name, "_positions") == 0) return nullptr;
         if (cls == pointer_at<sfh::ObjcClass>(113)) ivars = h5_run_ivars;
         else if (cls == pointer_at<sfh::ObjcClass>(h5_label_class)) ivars = h5_label_ivars;
         else return object_ivar(cls, name);
@@ -912,6 +927,7 @@ sfh::RuntimeApi h5_object_api() {
     };
     api.objc_msg_lookup = [](sfh::ObjcId object, sfh::Selector selector) {
         switch (reinterpret_cast<uintptr_t>(selector)) {
+        case r2_init_run: return hook_methods[r2_init_run];
         case h5_split: return hook_methods[h5_split];
         case h5_finish: return hook_methods[h5_finish];
         case p2_invalidate_layout: return hook_methods[p2_invalidate_layout];
@@ -2602,6 +2618,133 @@ SFH_TEST(font_hook_render_refresh_switches_language_and_preserves_mixed_runs) {
     h5_fake = nullptr;
 }
 
+namespace {
+
+// The pixel cases run at one display pixel per point with zero tracking.
+void check_r2_line_callbacks(H5Fake& fake, const sfh::ObjcObjects& objects, sfh::ObjcId font,
+                             const std::function<void(sfh::ObjcId, float)>& check_render) {
+    const auto run_selector = object_selector("runForChars:size:kerning:");
+    const auto split = std::bit_cast<decltype(&h5_original_split)>(hook_methods[h5_split]);
+    const auto finish = std::bit_cast<decltype(&h5_original_finish)>(hook_methods[h5_finish]);
+    const auto init = std::bit_cast<decltype(&original_init_with_run)>(hook_methods[r2_init_run]);
+    SFH_REQUIRE(split != &h5_original_split && finish != &h5_original_finish);
+    SFH_REQUIRE((init != nullptr) == fake.has_positions && init != &original_init_with_run);
+    const auto split_selector = pointer_at<sfh::Selector>(h5_split);
+    float pixels_per_unit{};
+    const auto make_run = [&](const uint16_t* text, uint32_t count) {
+        const auto run = sfh::font_run_hook(font, run_selector, text, count, 0.f);
+        SFH_REQUIRE(h5_get_run(run) && fake.kerning.size() + 1 == observed_glyphs.size());
+        const auto* header = sfh::proxy_header(run_proxy, object_selector("header"));
+        SFH_REQUIRE(header && std::abs(header->uv_scale * header->units_per_em - size_argument) < .0001f);
+        pixels_per_unit = header->uv_scale;
+        return run;
+    };
+    const auto width = [&](size_t begin, size_t end) {
+        int units = observed_glyphs.at(end - 1).x_advance;
+        for (size_t i = begin; i + 1 < end; ++i) units += observed_glyphs[i].x_advance + fake.kerning[i];
+        return units * pixels_per_unit;
+    };
+    const auto finish_line = [&](float natural, float target) {
+        fake.label = {pointer_at<sfh::ObjcClass>(h5_label_class), h5_id(&fake.line_runs),
+                      target, {natural, 0.f}, h5_id(&fake.alignment), 2};
+        fake.replacements = 0;
+        finish(h5_id(&fake.label), pointer_at<sfh::Selector>(h5_finish));
+        SFH_REQUIRE(fake.replacements == 1);
+        const auto rebuilt = fake.line_runs.front();
+        SFH_REQUIRE(h5_get_run(rebuilt) && h5_get_run(rebuilt)->references == 2);
+        fake.line_runs.clear();
+        SFH_REQUIRE(objects.release(rebuilt)); // line array
+        SFH_REQUIRE(objects.release(rebuilt)); // autorelease
+        for (auto& run : fake.split_runs) {
+            if (run.references) SFH_REQUIRE(objects.release(h5_id(&run)));
+        }
+        fake.splits = 0;
+        fake.split_widths.clear();
+    };
+
+    for (const auto separator : {u'\n', u' '}) {
+        // The invisible break leaves a fractional prefix before the next pixel glyph.
+        const uint16_t text[]{separator, 0x200B, u'A', 0x5A01, 0x80FD, separator, 0x6587};
+        const auto parent = make_run(text, init ? 7 : 5);
+        const auto token = separator == u'\n' ? sfh::BreakToken::both : sfh::BreakToken::word;
+        SFH_REQUIRE(observed_tokens.size() == (init ? 9u : 7u));
+        SFH_REQUIRE(observed_tokens.front() == static_cast<uint8_t>(token));
+        const float child_width = width(1, 7);
+        const float prefix = width(0, 2) - width(1, 2);
+        SFH_REQUIRE(std::abs(prefix - std::round(prefix)) > .1f);
+        float positions[9]{0.f, 123.5f};
+        if (separator == u' ') fake.run.positions = positions;
+        sfh::ObjcId child{};
+        if (init) {
+            const auto selector = pointer_at<sfh::Selector>(r2_init_run);
+            const auto empty = init(h5_id(&fake.split_runs[2]), selector, parent, 0, 0);
+            check_render(empty, 0.f);
+            child = init(h5_id(&fake.split_runs[3]), selector, parent, 1, 7);
+            SFH_REQUIRE(observed_tokens[7] == static_cast<uint8_t>(token));
+        } else {
+            fake.original_split_at = 0;
+            const auto empty = split(parent, split_selector, separator == u' ' ? 0.f : 1.f, &child);
+            SFH_REQUIRE(empty == h5_id(&fake.split_runs[0]) && child == h5_id(&fake.split_runs[1]));
+            check_render(empty, 0.f);
+        }
+        const auto* part = h5_get_run(child);
+        SFH_REQUIRE(part && child != parent && part->start == 1 && part->end == 7);
+        check_render(child, fake.has_positions && fake.run.positions ? positions[1] : prefix);
+
+        // A one-glyph wrapped run ends the line. Only the preceding child can absorb the extra width.
+        const uint16_t pair[]{0x5A01, 0x80FD};
+        const auto end_run = make_run(pair, 2);
+        const float last_width = width(0, 1);
+        fake.original_split_at = fake.retried_split_at = 1;
+        sfh::ObjcId tail{};
+        const auto last = split(end_run, split_selector, last_width, &tail);
+        SFH_REQUIRE(last && tail && objects.release(parent));
+        fake.line_runs = {child, last};
+        const float natural = child_width + last_width;
+        finish_line(natural, natural + 3.4f);
+        SFH_REQUIRE(observed_codepoints == std::vector<uint32_t>({0x200B, u'A', 0x200B, 0x5A01, 0x200B, 0x80FD}));
+        SFH_REQUIRE(std::abs(fake.finished_cursor_x - fake.label.width) <= .5f);
+        SFH_REQUIRE(objects.release(end_run));
+    }
+
+    for (const auto punctuation : {u'，', u'。'}) {
+        // Keep the quoted tail together so punctuation compression cannot fit it on the first line.
+        const uint16_t text[]{u'“', 0x5A01, 0x80FD, 0x5A01, 0x80FD, punctuation, u'“', 0x6587, u'”'};
+        float optical_width{};
+        for (const float adjustment : {0.f, -1.35f, 3.4f}) {
+            const auto parent = make_run(text, std::size(text));
+            SFH_REQUIRE(observed_codepoints.size() == 13 && observed_codepoints[9] == 0x200B);
+            const auto opening = observed_glyphs.front();
+            const auto closing = observed_glyphs[8];
+            const float natural = width(0, 9);
+            const float target = adjustment == 0.f ? natural : optical_width + adjustment;
+            fake.alignment = adjustment > 0.f ? 0 : 1;
+            fake.original_split_at = 9;
+            sfh::ObjcId tail{};
+            const auto head = split(parent, split_selector, target, &tail);
+            SFH_REQUIRE(head && tail && fake.splits == 1);
+            fake.line_runs = {head};
+            finish_line(natural, target);
+            SFH_REQUIRE(observed_glyphs.size() == 9 && observed_glyphs.front().offset_x < opening.offset_x);
+            const float shift = (observed_glyphs.front().offset_x - opening.offset_x) * pixels_per_unit;
+            SFH_REQUIRE(std::abs(shift - std::round(shift)) < .05f);
+            SFH_REQUIRE(observed_glyphs.back().x_advance < closing.x_advance);
+            const float actual = width(0, 9);
+            if (adjustment == 0.f) optical_width = actual;
+            else SFH_REQUIRE(std::abs(actual - target) <= .5f);
+            SFH_REQUIRE(std::abs(fake.finished_cursor_x - actual) < .05f);
+            for (const size_t i : {1u, 3u, 5u, 7u}) {
+                SFH_REQUIRE(observed_codepoints[i] == text[(i + 1) / 2]);
+                const float x = width(0, i + 1) - width(i, i + 1);
+                SFH_REQUIRE(std::abs(x - std::round(x)) < .05f);
+            }
+            SFH_REQUIRE(objects.release(parent));
+        }
+    }
+}
+
+}
+
 SFH_TEST(font_hook_h8_routes_and_emphasis) {
     char mode[16]{};
     if (!GetEnvironmentVariableA("SFH_H8_RUNTIME_CHILD", mode, sizeof(mode))) {
@@ -2613,6 +2756,10 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     H5Fake fake;
     fake.multi_page = true;
     h5_fake = &fake;
+    // Exercise both AP_Font_Run ABIs in the existing isolated render processes.
+    const bool strict = std::string_view(mode) != "bold_italic";
+    fake.has_positions = std::string_view(mode) == "italic";
+    if (fake.has_positions) hook_methods[r2_init_run] = as_imp(&original_init_with_run);
     hook_methods[h5_split] = as_imp(&h5_original_split);
     hook_methods[h5_dealloc] = as_imp(&h5_original_dealloc);
     hook_methods[h5_finish] = as_imp(&h5_original_finish);
@@ -2636,8 +2783,9 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
         return self;
     });
     dynamic_texture_class = true;
-    const auto config = sfh::load_config(make_hook_config_root("1.25", mode));
+    const auto config = sfh::load_config(make_hook_config_root(strict ? "1.25\ntypography_mode=strict" : "1.25", mode));
     SFH_REQUIRE(config.config);
+    SFH_REQUIRE((config.config->typography_mode() == sfh::TypographyMode::strict_mode) == strict);
     auto api = h5_object_api();
     sfh::RuntimeBridge bridge(api);
     sfh::ProxyRegistry proxies(api);
@@ -2783,15 +2931,17 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     const auto check_unshifted = [&](RenderTransform bounds) {
         SFH_REQUIRE(fake.rendered.tx == bounds.tx && fake.rendered.ty == bounds.ty);
     };
-    const auto check_aligned = [&](sfh::ObjcId run, float scale) {
-        const auto bounds = bounds_at(scale);
-        const auto origin = H5Point{13.2f, 24.7f};
-        h5_get_run(run)->origin = origin;
-        render_run(run, bounds);
-        const float x = (fake.rendered.tx + bounds.a * origin.x + 1.f) * width * .5f;
+    const auto require_aligned = [&](sfh::ObjcId run, RenderTransform bounds, float start_x = 0.f) {
+        const auto origin = h5_get_run(run)->origin;
+        const float x = (fake.rendered.tx + bounds.a * (origin.x - start_x) + 1.f) * width * .5f;
         const float y = (fake.rendered.ty + bounds.d * origin.y + 1.f) * height * .5f;
         SFH_REQUIRE(fake.rendered.tx != bounds.tx && fake.rendered.ty != bounds.ty);
         SFH_REQUIRE(std::abs(x - std::round(x)) < .0002f && std::abs(y - std::round(y)) < .0002f);
+    };
+    const auto check_aligned = [&](sfh::ObjcId run, float scale) {
+        h5_get_run(run)->origin = {13.2f, 24.7f};
+        render_run(run, bounds_at(scale));
+        require_aligned(run, bounds_at(scale));
     };
 
     bind_offscreen();
@@ -2821,6 +2971,10 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     check_pixel_em(28.08f);
     check_aligned(prelaid, 1.404f);
     constexpr float updated_scale = 1.404f * 1.02f;
+    for (int frame = 0; frame < 3; ++frame) {
+        render_run(prelaid, bounds_at(updated_scale));
+        check_unshifted(bounds_at(updated_scale));
+    }
     check_aligned(prelaid, updated_scale);
     const auto rescaled = make_run(font, 2);
     check_pixel_em(20.f * updated_scale);
@@ -2836,6 +2990,10 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
         render_run(prelaid, bounds);
         check_unshifted(bounds);
     };
+    for (int frame = 0; frame < 4; ++frame) {
+        draw(1.875f);
+        SFH_REQUIRE(fake.relayouts == 1);
+    }
     draw(1.875f);
     draw(1.875f);
     SFH_REQUIRE(fake.relayouts == 2 && objects.release(prelaid));
@@ -2914,6 +3072,10 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
         render_run(rotated_prelaid, bounds);
         check_unshifted(bounds);
     };
+    for (int frame = 0; frame < 4; ++frame) {
+        draw(1.25f, .1f);
+        SFH_REQUIRE(fake.relayouts == 2);
+    }
     draw(1.25f, .1f);
     SFH_REQUIRE(fake.relayouts == 3);
     draw(1.25f, .1f);
@@ -3025,7 +3187,7 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     check_distance_field();
     set_points(20.f);
     const auto check_sampled_em = [&](float sample, float expected) {
-        render_run(large, bounds_at(sample));
+        for (int frame = 0; frame <= 4; ++frame) render_run(large, bounds_at(sample));
         const auto run = make_run(font, 2);
         check_pixel_em(expected);
         SFH_REQUIRE(objects.release(run));
@@ -3035,6 +3197,86 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     check_sampled_em(5.99f, 119.8f);
     check_sampled_em(6.1f, 119.8f);
     SFH_REQUIRE(objects.release(large));
+
+    const auto reset_scale = make_run(font, 2);
+    render_run(reset_scale, bounds_at(1.f));
+    SFH_REQUIRE(objects.release(reset_scale));
+    for (const bool in_label : {true, false}) {
+        const auto run = make_run(font, 2);
+        check_pixel_em(20.f);
+        h5_get_run(run)->origin = {13.2f, 24.7f};
+        H5Label moving{pointer_at<sfh::ObjcClass>(h5_label_class)};
+        H5Label stationary{moving.isa};
+        fake.draw_label = [&, run](RenderTransform bounds) { render_run(run, bounds); };
+        const auto frame = [&](RenderTransform bounds) {
+            if (in_label) label_render(h5_id(&moving), label_selector, bounds, .75f);
+            else render_run(run, bounds);
+        };
+        const int before = fake.relayouts;
+        const auto initial = bounds_at(1.f);
+        frame(initial);
+        require_aligned(run, initial);
+        const auto other = in_label ? run : make_run(font, 2);
+        h5_get_run(other)->origin = h5_get_run(run)->origin;
+        auto translated = initial;
+        for (int i = 0; i < 5; ++i) {
+            translated.tx += .15f * 2.f / width;
+            frame(translated);
+            check_unshifted(translated);
+            if (in_label) label_render(h5_id(&stationary), label_selector, initial, .75f);
+            else render_run(other, initial);
+            require_aligned(other, initial);
+        }
+        if (!in_label) SFH_REQUIRE(objects.release(other));
+        for (int i = 1; i <= 3; ++i) {
+            frame(translated);
+            if (i < 3) check_unshifted(translated);
+            else require_aligned(run, translated);
+        }
+        auto zoom = translated;
+        for (const float scale : {1.02f, 1.05f, 1.08f}) {
+            zoom.a = initial.a * scale;
+            zoom.d = initial.d * scale;
+            frame(zoom);
+            check_unshifted(zoom);
+            SFH_REQUIRE(fake.relayouts == before);
+            const auto probe = make_run(font, 2);
+            check_pixel_em(20.f);
+            SFH_REQUIRE(objects.release(probe));
+        }
+        for (int i = 1; i <= 7; ++i) {
+            frame(zoom);
+            SFH_REQUIRE(fake.relayouts == before + (in_label && i >= 4 ? 1 : 0));
+        }
+        const auto settled = make_run(font, 2);
+        check_pixel_em(21.6f);
+        if (in_label) {
+            fake.draw_label = [&](RenderTransform bounds) { render_run(settled, bounds); };
+            frame(zoom);
+            require_aligned(settled, zoom);
+            fake.draw_label = [&](RenderTransform bounds) { render_run(run, bounds); };
+            frame(zoom);
+            frame(zoom);
+            SFH_REQUIRE(fake.relayouts == before + 2);
+        }
+        SFH_REQUIRE(objects.release(settled));
+        SFH_REQUIRE(objects.release(run));
+        const auto restore = make_run(font, 2);
+        render_run(restore, initial);
+        SFH_REQUIRE(objects.release(restore));
+    }
+    if (strict) {
+        set_points(22.5f);
+        check_r2_line_callbacks(fake, objects, font, [&](sfh::ObjcId child, float start_x) {
+            const auto bounds = bounds_at(1.f);
+            auto* part = h5_get_run(child);
+            SFH_REQUIRE(part);
+            part->origin = {13.2f, 24.7f};
+            render_run(child, bounds);
+            if (part->start == part->end) check_unshifted(bounds);
+            else require_aligned(child, bounds, start_x);
+        });
+    }
 
     gate.disable();
     SFH_REQUIRE(gate.wait_idle(1000) && hooks.release_cached_proxies_after_idle());

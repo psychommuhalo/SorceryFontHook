@@ -47,6 +47,7 @@ struct Color { float rgba[4]; };
 constexpr char render_encoding[] =
     "v48@0:4{CGAffineTransform=ffffff}8(_GLKVector4={?=ffff}{?=ffff}{?=ffff}[4f])32";
 constexpr char label_render_encoding[] = "v36@0:4{CGAffineTransform=ffffff}8f32";
+constexpr char subrun_encoding[] = "@20@0:4@8i12i16";
 
 bool rotated(Transform bounds) noexcept {
     return std::abs(bounds.b) >= 1e-4f || std::abs(bounds.c) >= 1e-4f;
@@ -61,7 +62,8 @@ bool pixel_em(float em) noexcept { return em >= .5f && em <= DynamicFontAtlas::m
 
 struct LabelRenderScope {
     float scale{};
-    bool mismatch{};
+    bool snap_pixels{}, allow_relayout{}, can_update_ui_scale{};
+    bool had_relayout{}, mismatch{};
 };
 
 thread_local LabelRenderScope* active_label{};
@@ -82,13 +84,20 @@ struct LineHooks {
         return slots[(reinterpret_cast<uintptr_t>(run_data) >> 4) % slots.size()];
     }
     std::unordered_multimap<void*, std::pair<ObjcId, RunSlice>> runs;
-    ObjcMethod split{}, finish{}, render{}, label_render{};
-    OriginalImpSlot split_original, finish_original, render_original, label_render_original;
+    ObjcMethod split{}, subrun_init{}, finish{}, render{}, label_render{};
+    OriginalImpSlot split_original, subrun_init_original, finish_original, render_original, label_render_original;
     Selector invalidate_layout{};
-    struct Relayout { ObjcId label{}; float scale{}; bool rotated{}; };
-    std::array<Relayout, 128> relayouts{};
-    size_t next_relayout{};
-    std::optional<std::ptrdiff_t> font_data;
+    struct MotionState {
+        ObjcId key{};
+        float tx_px{}, ty_px{}, scale{};
+        bool rotated{};
+        uint8_t pos_stable_frames{4}, scale_stable_frames{4};
+        float relayout_scale{};
+        bool relayout_rotated{}, has_relayout{};
+    };
+    std::array<MotionState, 128> motion{};
+    size_t next_motion{};
+    std::optional<std::ptrdiff_t> font_data, positions;
     std::ptrdiff_t data{}, start{}, end{}, origin{}, width{}, cursor{}, line_runs{}, style{}, line_count{};
     Selector count{}, at{}, replace{}, alignment{};
 };
@@ -309,7 +318,7 @@ using FactoryFn = ObjcId (*)(ObjcId, Selector, ObjcId, float);
 
 HookStateSlot<FontHookState::State> hook_state;
 LocaleDeallocHook font_data_cleanup, run_cleanup;
-HookSlot retired_init, retired_run, retired_split, retired_finish, retired_render, retired_label_render;
+HookSlot retired_init, retired_run, retired_split, retired_subrun_init, retired_finish, retired_render, retired_label_render;
 HookSlot retired_shader, retired_font_factory, retired_marker_style, retired_markup_italic;
 std::mutex hook_install_mutex;
 constinit thread_local bool run_hook_active{};
@@ -663,7 +672,7 @@ void set_point(ObjcId object, std::ptrdiff_t offset, Point value) noexcept {
 }
 
 void track_run(LineHooks& lines, ObjcId run, RunSlice slice) noexcept {
-    if (!run) return;
+    if (!run || slice.begin >= slice.end) return;
     const auto data = field<void*>(run, lines.data);
     if (!data) return;
     const auto start = field<uint32_t>(run, lines.start);
@@ -710,6 +719,58 @@ RunSlice tracked_run(FontHookState::State& state, ObjcId run) {
     return {};
 }
 
+ObjcId subrun_init_hook(ObjcId self, Selector command, ObjcId parent_run, int start, int end) noexcept {
+    const auto state = hook_state.acquire();
+    auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
+    using InitFn = ObjcId (*)(ObjcId, Selector, ObjcId, int, int);
+    const auto init = typed_imp<InitFn>(state ? state->lines.subrun_init_original.wait() : retired_subrun_init.load());
+    if (!init) return nullptr;
+    const auto result = init(self, command, parent_run, start, end);
+    if (!result || !parent_run || !call || !call->extension_enabled()) return result;
+    try {
+        const auto parent = tracked_run(*state, parent_run);
+        if (!parent.meta) return result;
+        auto& lines = state->lines;
+        const auto base = field<uint32_t>(parent_run, lines.start);
+        const auto first = field<uint32_t>(result, lines.start);
+        const auto last = field<uint32_t>(result, lines.end);
+        // Validate relative indices before adding the parent offset on Win32.
+        if (last <= first || first < base || last - base > parent.end - parent.begin - parent.inclusive)
+            return result;
+        const auto begin = parent.begin + (first - base);
+        const auto limit = parent.begin + (last - base) + parent.inclusive;
+        track_run(lines, result, {parent.meta, begin, limit, false, parent.inclusive});
+    } catch (...) {}
+    return result;
+}
+
+LabelRenderScope observe_motion(LineHooks& lines, ObjcId key, Transform bounds,
+                                DynamicFontAtlas::ViewportInfo vp, float scale, bool rotation) {
+    const float x = bounds.tx * vp.width * .5f;
+    const float y = bounds.ty * vp.height * .5f;
+    std::lock_guard lock(lines.mutex);
+    auto it = std::ranges::find(lines.motion, key, &LineHooks::MotionState::key);
+    if (it == lines.motion.end()) {
+        it = lines.motion.begin() + lines.next_motion;
+        lines.next_motion = (lines.next_motion + 1) % lines.motion.size();
+        *it = {key, x, y, scale, rotation};
+    } else {
+        if (std::abs(x - it->tx_px) >= .02f || std::abs(y - it->ty_px) >= .02f) {
+            it->pos_stable_frames = 0;
+            it->tx_px = x;
+            it->ty_px = y;
+        } else if (it->pos_stable_frames < 8) ++it->pos_stable_frames;
+        if (rotation != it->rotated || std::abs(scale - it->scale) >= .002f * (std::max)(scale, 1.f)) {
+            it->scale_stable_frames = 0;
+            it->scale = scale;
+            it->rotated = rotation;
+            it->has_relayout = false;
+        } else if (it->scale_stable_frames < 8) ++it->scale_stable_frames;
+    }
+    const bool stable = it->pos_stable_frames >= 3 && it->scale_stable_frames >= 3;
+    return {scale, stable, it->scale_stable_frames >= 4, stable, it->has_relayout};
+}
+
 void label_render_hook(ObjcId self, Selector command, Transform bounds, float alpha) noexcept {
     const auto state = hook_state.acquire();
     auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
@@ -729,26 +790,29 @@ void label_render_hook(ObjcId self, Selector command, Transform bounds, float al
     }
     const float half_height = vp.height * .5f;
     const bool rotation = rotated(bounds);
-    LabelRenderScope scope{measured_scale(bounds, half_height, rotation)};
+    auto& lines = state->lines;
+    auto scope = observe_motion(lines, self, bounds, vp, measured_scale(bounds, half_height, rotation), rotation);
     const auto previous = std::exchange(active_label, &scope);
     render(self, command, bounds, alpha);
     active_label = previous;
 
-    auto& lines = state->lines;
-    if (!scope.mismatch || !lines.invalidate_layout) return;
+    if (!scope.allow_relayout || !lines.invalidate_layout || (!scope.mismatch && !scope.had_relayout)) return;
     try {
-        const auto invalidate = typed_imp<DeallocFn>(state->api.objc_msg_lookup(self, lines.invalidate_layout));
-        if (!invalidate) return;
-        const float scale = std::round(scope.scale * 64.f);
+        const auto invalidate = scope.mismatch
+            ? typed_imp<DeallocFn>(state->api.objc_msg_lookup(self, lines.invalidate_layout)) : nullptr;
         {
             std::lock_guard lock{lines.mutex};
-            if (std::ranges::any_of(lines.relayouts, [&](const auto& entry) {
-                return entry.label == self && entry.scale == scale && entry.rotated == rotation;
-            })) {
+            const auto it = std::ranges::find(lines.motion, self, &LineHooks::MotionState::key);
+            if (it == lines.motion.end() || it->scale_stable_frames < 4) return;
+            if (!scope.mismatch) {
+                it->has_relayout = false;
                 return;
             }
-            lines.relayouts[lines.next_relayout] = {self, scale, rotation};
-            lines.next_relayout = (lines.next_relayout + 1) % lines.relayouts.size();
+            if (!invalidate || (it->has_relayout && it->relayout_scale == it->scale &&
+                it->relayout_rotated == it->rotated)) return;
+            it->relayout_scale = it->scale;
+            it->relayout_rotated = it->rotated;
+            it->has_relayout = true;
         }
         invalidate(self, lines.invalidate_layout);
     } catch (...) {}
@@ -785,7 +849,9 @@ void render_hook(ObjcId self, Selector command, Transform bounds, Color color) n
                 const float half_height = vp.height * .5f;
                 const bool rotation = rotated(bounds);
                 const float scale = measured_scale(bounds, half_height, rotation);
-                if (scale >= .5f && scale <= 6.f &&
+                const auto motion = active_label ? *active_label
+                    : observe_motion(state->lines, self, bounds, vp, scale, rotation);
+                if (motion.can_update_ui_scale && scale >= .5f && scale <= 6.f &&
                     scale != state->ui_px_per_pt.load(std::memory_order_relaxed)) {
                     state->ui_px_per_pt.store(scale, std::memory_order_relaxed);
                 }
@@ -796,10 +862,18 @@ void render_hook(ObjcId self, Selector command, Transform bounds, Color color) n
                         ? rotation || error > .03f * expected
                         : pixel_em(slice.meta->point_size * scale);
                 }
-                if (vp.width > 0 && scale > 0 && expected > 0 && error <= .03f * expected) {
+                if (motion.snap_pixels && vp.width > 0 && scale > 0 && expected > 0 && error <= .03f * expected) {
                     const float half_width = vp.width * .5f;
                     const auto origin = field<Point>(self, state->lines.origin);
-                    const float x = (bounds.tx + bounds.a * origin.x + 1.f) * half_width;
+                    const auto start = field<uint32_t>(self, state->lines.start);
+                    float start_x = 0.f;
+                    if (start > 0) {
+                        const auto offset = state->lines.positions;
+                        const auto* pos = offset ? field<const float*>(self, *offset) : nullptr;
+                        start_x = pos && start < slice.meta->plan.positions.size()
+                            ? pos[start] : slice.meta->prefix[slice.begin];
+                    }
+                    const float x = (bounds.tx + bounds.a * (origin.x - start_x) + 1.f) * half_width;
                     const float y = (bounds.ty + bounds.d * origin.y + 1.f) * half_height;
                     bounds.tx += (std::round(x) - x) / half_width;
                     bounds.ty += (std::round(y) - y) / half_height;
@@ -817,6 +891,8 @@ void run_dealloc_hook(ObjcId self, Selector command) noexcept {
         auto& lines = state->lines;
         std::lock_guard lock(lines.mutex);
         const auto data = field<void*>(self, lines.data);
+        const auto motion = std::ranges::find(lines.motion, self, &LineHooks::MotionState::key);
+        if (motion != lines.motion.end()) *motion = {};
         auto& slot = lines.slot(data);
         if (slot.run == self) slot = {};
         else if (!lines.runs.empty()) {
@@ -869,6 +945,7 @@ ObjcId rebake(FontHookState::State& state, ObjcId source, const RunSlice& slice,
     copy_range(parent.metrics, line->metrics);
     copy_range(parent.kern_after, line->kern_after);
     line->prefix.resize(delta.size() + 1);
+    const float uv = parent.pixel_scale * parent.units_to_points;
     float cumulative = 0;
     long previous = 0;
     for (size_t i = 0; i < delta.size(); ++i) {
@@ -876,20 +953,28 @@ ObjcId rebake(FontHookState::State& state, ObjcId source, const RunSlice& slice,
         auto& g = position.glyph;
         if (shift && position.glyph_index != synthetic_glyph_index &&
             line->metrics[i].jis_class == JisClass::opening) {
-            cumulative += shift * units;
+            const float displacement = shift * units;
+            cumulative += uv > 0 ? std::round(displacement * uv) / uv : displacement;
             shift = 0;
             const long offset = std::lround(cumulative);
+            if (uv > 0) cumulative = static_cast<float>(offset);
             if (g.offset_x + offset < INT16_MIN || g.box_right + offset > INT16_MAX) return source;
             g.offset_x = static_cast<int16_t>(g.offset_x + offset);
             g.box_right = static_cast<int16_t>(g.box_right + offset);
         }
         cumulative += delta[i] * units;
-        const long adjusted = std::lround(cumulative);
+        const float base = parent.prefix[slice.begin + i + 1] - parent.prefix[slice.begin];
+        long adjusted = std::lround(cumulative);
+        if (uv > 0 && i + 1 < delta.size() &&
+            line->plan.positions[i + 1].glyph.texture_x / DynamicFontAtlas::page_size == 1) {
+            const float target = base + cumulative * parent.units_to_points;
+            const float snapped = std::round(target * parent.pixel_scale) / parent.pixel_scale;
+            adjusted = std::lround((snapped - base) / parent.units_to_points);
+        }
         const auto advance = g.x_advance + adjusted - previous;
         if (advance < INT16_MIN || advance > INT16_MAX) return source;
         g.x_advance = static_cast<int16_t>(advance);
-        line->prefix[i + 1] = parent.prefix[slice.begin + i + 1] - parent.prefix[slice.begin] +
-            adjusted * parent.units_to_points;
+        line->prefix[i + 1] = base + adjusted * parent.units_to_points;
         previous = adjusted;
     }
     const char* failure{};
@@ -907,7 +992,7 @@ ObjcId split_hook(ObjcId self, Selector command, float width, ObjcId* leaving) n
     auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
     const auto split = typed_imp<SplitFn>(state ? state->lines.split_original.wait() : retired_split.load());
     if (!split) return nullptr;
-    if (!call || !call->extension_enabled() || !leaving || !(width > 0) || width >= FLT_MAX || !std::isfinite(width))
+    if (!call || !call->extension_enabled() || !leaving || width < 0 || width >= FLT_MAX || !std::isfinite(width))
         return split(self, command, width, leaving);
     auto& lines = state->lines;
     auto head = split(self, command, width, leaving);
@@ -925,13 +1010,18 @@ ObjcId split_hook(ObjcId self, Selector command, float width, ObjcId* leaving) n
             const auto end = field<uint32_t>(first, lines.end);
             const auto next = field<uint32_t>(rest, lines.start);
             if (end < start || next < end || next - start >= parent.end - parent.begin) return false;
-            line = {parent.meta, parent.begin, parent.begin + (end - start) + parent.inclusive, true};
+            const auto length = end == start ? 0u : end - start + parent.inclusive;
+            line = {parent.meta, parent.begin, parent.begin + length, true};
             tail = {parent.meta, parent.begin + (next - start), parent.end};
-            return line.end > line.begin && line.end <= tail.begin;
+            return line.end <= tail.begin;
         };
         RunSlice line, tail;
         if (!bounds(head, *leaving, line, tail)) return head;
-        if (state->config.typography_mode() == TypographyMode::off) {
+        if (line.begin == line.end) {
+            track_run(lines, *leaving, tail);
+            return head;
+        }
+        if (width == 0 || state->config.typography_mode() == TypographyMode::off) {
             track_run(lines, head, line);
             track_run(lines, *leaving, tail);
             return head;
@@ -1134,6 +1224,10 @@ void prepare_lines(FontHookState::State& state, RuntimeBridge& bridge) {
     std::ptrdiff_t font_data{};
     if (bind(cls, "_fontData", "@", font_data))
         lines.font_data = font_data;
+    std::ptrdiff_t positions{};
+    if (bind(cls, "_positions", "^", positions)) lines.positions = positions;
+    const auto subrun = method(cls, bridge.selector("initWithRun:start:end:"), subrun_encoding);
+    if (subrun && api.method_getImplementation(subrun)) lines.subrun_init = subrun;
     lines.split = split;
     lines.render = render;
     const auto label = api.objc_getClass("AP_Label");
@@ -1484,6 +1578,8 @@ bool FontHookState::stage(HookTransaction& transaction) noexcept {
                 return fail("run_dealloc");
             if (!stage(lines.split, "@16@0:4f8^@12", callback_imp(&split_hook), lines.split_original, retired_split))
                 return fail("split");
+            if (lines.subrun_init && !stage(lines.subrun_init, subrun_encoding, callback_imp(&subrun_init_hook),
+                    lines.subrun_init_original, retired_subrun_init)) return fail("subrun_init");
         }
         if (lines.finish && !stage(lines.finish, "v8@0:4", callback_imp(&finish_hook),
                                    lines.finish_original, retired_finish)) return fail("finish");
