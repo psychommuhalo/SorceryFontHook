@@ -615,7 +615,10 @@ SFH_TEST(config_release_punctuation_rules_match_compiled_order_and_share_cache) 
     const std::string installed_bytes((std::istreambuf_iterator<char>(release_file)), {});
     const auto section = installed_bytes.find("[punctuation]");
     SFH_REQUIRE(section != std::string::npos);
-    auto tail = installed_bytes.substr(section);
+    const auto next_section = installed_bytes.find("\n[", section + 1);
+    const auto punctuation_block = installed_bytes.substr(
+        section, next_section == std::string::npos ? std::string::npos : next_section - section);
+    auto tail = punctuation_block;
     const auto pass_limit = tail.find("max_passes=64");
     SFH_REQUIRE(pass_limit != std::string::npos);
     tail.replace(pass_limit, sizeof("max_passes=64") - 1, "max_passes=63");
@@ -634,7 +637,7 @@ SFH_TEST(config_release_punctuation_rules_match_compiled_order_and_share_cache) 
         SFH_REQUIRE(loaded.replacements[i].to == expected.replacements[i].to);
     }
 
-    write_config(root, std::string(valid_ini) + '\n' + installed_bytes.substr(section));
+    write_config(root, std::string(valid_ini) + '\n' + punctuation_block);
     const auto genuine = sfh::load_config(root);
     SFH_REQUIRE(genuine.config);
     const sfh::CompiledPunctuationRules installed(genuine.config->developer_punctuation_rules());
