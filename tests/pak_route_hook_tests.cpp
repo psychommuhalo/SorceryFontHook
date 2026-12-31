@@ -11,8 +11,10 @@
 #include <cstddef>
 #include <cstdio>
 #include <cstring>
+#include <deque>
 #include <filesystem>
 #include <fstream>
+#include <iostream>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -79,7 +81,7 @@ enum FakeMethod : std::size_t {
     scene_remove, scene_show_array, scene_show_titles, scene_story_init, scene_story_json, scene_saved_chunk,
     scene_choice_index, scene_choice_event, scene_append_string, scene_is_kind, scene_option_at, scene_button_at,
     scene_map_name, scene_map_alternative, scene_member, scene_simple_init, scene_simple_alloc, scene_simple_dealloc, scene_alert,
-    scene_clear, scene_write, scene_bool, scene_replace, scene_evaluate_block,
+    scene_clear, scene_write, scene_bool, scene_replace, scene_evaluate_block, scene_bytes, scene_length,
     method_count,
 };
 constexpr auto en_ink_value = 42;
@@ -228,6 +230,16 @@ sfh::ObjcId allocate_knot(sfh::ObjcId, sfh::Selector) {
 void clear_knot_stitches(sfh::ObjcId, sfh::Selector) { ++clear_calls; }
 
 namespace scene {
+std::deque<std::string> saved_strings;
+std::string enemy_json;
+std::string localized_enemy_json;
+constexpr uintptr_t saved_base = 1500;
+const char* data_bytes(sfh::ObjcId data, sfh::Selector) {
+    return data == original_data_object() ? enemy_json.data() : copied_data.data();
+}
+unsigned data_length(sfh::ObjcId data, sfh::Selector) {
+    return static_cast<unsigned>(data == original_data_object() ? enemy_json.size() : copied_data.size());
+}
 constexpr uintptr_t note_base = 850;
 constexpr const char* notes[]{"isCombatOnlyChunk", "isDiceScratchChunk", "@[round1]Strike", "@[round1]出击",
     "@[round2]Parry", "@[round2]格挡", "@[round3]Unpaired", "@[round1]Strike@[round2]Parry",
@@ -249,6 +261,12 @@ sfh::ObjcId make_story_name(sfh::ObjcId, sfh::Selector, const char* name) {
     if (text == "Fourth<br><br>Sequence" || text == "Fifth + tail" || text == "第五段 + tail")
         return pointer_at<sfh::ObjcId>(832);
     if (text == "Cross" || text == "渡河") return pointer_at<sfh::ObjcId>(text == "Cross" ? 513 : 512);
+    if (!scene::enemy_json.empty() && !text.ends_with(".json") && !text.ends_with(".inkcontent")) {
+        auto& strings = scene::saved_strings;
+        const auto index = std::find(strings.begin(), strings.end(), text) - strings.begin();
+        if (static_cast<std::size_t>(index) == strings.size()) strings.emplace_back(text);
+        return pointer_at<sfh::ObjcId>(scene::saved_base + index);
+    }
     original_item_name = name;
     return name_object();
 }
@@ -300,7 +318,7 @@ constexpr const char* selectors[]{"processNewChunkWithStitch:silently:", "create
     "storyOptionsView", "storyContentView", "optionViewAtIndex:", "titleView", "sizeToFit", "layoutSubviews", "lastChunkView",
     "descriptiveName", "alternativeDescription", "objectForKey:", "allKeys", "attributedText", "text", "setText:",
     "initWithFrame:forChunk:textColor:useOutOfMetaphorOptions:", "extraData", "boolValue", "removeAllContent",
-    "appendString:asNewContentObject:", "replaceObjectAtIndex:withObject:", "evaluateBuildingBlock:"};
+    "appendString:asNewContentObject:", "replaceObjectAtIndex:withObject:", "evaluateBuildingBlock:", "bytes", "length"};
 constexpr uintptr_t class_base = 300, selector_base = 400;
 const Id story = pointer_at<Id>(500), state = pointer_at<Id>(501), logic = pointer_at<Id>(502),
          snapshot = pointer_at<Id>(503), copy = pointer_at<Id>(504), chunk = pointer_at<Id>(505),
@@ -360,6 +378,7 @@ bool on_scene(Id object) {
     const auto value = key(object);
     return (value >= 500 && value < 590) || (value >= 600 && value <= 607) || (value >= 680 && value <= 844) ||
            (value >= note_base && value < note_base + std::size(notes)) ||
+           (value >= saved_base && value < saved_base + saved_strings.size()) ||
            value == zh_dictionary_value || value == en_dictionary_value;
 }
 void release(Id object, Sel selector) {
@@ -388,6 +407,7 @@ sfh::ObjcBool is_kind(Id self, Sel, sfh::ObjcClass cls) {
     if (type == class_base + 10) return self == custom;
     if (type == class_base + 12) return self == simple_button || self == simple_shadow_button;
     return cls == string_class() && (self == en || self == zh || (id >= 770 && id < 789) || self == trailing_text ||
+                                     (id >= saved_base && id < saved_base + saved_strings.size()) ||
                                      (id >= note_base && id < note_base + std::size(notes)));
 }
 Id display(Id self, Sel, Id array, Id) {
@@ -540,6 +560,11 @@ Id map_name(Id, Sel) { return map_en; }
 Id map_alternative(Id, Sel) { return ancient_zh; }
 Id member(Id self, Sel, Id name) {
     const auto slot = key(name);
+    if (slot >= saved_base && slot < saved_base + saved_strings.size()) {
+        const auto& field = saved_strings[slot - saved_base];
+        if (field == "combat" || field == "enemyData") return self;
+        if (field == "ref") return make_story_name(nullptr, nullptr, "beggar_tutorial");
+    }
     if (slot == note_base || slot == note_base + 1) {
         for (const auto& entry : chunks) {
             if (entry.object != self) continue;
@@ -716,7 +741,7 @@ void setup(bool full_history = false, bool all_turns = false) {
         as_imp(&transition), as_imp(&choose), as_imp(&append_string), as_imp(&is_kind), as_imp(&option_at), as_imp(&button_at),
         as_imp(&map_name), as_imp(&map_alternative), as_imp(&member), as_imp(&init_simple), as_imp(&allocate_simple),
         as_imp(&original_dealloc), as_imp(&set_alert), as_imp(&clear_chunk), as_imp(&write_chunk),
-        as_imp(&bool_value), as_imp(&replace_item), as_imp(&evaluate_block)};
+        as_imp(&bool_value), as_imp(&replace_item), as_imp(&evaluate_block), as_imp(&data_bytes), as_imp(&data_length)};
     static_assert(std::size(methods) == method_count - scene_start);
     const char* encodings[]{"@16@0:4@8i12", "v16@0:4@8f12", "@16@0:4@8@12", "v12@0:4@8", "v12@0:4@8",
         "v12@0:4@8", "v12@0:4@8", "v8@0:4", "v8@0:4", "v8@0:4", "v8@0:4", "@8@0:4"};
@@ -745,6 +770,8 @@ const char* utf8_string(sfh::ObjcId object, sfh::Selector) {
     constexpr const char* zh_lines[]{"第一段", "第二段", "第三段", "第四段", "第五段", "序列", "", "继续"};
     constexpr const char* paths[]{"north", "east", "south", "west", "up"};
     const auto key = scene::key(object);
+    if (key >= scene::saved_base && key < scene::saved_base + scene::saved_strings.size())
+        return scene::saved_strings[key - scene::saved_base].c_str();
     if (key >= 690 && key < 690 + scene::chunk_count) return scene::chunks[key - 690].start_entry ? "start" : "story";
     if (key >= scene::note_base && key < scene::note_base + std::size(scene::notes))
         return scene::notes[key - scene::note_base];
@@ -855,6 +882,8 @@ sfh::ObjcClass fake_object_get_class(sfh::ObjcId object) {
 
 sfh::ObjcMethod fake_get_instance_method(sfh::ObjcClass cls, sfh::Selector selector) {
     if (scene::active) {
+        if (cls == data_class() && selector == fake_selector("bytes")) return method_at(scene_bytes);
+        if (cls == data_class() && selector == fake_selector("length")) return method_at(scene_length);
         const auto type = reinterpret_cast<uintptr_t>(cls) - scene::class_base;
         const auto key = reinterpret_cast<uintptr_t>(selector) - scene::selector_base;
         if (type < 4 && selector == dealloc_selector()) return method_at(scene_dealloc + type);
@@ -1819,9 +1848,11 @@ void run_localized_scene(void (*exercise)(sfh::LocaleState&)) {
     scene::setup(true, true);
     TempPakDirectory fixture;
     const auto pack = fixture.localization / "locale.sfhpak";
-    const std::string_view dice_titles = "exact\tCross\t渡河\n"
+    const std::string_view dice_titles = "exact\tCross\t渡河\nexact\tPerfect punch-up!\t漂亮的对拳！\n"
         "exact\t@[round1]Strike\t@[round1]出击\nexact\t@[round2]Parry\t@[round2]格挡\n";
+    const std::string_view scene_json = localized_enemy_json.empty() ? "{}" : std::string_view{localized_enemy_json};
     write_pak(pack, {
+        {"s1_stub/FightScenes/beggar_tutorial.json", scene_json, static_cast<std::uint32_t>(scene_json.size())},
         {"s1_stub/Sorcery1.inkcontent", "zh ink", 6},
         {"s1_stub/Sorcery1.json", "zh JSON", 7},
         {"s1_stub/map.json", "zh map", 6},
@@ -1981,6 +2012,81 @@ SFH_TEST(pak_route_restored_combat_switches_only_paired_notes_and_resumes_story_
             SFH_REQUIRE(parent_sizes == pass && custom_calls == 0 && actions == 0);
         }
     });
+}
+
+SFH_TEST(pak_route_saved_combat_recovers_rounds_without_runtime_pairs) {
+    using namespace scene;
+    enemy_json = R"({"name":"Beggar",
+        "endText":{"victorious":"The Beggar falls."},
+        "situationContent":{
+            "opening":{"plays":{"playerLines":{"defend":[["You defend.<br>"]]},"monsterLines":{"defend":[[[{"tag":["The monster"]}," ",{"condition":"Draw","then":"blocks.","otherwise":"wins."}]]]}}},
+            "monstersPlan":{"plays":{"monsterLines":{"strong":[[[{"sequence":["<t>Attack!</t>","<t>Defend!</t>"]}]]]}}}
+        }})";
+    localized_enemy_json = R"({"name":"乞丐",
+        "endText":{"victorious":"乞丐倒下了。"},
+        "situationContent":{
+            "opening":{"plays":{"playerLines":{"defend":[["你防守。<br>"]]},"monsterLines":{"defend":[[[{"tag":["The monster"]},{"condition":"Draw","then":"格挡。","otherwise":"赢了。"}]]]}}},
+            "monstersPlan":{"plays":{"monsterLines":{"strong":[[[{"sequence":["<t>进攻！</t>","<t>防守！</t>"]}]]]}}}
+        }})";
+    if (GetEnvironmentVariableW(L"SFH_SAVED_REPORT_SAMPLE", nullptr, 0)) {
+        std::getline(std::cin, enemy_json, '\0');
+        std::getline(std::cin, localized_enemy_json, '\0');
+    }
+    run_localized_scene([](sfh::LocaleState& locale) {
+        std::array<std::string, 3> saved{"  你防守。<Br>  乞丐格挡。", "<T>防守！</t>",
+            "乞丐倒下了。<Br><i>损失了否点体力。漂亮的对拳！</i>"};
+        const bool sample = GetEnvironmentVariableW(L"SFH_SAVED_REPORT_SAMPLE", nullptr, 0) != 0;
+        if (sample) {
+            for (auto& line : saved) std::getline(std::cin, line, '\0');
+        }
+        history_size = 1;
+        auto& battle = chunks[0];
+        battle.combat = true;
+        battle.content.clear();
+        battle.views.clear();
+        for (int i = 0; i < 3; ++i) {
+            body[i] = make_story_name(nullptr, nullptr, saved[i].c_str());
+            battle.content.push_back(body[i]);
+            battle.views.push_back(numbered(display_base, i));
+        }
+        const auto source = battle.content;
+        name_utf8 = "FightScenes/beggar_tutorial.json";
+        std::bit_cast<decltype(&init_saved)>(method_imps[scene_saved_chunk])(battle.object, nullptr, nullptr, initial_context, story);
+        std::bit_cast<decltype(&display)>(method_imps[scene_content])(story_view, nullptr, battle.source, nullptr);
+        locale.toggle();
+        locale.poll_refresh_on_main_thread();
+        for (int i = 0; i < 3; ++i) {
+            const std::string_view result{utf8_string(body[i], nullptr)};
+            if (sample) std::cout << result << '\n';
+            SFH_REQUIRE(body[i] == battle.content[i] && body[i] != source[i]);
+            SFH_REQUIRE(result.find("乞丐") == result.npos);
+        }
+        if (sample) {
+            SFH_REQUIRE(std::string_view{utf8_string(body[0], nullptr)}.find("The round is a stalemate.") != std::string_view::npos);
+            SFH_REQUIRE(std::string_view{utf8_string(body[1], nullptr)}.find("Prepare to defend!") != std::string_view::npos);
+            SFH_REQUIRE(std::string_view{utf8_string(body[2], nullptr)}.find("collapses into the dirt.") != std::string_view::npos);
+        } else {
+            SFH_REQUIRE(std::string_view{utf8_string(body[0], nullptr)} == "You defend.<br> The Beggar blocks.");
+            SFH_REQUIRE(std::string_view{utf8_string(body[1], nullptr)} == "<t>Defend!</t>");
+        }
+        SFH_REQUIRE(std::string_view{utf8_string(body[2], nullptr)}.ends_with("<br><i>No stamina lost. Perfect punch-up!</i>"));
+        locale.toggle();
+        locale.poll_refresh_on_main_thread();
+        SFH_REQUIRE(evaluations == 0 && replacements == 6 && chunk_setters == 6);
+        SFH_REQUIRE(body[0] == source[0] && body[1] == source[1]);
+        SFH_REQUIRE(std::string_view{utf8_string(body[2], nullptr)}.ends_with("<i>未损失体力。漂亮的对拳！</i>"));
+        SFH_REQUIRE(std::equal(battle.content.begin(), battle.content.end(), body.begin()));
+        const auto corrected = battle.content;
+        for (int pass = 0; pass < 2; ++pass) {
+            locale.toggle();
+            locale.poll_refresh_on_main_thread();
+            SFH_REQUIRE(std::equal(battle.content.begin(), battle.content.end(), body.begin()));
+        }
+        SFH_REQUIRE(battle.content == corrected && replacements == 12 && chunk_setters == 12);
+    });
+    saved_strings.clear();
+    enemy_json.clear();
+    localized_enemy_json.clear();
 }
 
 SFH_TEST(pak_route_remembered_rounds_sync_combat_before_and_after_binding_the_full_array) {

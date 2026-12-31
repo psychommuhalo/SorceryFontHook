@@ -3,6 +3,7 @@
 #include "sfh/hook_slot.h"
 #include "sfh/locale.h"
 #include "sfh/native_archive_io.h"
+#include "sfh/native_json.h"
 #include "sfh/objc_objects.h"
 #include "sfh/ui_text_hook.h"
 
@@ -492,6 +493,7 @@ struct PakRouteObserver::State {
     void prune_content(ObjcId view);
     void prune_entries();
     bool is_non_replayable_chunk(ObjcId chunk, bool* combat = nullptr) const;
+    void recover_combat_pairs(ObjcId chunk, LocaleMode mode);
     void localize_chunk_array(ObjcId chunk, LocaleMode mode) const;
 
     Imp implementation(ObjcId receiver, Selector sel, std::string_view encoding = {}) const {
@@ -1722,6 +1724,254 @@ bool PakRouteObserver::State::is_non_replayable_chunk(ObjcId chunk, bool* combat
     return combat_only || non_replayable_chunks.contains(chunk) || enabled("isDiceScratchChunk");
 }
 
+namespace {
+using FightNode = native_json::JsonValue;
+
+// Saved rounds contain the rendered strings. Match the same branches of the
+// two scene trees without running game logic or advancing the combat RNG.
+std::string report_key(std::string_view value) {
+    std::string result;
+    while (!value.empty()) {
+        // A stop at the end of a play disappears before a joining comma.
+        if (value.starts_with("。")) { value.remove_prefix(3); continue; }
+        const auto c = value.front();
+        value.remove_prefix(1);
+        if (c == ' ' || c == '\t' || c == '\r' || c == '.') continue;
+        result += c >= 'A' && c <= 'Z' ? static_cast<char>(c + ('a' - 'A')) : c;
+    }
+    return result;
+}
+
+struct SavedReport {
+    struct Part { std::string key, output; };
+    using Parts = std::vector<Part>;
+    const std::string input;
+    const bool to_english;
+    const std::string enemy_en, enemy_zh;
+    Parts pieces;
+
+    Part literal(std::string_view en, std::string_view zh) const {
+        return {report_key(to_english ? zh : en), std::string{to_english ? en : zh}};
+    }
+
+    Parts expand(const FightNode& en, const FightNode& zh) const {
+        if (en.kind != zh.kind) return {};
+        if (en.kind == FightNode::Kind::string) return {literal(en.string_value, zh.string_value)};
+        if (en.kind == FightNode::Kind::array) {
+            Parts result(1);
+            std::size_t i = 0;
+            for (const auto& left : en.array_value) {
+                // The locale compiler removes standalone English space nodes.
+                const bool space = left.kind == FightNode::Kind::string && left.string_value == " ";
+                if (space && (i == zh.array_value.size() || zh.array_value[i].string_value != " ")) {
+                    if (to_english) {
+                        for (auto& part : result) part.output += ' ';
+                    }
+                    continue;
+                }
+                if (i == zh.array_value.size()) return {};
+                const auto tails = expand(left, zh.array_value[i++]);
+                Parts joined;
+                for (const auto& head : result) {
+                    for (const auto& tail : tails) {
+                        auto key = head.key + tail.key;
+                        if (input.find(key) == input.npos) continue;
+                        if (joined.size() >= 256) return {};
+                        joined.push_back({std::move(key), head.output + tail.output});
+                    }
+                }
+                if (joined.empty()) return {};
+                result = std::move(joined);
+            }
+            if (i != zh.array_value.size()) return {};
+            return result;
+        }
+        if (const auto tag = en.member("tag"); tag && !tag->array_value.empty()) {
+            const auto& name = tag->array_value.front().string_value;
+            // Plays are matched separately from the surrounding format string.
+            if (name == "PLAYER TEXT" || name == "MONSTER TEXT") return Parts(1);
+            if (name == "the monster" || name == "The monster") {
+                const auto article = name.starts_with('T') ? "The " : "the ";
+                return {literal(article + enemy_en, enemy_zh), literal("he", "他"),
+                        literal("she", "她"), literal("it", "它"), literal("they", "他们")};
+            }
+            return {};
+        }
+        Parts result;
+        const auto add = [&](const FightNode& left, const FightNode& right) {
+            for (auto& part : expand(left, right)) result.push_back(std::move(part));
+        };
+        for (const auto key : {"sequence", "cycle", "random", "then", "otherwise"}) {
+            const auto left = en.member(key), right = zh.member(key);
+            if (!left || !right) continue;
+            if (key == std::string_view{"then"} || key == std::string_view{"otherwise"}) {
+                add(*left, *right);
+            } else if (left->array_value.size() == right->array_value.size()) {
+                for (std::size_t i = 0; i < left->array_value.size(); ++i)
+                    add(left->array_value[i], right->array_value[i]);
+            }
+        }
+        return result;
+    }
+
+    void collect(const FightNode& en, const FightNode& zh, unsigned levels = 0) {
+        if (en.kind == FightNode::Kind::object && !en.member("tag") && !en.member("condition") &&
+            !en.member("sequence") && !en.member("cycle") && !en.member("random")) {
+            for (const auto& [key, value] : en.object_value) {
+                if (const auto other = zh.member(key)) collect(value, *other, levels);
+            }
+        } else if (levels && en.kind == FightNode::Kind::array) {
+            if (en.array_value.size() != zh.array_value.size()) return;
+            for (std::size_t i = 0; i < en.array_value.size(); ++i)
+                collect(en.array_value[i], zh.array_value[i], levels - 1);
+        } else {
+            for (auto& part : expand(en, zh)) {
+                if (part.key.size() > 1 && !part.output.empty() && input.find(part.key) != input.npos)
+                    pieces.push_back(std::move(part));
+            }
+        }
+    }
+
+    std::string render(const FightNode& en, const FightNode& zh) {
+        for (const auto section : {"weakeningText", "failingText", "endText", "situationContent"}) {
+            const auto left = en.member(section), right = zh.member(section);
+            if (!left || !right) continue;
+            if (std::string_view{section} != "situationContent") {
+                collect(*left, *right);
+                continue;
+            }
+            for (const auto& [name, situation] : left->object_value) {
+                const auto other = right->member(name);
+                if (!other) continue;
+                for (const auto key : {"plays", "formatStrings"}) {
+                    const auto a = situation.member(key), b = other->member(key);
+                    if (a && b) collect(*a, *b, std::string_view{key} == "plays" ? 2 : 3);
+                }
+            }
+        }
+        // Two incompatible translations of the same prefix make the round ambiguous.
+        std::unordered_map<std::size_t, std::optional<std::string>> matched{{0, std::string{}}};
+        const auto extend = [&](std::size_t end, std::optional<std::string> text) {
+            const auto [it, inserted] = matched.try_emplace(end, std::move(text));
+            if (!inserted && it->second != text) it->second.reset();
+        };
+        for (std::size_t i = 0; i < input.size(); ++i) {
+            if (!matched.contains(i)) continue;
+            const auto& prefix = matched.at(i);
+            if (input[i] == '\n') {
+                extend(i + 1, prefix ? std::optional{*prefix + '\n'} : std::nullopt);
+                continue;
+            }
+            for (const auto& part : pieces) {
+                if (input.compare(i, part.key.size(), part.key) != 0) continue;
+                if (!prefix) {
+                    extend(i + part.key.size(), std::nullopt);
+                    continue;
+                }
+                auto next = *prefix;
+                while (!next.empty() && next.back() == ' ') next.pop_back();
+                const auto first = part.output.find_first_not_of(' ');
+                if (first == std::string::npos) continue;
+                const auto tail = std::string_view{part.output}.substr(first);
+                if (tail.starts_with(',') || tail.starts_with("，")) {
+                    if (next.ends_with('.')) next.pop_back();
+                    if (next.ends_with("。")) next.resize(next.size() - 3);
+                } else if (to_english && !next.empty() && !next.ends_with('\n') && !tail.starts_with('<')) {
+                    next += ' ';
+                }
+                next += tail;
+                extend(i + part.key.size(), std::move(next));
+            }
+        }
+        return matched[input.size()].value_or("");
+    }
+};
+}
+
+void PakRouteObserver::State::recover_combat_pairs(ObjcId chunk, LocaleMode mode) {
+    if (!search_item || !search_class) return;
+    const auto member = [&](ObjcId dictionary, const char* key) {
+        return send(dictionary, "objectForKey:", objects.string_with_utf8(key));
+    };
+    const auto battle = member(send(chunk, "extraData"), "combat");
+    const auto ref = text(member(member(battle, "enemyData"), "ref"));
+    if (ref.empty() || ref.find_first_of("/\\") != ref.npos) return;
+    const auto array = send(chunk, "evaluatedContentObjects");
+    const bool to_english = mode == LocaleMode::en;
+    std::optional<FightNode> en, zh;
+    for (std::uint32_t i = 0, n = count(array); i < n; ++i) {
+        const auto value = at(array, i);
+        if (!is_kind(value, string_class) || localized_ui_title(value, mode) != value) continue;
+        auto input = text(value);
+        if (input.empty() || input.size() > 16384) continue;
+        const auto other = to_english ? LocaleMode::zh : LocaleMode::en;
+        if (localized_ui_title(value, other) != value) continue;
+        if (!en) {
+            const auto path = "FightScenes/" + ref + ".json";
+            const auto item = search_item(search_class, item_selector, objects.string_with_utf8(path.c_str()));
+            if (!item) return;
+            const auto read = [&](LocaleMode language) -> std::optional<FightNode> {
+                LocaleState::ScopedThreadMode scope{language};
+                const auto data = send(item, "data");
+                const auto bytes = send<const char*>(data, "bytes");
+                const auto length = send<std::uint32_t>(data, "length");
+                if (!bytes || !length || length > 4 * 1024 * 1024) return {};
+                std::wstring error;
+                return native_json::parse_json({bytes, length}, error);
+            };
+            en = read(LocaleMode::en);
+            zh = read(LocaleMode::zh);
+            if (!en || !zh || !en->member("name") || !zh->member("name")) return;
+        }
+        const auto& name = en->member("name")->string_value;
+        auto translated_name = zh->member("name")->string_value;
+        if (ref == "beggar_tutorial" && translated_name == "Beggar") translated_name = "乞丐";
+        SavedReport report{report_key(input), to_english, name, translated_name, {}};
+        // classifyWin: appends a UI format after the scene text, including legacy saves.
+        const auto suffix = report.input.rfind("<br><i>");
+        if (suffix != std::string::npos && report.input.ends_with("</i>")) {
+            const auto tag = input.rfind("<i>");
+            if (tag == input.npos || tag < 4) continue;
+            auto message = input.substr(tag + 3, input.size() - tag - 7);
+            const auto divider = to_english ? std::string_view{"。"} : std::string_view{". "};
+            const auto end = message.find(divider);
+            if (end == message.npos) continue;
+            auto loss = message.substr(0, end);
+            const auto rating = message.substr(end + divider.size());
+            const auto translated = text(localized_ui_title(objects.string_with_utf8(rating.c_str()), mode));
+            if (translated.empty() || translated == rating) continue;
+            const auto zero = loss == "损失了否点体力" || loss == "未损失体力" || loss == "No stamina lost";
+            if (!zero) {
+                const auto first = loss.find_first_of("0123456789");
+                if (first == loss.npos) continue;
+                const auto number = loss.substr(first, loss.find_first_not_of("0123456789", first) - first);
+                if (loss != (to_english ? "损失了" + number + "点体力" : number + " stamina lost")) continue;
+                loss = to_english ? number + " stamina lost" : "损失了" + number + "点体力";
+            } else {
+                loss = to_english ? "No stamina lost" : "未损失体力";
+            }
+            report.pieces.push_back({report.input.substr(suffix),
+                "<br><i>" + loss + (to_english ? ". " : "。") + translated + "</i>"});
+        }
+        const auto output = report.render(*en, *zh);
+        if (output.empty() || report_key(output) == report.input) continue;
+        const auto contains_han = [](std::string_view text) {
+            return std::any_of(text.begin(), text.end(), [](unsigned char c) { return c >= 0xe4 && c <= 0xe9; });
+        };
+        if (contains_han(input) != to_english || contains_han(output) == to_english) continue;
+        if (to_english) {
+            remember_ui_pair(output, input);
+            constexpr std::string_view legacy = "损失了否点体力。";
+            if (const auto at_loss = input.rfind(legacy); at_loss != input.npos) {
+                input.replace(at_loss, legacy.size(), "未损失体力。");
+                remember_ui_pair(output, input);
+            }
+        } else {
+            remember_ui_pair(input, output);
+        }
+    }
+}
+
 void PakRouteObserver::State::localize_chunk_array(ObjcId chunk, LocaleMode mode) const {
     const auto array = send(chunk, "evaluatedContentObjects");
     const auto selector = api.sel_registerName("replaceObjectAtIndex:withObject:");
@@ -1743,9 +1993,14 @@ ObjcId PakRouteObserver::State::localized_markup(const ContentSlot& slot, Locale
     bool matched = false;
     const auto translate = [&](ObjcId part) {
         const auto target = localized_ui_title(part, mode);
-        // Switching back to the original language returns the original object even on a match.
-        if (target && (target != part || localized_ui_title(part, other) != part)) matched = true;
-        return target ? target : part;
+        if (target && target != part) {
+            matched = true;
+            return target;
+        }
+        const auto counterpart = localized_ui_title(part, other);
+        if (!counterpart || counterpart == part) return part;
+        matched = true;
+        return localized_ui_title(counterpart, mode);
     };
     const auto first = translate(initial);
     if (slot.appended.empty()) return matched ? first : nullptr;
@@ -1961,11 +2216,20 @@ void PakRouteObserver::State::refresh_views(LocaleMode mode) {
         const auto live_options_view = hold(current_options_view);
 
         std::vector<ObjcId> history;
+        std::vector<bool> skip_replay;
         std::unordered_map<ObjcId, std::size_t> by_array;
         std::unordered_map<ObjcId, std::size_t> by_chunk;
         for (int i = 0, n = send<int>(state, "numberOfChunks"); i < n; ++i) {
             const auto chunk = send(state, "chunkAtIndex:", i);
             const auto array = send(chunk, "evaluatedContentObjects");
+            // Live turns can use temporary one-element arrays. Resolve their pairs
+            // before refreshing any view, including those without a history binding.
+            bool combat{};
+            skip_replay.push_back(is_non_replayable_chunk(chunk, &combat));
+            if (combat) {
+                recover_combat_pairs(chunk, mode);
+                localize_chunk_array(chunk, mode);
+            }
             if (array) by_array.emplace(array, history.size());
             by_chunk.emplace(chunk, history.size());
             history.push_back(chunk);
@@ -2005,10 +2269,8 @@ void PakRouteObserver::State::refresh_views(LocaleMode mode) {
         for (std::size_t i = 0; i < history.size(); ++i) {
             const auto chunk = history[i];
             if (!chunk) { previous_shadow.reset(); continue; }
-            bool combat{};
-            if (is_non_replayable_chunk(chunk, &combat)) {
+            if (skip_replay[i]) {
                 previous_shadow.reset();
-                if (combat) localize_chunk_array(chunk, mode);
                 for (const auto& ref : displayed[i]) {
                     if (refresh_content(views[ref.view].get(), *ref.display, nullptr, mode)) changed[ref.view] = true;
                 }
