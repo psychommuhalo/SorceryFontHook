@@ -1077,12 +1077,33 @@ ObjcId translated_attributed(UiTextHookState::State& state, ObjcId attr, LocaleM
     return nullptr;
 }
 
+bool is_zero_stamina_loss_format(const UiTextHookState::State& state, ObjcId english_format,
+                                 FormatLayout layout, ObjcId first_arg) noexcept {
+    if (layout.slots != 2 || layout.object_mask != 0x3u || !english_format || !first_arg) return false;
+    const auto* fmt = state.objects.utf8_string(english_format);
+    if (!fmt || std::string_view{fmt} != "<br><i>%@ stamina lost. %@</i>") return false;
+    const auto* arg0 = state.objects.utf8_string(first_arg);
+    if (!arg0) return false;
+    const std::string_view value{arg0};
+    return value == "No" || value == "否";
+}
+
 ObjcId render_format(FormatFn initializer, ObjcId placeholder, Selector command, ObjcId text, ObjcId locale,
                      std::va_list arguments, UiTextHookState::State* state, FormatLayout layout,
-                     LocaleMode mode) noexcept {
+                     LocaleMode mode, ObjcId english_format = nullptr) noexcept {
     std::array<std::uint32_t, 16> arg_copy{};
     if (state && layout.object_mask && arguments) {
         translate_format_arguments(*state, layout, mode, arguments, arg_copy);
+        if (mode == LocaleMode::zh &&
+            is_zero_stamina_loss_format(*state, english_format, layout,
+                                         reinterpret_cast<ObjcId>(static_cast<std::uintptr_t>(arg_copy[0])))) {
+            const auto zh_zero = state->objects.string_with_utf8("<br><i>%@未损失体力。%@</i>");
+            const auto empty = state->objects.string_with_utf8("");
+            if (zh_zero && empty) {
+                text = zh_zero;
+                arg_copy[0] = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(empty));
+            }
+        }
         return initializer(placeholder, command, text, locale, reinterpret_cast<std::va_list>(arg_copy.data()));
     }
     std::va_list copy;
@@ -1093,7 +1114,8 @@ ObjcId render_format(FormatFn initializer, ObjcId placeholder, Selector command,
 }
 
 ObjcId format_new_string(const AppendFormatter& formatter, ObjcId text, std::va_list arguments,
-                         UiTextHookState::State* state, FormatLayout layout, LocaleMode mode) noexcept {
+                         UiTextHookState::State* state, FormatLayout layout, LocaleMode mode,
+                         ObjcId english_format = nullptr) noexcept {
     if (!text || !formatter.ns_string_class || !formatter.init_format_sel) return nullptr;
     const auto placeholder = formatter.objects.alloc(formatter.ns_string_class);
     if (!placeholder) return nullptr;
@@ -1103,7 +1125,7 @@ ObjcId format_new_string(const AppendFormatter& formatter, ObjcId text, std::va_
         return nullptr;
     }
     return render_format(typed_imp<FormatFn>(init_imp), placeholder, formatter.init_format_sel,
-                         text, format_locale, arguments, state, layout, mode);
+                         text, format_locale, arguments, state, layout, mode, english_format);
 }
 
 LocaleMode other_mode(LocaleMode mode) noexcept {
@@ -1131,9 +1153,9 @@ ObjcId format_hook(ObjcId self, Selector command, ObjcId text, ObjcId locale,
     const auto other = other_mode(mode);
     const ReentrancyGuard scope{translating};
     const auto alternate = format_new_string(*state->formatter, translation.pair.for_mode(other), arguments,
-                                             state.get(), translation.layout, other);
+                                             state.get(), translation.layout, other, translation.pair.english);
     const auto result = render_format(original, self, command, translation.pair.for_mode(mode), locale,
-                                      arguments, state.get(), translation.layout, mode);
+                                      arguments, state.get(), translation.layout, mode, translation.pair.english);
     if (mode == LocaleMode::en) remember_objects(*state, result, alternate);
     else remember_objects(*state, alternate, result);
     state->objects.release(alternate);
@@ -1157,10 +1179,10 @@ AppendText format_append_text(const AppendFormatter& formatter, UiTextHookState:
         result.prefix = resolve_bilingual_pair(*state, receiver);
         const auto other = other_mode(result.mode);
         result.alternate = format_new_string(formatter, translation.pair.for_mode(other), arguments,
-                                             state, translation.layout, other);
+                                             state, translation.layout, other, translation.pair.english);
     }
     result.selected = format_new_string(formatter, translation.pair.for_mode(result.mode), arguments,
-                                         state, translation.layout, result.mode);
+                                         state, translation.layout, result.mode, translation.pair.english);
     return result;
 }
 

@@ -1796,3 +1796,41 @@ SFH_TEST(ui_text_omits_dice_verb_in_chinese) {
     SFH_REQUIRE(object_string(verb(dice, selector, 1)) == "is");
     SFH_REQUIRE(object_string(verb(dice, selector, 2)) == "are");
 }
+
+SFH_TEST(ui_text_renders_zero_stamina_loss_without_translating_no_as_boolean_and_keeps_bilingual_pair) {
+    constexpr auto tsv =
+        "exact\tNo\t否\n"
+        "exact\tPerfect punch-up!\t漂亮的对拳！\n"
+        "exact\tBrilliant boxing!\t精湛的拳法！\n"
+        "format\t<br><i>%@ stamina lost. %@</i>\t<br><i>损失了%@点体力。%@</i>\n";
+    for (const auto start : {sfh::LocaleMode::zh, sfh::LocaleMode::en}) {
+        UiTextHookFixture fixture(false, tsv, true);
+        render_bilingual_formats = true;
+        fixture.locale.set_mode(start);
+        fixture.gate.enable();
+
+        const auto zero = invoke_format(2, nullptr, "<br><i>%@ stamina lost. %@</i>",
+                                        as_object("No"), as_object("Perfect punch-up!"));
+        constexpr auto zero_en = "<br><i>No stamina lost. Perfect punch-up!</i>";
+        constexpr auto zero_zh = "<br><i>未损失体力。漂亮的对拳！</i>";
+        SFH_REQUIRE(object_string(zero) == (start == sfh::LocaleMode::zh ? zero_zh : zero_en));
+        SFH_REQUIRE(object_string(sfh::localized_ui_title(as_object(zero_en), sfh::LocaleMode::zh)) == zero_zh);
+        SFH_REQUIRE(object_string(sfh::localized_ui_title(as_object(zero_zh), sfh::LocaleMode::en)) == zero_en);
+
+        const auto lost = invoke_format(2, nullptr, "<br><i>%@ stamina lost. %@</i>",
+                                        as_object("3"), as_object("Brilliant boxing!"));
+        constexpr auto lost_en = "<br><i>3 stamina lost. Brilliant boxing!</i>";
+        constexpr auto lost_zh = "<br><i>损失了3点体力。精湛的拳法！</i>";
+        SFH_REQUIRE(object_string(lost) == (start == sfh::LocaleMode::zh ? lost_zh : lost_en));
+        SFH_REQUIRE(object_string(sfh::localized_ui_title(as_object(lost_en), sfh::LocaleMode::zh)) == lost_zh);
+        SFH_REQUIRE(object_string(sfh::localized_ui_title(as_object(lost_zh), sfh::LocaleMode::en)) == lost_en);
+
+        // Standalone "No" must still translate to "否" for Yes/No prompts.
+        auto& button = live_views[2];
+        fixture.locale.set_mode(sfh::LocaleMode::zh);
+        using ButtonFn = void (*)(sfh::ObjcId, sfh::Selector, sfh::ObjcId, std::int32_t);
+        std::bit_cast<ButtonFn>(methods[4].implementation)(
+            live_object(button), fake_selector("setTitle:forState:"), as_object("No"), 0);
+        SFH_REQUIRE(button.titles[0] == "否");
+    }
+}
