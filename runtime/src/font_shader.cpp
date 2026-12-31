@@ -34,20 +34,20 @@ precision highp float;
 uniform vec4 color;
 uniform sampler2D tex;
 varying SFH_HIGHP vec2 _texCoord;
-float directwriteAlpha(float coverage, vec3 fgColor) {
+vec3 mactypeAlpha(vec3 c, vec3 fgColor) {
     float luma = dot(fgColor, vec3(0.299, 0.587, 0.114));
     float darkText = 1.0 - smoothstep(0.30, 0.70, luma);
-    // Fit the grayscale Direct2D response at gamma 1.8 and enhanced contrast 0.55.
-    float contrast = mix(-0.002, 1.0, darkText);
-    float alpha = coverage * (1.0 + contrast) / (1.0 + contrast * coverage);
-    return floor(alpha * 255.0 + 0.5) / 255.0;
+    // Unit endpoints and slope 1.08 at mid-coverage. Limit ink gain on interpolated edges.
+    vec3 s = c + 0.16 * c * (1.0 - c) * (2.0 * c - 1.0);
+    vec3 ink = 1.0 - pow(max(1.0 - s, vec3(0.0)), vec3(1.45));
+    return mix(s, ink, 0.65 * darkText);
 }
-float mtsdfCoverage(vec2 uv, float screenRange, float contour, float trueDistanceWeight,
+float mtsdfCoverage(vec2 uv, float screenRange, float trueDistanceWeight,
                     float opticalWeight) {
     vec4 s = texture2D(tex, uv);
     float median = max(min(s.r, s.g), min(max(s.r, s.g), s.b));
     float distanceValue = mix(median, s.a, trueDistanceWeight);
-    float coverage = clamp((distanceValue - contour) * screenRange + 0.5, 0.0, 1.0);
+    float coverage = clamp((distanceValue - 0.5) * screenRange + 0.5, 0.0, 1.0);
     coverage += opticalWeight * coverage * (1.0 - coverage);
     // Keep saturated exterior texels transparent at the minimum screen range.
     return coverage * smoothstep(0.0, 0.125, s.a);
@@ -60,36 +60,40 @@ void main() {
     float footprint = max(pxSize.x, pxSize.y);
     // Empty glyphs at x=2 expand four texels to the left into the pixel atlas gutter.
     const float pixelPlaneEnd = 2.0 - 4.0 / 2048.0;
+    // Pixel runs encode the texture and blend mode above the normal opacity range.
+    bool grayRGBA = color.a >= 4.0;
+    bool lcd = !grayRGBA && color.a >= 2.0;
+    float opacity = color.a - (grayRGBA ? 4.0 : (lcd ? 2.0 : 0.0));
     float alpha = 0.0;
+    vec3 mask = vec3(0.0);
     if (_texCoord.x < 1.0) {
         alpha = TEXTURE_2D_BIAS(tex, _texCoord, -0.25).r;
+        mask = vec3(alpha);
     } else if (_texCoord.x < pixelPlaneEnd) {
-        // The aligned plane uses the base texture directly at a one-texel footprint.
-        alpha = directwriteAlpha(texture2D(tex, fract(_texCoord)).r, color.rgb);
+        vec4 texel = texture2D(tex, fract(_texCoord));
+        vec3 coverage = lcd ? texel.rgb : vec3(grayRGBA ? texel.a : texel.r);
+        mask = mactypeAlpha(coverage, color.rgb);
     } else if (_texCoord.x >= 4.0) {
         vec2 uv = fract(_texCoord);
         float screenRange = max(8.0 / max(footprint, 0.0001), 1.0);
-        float contour = _texCoord.y < 1.0 ? 0.5 : 0.460;
         float trueDistanceWeight = smoothstep(4.0, 8.0, footprint);
         float opticalWeight = 0.06 * smoothstep(1.15, 2.5, footprint);
         if (footprint > 1.15) {
             vec2 offsetA = 0.125 * dx + 0.375 * dy;
             vec2 offsetB = 0.375 * dx - 0.125 * dy;
             alpha = 0.25 * (
-                mtsdfCoverage(uv + offsetA, screenRange, contour, trueDistanceWeight, opticalWeight) +
-                mtsdfCoverage(uv - offsetA, screenRange, contour, trueDistanceWeight, opticalWeight) +
-                mtsdfCoverage(uv + offsetB, screenRange, contour, trueDistanceWeight, opticalWeight) +
-                mtsdfCoverage(uv - offsetB, screenRange, contour, trueDistanceWeight, opticalWeight));
+                mtsdfCoverage(uv + offsetA, screenRange, trueDistanceWeight, opticalWeight) +
+                mtsdfCoverage(uv - offsetA, screenRange, trueDistanceWeight, opticalWeight) +
+                mtsdfCoverage(uv + offsetB, screenRange, trueDistanceWeight, opticalWeight) +
+                mtsdfCoverage(uv - offsetB, screenRange, trueDistanceWeight, opticalWeight));
         } else {
-            alpha = mtsdfCoverage(uv, screenRange, contour, trueDistanceWeight, opticalWeight);
+            alpha = mtsdfCoverage(uv, screenRange, trueDistanceWeight, opticalWeight);
         }
-        alpha = directwriteAlpha(alpha, color.rgb);
+        mask = mactypeAlpha(vec3(alpha), color.rgb);
     }
-    vec4 c = vec4(color.rgb, color.a * alpha);
-    // Match Direct2D's 8-bit premultiplied ink before straight-alpha blending.
-    if (_texCoord.x >= 1.0 && c.a > 0.0 && color.a == 1.0) {
-        c.rgb = floor(c.rgb * (255.0 * c.a) + 0.5) / (255.0 * c.a);
-    }
+    // A blank on an LCD run must contribute zero to every source channel.
+    vec4 c = lcd ? opacity * vec4(mask, max(mask.r, max(mask.g, mask.b)))
+                 : vec4(color.rgb, opacity * mask.r);
     OUTPUT(c);
 }
 )glsl";

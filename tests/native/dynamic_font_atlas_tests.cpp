@@ -1,6 +1,7 @@
 #include "sfh/dynamic_font_atlas.h"
 #include "sfh/atlas_image.h"
 #include "sfh/msdf_generator.h"
+#include "../../runtime/src/outline_bold.h"
 #include "test_framework.h"
 
 #include <algorithm>
@@ -11,6 +12,8 @@
 #include <cstring>
 #include <cwchar>
 #include <filesystem>
+#include <fstream>
+#include <numeric>
 #include <string>
 #include <type_traits>
 #include <utility>
@@ -20,6 +23,10 @@
 #include <Windows.h>
 #include <GL/gl.h>
 #include <dwrite_3.h>
+#include <ft2build.h>
+#include FT_FREETYPE_H
+#include FT_LCD_FILTER_H
+#include FT_MODULE_H
 #include <wrl/client.h>
 #include "native_test_paths.h"
 
@@ -164,6 +171,7 @@ void require_engine_axis(int origin, int ink_extent, int layout_extent, float uv
 void require_tile(const Pixels& page, const sfh::Glyph& glyph, float uv,
                   const sfh::MsdfBitmap& reference) {
     SFH_REQUIRE(page.size() == page_bytes && glyph.texture_x / page_size == 4);
+    SFH_REQUIRE(glyph.texture_y < page_size);
     const int x = glyph.texture_x % page_size;
     const int y = glyph.texture_y % page_size;
     const int width = reference.width + 2 * border;
@@ -283,97 +291,141 @@ void require_pixel_atlas(const sfh::DynamicFontAtlas& atlas, const Pixels& pixel
     SFH_REQUIRE(has_ink);
 }
 
-ComPtr<IDWriteFactory2> grayscale_factory() {
-    ComPtr<IDWriteFactory2> factory;
-    SFH_REQUIRE(SUCCEEDED(DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED, __uuidof(IDWriteFactory2),
-        reinterpret_cast<IUnknown**>(factory.GetAddressOf()))));
-    return factory;
-}
-
 struct GrayGlyph {
-    RECT bounds{};
+    int left{}, top{}, width{}, height{};
     Pixels alpha;
+    unsigned ink{};
 
-    int width() const { return bounds.right - bounds.left; }
-    int height() const { return bounds.bottom - bounds.top; }
+    int at(int x, int y) const {
+        if (x < 0 || y < 0 || x >= width || y >= height) return 0;
+        return alpha[size_t(y) * width + x];
+    }
 };
 
-GrayGlyph native_gray(IDWriteFactory2& factory, IDWriteFontFace& face, std::uint32_t cp,
-                      float em, float x = 0.0f, bool integer_pair = false) {
-    const auto index = glyph_index(face, cp);
-    const UINT16 indices[]{index, index};
-    const float advances[]{1.f, 0.f};
-    const DWRITE_GLYPH_RUN run{&face, em, integer_pair ? 2u : 1u, indices,
-        integer_pair ? advances : nullptr, nullptr, FALSE, 0};
-    ComPtr<IDWriteGlyphRunAnalysis> analysis;
-    SFH_REQUIRE(SUCCEEDED(factory.CreateGlyphRunAnalysis(&run, nullptr,
-        DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC, DWRITE_MEASURING_MODE_NATURAL,
-        DWRITE_GRID_FIT_MODE_ENABLED, DWRITE_TEXT_ANTIALIAS_MODE_GRAYSCALE, x, 0, &analysis)));
-    GrayGlyph mask;
-    SFH_REQUIRE(SUCCEEDED(analysis->GetAlphaTextureBounds(DWRITE_TEXTURE_ALIASED_1x1, &mask.bounds)));
-    SFH_REQUIRE(mask.width() > 0 && mask.height() > 0);
-    mask.alpha.resize(size_t(mask.width()) * mask.height());
-    SFH_REQUIRE(SUCCEEDED(analysis->CreateAlphaTexture(DWRITE_TEXTURE_ALIASED_1x1,
-        &mask.bounds, mask.alpha.data(), static_cast<UINT32>(mask.alpha.size()))));
-    return mask;
-}
-
-GrayGlyph max_coverage(std::span<const GrayGlyph> masks) {
-    GrayGlyph result{masks.front().bounds, {}};
-    for (const auto& mask : masks) {
-        result.bounds.left = std::min(result.bounds.left, mask.bounds.left);
-        result.bounds.top = std::min(result.bounds.top, mask.bounds.top);
-        result.bounds.right = std::max(result.bounds.right, mask.bounds.right);
-        result.bounds.bottom = std::max(result.bounds.bottom, mask.bounds.bottom);
-    }
-    result.alpha.resize(size_t(result.width()) * result.height());
-    for (const auto& mask : masks) {
-        const int dx = mask.bounds.left - result.bounds.left;
-        const int dy = mask.bounds.top - result.bounds.top;
-        for (int row = 0; row < mask.height(); ++row) {
-            for (int col = 0; col < mask.width(); ++col) {
-                auto& alpha = result.alpha[size_t(row + dy) * result.width() + col + dx];
-                alpha = std::max(alpha, mask.alpha[size_t(row) * mask.width() + col]);
-            }
+GrayGlyph gray_glyph(const sfh::DynamicFontAtlas& atlas, const Pixels& page, const sfh::Glyph& glyph) {
+    require_pixel_atlas(atlas, page, glyph);
+    const float uv = atlas.header().uv_scale;
+    const auto snapped = [](float value) {
+        SFH_REQUIRE(std::abs(value - std::round(value)) < 0.05f);
+        return static_cast<int>(std::round(value));
+    };
+    GrayGlyph result;
+    result.left = snapped(glyph.offset_x * uv);
+    result.top = snapped(glyph.offset_y * uv);
+    const float width = (glyph.box_right - glyph.offset_x) * uv;
+    const float height = (glyph.box_bottom - glyph.offset_y) * uv;
+    result.width = snapped(width);
+    result.height = snapped(height);
+    SFH_REQUIRE(result.width == std::ceil(width) && result.height == std::ceil(height));
+    result.alpha.reserve(size_t(result.width) * result.height);
+    for (int y = 0; y < result.height; ++y) {
+        const auto offset = size_t(glyph.texture_y + y) * page_size + glyph.texture_x % page_size;
+        for (int x = 0; x < result.width; ++x) {
+            const auto alpha = page[offset + x];
+            result.alpha.push_back(alpha);
+            result.ink += alpha;
         }
     }
     return result;
 }
 
-unsigned require_gray_glyph(const Pixels& page, const sfh::Glyph& glyph, const GrayGlyph& expected, float uv) {
-    const auto& bounds = expected.bounds;
-    SFH_REQUIRE(std::abs(glyph.offset_x * uv - static_cast<float>(bounds.left)) < 0.05f);
-    SFH_REQUIRE(std::abs(glyph.offset_y * uv - static_cast<float>(bounds.top)) < 0.05f);
-    SFH_REQUIRE(std::abs(glyph.box_right * uv - static_cast<float>(bounds.right)) < 0.05f);
-    SFH_REQUIRE(std::abs(glyph.box_bottom * uv - static_cast<float>(bounds.bottom)) < 0.05f);
-    SFH_REQUIRE(page.size() == pixel_page_bytes && glyph.texture_x / page_size == 1);
-    const int x = glyph.texture_x % page_size;
-    const int y = glyph.texture_y;
-    const int width = expected.width();
-    const int height = expected.height();
-    const float layout_width = (glyph.box_right - glyph.offset_x) * uv;
-    const float layout_height = (glyph.box_bottom - glyph.offset_y) * uv;
-    SFH_REQUIRE(std::abs(layout_width - static_cast<float>(width)) < 0.05f);
-    SFH_REQUIRE(std::abs(layout_height - static_cast<float>(height)) < 0.05f);
-    const int sampled_width = static_cast<int>(std::ceil(layout_width));
-    const int sampled_height = static_cast<int>(std::ceil(layout_height));
-    SFH_REQUIRE(sampled_width >= width && sampled_height >= height);
-    SFH_REQUIRE(x >= border && y >= border);
-    SFH_REQUIRE(x + sampled_width + border <= page_size && y + sampled_height + border <= page_size);
-    unsigned ink{};
-    for (int row = -border; row < sampled_height + border; ++row) {
-        for (int col = -border; col < sampled_width + border; ++col) {
-            const auto alpha = page[size_t(y + row) * page_size + x + col];
-            if (row >= 0 && row < height && col >= 0 && col < width) {
-                SFH_REQUIRE(alpha == expected.alpha[size_t(row) * width + col]);
-                ink += alpha;
-            } else {
-                SFH_REQUIRE(alpha == 0);
+// FreeType 2.13.3 (FreeType License). Use an independent face for the unmodified
+// glyphs and for controls with stem darkening or vertical hinting disabled.
+struct ReferenceFace {
+    Pixels bytes;
+    FT_Library library{};
+    FT_Face face{};
+
+    explicit ReferenceFace(const std::filesystem::path& path) {
+        std::ifstream file(path, std::ios::binary);
+        bytes.resize(static_cast<size_t>(std::filesystem::file_size(path)));
+        SFH_REQUIRE(file.read(reinterpret_cast<char*>(bytes.data()), static_cast<std::streamsize>(bytes.size())));
+        SFH_REQUIRE(!FT_Init_FreeType(&library));
+        SFH_REQUIRE(!FT_New_Memory_Face(library, bytes.data(), static_cast<FT_Long>(bytes.size()), 0, &face));
+        constexpr FT_Int darkening[]{500, 400, 1000, 255, 1667, 255, 2333, 0};
+        SFH_REQUIRE(!FT_Property_Set(library, "autofitter", "darkening-parameters", darkening));
+        SFH_REQUIRE(!FT_Library_SetLcdFilter(library, FT_LCD_FILTER_DEFAULT));
+    }
+
+    ~ReferenceFace() {
+        FT_Done_Face(face);
+        FT_Done_FreeType(library);
+    }
+    ReferenceFace(const ReferenceFace&) = delete;
+    ReferenceFace& operator=(const ReferenceFace&) = delete;
+
+    GrayGlyph raster(std::uint32_t cp, float em, bool darken, bool hint = true) const {
+        const FT_Bool disabled = !darken;
+        SFH_REQUIRE(!FT_Property_Set(library, "autofitter", "no-stem-darkening", &disabled));
+        SFH_REQUIRE(!FT_Set_Char_Size(face, 0, std::lround(em * 64.f), 72, 72));
+        const auto index = FT_Get_Char_Index(face, cp);
+        SFH_REQUIRE(index);
+        const auto flags = FT_LOAD_NO_BITMAP | (hint ? FT_LOAD_TARGET_LIGHT : FT_LOAD_NO_HINTING);
+        SFH_REQUIRE(!FT_Load_Glyph(face, index, flags));
+        const auto slot = face->glyph;
+        SFH_REQUIRE(!FT_Render_Glyph(slot, FT_RENDER_MODE_LCD));
+        const auto& bitmap = slot->bitmap;
+        SFH_REQUIRE(bitmap.pixel_mode == FT_PIXEL_MODE_LCD && bitmap.width % 3 == 0);
+        GrayGlyph mask{slot->bitmap_left, -slot->bitmap_top, static_cast<int>(bitmap.width / 3),
+                       static_cast<int>(bitmap.rows), {}};
+        for (int y = 0; y < mask.height; ++y) {
+            const auto* row = bitmap.buffer + y * bitmap.pitch;
+            for (int x = 0; x < mask.width; ++x) {
+                const auto* rgb = row + 3 * x;
+                const auto gray = static_cast<std::uint8_t>((rgb[0] + rgb[1] + rgb[2] + 1) / 3);
+                mask.alpha.push_back(gray);
+                mask.ink += gray;
             }
         }
+        return mask;
     }
-    SFH_REQUIRE(ink > 0);
-    return ink;
+};
+
+void require_same_mask(const GrayGlyph& actual, const GrayGlyph& expected) {
+    SFH_REQUIRE(actual.left == expected.left && actual.top == expected.top);
+    SFH_REQUIRE(actual.width == expected.width && actual.height == expected.height);
+    SFH_REQUIRE(actual.alpha == expected.alpha);
+}
+
+// Sample the middle of the horizontal strokes, away from serifs and vertical stems.
+std::vector<int> stroke_peaks(const GrayGlyph& mask) {
+    std::vector<int> peaks;
+    int peak{};
+    for (int y = 0; y <= mask.height; ++y) {
+        const int x = mask.width / 2;
+        const int value = (mask.at(x - 1, y) + mask.at(x, y) + mask.at(x + 1, y)) / 3;
+        if (value > 12) peak = std::max(peak, value);
+        else if (peak) {
+            peaks.push_back(peak);
+            peak = 0;
+        }
+    }
+    return peaks;
+}
+
+void require_local_expansion(const GrayGlyph& plain, const GrayGlyph& bold) {
+    SFH_REQUIRE(bold.ink > plain.ink);
+    // Match the two masks in baseline space, allowing for the optical shift.
+    const int dx = bold.left - plain.left;
+    const int dy = bold.top - plain.top;
+    for (int y = 0; y < bold.height; ++y) {
+        for (int x = 0; x < bold.width; ++x) {
+            if (bold.at(x, y) < 96) continue;
+            bool near_ink{};
+            for (int row = y + dy - 1; row <= y + dy + 1; ++row) {
+                for (int col = x + dx - 2; col <= x + dx + 1; ++col)
+                    near_ink |= plain.at(col, row) != 0;
+            }
+            SFH_REQUIRE(near_ink);
+        }
+    }
+    // A solid stroke must not acquire a hole where its expanded contours overlap.
+    for (int y = 0; y < plain.height; ++y) {
+        for (int x = 0; x < plain.width; ++x) {
+            if (plain.at(x, y) >= 224)
+                SFH_REQUIRE(std::max(bold.at(x - dx, y - dy), bold.at(x - dx + 1, y - dy)) >= 96);
+        }
+    }
 }
 
 int physical_advance(IDWriteFontFace& face, std::uint32_t cp, float em) {
@@ -477,6 +529,8 @@ SFH_TEST(dynamic_font_atlas_msdf_nine_release_profiles_keep_western_layout_and_f
         ComPtr<IDWriteFontFace3> styled;
         SFH_REQUIRE(SUCCEEDED(face.As(&styled)));
         const bool faux_italic = options.italic && styled->GetStyle() == DWRITE_FONT_STYLE_NORMAL;
+        const bool faux_bold = options.bold && styled->GetWeight() < DWRITE_FONT_WEIGHT_DEMI_BOLD;
+        const float ratio = faux_bold ? sfh::measure_stem_ratio(*face.Get()) : 0.f;
         DWRITE_FONT_METRICS metrics{};
         face->GetMetrics(&metrics);
         for (const float scale : {0.75f, 1.0f, 1.25f}) {
@@ -508,7 +562,7 @@ SFH_TEST(dynamic_font_atlas_msdf_nine_release_profiles_keep_western_layout_and_f
                 SFH_REQUIRE(glyphs[i].page == *page_index && glyphs[i].glyph.codepoint == samples[i]);
                 const auto index = glyph_index(*face.Get(), samples[i]);
                 const auto reference = sfh::generate_msdf(*face.Get(), index, raster_em,
-                    faux_italic, border, pixel_range);
+                    faux_italic, border, pixel_range, false, ratio, faux_bold ? 1.85f : 0.f);
                 SFH_REQUIRE(reference);
                 require_tile(*page, glyphs[i].glyph, after.uv_scale, *reference);
                 DWRITE_GLYPH_METRICS design{};
@@ -688,7 +742,7 @@ SFH_TEST(dynamic_font_atlas_failed_runs_preserve_outputs_and_pending_pixels) {
     SFH_REQUIRE(!atlas->copy_page_coverage(static_cast<std::uint16_t>(pages)));
 }
 
-SFH_TEST(dynamic_font_atlas_directwrite_pixel_sizes_preserve_float_uv_and_blank_planes) {
+SFH_TEST(dynamic_font_atlas_freetype_pixel_sizes_preserve_float_uv_and_blank_planes) {
     const WesternFixture fixture(pixel_layout_em, pixel_fixture_uv);
     const auto options = atlas_options();
     const auto base = sfh::DynamicFontAtlas::create(options, fixture.western());
@@ -697,7 +751,8 @@ SFH_TEST(dynamic_font_atlas_directwrite_pixel_sizes_preserve_float_uv_and_blank_
     SFH_REQUIRE(base->create_pixel_atlas(*fixture.source.font, .5f / pixel_layout_em));
     SFH_REQUIRE(!base->create_pixel_atlas(*fixture.source.font, (max_pixel_em + 1) / pixel_layout_em));
     const auto reference_face = open_face(options.primary.file);
-    const auto reference_factory = grayscale_factory();
+    const ReferenceFace reference(options.primary.file);
+    SFH_REQUIRE(options.subpixel == sfh::FontSubpixel::off);
     for (const float em : {16.0f, 22.0f, 29.0f, 36.0f, 48.0f, 64.0f, 96.0f, 128.0f, 20.375f}) {
         const float uv = em / pixel_layout_em;
         const auto atlas = base->create_pixel_atlas(*fixture.source.font, uv);
@@ -709,10 +764,11 @@ SFH_TEST(dynamic_font_atlas_directwrite_pixel_sizes_preserve_float_uv_and_blank_
         const auto pixels = atlas->copy_page_coverage(0);
         SFH_REQUIRE(pixels);
         require_pixel_atlas(*atlas, *pixels, glyphs[0].glyph);
-        const auto reference = native_gray(*reference_factory.Get(), *reference_face.Get(), text[1], em);
-        SFH_REQUIRE(std::any_of(reference.alpha.begin(), reference.alpha.end(),
+        SFH_REQUIRE(atlas->subpixel() == sfh::FontSubpixel::off);
+        const auto mask = gray_glyph(*atlas, *pixels, glyphs[1].glyph);
+        require_same_mask(mask, reference.raster(text[1], em, em < 32.f));
+        SFH_REQUIRE(std::any_of(mask.alpha.begin(), mask.alpha.end(),
             [](auto alpha) { return alpha > 0 && alpha < 255; }));
-        require_gray_glyph(*pixels, glyphs[1].glyph, reference, uv);
         require_physical_advance(glyphs[1].glyph, uv, physical_advance(*reference_face.Get(), text[1], em));
         SFH_REQUIRE(glyphs[2].glyph.x_advance == WesternFixture::space.x_advance);
         SFH_REQUIRE(glyphs[3].glyph.x_advance == WesternFixture::nbsp.x_advance);
@@ -731,7 +787,7 @@ SFH_TEST(dynamic_font_atlas_coarse_layout_preserves_pixel_geometry_and_western_s
     auto options = atlas_options();
     options.calibration->pixel_size = 48.f;
     const auto face = open_face(options.primary.file);
-    const auto factory = grayscale_factory();
+    const ReferenceFace reference(options.primary.file);
     for (const auto units : {48, 1000, 2048}) {
         const WesternFixture fixture(static_cast<uint16_t>(units), 48.f / units);
         const auto base = sfh::DynamicFontAtlas::create(options, fixture.western());
@@ -749,49 +805,163 @@ SFH_TEST(dynamic_font_atlas_coarse_layout_preserves_pixel_geometry_and_western_s
             SFH_REQUIRE(glyph);
             const auto page = atlas->copy_page_coverage(glyph->page);
             SFH_REQUIRE(page);
-            require_gray_glyph(*page, glyph->glyph, native_gray(*factory.Get(), *face.Get(), 0x85cf, em), uv);
+            require_same_mask(gray_glyph(*atlas, *page, glyph->glyph), reference.raster(0x85cf, em, em < 32.f));
             require_physical_advance(glyph->glyph, uv, physical_advance(*face.Get(), 0x85cf, em));
         }
     }
 }
 
-SFH_TEST(dynamic_font_atlas_directwrite_pixel_batch_matches_native_coverage) {
+SFH_TEST(dynamic_font_atlas_freetype_parallel_cold_batch_matches_serial_coverage) {
     const WesternFixture fixture(pixel_layout_em, pixel_fixture_uv);
     auto options = profile_options(release_profiles.front());
     options.calibration = sfh::DynamicFontCalibration{raster_em, 0.0f};
     const auto base = sfh::DynamicFontAtlas::create(options, fixture.western());
     SFH_REQUIRE(base);
     const auto face = open_face(options.primary.file);
-    const auto factory = grayscale_factory();
-    for (const float em : {29.0f, 48.0f}) {
+    const ReferenceFace reference(options.primary.file);
+    for (const float em : {29.f, 48.f}) {
         const float uv = em / pixel_layout_em;
-        const auto atlas = base->create_pixel_atlas(*fixture.source.font, uv);
-        SFH_REQUIRE(atlas);
         std::array<std::uint32_t, 80> text{};
         size_t count{};
-        for (std::uint32_t cp = em == 29.0f ? 0x5500 : 0x6500; count < text.size() && cp <= 0x9fff; ++cp) {
+        for (std::uint32_t cp = em == 29.f ? 0x5500 : 0x6500; count < text.size() && cp <= 0x9fff; ++cp) {
             UINT16 index{};
             SFH_REQUIRE(SUCCEEDED(face->GetGlyphIndices(&cp, 1, &index)));
             if (index) text[count++] = cp;
         }
         SFH_REQUIRE(count == text.size());
+        std::array<double, 7> times{};
         std::array<sfh::DynamicAtlasGlyph, text.size()> glyphs{};
-        SFH_REQUIRE(atlas->pending_uploads(0) == 1 && atlas->pending_pixel_bytes(0) == 0);
-        const auto start = std::chrono::steady_clock::now();
-        const auto resolved = atlas->resolve_run(text, glyphs);
-        const auto elapsed = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start);
-        SFH_REQUIRE(resolved == 0);
-        SFH_REQUIRE(atlas->pending_uploads(*resolved) == text.size() + 1);
-        std::printf("R1 DirectWrite parallel cold batch em=%.0f n=%zu elapsed=%.3f ms\n",
-            em, text.size(), elapsed.count());
-        const auto page = atlas->copy_page_coverage(*resolved);
+        for (size_t sample = 0; sample < times.size(); ++sample) {
+            const auto atlas = base->create_pixel_atlas(*fixture.source.font, uv);
+            SFH_REQUIRE(atlas && atlas->pending_uploads(0) == 1 && atlas->pending_pixel_bytes(0) == 0);
+            const auto start = std::chrono::steady_clock::now();
+            const auto resolved = atlas->resolve_run(text, glyphs);
+            const auto elapsed = std::chrono::steady_clock::now() - start;
+            times[sample] = std::chrono::duration<double, std::milli>(elapsed).count();
+            SFH_REQUIRE(resolved == 0 && atlas->pending_uploads(0) == text.size() + 1);
+            if (sample + 1 != times.size()) continue;
+            const auto page = atlas->copy_page_coverage(0);
+            SFH_REQUIRE(page);
+            for (size_t i = 0; i < text.size(); ++i) {
+                const auto& glyph = glyphs[i].glyph;
+                SFH_REQUIRE(glyph.codepoint == text[i] && glyphs[i].page == 0);
+                const auto mask = gray_glyph(*atlas, *page, glyph);
+                require_same_mask(mask, reference.raster(text[i], em, em < 32.f));
+                require_physical_advance(glyph, uv, physical_advance(*face.Get(), text[i], em));
+            }
+        }
+        const double first = times.front();
+        std::sort(times.begin(), times.end());
+        std::printf("S2 FreeType parallel cold batch em=%.0f n=%zu samples=%zu first=%.3f ms "
+                    "p50=%.3f ms max=%.3f ms target=8.000 ms\n",
+                    em, text.size(), times.size(), first, times[times.size() / 2], times.back());
+    }
+}
+
+SFH_TEST(dynamic_font_atlas_freetype_light_hints_and_darkens_small_horizontal_strokes) {
+    const WesternFixture fixture(pixel_layout_em, pixel_fixture_uv);
+    auto options = profile_options(release_profiles.front());
+    options.calibration = sfh::DynamicFontCalibration{raster_em, 0.f};
+    const ReferenceFace reference(options.primary.file);
+    constexpr std::array<std::uint32_t, 2> text{U'三', U'目'};
+    constexpr std::array sizes{16.f, 18.f, 20.f, 22.f, 32.f};
+    constexpr auto darkened_sizes = std::count_if(sizes.begin(), sizes.end(), [](float em) { return em < 32.f; });
+    std::array<double, 2> spread{}, unhinted_spread{};
+    const auto report = [](const char* label, const std::vector<int>& peaks) {
+        const auto [low, high] = std::minmax_element(peaks.begin(), peaks.end());
+        const double mean = std::accumulate(peaks.begin(), peaks.end(), 0.) / static_cast<double>(peaks.size());
+        const double relative = 100. * (*high - *low) / mean;
+        std::printf(" %s peaks=[", label);
+        for (size_t i = 0; i < peaks.size(); ++i) std::printf("%s%d", i ? "," : "", peaks[i]);
+        std::printf("] mean=%.2f range/mean=%.2f%%", mean, relative);
+        return relative;
+    };
+    for (const float em : sizes) {
+        const auto atlas = sfh::DynamicFontAtlas::create(options, fixture.western(), em / pixel_layout_em);
+        std::array<sfh::DynamicAtlasGlyph, text.size()> glyphs{};
+        SFH_REQUIRE(atlas && atlas->resolve_run(text, glyphs) == 0);
+        const auto page = atlas->copy_page_coverage(0);
         SFH_REQUIRE(page);
-        for (size_t i = 0; i < glyphs.size(); ++i) {
-            const auto& glyph = glyphs[i].glyph;
-            SFH_REQUIRE(glyph.codepoint == text[i] && glyphs[i].page == *resolved);
-            const auto reference = native_gray(*factory.Get(), *face.Get(), text[i], em);
-            require_gray_glyph(*page, glyph, reference, uv);
-            require_physical_advance(glyph, uv, physical_advance(*face.Get(), text[i], em));
+        for (size_t i = 0; i < text.size(); ++i) {
+            const auto mask = gray_glyph(*atlas, *page, glyphs[i].glyph);
+            require_same_mask(mask, reference.raster(text[i], em, em < 32.f));
+            const auto peaks = stroke_peaks(mask);
+            const auto raw = stroke_peaks(reference.raster(text[i], em, false, false));
+            SFH_REQUIRE(peaks.size() == 3 + i && raw.size() == peaks.size());
+            std::printf("S2 U+%04X em=%.0f", text[i], em);
+            const auto before = report("raw", raw);
+            const auto after = report(em < 32.f ? "light+darkening" : "light", peaks);
+            std::printf("\n");
+            if (em >= 32.f) continue;
+            const auto light = reference.raster(text[i], em, false);
+            SFH_REQUIRE(mask.ink > light.ink);
+            SFH_REQUIRE(*std::min_element(peaks.begin(), peaks.end()) >= 64);
+            SFH_REQUIRE(after < 22.0);
+            spread[i] += after;
+            unhinted_spread[i] += before;
+        }
+    }
+    for (size_t i = 0; i < text.size(); ++i) {
+        std::printf("S2 U+%04X mean relative spread 16-22 px, raw=%.2f%% light+darkening=%.2f%%\n",
+                    text[i], unhinted_spread[i] / darkened_sizes, spread[i] / darkened_sizes);
+    }
+    for (size_t i = 0; i < text.size(); ++i) SFH_REQUIRE(spread[i] < unhinted_spread[i]);
+}
+
+SFH_TEST(dynamic_font_atlas_subpixel_masks_keep_western_gray_and_match_lcd_order) {
+    const WesternFixture fixture(static_cast<std::uint16_t>(raster_em));
+    auto options = atlas_options();
+    const ReferenceFace reference(options.primary.file);
+    constexpr float em = 24.f;
+    constexpr std::array<std::uint32_t, 3> text{'A', U'三', U'藏'};
+    std::array<sfh::DynamicAtlasGlyph, text.size()> glyphs{};
+    const auto gray = sfh::DynamicFontAtlas::create(options, fixture.western(), em / raster_em);
+    SFH_REQUIRE(gray && gray->subpixel() == sfh::FontSubpixel::off && gray->resolve_run(text, glyphs) == 0);
+    const auto mask = gray->copy_page_coverage(0);
+    SFH_REQUIRE(mask && mask->size() == pixel_page_bytes);
+    for (const auto mode : {sfh::FontSubpixel::rgb, sfh::FontSubpixel::bgr}) {
+        options.subpixel = mode;
+        const auto base = sfh::DynamicFontAtlas::create(options, fixture.western());
+        SFH_REQUIRE(base && base->subpixel() == sfh::FontSubpixel::off);
+        const auto lcd = base->create_pixel_atlas(*fixture.source.font, em / raster_em);
+        std::array<sfh::DynamicAtlasGlyph, text.size()> colored{};
+        SFH_REQUIRE(lcd && lcd->subpixel() == mode && lcd->resolve_run(text, colored) == 0);
+        SFH_REQUIRE(lcd->western_template_bytes() == 4 * gray->western_template_bytes());
+        SFH_REQUIRE(lcd->pending_pixel_bytes(0) == 4 * gray->pending_pixel_bytes(0));
+        const auto page = lcd->copy_page_coverage(0);
+        SFH_REQUIRE(page && page->size() == page_bytes);
+        for (size_t i = 0; i < text.size(); ++i) {
+            const auto& glyph = colored[i].glyph;
+            require_layout(glyph, glyphs[i].glyph);
+            SFH_REQUIRE(glyph.texture_x / page_size == 1 && glyph.texture_y < page_size);
+            const auto& original = glyphs[i].glyph;
+            require_pixel_atlas(*gray, *mask, original);
+            const auto width = static_cast<int>(std::ceil((glyph.box_right - glyph.offset_x) * lcd->header().uv_scale));
+            const auto height = static_cast<int>(std::ceil((glyph.box_bottom - glyph.offset_y) * lcd->header().uv_scale));
+            if (i) {
+                const auto expected = reference.raster(text[i], em, true);
+                SFH_REQUIRE(width == expected.width && height == expected.height);
+            }
+            bool colored_edge{};
+            for (int y = -border; y < height + border; ++y) {
+                for (int x = -border; x < width + border; ++x) {
+                    const auto offset = size_t(glyph.texture_y + y) * page_size + glyph.texture_x % page_size + x;
+                    const auto* rgba = page->data() + 4 * offset;
+                    const auto alpha = (*mask)[size_t(original.texture_y + y) * page_size + original.texture_x % page_size + x];
+                    SFH_REQUIRE(rgba[3] == alpha && (rgba[0] + rgba[1] + rgba[2] + 1) / 3 == alpha);
+                    if (i == 0 || y < 0 || x < 0 || y >= height || x >= width) {
+                        SFH_REQUIRE(rgba[0] == alpha && rgba[1] == alpha && rgba[2] == alpha);
+                        continue;
+                    }
+                    const auto& bitmap = reference.face->glyph->bitmap;
+                    const auto* rgb = bitmap.buffer + y * bitmap.pitch + 3 * x;
+                    SFH_REQUIRE(rgba[0] == rgb[mode == sfh::FontSubpixel::rgb ? 0 : 2]);
+                    SFH_REQUIRE(rgba[1] == rgb[1]);
+                    SFH_REQUIRE(rgba[2] == rgb[mode == sfh::FontSubpixel::rgb ? 2 : 0]);
+                    colored_edge |= rgba[0] != rgba[2];
+                }
+            }
+            SFH_REQUIRE(colored_edge == (i != 0));
         }
     }
 }
@@ -873,92 +1043,79 @@ SFH_TEST(dynamic_font_atlas_128px_baskerville_keeps_real_western_tiles) {
         max_pixel_em, western_tiles, tile_bytes, western_bytes, page->size());
 }
 
-SFH_TEST(dynamic_font_atlas_baskerville_bold_combines_horizontal_native_gray_masks) {
+SFH_TEST(dynamic_font_atlas_measures_song_and_sans_stem_ratios) {
+    for (const auto index : {0, 5}) {
+        const auto& profile = release_profiles[index];
+        const auto face = open_face(profile_options(profile).primary.file);
+        const float ratio = sfh::measure_stem_ratio(*face.Get());
+        std::array<double, 31> timings{};
+        for (auto& time : timings) {
+            const auto start = std::chrono::steady_clock::now();
+            const float repeated = sfh::measure_stem_ratio(*face.Get());
+            const auto elapsed = std::chrono::steady_clock::now() - start;
+            time = std::chrono::duration<double, std::milli>(elapsed).count();
+            SFH_REQUIRE(repeated == ratio);
+        }
+        std::sort(timings.begin(), timings.end());
+        std::printf("S2 %s stem dy/dx=%.3f p50=%.4f ms target=0.150 ms\n",
+                    profile.name, ratio, timings[timings.size() / 2]);
+        SFH_REQUIRE(ratio >= .28f && ratio <= .85f);
+        SFH_REQUIRE(std::abs(ratio - (index == 0 ? .34f : .78f)) < .12f);
+    }
+}
+
+SFH_TEST(dynamic_font_atlas_baskerville_bold_limits_dense_outlines_and_keeps_integer_advances) {
     const WesternFixture fixture(pixel_layout_em, pixel_fixture_uv);
     auto options = profile_options(release_profiles[1]);
     options.calibration = sfh::DynamicFontCalibration{raster_em, 0.0f};
     const auto face = open_face(options.primary.file);
     ComPtr<IDWriteFontFace3> styled;
     SFH_REQUIRE(SUCCEEDED(face.As(&styled)) && styled->GetWeight() < DWRITE_FONT_WEIGHT_DEMI_BOLD);
-    const auto factory = grayscale_factory();
-    constexpr std::array<std::uint32_t, 6> text{0x85cf, 0x91cc, 0x4ed6, 0x4e00, 0x00b7, 0x2026};
-    constexpr std::pair<float, float> weights[]{
-        {12.f, 12.f / 14}, {14.f, 1.f}, {16.f, 1.f}, {18.f, 1.f}, {20.f, 1.f},
-        {22.f, 1.f}, {24.f, 1.f}, {29.f, 1.f},
-        {36.f, 1.f}, {48.f, 1.f}, {56.f, 1.44f}, {64.f, 1.85f}, {96.f, 1.85f},
-    };
-    for (const auto& [em, bold_x] : weights) {
+    constexpr std::array<std::uint32_t, 9> text{U'一', U'永', U'藏', U'囊', U'鬱', U'里', U'他', U'·', U'…'};
+    for (const float em : {12.f, 14.f, 16.f, 18.f, 20.f, 22.f, 24.f, 29.f, 36.f, 48.f, 56.f, 64.f, 96.f}) {
         const float uv = em / pixel_layout_em;
         options.bold = false;
         const auto regular = sfh::DynamicFontAtlas::create(options, fixture.western(), uv);
         options.bold = true;
         const auto bold = sfh::DynamicFontAtlas::create(options, fixture.western(), uv);
-        SFH_REQUIRE(regular && bold && regular->uses_pixel_coverage() && bold->uses_pixel_coverage());
+        SFH_REQUIRE(regular && bold);
         std::array<sfh::DynamicAtlasGlyph, text.size()> regular_glyphs{}, bold_glyphs{};
         SFH_REQUIRE(regular->resolve_run(text, regular_glyphs) == 0);
         SFH_REQUIRE(bold->resolve_run(text, bold_glyphs) == 0);
         const auto regular_page = regular->copy_page_coverage(0);
         const auto bold_page = bold->copy_page_coverage(0);
         SFH_REQUIRE(regular_page && bold_page);
+        std::array<double, text.size()> gain{};
         for (size_t i = 0; i < text.size(); ++i) {
             const auto cp = text[i];
             SFH_REQUIRE(regular_glyphs[i].glyph.codepoint == cp && bold_glyphs[i].glyph.codepoint == cp);
-            std::array<GrayGlyph, 3> samples{
-                native_gray(*factory.Get(), *face.Get(), cp, em),
-                native_gray(*factory.Get(), *face.Get(), cp, em, bold_x),
-                {},
-            };
-            size_t sample_count = 2;
-            if (bold_x > 1.05f) {
-                samples[2] = native_gray(*factory.Get(), *face.Get(), cp, em, 0.5f * bold_x);
-                ++sample_count;
-            }
-            const auto expected = em >= 14.f && em < 20.f
-                ? native_gray(*factory.Get(), *face.Get(), cp, em, 0.f, true)
-                : max_coverage(std::span(samples).first(sample_count));
-            const auto plain_ink = require_gray_glyph(*regular_page, regular_glyphs[i].glyph, samples[0], uv);
-            const auto bold_ink = require_gray_glyph(*bold_page, bold_glyphs[i].glyph, expected, uv);
-            const auto advance = physical_advance(*face.Get(), cp, em);
+            const auto plain = gray_glyph(*regular, *regular_page, regular_glyphs[i].glyph);
+            const auto heavier = gray_glyph(*bold, *bold_page, bold_glyphs[i].glyph);
+            const int advance = physical_advance(*face.Get(), cp, em);
             require_physical_advance(regular_glyphs[i].glyph, uv, advance);
-            require_physical_advance(bold_glyphs[i].glyph, uv, advance + static_cast<int>(std::round(bold_x)));
-            SFH_REQUIRE(bold_glyphs[i].glyph.x_advance > regular_glyphs[i].glyph.x_advance);
-            if (i < 3) SFH_REQUIRE(bold_ink > plain_ink); // 藏、里、他
-            if (cp == 0x4e00) {
-                // A sloped stroke can cross a scanline within the horizontal sampling span.
-                const int col = samples[0].bounds.left + samples[0].width() / 2;
-                const int x = bold_glyphs[i].glyph.texture_x % page_size + col - expected.bounds.left;
-                const int y = bold_glyphs[i].glyph.texture_y;
-                int strokes{};
-                bool previous{};
-                for (int row = 0; row < expected.height(); ++row) {
-                    const auto alpha = (*bold_page)[size_t(y + row) * page_size + x];
-                    const int regular_row = expected.bounds.top + row - samples[0].bounds.top;
-                    const bool ink = alpha != 0;
-                    if (regular_row >= 0 && regular_row < samples[0].height()) {
-                        const auto center = size_t(regular_row) * samples[0].width() + col - samples[0].bounds.left;
-                        if (samples[0].alpha[center]) SFH_REQUIRE(ink);
-                        else if (ink) SFH_REQUIRE(samples[0].alpha[center - 1] ||
-                            (bold_x > 1.f && samples[0].alpha[center - 2]));
-                    } else {
-                        SFH_REQUIRE(!ink);
-                    }
-                    strokes += ink && !previous;
-                    previous = ink;
-                }
-                SFH_REQUIRE(strokes == 1);
-            }
+            require_physical_advance(bold_glyphs[i].glyph, uv, advance + (em >= 64.f ? 2 : 1));
+            if (cp == U'·' || cp == U'…') continue;
+            require_local_expansion(plain, heavier);
+            if (cp == U'一') SFH_REQUIRE(stroke_peaks(heavier).size() == 1);
+            gain[i] = static_cast<double>(heavier.ink) / plain.ink - 1.;
+        }
+        if (em == 22.f || em == 29.f || em == 48.f) {
+            const double simple = (gain[0] + gain[1]) / 2;
+            const double dense = (gain[2] + gain[3] + gain[4]) / 3;
+            std::printf("S2 bold em=%.0f relative ink gain simple=%.3f dense=%.3f\n", em, simple, dense);
+            SFH_REQUIRE(dense < .8 * simple);
         }
     }
 }
 
-SFH_TEST(dynamic_font_atlas_true_bold_keeps_native_gray_and_advance) {
+SFH_TEST(dynamic_font_atlas_true_bold_keeps_freetype_coverage_and_advance) {
     const WesternFixture fixture(pixel_layout_em, pixel_fixture_uv);
     auto options = profile_options(release_profiles[5]);
     options.calibration = sfh::DynamicFontCalibration{raster_em, 0.0f};
     const auto face = open_face(options.primary.file);
     ComPtr<IDWriteFontFace3> styled;
     SFH_REQUIRE(SUCCEEDED(face.As(&styled)) && styled->GetWeight() >= DWRITE_FONT_WEIGHT_DEMI_BOLD);
-    const auto factory = grayscale_factory();
+    const ReferenceFace reference(options.primary.file);
     constexpr float em = 48.0f;
     constexpr float uv = em / pixel_layout_em;
     constexpr std::array<std::uint32_t, 4> text{0x85cf, 0x91cc, 0x4ed6, 0x00b7};
@@ -972,8 +1129,8 @@ SFH_TEST(dynamic_font_atlas_true_bold_keeps_native_gray_and_advance) {
         SFH_REQUIRE(page);
         for (size_t i = 0; i < text.size(); ++i) {
             SFH_REQUIRE(glyphs[i].glyph.codepoint == text[i]);
-            const auto expected = native_gray(*factory.Get(), *face.Get(), text[i], em);
-            require_gray_glyph(*page, glyphs[i].glyph, expected, uv);
+            const auto expected = reference.raster(text[i], em, false);
+            require_same_mask(gray_glyph(*atlas, *page, glyphs[i].glyph), expected);
             require_physical_advance(glyphs[i].glyph, uv, physical_advance(*face.Get(), text[i], em));
         }
     }
@@ -1345,6 +1502,26 @@ SFH_TEST(dynamic_font_atlas_wgl_readback_preserves_pixels_and_unpack_state) {
         for (size_t col = page_size - border; col < page_size; ++col)
             SFH_REQUIRE(coverage[row * page_size + col] == 0);
     pixel->release_textures();
+    for (const auto mode : {sfh::FontSubpixel::rgb, sfh::FontSubpixel::bgr}) {
+        auto options = atlas_options();
+        options.subpixel = mode;
+        const auto lcd = sfh::DynamicFontAtlas::create(options, fixture.western(), 24.f / raster_em);
+        constexpr std::array<std::uint32_t, 2> text{'A', U'文'};
+        std::array<sfh::DynamicAtlasGlyph, text.size()> mixed{};
+        SFH_REQUIRE(lcd && lcd->resolve_run(text, mixed) == 0);
+        const auto expected = lcd->copy_page_coverage(0);
+        const auto uploaded = lcd->upload_page(0);
+        SFH_REQUIRE(expected && uploaded && lcd->pending_pixel_bytes(0) == 0);
+        SFH_REQUIRE(lcd->copy_page_coverage(0) == expected);
+        bind_texture(GL_TEXTURE_2D, uploaded);
+        get_tex_level(GL_TEXTURE_2D, 0, GL_TEXTURE_INTERNAL_FORMAT, &internal_format);
+        SFH_REQUIRE(internal_format == GL_RGBA8);
+        get_tex_image(GL_TEXTURE_2D, 0, GL_RGBA, GL_UNSIGNED_BYTE, readback.data());
+        SFH_REQUIRE(get_error() == GL_NO_ERROR);
+        const std::array copied{mixed[0].glyph, mixed[1].glyph};
+        require_readback(readback, *expected, copied, lcd->header().uv_scale);
+        lcd->release_textures();
+    }
     delete_textures(1, &prior_binding);
     SFH_REQUIRE(make_current(nullptr, nullptr) && delete_context(modern_context));
     require_viewport(0, 0, false);

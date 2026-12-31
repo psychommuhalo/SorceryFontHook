@@ -254,6 +254,8 @@ private:
     X(void, Disable, (GLenum)) \
     X(void, Enable, (GLenum)) \
     X(void, BlendFunc, (GLenum, GLenum)) \
+    X(void, BlendColor, (GLfloat, GLfloat, GLfloat, GLfloat)) \
+    X(void, BlendFuncSeparate, (GLenum, GLenum, GLenum, GLenum)) \
     X(void, PixelStorei, (GLenum, GLint)) \
     X(void, ClearColor, (GLfloat, GLfloat, GLfloat, GLfloat)) \
     X(void, Clear, (GLbitfield)) \
@@ -359,22 +361,28 @@ public:
         BindTexture(GL_TEXTURE_2D, texture);
     }
 
-    void set_color(unsigned rgb) {
+    void set_color(unsigned rgb, float alpha = 1.f) {
         const D2D1::ColorF color(rgb);
-        Uniform4f(GetUniformLocation(program_, "color"), color.r, color.g, color.b, 1);
+        Uniform4f(GetUniformLocation(program_, "color"), color.r, color.g, color.b, alpha);
     }
 
     Pixels draw_text(GLuint texture, int width, int height, const std::vector<float>& vertices,
-                     unsigned fg, unsigned bg) {
+                     unsigned fg, unsigned bg, float opacity = 1.f, float mode = 0.f) {
         BindTexture(GL_TEXTURE_2D, target_);
         TexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
         Viewport(0, 0, width, height);
         const D2D1::ColorF paper(bg);
         ClearColor(paper.r, paper.g, paper.b, 1);
         Clear(GL_COLOR_BUFFER_BIT);
-        set_color(fg);
+        set_color(fg, opacity + mode);
         Enable(GL_BLEND);
-        BlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        if (mode == 2.f) {
+            const D2D1::ColorF ink(fg);
+            BlendColor(ink.r, ink.g, ink.b, 1);
+            BlendFuncSeparate(0x8001, GL_ONE_MINUS_SRC_COLOR, GL_ZERO, GL_ONE); // GL_CONSTANT_COLOR
+        } else {
+            BlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        }
         BindTexture(GL_TEXTURE_2D, texture);
         BufferData(0x8892, vertices.size() * sizeof(float), vertices.data(), 0x88E0);
         DrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(vertices.size() / 4));
@@ -471,8 +479,8 @@ std::array<float, 16> affine_quad(float u, float v, float ux, float uy, float vx
 }
 
 float expected_alpha(float coverage, bool dark) {
-    const float contrast = dark ? 1.f : -.002f;
-    return coverage * (1 + contrast) / (1 + contrast * coverage);
+    const float s = coverage + .16f * coverage * (1 - coverage) * (2 * coverage - 1);
+    return dark ? .35f * s + .65f * (1.f - std::pow(1.f - s, 1.45f)) : s;
 }
 
 void check_constant(ShaderRenderer& renderer, const Pixels& sample, float u, float v,
@@ -528,14 +536,34 @@ void check_gpu_equations(ShaderRenderer& renderer) {
     check_constant(renderer, {255, 255, 255, 0}, 4.2f, 1.2f, 16, 0, 0, 16, 0);
     const float faint = 4.0f / 255;
     const float fade = faint / .125f;
-    const float faint_coverage = faint + .040f;
-    const float faint_bold = (faint_coverage + .06f * faint_coverage * (1 - faint_coverage)) *
+    const float faint_bold = (faint + .06f * faint * (1 - faint)) *
         fade * fade * (3 - 2 * fade);
     check_constant(renderer, {255, 255, 255, 4}, 4.2f, 1.2f, 16, 0, 0, 16, faint_bold);
     check_constant(renderer, {0, 0, 0, 204}, 4.2f, .2f, 16, 0, 0, 16, .8096f);
     const float bold_edge = 115.0f / 255;
     check_constant(renderer, {0, 255, 115, 128}, 4.2f, .2f, 1, 0, 0, 1, (bold_edge - .5f) * 8 + .5f);
-    check_constant(renderer, {0, 255, 115, 128}, 4.2f, 1.2f, 1, 0, 0, 1, (bold_edge - .460f) * 8 + .5f);
+    check_constant(renderer, {0, 255, 115, 128}, 4.2f, 1.2f, 1, 0, 0, 1, (bold_edge - .5f) * 8 + .5f);
+}
+
+void check_motion_ink(ShaderRenderer& renderer) {
+    // Move one opaque stem by half a pixel. Linear filtering splits its ink over two texels.
+    Pixels stem(64 * 4);
+    stem[16 * 4] = 255;
+    renderer.upload(64, 1, stem);
+    for (const bool dark : {true, false}) {
+        renderer.set_color(dark ? 0x262422 : 0xffffff);
+        const auto still = renderer.draw(affine_quad(1.f, .5f, 1.f / 64, 0, 0, 0), 32);
+        const auto moving = renderer.draw(affine_quad(1.f + .5f / 64, .5f, 1.f / 64, 0, 0, 0), 32);
+        int mass{};
+        for (int x = 0; x < 32; ++x) {
+            SFH_REQUIRE(still[4 * x + 3] == (x == 16 ? 255 : 0));
+            const auto ink = moving[4 * x + 3];
+            if (x != 15 && x != 16) SFH_REQUIRE(ink == 0);
+            mass += ink;
+        }
+        // R2 dark ink jumped by 1/3 under this translation (two samples at 2/3).
+        SFH_REQUIRE(std::abs(mass - 255) <= (dark ? 48 : 3));
+    }
 }
 
 void check_rotated_grid(ShaderRenderer& renderer) {
@@ -687,10 +715,143 @@ std::array<float, 16> pixel_glyph_quad(const sfh::Glyph& glyph, float uv_scale,
         right, top, u1, v0, right, bottom, u1, v1};
 }
 
+void append_quad(std::vector<float>& vertices, const std::array<float, 16>& quad) {
+    for (const int j : {0, 4, 8, 8, 4, 12})
+        vertices.insert(vertices.end(), quad.begin() + j, quad.begin() + j + 4);
+}
+
+void check_lcd_blending(ShaderRenderer& renderer, const sfh::MasterFont& western,
+                        const Pixels& coverage, sfh::DynamicFontAtlasOptions options) {
+    constexpr int side = render_side;
+    constexpr std::array<uint32_t, 3> text{'A', 0x20, 0x6c38};
+    for (auto order : {sfh::FontSubpixel::rgb, sfh::FontSubpixel::bgr}) {
+        options.subpixel = order;
+        const auto atlas = sfh::DynamicFontAtlas::create(options, {western, coverage},
+            24.f / western.header().units_per_em);
+        SFH_REQUIRE(atlas && atlas->subpixel() == order);
+        std::array<sfh::DynamicAtlasGlyph, text.size()> glyphs{};
+        const auto page = atlas->resolve_run(text, glyphs);
+        SFH_REQUIRE(page);
+        const auto rgba = atlas->copy_page_coverage(*page);
+        SFH_REQUIRE(rgba && rgba->size() == size_t(atlas_side) * atlas_side * 4);
+        const auto texture = atlas->upload_page(*page);
+        SFH_REQUIRE(texture);
+        const float uv = atlas->header().uv_scale;
+        std::vector<float> vertices;
+        Pixels masks(size_t(side) * side * 4);
+        bool colored{};
+        for (size_t i = 0; i < text.size(); ++i) {
+            const auto& glyph = glyphs[i].glyph;
+            const int pen = 32 + 64 * static_cast<int>(i);
+            append_quad(vertices, pixel_glyph_quad(glyph, uv, static_cast<float>(pen)));
+            if (glyph.codepoint == 0x20) continue;
+            SFH_REQUIRE(glyph.texture_x / atlas_side == 1);
+            const int left = pen + static_cast<int>(std::round(glyph.offset_x * uv));
+            const int top = static_cast<int>(baseline_y + std::round(glyph.offset_y * uv));
+            const int width = static_cast<int>(std::ceil((glyph.box_right - glyph.offset_x) * uv));
+            const int height = static_cast<int>(std::ceil((glyph.box_bottom - glyph.offset_y) * uv));
+            SFH_REQUIRE(width > 0 && height > 0 && left >= 0 && top >= 0 &&
+                        left + width <= side && top + height <= side);
+            for (int y = 0; y < height; ++y) {
+                const size_t src = (size_t(glyph.texture_y + y) * atlas_side + glyph.texture_x % atlas_side) * 4;
+                const size_t dst = (size_t(top + y) * side + left) * 4;
+                SFH_REQUIRE(src + width * 4 <= rgba->size());
+                std::copy_n(rgba->data() + src, width * 4, masks.data() + dst);
+                for (int x = 0; x < width; ++x) {
+                    const auto* m = masks.data() + dst + x * 4;
+                    if (i == 0) SFH_REQUIRE(m[0] == 255 && m[1] == 255 && m[2] == 255 && m[3] == 255);
+                    else colored |= m[0] != m[2];
+                }
+            }
+        }
+        SFH_REQUIRE(colored);
+        for (const bool dark : {true, false}) {
+            const unsigned fg = dark ? 0x262422 : 0xffffff;
+            const unsigned bg = dark ? 0xf4f2ea : 0x1b4a9e;
+            for (float mode : {2.f, 4.f}) {
+                for (float opacity : {0.f, .5f, 1.f}) {
+                    const auto pixels = renderer.draw_text(texture, side, side, vertices, fg, bg, opacity, mode);
+                    for (size_t p = 0; p < pixels.size(); p += 4) {
+                        if (mode == 2.f) SFH_REQUIRE(pixels[p + 3] == 255);
+                        for (int ch = 0; ch < 3; ++ch) {
+                            const int shift = 16 - 8 * ch;
+                            const float ink = float((fg >> shift) & 255);
+                            const float paper = float((bg >> shift) & 255);
+                            const float mask = masks[p + (mode == 2.f ? ch : 3)] / 255.f;
+                            const float a = opacity * expected_alpha(mask, dark);
+                            SFH_REQUIRE(std::abs(pixels[p + ch] - (paper + a * (ink - paper))) <= 2);
+                        }
+                    }
+                }
+            }
+        }
+        renderer.bind_atlas(texture);
+        renderer.set_color(0xffffff, 2.5f);
+        const auto raw = renderer.draw(pixel_glyph_quad(glyphs.back().glyph, uv, 160.f));
+        for (size_t p = 0; p < raw.size(); p += 4) {
+            SFH_REQUIRE(raw[p + 3] == std::max({raw[p], raw[p + 1], raw[p + 2]}));
+        }
+        atlas->release_textures();
+    }
+}
+
+void write_png(IWICImagingFactory& wic, IWICBitmapSource* bitmap, const std::filesystem::path& path) {
+    ComPtr<IWICStream> stream;
+    SFH_REQUIRE(SUCCEEDED(wic.CreateStream(&stream)));
+    SFH_REQUIRE(SUCCEEDED(stream->InitializeFromFilename(path.c_str(), GENERIC_WRITE)));
+    ComPtr<IWICBitmapEncoder> encoder;
+    SFH_REQUIRE(SUCCEEDED(wic.CreateEncoder(GUID_ContainerFormatPng, nullptr, &encoder)));
+    SFH_REQUIRE(SUCCEEDED(encoder->Initialize(stream.Get(), WICBitmapEncoderNoCache)));
+    ComPtr<IWICBitmapFrameEncode> frame;
+    SFH_REQUIRE(SUCCEEDED(encoder->CreateNewFrame(&frame, nullptr)));
+    SFH_REQUIRE(SUCCEEDED(frame->Initialize(nullptr)));
+    SFH_REQUIRE(SUCCEEDED(frame->WriteSource(bitmap, nullptr)));
+    SFH_REQUIRE(SUCCEEDED(frame->Commit()));
+    SFH_REQUIRE(SUCCEEDED(encoder->Commit()));
+}
+
+void write_triptych(IWICImagingFactory& wic, const std::filesystem::path& reference,
+                    const std::filesystem::path& path, int width, int height,
+                    const Pixels& gray, const Pixels& lcd) {
+    ComPtr<IWICBitmapDecoder> decoder;
+    SFH_REQUIRE(SUCCEEDED(wic.CreateDecoderFromFilename(reference.c_str(), nullptr, GENERIC_READ,
+        WICDecodeMetadataCacheOnLoad, &decoder)));
+    ComPtr<IWICBitmapFrameDecode> frame;
+    SFH_REQUIRE(SUCCEEDED(decoder->GetFrame(0, &frame)));
+    UINT columns{}, rows{};
+    SFH_REQUIRE(SUCCEEDED(frame->GetSize(&columns, &rows)));
+    SFH_REQUIRE(columns && columns % 2 == 0 && columns <= 8192 && rows == static_cast<UINT>(height));
+    const int old_width = static_cast<int>(columns / 2);
+    const int column = std::max(width, old_width);
+    const UINT stride = 3 * column * 4;
+    Pixels result(size_t(stride) * rows);
+    // The right half of each original PNG is the R2 GPU readback. Keep all three origins aligned.
+    ComPtr<IWICFormatConverter> source;
+    SFH_REQUIRE(SUCCEEDED(wic.CreateFormatConverter(&source)));
+    SFH_REQUIRE(SUCCEEDED(source->Initialize(frame.Get(), GUID_WICPixelFormat32bppRGBA,
+        WICBitmapDitherTypeNone, nullptr, 0.0, WICBitmapPaletteTypeCustom)));
+    const WICRect right{old_width, 0, old_width, height};
+    SFH_REQUIRE(SUCCEEDED(source->CopyPixels(&right, stride, static_cast<UINT>(result.size()), result.data())));
+    for (int y = 0; y < height; ++y) {
+        auto* row = result.data() + y * stride;
+        for (int x = old_width; x < 3 * column; ++x) std::memcpy(row + 4 * x, gray.data(), 4);
+        const size_t offset = size_t(y) * width * 4;
+        std::memcpy(row + column * 4, gray.data() + offset, width * 4);
+        std::memcpy(row + column * 8, lcd.data() + offset, width * 4);
+        for (int x = 0; x < 3 * column; ++x) row[4 * x + 3] = 255;
+    }
+    ComPtr<IWICBitmap> bitmap;
+    SFH_REQUIRE(SUCCEEDED(wic.CreateBitmapFromMemory(column * 3, rows, GUID_WICPixelFormat32bppRGBA,
+        stride, static_cast<UINT>(result.size()), result.data(), &bitmap)));
+    write_png(wic, bitmap.Get(), path);
+}
+
 void export_samples(const std::filesystem::path& directory, const OffscreenContext& context,
                     ShaderRenderer& renderer, const sfh::MasterFont& western, const Pixels& coverage,
-                    sfh::DynamicFontAtlasOptions options, IDWriteFactory2& factory) {
+                    sfh::DynamicFontAtlasOptions options, IDWriteFactory2& factory, bool s2) {
     std::filesystem::create_directories(directory);
+    const std::filesystem::path reference(environment(L"SFH_S2_R2_DIR"));
+    if (s2) SFH_REQUIRE(std::filesystem::is_directory(reference) && !std::filesystem::equivalent(reference, directory));
     ComPtr<IWICImagingFactory> wic;
     SFH_REQUIRE(SUCCEEDED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER,
         IID_PPV_ARGS(&wic))));
@@ -700,11 +861,17 @@ void export_samples(const std::filesystem::path& directory, const OffscreenConte
     SFH_REQUIRE(SUCCEEDED(factory.CreateCustomRenderingParams(1.8f, .55f, .55f, 0,
         DWRITE_PIXEL_GEOMETRY_FLAT, DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC,
         DWRITE_GRID_FIT_MODE_ENABLED, &params)));
-    constexpr std::wstring_view lines[]{
+    constexpr std::array<std::wstring_view, 3> original_lines{
         L"你沉默地观察着他。这乞丐显然已经疯了，他",
         L"“他们藏在岩石里，大人。他们藏在岩石里。”",
         L"像囊永藏岩",
     };
+    constexpr std::array<std::wstring_view, 3> s2_lines{
+        L"你沉默地观察着他。这乞丐显然已经疯了",
+        L"“他们藏在岩石里，大人。”",
+        L"一三目永藏囊鬱龍像",
+    };
+    const auto& lines = s2 ? s2_lines : original_lines;
     std::vector<UINT32> text;
     for (const auto line : lines) text.insert(text.end(), line.begin(), line.end());
     for (const bool bold : {false, true}) {
@@ -715,6 +882,7 @@ void export_samples(const std::filesystem::path& directory, const OffscreenConte
         const auto base = sfh::DynamicFontAtlas::create(options, {western, coverage});
         SFH_REQUIRE(base);
         for (const int size : {16, 22, 24, 29, 36, 48, 64, 96, 128}) {
+            if (s2 && (size == 36 || size > 48)) continue;
             const float em = static_cast<float>(size);
             const auto atlas = base->create_pixel_atlas(western, em / western.header().units_per_em);
             SFH_REQUIRE(atlas && atlas->uses_pixel_coverage());
@@ -737,24 +905,49 @@ void export_samples(const std::filesystem::path& directory, const OffscreenConte
                 for (size_t i = 0; i < line.size(); ++i) length += static_cast<int>(advances[index++]);
                 width = std::max(width, length);
             }
-            std::vector<float> vertices;
-            index = 0;
-            float y = em;
-            for (const auto line : lines) {
-                float x = static_cast<float>(margin);
-                for (size_t i = 0; i < line.size(); ++i, ++index) {
-                    const auto quad = pixel_glyph_quad(glyphs[index].glyph, uv, x, y,
-                        static_cast<float>(width), static_cast<float>(height));
-                    for (const int j : {0, 4, 8, 8, 4, 12})
-                        vertices.insert(vertices.end(), quad.begin() + j, quad.begin() + j + 4);
-                    x += advances[index];
+            const auto make_vertices = [&] {
+                std::vector<float> result;
+                size_t at = 0;
+                float y = em;
+                for (const auto line : lines) {
+                    float x = static_cast<float>(margin);
+                    for (size_t i = 0; i < line.size(); ++i, ++at) {
+                        const auto& glyph = glyphs[at].glyph;
+                        SFH_REQUIRE(std::round(glyph.x_advance * uv) == advances[at]);
+                        append_quad(result, pixel_glyph_quad(glyph, uv, x, y,
+                            static_cast<float>(width), static_cast<float>(height)));
+                        x += advances[at];
+                    }
+                    y += pitch;
                 }
-                y += pitch;
+                return result;
+            };
+            const auto vertices = make_vertices();
+            std::unique_ptr<sfh::DynamicFontAtlas> rgb_atlas;
+            GLuint rgb_texture{};
+            std::vector<float> rgb_vertices;
+            if (s2) {
+                auto rgb_options = options;
+                rgb_options.subpixel = sfh::FontSubpixel::rgb;
+                rgb_atlas = sfh::DynamicFontAtlas::create(rgb_options, {western, coverage}, uv);
+                SFH_REQUIRE(rgb_atlas && rgb_atlas->subpixel() == sfh::FontSubpixel::rgb);
+                const auto rgb_page = rgb_atlas->resolve_run(text, glyphs);
+                SFH_REQUIRE(rgb_page);
+                rgb_texture = rgb_atlas->upload_page(*rgb_page);
+                SFH_REQUIRE(rgb_texture);
+                rgb_vertices = make_vertices();
             }
             for (const bool dark : {true, false}) {
                 const unsigned fg = dark ? 0x262422 : 0xffffff;
                 const unsigned bg = dark ? 0xf4f2ea : 0x1b4a9e;
                 auto pixels = renderer.draw_text(texture, width, height, vertices, fg, bg);
+                const auto path = directory / (std::string(context.name()) + (dark ? "-paper-" : "-blue-")
+                    + (bold ? "bold-" : "regular-") + std::to_string(size) + ".png");
+                if (s2) {
+                    const auto lcd = renderer.draw_text(rgb_texture, width, height, rgb_vertices, fg, bg, 1.f, 2.f);
+                    write_triptych(*wic.Get(), reference / path.filename(), path, width, height, pixels, lcd);
+                    continue;
+                }
                 ComPtr<IWICBitmap> bitmap;
                 SFH_REQUIRE(SUCCEEDED(wic->CreateBitmap(2 * width, height, GUID_WICPixelFormat32bppPBGRA,
                     WICBitmapCacheOnLoad, &bitmap)));
@@ -769,7 +962,7 @@ void export_samples(const std::filesystem::path& directory, const OffscreenConte
                 target->BeginDraw();
                 target->Clear(D2D1::ColorF(bg));
                 index = 0;
-                y = em;
+                float y = em;
                 for (const auto line : lines) {
                     const DWRITE_GLYPH_RUN run{face.Get(), em, static_cast<UINT32>(line.size()),
                         indices.data() + index, advances.data() + index, nullptr, FALSE, 0};
@@ -795,20 +988,7 @@ void export_samples(const std::filesystem::path& directory, const OffscreenConte
                 for (int row = 0; row < height; ++row)
                     std::memcpy(data + row * stride, pixels.data() + row * row_bytes, row_bytes);
                 lock.Reset();
-                const auto path = directory / (std::string(context.name()) + (dark ? "-paper-" : "-blue-")
-                    + (bold ? "bold-" : "regular-") + std::to_string(size) + ".png");
-                ComPtr<IWICStream> stream;
-                SFH_REQUIRE(SUCCEEDED(wic->CreateStream(&stream)));
-                SFH_REQUIRE(SUCCEEDED(stream->InitializeFromFilename(path.c_str(), GENERIC_WRITE)));
-                ComPtr<IWICBitmapEncoder> encoder;
-                SFH_REQUIRE(SUCCEEDED(wic->CreateEncoder(GUID_ContainerFormatPng, nullptr, &encoder)));
-                SFH_REQUIRE(SUCCEEDED(encoder->Initialize(stream.Get(), WICBitmapEncoderNoCache)));
-                ComPtr<IWICBitmapFrameEncode> frame;
-                SFH_REQUIRE(SUCCEEDED(encoder->CreateNewFrame(&frame, nullptr)));
-                SFH_REQUIRE(SUCCEEDED(frame->Initialize(nullptr)));
-                SFH_REQUIRE(SUCCEEDED(frame->WriteSource(bitmap.Get(), nullptr)));
-                SFH_REQUIRE(SUCCEEDED(frame->Commit()));
-                SFH_REQUIRE(SUCCEEDED(encoder->Commit()));
+                write_png(*wic.Get(), bitmap.Get(), path);
             }
         }
     }
@@ -887,14 +1067,15 @@ void check_pixel_atlas(const OffscreenContext& context, ShaderRenderer& renderer
             const auto shader = renderer.draw(pixel_glyph_quad(glyph, uv_scale));
             const int left = static_cast<int>(baseline_x + std::round(glyph.offset_x * uv_scale));
             const int top = static_cast<int>(baseline_y + std::round(glyph.offset_y * uv_scale));
-            const int width = reference_bounds.right - reference_bounds.left;
-            const int height = reference_bounds.bottom - reference_bounds.top;
-            SFH_REQUIRE(left == reference_bounds.left && top == reference_bounds.top);
+            const int width = static_cast<int>(std::ceil((glyph.box_right - glyph.offset_x) * uv_scale));
+            const int height = static_cast<int>(std::ceil((glyph.box_bottom - glyph.offset_y) * uv_scale));
+            SFH_REQUIRE(std::abs(left - reference_bounds.left) <= 3 && std::abs(top - reference_bounds.top) <= 3);
             SFH_REQUIRE(atlas_x + width <= atlas_side && atlas_y + height <= atlas_side);
             unsigned native_ink{}, shader_ink{};
             for (int y = 0; y < render_side; ++y) {
                 for (int x = 0; x < render_side; ++x) {
                     const auto output = shader[(size_t(y) * render_side + x) * 4 + 3];
+                    native_ink += native[(size_t(y) * render_side + x) * 4 + 3];
                     const int dx = x - left;
                     const int dy = y - top;
                     if (dx < 0 || dy < 0 || dx >= width || dy >= height) {
@@ -902,15 +1083,12 @@ void check_pixel_atlas(const OffscreenContext& context, ShaderRenderer& renderer
                         continue;
                     }
                     const auto expected = (*coverage)[size_t(atlas_y + dy) * atlas_side + atlas_x + dx];
-                    const auto reference = native[(size_t(y) * render_side + x) * 4 + 3];
-                    SFH_REQUIRE(reference == expected);
                     SFH_REQUIRE(std::abs(output - 255 * expected_alpha(expected / 255.f, true)) <= 1);
-                    SFH_REQUIRE((reference == 0) == (output == 0));
-                    native_ink += reference;
+                    SFH_REQUIRE((expected == 0) == (output == 0));
                     shader_ink += output;
                 }
             }
-            SFH_REQUIRE(native_ink && shader_ink >= native_ink);
+            SFH_REQUIRE(native_ink && shader_ink > native_ink * .65 && shader_ink < native_ink * 1.8);
             std::printf("H8 %s U+%04X %dpx pixel_atlas_ink_ratio=%.4f\n",
                 context.name(), glyph.codepoint, em, double(shader_ink) / native_ink);
             if (!export_directory.empty()) {
@@ -933,12 +1111,15 @@ void check_pixel_atlas(const OffscreenContext& context, ShaderRenderer& renderer
             for (size_t i = 3; i < result.size(); i += 4) SFH_REQUIRE(result[i] == 0);
         }
     }
-    auto samples = environment(L"SFH_R2_COMPARISON_DIR");
+    check_lcd_blending(renderer, *western.font, western_coverage, options);
+    auto samples = environment(L"SFH_S2_COMPARISON_DIR");
+    const bool s2 = !samples.empty();
+    if (samples.empty()) samples = environment(L"SFH_R2_COMPARISON_DIR");
     if (samples.empty()) samples = environment(L"SFH_R1_COMPARISON_DIR");
     if (!samples.empty()) {
         const auto hr = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
         SFH_REQUIRE(SUCCEEDED(hr) || hr == RPC_E_CHANGED_MODE);
-        export_samples(samples, context, renderer, *western.font, western_coverage, options, *factory.Get());
+        export_samples(samples, context, renderer, *western.font, western_coverage, options, *factory.Get(), s2);
         if (SUCCEEDED(hr)) CoUninitialize();
     }
 }
@@ -1017,7 +1198,7 @@ SFH_TEST(font_shader_replaces_only_the_native_monochrome_font_program) {
     SFH_REQUIRE(!sfh::distance_font_shader("unrelated vertex program", fragment));
     const std::string_view output{selected->fragment};
     SFH_REQUIRE(output.find("TEXTURE_2D_BIAS(tex, _texCoord, -0.25).r") != output.npos);
-    SFH_REQUIRE(output.find("color.a * alpha") != output.npos);
+    SFH_REQUIRE(output.find("opacity * mask.r") != output.npos);
     SFH_REQUIRE(output.find("dFdx(_texCoord)") != output.npos);
     SFH_REQUIRE(output.find("dFdy(_texCoord)") != output.npos);
 }
@@ -1026,7 +1207,7 @@ SFH_TEST(font_shader_decodes_western_pixel_blank_and_mtsdf_planes) {
     const std::string_view output{shader_sources().fragment};
     SFH_REQUIRE(output.find("if (_texCoord.x < 1.0)") != output.npos);
     SFH_REQUIRE(output.find("pixelPlaneEnd = 2.0 - 4.0 / 2048.0") != output.npos);
-    SFH_REQUIRE(output.find("texture2D(tex, fract(_texCoord)).r") != output.npos);
+    SFH_REQUIRE(output.find("texture2D(tex, fract(_texCoord))") != output.npos);
     SFH_REQUIRE(output.find("else if (_texCoord.x >= 4.0)") != output.npos);
     SFH_REQUIRE(output.find("max(min(s.r, s.g), min(max(s.r, s.g), s.b))") != output.npos);
     SFH_REQUIRE(output.find("smoothstep(4.0, 8.0, footprint)") != output.npos);
@@ -1034,8 +1215,8 @@ SFH_TEST(font_shader_decodes_western_pixel_blank_and_mtsdf_planes) {
     SFH_REQUIRE(output.find("0.125 * dx + 0.375 * dy") != output.npos);
     SFH_REQUIRE(output.find("0.375 * dx - 0.125 * dy") != output.npos);
     SFH_REQUIRE(output.find("max(8.0 / max(footprint, 0.0001), 1.0)") != output.npos);
-    SFH_REQUIRE(output.find("_texCoord.y < 1.0 ? 0.5 : 0.460") != output.npos);
-    SFH_REQUIRE(output.find("directwriteAlpha(float coverage, vec3 fgColor)") != output.npos);
+    SFH_REQUIRE(output.find("distanceValue - 0.5") != output.npos);
+    SFH_REQUIRE(output.find("mactypeAlpha(") != output.npos);
     SFH_REQUIRE(output.find("smoothstep(0.0, 0.125, s.a)") != output.npos);
     SFH_REQUIRE(output.find("plane ==") == output.npos);
     SFH_REQUIRE(output.find("4096.0") == output.npos);
@@ -1047,6 +1228,7 @@ SFH_TEST(font_shader_gl32_gpu_readback) {
     SFH_REQUIRE(context.available());
     ShaderRenderer renderer(context);
     check_gpu_equations(renderer);
+    check_motion_ink(renderer);
     check_rotated_grid(renderer);
     check_reference(context, renderer);
     check_pixel_atlas(context, renderer);
@@ -1054,9 +1236,13 @@ SFH_TEST(font_shader_gl32_gpu_readback) {
 
 SFH_TEST(font_shader_angle_gpu_readback) {
     const OffscreenContext context(true);
-    if (!context.available()) return;
+    if (!context.available()) {
+        SFH_REQUIRE(environment(L"SFH_S2_COMPARISON_DIR").empty());
+        return;
+    }
     ShaderRenderer renderer(context);
     check_gpu_equations(renderer);
+    check_motion_ink(renderer);
     check_rotated_grid(renderer);
     check_reference(context, renderer);
     check_pixel_atlas(context, renderer);

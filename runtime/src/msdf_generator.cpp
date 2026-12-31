@@ -1,4 +1,5 @@
 #include "sfh/msdf_generator.h"
+#include "outline_bold.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -60,12 +61,8 @@ namespace {
 constexpr float infinity = std::numeric_limits<float>::infinity();
 constexpr int tile_side = 8;
 
-struct Point {
-    float x{}, y{};
-    Point operator+(Point b) const noexcept { return {x+b.x, y+b.y}; }
-    Point operator-(Point b) const noexcept { return {x-b.x, y-b.y}; }
-    Point operator*(float s) const noexcept { return {x*s, y*s}; }
-};
+using outline::Point;
+using outline::Contour;
 
 float dot(Point a, Point b) noexcept { return a.x*b.x+a.y*b.y; }
 float cross(Point a, Point b) noexcept { return a.x*b.y-a.y*b.x; }
@@ -125,7 +122,6 @@ struct Edge {
     }
 };
 
-struct Contour { size_t begin{}, end{}; };
 struct Texel { std::array<float, 4> d{}; };
 
 struct TileRange { int x0{}, y0{}, x1{}, y1{}; };
@@ -274,6 +270,40 @@ private:
     Point first_, current_;
 };
 
+void embolden_edges(Scratch& scratch, float em, float ratio, float advance, bool italic) {
+    // Store each shared endpoint once. Lines have no control point, and
+    // quadratics keep their original degree throughout the expansion.
+    std::vector<Point> points;
+    std::vector<Contour> contours;
+    points.reserve(2*scratch.edges.size());
+    contours.reserve(scratch.contours.size());
+    for (const auto& contour : scratch.contours) {
+        const auto begin = points.size();
+        for (size_t i = contour.begin; i < contour.end; ++i) {
+            const auto& edge = scratch.edges[i];
+            points.push_back(edge.p0);
+            if (!edge.line) points.push_back(edge.p1);
+        }
+        contours.push_back({begin, points.size()});
+    }
+    outline::embolden(points, contours, em, ratio, advance);
+    if (italic) {
+        for (auto& p : points) p.x -= .20f*p.y;
+    }
+    for (size_t i = 0; i < contours.size(); ++i) {
+        const auto& contour = scratch.contours[i];
+        size_t index = contours[i].begin;
+        for (size_t j = contour.begin; j < contour.end; ++j) {
+            auto& edge = scratch.edges[j];
+            edge.p0 = points[index++];
+            if (!edge.line) edge.p1 = points[index++];
+            edge.p2 = points[index == contours[i].end ? contours[i].begin : index];
+            if (edge.line) edge.p1 = (edge.p0+edge.p2)*.5f;
+            edge.prepare();
+        }
+    }
+}
+
 std::pair<Edge, Edge> split_edge(const Edge& edge, float t) noexcept {
     const Point a = edge.p0+(edge.p1-edge.p0)*t;
     const Point b = edge.p1+(edge.p2-edge.p1)*t;
@@ -365,6 +395,49 @@ int quadratic_roots(double a, double b, double c, double* roots) noexcept {
     roots[1] = c/q;
     return discriminant == 0 ? 1 : 2;
 }
+
+// Intersect central cuts with the unhinted curves. Narrow spans measure stems,
+// while crossings along the length of a stroke are excluded by the upper bound.
+struct StemSamples {
+    std::array<float, 128> widths{};
+    size_t count{};
+
+    void sample(const std::vector<Edge>& edges, float cut, bool vertical_cut) noexcept {
+        std::array<float, 32> hits{};
+        size_t used = 0;
+        for (const auto& edge : edges) {
+            const auto& box = edge.bounds;
+            const float low = vertical_cut ? box.left : box.top;
+            const float high = vertical_cut ? box.right : box.bottom;
+            if (cut < low || cut >= high) continue;
+            const float a = vertical_cut ? edge.a.x : edge.a.y;
+            const float b = vertical_cut ? edge.b.x : edge.b.y;
+            const float c = (vertical_cut ? edge.p0.x : edge.p0.y)-cut;
+            double roots[2];
+            const int n = quadratic_roots(a, b, c, roots);
+            for (int k = 0; k < n; ++k) {
+                const float t = static_cast<float>(roots[k]);
+                if (t < 0 || t > 1) continue;
+                if (used == hits.size()) return;
+                const Point p = edge.at(t);
+                hits[used++] = vertical_cut ? p.y : p.x;
+            }
+        }
+        if (used%2) return;
+        std::sort(hits.begin(), hits.begin()+used);
+        for (size_t i = 1; i < used && count < widths.size(); i += 2) {
+            const float thickness = (hits[i]-hits[i-1])/probe_em;
+            if (thickness > .007f && thickness < .18f) widths[count++] = thickness;
+        }
+    }
+
+    float middle() noexcept {
+        std::sort(widths.begin(), widths.begin()+count);
+        return .5f*(widths[(count-1)/2]+widths[count/2]);
+    }
+
+    static constexpr float probe_em = 1024.f;
+};
 
 float polynomial(float a, float b, float c, float d, float t) noexcept {
     return ((a*t+b)*t+c)*t+d;
@@ -1187,9 +1260,52 @@ void render(Scratch& scratch, int width, int height, int left, int top,
 
 } // namespace
 
+float measure_stem_ratio(IDWriteFontFace& face) noexcept {
+    constexpr UINT32 cjk[]{0x4e00, 0x4e8c, 0x4e09, 0x53e3, 0x65e5, 0x76ee, 0x5de5, 0x5ddd};
+    constexpr UINT32 latin[]{'H', 'I', 'E', 'F', 'N', 'T'};
+    constexpr float fallback = .6f;
+    try {
+        Scratch scratch;
+        scratch.edges.reserve(256);
+        scratch.contours.reserve(16);
+        StemSamples horizontal, vertical;
+        for (const auto probes : {std::span<const UINT32>(cjk), std::span<const UINT32>(latin)}) {
+            UINT16 glyphs[std::size(cjk)]{};
+            if (FAILED(face.GetGlyphIndices(probes.data(), static_cast<UINT32>(probes.size()), glyphs)))
+                continue;
+            for (const auto glyph : glyphs) {
+                if (!glyph) continue;
+                scratch.edges.clear();
+                scratch.contours.clear();
+                OutlineSink sink(scratch, false, false);
+                const float advance = 0;
+                if (FAILED(face.GetGlyphRunOutline(StemSamples::probe_em, &glyph, &advance, nullptr,
+                    1, FALSE, FALSE, &sink)) || FAILED(sink.Close()) || scratch.edges.empty()) continue;
+                Bounds box;
+                for (const auto& edge : scratch.edges) {
+                    box.add({edge.bounds.left, edge.bounds.top});
+                    box.add({edge.bounds.right, edge.bounds.bottom});
+                }
+                for (const float t : {.37f, .5f, .63f}) {
+                    horizontal.sample(scratch.edges, box.left + t*(box.right-box.left), true);
+                    vertical.sample(scratch.edges, box.top + t*(box.bottom-box.top), false);
+                }
+            }
+            if (horizontal.count && vertical.count)
+                return std::clamp(.82f*horizontal.middle()/vertical.middle(), .28f, .85f);
+            horizontal.count = vertical.count = 0;
+        }
+    } catch (...) {
+        return fallback;
+    }
+    return fallback;
+}
+
 std::optional<MsdfBitmap> generate_msdf(IDWriteFontFace& face, uint16_t glyph,
-    float em, bool italic, int border, float distance_range, bool parallel_rows) {
+    float em, bool italic, int border, float distance_range, bool parallel_rows,
+    float bold_ratio, float bold_advance_x) {
     if (!std::isfinite(em) || em <= 0 || border < 0 ||
+        !std::isfinite(bold_ratio) || !std::isfinite(bold_advance_x) ||
         !std::isfinite(distance_range) || distance_range <= 0) return std::nullopt;
     try {
         thread_local Scratch scratch;
@@ -1210,12 +1326,14 @@ std::optional<MsdfBitmap> generate_msdf(IDWriteFontFace& face, uint16_t glyph,
             quadratic = exists != FALSE;
             if (exists) face.ReleaseFontTable(context);
         }
-        OutlineSink sink(scratch, italic, quadratic);
+        const bool bold = bold_ratio > 0 && bold_advance_x > 0;
+        OutlineSink sink(scratch, italic && !bold, quadratic);
         const float advance = 0;
         if (FAILED(face.GetGlyphRunOutline(em, &glyph, &advance, nullptr, 1, FALSE, FALSE, &sink)) ||
             FAILED(sink.Close())) return std::nullopt;
         MsdfBitmap result;
         if (scratch.edges.empty()) return result;
+        if (bold) embolden_edges(scratch, em, bold_ratio, bold_advance_x, italic);
         color_edges(scratch);
         Bounds bounds;
         double signed_area = 0;
@@ -1249,7 +1367,7 @@ std::optional<MsdfBitmap> generate_msdf(IDWriteFontFace& face, uint16_t glyph,
             !std::isfinite(255.0f/distance_range)) return std::nullopt;
         index_tiles(scratch, width, height, padded_left, padded_top, radius);
         render(scratch, width, height, padded_left, padded_top, radius, signed_area < 0 ? -1.0f : 1.0f,
-               sink.fill_mode == D2D1_FILL_MODE_ALTERNATE, parallel_rows);
+               !bold && sink.fill_mode == D2D1_FILL_MODE_ALTERNATE, parallel_rows);
         result.rgba.resize(count*4);
         const float scale = 255.0f/distance_range;
         for (size_t i = 0; i < count; ++i) {

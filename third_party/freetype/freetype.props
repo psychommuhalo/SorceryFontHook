@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FreeType 2.13.3, FreeType License (BSD-style). See FTL.TXT. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <!-- Each module includes its own components. ftbase.c includes ftlcdfil.c. -->
+    <FreeTypeSource Include="$(MSBuildThisFileDirectory)src\base\ftbase.c" />
+    <FreeTypeSource Include="$(MSBuildThisFileDirectory)src\base\ftdebug.c" />
+    <FreeTypeSource Include="$(MSBuildThisFileDirectory)src\base\ftinit.c" />
+    <FreeTypeSource Include="$(MSBuildThisFileDirectory)src\base\ftmm.c" />
+    <FreeTypeSource Include="$(MSBuildThisFileDirectory)src\base\ftsystem.c" />
+    <FreeTypeSource Include="$(MSBuildThisFileDirectory)src\autofit\autofit.c" />
+    <FreeTypeSource Include="$(MSBuildThisFileDirectory)src\truetype\truetype.c" />
+    <FreeTypeSource Include="$(MSBuildThisFileDirectory)src\cff\cff.c" />
+    <FreeTypeSource Include="$(MSBuildThisFileDirectory)src\psaux\psaux.c" />
+    <FreeTypeSource Include="$(MSBuildThisFileDirectory)src\pshinter\pshinter.c" />
+    <FreeTypeSource Include="$(MSBuildThisFileDirectory)src\psnames\psnames.c" />
+    <FreeTypeSource Include="$(MSBuildThisFileDirectory)src\sfnt\sfnt.c" />
+    <FreeTypeSource Include="$(MSBuildThisFileDirectory)src\smooth\smooth.c" />
+    <ClCompile Include="@(FreeTypeSource)">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemGroup>
+</Project>

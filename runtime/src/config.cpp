@@ -468,6 +468,7 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
         bool saw_ui_text_localization = false;
         bool saw_ui_text_capture = false;
         bool saw_high_dpi = false;
+        bool saw_font_subpixel = false;
         bool saw_font_scale = false;
         bool saw_body_italic_style = false;
         bool saw_map_label_scale = false;
@@ -616,6 +617,11 @@ ConfigLoadResult load_config(const std::filesystem::path& dll_directory) noexcep
                     if (equals_ascii_ci(value, "off")) config.high_dpi_ = false;
                     else if (!equals_ascii_ci(value, "on")) return {ConfigLoadStatus::invalid, std::nullopt};
                     saw_high_dpi = true;
+                } else if (equals_ascii_ci(key, "font_subpixel") && !saw_font_subpixel) {
+                    if (equals_ascii_ci(value, "rgb")) config.font_subpixel_ = FontSubpixel::rgb;
+                    else if (equals_ascii_ci(value, "bgr")) config.font_subpixel_ = FontSubpixel::bgr;
+                    else if (!equals_ascii_ci(value, "off")) return {ConfigLoadStatus::invalid, std::nullopt};
+                    saw_font_subpixel = true;
                 } else if (key == "kinsoku_mode" && !saw_kinsoku_mode) {
                     if (equals_ascii_ci(value, "loose")) config.kinsoku_mode_ = KinsokuMode::loose;
                     saw_kinsoku_mode = true;

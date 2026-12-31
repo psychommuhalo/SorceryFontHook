@@ -86,6 +86,8 @@ struct H5Fake {
     RenderTransform rendered{};
     H5Point tile_size{};
     int label_deallocations{};
+    float rendered_opacity{};
+    std::function<void()> check_blend;
     std::function<void(RenderTransform)> draw_label;
     int relayouts{};
     bool drawing_label{};
@@ -758,6 +760,7 @@ constexpr H5Ivar h5_run_ivars[]{
     {"_origin", offsetof(H5Run, origin), "{CGPoint=ff}"},
     {"_positions", offsetof(H5Run, positions), "^f"},
     {"_textColor", offsetof(H5Run, color), "(_GLKVector4=[4f])"},
+    {"_image", offsetof(H5Run, image), "@"},
 };
 
 constexpr H5Ivar h5_label_ivars[]{
@@ -2825,7 +2828,9 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     hook_methods[h5_finish] = as_imp(&h5_original_finish);
     hook_methods[h8_render] = as_imp(+[](sfh::ObjcId, sfh::Selector, RenderTransform bounds, RenderColor color) {
         h5_fake->rendered = bounds;
-        SFH_REQUIRE(color.rgba[3] == .75f);
+        h5_fake->rendered_opacity = color.rgba[3];
+        if (h5_fake->check_blend) h5_fake->check_blend();
+        SFH_REQUIRE(color.rgba[3] == .75f || color.rgba[3] == 2.75f || color.rgba[3] == 4.75f);
     });
     hook_methods[p2_label_render] = as_imp(+[](sfh::ObjcId, sfh::Selector, RenderTransform bounds, float alpha) {
         SFH_REQUIRE(alpha == .75f);
@@ -2857,6 +2862,7 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     options.calibration = sfh::DynamicFontCalibration{50.f, 0.f};
     options.italic = std::string_view(mode) != "bold";
     options.bold = std::string_view(mode) != "italic";
+    if (fake.has_positions) options.subpixel = sfh::FontSubpixel::rgb;
     const std::vector<uint8_t> coverage(1024 * 1024, 100);
     auto atlas = sfh::DynamicFontAtlas::create(options, {*western, coverage});
     SFH_REQUIRE(atlas && hooks.bind_dynamic_atlas("Baskerville", western, std::move(atlas)));
@@ -3044,6 +3050,54 @@ SFH_TEST(font_hook_h8_routes_and_emphasis) {
     const auto prelaid = make_run(font, 2);
     check_pixel_em(28.08f);
     check_aligned(prelaid, 1.404f);
+    if (fake.has_positions && !GetProcAddress(GetModuleHandleW(L"ntdll.dll"), "wine_get_version")) {
+        const auto get = gl_entry<void(WINAPI*)(uint32_t, int*)>(gl, "glGetIntegerv");
+        const auto get_float = gl_entry<void(WINAPI*)(uint32_t, float*)>(gl, "glGetFloatv");
+        const auto set_color = std::bit_cast<void(WINAPI*)(float, float, float, float)>(wgl_proc("glBlendColor"));
+        const auto set_func = std::bit_cast<void(WINAPI*)(unsigned, unsigned, unsigned, unsigned)>(
+            wgl_proc("glBlendFuncSeparate"));
+        SFH_REQUIRE(set_color && set_func);
+        const auto get_blend = [&] {
+            std::array<int, 4> factors{};
+            get(0x80c9, &factors[0]);
+            get(0x80c8, &factors[1]);
+            get(0x80cb, &factors[2]);
+            get(0x80ca, &factors[3]);
+            std::array<float, 4> color{};
+            get_float(0x8005, color.data());
+            return std::pair{factors, color};
+        };
+        set_color(.25f, .5f, .75f, .25f);
+        set_func(0x0302, 0x0303, 1, 0);
+        const auto previous = get_blend();
+        fake.check_blend = [&] {
+            const auto [factors, color] = get_blend();
+            SFH_REQUIRE(factors == (std::array<int, 4>{0x8001, 0x0301, 0, 1}));
+            SFH_REQUIRE(color == (std::array<float, 4>{0, 0, 0, 1}));
+        };
+        render_run(prelaid, bounds_at(1.404f));
+        SFH_REQUIRE(fake.rendered_opacity == 2.75f && get_blend() == previous);
+        fake.check_blend = [&] { SFH_REQUIRE(get_blend() == previous); };
+        auto stretched = bounds_at(1.404f);
+        stretched.a *= 1.1f;
+        render_run(prelaid, stretched);
+        SFH_REQUIRE(fake.rendered_opacity == 4.75f);
+        h5_get_run(prelaid)->image = tile.background;
+        render_run(prelaid, bounds_at(1.404f));
+        SFH_REQUIRE(fake.rendered_opacity == .75f);
+        h5_get_run(prelaid)->image = nullptr;
+        bind_offscreen();
+        render_run(prelaid, bounds_at(1.404f));
+        SFH_REQUIRE(fake.rendered_opacity == 4.75f);
+        bind_main();
+        auto sliding = bounds_at(1.404f);
+        sliding.tx += .01f;
+        render_run(prelaid, sliding);
+        SFH_REQUIRE(fake.rendered_opacity == 4.75f);
+        render_run(prelaid, bounds_at(1.404f, .1f));
+        SFH_REQUIRE(fake.rendered_opacity == 4.75f);
+        fake.check_blend = {};
+    } else if (!fake.has_positions) SFH_REQUIRE(fake.rendered_opacity == .75f);
     constexpr float updated_scale = 1.404f * 1.02f;
     for (int frame = 0; frame < 3; ++frame) {
         render_run(prelaid, bounds_at(updated_scale));
@@ -3579,7 +3633,7 @@ SFH_TEST(font_hook_dynamic_runtime_child) {
         }
         SFH_REQUIRE(observed_glyphs.front().x_advance == original_a->x_advance);
         SFH_REQUIRE(observed_glyphs.front().texture_x < 2048 && observed_glyphs[2].texture_x / 2048 == 4);
-        SFH_REQUIRE(observed_glyphs[2].texture_y >= 2048);
+        SFH_REQUIRE(observed_glyphs[2].texture_y < 2048);
         SFH_REQUIRE(proxy_init_calls == 0 && dynamic_texture_creations == 0);
         SFH_REQUIRE(sfh::proxy_texture(run_proxy, object_selector("texture")) == nullptr);
         if (native_gl) check_dynamic_wgl_draw(hooks, gate, api, *atlas_view);

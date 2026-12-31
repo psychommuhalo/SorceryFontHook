@@ -72,6 +72,7 @@ inline bool is_high_dpi_enabled(const wchar_t* hook_path) noexcept {
 }
 }
 #else
+#include "sfh/dynamic_font_atlas.h"
 #include "sfh/locale.h"
 #include "sfh/log.h"
 #include "sfh/typography_engine.h"
@@ -141,6 +142,7 @@ public:
     bool ui_text_localization_enabled() const noexcept;
     bool ui_text_capture_enabled() const noexcept;
     bool high_dpi() const noexcept { return high_dpi_; }
+    FontSubpixel font_subpixel() const noexcept { return font_subpixel_; }
     BodyItalicStyle body_italic_style() const noexcept;
     float font_scale() const noexcept;
     float map_label_scale() const noexcept;
@@ -158,6 +160,7 @@ private:
     bool ui_text_localization_enabled_{true};
     bool ui_text_capture_enabled_{};
     bool high_dpi_{true};
+    FontSubpixel font_subpixel_{};
     BodyItalicStyle body_italic_style_{BodyItalicStyle::bold};
     float font_scale_{1.0f};
     float map_label_scale_{1.0f};

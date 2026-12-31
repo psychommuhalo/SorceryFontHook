@@ -368,6 +368,7 @@ bool bind_font_profiles(ProductionContext& current) {
         if (index == profiles->profiles.size()) return false;
         auto options = sfh::detail::vector_profile_options(*profiles, index,
             current.config->vector_font_binding_for(mapping.original_name), vector_root, *game);
+        if (options) options->subpixel = current.config->font_subpixel();
         if (!options || !current.font_hooks->bind_lazy_dynamic_atlas(mapping.original_name, std::move(*options), *game)) {
             current.logger.write(sfh::LogSeverity::error, "font-profiles.tsv invalid profile=%s error=%lu",
                                  mapping.original_name.c_str(), ERROR_INVALID_DATA);

@@ -44,6 +44,8 @@ struct DynamicFontCalibration {
     float baseline_shift_px{};
 };
 
+enum class FontSubpixel { off, rgb, bgr };
+
 struct DynamicFontAtlasOptions {
     DynamicFontFace primary;
     DynamicFontFace official_fallback;
@@ -54,6 +56,7 @@ struct DynamicFontAtlasOptions {
     bool italic{};
     float scale{1.0f};
     float baseline_shift_px{};
+    FontSubpixel subpixel{};
 };
 
 struct DynamicWesternFont {
@@ -98,6 +101,7 @@ public:
 
     const Header& header() const noexcept;
     bool uses_pixel_coverage() const noexcept;
+    FontSubpixel subpixel() const noexcept;
     std::optional<DynamicAtlasGlyph> resolve(uint32_t codepoint) noexcept;
     // Resolves every position on one page, or leaves glyphs untouched on failure.
     std::optional<uint16_t> resolve_run(std::span<const uint32_t> codepoints,
@@ -108,7 +112,7 @@ public:
     // Page-local staged pixels, excluding the single shared Western template.
     size_t pending_pixel_bytes(uint16_t page) const noexcept;
     size_t western_template_bytes() const noexcept;
-    // One coverage byte per pixel in pixel mode, otherwise RGBA8.
+    // Grayscale pages use one byte. LCD pages store ordered coverage in RGB and gray in A.
     std::optional<std::vector<uint8_t>> copy_page_coverage(uint16_t page) const noexcept;
 
     static void* current_context() noexcept;

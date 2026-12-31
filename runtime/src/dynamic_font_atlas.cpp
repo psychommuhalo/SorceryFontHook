@@ -7,6 +7,13 @@
 #include <dwrite_3.h>
 #include <wrl/client.h>
 
+// FreeType 2.13.3, https://freetype.org/ (FreeType License, third_party/freetype/FTL.TXT).
+#include <ft2build.h>
+#include FT_FREETYPE_H
+#include FT_LCD_FILTER_H
+#include FT_MODULE_H
+#include FT_OUTLINE_H
+#include "outline_bold.h"
 #include "sfh/log.h"
 
 #include <algorithm>
@@ -45,12 +52,72 @@ ComPtr<IDWriteFactory> dwrite_factory(Logger* logger = nullptr) noexcept {
     return factory;
 }
 
+// The stream pins a read-only fragment until every worker has released its FT_Face.
+struct FontFragment {
+    ComPtr<IDWriteFontFileStream> stream;
+    const void* data{};
+    void* context{};
+    FT_Long length{}, index{};
+
+    ~FontFragment() { if (data) stream->ReleaseFileFragment(context); }
+
+    explicit FontFragment(IDWriteFontFace& font) noexcept {
+        UINT32 count = 1, key_size{};
+        UINT64 size{};
+        ComPtr<IDWriteFontFile> file;
+        ComPtr<IDWriteFontFileLoader> loader;
+        const void* key{};
+        if (FAILED(font.GetFiles(&count, &file)) || count != 1 || !file ||
+            FAILED(file->GetLoader(&loader)) || FAILED(file->GetReferenceKey(&key, &key_size)) ||
+            FAILED(loader->CreateStreamFromKey(key, key_size, &stream)) ||
+            FAILED(stream->GetFileSize(&size)) || !size || size > LONG_MAX) return;
+        length = static_cast<FT_Long>(size);
+        index = static_cast<FT_Long>(font.GetIndex());
+        if (FAILED(stream->ReadFileFragment(&data, 0, size, &context))) data = nullptr;
+    }
+};
+
+struct RasterSlot {
+    FT_Library library{};
+    std::vector<FT_Face> fonts;
+    bool initialized{};
+
+    ~RasterSlot() {
+        for (auto font : fonts) if (font) FT_Done_Face(font);
+        if (library) FT_Done_FreeType(library);
+    }
+
+    FT_Face get(size_t index, const FontFragment& file) {
+        if (!initialized) {
+            initialized = true;
+            if (FT_Init_FreeType(&library)) return nullptr;
+            constexpr FT_Int darkening[]{500, 400, 1000, 255, 1667, 255, 2333, 0};
+            // Each color phase contributes 85 or 86 / 256 to a gray edge.
+            FT_Byte weights[]{0x08, 0x4d, 0x56, 0x4d, 0x08};
+            if (FT_Property_Set(library, "autofitter", "darkening-parameters", darkening) ||
+                FT_Library_SetLcdFilter(library, FT_LCD_FILTER_DEFAULT) ||
+                FT_Library_SetLcdFilterWeights(library, weights)) {
+                FT_Done_FreeType(library);
+                library = nullptr;
+            }
+        }
+        if (!library) return nullptr;
+        if (fonts.size() <= index) fonts.resize(index + 1);
+        auto& font = fonts[index];
+        if (!font && FT_New_Memory_Face(library, static_cast<const FT_Byte*>(file.data),
+                file.length, file.index, &font)) return nullptr;
+        return font;
+    }
+};
+
 struct Face {
     ComPtr<IDWriteFontFace> font;
     DWRITE_FONT_METRICS metrics{};
     DynamicFontCalibration calibration{};
     bool faux_bold{};
     bool faux_italic{};
+    float bold_ratio{};
+    std::unique_ptr<FontFragment> fragment;
 };
 
 ComPtr<IDWriteFontFace> simulated_face(IDWriteFactory& factory, IDWriteFontFace& face,
@@ -154,6 +221,7 @@ bool finish_face(Face& result, IDWriteFactory& factory, bool bold, bool italic,
     result.faux_bold = bold && !is_bold;
     result.faux_italic = italic && !is_italic;
     result.font->GetMetrics(&result.metrics);
+    if (result.faux_bold) result.bold_ratio = measure_stem_ratio(*result.font.Get());
     return result.metrics.designUnitsPerEm != 0;
 }
 
@@ -477,6 +545,8 @@ struct DynamicFontAtlas::State {
     ComPtr<IDWriteFontFallback> fallback;
     CalibrationTarget calibration{};
     std::vector<Face> faces;
+    std::array<RasterSlot, 8> raster_slots;
+    FontSubpixel subpixel{};
     size_t official_face_count{};
     std::vector<std::wstring> system_names;
     std::unordered_map<std::wstring, size_t> system_faces;
@@ -486,11 +556,12 @@ struct DynamicFontAtlas::State {
         std::span<Tile*> tiles;
         std::atomic<size_t> next{};
         std::atomic<bool> failed{};
+        std::atomic<size_t> slot{};
     };
     PTP_WORK raster_work{};
     RasterBatch* raster_job{};
 
-    size_t channels() const noexcept { return pixel_coverage ? 1 : rgba_channels; }
+    size_t channels() const noexcept { return pixel_coverage && subpixel == FontSubpixel::off ? 1 : rgba_channels; }
 
     Page* page_at(uint16_t index) const noexcept {
         return index < page_count.load(std::memory_order_acquire) ? pages[index].get() : nullptr;
@@ -502,7 +573,8 @@ struct DynamicFontAtlas::State {
     std::optional<Tile> prepare_glyph(uint32_t cp);
     bool raster_coverage(Tile& tile, const Face& face, float em, float baseline) const;
     bool set_glyph_bounds(Tile& tile, int left, float top, int width, int height) const noexcept;
-    bool raster_pixels(Tile& tile) const;
+    bool raster_freetype(Tile& tile, const Face& face, float em, float baseline, RasterSlot& slot) const;
+    bool raster_pixels(Tile& tile, size_t slot = 0);
     bool raster_batch(std::span<Tile*> tiles);
     static void CALLBACK raster_worker(PTP_CALLBACK_INSTANCE, void* context, PTP_WORK) noexcept;
     const uint8_t* tile_pixels(const Tile& tile, Tile& rebuilt);
@@ -596,7 +668,8 @@ bool DynamicFontAtlas::State::copy_western(DynamicWesternFont source) {
                     }
                 }
                 const auto offset = size_t(y + border) * strip->rect.w + to.x + border + x;
-                strip->pixels[offset * channels()] = static_cast<uint8_t>(std::min(255.0f, sum / (dx * dy) + 0.5f));
+                const auto value = static_cast<uint8_t>(std::min(255.0f, sum / (dx * dy) + 0.5f));
+                std::fill_n(strip->pixels.data() + offset * channels(), pixel_coverage ? channels() : 1, value);
             }
         }
         tile.glyph.texture_x = static_cast<uint16_t>((pixel_coverage ? side : 0) + to.x + border);
@@ -690,6 +763,8 @@ std::optional<Tile> DynamicFontAtlas::State::prepare_glyph(uint32_t cp) {
 
     Tile result;
     result.face = static_cast<size_t>(found - faces.data());
+    if (pixel_coverage && !found->fragment)
+        faces[result.face].fragment = std::make_unique<FontFragment>(*found->font.Get());
     result.index = index;
     result.glyph.codepoint = cp;
     const float calibrated_em = found->calibration.pixel_size * scale;
@@ -830,19 +905,89 @@ bool DynamicFontAtlas::State::raster_coverage(Tile& result, const Face& face, fl
     return true;
 }
 
-bool DynamicFontAtlas::State::raster_pixels(Tile& result) const {
+bool DynamicFontAtlas::State::raster_freetype(Tile& result, const Face& face, float em, float baseline,
+                                             RasterSlot& slot) const {
+    if (!face.fragment || !face.fragment->data) return false;
+    const auto font = slot.get(result.face, *face.fragment);
+    if (!font || FT_Set_Char_Size(font, 0, std::lround(em * 64.f), 72, 72)) return false;
+    const FT_Bool no_darkening = em >= 32.f;
+    if (FT_Property_Set(slot.library, "autofitter", "no-stem-darkening", &no_darkening) ||
+        FT_Load_Glyph(font, result.index, FT_LOAD_NO_BITMAP | FT_LOAD_TARGET_LIGHT) ||
+        font->glyph->format != FT_GLYPH_FORMAT_OUTLINE) return false;
+    auto& outline = font->glyph->outline;
+    if (!outline.n_points) return true;
+    if (face.faux_bold) embolden_outline(outline, em, face.bold_ratio, faux_bold_offset(face, em));
+    if (face.faux_italic) {
+        // FreeType uses an upward Y axis, the game uses a downward Y axis.
+        const FT_Matrix shear{65536, 13107, 0, 65536};
+        FT_Outline_Transform(&outline, &shear);
+    }
+    outline.flags &= ~FT_OUTLINE_EVEN_ODD_FILL;
+    if (FT_Render_Glyph(font->glyph, FT_RENDER_MODE_LCD)) return false;
+    const auto& bitmap = font->glyph->bitmap;
+    if (!bitmap.width || !bitmap.rows) return true;
+    if (bitmap.pixel_mode != FT_PIXEL_MODE_LCD || bitmap.width % 3 || bitmap.width >= 3 * side ||
+        bitmap.rows >= side || !bitmap.buffer) return false;
+    const int width = static_cast<int>(bitmap.width / 3);
+    const int height = static_cast<int>(bitmap.rows);
+    const int left = font->glyph->bitmap_left;
+    const float top = std::round(baseline) - font->glyph->bitmap_top;
+    if (!set_glyph_bounds(result, left, top, width, height)) return false;
+    const auto stride = channels();
+    result.pixels.resize(size_t(result.rect.w) * result.rect.h * stride);
+    int first = width, last = 0;
+    for (int y = 0; y < height; ++y) {
+        const auto* in = bitmap.buffer + y * bitmap.pitch;
+        auto* out = result.pixels.data() + (size_t(y + border) * result.rect.w + border) * stride;
+        for (int x = 0; x < width; ++x, in += 3, out += stride) {
+            const auto grey = static_cast<uint8_t>((in[0] + in[1] + in[2] + 1) / 3);
+            if (stride == 1) *out = grey;
+            else {
+                out[0] = in[subpixel == FontSubpixel::rgb ? 0 : 2];
+                out[1] = in[1];
+                out[2] = in[subpixel == FontSubpixel::rgb ? 2 : 0];
+                out[3] = grey;
+            }
+            if (grey) {
+                first = std::min(first, x);
+                last = std::max(last, x + 1);
+            }
+        }
+    }
+    if (last > first) {
+        result.metrics.lsb_em = (left + first) / em;
+        result.metrics.rsb_em = result.metrics.advance_em - (left + last) / em;
+    }
+    result.glyph.texture_x = side;
+    return true;
+}
+
+bool DynamicFontAtlas::State::raster_pixels(Tile& result, size_t slot) {
     if (result.glyph.texture_x == blank_texture_x) return true;
     const auto& face = faces[result.face];
     const float em = !pixel_coverage && result.face == 0 ? static_cast<float>(raster_em)
         : face.calibration.pixel_size * scale * atlas_scale;
     const float baseline = (face.calibration.baseline_shift_px + shift) * atlas_scale;
     result.glyph.texture_x = blank_texture_x;
-    if (pixel_coverage) return raster_coverage(result, face, em, baseline);
+    if (pixel_coverage) {
+        if (raster_freetype(result, face, em, baseline, raster_slots[slot])) return true;
+        if (!raster_coverage(result, face, em, baseline)) return false;
+        if (channels() == 4) {
+            const auto count = result.pixels.size();
+            result.pixels.resize(count * 4);
+            for (size_t i = count; i-- > 0;) {
+                const auto grey = result.pixels[i];
+                std::fill_n(result.pixels.data() + 4 * i, 4, grey);
+            }
+        }
+        return true;
+    }
     // Use the same scan conversion for initial uploads and later page reconstruction.
-    auto image = generate_msdf(*face.font.Get(), result.index, em, face.faux_italic, border, distance_range);
+    auto image = generate_msdf(*face.font.Get(), result.index, em, face.faux_italic, border, distance_range,
+                               false, face.bold_ratio, faux_bold_offset(face, em));
     if (!image) return false;
     if (!image->width || !image->height) return true;
-    if (face.faux_italic) {
+    if (face.faux_italic || face.faux_bold) {
         // The bitmap bounds already include the same shear used to draw the ink.
         result.metrics.lsb_em = image->left / em;
         result.metrics.rsb_em = result.metrics.advance_em - (image->left + image->width) / em;
@@ -851,18 +996,19 @@ bool DynamicFontAtlas::State::raster_pixels(Tile& result) const {
         image->width, image->height)) return false;
     result.pixels = std::move(image->rgba);
     result.glyph.texture_x = 4 * side;
-    result.glyph.texture_y = face.faux_bold ? side : 0;
+    result.glyph.texture_y = 0;
     return true;
 }
 
 void CALLBACK DynamicFontAtlas::State::raster_worker(PTP_CALLBACK_INSTANCE, void* context, PTP_WORK) noexcept {
-    const auto& atlas = *static_cast<State*>(context);
+    auto& atlas = *static_cast<State*>(context);
     auto& job = *atlas.raster_job;
+    const auto slot = job.slot.fetch_add(1, std::memory_order_relaxed);
     try {
         while (!job.failed.load(std::memory_order_relaxed)) {
             const auto i = job.next.fetch_add(1, std::memory_order_relaxed);
             if (i >= job.tiles.size()) return;
-            if (!atlas.raster_pixels(*job.tiles[i])) job.failed = true;
+            if (!atlas.raster_pixels(*job.tiles[i], slot)) job.failed = true;
         }
     } catch (...) {
         job.failed = true;
@@ -942,6 +1088,7 @@ std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create_atlas(const DynamicFo
             if (!(em >= .5f && em <= max_pixel_em)) return {};
         }
         state->pixel_coverage = pixel_uv.has_value();
+        if (state->pixel_coverage) state->subpixel = options.subpixel;
         state->factory = dwrite_factory(logger);
         if (!state->factory) return {};
         const auto modern = state->factory.As(&state->modern);
@@ -1017,6 +1164,7 @@ std::unique_ptr<DynamicFontAtlas> DynamicFontAtlas::create_atlas(const DynamicFo
 
 const Header& DynamicFontAtlas::header() const noexcept { return state_->header; }
 bool DynamicFontAtlas::uses_pixel_coverage() const noexcept { return state_->pixel_coverage; }
+FontSubpixel DynamicFontAtlas::subpixel() const noexcept { return state_->subpixel; }
 size_t DynamicFontAtlas::page_count() const noexcept {
     return state_->page_count.load(std::memory_order_acquire);
 }
@@ -1326,7 +1474,7 @@ uint32_t DynamicFontAtlas::upload_page(uint16_t index, uint32_t existing_texture
         if (!texture) return 0;
         if (create) {
             bool allocated{};
-            auto format = state.pixel_coverage ? (gl->desktop ? red : luminance) : rgba;
+            auto format = state.channels() == 1 ? (gl->desktop ? red : luminance) : rgba;
             {
                 const GlBinding binding(*gl, texture, state.pixel_coverage ? 1 : 4);
                 if (!gl->error()) {
@@ -1370,7 +1518,7 @@ uint32_t DynamicFontAtlas::upload_page(uint16_t index, uint32_t existing_texture
             if (gl->error()) return 0;
             std::vector<uint8_t> expanded;
             const auto upload = [&](const Rect& rect, const uint8_t* pixels) {
-                if (state.pixel_coverage && page->texture_format == rgba) {
+                if (state.channels() == 1 && page->texture_format == rgba) {
                     const auto count = size_t(rect.w) * rect.h;
                     expanded.assign(count * rgba_channels, 0);
                     for (size_t i = 0; i < count; ++i) expanded[i * rgba_channels] = pixels[i];

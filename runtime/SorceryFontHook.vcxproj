@@ -79,6 +79,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
     </Link>
   </ItemDefinitionGroup>
+  <Import Project="..\third_party\freetype\freetype.props" />
   <ItemGroup>
     <ClInclude Include="include\sfh\locale.h" />
     <ClInclude Include="include\sfh\atlas_image.h" />
@@ -108,6 +109,8 @@
     <ClCompile Include="src\atlas_image.cpp" />
     <ClCompile Include="src\dynamic_font_atlas.cpp" />
     <ClCompile Include="src\msdf_generator.cpp" />
+    <ClCompile Include="src\outline_bold.cpp" />
+    <ClInclude Include="src\outline_bold.h" />
     <ClInclude Include="include\sfh\dynamic_font_atlas.h" />
     <ClInclude Include="include\sfh\msdf_generator.h" />
     <ClCompile Include="src\bootstrap.cpp" />

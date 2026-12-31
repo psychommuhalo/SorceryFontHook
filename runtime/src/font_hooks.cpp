@@ -21,6 +21,8 @@
 
 namespace sfh {
 
+namespace detail { bool running_under_wine() noexcept; }
+
 #ifdef SFH_STATIC
 thread_local ULONGLONG motion_test_time{};
 #endif
@@ -43,6 +45,7 @@ struct RunMeta {
     const ProxyState* proxy_state{};
     float point_size{}, kerning{}, units_to_points{};
     float pixel_scale{};
+    bool lcd_texture{};
     bool map_font{};
 };
 
@@ -106,7 +109,7 @@ struct LineHooks {
     };
     std::array<MotionState, 128> motion{};
     size_t next_motion{};
-    std::optional<std::ptrdiff_t> font_data, positions, text_color;
+    std::optional<std::ptrdiff_t> font_data, positions, text_color, image_offset;
     struct Property { Selector get{}, set{}; } url, image;
     std::ptrdiff_t data{}, start{}, end{}, origin{}, width{}, cursor{}, line_runs{}, style{}, line_count{};
     Selector count{}, at{}, replace{}, alignment{};
@@ -575,6 +578,7 @@ std::optional<uint16_t> resolve_dynamic_run(FontHookState::State::Pages& resourc
     meta.point_size = point_size;
     meta.kerning = kerning;
     meta.units_to_points = point_size / resource.atlas->header().units_per_em;
+    meta.lcd_texture = resource.atlas->subpixel() != FontSubpixel::off;
     if (resource.atlas->uses_pixel_coverage())
         meta.pixel_scale = resource.atlas->header().uv_scale / meta.units_to_points;
     const size_t count = plan.positions.size();
@@ -844,6 +848,72 @@ void label_render_hook(ObjcId self, Selector command, Transform bounds, float al
     } catch (...) {}
 }
 
+struct BlendApi {
+    using BlendColor = void (WINAPI*)(float, float, float, float);
+    using BlendFunc = void (WINAPI*)(unsigned, unsigned, unsigned, unsigned);
+    using GetInteger = void (WINAPI*)(unsigned, int*);
+    using GetFloat = void (WINAPI*)(unsigned, float*);
+    void* context{};
+    GetInteger get{};
+    GetFloat floats{};
+    BlendColor set_color{};
+    BlendFunc set_factors{};
+
+    bool bind(void* active) noexcept {
+        if (!active) return false;
+        if (active == context) return true;
+        const auto desktop = GetModuleHandleW(L"opengl32.dll");
+        using Current = HGLRC (WINAPI*)();
+        const auto current = desktop ? std::bit_cast<Current>(GetProcAddress(desktop, "wglGetCurrentContext")) : nullptr;
+        const bool wgl = current && current();
+        const auto gl = wgl ? desktop : GetModuleHandleW(L"libGLESv2.dll");
+        if (!gl) return false;
+        using GetProc = PROC (WINAPI*)(const char*);
+        const auto extension = wgl ? std::bit_cast<GetProc>(GetProcAddress(gl, "wglGetProcAddress")) : nullptr;
+        const auto resolve = [&](const char* name) -> PROC {
+            auto ptr = extension ? extension(name) : GetProcAddress(gl, name);
+            const auto value = reinterpret_cast<uintptr_t>(ptr);
+            return value <= 3 || value == UINTPTR_MAX ? nullptr : ptr;
+        };
+        context = nullptr;
+        get = std::bit_cast<GetInteger>(GetProcAddress(gl, "glGetIntegerv"));
+        floats = std::bit_cast<GetFloat>(GetProcAddress(gl, "glGetFloatv"));
+        set_color = std::bit_cast<BlendColor>(resolve("glBlendColor"));
+        set_factors = std::bit_cast<BlendFunc>(resolve("glBlendFuncSeparate"));
+        if (!get || !floats || !set_color || !set_factors) return false;
+        context = active;
+        return true;
+    }
+};
+
+struct LcdBlend {
+    BlendApi::BlendColor set_color{};
+    BlendApi::BlendFunc set_factors{};
+    float previous[4]{};
+    int src{}, dst{}, src_alpha{}, dst_alpha{};
+
+    bool enable(const Color& ink) noexcept {
+        thread_local BlendApi api;
+        if (detail::running_under_wine() || !api.bind(DynamicFontAtlas::current_context())) return false;
+        api.floats(0x8005, previous); // GL_BLEND_COLOR
+        api.get(0x80c9, &src);
+        api.get(0x80c8, &dst);
+        api.get(0x80cb, &src_alpha);
+        api.get(0x80ca, &dst_alpha);
+        set_color = api.set_color;
+        set_factors = api.set_factors;
+        set_color(ink.rgba[0], ink.rgba[1], ink.rgba[2], 1.f);
+        set_factors(0x8001, 0x0301, 0, 1); // CONSTANT_COLOR, ONE_MINUS_SRC_COLOR, ZERO, ONE
+        return true;
+    }
+
+    ~LcdBlend() {
+        if (!set_factors) return;
+        set_factors(src, dst, src_alpha, dst_alpha);
+        set_color(previous[0], previous[1], previous[2], previous[3]);
+    }
+};
+
 void render_hook(ObjcId self, Selector command, Transform bounds, Color color) noexcept {
     const auto state = hook_state.acquire();
     auto call = state ? std::optional{state->gate->enter()} : std::nullopt;
@@ -866,9 +936,14 @@ void render_hook(ObjcId self, Selector command, Transform bounds, Color color) n
     using RenderFn = void (*)(ObjcId, Selector, Transform, Color);
     const auto render = typed_imp<RenderFn>(state ? state->lines.render_original.wait() : retired_render.load());
     if (!render) return;
+    LcdBlend blend;
     if (call && call->extension_enabled() && state->lines.split) {
         try {
             const auto slice = tracked_run(*state, self);
+            const auto image = state->lines.image_offset;
+            const bool lcd = slice.meta && slice.meta->lcd_texture && color.rgba[3] > 0.f &&
+                !(image && field<ObjcId>(self, *image));
+            bool aligned = false;
             const auto vp = slice.meta && !slice.meta->map_font ? DynamicFontAtlas::viewport_info()
                                                                : DynamicFontAtlas::ViewportInfo{};
             if (vp.main_framebuffer && vp.height > 0) {
@@ -903,8 +978,12 @@ void render_hook(ObjcId self, Selector command, Transform bounds, Color color) n
                     const float y = (bounds.ty + bounds.d * origin.y + 1.f) * half_height;
                     if (motion.snap_x) bounds.tx += (std::round(x) - x) / half_width;
                     if (motion.snap_y) bounds.ty += (std::round(y) - y) / half_height;
+                    aligned = motion.snap_x && motion.snap_y &&
+                        std::abs(bounds.a * half_width - expected) <= .03f * expected;
                 }
             }
+            // AP_Font_Run forwards this float4 directly to the font shader. Preserve image opacity.
+            if (lcd) color.rgba[3] += aligned && blend.enable(color) ? 2.f : 4.f;
         } catch (...) {}
     }
     render(self, command, bounds, color);
@@ -972,6 +1051,7 @@ ObjcId rebake(FontHookState::State& state, ObjcId source, const RunSlice& slice,
     line->kerning = parent.kerning;
     line->units_to_points = parent.units_to_points;
     line->pixel_scale = parent.pixel_scale;
+    line->lcd_texture = parent.lcd_texture;
     line->map_font = parent.map_font;
     line->proxy = parent.proxy;
     line->proxy_state = parent.proxy_state;
@@ -1341,6 +1421,8 @@ void prepare_lines(FontHookState::State& state, RuntimeBridge& bridge) {
         lines.font_data = font_data;
     std::ptrdiff_t positions{};
     if (bind(cls, "_positions", "^", positions)) lines.positions = positions;
+    std::ptrdiff_t image_offset{};
+    if (bind(cls, "_image", "@", image_offset)) lines.image_offset = image_offset;
     if (const auto color = bridge.validated_ivar(cls, "_textColor")) {
         const auto offset = api.ivar_getOffset(color);
         const auto type = api.ivar_getTypeEncoding(color);

@@ -1,0 +1,22 @@
+/* FreeType 2.13.3 (FTL, BSD-style).  Use the upstream CJK auto-hinter
+ * and CFF darkening defaults for the TrueType and CFF outline pipeline. */
+#ifndef SFH_FTOPTION_H
+#define SFH_FTOPTION_H
+
+#include <freetype/config/ftoption.h>
+
+#define FT_CONFIG_OPTION_SUBPIXEL_RENDERING
+#define FT_CONFIG_OPTION_DISABLE_STREAM_SUPPORT
+#undef FT_CONFIG_OPTION_ENVIRONMENT_PROPERTIES
+#undef FT_CONFIG_OPTION_USE_LZW
+#undef FT_CONFIG_OPTION_USE_ZLIB
+#undef FT_CONFIG_OPTION_MAC_FONTS
+#undef FT_CONFIG_OPTION_GUESSING_EMBEDDED_RFORK
+#undef FT_CONFIG_OPTION_INCREMENTAL
+#undef FT_CONFIG_OPTION_SVG
+#undef TT_CONFIG_OPTION_BDF
+#undef TT_CONFIG_OPTION_EMBEDDED_BITMAPS
+#undef TT_CONFIG_OPTION_COLOR_LAYERS
+#undef TT_SUPPORT_COLRV1
+
+#endif

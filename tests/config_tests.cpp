@@ -425,6 +425,22 @@ SFH_TEST(config_high_dpi_defaults_on_and_rejects_invalid_or_duplicate_values) {
     }
 }
 
+SFH_TEST(config_font_subpixel_accepts_only_coverage_orders) {
+    TempDirectory temp;
+    const auto root = prepare_root(temp);
+    for (const auto& [entry, expected] : {
+            std::pair{"", sfh::FontSubpixel::off}, {"font_subpixel=off", sfh::FontSubpixel::off},
+            {"font_subpixel=rgb", sfh::FontSubpixel::rgb}, {"font_subpixel=BGR", sfh::FontSubpixel::bgr}}) {
+        write_config(root, std::string("[general]\n") + entry + "\n" + std::string(valid_ini));
+        const auto loaded = sfh::load_config(root);
+        SFH_REQUIRE(loaded.config && loaded.config->font_subpixel() == expected);
+    }
+    for (auto invalid : {"", "on", "grb", "rgb\nfont_subpixel=off"}) {
+        write_config(root, std::string("[general]\nfont_subpixel=") + invalid + "\n" + std::string(valid_ini));
+        SFH_REQUIRE(sfh::load_config(root).status == sfh::ConfigLoadStatus::invalid);
+    }
+}
+
 SFH_TEST(config_combat_zh_punctuation_cleanup_is_strict_and_default_off) {
     TempDirectory temp;
     const auto root = prepare_root(temp);

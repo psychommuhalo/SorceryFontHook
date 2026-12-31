@@ -1,0 +1,14 @@
+SorceryFontHook is based in part on the work of the FreeType Team.
+Portions of this software are copyright © 2024 The FreeType Project
+(www.freetype.org). All rights reserved.
+
+FreeType 2.13.3 is used under the FreeType License (FTL.TXT, copied from
+docs/FTL.TXT in the source archive).
+Source: https://download.savannah.gnu.org/releases/freetype/freetype-2.13.3.tar.xz
+
+This subset contains the headers and implementation files needed for
+TrueType and CFF outlines, auto-hinting, PostScript services, SFNT,
+smooth rasterization and LCD filtering. Other drivers, tools, documentation
+and upstream build files are omitted. The local include/ft2build.h selects
+sfh_ftoption.h and sfh_ftmodule.h. The latter replaces config/ftmodule.h.
+freetype.props lists the compilation units shared by both Win32 projects.

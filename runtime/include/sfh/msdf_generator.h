@@ -18,7 +18,10 @@ struct MsdfBitmap {
 // RGB stores perpendicular distances and A Euclidean distance. Inside is >128,
 // with a distance_range-wide transition from 0 to 255. Empty outlines succeed
 // with zero bounds and an empty buffer. Calls on separate threads are independent.
+// Synthetic bold expands the upright outline before shear. Pass a measured
+// vertical/horizontal stem ratio and the extra advance in pixels to enable it.
 std::optional<MsdfBitmap> generate_msdf(IDWriteFontFace& face, uint16_t glyph,
-    float em, bool italic, int border, float distance_range, bool parallel_rows = false);
+    float em, bool italic, int border, float distance_range, bool parallel_rows = false,
+    float bold_ratio = 0.f, float bold_advance_x = 0.f);
 
 }
